@@ -43,6 +43,68 @@ def app_detail(full_name):
                            lang_colors=LANG_COLORS, page="app", state=ing.state)
 
 
+# ---------------------------------------------------------------- IA page
+@app.get("/ia")
+@app.get("/ia/")
+@app.get("/ia/index.html")
+def ai_page():
+    """Compilado de IA (LLMs x Modelos de IA) servido pelo Flask."""
+    from flask import Response, send_from_directory
+    out = os.path.join(BASE, "docs")
+    html_path = os.path.join(out, "ia", "index.html")
+    if not os.path.isfile(html_path):
+        import build_static
+        build_static.build_ai(out)
+    with open(html_path, encoding="utf-8") as f:
+        html = f.read()
+    for old, new in (
+        ('href="../style.css"', 'href="/static/style.css"'),
+        ('href="../manifest.json"', 'href="/manifest.json"'),
+        ('href="../icon-192.png"', 'href="/static/icon-192.png"'),
+        ('href="../icon-512.png"', 'href="/static/icon-512.png"'),
+        ('href="../apple-touch-icon.png"', 'href="/static/apple-touch-icon.png"'),
+        ('href="../index.html"', 'href="/"'),
+        ('href="../ia/index.html"', 'href="/ia"'),
+        ('href="../downloads/app-hub.apk"', 'href="/downloads/app-hub.apk"'),
+        ('src="../static_site.js"', 'src="/static_site.js"'),
+        ('src="../ai_site.js"', 'src="/ai_site.js"'),
+        ('window.__ROOT__ = "../";', 'window.__ROOT__ = "/";'),
+    ):
+        html = html.replace(old, new)
+    return Response(html, mimetype="text/html")
+
+
+@app.get("/ai_site.js")
+def ai_site_js():
+    from flask import send_from_directory
+    return send_from_directory(BASE, "ai_site.js", mimetype="application/javascript")
+
+
+@app.get("/static_site.js")
+def static_site_js():
+    from flask import send_from_directory
+    return send_from_directory(BASE, "static_site.js", mimetype="application/javascript")
+
+
+@app.get("/downloads/app-hub.apk")
+def download_apk():
+    from flask import send_from_directory
+    return send_from_directory(os.path.join(BASE, "docs", "downloads"), "app-hub.apk",
+                               mimetype="application/vnd.android.package-archive")
+
+
+@app.get("/api/ai")
+def api_ai():
+    path = os.path.join(BASE, "ai_state.json")
+    if not os.path.isfile(path):
+        return jsonify({"total": 0, "items": []})
+    with open(path, encoding="utf-8") as f:
+        st = json.load(f)
+    items = list((st.get("items") or {}).values())
+    items.sort(key=lambda x: -(x.get("stars") or 0))
+    return jsonify({"total": len(items), "updated_at": st.get("updated_at"), "items": items})
+
+
 # ---------------------------------------------------------------- api
 @app.get("/favicon.ico")
 def favicon():

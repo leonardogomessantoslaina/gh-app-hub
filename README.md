@@ -18,6 +18,18 @@ catálogo em `https://<usuário>.github.io/<repo>/`, com HTTPS, sem servidor e
 instalável como app (PWA). O workflow `.github/workflows/pages.yml` re-executa
 o coletor e republica o site a cada 2 horas.
 
+## Compilado de IA (LLMs × Modelos de IA)
+
+Página dedicada em `/ia/` (site estático: `.../gh-app-hub/ia/`), alimentada por `ai_ingest.py`
+e publicada pelo workflow do GitHub Pages a cada 2 horas.
+
+- **LLMs** — Texto & Chat, Código, Multimodal / VLM, Pequenos (SLM)
+- **Modelos de IA** — Imagem & Difusão, Visão Computacional, Áudio & Voz, Vídeo, Embeddings, Aprendizado por Reforço
+
+Fontes: curadoria de repos oficiais (pinados, buscados via `/repos`) + 33 queries na API de busca
+com orçamento por execução e rotação round-robin (`ai_state.json` guarda o estado acumulado).
+API JSON: `/api/ai` (Flask) ou `docs/data/ai.json` (estático).
+
 ## Como funciona
 
 ```

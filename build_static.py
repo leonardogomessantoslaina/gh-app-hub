@@ -53,7 +53,7 @@ def _rel_root(depth):
     return "../" * depth if depth else "./"
 
 
-def _base_html(root, title, body, extra_head="", extra_script=""):
+def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"):
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -73,7 +73,8 @@ def _base_html(root, title, body, extra_head="", extra_script=""):
 <header class="topbar">
   <a class="brand" href="{root}index.html"><span class="logo">◈</span> GitHub App Hub</a>
   <nav>
-    <a href="{root}index.html" class="active">Catálogo</a>
+    <a href="{root}index.html" class="{'active' if page == 'catalog' else ''}">Catálogo</a>
+    <a href="{root}ia/index.html" class="{'active' if page == 'ai' else ''}">IA</a>
   </nav>
   <div class="topbar-right">
     <span class="pill">● estático</span>
@@ -289,6 +290,137 @@ self.addEventListener("fetch", (e) => {
 ''')
 
 
+
+# ---------------------------------------------------------------- compilado de IA
+def build_ai(out):
+    """Gera a página compilada de IA (LLMs × Modelos de IA) a partir de ai_state.json."""
+    from ai_ingest import CATEGORIES
+    state_path = os.path.join(BASE, "ai_state.json")
+    state = {"items": {}, "updated_at": None}
+    if os.path.isfile(state_path):
+        with open(state_path, encoding="utf-8") as f:
+            state = json.load(f)
+
+    raw = state.get("items", {})
+    items_list = raw.values() if isinstance(raw, dict) else raw
+    items = []
+    for r in items_list:
+        items.append({
+            "full_name": r.get("full_name"),
+            "name": r.get("name"),
+            "owner": r.get("owner"),
+            "description": r.get("description") or "",
+            "html_url": r.get("html_url"),
+            "owner_avatar": r.get("owner_avatar"),
+            "language": r.get("language"),
+            "license": r.get("license"),
+            "topics": (r.get("topics") or [])[:8],
+            "stars": r.get("stars") or 0,
+            "forks": r.get("forks") or 0,
+            "open_issues": r.get("open_issues") or 0,
+            "created_at": r.get("created_at"),
+            "pushed_at": r.get("pushed_at"),
+            "group": r.get("group") or "model",
+            "category": r.get("category") or "texto",
+            "history": (r.get("history") or [])[-24:],
+        })
+    items.sort(key=lambda x: -(x.get("stars") or 0))
+
+    llm_n = sum(1 for x in items if x["group"] == "llm")
+    model_n = len(items) - llm_n
+    payload = {
+        "updated_at": state.get("updated_at"),
+        "categories": CATEGORIES,
+        "items": items,
+    }
+
+    body = f"""
+<section class="hero">
+  <div>
+    <h1>Compilado de IA</h1>
+    <p>Modelos, LLMs e frentes de inteligência artificial catalogados direto do GitHub,
+       divididos por grupo e por tipo. Atualizado automaticamente a cada ciclo do coletor.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>{llm_n}</b><span>LLMs catalogados</span></div>
+    <div class="stat"><b>{model_n}</b><span>modelos de IA</span></div>
+    <div class="stat"><b>{len(CATEGORIES)}</b><span>tipos diferentes</span></div>
+  </div>
+</section>
+
+<div class="ai-tabs">
+  <button type="button" id="tab-llm" class="ai-tab active"></button>
+  <button type="button" id="tab-model" class="ai-tab"></button>
+</div>
+
+<div class="ai-cats" id="ai-cats"></div>
+<p class="muted" id="ai-cat-desc" style="margin:8px 0 16px"></p>
+
+<section class="toolbar">
+  <input id="ai-q" placeholder="Buscar modelo por nome, descrição ou tópico…">
+  <div class="seg" id="ai-sort">
+    <button type="button" data-sort="stars" class="active">Mais estrelas</button>
+    <button type="button" data-sort="updated">Atualizados</button>
+    <button type="button" data-sort="new">Recentes</button>
+    <button type="button" data-sort="name">A–Z</button>
+  </div>
+</section>
+<p class="muted" id="ai-count"></p>
+<section class="grid" id="ai-grid"></section>
+<div style="text-align:center;margin-bottom:30px">
+  <button type="button" class="btn" id="btn-more" hidden></button>
+</div>
+
+<div id="ai-modal" class="ai-modal" hidden>
+  <div class="ai-modal-card panel">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:6px">
+      <button type="button" id="ai-modal-close" class="btn tiny">Fechar ✕</button>
+    </div>
+    <div id="ai-modal-body"></div>
+  </div>
+</div>
+"""
+    extra_css = """
+<style>
+.ai-tabs{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.ai-tab{background:var(--panel);color:var(--muted);border:1px solid var(--border);
+  border-radius:12px;padding:12px 22px;font-size:16px;font-weight:600;cursor:pointer}
+.ai-tab.active{color:var(--text);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.ai-tab .n{display:inline-block;margin-left:8px;font-size:13px;background:var(--panel-2);
+  padding:1px 8px;border-radius:14px}
+.ai-cats{display:flex;gap:8px;flex-wrap:wrap}
+.ai-chip{background:var(--panel);color:var(--text);border:1px solid var(--border);
+  border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer}
+.ai-chip:hover{border-color:var(--cc, var(--accent))}
+.ai-chip.active{color:var(--text);border-color:var(--cc, var(--accent));background:var(--panel-2)}
+.ai-chip .n{color:var(--muted);font-size:11px;margin-left:4px}
+.ai-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;
+  align-items:center;justify-content:center;padding:16px}
+.ai-modal[hidden]{display:none}
+.ai-modal-card{max-width:680px;width:100%;max-height:90vh;overflow:auto;margin:0}
+</style>
+"""
+    html = _base_html("../", "Compilado de IA — LLMs e Modelos de IA · GitHub App Hub", body,
+                      extra_head=extra_css, page="ai")
+    ia_dir = os.path.join(out, "ia")
+    os.makedirs(ia_dir, exist_ok=True)
+    with open(os.path.join(ia_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+
+    os.makedirs(os.path.join(out, "data"), exist_ok=True)
+    with open(os.path.join(out, "data", "ai.json"), "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+
+    # embed the same payload inline so the page renders instantly and offline
+    script = f'<script>window.__AI_DATA__ = {json.dumps(payload, ensure_ascii=False, separators=(",", ":"))};</script>\n'
+    script += f'<script src="../ai_site.js"></script>'
+    full_html = html.replace("</body>", script + "\n</body>")
+    with open(os.path.join(ia_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(full_html)
+    shutil.copyfile(os.path.join(BASE, "ai_site.js"), os.path.join(out, "ai_site.js"))
+    print(f"compilado de IA em {out}/ia/index.html: {len(items)} itens (LLMs={llm_n}, modelos={model_n})")
+
+
 # ---------------------------------------------------------------- main
 def build(out):
     db.init()
@@ -343,6 +475,7 @@ def build(out):
 
     build_index(out, stats, apps)
     build_assets(out)
+    build_ai(out)
     # Jekyll must not process the site on GitHub Pages
     open(os.path.join(out, ".nojekyll"), "w").close()
     print(f"site estático em {out}: {len(apps)} apps, {stats.get('stars', 0)} estrelas")
@@ -352,5 +485,9 @@ def build(out):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(BASE, "docs"))
+    ap.add_argument("--ai-only", action="store_true", help="gera apenas a página de IA")
     args = ap.parse_args()
-    build(args.out)
+    if args.ai_only:
+        build_ai(args.out)
+    else:
+        build(args.out)
