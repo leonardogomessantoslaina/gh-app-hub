@@ -1,4 +1,4 @@
-# Build the Android APK (WebView wrapper of the catalogue) and attach it to a release.
+# Build the Android APK (WebView wrapper of the catalogue) and publish it to docs/downloads.
 name: Build Android APK
 
 on:
@@ -21,7 +21,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-34 build-tools;34.0.0 platform-tools'
 
       - name: Build release APK
         working-directory: android
