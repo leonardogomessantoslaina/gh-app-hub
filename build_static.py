@@ -508,15 +508,6 @@ def build(out):
     return out
 
 
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=os.path.join(BASE, "docs"))
-    ap.add_argument("--ai-only", action="store_true", help="gera apenas a página de IA")
-    args = ap.parse_args()
-    if args.ai_only:
-        build_ai(args.out)
-    else:
-        build(args.out)
 
 # ---------------------------------------------------------------- render sem JS + auto-recuperação de CSS
 _RENDER_GRID_JS = r"""
@@ -622,3 +613,14 @@ def _ai_card(x, cats):
             f'<button class="btn tiny ai-detail-btn" type="button" data-fn="{esc(x.get("full_name"))}">Detalhes</button>'
             f'<a class="btn tiny" href="{esc(x.get("html_url"))}" target="_blank" rel="noopener">GitHub ↗</a>'
             f'</div></article>')
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=os.path.join(BASE, "docs"))
+    ap.add_argument("--ai-only", action="store_true", help="gera apenas a página de IA")
+    args = ap.parse_args()
+    if args.ai_only:
+        build_ai(args.out)
+    else:
+        build(args.out)
