@@ -35,6 +35,8 @@ jobs:
       - name: Collect from GitHub API
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HUB_PER_PAGE: '100'
+          HUB_SEARCH_BUDGET: '20'
         run: |
           python - <<'PY'
           import time
@@ -43,9 +45,9 @@ jobs:
           ing = ingest.Ingestor()
           # the CI database starts empty: run several cycles so the catalogue is
           # populated (each cycle spends the search budget and rotates watches)
-          for i in range(4):
+          for i in range(3):
               print(f"cycle {i+1}:", ing.run_once())
-              if i < 3:
+              if i < 2:
                   time.sleep(3)
           PY
 
