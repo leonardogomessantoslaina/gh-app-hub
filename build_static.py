@@ -16,6 +16,7 @@ The site is fully static: no backend needed. Run after each ingestion cycle:
 import argparse
 import json
 import os
+import re
 import shutil
 import sys
 from datetime import datetime, timezone
@@ -54,13 +55,15 @@ def _rel_root(depth):
 
 
 def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"):
+    site = "https://leonardogomessantoslaina.github.io/gh-app-hub/"
+    abs_root = site + root[2:] if root.startswith("./") else site
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
-<link rel="stylesheet" href="{root}style.css">
+<link rel="stylesheet" href="{root}style.css" onerror="this.onerror=null;this.href='{abs_root}style.css'">
 <link rel="manifest" href="{root}manifest.json">
 <meta name="theme-color" content="#0a0f1c">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -90,6 +93,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
   <span id="gen-at"></span>
 </footer>
 <script>window.__ROOT__ = "{root}";window.LANG_COLORS = {json.dumps(LANG_COLORS, ensure_ascii=False)};</script>
+<script>{_SELF_HEAL_JS}</script>
 <script src="{root}static_site.js"></script>
 {extra_script}
 </body>
@@ -159,7 +163,7 @@ def build_index(out, stats, apps):
 </section>
 <section class="tags" id="lang-filter" style="margin-bottom:14px">{langs}</section>
 <p class="muted" id="result-count"></p>
-<section id="grid" class="grid">{cards}</section>
+<section id="grid" class="grid"><!--PRERENDER_GRID--></section>
 """
     html = _base_html("./", "GitHub App Hub — catálogo de aplicações", body)
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
@@ -262,9 +266,9 @@ def build_assets(out):
     # service worker with relative cache paths (works in a sub-path)
     with open(os.path.join(out, "sw.js"), "w", encoding="utf-8") as f:
         f.write('''/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v2";
-const SHELL = ["./index.html", "./style.css", "./static_site.js", "./manifest.json",
-               "./icon-192.png", "./icon-512.png", "./data/apps.json"];
+const CACHE = "gh-hub-static-v3";
+const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
+               "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
 });
@@ -284,7 +288,11 @@ self.addEventListener("fetch", (e) => {
         caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
       }
       return res;
-    }).catch(() => caches.match(req).then((m) => m || caches.match("./index.html")))
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then((m) => {
+      if (m) return m;
+      if (req.mode === "navigate") return caches.match("./index.html");
+      return new Response("", { status: 504, statusText: "offline" });
+    }))
   );
 });
 ''')
@@ -366,7 +374,7 @@ def build_ai(out):
   </div>
 </section>
 <p class="muted" id="ai-count"></p>
-<section class="grid" id="ai-grid"></section>
+<section class="grid" id="ai-grid"><!--PRERENDER_AI--></section>
 <div style="text-align:center;margin-bottom:30px">
   <button type="button" class="btn" id="btn-more" hidden></button>
 </div>
@@ -400,21 +408,24 @@ def build_ai(out):
 .ai-modal-card{max-width:680px;width:100%;max-height:90vh;overflow:auto;margin:0}
 </style>
 """
+    data_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")
+    body = f"<script>window.__AI_DATA__ = {data_json};</script>\n" + body
     html = _base_html("../", "Compilado de IA — LLMs e Modelos de IA · GitHub App Hub", body,
                       extra_head=extra_css, page="ai")
+    html = html.replace("{_SELF_HEAL_JS}", _SELF_HEAL_JS)
     ia_dir = os.path.join(out, "ia")
     os.makedirs(ia_dir, exist_ok=True)
     with open(os.path.join(ia_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(html)
+        f.write(html.replace("{_SELF_HEAL_JS}", _SELF_HEAL_JS))
 
     os.makedirs(os.path.join(out, "data"), exist_ok=True)
     with open(os.path.join(out, "data", "ai.json"), "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
 
-    # embed the same payload inline so the page renders instantly and offline
-    script = f'<script>window.__AI_DATA__ = {json.dumps(payload, ensure_ascii=False, separators=(",", ":"))};</script>\n'
-    script += f'<script src="../ai_site.js"></script>'
+    # a página já tem o payload inline (data_tag); só falta o script da interface
+    script = '<script src="../ai_site.js"></script>'
     full_html = html.replace("</body>", script + "\n</body>")
+    full_html = full_html.replace("{_SELF_HEAL_JS}", _SELF_HEAL_JS)
     with open(os.path.join(ia_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(full_html)
     shutil.copyfile(os.path.join(BASE, "ai_site.js"), os.path.join(out, "ai_site.js"))
@@ -476,6 +487,7 @@ def build(out):
     build_index(out, stats, apps)
     build_assets(out)
     build_ai(out)
+    prerender(out)
     # Jekyll must not process the site on GitHub Pages
     open(os.path.join(out, ".nojekyll"), "w").close()
     print(f"site estático em {out}: {len(apps)} apps, {stats.get('stars', 0)} estrelas")
@@ -491,3 +503,121 @@ if __name__ == "__main__":
         build_ai(args.out)
     else:
         build(args.out)
+
+# ---------------------------------------------------------------- render sem JS + auto-recuperação de CSS
+_SELF_HEAL_JS = r"""
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+"""
+
+_RENDER_GRID_JS = r"""
+(function(){var R=window.__APPS__;if(!R)return;var A=Array.isArray(R)?R:(R.items||[]);var ROOT=window.__ROOT__||"./";
+function f(n){return Number(n||0).toLocaleString("pt-BR");}
+function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];});}
+function card(a){var l=a.language?'<span class="tag lang" style="--c:'+((window.LANG_COLORS||{})[a.language]||"#888")+'">'+e(a.language)+'</span>':"";
+var li=a.license?'<span class="muted">'+e(a.license)+'</span>':"";
+var t=(a.topics||[]).slice(0,3).map(function(x){return '<span class="tag">#'+e(x)+'</span>';}).join("");
+var d=(a.description||"");var dd=e(d.slice(0,160))+(d.length>160?"…":"");
+return '<article class="card"><a class="card-top" href="'+ROOT+'app/'+e(a.full_name)+'/index.html">'+(a.owner_avatar?'<img src="'+e(a.owner_avatar)+'" alt="" loading="lazy">':"")+'<div><h3>'+e(a.name)+'</h3><div class="muted">'+e(a.owner)+'/'+e(a.name)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags">'+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(a.stars)+'</span><span title="forks">⑂ '+f(a.forks)+'</span>'+li+'<span class="spacer"></span><a class="btn tiny" href="'+e(a.html_url)+'" target="_blank" rel="noopener">GitHub ↗</a></div></article>';}
+var s=(A.slice().sort(function(x,y){return (y.stars||0)-(x.stars||0);}));var g=document.getElementById("grid");
+if(g){g.innerHTML=s.map(card).join("");}
+var rc=document.getElementById("result-count");if(rc)rc.textContent=f(s.length)+" de "+f(s.length)+" aplicações";
+})();"""
+
+_RENDER_MODEL_JS = r"""
+(function(){try{var D=window.__AI_DATA__;if(!D||!D.items)return;var CC={texto:"#2f81f7",codigo:"#3fb950",vlm:"#bc8cff",slm:"#39c5cf",imagem:"#f778ba",visao:"#58a6ff",audio:"#d29922",video:"#ff7b72",embeddings:"#a5d6ff",rl:"#56d364"};
+function f(n){return Number(n||0).toLocaleString("pt-BR");}
+function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];});}
+var items=D.items.filter(function(x){return x.group==="llm";}).sort(function(a,b){return (b.stars||0)-(a.stars||0);});
+function card(x){var l=x.language?'<span class="tag lang" style="--c:'+((window.LANG_COLORS||{})[x.language]||"#888")+'">'+e(x.language)+'</span>':"";
+var lab=(D.categories[x.category]||{}).label||x.category;var col=CC[x.category]||"#2f81f7";
+var t=(x.topics||[]).slice(0,3).map(function(z){return '<span class="tag">#'+e(z)+'</span>';}).join("");
+var d=(x.description||"");var dd=e(d.slice(0,170))+(d.length>170?"…":"");
+return '<article class="card" data-fn="'+e(x.full_name)+'"><a class="card-top" href="'+e(x.html_url)+'" target="_blank" rel="noopener">'+(x.owner_avatar?'<img src="'+e(x.owner_avatar)+'" alt="" loading="lazy">':"")+'<div><h3>'+e(x.name)+'</h3><div class="muted">'+e(x.owner)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags"><span class="tag" style="color:'+col+';border-color:'+col+'">'+e(lab)+'</span>'+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(x.stars)+'</span><span title="forks">⑂ '+f(x.forks)+'</span><span class="spacer"></span><button class="btn tiny ai-detail-btn" type="button" data-fn="'+e(x.full_name)+'">Detalhes</button><a class="btn tiny" href="'+e(x.html_url)+'" target="_blank" rel="noopener">GitHub ↗</a></div></article>';}
+var g=document.getElementById("ai-grid");if(g)g.innerHTML=items.map(card).join("");
+var c=document.getElementById("ai-count");if(c)c.textContent=f(items.length)+" de "+f(items.length)+" modelos";
+}catch(__e){console.error(__e);}})();"""
+
+
+def prerender(out):
+    """Pré-renderiza os cartões no HTML para a página funcionar mesmo sem JavaScript.
+
+    Lê data/apps.json e data/ai.json (mesmos dados do front-end) e gera os
+    cartões em Python; também anexa o script do renderizador com o payload
+    inline (para funcionar sem serviço de dados, ex.: file://).
+    """
+    out = os.path.abspath(out)
+    home_cards = ai_cards = ""
+    dp = os.path.join(out, "data", "apps.json")
+    if os.path.isfile(dp):
+        with open(dp, encoding="utf-8") as f:
+            d = json.load(f)
+        items = d.get("items", []) if isinstance(d, dict) else d
+        items = sorted(items, key=lambda a: -(a.get("stars") or 0))
+        home_cards = "".join(_card(a) for a in items)
+        if not home_cards:
+            home_cards = '<p class="empty">Nenhuma aplicação ainda.</p>'
+    ap = os.path.join(out, "data", "ai.json")
+    if os.path.isfile(ap):
+        with open(ap, encoding="utf-8") as f:
+            d = json.load(f)
+        items = [x for x in d.get("items", []) if x.get("group") == "llm"]
+        items = sorted(items, key=lambda x: -(x.get("stars") or 0))
+        ai_cards = "".join(_ai_card(x, d.get("categories", {})) for x in items)
+
+    targets = (
+        ("index.html", "<!--PRERENDER_GRID-->", "data/apps.json", "__APPS__", _RENDER_GRID_JS, home_cards),
+        ("ia/index.html", "<!--PRERENDER_AI-->", "data/ai.json", "__AI_DATA__", _RENDER_MODEL_JS, ai_cards),
+    )
+    for page, marker, data_file, key, renderer, cards in targets:
+        fp = os.path.join(out, page)
+        if not os.path.isfile(fp):
+            continue
+        h = open(fp, encoding="utf-8").read()
+        if marker in h:
+            h = h.replace(marker, cards, 1)
+        dp = os.path.join(out, data_file)
+        data = json.load(open(dp, encoding="utf-8")) if os.path.isfile(dp) else {"items": []}
+        payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+        payload = payload.replace("</", "<\\/").replace("<!--", "<\\!--")
+        close = h.rfind("</body>")
+        if close < 0:
+            continue
+        pre = ("window." + key + "=window." + key + "||" + payload + ";" if key == "__APPS__" else
+               "if(!window." + key + "){window." + key + "=" + payload + ";}")
+        snip = "<script>" + pre + renderer + "</script>"
+        h = h[:close] + snip + "\n" + h[close:]
+        open(fp, "w", encoding="utf-8").write(h)
+
+
+def _ai_card(x, cats):
+    """Cartão da página de IA (mesmo markup do ai_site.js)."""
+    colors = {"texto": "#2f81f7", "codigo": "#3fb950", "vlm": "#bc8cff", "slm": "#39c5cf",
+              "imagem": "#f778ba", "visao": "#58a6ff", "audio": "#d29922", "video": "#ff7b72",
+              "embeddings": "#a5d6ff", "rl": "#56d364"}
+    lang = (f'<span class="tag lang" style="--c:{LANG_COLORS.get(x.get("language"), "#888")}">'
+            f'{esc(x.get("language"))}</span>' if x.get("language") else "")
+    lab = (cats.get(x.get("category")) or {}).get("label") or x.get("category") or ""
+    col = colors.get(x.get("category"), "#2f81f7")
+    topics = "".join(f'<span class="tag">#{esc(t)}</span>' for t in (x.get("topics") or [])[:3])
+    desc = x.get("description") or ""
+    dd = esc(desc[:170]) + ("…" if len(desc) > 170 else "")
+    av = (f'<img src="{esc(x["owner_avatar"])}" alt="" loading="lazy">' if x.get("owner_avatar") else "")
+    return (f'<article class="card" data-fn="{esc(x.get("full_name"))}">'
+            f'<a class="card-top" href="{esc(x.get("html_url"))}" target="_blank" rel="noopener">{av}'
+            f'<div><h3>{esc(x.get("name"))}</h3><div class="muted">{esc(x.get("owner"))}</div></div></a>'
+            f'<p class="desc">{dd}</p><div class="tags"><span class="tag" style="color:{col};border-color:{col}">'
+            f'{esc(lab)}</span>{lang}{topics}</div>'
+            f'<div class="card-foot"><span title="estrelas">★ {fmt(x.get("stars"))}</span>'
+            f'<span title="forks">⑂ {fmt(x.get("forks"))}</span><span class="spacer"></span>'
+            f'<button class="btn tiny ai-detail-btn" type="button" data-fn="{esc(x.get("full_name"))}">Detalhes</button>'
+            f'<a class="btn tiny" href="{esc(x.get("html_url"))}" target="_blank" rel="noopener">GitHub ↗</a>'
+            f'</div></article>')

@@ -4,7 +4,12 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ROOT = window.__ROOT__ || "../";
+  // No JS o __AI_DATA__ já vem embutido no HTML. Sem JS (ou se o runtime falhar),
+  // os cartões pré-renderizados permanecem na página.
   const D = window.__AI_DATA__ || { categories: {}, items: [], updated_at: null };
+  if (!window.__AI_DATA__) {
+    fetch(`${ROOT}data/ai.json`).then((r) => r.json()).then((d) => { window.__AI_DATA__ = d; }).catch(() => {});
+  }
   const CAT_COLORS = {
     texto: "#2f81f7", codigo: "#3fb950", vlm: "#bc8cff", slm: "#39c5cf",
     imagem: "#f778ba", visao: "#58a6ff", audio: "#d29922", video: "#ff7b72",
@@ -292,5 +297,10 @@
     render();
   }
 
-  document.addEventListener("DOMContentLoaded", setup);
+  try {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup);
+    else setup();
+  } catch (e) {
+    console.error("ai_site: falha ao inicializar", e);
+  }
 })();
