@@ -27,7 +27,7 @@ function cardHTML(a) {
       <span title="forks">⑂ ${fmt(a.forks)}</span>
       ${license}
       <span class="spacer"></span>
-      <a class="btn tiny" href="${a.html_url}" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn tiny" href="${a.html_url}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article>`;
 }
 
@@ -49,9 +49,14 @@ function render() {
   };
   list.sort(sorters[state.sort] || sorters.stars);
   grid.innerHTML = list.length ? list.map(cardHTML).join("")
-    : `<p class="empty">Nenhuma aplicação encontrada.</p>`;
+    : `<p class="empty">Nenhuma aplicação encontrada com esse termo. Tente outro nome, tópico ou linguagem.</p>`;
   const rc = $("#result-count");
-  if (rc) rc.textContent = `${fmt(list.length)} de ${fmt(ALL.length)} aplicações`;
+  if (rc) {
+    const filtro = state.lang ? ` em ${state.lang}` : "";
+    rc.textContent = list.length === ALL.length
+      ? `${fmt(ALL.length)} aplicações no catálogo${filtro}`
+      : `${fmt(list.length)} de ${fmt(ALL.length)} aplicações${filtro}`;
+  }
 }
 
 async function setupHome() {

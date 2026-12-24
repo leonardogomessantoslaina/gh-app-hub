@@ -96,8 +96,8 @@
         <span title="estrelas">★ ${fmt(x.stars)}</span>
         <span title="forks">⑂ ${fmt(x.forks)}</span>
         <span class="spacer"></span>
-        <button class="btn tiny ai-detail-btn" type="button" data-fn="${esc(x.full_name)}">Detalhes</button>
-        <a class="btn tiny" href="${esc(x.html_url)}" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="btn tiny ai-detail-btn" type="button" data-fn="${esc(x.full_name)}">Ver detalhes</button>
+        <a class="btn tiny" href="${esc(x.html_url)}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
       </div></article>`;
   }
 
@@ -110,7 +110,7 @@
       if (x.group === state.group) counts[x.category] = (counts[x.category] || 0) + 1;
     });
     const allActive = !state.cat ? "active" : "";
-    const parts = [`<button type="button" class="ai-chip ${allActive}" data-cat="">Todos <span class="n">${counts_total(state.group)}</span></button>`];
+    const parts = [`<button type="button" class="ai-chip ${allActive}" data-cat="">Todos os tipos <span class="n">${counts_total(state.group)}</span></button>`];
     cats.forEach((c) => {
       const act = state.cat === c.key ? "active" : "";
       const col = CAT_COLORS[c.key] || "#2f81f7";
@@ -122,8 +122,8 @@
       info.textContent = state.cat && D.categories[state.cat]
         ? D.categories[state.cat].desc
         : (state.group === "llm"
-            ? "Modelos de linguagem: entendem e geram texto (incluindo código e visão+texto)."
-            : "Outras frentes de IA: visão, imagem, áudio/voz, vídeo, embeddings e aprendizado por reforço.");
+            ? "LLMs são modelos de linguagem: recebem um texto (ou imagem) e devolvem texto — cobrindo chat, raciocínio, programação e visão."
+            : "Os demais modelos de IA recebem e devolvem outros tipos de dado: imagem, áudio, vídeo, vetores ou recompensas.");
     }
   }
 
@@ -136,10 +136,12 @@
     const bLlm = $("#tab-llm"), bMod = $("#tab-model");
     if (bLlm) {
       bLlm.classList.toggle("active", state.group === "llm");
+      bLlm.setAttribute("aria-selected", state.group === "llm" ? "true" : "false");
       bLlm.innerHTML = `LLMs <span class="n">${fmt(gc.llm)}</span>`;
     }
     if (bMod) {
       bMod.classList.toggle("active", state.group === "model");
+      bMod.setAttribute("aria-selected", state.group === "model" ? "true" : "false");
       bMod.innerHTML = `Modelos de IA <span class="n">${fmt(gc.model)}</span>`;
     }
   }
@@ -153,16 +155,18 @@
     const shown = list.slice(0, state.limit);
     grid.innerHTML = shown.length
       ? shown.map(cardHTML).join("")
-      : `<p class="empty">Nenhum modelo encontrado para esse filtro.</p>`;
+      : `<p class="empty">Nenhum modelo corresponde a esse filtro. Tente outro termo de busca ou volte para "Todos os tipos".</p>`;
     const rc = $("#ai-count");
     if (rc) {
-      const groupLabel = state.group === "llm" ? "LLMs" : "Modelos de IA";
-      rc.textContent = `${fmt(list.length)} ${groupLabel.toLowerCase() === "llms" ? "LLMs" : "modelos"} encontrados (${fmt(shown.length)} exibidos)`;
+      const groupLabel = state.group === "llm" ? "LLMs" : "modelos de IA";
+      const plural = state.group === "llm" ? "LLMs" : "modelos";
+      rc.textContent = `${fmt(list.length)} ${plural} encontrado${list.length === 1 ? "" : "s"} — exibindo ${fmt(shown.length)}${list.length > shown.length ? ` de ${fmt(list.length)}` : ""}`;
+      void groupLabel;
     }
     const more = $("#btn-more");
     if (more) {
       more.hidden = list.length <= state.limit;
-      more.textContent = `Mostrar mais (${fmt(list.length - state.limit)} restantes)`;
+      more.textContent = `Mostrar mais ${fmt(list.length - state.limit)} ${state.group === "llm" ? "LLMs" : "modelos"}`;
     }
     // URL compartilhável (sem recarregar)
     const qs = new URLSearchParams();
@@ -225,8 +229,8 @@
       <div class="tags" style="margin:12px 0 18px">
         ${(x.topics || []).map((t) => `<span class="tag">#${esc(t)}</span>`).join("")}
       </div>
-      <div class="muted" style="margin-bottom:16px">Último push: ${esc(shortDate(x.pushed_at))} · Criado em: ${esc(shortDate(x.created_at))}</div>
-      <a class="btn primary" href="${esc(x.html_url)}" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+      <div class="muted" style="margin-bottom:16px">Último commit: ${esc(shortDate(x.pushed_at))} · Criado em: ${esc(shortDate(x.created_at))}</div>
+      <a class="btn primary" href="${esc(x.html_url)}" target="_blank" rel="noopener">Abrir repositório no GitHub ↗</a>
     `;
     modal.hidden = false;
     requestAnimationFrame(() => drawSparkline($("#ai-spark"), x.history));

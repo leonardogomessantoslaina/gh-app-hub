@@ -91,19 +91,19 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
   <a class="brand" href="{root}index.html"><span class="logo">◈</span> GitHub App Hub</a>
   <nav>
     <a href="{root}index.html" class="{'active' if page == 'catalog' else ''}">Catálogo</a>
-    <a href="{root}ia/index.html" class="{'active' if page == 'ai' else ''}">IA</a>
+    <a href="{root}ia/index.html" class="{'active' if page == 'ai' else ''}">Compilado de IA</a>
   </nav>
   <div class="topbar-right">
-    <span class="pill">● estático</span>
-    <a class="btn" href="{root}downloads/app-hub.apk" download>⬇ APK Android</a>
-    <button id="btn-install" class="btn" hidden>Instalar app</button>
+    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
+    <a class="btn" href="{root}downloads/app-hub.apk" download title="Baixar o aplicativo Android">⬇ Baixar APK</a>
+    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
   </div>
 </header>
 <main>
 {body}
 </main>
 <footer>
-  <span>Alimentado pela API pública do GitHub · catálogo estático</span>
+  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
   <span id="gen-at"></span>
 </footer>
 <script>window.__ROOT__ = "{root}";window.LANG_COLORS = {json.dumps(LANG_COLORS, ensure_ascii=False)};</script>
@@ -140,7 +140,7 @@ def _card(a):
       <span title="forks">⑂ {fmt(a.get("forks"))}</span>
       {lic}
       <span class="spacer"></span>
-      <a class="btn tiny" href="{esc(a.get('html_url') or '#')}" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn tiny" href="{esc(a.get('html_url') or '#')}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article>"""
 
 
@@ -155,28 +155,40 @@ def build_index(out, stats, apps):
     body = f"""
 <section class="hero">
   <div>
-    <h1>Um catálogo vivo de aplicações no GitHub</h1>
-    <p>O hub varre tópicos, organizações e buscas do GitHub em ciclos automáticos e acompanha a evolução em estrelas, forks e atividade.</p>
+    <h1>Catálogo de aplicações open source no GitHub</h1>
+    <p>Um índice atualizado sozinho, com {fmt(stats.get("apps"))} projetos coletados direto da API do GitHub.
+       Filtre por linguagem, ordene por popularidade e abra o código-fonte de cada um.</p>
   </div>
   <div class="stats">
-    <div class="stat"><b id="st-apps">{fmt(stats.get("apps"))}</b><span>aplicações</span></div>
-    <div class="stat"><b id="st-stars">{fmt(stats.get("stars"))}</b><span>estrelas totais</span></div>
-    <div class="stat"><b>{fmt(stats.get("new_7d"))}</b><span>novas em 7 dias</span></div>
-    <div class="stat"><b>{len(stats.get("langs", []))}</b><span>linguagens</span></div>
+    <div class="stat"><b id="st-apps">{fmt(stats.get("apps"))}</b><span>aplicações catalogadas</span></div>
+    <div class="stat"><b id="st-stars">{fmt(stats.get("stars"))}</b><span>estrelas somadas</span></div>
+    <div class="stat"><b>{fmt(stats.get("new_7d"))}</b><span>novas nos últimos 7 dias</span></div>
+    <div class="stat"><b>{len(stats.get("langs", []))}</b><span>linguagens mapeadas</span></div>
   </div>
 </section>
 
 <section class="toolbar">
-  <input id="q" placeholder="Buscar por nome, descrição ou tópico…">
-  <div class="seg" id="sort-seg">
-    <button data-sort="stars" class="active">Mais estrelas</button>
-    <button data-sort="updated">Atualizadas</button>
-    <button data-sort="new">Novas</button>
-    <button data-sort="name">A–Z</button>
+  <div class="field">
+    <label for="q">Buscar no catálogo</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Nome, descrição, tópico ou dono do repositório…"
+           aria-label="Buscar no catálogo">
+  </div>
+  <div class="field">
+    <span class="field-label">Ordenar por</span>
+    <div class="seg" id="sort-seg" role="group" aria-label="Ordenar por">
+      <button type="button" data-sort="stars" class="active">Mais estrelas</button>
+      <button type="button" data-sort="updated">Atualizadas recentemente</button>
+      <button type="button" data-sort="new">Adicionadas recentemente</button>
+      <button type="button" data-sort="name">Nome (A–Z)</button>
+    </div>
   </div>
 </section>
-<section class="tags" id="lang-filter" style="margin-bottom:14px">{langs}</section>
-<p class="muted" id="result-count"></p>
+<section class="field-block">
+  <span class="field-label">Filtrar por linguagem</span>
+  <div class="tags" id="lang-filter" style="margin-bottom:14px">{langs}</div>
+</section>
+<p class="muted" id="result-count" role="status" aria-live="polite"></p>
 <section id="grid" class="grid"><!--PRERENDER_GRID--></section>
 """
     html = _base_html("./", "GitHub App Hub — catálogo de aplicações", body)
@@ -227,7 +239,7 @@ def build_detail(out, a):
       </div>
     </div>
     <div class="detail-actions">
-      <a class="btn primary" href="{esc(a.get('html_url') or '#')}" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+      <a class="btn primary" href="{esc(a.get('html_url') or '#')}" target="_blank" rel="noopener">Abrir repositório no GitHub ↗</a>
     </div>
   </div>
 
@@ -236,10 +248,10 @@ def build_detail(out, a):
   <div class="metrics">
     <div class="metric"><b>★ {fmt(a.get("stars"))}</b><span>estrelas</span></div>
     <div class="metric"><b>⑂ {fmt(a.get("forks"))}</b><span>forks</span></div>
-    <div class="metric"><b>{esc(a.get("language") or "—")}</b><span>linguagem</span></div>
+    <div class="metric"><b>{esc(a.get("language") or "—")}</b><span>linguagem principal</span></div>
     <div class="metric"><b>{esc(a.get("license") or "—")}</b><span>licença</span></div>
-    <div class="metric"><b>{esc((a.get("last_pushed") or "")[:10] or "—")}</b><span>último push</span></div>
-    <div class="metric"><b>{esc((a.get("first_seen") or "")[:10])}</b><span>no hub desde</span></div>
+    <div class="metric"><b>{esc((a.get("last_pushed") or "")[:10] or "—")}</b><span>último commit</span></div>
+    <div class="metric"><b>{esc((a.get("first_seen") or "")[:10])}</b><span>no catálogo desde</span></div>
   </div>
 
   {f'<div class="tags">{topics}</div>' if topics else ""}
@@ -265,7 +277,7 @@ def build_assets(out):
     # static manifest: relative paths so it works under /<repo>/ on GitHub Pages
     manifest = {
         "name": "GitHub App Hub", "short_name": "App Hub",
-        "description": "Catálogo vivo de aplicações do GitHub, atualizado automaticamente.",
+        "description": "Catálogo de aplicações open source do GitHub, atualizado automaticamente.",
         "start_url": "./index.html", "scope": "./", "display": "standalone",
         "background_color": "#0a0f1c", "theme_color": "#0a0f1c", "lang": "pt-BR",
         "icons": [
@@ -280,7 +292,7 @@ def build_assets(out):
     # service worker with relative cache paths (works in a sub-path)
     with open(os.path.join(out, "sw.js"), "w", encoding="utf-8") as f:
         f.write('''/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v3";
+const CACHE = "gh-hub-static-v4";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -359,9 +371,10 @@ def build_ai(out):
     body = f"""
 <section class="hero">
   <div>
-    <h1>Compilado de IA</h1>
-    <p>Modelos, LLMs e frentes de inteligência artificial catalogados direto do GitHub,
-       divididos por grupo e por tipo. Atualizado automaticamente a cada ciclo do coletor.</p>
+    <h1>Compilado de IA: LLMs e modelos de inteligência artificial</h1>
+    <p>Modelos e ferramentas de IA coletados direto do GitHub, separados em dois grupos
+       — LLMs e demais modelos de IA — e filtrados por tipo de tarefa. O acervo é
+       reindexado a cada ciclo de coleta.</p>
   </div>
   <div class="stats">
     <div class="stat"><b>{llm_n}</b><span>LLMs catalogados</span></div>
@@ -370,24 +383,35 @@ def build_ai(out):
   </div>
 </section>
 
-<div class="ai-tabs">
-  <button type="button" id="tab-llm" class="ai-tab active"></button>
-  <button type="button" id="tab-model" class="ai-tab"></button>
+<div class="ai-tabs" role="tablist" aria-label="Grupos de modelos de IA">
+  <button type="button" id="tab-llm" class="ai-tab active" role="tab" aria-selected="true"></button>
+  <button type="button" id="tab-model" class="ai-tab" role="tab" aria-selected="false"></button>
 </div>
 
-<div class="ai-cats" id="ai-cats"></div>
-<p class="muted" id="ai-cat-desc" style="margin:8px 0 16px"></p>
+<div class="field-block">
+  <span class="field-label">Filtrar por tipo de modelo</span>
+  <div class="ai-cats" id="ai-cats" role="group" aria-label="Filtrar por tipo de modelo"></div>
+  <p class="muted" id="ai-cat-desc" style="margin:8px 0 16px"></p>
+</div>
 
 <section class="toolbar">
-  <input id="ai-q" placeholder="Buscar modelo por nome, descrição ou tópico…">
-  <div class="seg" id="ai-sort">
-    <button type="button" data-sort="stars" class="active">Mais estrelas</button>
-    <button type="button" data-sort="updated">Atualizados</button>
-    <button type="button" data-sort="new">Recentes</button>
-    <button type="button" data-sort="name">A–Z</button>
+  <div class="field">
+    <label for="ai-q">Buscar no compilado</label>
+    <input id="ai-q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Nome do modelo, descrição, tópico ou organização…"
+           aria-label="Buscar no compilado de IA">
+  </div>
+  <div class="field">
+    <span class="field-label">Ordenar por</span>
+    <div class="seg" id="ai-sort" role="group" aria-label="Ordenar por">
+      <button type="button" data-sort="stars" class="active">Mais estrelas</button>
+      <button type="button" data-sort="updated">Atualizados recentemente</button>
+      <button type="button" data-sort="new">Adicionados recentemente</button>
+      <button type="button" data-sort="name">Nome (A–Z)</button>
+    </div>
   </div>
 </section>
-<p class="muted" id="ai-count"></p>
+<p class="muted" id="ai-count" role="status" aria-live="polite"></p>
 <section class="grid" id="ai-grid"><!--PRERENDER_AI--></section>
 <div style="text-align:center;margin-bottom:30px">
   <button type="button" class="btn" id="btn-more" hidden></button>
@@ -518,10 +542,10 @@ function card(a){var l=a.language?'<span class="tag lang" style="--c:'+((window.
 var li=a.license?'<span class="muted">'+e(a.license)+'</span>':"";
 var t=(a.topics||[]).slice(0,3).map(function(x){return '<span class="tag">#'+e(x)+'</span>';}).join("");
 var d=(a.description||"");var dd=e(d.slice(0,160))+(d.length>160?"…":"");
-return '<article class="card"><a class="card-top" href="'+ROOT+'app/'+e(a.full_name)+'/index.html">'+(a.owner_avatar?'<img src="'+e(a.owner_avatar)+'" alt="" loading="lazy">':"")+'<div><h3>'+e(a.name)+'</h3><div class="muted">'+e(a.owner)+'/'+e(a.name)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags">'+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(a.stars)+'</span><span title="forks">⑂ '+f(a.forks)+'</span>'+li+'<span class="spacer"></span><a class="btn tiny" href="'+e(a.html_url)+'" target="_blank" rel="noopener">GitHub ↗</a></div></article>';}
+return '<article class="card"><a class="card-top" href="'+ROOT+'app/'+e(a.full_name)+'/index.html">'+(a.owner_avatar?'<img src="'+e(a.owner_avatar)+'" alt="" loading="lazy">':"")+'<div><h3>'+e(a.name)+'</h3><div class="muted">'+e(a.owner)+'/'+e(a.name)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags">'+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(a.stars)+'</span><span title="forks">⑂ '+f(a.forks)+'</span>'+li+'<span class="spacer"></span><a class="btn tiny" href="'+e(a.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
 var s=(A.slice().sort(function(x,y){return (y.stars||0)-(x.stars||0);}));var g=document.getElementById("grid");
 if(g){g.innerHTML=s.map(card).join("");}
-var rc=document.getElementById("result-count");if(rc)rc.textContent=f(s.length)+" de "+f(s.length)+" aplicações";
+var rc=document.getElementById("result-count");if(rc)rc.textContent=f(s.length)+" aplicações no catálogo";
 })();"""
 
 _RENDER_MODEL_JS = r"""
@@ -533,9 +557,9 @@ function card(x){var l=x.language?'<span class="tag lang" style="--c:'+((window.
 var lab=(D.categories[x.category]||{}).label||x.category;var col=CC[x.category]||"#2f81f7";
 var t=(x.topics||[]).slice(0,3).map(function(z){return '<span class="tag">#'+e(z)+'</span>';}).join("");
 var d=(x.description||"");var dd=e(d.slice(0,170))+(d.length>170?"…":"");
-return '<article class="card" data-fn="'+e(x.full_name)+'"><a class="card-top" href="'+e(x.html_url)+'" target="_blank" rel="noopener">'+(x.owner_avatar?'<img src="'+e(x.owner_avatar)+'" alt="" loading="lazy">':"")+'<div><h3>'+e(x.name)+'</h3><div class="muted">'+e(x.owner)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags"><span class="tag" style="color:'+col+';border-color:'+col+'">'+e(lab)+'</span>'+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(x.stars)+'</span><span title="forks">⑂ '+f(x.forks)+'</span><span class="spacer"></span><button class="btn tiny ai-detail-btn" type="button" data-fn="'+e(x.full_name)+'">Detalhes</button><a class="btn tiny" href="'+e(x.html_url)+'" target="_blank" rel="noopener">GitHub ↗</a></div></article>';}
+return '<article class="card" data-fn="'+e(x.full_name)+'"><a class="card-top" href="'+e(x.html_url)+'" target="_blank" rel="noopener">'+(x.owner_avatar?'<img src="'+e(x.owner_avatar)+'" alt="" loading="lazy">':"")+'<div><h3>'+e(x.name)+'</h3><div class="muted">'+e(x.owner)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags"><span class="tag" style="color:'+col+';border-color:'+col+'">'+e(lab)+'</span>'+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(x.stars)+'</span><span title="forks">⑂ '+f(x.forks)+'</span><span class="spacer"></span><button class="btn tiny ai-detail-btn" type="button" data-fn="'+e(x.full_name)+'">Ver detalhes</button><a class="btn tiny" href="'+e(x.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
 var g=document.getElementById("ai-grid");if(g)g.innerHTML=items.map(card).join("");
-var c=document.getElementById("ai-count");if(c)c.textContent=f(items.length)+" de "+f(items.length)+" modelos";
+var c=document.getElementById("ai-count");if(c)c.textContent=f(items.length)+" LLMs encontrados";
 }catch(__e){console.error(__e);}})();"""
 
 
@@ -610,8 +634,8 @@ def _ai_card(x, cats):
             f'{esc(lab)}</span>{lang}{topics}</div>'
             f'<div class="card-foot"><span title="estrelas">★ {fmt(x.get("stars"))}</span>'
             f'<span title="forks">⑂ {fmt(x.get("forks"))}</span><span class="spacer"></span>'
-            f'<button class="btn tiny ai-detail-btn" type="button" data-fn="{esc(x.get("full_name"))}">Detalhes</button>'
-            f'<a class="btn tiny" href="{esc(x.get("html_url"))}" target="_blank" rel="noopener">GitHub ↗</a>'
+            f'<button class="btn tiny ai-detail-btn" type="button" data-fn="{esc(x.get("full_name"))}">Ver detalhes</button>'
+            f'<a class="btn tiny" href="{esc(x.get("html_url"))}" target="_blank" rel="noopener">Ver no GitHub ↗</a>'
             f'</div></article>')
 
 

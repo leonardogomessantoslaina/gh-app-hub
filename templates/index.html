@@ -25,7 +25,7 @@
       <option value="org">Organização</option>
       <option value="user">Usuário</option>
     </select>
-    <input id="watch-value" placeholder="ex.: ai-agent, microsoft, stars:>1000 language:go">
+    <input id="watch-value" placeholder="Ex.: ai-agent, microsoft, stars:>1000 language:go">
     <button class="btn primary" type="submit">Adicionar fonte</button>
   </form>
   <ul id="watch-list" class="chips">
@@ -44,12 +44,17 @@
 </section>
 
 <section class="toolbar">
-  <input id="q" placeholder="Buscar por nome, descrição ou tópico…" value="{{ request.args.get('q','') }}">
+  <div class="field">
+    <label for="q">Buscar no catálogo</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Nome, descrição, tópico ou dono do repositório…"
+           value="{{ request.args.get('q','') }}">
+  </div>
   <div class="seg" id="sort-seg">
-    <button data-sort="stars" class="active">Mais estrelas</button>
-    <button data-sort="updated">Atualizadas</button>
-    <button data-sort="new">Novas</button>
-    <button data-sort="name">A–Z</button>
+    <button type="button" data-sort="stars" class="active">Mais estrelas</button>
+    <button type="button" data-sort="updated">Atualizadas recentemente</button>
+    <button type="button" data-sort="new">Adicionadas recentemente</button>
+    <button type="button" data-sort="name">Nome (A–Z)</button>
   </div>
 </section>
 
@@ -73,7 +78,7 @@
       <span title="forks">⑂ {{ a.forks }}</span>
       {% if a.license %}<span class="muted">{{ a.license }}</span>{% endif %}
       <span class="spacer"></span>
-      <a class="btn tiny" href="{{ a.html_url }}" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn tiny" href="{{ a.html_url }}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div>
   </article>
   {% else %}
