@@ -1,7 +1,7 @@
 /* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v2";
-const SHELL = ["./index.html", "./style.css", "./static_site.js", "./manifest.json",
-               "./icon-192.png", "./icon-512.png", "./data/apps.json"];
+const CACHE = "gh-hub-static-v3";
+const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
+               "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
 });
@@ -21,6 +21,10 @@ self.addEventListener("fetch", (e) => {
         caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
       }
       return res;
-    }).catch(() => caches.match(req).then((m) => m || caches.match("./index.html")))
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then((m) => {
+      if (m) return m;
+      if (req.mode === "navigate") return caches.match("./index.html");
+      return new Response("", { status: 504, statusText: "offline" });
+    }))
   );
 });
