@@ -1,0 +1,46 @@
+# Build the Android APK (WebView wrapper of the catalogue) and attach it to a release.
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Build release APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-hub-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+
+      - name: Publish APK to docs/downloads
+        run: |
+          mkdir -p docs/downloads
+          cp android/app/build/outputs/apk/release/app-release.apk docs/downloads/app-hub.apk
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/downloads/app-hub.apk
+          git diff --staged --quiet || git commit -m "chore: actualizar APK Android"
+          git push || echo "nada a publicar"

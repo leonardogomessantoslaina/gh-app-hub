@@ -77,6 +77,7 @@ def _base_html(root, title, body, extra_head="", extra_script=""):
   </nav>
   <div class="topbar-right">
     <span class="pill">● estático</span>
+    <a class="btn" href="{root}downloads/app-hub.apk" download>⬇ APK Android</a>
     <button id="btn-install" class="btn" hidden>Instalar app</button>
   </div>
 </header>
@@ -87,7 +88,7 @@ def _base_html(root, title, body, extra_head="", extra_script=""):
   <span>Alimentado pela API pública do GitHub · catálogo estático</span>
   <span id="gen-at"></span>
 </footer>
-<script>window.__ROOT__ = "{root}";</script>
+<script>window.__ROOT__ = "{root}";window.LANG_COLORS = {json.dumps(LANG_COLORS, ensure_ascii=False)};</script>
 <script src="{root}static_site.js"></script>
 {extra_script}
 </body>
@@ -98,6 +99,8 @@ def _base_html(root, title, body, extra_head="", extra_script=""):
 def _card(a):
     lang = (f'<span class="tag lang" style="--c:{LANG_COLORS.get(a.get("language"), "#888")}">'
             f'{esc(a.get("language"))}</span>') if a.get("language") else ""
+    # the card is re-rendered by the client: carry the language colour with it
+    lang = lang.replace('style="--c:', 'style="--c:')
     topics = "".join(f'<span class="tag">#{esc(t)}</span>' for t in (a.get("topics") or [])[:3])
     lic = f'<span class="muted">{esc(a.get("license"))}</span>' if a.get("license") else ""
     desc = a.get("description") or ""
@@ -287,8 +290,13 @@ self.addEventListener("fetch", (e) => {
 def build(out):
     db.init()
     out = os.path.abspath(out)
+    keep_apk = os.path.join(out, "downloads", "app-hub.apk")
     if os.path.isdir(out):
         shutil.rmtree(out)
+    os.makedirs(os.path.dirname(keep_apk), exist_ok=True)
+    src_apk = os.path.join(BASE, "android", "app", "build", "outputs", "apk", "release", "app-release.apk")
+    if os.path.isfile(src_apk):
+        shutil.copyfile(src_apk, keep_apk)
     os.makedirs(os.path.join(out, "data", "apps"), exist_ok=True)
 
     stats = db.stats()
