@@ -23,6 +23,7 @@ import android.webkit.WebViewClient;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
@@ -81,6 +82,12 @@ public class MainActivity extends AppCompatActivity {
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 String host = uri.getHost() == null ? "" : uri.getHost();
+                String path = uri.getPath() == null ? "" : uri.getPath();
+                // o próprio APK: baixa e deixa o Android abrir o instalador
+                if (path.endsWith(".apk")) {
+                    downloadApk(uri.toString());
+                    return true;
+                }
                 // keep the hub (and its subpaths) inside the app; everything else -> browser
                 if (host.endsWith("github.io") || host.endsWith("leonardogomessantoslaina.github.io")
                         || host.endsWith("trycloudflare.com")) {
@@ -128,8 +135,11 @@ public class MainActivity extends AppCompatActivity {
                     DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
                     req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
                     req.setMimeType(mimetype);
+                    req.setTitle("App Hub");
+                    req.setDescription("Baixando o aplicativo App Hub…");
                     DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
                     dm.enqueue(req);
+                    toast("APK baixado — abra a notificação para instalar");
                 } catch (Exception e) {
                     startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
                 }
@@ -139,6 +149,30 @@ public class MainActivity extends AppCompatActivity {
         refresh.setOnRefreshListener(() -> web.reload());
 
         web.loadUrl(HOME_URL);
+    }
+
+    /** Baixa um .apk e abre o instalador do sistema assim que o download terminar. */
+    private void downloadApk(String url) {
+        try {
+            DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
+            req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+            req.setMimeType("application/vnd.android.package-archive");
+            req.setTitle("App Hub");
+            req.setDescription("Baixando o aplicativo App Hub…");
+            DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+            dm.enqueue(req);
+            toast("Download do App Hub iniciado — instale na notificação");
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            } catch (Exception ignored) { }
+        }
+    }
+
+    private void toast(String msg) {
+        try {
+            Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+        } catch (Exception ignored) { }
     }
 
     private boolean isOnline() {

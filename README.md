@@ -15,8 +15,22 @@ repositório encontrado e acompanha a evolução em estrelas, forks e linguagens
 
 O site estático é o que vai para o **GitHub Pages**: o repositório hospeda o
 catálogo em `https://<usuário>.github.io/<repo>/`, com HTTPS, sem servidor e
-instalável como app (PWA). O workflow `.github/workflows/pages.yml` re-executa
-o coletor e republica o site a cada 2 horas.
+instalável como app (PWA).
+
+### Atualização automática
+
+O workflow `.github/workflows/pages.yml` roda **a cada 30 minutos** e refaz
+tudo sozinho:
+
+1. restaura o banco SQLite do cache (o acervo cresce entre execuções);
+2. coleta de novo na API do GitHub (catálogo + compilado de IA);
+3. reconstrói o site estático em `docs/`;
+4. compila o APK Android e publica em `docs/downloads/app-hub.apk`;
+5. commita e republica no GitHub Pages.
+
+Um clique em qualquer aplicativo do catálogo abre o **APK do App Hub** — o
+catálogo dentro de um app Android, com busca offline e atualização automática.
+O botão **Ver detalhes** continua levando à página do app no site.
 
 ## Compilado de IA (LLMs × Modelos de IA)
 
@@ -84,7 +98,21 @@ docs/app/<owner>/<repo>/index.html página de detalhe de cada aplicação
 docs/data/apps.json                catálogo completo (consumido pelo front)
 docs/data/apps/<owner>/<repo>.json detalhe por aplicação (snapshots, linguagens)
 docs/data/stats.json               totais e data de geração
+docs/downloads/app-hub.apk         aplicativo Android (compilado no CI)
 ```
+
+### Publicar sem perder apps
+
+O banco SQLite local pode estar defasado em relação ao que o CI já publicou.
+Para reescrever o site publicado sem apagar nenhum aplicativo, use:
+
+```bash
+python3 publish_static.py           # reconstrói docs/ a partir de docs/data/
+```
+
+O script usa `docs/data/apps.json` e `docs/data/apps/<owner>/<repo>.json` como
+fonte — que são os dados reais do site — e reescreve apenas as páginas
+derivadas (index, `/ia`, detalhes, assets e `sw.js`).
 
 ## API (backend vivo)
 
@@ -121,6 +149,7 @@ ingest.py      Ingestor: busca, orçamento, rotação, snapshots
 github_api.py  cliente HTTP da API do GitHub (rate limit, normalização)
 db.py          SQLite: apps, languages, snapshots, watch, events, settings
 build_static.py  exporta o catálogo para um site estático em docs/
+publish_static.py  reconstrói docs/ a partir dos dados já publicados
 static_site.js   front-end do site estático (busca, ordenação, gráfico, PWA)
 templates/     base, index, app, missing
 static/        style.css, app.js, manifest.json, sw.js, ícones

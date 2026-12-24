@@ -1,5 +1,5 @@
 /* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v4";
+const CACHE = "gh-hub-static-v5";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -13,9 +13,10 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  // rede primeiro, sem cache HTTP, para uma visita nunca ver catálogo velho
+  const fresh = req.mode === "navigate" || url.pathname.endsWith(".json") || url.pathname.endsWith(".html");
   e.respondWith(
-    fetch(req).then((res) => {
-      // never cache error responses (a cached 404 sticks forever)
+    fetch(req, fresh ? { cache: "no-store" } : undefined).then((res) => {
       if (res && res.ok) {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});

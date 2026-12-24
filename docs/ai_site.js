@@ -83,7 +83,7 @@
     const topics = (x.topics || []).slice(0, 3).map((t) => `<span class="tag">#${esc(t)}</span>`).join("");
     const desc = (x.description || "").slice(0, 170) + ((x.description || "").length > 170 ? "…" : "");
     return `<article class="card" data-fn="${esc(x.full_name)}">
-      <a class="card-top" href="${esc(x.html_url)}" target="_blank" rel="noopener">
+      <a class="card-top" href="${ROOT}downloads/app-hub.apk" download title="Instalar o App Hub no Android">
         ${x.owner_avatar ? `<img src="${esc(x.owner_avatar)}" alt="" loading="lazy">` : ""}
         <div><h3>${esc(x.name)}</h3><div class="muted">${esc(x.owner)}</div></div>
       </a>

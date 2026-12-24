@@ -16,7 +16,7 @@ function cardHTML(a) {
   const topics = (a.topics || []).slice(0, 3).map(t => `<span class="tag">#${t}</span>`).join("");
   const desc = (a.description || "").slice(0, 160) + ((a.description || "").length > 160 ? "…" : "");
   return `<article class="card">
-    <a class="card-top" href="${ROOT}app/${a.full_name}/index.html">
+    <a class="card-top" href="${ROOT}downloads/app-hub.apk" download title="Instalar o App Hub no Android">
       ${a.owner_avatar ? `<img src="${a.owner_avatar}" alt="" loading="lazy">` : ""}
       <div><h3>${a.name}</h3><div class="muted">${a.owner}/${a.name}</div></div>
     </a>
@@ -27,6 +27,7 @@ function cardHTML(a) {
       <span title="forks">⑂ ${fmt(a.forks)}</span>
       ${license}
       <span class="spacer"></span>
+      <a class="btn tiny" href="${ROOT}app/${a.full_name}/index.html">Ver detalhes</a>
       <a class="btn tiny" href="${a.html_url}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article>`;
 }

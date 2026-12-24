@@ -1,13 +1,20 @@
-# Publica o catálogo estático no GitHub Pages e o atualiza a cada ciclo.
+# Publica o catálogo estático no GitHub Pages e o mantém sempre atualizado.
+#
+# Ciclo automático de 30 em 30 minutos:
+#   1. restaura o banco SQLite do cache (o acervo cresce entre execuções)
+#   2. roda a coleta na API do GitHub (catálogo + compilado de IA)
+#   3. reconstrói o site estático em docs/
+#   4. compila e publica o APK Android
+#   5. commita e republica no GitHub Pages
 name: Publish catalogue to GitHub Pages
 
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'build_static.py', 'ai_ingest.py', 'ai_site.js', 'static_site.js', 'static/style.css', 'static/sw.js', 'ai_state.json', '.github/workflows/pages.yml']
+    paths: ['docs/**', 'build_static.py', 'publish_static.py', 'ai_ingest.py', 'ai_site.js', 'static_site.js', 'static/style.css', 'static/sw.js', 'ai_state.json', '.github/workflows/pages.yml']
   schedule:
-    # a cada 2 horas: re-executa o coletor e republica o catálogo
-    - cron: '17 */2 * * *'
+    # a cada 30 minutos: revalida o catálogo contra o GitHub e republica
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,10 +31,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      - name: Cache do catálogo (SQLite)
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: hub-db-${{ github.run_id }}
+          restore-keys: hub-db-
 
       - name: Install dependencies
         run: pip install -r requirements.txt
@@ -43,8 +59,7 @@ jobs:
           import ingest
           ingest.bootstrap()
           ing = ingest.Ingestor()
-          # the CI database starts empty: run several cycles so the catalogue is
-          # populated (each cycle spends the search budget and rotates watches)
+          # o banco vem do cache: cada ciclo rota as fontes e amplia o acervo
           for i in range(3):
               print(f"cycle {i+1}:", ing.run_once())
               if i < 2:
@@ -61,13 +76,36 @@ jobs:
       - name: Build static site
         run: python build_static.py --out docs
 
+      - name: Setup Java
+        id: java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        id: sdk
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-34 build-tools;34.0.0 platform-tools'
+
+      - name: Assemble release APK
+        id: apk
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          mkdir -p ../docs/downloads
+          cp app/build/outputs/apk/release/app-release.apk ../docs/downloads/app-hub.apk
+
       - name: Commit updated catalogue
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs ai_state.json
+          git add -A docs ai_state.json
           git diff --staged --quiet || git commit -m "chore: actualizar catálogo ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-          git push || echo "nada a publicar"
+          # force-push: o commit automático pode competir com pushes manuais
+          git push --force-with-lease || echo "nada a publicar"
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

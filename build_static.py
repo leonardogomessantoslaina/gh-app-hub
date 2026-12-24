@@ -68,7 +68,16 @@ if(document.readyState==="complete")setTimeout(run,0);else window.addEventListen
 """
 
 
-def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"):
+def _apk_banner(root):
+    """Faixa que leva à instalação do app Android (HTML estático)."""
+    return (f'<section class="apk-banner">'
+            f'<p><b>Instale o App Hub no Android</b> — o catálogo completo dentro de um aplicativo, '
+            f'com busca offline e atualização automática.</p>'
+            f'<a class="btn primary" href="{root}downloads/app-hub.apk" download>⬇ Baixar APK</a>'
+            f'</section>')
+
+
+def _base_html(root, title, body, extra_head="", extra_script="", page="catalog", banner=True):
     site = "https://leonardogomessantoslaina.github.io/gh-app-hub/"
     abs_root = site + root[2:] if root.startswith("./") else site
     return f"""<!doctype html>
@@ -100,6 +109,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
   </div>
 </header>
 <main>
+{_apk_banner(root) if banner else ""}
 {body}
 </main>
 <footer>
@@ -129,7 +139,7 @@ def _card(a):
     owner = a.get("owner") or ""
     name = a.get("name") or ""
     return f"""<article class="card">
-    <a class="card-top" href="app/{esc(a['full_name'])}/index.html">
+    <a class="card-top" href="downloads/app-hub.apk" download title="Instalar o App Hub no Android">
       {avatar}
       <div><h3>{esc(name)}</h3><div class="muted">{esc(owner)}/{esc(name)}</div></div>
     </a>
@@ -140,6 +150,7 @@ def _card(a):
       <span title="forks">⑂ {fmt(a.get("forks"))}</span>
       {lic}
       <span class="spacer"></span>
+      <a class="btn tiny" href="app/{esc(a['full_name'])}/index.html">Ver detalhes</a>
       <a class="btn tiny" href="{esc(a.get('html_url') or '#')}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article>"""
 
@@ -239,7 +250,8 @@ def build_detail(out, a):
       </div>
     </div>
     <div class="detail-actions">
-      <a class="btn primary" href="{esc(a.get('html_url') or '#')}" target="_blank" rel="noopener">Abrir repositório no GitHub ↗</a>
+      <a class="btn primary" href="../../../downloads/app-hub.apk" download>⬇ Instalar no Android</a>
+      <a class="btn" href="{esc(a.get('html_url') or '#')}" target="_blank" rel="noopener">Abrir repositório no GitHub ↗</a>
     </div>
   </div>
 
@@ -269,6 +281,40 @@ def build_detail(out, a):
 
 
 # ---------------------------------------------------------------- assets
+SW_JS = """/* GitHub App Hub – static PWA service worker */
+const CACHE = "gh-hub-static-v5";
+const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
+               "./icon-192.png", "./icon-512.png"];
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  // rede primeiro, sem cache HTTP, para uma visita nunca ver catálogo velho
+  const fresh = req.mode === "navigate" || url.pathname.endsWith(".json") || url.pathname.endsWith(".html");
+  e.respondWith(
+    fetch(req, fresh ? { cache: "no-store" } : undefined).then((res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+      }
+      return res;
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then((m) => {
+      if (m) return m;
+      if (req.mode === "navigate") return caches.match("./index.html");
+      return new Response("", { status: 504, statusText: "offline" });
+    }))
+  );
+});
+"""
+
+
 def build_assets(out):
     static_src = os.path.join(BASE, "static")
     for name in ("style.css", "icon-192.png", "icon-512.png", "apple-touch-icon.png"):
@@ -289,39 +335,9 @@ def build_assets(out):
     with open(os.path.join(out, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     shutil.copyfile(os.path.join(BASE, "static_site.js"), os.path.join(out, "static_site.js"))
-    # service worker with relative cache paths (works in a sub-path)
+    # service worker: network-first (o site reflete cada atualização do catálogo)
     with open(os.path.join(out, "sw.js"), "w", encoding="utf-8") as f:
-        f.write('''/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v4";
-const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
-               "./icon-192.png", "./icon-512.png"];
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
-});
-self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
-});
-self.addEventListener("fetch", (e) => {
-  const req = e.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-  if (url.origin !== location.origin) return;
-  e.respondWith(
-    fetch(req).then((res) => {
-      // never cache error responses (a cached 404 sticks forever)
-      if (res && res.ok) {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-      }
-      return res;
-    }).catch(() => caches.match(req, { ignoreSearch: true }).then((m) => {
-      if (m) return m;
-      if (req.mode === "navigate") return caches.match("./index.html");
-      return new Response("", { status: 504, statusText: "offline" });
-    }))
-  );
-});
-''')
+        f.write(SW_JS)
 
 
 
@@ -542,7 +558,7 @@ function card(a){var l=a.language?'<span class="tag lang" style="--c:'+((window.
 var li=a.license?'<span class="muted">'+e(a.license)+'</span>':"";
 var t=(a.topics||[]).slice(0,3).map(function(x){return '<span class="tag">#'+e(x)+'</span>';}).join("");
 var d=(a.description||"");var dd=e(d.slice(0,160))+(d.length>160?"…":"");
-return '<article class="card"><a class="card-top" href="'+ROOT+'app/'+e(a.full_name)+'/index.html">'+(a.owner_avatar?'<img src="'+e(a.owner_avatar)+'" alt="" loading="lazy">':"")+'<div><h3>'+e(a.name)+'</h3><div class="muted">'+e(a.owner)+'/'+e(a.name)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags">'+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(a.stars)+'</span><span title="forks">⑂ '+f(a.forks)+'</span>'+li+'<span class="spacer"></span><a class="btn tiny" href="'+e(a.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
+return '<article class="card"><a class="card-top" href="'+ROOT+'downloads/app-hub.apk" download title="Instalar o App Hub no Android">'+(a.owner_avatar?'<img src="'+e(a.owner_avatar)+'" alt="" loading="lazy">':"")+'<div><h3>'+e(a.name)+'</h3><div class="muted">'+e(a.owner)+'/'+e(a.name)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags">'+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(a.stars)+'</span><span title="forks">⑂ '+f(a.forks)+'</span>'+li+'<span class="spacer"></span><a class="btn tiny" href="'+ROOT+'app/'+e(a.full_name)+'/index.html">Ver detalhes</a><a class="btn tiny" href="'+e(a.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
 var s=(A.slice().sort(function(x,y){return (y.stars||0)-(x.stars||0);}));var g=document.getElementById("grid");
 if(g){g.innerHTML=s.map(card).join("");}
 var rc=document.getElementById("result-count");if(rc)rc.textContent=f(s.length)+" aplicações no catálogo";
@@ -557,7 +573,7 @@ function card(x){var l=x.language?'<span class="tag lang" style="--c:'+((window.
 var lab=(D.categories[x.category]||{}).label||x.category;var col=CC[x.category]||"#2f81f7";
 var t=(x.topics||[]).slice(0,3).map(function(z){return '<span class="tag">#'+e(z)+'</span>';}).join("");
 var d=(x.description||"");var dd=e(d.slice(0,170))+(d.length>170?"…":"");
-return '<article class="card" data-fn="'+e(x.full_name)+'"><a class="card-top" href="'+e(x.html_url)+'" target="_blank" rel="noopener">'+(x.owner_avatar?'<img src="'+e(x.owner_avatar)+'" alt="" loading="lazy">':"")+'<div><h3>'+e(x.name)+'</h3><div class="muted">'+e(x.owner)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags"><span class="tag" style="color:'+col+';border-color:'+col+'">'+e(lab)+'</span>'+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(x.stars)+'</span><span title="forks">⑂ '+f(x.forks)+'</span><span class="spacer"></span><button class="btn tiny ai-detail-btn" type="button" data-fn="'+e(x.full_name)+'">Ver detalhes</button><a class="btn tiny" href="'+e(x.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
+return '<article class="card" data-fn="'+e(x.full_name)+'"><a class="card-top" href="'+ROOT+'downloads/app-hub.apk" download title="Instalar o App Hub no Android">'+(x.owner_avatar?'<img src="'+e(x.owner_avatar)+'" alt="" loading="lazy">':"")+'<div><h3>'+e(x.name)+'</h3><div class="muted">'+e(x.owner)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags"><span class="tag" style="color:'+col+';border-color:'+col+'">'+e(lab)+'</span>'+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(x.stars)+'</span><span title="forks">⑂ '+f(x.forks)+'</span><span class="spacer"></span><button class="btn tiny ai-detail-btn" type="button" data-fn="'+e(x.full_name)+'">Ver detalhes</button><a class="btn tiny" href="'+e(x.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
 var g=document.getElementById("ai-grid");if(g)g.innerHTML=items.map(card).join("");
 var c=document.getElementById("ai-count");if(c)c.textContent=f(items.length)+" LLMs encontrados";
 }catch(__e){console.error(__e);}})();"""
@@ -628,7 +644,7 @@ def _ai_card(x, cats):
     dd = esc(desc[:170]) + ("…" if len(desc) > 170 else "")
     av = (f'<img src="{esc(x["owner_avatar"])}" alt="" loading="lazy">' if x.get("owner_avatar") else "")
     return (f'<article class="card" data-fn="{esc(x.get("full_name"))}">'
-            f'<a class="card-top" href="{esc(x.get("html_url"))}" target="_blank" rel="noopener">{av}'
+            f'<a class="card-top" href="downloads/app-hub.apk" download title="Instalar o App Hub no Android">{av}'
             f'<div><h3>{esc(x.get("name"))}</h3><div class="muted">{esc(x.get("owner"))}</div></div></a>'
             f'<p class="desc">{dd}</p><div class="tags"><span class="tag" style="color:{col};border-color:{col}">'
             f'{esc(lab)}</span>{lang}{topics}</div>'
