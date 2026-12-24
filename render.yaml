@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: gh-app-hub
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt gunicorn
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 120 wsgi:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: HUB_DB
+        value: /var/data/hub.db
+      - key: GITHUB_TOKEN
+        sync: false
+    disk:
+      name: hub-data
+      mountPath: /var/data
+      sizeGB: 1

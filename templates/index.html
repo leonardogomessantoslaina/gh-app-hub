@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Um catálogo vivo de aplicações no GitHub</h1>
+    <p>O hub varre tópicos, organizações e buscas do GitHub em ciclos automáticos, guarda cada aplicação e acompanha a evolução em estrelas, forks e atividade.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="st-apps">{{ stats.apps }}</b><span>aplicações</span></div>
+    <div class="stat"><b id="st-stars">{{ "{:,}".format(stats.stars).replace(",", ".") }}</b><span>estrelas totais</span></div>
+    <div class="stat"><b id="st-new">{{ stats.new_7d }}</b><span>novas em 7 dias</span></div>
+    <div class="stat"><b id="st-interval">{{ state.interval_min }}</b><span>min entre ciclos</span></div>
+  </div>
+</section>
+
+<section class="panel" id="fontes">
+  <div class="panel-head">
+    <h2>Fontes de alimentação</h2>
+    <span class="muted">O que o coletor consulta a cada ciclo</span>
+  </div>
+  <form id="form-watch" class="row">
+    <select id="watch-kind">
+      <option value="topic">Tópico</option>
+      <option value="query">Busca livre</option>
+      <option value="org">Organização</option>
+      <option value="user">Usuário</option>
+    </select>
+    <input id="watch-value" placeholder="ex.: ai-agent, microsoft, stars:>1000 language:go">
+    <button class="btn primary" type="submit">Adicionar fonte</button>
+  </form>
+  <ul id="watch-list" class="chips">
+    {% for w in watches %}
+    <li class="chip {% if not w.enabled %}off{% endif %}" data-id="{{ w.id }}">
+      <span class="kind">{{ w.kind }}</span> {{ w.value }}
+      <button class="x" title="Remover" data-act="del">×</button>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="row">
+    <label class="muted">Intervalo entre ciclos (min):</label>
+    <input id="interval-input" type="number" min="1" max="1440" value="{{ state.interval_min }}" style="width:90px">
+    <button id="btn-interval" class="btn">Aplicar</button>
+  </div>
+</section>
+
+<section class="toolbar">
+  <input id="q" placeholder="Buscar por nome, descrição ou tópico…" value="{{ request.args.get('q','') }}">
+  <div class="seg" id="sort-seg">
+    <button data-sort="stars" class="active">Mais estrelas</button>
+    <button data-sort="updated">Atualizadas</button>
+    <button data-sort="new">Novas</button>
+    <button data-sort="name">A–Z</button>
+  </div>
+</section>
+
+<section id="grid" class="grid">
+  {% for a in apps %}
+  <article class="card">
+    <a class="card-top" href="{{ url_for('app_detail', full_name=a.full_name) }}">
+      {% if a.owner_avatar %}<img src="{{ a.owner_avatar }}" alt="" loading="lazy">{% endif %}
+      <div>
+        <h3>{{ a.name }}</h3>
+        <div class="muted">{{ a.owner }}/{{ a.name }}</div>
+      </div>
+    </a>
+    <p class="desc">{{ a.description[:160] }}{% if a.description|length > 160 %}…{% endif %}</p>
+    <div class="tags">
+      {% if a.language %}<span class="tag lang" style="--c: {{ lang_colors.get(a.language, '#888') }}">{{ a.language }}</span>{% endif %}
+      {% for t in a.topics[:3] %}<span class="tag">#{{ t }}</span>{% endfor %}
+    </div>
+    <div class="card-foot">
+      <span title="estrelas">★ {{ a.stars }}</span>
+      <span title="forks">⑂ {{ a.forks }}</span>
+      {% if a.license %}<span class="muted">{{ a.license }}</span>{% endif %}
+      <span class="spacer"></span>
+      <a class="btn tiny" href="{{ a.html_url }}" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </article>
+  {% else %}
+  <p class="empty">Nenhuma aplicação ainda. Clique em <b>Sincronizar agora</b> para rodar o primeiro ciclo.</p>
+  {% endfor %}
+</section>
+
+<section class="panel" id="atividade">
+  <div class="panel-head"><h2>Atividade do coletor</h2></div>
+  <ul id="events" class="events">
+    {% for e in events %}
+    <li><span class="ev-kind ev-{{ e.kind }}">{{ e.kind }}</span> {{ e.message }} <span class="muted">{{ e.at }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+<script>window.LANG_COLORS = {{ lang_colors|tojson }};</script>
+{% endblock %}

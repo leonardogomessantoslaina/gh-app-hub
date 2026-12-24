@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}GitHub App Hub{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="manifest" href="{{ url_for('manifest') }}">
+<meta name="theme-color" content="#0a0f1c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='icon-192.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">
+    <span class="logo">◈</span> GitHub App Hub
+  </a>
+  <nav>
+    <a href="{{ url_for('index') }}" class="{% if page=='home' %}active{% endif %}">Catálogo</a>
+    <a href="{{ url_for('index') }}#fontes">Fontes</a>
+    <a href="{{ url_for('index') }}#atividade">Atividade</a>
+  </nav>
+  <div class="topbar-right">
+    <span id="sync-indicator" class="pill">● pronto</span>
+    <button id="btn-install" class="btn" hidden>Instalar app</button>
+    <button id="btn-sync" class="btn primary">Sincronizar agora</button>
+  </div>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer>
+  <span>Alimentado pela API pública do GitHub · atualiza a cada <span id="interval-label">{{ state.interval_min }}</span> min</span>
+  <span>Dados de {{ state.last_run or "—" }}</span>
+</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

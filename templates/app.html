@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ a.full_name }} · GitHub App Hub{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-head">
+    <div class="detail-title">
+      {% if a.owner_avatar %}<img src="{{ a.owner_avatar }}" alt="" class="avatar">{% endif %}
+      <div>
+        <h1>{{ a.name }}</h1>
+        <div class="muted">{{ a.owner }} · {{ a.full_name }}</div>
+      </div>
+    </div>
+    <div class="detail-actions">
+      <button class="btn" id="btn-refresh">Atualizar dados</button>
+      <a class="btn primary" href="{{ a.html_url }}" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+      <button class="btn danger" id="btn-remove">Remover do hub</button>
+    </div>
+  </div>
+
+  <p class="lead">{{ a.description }}</p>
+
+  <div class="metrics">
+    <div class="metric"><b>★ {{ a.stars }}</b><span>estrelas</span></div>
+    <div class="metric"><b>⑂ {{ a.forks }}</b><span>forks</span></div>
+    <div class="metric"><b>{{ a.language or "—" }}</b><span>linguagem</span></div>
+    <div class="metric"><b>{{ a.license or "—" }}</b><span>licença</span></div>
+    <div class="metric"><b>{{ a.last_pushed[:10] if a.last_pushed else "—" }}</b><span>último push</span></div>
+    <div class="metric"><b>{{ a.first_seen[:10] }}</b><span>no hub desde</span></div>
+  </div>
+
+  {% if a.topics %}
+  <div class="tags">
+    {% for t in a.topics %}<a class="tag" href="{{ url_for('index') }}?q={{ t }}">#{{ t }}</a>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if a.langs %}
+  <section class="panel">
+    <div class="panel-head"><h2>Composição por linguagem</h2></div>
+    <div class="langbar">
+      {% set total = a.langs|sum(attribute='bytes') %}
+      {% for l in a.langs %}
+      <div style="width: {{ (l.bytes / total * 100)|round(1) }}%; background: {{ lang_colors.get(l.lang, '#8b949e') }}" title="{{ l.lang }}: {{ (l.bytes / total * 100)|round(1) }}%"></div>
+      {% endfor %}
+    </div>
+    <div class="legend">
+      {% for l in a.langs %}
+      <span><i style="background: {{ lang_colors.get(l.lang, '#8b949e') }}"></i>{{ l.lang }} {{ (l.bytes / total * 100)|round(1) }}%</span>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if a.snapshots %}
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">{{ a.snapshots|length }} leitura{{ "s" if a.snapshots|length > 1 }} · {{ a.stars }} agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    {% if a.snapshots|length < 2 %}
+    <p class="muted chart-note">Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if readme %}
+  <section class="panel">
+    <div class="panel-head"><h2>README</h2><span class="muted">prévia do README.md</span></div>
+    <pre class="readme">{{ readme }}</pre>
+  </section>
+  {% endif %}
+</section>
+<script>
+window.__APP__ = {{ a|tojson }};
+</script>
+{% endblock %}

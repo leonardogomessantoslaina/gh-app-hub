@@ -1,0 +1,116 @@
+# GitHub App Hub
+
+Catálogo vivo de aplicações publicadas em repositórios do GitHub.
+
+O hub se alimenta sozinho: um coletor consulta a API do GitHub em ciclos
+periódicos (tópicos, organizações, usuários ou buscas livres), persiste cada
+repositório encontrado e acompanha a evolução em estrelas, forks e linguagens.
+
+## Duas formas de rodar
+
+| Modo | Como | Link |
+|---|---|---|
+| **Backend vivo** | Flask + SQLite + coletor em background | `python3 app.py` → porta 8000 |
+| **Site estático** | exporta o catálogo para HTML/JSON | `python3 build_static.py` → `docs/` |
+
+O site estático é o que vai para o **GitHub Pages**: o repositório hospeda o
+catálogo em `https://<usuário>.github.io/<repo>/`, com HTTPS, sem servidor e
+instalável como app (PWA). O workflow `.github/workflows/pages.yml` re-executa
+o coletor e republica o site a cada 2 horas.
+
+## Como funciona
+
+```
+GitHub API ──▶ ingest.py (coletor em background, ciclo a cada N min)
+                  │  search + persistência direta (sem 1 request por repo)
+                  ▼
+             data/hub.db (SQLite: apps, snapshots, languages, watch, events)
+                  │
+        ┌─────────┴─────────┐
+        ▼                   ▼
+   app.py (Flask)    build_static.py → docs/ (HTML + JSON estático)
+```
+
+- **Fontes (watches)** — o que o coletor consulta: `topic`, `query`, `org` ou `user`.
+  Editáveis na própria página; cada ciclo rotaciona a fila para cobrir todas.
+- **Cotas** — sem token, a API pública permite 10 buscas/min e 60 requisições/hora.
+  O coletor gasta as buscas com orçamento (`HUB_SEARCH_BUDGET`, padrão 10) e só
+  pede detalhes (languages/README) quando há quota de núcleo.
+- **Snapshots** — cada leitura grava estrelas/forks/issues; a página de detalhe
+  desenha o histórico.
+
+## Rodar
+
+```bash
+pip install -r requirements.txt
+PORT=8000 python3 app.py          # http://localhost:8000
+```
+
+Variáveis úteis:
+
+| Variável | Padrão | Efeito |
+|---|---|---|
+| `GITHUB_TOKEN` | — | token pessoal (eleva cota: 5.000 req/h, 30 buscas/min) |
+| `PORT` | `8000` | porta do servidor |
+| `HUB_INTERVAL_MIN` | `10` | minutos entre ciclos |
+| `HUB_SEARCH_BUDGET` | `10` | buscas por ciclo |
+| `HUB_PER_PAGE` | `25` | repositórios por busca |
+| `HUB_LANG_REFRESH` | `3` | detalhes de linguagem por ciclo |
+| `HUB_DB` | `data/hub.db` | caminho do SQLite |
+
+## Gerar o site estático
+
+```bash
+python3 build_static.py --out docs
+```
+
+Saída:
+
+```
+docs/index.html                    catálogo (busca, ordenação, filtro de linguagem)
+docs/app/<owner>/<repo>/index.html página de detalhe de cada aplicação
+docs/data/apps.json                catálogo completo (consumido pelo front)
+docs/data/apps/<owner>/<repo>.json detalhe por aplicação (snapshots, linguagens)
+docs/data/stats.json               totais e data de geração
+```
+
+## API (backend vivo)
+
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | `/api/apps?q=&language=&sort=stars\|updated\|new\|name` | catálogo |
+| GET | `/api/apps/<owner>/<repo>` | detalhe + snapshots + linguagens |
+| POST | `/api/apps` `{"full_name":"owner/repo"}` | adiciona manualmente |
+| POST | `/api/apps/<owner>/<repo>/refresh` | atualiza do GitHub |
+| DELETE | `/api/apps/<owner>/<repo>` | remove do hub |
+| GET/POST | `/api/watch` · DELETE `/api/watch/<id>` | fontes |
+| POST | `/api/sync` | roda um ciclo agora |
+| GET | `/api/status` | estado do coletor + estatísticas |
+| POST | `/api/interval` `{"minutes":30}` | intervalo entre ciclos |
+| GET | `/api/events` | últimas atividades |
+
+## PWA
+
+Com HTTPS (GitHub Pages, Render, Fly, Cloudflare Tunnel), o botão **Instalar app**
+aparece na barra superior. O service worker (`sw.js`) mantém o catálogo em cache
+para uso offline. No iOS/Safari: Compartilhar → Adicionar à Tela de Início.
+
+## Deploy
+
+- **GitHub Pages** — `docs/` já está no repositório; ative Pages em
+  Settings → Pages → Source: `main` / `docs`. O workflow publica sozinho.
+- **Backend vivo** — veja `DEPLOY.md` (Render, Fly.io, Cloudflare Tunnel, VPS).
+
+## Estrutura
+
+```
+app.py         Flask: páginas + API + thread do coletor
+ingest.py      Ingestor: busca, orçamento, rotação, snapshots
+github_api.py  cliente HTTP da API do GitHub (rate limit, normalização)
+db.py          SQLite: apps, languages, snapshots, watch, events, settings
+build_static.py  exporta o catálogo para um site estático em docs/
+static_site.js   front-end do site estático (busca, ordenação, gráfico, PWA)
+templates/     base, index, app, missing
+static/        style.css, app.js, manifest.json, sw.js, ícones
+data/hub.db    banco (gerado)
+```

@@ -1,0 +1,229 @@
+/* GitHub App Hub – front-end behaviour */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+function fmt(n) { return Number(n || 0).toLocaleString("pt-BR"); }
+
+/* ---------------- home page ---------------- */
+function cardHTML(a) {
+  const lang = a.language
+    ? `<span class="tag lang" style="--c:${(window.LANG_COLORS || {})[a.language] || "#888"}">${a.language}</span>` : "";
+  const license = a.license ? `<span class="muted">${a.license}</span>` : "";
+  const topics = (a.topics || []).slice(0, 3).map(t => `<span class="tag">#${t}</span>`).join("");
+  const desc = (a.description || "").slice(0, 160) + ((a.description || "").length > 160 ? "…" : "");
+  return `<article class="card">
+    <a class="card-top" href="/app/${a.full_name}">
+      ${a.owner_avatar ? `<img src="${a.owner_avatar}" alt="" loading="lazy">` : ""}
+      <div><h3>${a.name}</h3><div class="muted">${a.owner}/${a.name}</div></div>
+    </a>
+    <p class="desc">${desc}</p>
+    <div class="tags">${lang}${topics}</div>
+    <div class="card-foot">
+      <span title="estrelas">★ ${fmt(a.stars)}</span>
+      <span title="forks">⑂ ${fmt(a.forks)}</span>
+      ${license}
+      <span class="spacer"></span>
+      <a class="btn tiny" href="${a.html_url}" target="_blank" rel="noopener">GitHub ↗</a>
+    </div></article>`;
+}
+
+function setupHome() {
+  const grid = $("#grid");
+  if (!grid) return;
+  let sort = "stars", q = $("#q")?.value || "", timer = null;
+
+  async function load() {
+    const r = await fetch(`/api/apps?sort=${sort}&q=${encodeURIComponent(q)}&limit=60`);
+    const d = await r.json();
+    grid.innerHTML = d.items.length
+      ? d.items.map(cardHTML).join("")
+      : `<p class="empty">Nenhuma aplicação encontrada.</p>`;
+  }
+
+  $("#q")?.addEventListener("input", e => { q = e.target.value; clearTimeout(timer); timer = setTimeout(load, 250); });
+  $$("#sort-seg button").forEach(b => b.addEventListener("click", () => {
+    $$("#sort-seg button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); sort = b.dataset.sort; load();
+  }));
+
+  /* watch sources */
+  $("#form-watch")?.addEventListener("submit", async e => {
+    e.preventDefault();
+    const kind = $("#watch-kind").value, value = $("#watch-value").value.trim();
+    if (!value) return;
+    await fetch("/api/watch", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind, value }) });
+    location.reload();
+  });
+  $$("#watch-list .chip").forEach(chip => {
+    chip.querySelector(".x")?.addEventListener("click", async () => {
+      await fetch(`/api/watch/${chip.dataset.id}`, { method: "DELETE" });
+      chip.remove();
+    });
+  });
+  $("#btn-interval")?.addEventListener("click", async () => {
+    const minutes = parseInt($("#interval-input").value, 10);
+    const r = await fetch("/api/interval", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ minutes }) });
+    const d = await r.json();
+    if (d.ok) { $("#interval-label").textContent = d.minutes; $("#st-interval").textContent = d.minutes; }
+  });
+
+  /* sync + status */
+  $("#btn-sync")?.addEventListener("click", async () => {
+    const btn = $("#btn-sync"); btn.disabled = true; btn.textContent = "Sincronizando…";
+    const ind = $("#sync-indicator"); ind.className = "pill busy"; ind.textContent = "● sincronizando";
+    try {
+      const r = await fetch("/api/sync", { method: "POST" });
+      const d = await r.json();
+      if (d.ok) location.reload();
+      else { ind.className = "pill err"; ind.textContent = "● " + (d.message || "ocupado"); }
+    } catch (e) {
+      ind.className = "pill err"; ind.textContent = "● erro";
+    } finally { btn.disabled = false; btn.textContent = "Sincronizar agora"; }
+  });
+
+  async function pollStatus() {
+    try {
+      const d = await (await fetch("/api/status")).json();
+      const ind = $("#sync-indicator");
+      if (d.running) { ind.className = "pill busy"; ind.textContent = "● coletando"; }
+      else if (d.error) { ind.className = "pill err"; ind.textContent = "● " + d.error; }
+      else { ind.className = "pill"; ind.textContent = "● pronto"; }
+      $("#st-apps").textContent = fmt(d.stats.apps);
+      $("#st-stars").textContent = fmt(d.stats.stars);
+      $("#st-new").textContent = fmt(d.stats.new_7d);
+    } catch (e) { /* ignore */ }
+  }
+  setInterval(pollStatus, 15000);
+  pollStatus();
+}
+
+/* ---------------- detail page ---------------- */
+function setupDetail() {
+  const app = window.__APP__;
+  if (!app) return;
+
+  $("#btn-refresh")?.addEventListener("click", async () => {
+    const btn = $("#btn-refresh"); btn.disabled = true; btn.textContent = "Atualizando…";
+    await fetch(`/api/apps/${app.full_name}/refresh`, { method: "POST" });
+    location.reload();
+  });
+  $("#btn-remove")?.addEventListener("click", async () => {
+    if (!confirm(`Remover ${app.full_name} do hub?`)) return;
+    await fetch(`/api/apps/${app.full_name}`, { method: "DELETE" });
+    location.href = "/";
+  });
+
+  /* tiny sparkline for stars */
+  const cv = $("#stars-chart");
+  if (cv && app.snapshots && app.snapshots.length > 0) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth || 600, h = 160;
+    cv.style.width = w + "px"; cv.style.height = h + "px";
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    const ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const pad = 22;
+    const pts = app.snapshots.map(s => s.stars);
+    const min = Math.min(...pts), max = Math.max(...pts);
+    const flat = max === min;
+    const span = flat ? 1 : max - min;
+    const x = i => pts.length === 1 ? w / 2 : pad + (i / (pts.length - 1)) * (w - pad * 2);
+    const y = v => flat ? h - pad - 40 : h - pad - ((v - min) / span) * (h - pad * 2 - 8);
+    const label = v => v >= 1000000 ? (v / 1000000).toFixed(1) + "M"
+                     : v >= 1000 ? (v / 1000).toFixed(1) + "k" : String(v);
+    const full = v => Number(v).toLocaleString("pt-BR");
+
+    // grid + axis labels
+    ctx.strokeStyle = "#30363d"; ctx.lineWidth = 1;
+    ctx.fillStyle = "#8b949e"; ctx.font = "11px sans-serif"; ctx.textAlign = "right";
+    [min, max].forEach(v => {
+      const yy = y(v);
+      ctx.beginPath(); ctx.moveTo(pad, yy); ctx.lineTo(w - pad, yy); ctx.stroke();
+      ctx.fillText(full(v), pad - 6, yy + 4);
+    });
+
+    // area + line
+    ctx.beginPath();
+    pts.forEach((v, i) => i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v)));
+    ctx.lineTo(x(pts.length - 1), flat ? y(pts[0]) : h - pad);
+    ctx.lineTo(x(0), flat ? y(pts[0]) : h - pad);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(47,129,247,.15)"; ctx.fill();
+    ctx.beginPath();
+    pts.forEach((v, i) => i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v)));
+    ctx.strokeStyle = "#2f81f7"; ctx.lineWidth = 2; ctx.stroke();
+
+    // points + date labels
+    ctx.fillStyle = "#2f81f7";
+    pts.forEach((v, i) => {
+      ctx.beginPath(); ctx.arc(x(i), y(v), 3, 0, Math.PI * 2); ctx.fill();
+    });
+    // first point label on the left
+    ctx.fillStyle = "#8b949e"; ctx.textAlign = "left"; ctx.font = "11px sans-serif";
+    ctx.fillText(full(pts[0]), x(0) + 9, Math.max(12, y(pts[0]) - 10));
+    // highlight the latest reading
+    const li = pts.length - 1;
+    ctx.fillStyle = "#e6edf3"; ctx.textAlign = "right"; ctx.font = "bold 12px sans-serif";
+    ctx.fillText(full(pts[li]), w - pad, Math.max(14, y(pts[li]) - 10));
+    ctx.fillStyle = "#8b949e"; ctx.textAlign = "center"; ctx.font = "10px sans-serif";
+    const stamp = t => {
+      const d = new Date(t);
+      return isNaN(d) ? "" : d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })
+        + " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    };
+    const step = Math.max(1, Math.ceil(app.snapshots.length / 4));
+    const shown = app.snapshots.map((s, i) => i)
+      .filter(i => i % step === 0 || i === app.snapshots.length - 1);
+    shown.forEach(i => {
+      const label = stamp(app.snapshots[i].at);
+      const prev = shown.indexOf(i) - 1;
+      if (prev >= 0 && x(i) - x(shown[prev]) < 90) return;  // avoid overlap
+      const isLast = i === app.snapshots.length - 1;
+      ctx.textAlign = isLast ? "right" : "center";
+      ctx.fillText(label, isLast ? x(i) + 6 : x(i), h - 6);
+    });
+    ctx.textAlign = "center";
+  }
+}
+
+window.LANG_COLORS = window.LANG_COLORS || {};
+document.addEventListener("DOMContentLoaded", () => { setupHome(); setupDetail(); setupPWA(); });
+
+/* ---------------- PWA: service worker + instalar app ---------------- */
+let deferredInstall = null;
+
+function setupPWA() {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+  }
+  const btn = $("#btn-install");
+  if (!btn) return;
+
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches
+    || window.navigator.standalone === true;
+  if (isStandalone) return; // já rodando como app instalado
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    btn.hidden = false;
+  });
+
+  btn.addEventListener("click", async () => {
+    if (deferredInstall) {
+      deferredInstall.prompt();
+      const { outcome } = await deferredInstall.userChoice;
+      deferredInstall = null;
+      btn.hidden = true;
+      if (outcome === "accepted") location.reload();
+    } else {
+      // iOS/Safari não dispara beforeinstallprompt: mostra instrução
+      alert("No iPhone/iPad: toque em Compartilhar → Adicionar à Tela de Início.\n"
+          + "No Android/Chrome: menu (⋮) → Instalar app / Adicionar à tela inicial.");
+    }
+  });
+
+  window.addEventListener("appinstalled", () => { btn.hidden = true; });
+}

@@ -1,0 +1,337 @@
+"""Export the hub catalogue as a static site (GitHub Pages / any static host).
+
+Reads the SQLite database and writes:
+
+    docs/index.html      catalogue (search, sort, filters) – works offline via data/apps.json
+    docs/app/<owner>/<repo>/index.html   detail page for each app (self-contained)
+    docs/data/apps.json  full catalogue (list view)
+    docs/data/stats.json totals
+    docs/data/apps/<owner>/<repo>.json   detail payload per app (snapshots, languages)
+
+The site is fully static: no backend needed. Run after each ingestion cycle:
+
+    python3 build_static.py            # -> ./docs
+    python3 build_static.py --out /tmp/site
+"""
+import argparse
+import json
+import os
+import shutil
+import sys
+from datetime import datetime, timezone
+
+import db
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+
+LANG_COLORS = {
+    "Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219",
+    "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600",
+    "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF",
+    "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c",
+    "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff",
+    "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080",
+    "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff",
+    "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855",
+    "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13",
+    "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434",
+}
+
+# ---------------------------------------------------------------- helpers
+def esc(s):
+    return (str(s if s is not None else "")
+            .replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace('"', "&quot;"))
+
+
+def fmt(n):
+    return f"{int(n or 0):,}".replace(",", ".")
+
+
+def _rel_root(depth):
+    """Relative prefix from a page at `depth` folders below docs/ to docs/."""
+    return "../" * depth if depth else "./"
+
+
+def _base_html(root, title, body, extra_head="", extra_script=""):
+    return f"""<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<link rel="stylesheet" href="{root}style.css">
+<link rel="manifest" href="{root}manifest.json">
+<meta name="theme-color" content="#0a0f1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="{root}icon-192.png">
+<link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
+{extra_head}
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{root}index.html"><span class="logo">◈</span> GitHub App Hub</a>
+  <nav>
+    <a href="{root}index.html" class="active">Catálogo</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="pill">● estático</span>
+    <button id="btn-install" class="btn" hidden>Instalar app</button>
+  </div>
+</header>
+<main>
+{body}
+</main>
+<footer>
+  <span>Alimentado pela API pública do GitHub · catálogo estático</span>
+  <span id="gen-at"></span>
+</footer>
+<script>window.__ROOT__ = "{root}";</script>
+<script src="{root}static_site.js"></script>
+{extra_script}
+</body>
+</html>"""
+
+
+# ---------------------------------------------------------------- index
+def _card(a):
+    lang = (f'<span class="tag lang" style="--c:{LANG_COLORS.get(a.get("language"), "#888")}">'
+            f'{esc(a.get("language"))}</span>') if a.get("language") else ""
+    topics = "".join(f'<span class="tag">#{esc(t)}</span>' for t in (a.get("topics") or [])[:3])
+    lic = f'<span class="muted">{esc(a.get("license"))}</span>' if a.get("license") else ""
+    desc = a.get("description") or ""
+    d = esc(desc[:160]) + ("…" if len(desc) > 160 else "")
+    avatar = (f'<img src="{esc(a["owner_avatar"])}" alt="" loading="lazy">'
+              if a.get("owner_avatar") else "")
+    owner = a.get("owner") or ""
+    name = a.get("name") or ""
+    return f"""<article class="card">
+    <a class="card-top" href="app/{esc(a['full_name'])}/index.html">
+      {avatar}
+      <div><h3>{esc(name)}</h3><div class="muted">{esc(owner)}/{esc(name)}</div></div>
+    </a>
+    <p class="desc">{d}</p>
+    <div class="tags">{lang}{topics}</div>
+    <div class="card-foot">
+      <span title="estrelas">★ {fmt(a.get("stars"))}</span>
+      <span title="forks">⑂ {fmt(a.get("forks"))}</span>
+      {lic}
+      <span class="spacer"></span>
+      <a class="btn tiny" href="{esc(a.get('html_url') or '#')}" target="_blank" rel="noopener">GitHub ↗</a>
+    </div></article>"""
+
+
+def build_index(out, stats, apps):
+    cards = "".join(_card(a) for a in apps)
+    if not cards:
+        cards = '<p class="empty">Nenhuma aplicação ainda.</p>'
+    langs = "".join(
+        f'<span class="tag lang" style="--c:{LANG_COLORS.get(l["l"], "#888")}" '
+        f'data-lang="{esc(l["l"])}">{esc(l["l"])} <b>{l["c"]}</b></span>'
+        for l in stats.get("langs", []))
+    body = f"""
+<section class="hero">
+  <div>
+    <h1>Um catálogo vivo de aplicações no GitHub</h1>
+    <p>O hub varre tópicos, organizações e buscas do GitHub em ciclos automáticos e acompanha a evolução em estrelas, forks e atividade.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="st-apps">{fmt(stats.get("apps"))}</b><span>aplicações</span></div>
+    <div class="stat"><b id="st-stars">{fmt(stats.get("stars"))}</b><span>estrelas totais</span></div>
+    <div class="stat"><b>{fmt(stats.get("new_7d"))}</b><span>novas em 7 dias</span></div>
+    <div class="stat"><b>{len(stats.get("langs", []))}</b><span>linguagens</span></div>
+  </div>
+</section>
+
+<section class="toolbar">
+  <input id="q" placeholder="Buscar por nome, descrição ou tópico…">
+  <div class="seg" id="sort-seg">
+    <button data-sort="stars" class="active">Mais estrelas</button>
+    <button data-sort="updated">Atualizadas</button>
+    <button data-sort="new">Novas</button>
+    <button data-sort="name">A–Z</button>
+  </div>
+</section>
+<section class="tags" id="lang-filter" style="margin-bottom:14px">{langs}</section>
+<p class="muted" id="result-count"></p>
+<section id="grid" class="grid">{cards}</section>
+"""
+    html = _base_html("./", "GitHub App Hub — catálogo de aplicações", body)
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+
+
+# ---------------------------------------------------------------- detail
+def build_detail(out, a):
+    snap = a.get("snapshots") or []
+    langs = a.get("langs") or []
+    topics = "".join(
+        f'<a class="tag" href="../../../index.html?q={esc(t)}">#{esc(t)}</a>'
+        for t in (a.get("topics") or []))
+    langbar = ""
+    if langs:
+        total = sum(l.get("bytes", 0) for l in langs) or 1
+        seg = "".join(
+            f'<div style="width:{(l.get("bytes", 0) / total * 100):.1f}%;'
+            f'background:{LANG_COLORS.get(l["lang"], "#8b949e")}" '
+            f'title="{esc(l["lang"])}"></div>' for l in langs)
+        legend = "".join(
+            f'<span><i style="background:{LANG_COLORS.get(l["lang"], "#8b949e")}"></i>'
+            f'{esc(l["lang"])} {(l.get("bytes", 0) / total * 100):.1f}%</span>' for l in langs)
+        langbar = f"""<section class="panel">
+    <div class="panel-head"><h2>Composição por linguagem</h2></div>
+    <div class="langbar">{seg}</div>
+    <div class="legend">{legend}</div>
+  </section>"""
+
+    chart = ""
+    if snap:
+        chart = f"""<section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">{len(snap)} leitura{"s" if len(snap) > 1 else ""} · {fmt(a.get("stars"))} agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    {"<p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>" if len(snap) < 2 else ""}
+  </section>"""
+
+    body = f"""
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-head">
+    <div class="detail-title">
+      {f'<img src="{esc(a["owner_avatar"])}" alt="" class="avatar">' if a.get("owner_avatar") else ""}
+      <div>
+        <h1>{esc(a.get("name"))}</h1>
+        <div class="muted">{esc(a.get("owner"))} · {esc(a.get("full_name"))}</div>
+      </div>
+    </div>
+    <div class="detail-actions">
+      <a class="btn primary" href="{esc(a.get('html_url') or '#')}" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+    </div>
+  </div>
+
+  <p class="lead">{esc(a.get("description"))}</p>
+
+  <div class="metrics">
+    <div class="metric"><b>★ {fmt(a.get("stars"))}</b><span>estrelas</span></div>
+    <div class="metric"><b>⑂ {fmt(a.get("forks"))}</b><span>forks</span></div>
+    <div class="metric"><b>{esc(a.get("language") or "—")}</b><span>linguagem</span></div>
+    <div class="metric"><b>{esc(a.get("license") or "—")}</b><span>licença</span></div>
+    <div class="metric"><b>{esc((a.get("last_pushed") or "")[:10] or "—")}</b><span>último push</span></div>
+    <div class="metric"><b>{esc((a.get("first_seen") or "")[:10])}</b><span>no hub desde</span></div>
+  </div>
+
+  {f'<div class="tags">{topics}</div>' if topics else ""}
+  {langbar}
+  {chart}
+</section>
+<script>window.__APP__ = {json.dumps(a, ensure_ascii=False)};</script>
+"""
+    title = f"{a.get('full_name')} · GitHub App Hub"
+    html = _base_html("../../../", title, body)
+    path = os.path.join(out, "app", a["full_name"], "index.html")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(html)
+
+
+# ---------------------------------------------------------------- assets
+def build_assets(out):
+    static_src = os.path.join(BASE, "static")
+    for name in ("style.css", "icon-192.png", "icon-512.png", "apple-touch-icon.png"):
+        shutil.copyfile(os.path.join(static_src, name), os.path.join(out, name))
+    shutil.copyfile(os.path.join(static_src, "sw.js"), os.path.join(out, "sw.js"))
+    # static manifest: relative paths so it works under /<repo>/ on GitHub Pages
+    manifest = {
+        "name": "GitHub App Hub", "short_name": "App Hub",
+        "description": "Catálogo vivo de aplicações do GitHub, atualizado automaticamente.",
+        "start_url": "./index.html", "scope": "./", "display": "standalone",
+        "background_color": "#0a0f1c", "theme_color": "#0a0f1c", "lang": "pt-BR",
+        "icons": [
+            {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        ],
+    }
+    with open(os.path.join(out, "manifest.json"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+    shutil.copyfile(os.path.join(BASE, "static_site.js"), os.path.join(out, "static_site.js"))
+    # service worker with relative cache paths (works in a sub-path)
+    with open(os.path.join(out, "sw.js"), "w", encoding="utf-8") as f:
+        f.write('''/* GitHub App Hub – static PWA service worker */
+const CACHE = "gh-hub-static-v1";
+const SHELL = ["./index.html", "./style.css", "./static_site.js", "./manifest.json",
+               "./icon-192.png", "./icon-512.png", "./data/apps.json"];
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  e.respondWith(
+    fetch(req).then((res) => {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+      return res;
+    }).catch(() => caches.match(req).then((m) => m || caches.match("./index.html")))
+  );
+});
+''')
+
+
+# ---------------------------------------------------------------- main
+def build(out):
+    db.init()
+    out = os.path.abspath(out)
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(os.path.join(out, "data", "apps"), exist_ok=True)
+
+    stats = db.stats()
+    stats["generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # full catalogue (all active apps) for the client-side search/sort
+    apps = []
+    offset = 0
+    while True:
+        batch, total = db.list_apps(sort="stars", limit=200, offset=offset)
+        apps.extend(batch)
+        offset += len(batch)
+        if not batch or offset >= total:
+            break
+    for a in apps:
+        a.pop("status", None)
+
+    with open(os.path.join(out, "data", "apps.json"), "w", encoding="utf-8") as f:
+        json.dump({"total": len(apps), "items": apps}, f, ensure_ascii=False)
+    with open(os.path.join(out, "data", "stats.json"), "w", encoding="utf-8") as f:
+        json.dump(stats, f, ensure_ascii=False)
+
+    for a in apps:
+        detail = db.get_app(a["full_name"])
+        if not detail:
+            continue
+        detail.pop("status", None)
+        build_detail(out, detail)
+        p = os.path.join(out, "data", "apps", f"{a['full_name']}.json")
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(detail, f, ensure_ascii=False)
+
+    build_index(out, stats, apps)
+    build_assets(out)
+    # Jekyll must not process the site on GitHub Pages
+    open(os.path.join(out, ".nojekyll"), "w").close()
+    print(f"site estático em {out}: {len(apps)} apps, {stats.get('stars', 0)} estrelas")
+    return out
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=os.path.join(BASE, "docs"))
+    args = ap.parse_args()
+    build(args.out)

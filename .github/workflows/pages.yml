@@ -1,0 +1,73 @@
+# Publica o catálogo estático no GitHub Pages e o atualiza a cada ciclo.
+name: Publish catalogue to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'build_static.py', '.github/workflows/pages.yml']
+  schedule:
+    # a cada 2 horas: re-executa o coletor e republica o catálogo
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Collect from GitHub API
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'PY'
+          import ingest
+          ingest.bootstrap()
+          ing = ingest.Ingestor()
+          print(ing.run_once())
+          PY
+
+      - name: Build static site
+        run: python build_static.py --out docs
+
+      - name: Commit updated catalogue
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git diff --staged --quiet || git commit -m "chore: actualizar catálogo ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git push || echo "nada a publicar"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
