@@ -54,6 +54,20 @@ def _rel_root(depth):
     return "../" * depth if depth else "./"
 
 
+_SELF_HEAL_JS = r"""
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+"""
+
+
 def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"):
     site = "https://leonardogomessantoslaina.github.io/gh-app-hub/"
     abs_root = site + root[2:] if root.startswith("./") else site
@@ -505,19 +519,6 @@ if __name__ == "__main__":
         build(args.out)
 
 # ---------------------------------------------------------------- render sem JS + auto-recuperação de CSS
-_SELF_HEAL_JS = r"""
-(function(){var n=0,healing=false;
-function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
-  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
-  return false;}
-function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
-  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
-  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
-function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
-function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
-if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
-"""
-
 _RENDER_GRID_JS = r"""
 (function(){var R=window.__APPS__;if(!R)return;var A=Array.isArray(R)?R:(R.items||[]);var ROOT=window.__ROOT__||"./";
 function f(n){return Number(n||0).toLocaleString("pt-BR");}
