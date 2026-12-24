@@ -40,7 +40,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 public class MainActivity extends AppCompatActivity {
 
     /** Public site. Change this if you host the catalogue under another URL. */
-    public static final String HOME_URL = "https://githubapphub.github.io/gh-app-hub/";
+    public static final String HOME_URL = "https://leonardogomessantoslaina.github.io/gh-app-hub/";
 
     private WebView web;
     private SwipeRefreshLayout refresh;
@@ -82,7 +82,7 @@ public class MainActivity extends AppCompatActivity {
                 Uri uri = request.getUrl();
                 String host = uri.getHost() == null ? "" : uri.getHost();
                 // keep the hub (and its subpaths) inside the app; everything else -> browser
-                if (host.endsWith("github.io") || host.endsWith("githubapphub.github.io")
+                if (host.endsWith("github.io") || host.endsWith("leonardogomessantoslaina.github.io")
                         || host.endsWith("trycloudflare.com")) {
                     return false;
                 }

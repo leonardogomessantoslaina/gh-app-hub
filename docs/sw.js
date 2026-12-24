@@ -1,5 +1,5 @@
 /* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v1";
+const CACHE = "gh-hub-static-v2";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png", "./data/apps.json"];
 self.addEventListener("install", (e) => {
@@ -15,8 +15,11 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return;
   e.respondWith(
     fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+      // never cache error responses (a cached 404 sticks forever)
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+      }
       return res;
     }).catch(() => caches.match(req).then((m) => m || caches.match("./index.html")))
   );
