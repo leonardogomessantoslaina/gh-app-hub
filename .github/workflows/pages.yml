@@ -37,10 +37,16 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python - <<'PY'
+          import time
           import ingest
           ingest.bootstrap()
           ing = ingest.Ingestor()
-          print(ing.run_once())
+          # the CI database starts empty: run several cycles so the catalogue is
+          # populated (each cycle spends the search budget and rotates watches)
+          for i in range(4):
+              print(f"cycle {i+1}:", ing.run_once())
+              if i < 3:
+                  time.sleep(3)
           PY
 
       - name: Build static site

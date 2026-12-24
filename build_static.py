@@ -291,12 +291,20 @@ def build(out):
     db.init()
     out = os.path.abspath(out)
     keep_apk = os.path.join(out, "downloads", "app-hub.apk")
+    # preserve an APK that already lives in docs/downloads (e.g. committed by CI)
+    apk_backup = None
+    if os.path.isfile(keep_apk):
+        with open(keep_apk, "rb") as f:
+            apk_backup = f.read()
     if os.path.isdir(out):
         shutil.rmtree(out)
     os.makedirs(os.path.dirname(keep_apk), exist_ok=True)
     src_apk = os.path.join(BASE, "android", "app", "build", "outputs", "apk", "release", "app-release.apk")
     if os.path.isfile(src_apk):
         shutil.copyfile(src_apk, keep_apk)
+    elif apk_backup:
+        with open(keep_apk, "wb") as f:
+            f.write(apk_backup)
     os.makedirs(os.path.join(out, "data", "apps"), exist_ok=True)
 
     stats = db.stats()
