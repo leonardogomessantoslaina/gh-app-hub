@@ -75,6 +75,14 @@
     return list;
   }
 
+  function apkBtn(x) {
+    if (!x.apk_url) return "";
+    const size = x.apk_size ? ` · ${(x.apk_size / 1048576).toFixed(1).replace(".", ",")} MB` : "";
+    const bits = [x.apk_version, size ? size.slice(3) : ""].filter(Boolean).join(" · ");
+    const ver = bits ? ` (${bits})` : "";
+    return `<a class="btn tiny apk-btn" href="${esc(x.apk_url)}" download rel="noopener" title="Baixar o APK deste programa${ver}">⬇ Instalar APK${bits ? " " + bits : ""}</a>`;
+  }
+
   function cardHTML(x) {
     const lang = x.language
       ? `<span class="tag lang" style="--c:${(window.LANG_COLORS || {})[x.language] || "#888"}">${esc(x.language)}</span>` : "";
@@ -96,6 +104,7 @@
         <span title="estrelas">★ ${fmt(x.stars)}</span>
         <span title="forks">⑂ ${fmt(x.forks)}</span>
         <span class="spacer"></span>
+        ${apkBtn(x)}
         <button class="btn tiny ai-detail-btn" type="button" data-fn="${esc(x.full_name)}">Ver detalhes</button>
         <a class="btn tiny" href="${esc(x.html_url)}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
       </div></article>`;
@@ -230,7 +239,8 @@
         ${(x.topics || []).map((t) => `<span class="tag">#${esc(t)}</span>`).join("")}
       </div>
       <div class="muted" style="margin-bottom:16px">Último commit: ${esc(shortDate(x.pushed_at))} · Criado em: ${esc(shortDate(x.created_at))}</div>
-      <a class="btn primary" href="${esc(x.html_url)}" target="_blank" rel="noopener">Abrir repositório no GitHub ↗</a>
+      ${x.apk_url ? `<a class="btn primary apk-btn" href="${esc(x.apk_url)}" download rel="noopener">⬇ Instalar APK${(() => { const b=[x.apk_version, x.apk_size ? (x.apk_size/1048576).toFixed(1).replace(".",",")+" MB" : ""].filter(Boolean).join(" · "); return b ? " " + esc(b) : ""; })()}</a> ` : ""}
+      <a class="btn${x.apk_url ? "" : " primary"}" href="${esc(x.html_url)}" target="_blank" rel="noopener">Abrir repositório no GitHub ↗</a>
     `;
     modal.hidden = false;
     requestAnimationFrame(() => drawSparkline($("#ai-spark"), x.history));

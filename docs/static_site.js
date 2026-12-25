@@ -7,7 +7,15 @@ function fmt(n) { return Number(n || 0).toLocaleString("pt-BR"); }
 
 /* ---------------- home ---------------- */
 let ALL = [];
-let state = { sort: "stars", q: "", lang: "" };
+let state = { sort: "stars", q: "", lang: "", onlyApk: false };
+
+function apkBtn(a) {
+  if (!a.apk_url) return "";
+  const size = a.apk_size ? ` · ${(a.apk_size / 1048576).toFixed(1).replace(".", ",")} MB` : "";
+  const bits = [a.apk_version, size ? size.slice(3) : ""].filter(Boolean).join(" · ");
+  const ver = bits ? ` (${bits})` : "";
+  return `<a class="btn tiny apk-btn" href="${a.apk_url}" download rel="noopener" title="Baixar o APK deste programa${ver}">⬇ Instalar APK${bits ? " " + bits : ""}</a>`;
+}
 
 function cardHTML(a) {
   const lang = a.language
@@ -27,6 +35,7 @@ function cardHTML(a) {
       <span title="forks">⑂ ${fmt(a.forks)}</span>
       ${license}
       <span class="spacer"></span>
+      ${apkBtn(a)}
       <a class="btn tiny" href="${ROOT}app/${a.full_name}/index.html">Ver detalhes</a>
       <a class="btn tiny" href="${a.html_url}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article>`;
@@ -37,6 +46,7 @@ function render() {
   if (!grid) return;
   const q = state.q.trim().toLowerCase();
   let list = ALL.filter(a => {
+    if (state.onlyApk && !a.apk_url) return false;
     if (state.lang && a.language !== state.lang) return false;
     if (!q) return true;
     const hay = `${a.name} ${a.full_name} ${a.description || ""} ${(a.topics || []).join(" ")}`.toLowerCase();
@@ -53,7 +63,7 @@ function render() {
     : `<p class="empty">Nenhuma aplicação encontrada com esse termo. Tente outro nome, tópico ou linguagem.</p>`;
   const rc = $("#result-count");
   if (rc) {
-    const filtro = state.lang ? ` em ${state.lang}` : "";
+    const filtro = (state.lang ? ` em ${state.lang}` : "") + (state.onlyApk ? " · só com APK" : "");
     rc.textContent = list.length === ALL.length
       ? `${fmt(ALL.length)} aplicações no catálogo${filtro}`
       : `${fmt(list.length)} de ${fmt(ALL.length)} aplicações${filtro}`;
@@ -85,6 +95,13 @@ async function setupHome() {
     $$("#lang-filter .tag").forEach(x => x.classList.toggle("active", x.dataset.lang === state.lang));
     render();
   }));
+
+  const apkEl = $("#only-apk");
+  if (apkEl) {
+    state.onlyApk = params.get("apk") === "1";
+    apkEl.checked = state.onlyApk;
+    apkEl.addEventListener("change", e => { state.onlyApk = e.target.checked; render(); });
+  }
 
   render();
 }
