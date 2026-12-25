@@ -28,9 +28,30 @@ tudo sozinho:
 4. compila o APK Android e publica em `docs/downloads/app-hub.apk`;
 5. commita e republica no GitHub Pages.
 
-Um clique em qualquer aplicativo do catálogo abre o **APK do App Hub** — o
+Um clique no título de qualquer aplicativo do catálogo abre o **APK do App Hub** — o
 catálogo dentro de um app Android, com busca offline e atualização automática.
 O botão **Ver detalhes** continua levando à página do app no site.
+
+### Botão "Instalar APK" (APK do próprio programa)
+
+Quando o programa publica um instalador Android nas releases do GitHub, o card
+ganha um botão **⬇ Instalar APK** que baixa o APK **daquele programa** — o
+Android então abre o instalador dele (pode pedir permissão para instalar de
+fonte desconhecida, como em qualquer APK fora da Play Store). Programa sem
+release com APK simplesmente não mostra o botão. O filtro **Só com APK**,
+junto aos filtros do catálogo, mostra apenas os instaláveis.
+
+Como o APK é descoberto: a cada ciclo o coletor consulta as 5 releases mais
+recentes de um lote de repositórios (orçamento `HUB_APK_REFRESH` por ciclo,
+1 requisição de cota "core" por repo; nunca verificados primeiro, depois os
+mais antigos, com re-checagem após `HUB_APK_RECHECK_DAYS` dias). Rascunhos são
+ignorados; uma release estável com APK vence uma prerelease mais nova, e APK
+de prerelease só é usado se nenhuma estável da janela tiver APK. Havendo
+vários APKs, vence o mais universal: `universal`/`noarch` primeiro, depois
+`arm64-v8a`, depois o sem marca de arquitetura, `armeabi-v7a`, `x86_64` e
+`x86` por último; builds `debug`/`unsigned` são evitados. Versão e tamanho
+aparecem na dica do botão. A página de IA segue a mesma regra
+(`HUB_AI_APK_REFRESH` por execução do `ai_ingest.py`).
 
 ## Compilado de IA (LLMs × Modelos de IA)
 
@@ -82,6 +103,9 @@ Variáveis úteis:
 | `HUB_SEARCH_BUDGET` | `10` | buscas por ciclo |
 | `HUB_PER_PAGE` | `25` | repositórios por busca |
 | `HUB_LANG_REFRESH` | `3` | detalhes de linguagem por ciclo |
+| `HUB_APK_REFRESH` | `10` | repos verificados por ciclo em busca de APK nas releases |
+| `HUB_APK_RECHECK_DAYS` | `7` | dias até re-verificar o APK de um repo |
+| `HUB_AI_APK_REFRESH` | `10` | idem, no compilado de IA (`ai_ingest.py`) |
 | `HUB_DB` | `data/hub.db` | caminho do SQLite |
 
 ## Gerar o site estático
@@ -118,7 +142,7 @@ derivadas (index, `/ia`, detalhes, assets e `sw.js`).
 
 | Método | Rota | Descrição |
 |---|---|---|
-| GET | `/api/apps?q=&language=&sort=stars\|updated\|new\|name` | catálogo |
+| GET | `/api/apps?q=&language=&sort=stars\|updated\|new\|name&apk=1` | catálogo (`apk=1`: só com APK) |
 | GET | `/api/apps/<owner>/<repo>` | detalhe + snapshots + linguagens |
 | POST | `/api/apps` `{"full_name":"owner/repo"}` | adiciona manualmente |
 | POST | `/api/apps/<owner>/<repo>/refresh` | atualiza do GitHub |

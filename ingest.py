@@ -24,6 +24,11 @@ LANG_COLORS = {
 
 SEARCH_BUDGET = int(os.environ.get("HUB_SEARCH_BUDGET", "10"))
 LANG_REFRESH = int(os.environ.get("HUB_LANG_REFRESH", "3"))
+# APK discovery costs 1 core-quota request per repo (recent releases), so it
+# is budgeted per cycle like the language refresh. The CI workflow, which
+# runs with a token, raises it via HUB_APK_REFRESH.
+APK_REFRESH = int(os.environ.get("HUB_APK_REFRESH", "10"))
+APK_RECHECK_DAYS = int(os.environ.get("HUB_APK_RECHECK_DAYS", "7"))
 SEARCH_PER_PAGE = int(os.environ.get("HUB_PER_PAGE", "25"))
 
 CONFIG = {
@@ -81,6 +86,10 @@ class Ingestor:
             try:
                 langs = self.gh._get(f"/repos/{full_name}/languages")
                 db.set_languages(full_name, langs)
+            except Exception:
+                pass
+            try:
+                db.set_apk(full_name, self.gh.apk_for_repo(full_name))
             except Exception:
                 pass
         return is_new, data
@@ -148,6 +157,7 @@ class Ingestor:
             # language breakdown needs /languages (core quota); only when we have
             # budget and only a handful per cycle
             self._refresh_languages(limit=LANG_REFRESH)
+            self._refresh_apks(limit=APK_REFRESH)
             self.state["last_added"] = added
             self.state["last_updated"] = updated
             self.state["last_run"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -190,6 +200,42 @@ class Ingestor:
                 return
             except Exception:
                 continue
+
+    def _refresh_apks(self, limit=10, recheck_days=None):
+        """Look for an installable APK in each repo's recent releases.
+
+        Budgeted per cycle (1 core-quota request per repo): repos never
+        checked come first (most-starred first), then the stalest checks,
+        so the whole catalogue is covered over successive cycles and a
+        known APK is re-checked after HUB_APK_RECHECK_DAYS for new versions.
+        Stops quietly on rate limit; a failed repo keeps its previous data
+        and simply stays in the queue.
+        """
+        if limit <= 0:
+            return 0
+        days = APK_RECHECK_DAYS if recheck_days is None else recheck_days
+        try:
+            with db.connect() as con:
+                rows = con.execute(
+                    """SELECT full_name FROM apps WHERE status='active'
+                       AND (apk_checked_at IS NULL
+                            OR apk_checked_at < datetime('now', ?))
+                       ORDER BY (apk_checked_at IS NOT NULL),
+                                apk_checked_at ASC, stars DESC
+                       LIMIT ?""",
+                    (f"-{int(days)} day", limit)).fetchall()
+        except Exception:
+            return 0
+        done = 0
+        for r in rows:
+            try:
+                db.set_apk(r["full_name"], self.gh.apk_for_repo(r["full_name"]))
+                done += 1
+            except RateLimited:
+                break
+            except Exception:
+                continue
+        return done
 
     # ---------- background loop ----------
     def start(self):

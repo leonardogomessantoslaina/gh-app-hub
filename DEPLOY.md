@@ -67,6 +67,8 @@ e sobe o coletor automaticamente.
 | `HUB_INTERVAL_MIN` | `10` | minutos entre ciclos do coletor |
 | `HUB_SEARCH_BUDGET` | `10` | buscas por ciclo |
 | `HUB_PER_PAGE` | `25` | repositórios por busca |
+| `HUB_APK_REFRESH` | `10` | repos verificados por ciclo em busca de APK nas releases |
+| `HUB_APK_RECHECK_DAYS` | `7` | dias até re-verificar o APK de um repo |
 
 ## PWA
 

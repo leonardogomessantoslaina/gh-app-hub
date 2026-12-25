@@ -58,6 +58,11 @@
   </div>
 </section>
 
+<section class="field-block">
+  <label class="apk-filter"><input type="checkbox" id="only-apk"> Só com APK
+    <span class="muted">(programas com instalador Android nas releases)</span></label>
+</section>
+
 <section id="grid" class="grid">
   {% for a in apps %}
   <article class="card">
@@ -78,6 +83,7 @@
       <span title="forks">⑂ {{ a.forks }}</span>
       {% if a.license %}<span class="muted">{{ a.license }}</span>{% endif %}
       <span class="spacer"></span>
+      {% if a.apk_url %}<a class="btn tiny apk-btn" href="{{ a.apk_url }}" download rel="noopener" title="Baixar o APK deste programa{% if a.apk_version %} ({{ a.apk_version }}){% endif %}">⬇ Instalar APK{% if a.apk_version or a.apk_size %} {{ [a.apk_version, ("%.1f MB"|format(a.apk_size/1048576))|replace(".", ",") if a.apk_size else None]|select|join(" · ") }}{% endif %}</a>{% endif %}
       <a class="btn tiny" href="{{ a.html_url }}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div>
   </article>

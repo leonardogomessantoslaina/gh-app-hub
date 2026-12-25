@@ -1,4 +1,4 @@
-"""GitHub API client: search, repo details, languages, README, issues."""
+"""GitHub API client: search, repo details, languages, README, releases/APK."""
 import os
 import time
 import requests
@@ -83,6 +83,25 @@ class GitHub:
         except Exception:
             return []
 
+    def releases(self, full_name, per_page=5):
+        """Most recent releases (newest first). [] when the repo has none."""
+        r = self._get(f"/repos/{full_name}/releases", {"per_page": per_page}, raw=True)
+        if r.status_code == 404:
+            return []
+        r.raise_for_status()
+        d = r.json()
+        return d if isinstance(d, list) else []
+
+    def apk_for_repo(self, full_name):
+        """Best installable APK from the repo's recent releases, or None.
+
+        One core-quota request (up to 5 releases). Drafts are ignored;
+        a stable release with an APK wins over a newer prerelease, and a
+        prerelease APK is only used when no stable release in the window
+        ships one. Raises RateLimited like every other call.
+        """
+        return find_apk(self.releases(full_name, per_page=5))
+
 
 def normalize_repo(x):
     lic = (x.get("license") or {}).get("spdx_id")
@@ -107,3 +126,60 @@ def normalize_repo(x):
         "archived": x.get("archived", False),
         "fork": x.get("fork", False),
     }
+
+
+# ---------------------------------------------------------------- APK assets
+# Architecture preference, most universal first. A name with no arch marker is
+# usually the universal build, so it sits between arm64 and 32-bit ARM.
+_ARCH_RANK = (
+    (0, ("universal", "noarch", "all-arch", "fat")),
+    (1, ("arm64-v8a", "arm64", "aarch64")),
+    (3, ("armeabi-v7a", "armeabi", "arm-v7", "armv7")),
+    (4, ("x86_64", "x86-64", "amd64")),
+    (5, ("x86", "i386", "i686")),
+)
+
+
+def _apk_rank(name):
+    n = (name or "").lower()
+    rank = 2  # no architecture marker: treat as (probably) universal
+    for r, markers in _ARCH_RANK:
+        if any(m in n for m in markers):
+            rank = r
+            break
+    if "debug" in n:
+        rank += 10  # never prefer a debug build over a release build
+    if "unsigned" in n:
+        rank += 5
+    return rank
+
+
+def pick_apk_asset(assets):
+    """Choose the most universal .apk asset from a release's asset list."""
+    apks = [a for a in (assets or [])
+            if (a.get("name") or "").lower().endswith(".apk")
+            and a.get("browser_download_url")]
+    if not apks:
+        return None
+    return min(apks, key=lambda a: (_apk_rank(a.get("name")),
+                                    -(a.get("size") or 0),
+                                    (a.get("name") or "").lower()))
+
+
+def find_apk(releases):
+    """Best APK across recent releases -> dict(apk_url, apk_name, apk_size,
+    apk_version) or None. Stable releases are scanned newest-first; only if
+    none of them ships an APK do prereleases get a chance."""
+    rels = [r for r in (releases or []) if not r.get("draft")]
+    for pool in ([r for r in rels if not r.get("prerelease")],
+                 [r for r in rels if r.get("prerelease")]):
+        for rel in pool:
+            asset = pick_apk_asset(rel.get("assets"))
+            if asset:
+                return {
+                    "apk_url": asset["browser_download_url"],
+                    "apk_name": asset.get("name"),
+                    "apk_size": asset.get("size"),
+                    "apk_version": rel.get("tag_name") or rel.get("name"),
+                }
+    return None

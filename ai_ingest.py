@@ -26,6 +26,10 @@ STATE_PATH = os.environ.get("HUB_AI_STATE", os.path.join(BASE, "ai_state.json"))
 BUDGET = int(os.environ.get("HUB_AI_BUDGET", "18"))
 PER_PAGE = int(os.environ.get("HUB_AI_PER_PAGE", "60"))
 DO_PINNED = os.environ.get("HUB_AI_PINNED", "1") != "0"
+# APK discovery for the AI catalogue: 1 core-quota request per repo, budgeted
+# per run like everything else; re-checked after a week for new versions.
+APK_REFRESH = int(os.environ.get("HUB_AI_APK_REFRESH", "10"))
+APK_RECHECK_DAYS = int(os.environ.get("HUB_APK_RECHECK_DAYS", "7"))
 
 # Metadados das categorias (ordem = ordem de exibição dos filtros)
 CATEGORIES = {
@@ -282,6 +286,47 @@ def merge_item(items, it, group, category, ts):
     return "updated"
 
 
+def refresh_apks(items, client, limit=None):
+    """Fill apk_* on AI items from their repos' recent releases.
+
+    Never-checked items first (most-starred first), then stalest checks;
+    stops quietly on rate limit. merge_item never touches apk_* fields,
+    so a catalogue refresh cannot erase a known APK.
+    """
+    limit = APK_REFRESH if limit is None else limit
+    if limit <= 0:
+        return 0
+    cutoff = datetime.now(timezone.utc).timestamp() - APK_RECHECK_DAYS * 86400
+
+    def stale(row):
+        ts = row.get("apk_checked_at")
+        if not ts:
+            return True
+        try:
+            return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(
+                tzinfo=timezone.utc).timestamp() < cutoff
+        except Exception:
+            return True
+
+    queue = sorted((r for r in items.values() if stale(r)),
+                   key=lambda r: (bool(r.get("apk_checked_at")),
+                                  r.get("apk_checked_at") or "",
+                                  -(r.get("stars") or 0)))[:limit]
+    done = 0
+    for row in queue:
+        try:
+            info = client.apk_for_repo(row["full_name"]) or {}
+        except RateLimited:
+            break
+        except Exception:
+            continue
+        for k in ("apk_url", "apk_name", "apk_size", "apk_version"):
+            row[k] = info.get(k)
+        row["apk_checked_at"] = now_iso()
+        done += 1
+    return done
+
+
 def main():
     state = load_state()
     items = state.setdefault("items", {})
@@ -331,6 +376,9 @@ def main():
         used += 1
         print(f"[{idx:02d}] {group}/{category}: {added} itens | {q}")
         time.sleep(2.2)
+
+    apk_done = refresh_apks(items, client)
+    print(f"APK: {apk_done} repos verificados nesta execução")
 
     state["cursor"] = (cursor + max(used, 1)) % len(SOURCES)
     state["updated_at"] = ts

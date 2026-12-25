@@ -21,7 +21,8 @@ ing = Ingestor()
 @app.route("/")
 def index():
     stats = db.stats()
-    apps, total = db.list_apps(sort=request.args.get("sort", "stars"), limit=60)
+    apps, total = db.list_apps(sort=request.args.get("sort", "stars"), limit=60,
+                               only_apk=request.args.get("apk") in ("1", "true", "sim"))
     watches = db.list_watch()
     events = db.list_events(30)
     return render_template("index.html", stats=stats, apps=apps, total=total,
@@ -137,7 +138,8 @@ def api_apps():
     sort = request.args.get("sort", "stars")
     limit = min(int(request.args.get("limit", 60)), 200)
     offset = int(request.args.get("offset", 0))
-    items, total = db.list_apps(q, language, sort, limit, offset)
+    only_apk = request.args.get("apk") in ("1", "true", "sim")
+    items, total = db.list_apps(q, language, sort, limit, offset, only_apk=only_apk)
     return jsonify({"total": total, "items": items})
 
 
@@ -231,6 +233,7 @@ def api_sync():
             except Exception as e:
                 db.add_event("error", f"{w['kind']}:{w['value']} falhou: {e}")
         ing._refresh_languages(limit=ingest_mod.LANG_REFRESH)
+        ing._refresh_apks(limit=ingest_mod.APK_REFRESH)
         ing.state["last_added"] = added
         ing.state["last_updated"] = updated
         ing.state["last_run"] = db.now()

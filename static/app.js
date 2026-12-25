@@ -5,6 +5,14 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 function fmt(n) { return Number(n || 0).toLocaleString("pt-BR"); }
 
 /* ---------------- home page ---------------- */
+function apkBtn(a) {
+  if (!a.apk_url) return "";
+  const size = a.apk_size ? ` · ${(a.apk_size / 1048576).toFixed(1).replace(".", ",")} MB` : "";
+  const bits = [a.apk_version, size ? size.slice(3) : ""].filter(Boolean).join(" · ");
+  const ver = bits ? ` (${bits})` : "";
+  return `<a class="btn tiny apk-btn" href="${a.apk_url}" download rel="noopener" title="Baixar o APK deste programa${ver}">⬇ Instalar APK${bits ? " " + bits : ""}</a>`;
+}
+
 function cardHTML(a) {
   const lang = a.language
     ? `<span class="tag lang" style="--c:${(window.LANG_COLORS || {})[a.language] || "#888"}">${a.language}</span>` : "";
@@ -23,6 +31,7 @@ function cardHTML(a) {
       <span title="forks">⑂ ${fmt(a.forks)}</span>
       ${license}
       <span class="spacer"></span>
+      ${apkBtn(a)}
       <a class="btn tiny" href="${a.html_url}" target="_blank" rel="noopener">GitHub ↗</a>
     </div></article>`;
 }
@@ -30,10 +39,10 @@ function cardHTML(a) {
 function setupHome() {
   const grid = $("#grid");
   if (!grid) return;
-  let sort = "stars", q = $("#q")?.value || "", timer = null;
+  let sort = "stars", q = $("#q")?.value || "", timer = null, onlyApk = false;
 
   async function load() {
-    const r = await fetch(`/api/apps?sort=${sort}&q=${encodeURIComponent(q)}&limit=60`);
+    const r = await fetch(`/api/apps?sort=${sort}&q=${encodeURIComponent(q)}&limit=60${onlyApk ? "&apk=1" : ""}`);
     const d = await r.json();
     grid.innerHTML = d.items.length
       ? d.items.map(cardHTML).join("")
@@ -41,6 +50,7 @@ function setupHome() {
   }
 
   $("#q")?.addEventListener("input", e => { q = e.target.value; clearTimeout(timer); timer = setTimeout(load, 250); });
+  $("#only-apk")?.addEventListener("change", e => { onlyApk = e.target.checked; load(); });
   $$("#sort-seg button").forEach(b => b.addEventListener("click", () => {
     $$("#sort-seg button").forEach(x => x.classList.remove("active"));
     b.classList.add("active"); sort = b.dataset.sort; load();

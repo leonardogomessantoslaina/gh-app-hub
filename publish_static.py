@@ -46,6 +46,11 @@ def rebuild(out):
         with open(jp, encoding="utf-8") as f:
             detail = json.load(f)
         detail.pop("status", None)
+        # dados antigos podem não ter os campos de APK no JSON de detalhe:
+        # completa a partir do item do catálogo, sem quebrar a reconstrução
+        for k in ("apk_url", "apk_name", "apk_size", "apk_version", "apk_checked_at"):
+            if not detail.get(k) and a.get(k):
+                detail[k] = a[k]
         os.makedirs(os.path.dirname(page), exist_ok=True)
         bs.build_detail(docs, detail)
         n_detail += 1
@@ -53,7 +58,7 @@ def rebuild(out):
     # 2) listagem + assets + IA + pré-render
     bs.build_index(docs, stats, items)
     bs.build_assets(docs)
-    bs.build_ai(docs)
+    bs.build_ai(docs, apk_map={a["full_name"]: a for a in items if a.get("apk_url")})
     bs.prerender(docs)
     open(os.path.join(docs, ".nojekyll"), "w").close()
 

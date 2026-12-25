@@ -135,8 +135,9 @@ public class MainActivity extends AppCompatActivity {
                     DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
                     req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
                     req.setMimeType(mimetype);
-                    req.setTitle("App Hub");
-                    req.setDescription("Baixando o aplicativo App Hub…");
+                    String file = Uri.parse(url).getLastPathSegment();
+                    req.setTitle(file == null || file.isEmpty() ? "App Hub" : file);
+                    req.setDescription("Baixando o aplicativo…");
                     DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
                     dm.enqueue(req);
                     toast("APK baixado — abra a notificação para instalar");
@@ -151,17 +152,20 @@ public class MainActivity extends AppCompatActivity {
         web.loadUrl(HOME_URL);
     }
 
-    /** Baixa um .apk e abre o instalador do sistema assim que o download terminar. */
+    /** Baixa um .apk (do App Hub ou do programa do card) e deixa o Android
+     *  abrir o instalador assim que o download terminar. */
     private void downloadApk(String url) {
         try {
+            String file = Uri.parse(url).getLastPathSegment();
+            String name = (file == null || file.isEmpty()) ? "App Hub" : file;
             DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
             req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             req.setMimeType("application/vnd.android.package-archive");
-            req.setTitle("App Hub");
-            req.setDescription("Baixando o aplicativo App Hub…");
+            req.setTitle(name);
+            req.setDescription("Baixando " + name + "…");
             DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
             dm.enqueue(req);
-            toast("Download do App Hub iniciado — instale na notificação");
+            toast("Download iniciado — instale na notificação");
         } catch (Exception e) {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));

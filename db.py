@@ -19,6 +19,10 @@ def connect():
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA journal_mode=WAL")
     con.execute("PRAGMA busy_timeout=30000")
+    try:
+        _migrate(con)
+    except Exception:
+        pass
     return con
 
 
@@ -32,7 +36,9 @@ CREATE TABLE IF NOT EXISTS apps (
   source      TEXT DEFAULT 'manual',   -- manual | auto | topic
   status      TEXT DEFAULT 'active',   -- active | hidden
   first_seen  TEXT, last_synced TEXT, last_pushed TEXT,
-  created_at  TEXT, updated_at TEXT
+  created_at  TEXT, updated_at TEXT,
+  apk_url TEXT, apk_name TEXT, apk_size INTEGER, apk_version TEXT,
+  apk_checked_at TEXT
 );
 CREATE TABLE IF NOT EXISTS languages (
   full_name TEXT, lang TEXT, bytes INTEGER,
@@ -61,9 +67,34 @@ CREATE TABLE IF NOT EXISTS events (
 """
 
 
+# Columns added after the first release; existing databases (e.g. the CI
+# cache) get them via guarded ALTER TABLE, without losing any row.
+_MIGRATIONS = {
+    "apps": {
+        "apk_url": "TEXT", "apk_name": "TEXT", "apk_size": "INTEGER",
+        "apk_version": "TEXT", "apk_checked_at": "TEXT",
+    },
+}
+_migrated_for = set()
+
+
+def _migrate(con):
+    if DB_PATH in _migrated_for:
+        return
+    for table, cols in _MIGRATIONS.items():
+        have = {r[1] for r in con.execute(f"PRAGMA table_info({table})")}
+        if not have:
+            continue  # table does not exist yet; SCHEMA will create it whole
+        for col, decl in cols.items():
+            if col not in have:
+                con.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
+    _migrated_for.add(DB_PATH)
+
+
 def init():
     with connect() as con:
         con.executescript(SCHEMA)
+        _migrate(con)
 
 
 # ---------- settings ----------
@@ -133,7 +164,7 @@ def upsert_app(a, source="manual", cycle_ts=None):
         con.close()
 
 
-def list_apps(q="", language="", sort="stars", limit=100, offset=0):
+def list_apps(q="", language="", sort="stars", limit=100, offset=0, only_apk=False):
     where = ["status='active'"]
     args = []
     if q:
@@ -141,6 +172,8 @@ def list_apps(q="", language="", sort="stars", limit=100, offset=0):
         args += [f"%{q}%"] * 4
     if language:
         where.append("language=?"); args.append(language)
+    if only_apk:
+        where.append("apk_url IS NOT NULL AND apk_url <> ''")
     order = {"stars": "stars DESC", "updated": "last_pushed DESC",
              "new": "first_seen DESC", "name": "name COLLATE NOCASE ASC"}.get(sort, "stars DESC")
     sql = f"SELECT * FROM apps WHERE {' AND '.join(where)} ORDER BY {order} LIMIT ? OFFSET ?"
@@ -163,6 +196,21 @@ def get_app(full_name):
         return d
 
 
+def set_apk(full_name, info):
+    """Record the APK found in the repo's releases (info=None: none found).
+
+    Always stamps apk_checked_at, so the collector knows when to look again.
+    Only the apk_* columns are touched; upsert_app never writes them, so a
+    catalogue refresh cannot erase a known APK.
+    """
+    info = info or {}
+    with connect() as con:
+        con.execute("""UPDATE apps SET apk_url=?, apk_name=?, apk_size=?,
+            apk_version=?, apk_checked_at=? WHERE full_name=?""",
+                    (info.get("apk_url"), info.get("apk_name"), info.get("apk_size"),
+                     info.get("apk_version"), now(), full_name))
+
+
 def set_status(full_name, status):
     with connect() as con:
         con.execute("UPDATE apps SET status=? WHERE full_name=?", (status, full_name))
@@ -181,7 +229,9 @@ def stats():
                                AND language IS NOT NULL GROUP BY language ORDER BY c DESC LIMIT 12""").fetchall()
         new = con.execute("""SELECT COUNT(*) c FROM apps WHERE status='active'
                              AND first_seen >= datetime('now','-7 day')""").fetchone()["c"]
-        return {"apps": a["c"], "stars": a["s"], "new_7d": new,
+        apk = con.execute("""SELECT COUNT(*) c FROM apps WHERE status='active'
+            AND apk_url IS NOT NULL AND apk_url <> ''""").fetchone()["c"]
+        return {"apps": a["c"], "stars": a["s"], "new_7d": new, "apk": apk,
                 "langs": [dict(x) for x in langs]}
 
 

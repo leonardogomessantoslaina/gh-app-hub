@@ -13,7 +13,8 @@
     </div>
     <div class="detail-actions">
       <button class="btn" id="btn-refresh">Atualizar dados</button>
-      <a class="btn primary" href="{{ a.html_url }}" target="_blank" rel="noopener">Abrir repositório no GitHub ↗</a>
+      {% if a.apk_url %}<a class="btn primary apk-btn" href="{{ a.apk_url }}" download rel="noopener" title="Baixar o APK deste programa{% if a.apk_version %} ({{ a.apk_version }}){% endif %}">⬇ Instalar APK{% if a.apk_version or a.apk_size %} {{ [a.apk_version, ("%.1f MB"|format(a.apk_size/1048576))|replace(".", ",") if a.apk_size else None]|select|join(" · ") }}{% endif %}</a>{% endif %}
+      <a class="btn{% if not a.apk_url %} primary{% endif %}" href="{{ a.html_url }}" target="_blank" rel="noopener">Abrir repositório no GitHub ↗</a>
       <button class="btn danger" id="btn-remove">Remover do hub</button>
     </div>
   </div>
