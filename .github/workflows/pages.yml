@@ -52,15 +52,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HUB_PER_PAGE: '100'
-          HUB_SEARCH_BUDGET: '20'
-          HUB_APK_REFRESH: '80'
+          HUB_SEARCH_BUDGET: '9'
+          HUB_APK_REFRESH: '100'
+          HUB_APK_RECHECK_DAYS: '2'
         run: |
           python - <<'PY'
           import time
           import ingest
           ingest.bootstrap()
           ing = ingest.Ingestor()
-          # o banco vem do cache: cada ciclo rota as fontes e amplia o acervo
+          # o banco vem do cache: cada ciclo rota fontes, sort (stars/updated) e página
           for i in range(3):
               print(f"cycle {i+1}:", ing.run_once())
               if i < 2:
@@ -70,9 +71,10 @@ jobs:
       - name: Collect AI models (LLMs & Modelos de IA)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HUB_AI_BUDGET: '11'
+          HUB_AI_BUDGET: '12'
           HUB_AI_PINNED: '1'
-          HUB_AI_APK_REFRESH: '40'
+          HUB_AI_APK_REFRESH: '60'
+          HUB_APK_RECHECK_DAYS: '2'
         run: python ai_ingest.py
 
       - name: Build static site

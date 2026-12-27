@@ -16,8 +16,9 @@ GitHub Actions acumula e atualiza o catálogo entre execuções.
 """
 import json
 import os
+import re
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from github_api import GitHub, RateLimited
 
@@ -26,10 +27,20 @@ STATE_PATH = os.environ.get("HUB_AI_STATE", os.path.join(BASE, "ai_state.json"))
 BUDGET = int(os.environ.get("HUB_AI_BUDGET", "18"))
 PER_PAGE = int(os.environ.get("HUB_AI_PER_PAGE", "60"))
 DO_PINNED = os.environ.get("HUB_AI_PINNED", "1") != "0"
-# APK discovery for the AI catalogue: 1 core-quota request per repo, budgeted
-# per run like everything else; re-checked after a week for new versions.
+# APK & release discovery for the AI catalogue: 1 core-quota request per repo;
+# re-checked immediately after a fresh push or every APK_RECHECK_DAYS days.
 APK_REFRESH = int(os.environ.get("HUB_AI_APK_REFRESH", "10"))
-APK_RECHECK_DAYS = int(os.environ.get("HUB_APK_RECHECK_DAYS", "7"))
+APK_RECHECK_DAYS = int(os.environ.get("HUB_APK_RECHECK_DAYS", "2"))
+
+_DAYS_AGO_RE = re.compile(r"\{days_ago:(\d+)\}")
+
+
+def expand_query(q, now_dt=None):
+    base = now_dt or datetime.now(timezone.utc)
+    return _DAYS_AGO_RE.sub(
+        lambda m: (base - timedelta(days=int(m.group(1)))).strftime("%Y-%m-%d"),
+        q,
+    )
 
 # Metadados das categorias (ordem = ordem de exibição dos filtros)
 CATEGORIES = {
@@ -82,6 +93,9 @@ SOURCES = [
     ("model", "video", "wan2 in:name video stars:>100"),
     ("model", "video", "skyreels in:name stars:>100"),
     ("model", "embeddings", "\"embedding model\" in:description stars:>400"),
+    ("llm", "texto", "topic:llm stars:>80 created:>{days_ago:45}"),
+    ("model", "audio", "topic:text-to-speech stars:>50 created:>{days_ago:60}"),
+    ("model", "imagem", "topic:diffusion-models stars:>80 created:>{days_ago:60}"),
 ]
 
 # Modelos emblemáticos buscados diretamente (curadoria) — (grupo_hint, categoria_hint, full_name)
@@ -287,21 +301,32 @@ def merge_item(items, it, group, category, ts):
     return "updated"
 
 
-def refresh_apks(items, client, limit=None):
+def refresh_apks(items, client, limit=None, recheck_days=None):
     """Fill apk_* and release_* on AI items from their repos' recent releases.
 
-    Never-checked items first (most-starred first), then stalest checks;
-    stops quietly on rate limit. merge_item never touches apk_* or release_*
+    Priority:
+      1. Never-checked items (most-starred first)
+      2. Items pushed since last check (pushed_at > apk_checked_at)
+      3. Stalest checks older than `recheck_days` (default 2 days)
+    Stops quietly on rate limit. merge_item never touches apk_* or release_*
     fields, so a catalogue refresh cannot erase them.
     """
     limit = APK_REFRESH if limit is None else limit
     if limit <= 0:
         return 0
-    cutoff = datetime.now(timezone.utc).timestamp() - APK_RECHECK_DAYS * 86400
+    days = APK_RECHECK_DAYS if recheck_days is None else recheck_days
+    cutoff = datetime.now(timezone.utc).timestamp() - int(days) * 86400
+
+    def is_fresh_push(row):
+        ts = row.get("apk_checked_at") or ""
+        pushed = row.get("pushed_at") or ""
+        return bool(ts and pushed and pushed > ts)
 
     def stale(row):
         ts = row.get("apk_checked_at")
         if not ts:
+            return True
+        if is_fresh_push(row):
             return True
         try:
             return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(
@@ -309,10 +334,16 @@ def refresh_apks(items, client, limit=None):
         except Exception:
             return True
 
-    queue = sorted((r for r in items.values() if stale(r)),
-                   key=lambda r: (bool(r.get("apk_checked_at")),
-                                  r.get("apk_checked_at") or "",
-                                  -(r.get("stars") or 0)))[:limit]
+    def priority(row):
+        if not row.get("apk_checked_at"):
+            tier = 0
+        elif is_fresh_push(row):
+            tier = 1
+        else:
+            tier = 2
+        return (tier, row.get("apk_checked_at") or "", -(row.get("stars") or 0))
+
+    queue = sorted((r for r in items.values() if stale(r)), key=priority)[:limit]
     done = 0
     for row in queue:
         try:
@@ -357,17 +388,20 @@ def main():
             except Exception as e:
                 print(f"  pin {fn} falhou: {e}")
 
-    # 2) buscas com orçamento e round-robin
+    # 2) buscas com orçamento, round-robin e alternância stars/updated
     cursor = int(state.get("cursor", 0)) % len(SOURCES)
+    round_num = int(state.get("round", 0))
+    sort_mode = "updated" if (round_num % 2 == 1) else "stars"
     budget = min(BUDGET, len(SOURCES))
     used = 0
     for i in range(budget):
         idx = (cursor + i) % len(SOURCES)
-        group, category, q = SOURCES[idx]
+        group, category, raw_q = SOURCES[idx]
+        q = expand_query(raw_q)
         res = None
         for attempt in range(2):
             try:
-                res = client.search(q, per_page=PER_PAGE)
+                res = client.search(q, sort=sort_mode, per_page=PER_PAGE)
                 break
             except RateLimited as e:
                 wait = max(5, min(60, e.reset - time.time()))
@@ -385,13 +419,16 @@ def main():
             merge_item(items, it, group, category, ts)
             added += 1
         used += 1
-        print(f"[{idx:02d}] {group}/{category}: {added} itens | {q}")
+        print(f"[{idx:02d}] {group}/{category} ({sort_mode}): {added} itens | {q}")
         time.sleep(2.2)
 
     apk_done = refresh_apks(items, client)
     print(f"APK: {apk_done} repos verificados nesta execução")
 
-    state["cursor"] = (cursor + max(used, 1)) % len(SOURCES)
+    next_cursor = cursor + max(used, 1)
+    if next_cursor >= len(SOURCES):
+        state["round"] = round_num + 1
+    state["cursor"] = next_cursor % len(SOURCES)
     state["updated_at"] = ts
     save_state(state)
 

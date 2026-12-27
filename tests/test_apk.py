@@ -449,5 +449,113 @@ class AndroidInstallGuide(unittest.TestCase):
         self.assertIn("&gt;_ Linha de comando", ai_html)
 
 
+class ContinuousDiscoveryAndReleaseRecheck(unittest.TestCase):
+    def test_expand_dynamic_query_and_search_round_rotation(self):
+        from datetime import datetime, timezone
+        import ingest
+        import ai_ingest
+        fixed = datetime(2026, 12, 27, 12, 0, 0, tzinfo=timezone.utc)
+        self.assertEqual(
+            ingest._q_for("query", "stars:>30 created:>{days_ago:30}", now_dt=fixed),
+            "stars:>30 created:>2026-11-27",
+        )
+        self.assertEqual(
+            ai_ingest.expand_query("topic:llm created:>{days_ago:45}", now_dt=fixed),
+            "topic:llm created:>2026-11-12",
+        )
+        self.assertEqual(ingest._search_params_for_round("topic", "android-app", 0), ("stars", 1))
+        self.assertEqual(ingest._search_params_for_round("topic", "android-app", 1), ("updated", 1))
+        self.assertEqual(ingest._search_params_for_round("topic", "android-app", 2), ("stars", 2))
+        self.assertEqual(
+            ingest._search_params_for_round("query", "stars:>30 created:>{days_ago:30}", 1),
+            ("updated", 1),
+        )
+        self.assertEqual(
+            ingest._search_params_for_round("query", "stars:>30 created:>{days_ago:30}", 2),
+            ("stars", 1),
+        )
+
+    def test_refresh_apks_rechecks_immediately_when_pushed_after_last_check(self):
+        import ingest
+        tmp = tempfile.mkdtemp()
+        old = db.DB_PATH
+        db.DB_PATH = os.path.join(tmp, "hub.db")
+        db._migrated_for.discard(db.DB_PATH)
+        try:
+            db.init()
+            # 1) já checado agora, sem push novo -> NÃO deve rechecar
+            db.upsert_app({"full_name": "d/quiet", "name": "quiet", "owner": "d",
+                           "description": "", "html_url": "https://x", "stars": 500,
+                           "forks": 0, "topics": [], "pushed_at": "2026-12-20T00:00:00Z"})
+            db.set_release_info("d/quiet", {"release_tag": "v1.0"})
+            # 2) checado antes, mas recebeu push mais recente -> DEVE rechecar já
+            db.upsert_app({"full_name": "d/pushed", "name": "pushed", "owner": "d",
+                           "description": "", "html_url": "https://x", "stars": 200,
+                           "forks": 0, "topics": ["android"], "pushed_at": "2099-01-01T00:00:00Z"})
+            db.set_release_info("d/pushed", {"release_tag": "v1.0"})
+            # 3) checado há mais de 2 dias -> DEVE rechecar
+            db.upsert_app({"full_name": "d/stale", "name": "stale", "owner": "d",
+                           "description": "", "html_url": "https://x", "stars": 100,
+                           "forks": 0, "topics": [], "pushed_at": "2026-01-01T00:00:00Z"})
+            with db.connect() as con:
+                con.execute("UPDATE apps SET apk_checked_at=? WHERE full_name=?",
+                            ("2025-01-01T00:00:00Z", "d/stale"))
+
+            ing = ingest.Ingestor.__new__(ingest.Ingestor)
+            checked = []
+
+            class FakeGH:
+                def release_info_for_repo(self, fn):
+                    checked.append(fn)
+                    return {"release_tag": "v2.0", "apk_url": "https://example.test/v2.apk",
+                            "apk_name": "v2.apk", "apk_size": 10, "apk_version": "v2.0"}
+
+            ing.gh = FakeGH()
+            done = ing._refresh_apks(limit=10, recheck_days=2)
+            self.assertEqual(done, 2)
+            self.assertEqual(checked, ["d/pushed", "d/stale"])
+            self.assertEqual(db.get_app("d/pushed")["release_tag"], "v2.0")
+        finally:
+            db.DB_PATH = old
+
+    def test_ai_refresh_apks_rechecks_on_fresh_push(self):
+        import ai_ingest
+        now_ts = ai_ingest.now_iso()
+        items = {
+            "a/quiet": {"full_name": "a/quiet", "stars": 500, "pushed_at": "2020-01-01T00:00:00Z",
+                        "apk_checked_at": now_ts},
+            "a/pushed": {"full_name": "a/pushed", "stars": 100, "pushed_at": "2099-01-01T00:00:00Z",
+                         "apk_checked_at": now_ts},
+        }
+        calls = []
+
+        class FakeGH:
+            def release_info_for_repo(self, fn):
+                calls.append(fn)
+                return {"release_tag": "v3.0"}
+
+        done = ai_ingest.refresh_apks(items, FakeGH(), limit=5, recheck_days=2)
+        self.assertEqual(done, 1)
+        self.assertEqual(calls, ["a/pushed"])
+        self.assertEqual(items["a/pushed"]["release_tag"], "v3.0")
+
+    def test_bootstrap_adds_discovery_watches_v2_to_existing_db(self):
+        import ingest
+        tmp = tempfile.mkdtemp()
+        old = db.DB_PATH
+        db.DB_PATH = os.path.join(tmp, "hub.db")
+        db._migrated_for.discard(db.DB_PATH)
+        try:
+            db.init()
+            db.set_setting("bootstrapped", True)
+            db.set_setting("android_watches_v1", True)
+            ingest.bootstrap()
+            values = {w["value"] for w in db.list_watch()}
+            for _, v in ingest.DISCOVERY_WATCHES_V2:
+                self.assertIn(v, values)
+        finally:
+            db.DB_PATH = old
+
+
 if __name__ == "__main__":
     unittest.main()
