@@ -191,7 +191,8 @@ def _card(a):
               if a.get("owner_avatar") else "")
     owner = a.get("owner") or ""
     name = a.get("name") or ""
-    detail_href = f"app/{esc(a['full_name'])}/index.html"
+    fn = a.get("full_name") or ""
+    detail_href = f"app/{esc(fn)}/index.html"
     return f"""<article class="card">
     <a class="card-top" href="{detail_href}" title="Abrir página de {esc(name)} (detalhes, último release e APK)">
       {avatar}
@@ -204,15 +205,14 @@ def _card(a):
       <span title="forks">⑂ {fmt(a.get("forks"))}</span>
       {lic}
       <span class="spacer"></span>
+      <button type="button" class="btn tiny fav-btn" data-fav="{esc(fn)}" aria-pressed="false" title="Salvar nos favoritos">☆</button>
       <a class="btn tiny" href="{detail_href}">Ver detalhes</a>
       <a class="btn tiny" href="{esc(a.get('html_url') or '#')}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article>"""
 
 
 def build_index(out, stats, apps):
-    cards = "".join(_card(a) for a in apps)
-    if not cards:
-        cards = '<p class="empty">Nenhuma aplicação ainda.</p>'
+    apk_count = sum(1 for a in apps if a.get("apk_url"))
     langs = "".join(
         f'<span class="tag lang" style="--c:{LANG_COLORS.get(l["l"], "#888")}" '
         f'data-lang="{esc(l["l"])}">{esc(l["l"])} <b>{l["c"]}</b></span>'
@@ -226,8 +226,8 @@ def build_index(out, stats, apps):
   </div>
   <div class="stats">
     <div class="stat"><b id="st-apps">{fmt(stats.get("apps"))}</b><span>aplicações catalogadas</span></div>
+    <div class="stat"><b id="st-apk">{fmt(apk_count)}</b><span>com APK pronto</span></div>
     <div class="stat"><b id="st-stars">{fmt(stats.get("stars"))}</b><span>estrelas somadas</span></div>
-    <div class="stat"><b>{fmt(stats.get("new_7d"))}</b><span>novas nos últimos 7 dias</span></div>
     <div class="stat"><b>{len(stats.get("langs", []))}</b><span>linguagens mapeadas</span></div>
   </div>
 </section>
@@ -251,12 +251,23 @@ def build_index(out, stats, apps):
 </section>
 <section class="field-block">
   <span class="field-label">Filtrar por linguagem</span>
-  <div class="tags" id="lang-filter" style="margin-bottom:14px">{langs}</div>
-  <label class="apk-filter"><input type="checkbox" id="only-apk"> Só com APK
-    <span class="muted">(programas com instalador Android nas releases)</span></label>
+  <div class="tags" id="lang-filter" style="margin-bottom:12px">{langs}</div>
+  <div class="filter-row">
+    <div class="quick-filters" id="mode-filter" role="group" aria-label="Filtrar por tipo de instalação">
+      <button type="button" class="q-chip active" data-mode="">Todos</button>
+      <button type="button" class="q-chip" data-mode="apk">Com APK <span class="n" id="mode-apk-count">{fmt(apk_count)}</span></button>
+      <button type="button" class="q-chip" data-mode="web">Web / PWA</button>
+      <button type="button" class="q-chip" data-mode="termux">CLI / Termux</button>
+      <button type="button" class="q-chip" data-mode="fav">★ Favoritos <span class="n" id="fav-count">0</span></button>
+    </div>
+    <label class="apk-filter"><input type="checkbox" id="only-apk"> Só com APK (<span id="apk-count">{fmt(apk_count)}</span>)</label>
+  </div>
 </section>
 <p class="muted" id="result-count" role="status" aria-live="polite"></p>
 <section id="grid" class="grid"><!--PRERENDER_GRID--></section>
+<div class="load-more-wrap">
+  <button type="button" class="btn" id="btn-more-home" hidden></button>
+</div>
 """
     html = _base_html("./", "GitHub App Hub — catálogo de aplicações", body)
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
@@ -314,9 +325,16 @@ def android_install_guide(a, *, is_ai=False, readme=""):
     lang = (a.get("language") or "").strip()
     topics = {str(t).lower() for t in (a.get("topics") or [])}
     desc_low = (a.get("description") or "").lower()
-    stores = gh_mod.extract_android_store_links(
+    stores = []
+    seen_store = set()
+    for s in list(a.get("android_stores") or []) + gh_mod.extract_android_store_links(
         a.get("homepage"), a.get("description"), a.get("release_body"), readme
-    )
+    ):
+        k = (s or {}).get("key")
+        u = safe_http_url((s or {}).get("url"))
+        if k and u and k not in seen_store:
+            seen_store.add(k)
+            stores.append({"key": k, "label": s.get("label") or k, "url": u})
 
     if a.get("apk_url"):
         return {
@@ -440,7 +458,6 @@ def android_install_guide(a, *, is_ai=False, readme=""):
 def _android_guide_html(a, releases_url, *, is_ai=False, readme=""):
     """Render the Android download / installation guide block inside the detail page."""
     guide = android_install_guide(a, is_ai=is_ai, readme=readme)
-    stores_html = ""
     store_btns = [
         f'<a class="btn primary apk-btn" href="{esc(s["url"])}" target="_blank" rel="noopener">⬇ Baixar no {esc(s["label"])} ↗</a>'
         for s in guide["stores"]
@@ -464,14 +481,39 @@ def _android_guide_html(a, releases_url, *, is_ai=False, readme=""):
 
     cmd_html = ""
     if guide["commands"]:
-        cmd_html = (f'<pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0">'
-                    f'<code>{esc(guide["commands"])}</code></pre>')
+        cmd_html = (f'<div class="cmd-wrap">'
+                    f'<span class="copy">'
+                    f'<button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button>'
+                    f'<span class="copy-tip" role="status"></span>'
+                    f'</span>'
+                    f'<pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0">'
+                    f'<code id="termux-cmd">{esc(guide["commands"])}</code></pre>'
+                    f'</div>')
     return (f'<div class="android-guide" id="android-guide">'
             f'<h3>{esc(guide["title"])}</h3>'
             f'<p>{esc(guide["summary"])}</p>'
             f'{stores_html}'
             f'<ol class="guide-steps">{steps_li}</ol>'
             f'{cmd_html}'
+            f'</div>')
+
+
+def _release_assets_html(a):
+    """Render cached release assets offline/statically when available."""
+    assets = [x for x in (a.get("release_assets") or [])
+              if isinstance(x, dict) and x.get("name") and safe_http_url(x.get("url"))]
+    if not assets:
+        return '<div id="release-assets" class="release-assets" hidden></div>'
+    items_html = "".join(
+        f'<li class="asset-item">'
+        f'<a href="{esc(x["url"])}" download rel="noopener">⬇ {esc(x["name"])}</a>'
+        f'<span class="muted">{esc(fmt_size(x.get("size")) or "download")}</span>'
+        f'</li>'
+        for x in assets[:10]
+    )
+    return (f'<div id="release-assets" class="release-assets">'
+            f'<h3>Arquivos disponíveis para download neste release</h3>'
+            f'<ul class="asset-list">{items_html}</ul>'
             f'</div>')
 
 
@@ -517,7 +559,7 @@ def _release_content_html(a, releases_url):
         badges.append(f'<span class="muted">Publicado em {esc(rdate)}</span>')
     title_html = f'<h3 class="release-title">{esc(rname)}</h3>' if (rname and rname != tag) else ""
     if rbody:
-        notes_html = f'<div class="release-notes" role="region" aria-label="Notas do último release" tabindex="0">{esc(rbody)}</div>'
+        notes_html = f'<div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">{esc(rbody)}</div>'
     elif has_release_meta:
         notes_html = '<p class="muted">Sem notas detalhadas publicadas neste release.</p>'
     else:
@@ -577,6 +619,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
     elif a.get("apk_version"):
         rel_meta = f'Versão {esc(a["apk_version"])}'
 
+    fn = a.get("full_name") or ""
     app_json = json.dumps(a, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\!--")
     body = f"""
 <a class="back" href="{esc(back_href)}">{esc(back_label)}</a>
@@ -586,11 +629,13 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
       {f'<img src="{esc(a["owner_avatar"])}" alt="" width="58" height="58" class="avatar">' if a.get("owner_avatar") else ""}
       <div>
         <h1>{esc(a.get("name"))}</h1>
-        <div class="muted">{esc(a.get("owner"))} · {esc(a.get("full_name"))}</div>
+        <div class="muted">{esc(a.get("owner"))} · {esc(fn)}</div>
       </div>
     </div>
     <div class="detail-actions" id="detail-actions">
       {apk_button(a, cls="btn primary apk-btn", elem_id="detail-apk-top")}
+      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="{esc(fn)}" aria-pressed="false">☆ Favoritar</button>
+      <button type="button" class="btn" id="btn-share">Compartilhar</button>
       {f'<a class="btn" href="{esc(homepage)}" target="_blank" rel="noopener">Site oficial ↗</a>' if homepage else ""}
       <a class="btn{"" if a.get("apk_url") else " primary"}" id="detail-gh-btn" href="{esc(html_url)}" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
     </div>
@@ -613,7 +658,8 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
     {f'<div class="tags">{topics}</div>' if topics else ""}
     <details class="readme-details" id="readme-box" hidden>
       <summary>Ler documentação (README) do projeto</summary>
-      <pre class="readme" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
     </details>
   </section>
 
@@ -625,7 +671,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
     {_apk_download_box(a, releases_url)}
     {_android_guide_html(a, releases_url, is_ai=(page == "ai"))}
     {_release_content_html(a, releases_url)}
-    <div id="release-assets" class="release-assets" hidden></div>
+    {_release_assets_html(a)}
   </section>
 
   {langbar}
@@ -643,7 +689,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v7";
+const CACHE = "gh-hub-static-v8";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -746,6 +792,8 @@ def build_ai(out, apk_map=None):
             "release_date": r.get("release_date") or extra.get("release_date"),
             "release_url": r.get("release_url") or extra.get("release_url"),
             "release_prerelease": r.get("release_prerelease") or extra.get("release_prerelease") or False,
+            "release_assets": r.get("release_assets") or extra.get("release_assets") or [],
+            "android_stores": r.get("android_stores") or extra.get("android_stores") or [],
             "group": r.get("group") or "model",
             "category": r.get("category") or "texto",
             "history": (r.get("history") or [])[-24:],
@@ -754,6 +802,7 @@ def build_ai(out, apk_map=None):
 
     llm_n = sum(1 for x in items if x["group"] == "llm")
     model_n = len(items) - llm_n
+    ai_apk_n = sum(1 for x in items if x.get("apk_url"))
     payload = {
         "updated_at": state.get("updated_at"),
         "categories": CATEGORIES,
@@ -783,7 +832,11 @@ def build_ai(out, apk_map=None):
 <div class="field-block">
   <span class="field-label">Filtrar por tipo de modelo</span>
   <div class="ai-cats" id="ai-cats" role="group" aria-label="Filtrar por tipo de modelo"></div>
-  <p class="muted" id="ai-cat-desc" style="margin:8px 0 16px"></p>
+  <p class="muted" id="ai-cat-desc" style="margin:8px 0 12px"></p>
+  <div class="filter-row">
+    <label class="apk-filter"><input type="checkbox" id="ai-only-apk"> Só com APK (<span id="ai-apk-count">{fmt(ai_apk_n)}</span>)</label>
+    <label class="apk-filter"><input type="checkbox" id="ai-only-fav"> ★ Só favoritos (<span id="ai-fav-count">0</span>)</label>
+  </div>
 </div>
 
 <section class="toolbar">
@@ -805,7 +858,7 @@ def build_ai(out, apk_map=None):
 </section>
 <p class="muted" id="ai-count" role="status" aria-live="polite"></p>
 <section class="grid" id="ai-grid"><!--PRERENDER_AI--></section>
-<div style="text-align:center;margin-bottom:30px">
+<div class="load-more-wrap">
   <button type="button" class="btn" id="btn-more" hidden></button>
 </div>
 """
@@ -942,10 +995,10 @@ var t=(a.topics||[]).slice(0,3).map(function(x){return '<span class="tag">#'+e(x
 var d=(a.description||"");var dd=e(d.slice(0,160))+(d.length>160?"…":"");
 var apkt=a.apk_url?'<span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar">APK</span>':"";
 var href=ROOT+'app/'+e(a.full_name)+'/index.html';
-return '<article class="card"><a class="card-top" href="'+href+'" title="Abrir página de '+e(a.name)+' (detalhes, último release e APK)">'+(a.owner_avatar?'<img src="'+e(a.owner_avatar)+'" alt="" width="38" height="38" loading="lazy">':"")+'<div><h3>'+e(a.name)+'</h3><div class="muted">'+e(a.owner)+'/'+e(a.name)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags">'+l+apkt+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(a.stars)+'</span><span title="forks">⑂ '+f(a.forks)+'</span>'+li+'<span class="spacer"></span><a class="btn tiny" href="'+href+'">Ver detalhes</a><a class="btn tiny" href="'+e(a.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
+return '<article class="card"><a class="card-top" href="'+href+'" title="Abrir página de '+e(a.name)+' (detalhes, último release e APK)">'+(a.owner_avatar?'<img src="'+e(a.owner_avatar)+'" alt="" width="38" height="38" loading="lazy">':"")+'<div><h3>'+e(a.name)+'</h3><div class="muted">'+e(a.owner)+'/'+e(a.name)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags">'+l+apkt+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(a.stars)+'</span><span title="forks">⑂ '+f(a.forks)+'</span>'+li+'<span class="spacer"></span><button type="button" class="btn tiny fav-btn" data-fav="'+e(a.full_name)+'" aria-pressed="false" title="Salvar nos favoritos">☆</button><a class="btn tiny" href="'+href+'">Ver detalhes</a><a class="btn tiny" href="'+e(a.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
 var s=(A.slice().sort(function(x,y){return (y.stars||0)-(x.stars||0);}));var g=document.getElementById("grid");
-if(g){g.innerHTML=s.map(card).join("");}
-var rc=document.getElementById("result-count");if(rc)rc.textContent=f(s.length)+" aplicações no catálogo";
+if(g&&!g.children.length){g.innerHTML=s.slice(0,60).map(card).join("");}
+var rc=document.getElementById("result-count");if(rc&&!rc.textContent)rc.textContent=f(s.length)+" aplicações no catálogo";
 })();"""
 
 _RENDER_MODEL_JS = r"""
@@ -959,18 +1012,17 @@ var t=(x.topics||[]).slice(0,3).map(function(z){return '<span class="tag">#'+e(z
 var d=(x.description||"");var dd=e(d.slice(0,170))+(d.length>170?"…":"");
 var apkt=x.apk_url?'<span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar">APK</span>':"";
 var href=ROOT+'ia/app/'+e(x.full_name)+'/index.html';
-return '<article class="card" data-fn="'+e(x.full_name)+'"><a class="card-top" href="'+href+'" title="Abrir página de '+e(x.name)+' (detalhes, último release e APK)">'+(x.owner_avatar?'<img src="'+e(x.owner_avatar)+'" alt="" width="38" height="38" loading="lazy">':"")+'<div><h3>'+e(x.name)+'</h3><div class="muted">'+e(x.owner)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags"><span class="tag" style="color:'+col+';border-color:'+col+'">'+e(lab)+'</span>'+l+apkt+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(x.stars)+'</span><span title="forks">⑂ '+f(x.forks)+'</span><span class="spacer"></span><a class="btn tiny" href="'+href+'">Ver detalhes</a><a class="btn tiny" href="'+e(x.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
-var g=document.getElementById("ai-grid");if(g)g.innerHTML=items.map(card).join("");
-var c=document.getElementById("ai-count");if(c)c.textContent=f(items.length)+" LLMs encontrados";
+return '<article class="card" data-fn="'+e(x.full_name)+'"><a class="card-top" href="'+href+'" title="Abrir página de '+e(x.name)+' (detalhes, último release e APK)">'+(x.owner_avatar?'<img src="'+e(x.owner_avatar)+'" alt="" width="38" height="38" loading="lazy">':"")+'<div><h3>'+e(x.name)+'</h3><div class="muted">'+e(x.owner)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags"><span class="tag" style="color:'+col+';border-color:'+col+'">'+e(lab)+'</span>'+l+apkt+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(x.stars)+'</span><span title="forks">⑂ '+f(x.forks)+'</span><span class="spacer"></span><button type="button" class="btn tiny fav-btn" data-fav="'+e(x.full_name)+'" aria-pressed="false" title="Salvar nos favoritos">☆</button><a class="btn tiny" href="'+href+'">Ver detalhes</a><a class="btn tiny" href="'+e(x.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
+var g=document.getElementById("ai-grid");if(g&&!g.children.length)g.innerHTML=items.slice(0,60).map(card).join("");
+var c=document.getElementById("ai-count");if(c&&!c.textContent)c.textContent=f(items.length)+" LLMs encontrados";
 }catch(__e){console.error(__e);}})();"""
 
 
 def prerender(out):
-    """Pré-renderiza os cartões no HTML para a página funcionar mesmo sem JavaScript.
+    """Pré-renderiza os primeiros cartões no HTML para carregamento rápido mesmo sem JS.
 
     Lê data/apps.json e data/ai.json (mesmos dados do front-end) e gera os
-    cartões em Python; também anexa o script do renderizador com o payload
-    inline (para funcionar sem serviço de dados, ex.: file://).
+    primeiros 60 cartões em Python; o restante carrega progressivamente no front.
     """
     out = os.path.abspath(out)
     home_cards = ai_cards = ""
@@ -980,7 +1032,7 @@ def prerender(out):
             d = json.load(f)
         items = d.get("items", []) if isinstance(d, dict) else d
         items = sorted(items, key=lambda a: -(a.get("stars") or 0))
-        home_cards = "".join(_card(a) for a in items)
+        home_cards = "".join(_card(a) for a in items[:60])
         if not home_cards:
             home_cards = '<p class="empty">Nenhuma aplicação ainda.</p>'
     ap = os.path.join(out, "data", "ai.json")
@@ -989,7 +1041,7 @@ def prerender(out):
             d = json.load(f)
         items = [x for x in d.get("items", []) if x.get("group") == "llm"]
         items = sorted(items, key=lambda x: -(x.get("stars") or 0))
-        ai_cards = "".join(_ai_card(x, d.get("categories", {})) for x in items)
+        ai_cards = "".join(_ai_card(x, d.get("categories", {})) for x in items[:60])
 
     targets = (
         ("index.html", "<!--PRERENDER_GRID-->", "data/apps.json", "__APPS__", _RENDER_GRID_JS, home_cards),
@@ -999,11 +1051,16 @@ def prerender(out):
         fp = os.path.join(out, page)
         if not os.path.isfile(fp):
             continue
-        h = open(fp, encoding="utf-8").read()
+        with open(fp, encoding="utf-8") as f:
+            h = f.read()
         if marker in h:
             h = h.replace(marker, cards, 1)
         dp = os.path.join(out, data_file)
-        data = json.load(open(dp, encoding="utf-8")) if os.path.isfile(dp) else {"items": []}
+        if os.path.isfile(dp):
+            with open(dp, encoding="utf-8") as f:
+                data = json.load(f)
+        else:
+            data = {"items": []}
         payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
         payload = payload.replace("</", "<\\/").replace("<!--", "<\\!--")
         close = h.rfind("</body>")
@@ -1013,7 +1070,8 @@ def prerender(out):
                "if(!window." + key + "){window." + key + "=" + payload + ";}")
         snip = "<script>" + pre + renderer + "</script>"
         h = h[:close] + snip + "\n" + h[close:]
-        open(fp, "w", encoding="utf-8").write(h)
+        with open(fp, "w", encoding="utf-8") as f:
+            f.write(h)
 
 
 def _ai_card(x, cats):
@@ -1029,14 +1087,16 @@ def _ai_card(x, cats):
     desc = x.get("description") or ""
     dd = esc(desc[:170]) + ("…" if len(desc) > 170 else "")
     av = (f'<img src="{esc(x["owner_avatar"])}" alt="" width="38" height="38" loading="lazy">' if x.get("owner_avatar") else "")
-    detail_href = f'../ia/app/{esc(x.get("full_name"))}/index.html'
-    return (f'<article class="card" data-fn="{esc(x.get("full_name"))}">'
+    fn = x.get("full_name") or ""
+    detail_href = f'../ia/app/{esc(fn)}/index.html'
+    return (f'<article class="card" data-fn="{esc(fn)}">'
             f'<a class="card-top" href="{detail_href}" title="Abrir página de {esc(x.get("name"))} (detalhes, último release e APK)">{av}'
             f'<div><h3>{esc(x.get("name"))}</h3><div class="muted">{esc(x.get("owner"))}</div></div></a>'
             f'<p class="desc">{dd}</p><div class="tags"><span class="tag" style="color:{col};border-color:{col}">'
             f'{esc(lab)}</span>{lang}{apk_badge(x)}{topics}</div>'
             f'<div class="card-foot"><span title="estrelas">★ {fmt(x.get("stars"))}</span>'
             f'<span title="forks">⑂ {fmt(x.get("forks"))}</span><span class="spacer"></span>'
+            f'<button type="button" class="btn tiny fav-btn" data-fav="{esc(fn)}" aria-pressed="false" title="Salvar nos favoritos">☆</button>'
             f'<a class="btn tiny" href="{detail_href}">Ver detalhes</a>'
             f'<a class="btn tiny" href="{esc(x.get("html_url"))}" target="_blank" rel="noopener">Ver no GitHub ↗</a>'
             f'</div></article>')

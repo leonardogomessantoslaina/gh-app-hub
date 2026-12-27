@@ -50,7 +50,7 @@ def rebuild(out):
         # completa a partir do item do catálogo, sem quebrar a reconstrução
         for k in ("apk_url", "apk_name", "apk_size", "apk_version", "apk_checked_at",
                   "release_tag", "release_name", "release_body", "release_date",
-                  "release_url", "release_prerelease"):
+                  "release_url", "release_prerelease", "release_assets", "android_stores"):
             if not detail.get(k) and a.get(k):
                 detail[k] = a[k]
         os.makedirs(os.path.dirname(page), exist_ok=True)

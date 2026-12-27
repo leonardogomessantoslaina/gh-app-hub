@@ -2,6 +2,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const ROOT = window.__ROOT__ || "./";
+const FAV_KEY = "gh_hub_favs_v1";
 
 function fmt(n) { return Number(n || 0).toLocaleString("pt-BR"); }
 function esc(s) {
@@ -26,9 +27,289 @@ function fmtDateBR(iso) {
   return isNaN(d) ? "" : d.toLocaleDateString("pt-BR");
 }
 
+/* ---------------- favorites (localStorage) ---------------- */
+function loadFavs() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+    return new Set(Array.isArray(raw) ? raw.filter((x) => typeof x === "string") : []);
+  } catch (e) {
+    return new Set();
+  }
+}
+function saveFavs(set) {
+  try { localStorage.setItem(FAV_KEY, JSON.stringify([...set])); } catch (e) { /* ignore */ }
+}
+function toggleFav(fn) {
+  if (!fn) return false;
+  const set = loadFavs();
+  const nowFav = !set.has(fn);
+  if (nowFav) set.add(fn);
+  else set.delete(fn);
+  saveFavs(set);
+  syncFavButtons(set);
+  return nowFav;
+}
+function syncFavButtons(favs = loadFavs()) {
+  $$(".fav-btn[data-fav]").forEach((btn) => {
+    const on = favs.has(btn.dataset.fav);
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (btn.id === "detail-fav-btn") {
+      btn.textContent = on ? "★ Favoritado" : "☆ Favoritar";
+    } else {
+      btn.textContent = on ? "★" : "☆";
+      btn.title = on ? "Remover dos favoritos" : "Salvar nos favoritos";
+    }
+  });
+  const fc = $("#fav-count");
+  if (fc) fc.textContent = fmt(favs.size);
+}
+window.__HUB_FAVS__ = { load: loadFavs, toggle: toggleFav, sync: syncFavButtons };
+
+/* ---------------- copy button (Invoker Commands + fallback) ---------------- */
+function legacyCopy(text) {
+  const previousFocus = document.activeElement;
+  const field = Object.assign(document.createElement("textarea"), { value: text });
+  field.setAttribute("readonly", "");
+  field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+  document.body.append(field);
+  field.select();
+  try {
+    return document.execCommand("copy");
+  } finally {
+    field.remove();
+    if (previousFocus && typeof previousFocus.focus === "function") {
+      previousFocus.focus({ preventScroll: true });
+    }
+  }
+}
+
+async function writeClipboard(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) { /* fall through to legacyCopy */ }
+  return legacyCopy(text);
+}
+
+const copyTimers = new WeakMap();
+let lastCopyMessage = "";
+
+function reportCopy(button, ok) {
+  const tip = button.nextElementSibling;
+  clearTimeout(copyTimers.get(button));
+  button.removeAttribute("data-copied");
+  button.removeAttribute("data-failed");
+  let message = ok ? "Copiado!" : "Falha ao copiar";
+  if (message === lastCopyMessage) message += "\u00A0";
+  lastCopyMessage = message;
+  if (tip) tip.textContent = "";
+  void button.offsetWidth;
+  button.setAttribute(ok ? "data-copied" : "data-failed", "");
+  if (tip) requestAnimationFrame(() => { tip.textContent = message; });
+  copyTimers.set(button, setTimeout(() => {
+    button.removeAttribute("data-copied");
+    button.removeAttribute("data-failed");
+    if (tip) tip.textContent = "";
+  }, 2200));
+}
+
+async function handleCopy(button, target) {
+  const text = target.matches("input, textarea") ? target.value : (target.innerText || target.textContent || "").trim();
+  if (!text) return;
+  const ok = await writeClipboard(text);
+  reportCopy(button, ok);
+}
+
+function setupCopyButtons() {
+  if ("CommandEvent" in window) {
+    document.addEventListener("command", (event) => {
+      if (event.command && event.command.startsWith("--copy") && event.source && event.target) {
+        handleCopy(event.source, event.target);
+      }
+    }, true);
+  } else {
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented) return;
+      const button = event.target.closest('button[command^="--copy"]');
+      if (!button) return;
+      const target = document.getElementById(button.getAttribute("commandfor") || "");
+      if (target) handleCopy(button, target);
+    });
+  }
+}
+
+/* ---------------- safe Markdown -> DOM (zero innerHTML) ---------------- */
+function appendInlineMarkdown(parent, text) {
+  const tokenRx = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*\n]+\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>()]+))/g;
+  let last = 0;
+  let m;
+  while ((m = tokenRx.exec(text)) !== null) {
+    if (m.index > last) parent.append(document.createTextNode(text.slice(last, m.index)));
+    const tok = m[0];
+    if (tok.startsWith("`") && tok.endsWith("`")) {
+      const code = document.createElement("code");
+      code.textContent = tok.slice(1, -1);
+      parent.append(code);
+    } else if (tok.startsWith("**") && tok.endsWith("**")) {
+      const strong = document.createElement("strong");
+      strong.textContent = tok.slice(2, -2);
+      parent.append(strong);
+    } else if (tok.startsWith("*") && tok.endsWith("*")) {
+      const em = document.createElement("em");
+      em.textContent = tok.slice(1, -1);
+      parent.append(em);
+    } else if (m[2] && m[3]) {
+      const a = document.createElement("a");
+      a.href = m[3];
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = m[2];
+      parent.append(a);
+    } else if (m[4]) {
+      const cleanUrl = m[4].replace(/[.,;:!?]+$/, "");
+      const trail = m[4].slice(cleanUrl.length);
+      const a = document.createElement("a");
+      a.href = cleanUrl;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = cleanUrl;
+      parent.append(a);
+      if (trail) parent.append(document.createTextNode(trail));
+    }
+    last = tokenRx.lastIndex;
+  }
+  if (last < text.length) parent.append(document.createTextNode(text.slice(last)));
+}
+
+function renderSafeMarkdown(container, rawText) {
+  if (!container) return;
+  const text = String(rawText || "").replace(/\r\n/g, "\n").trim();
+  container.replaceChildren();
+  container.classList.add("md-body");
+  if (!text) return;
+
+  const lines = text.split("\n");
+  let i = 0;
+  let para = [];
+
+  const flushPara = () => {
+    if (!para.length) return;
+    const p = document.createElement("p");
+    para.forEach((ln, idx) => {
+      if (idx > 0) p.append(document.createElement("br"));
+      appendInlineMarkdown(p, ln);
+    });
+    container.append(p);
+    para = [];
+  };
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    if (trimmed.startsWith("```")) {
+      flushPara();
+      const codeLines = [];
+      i += 1;
+      while (i < lines.length && !lines[i].trim().startsWith("```")) {
+        codeLines.push(lines[i]);
+        i += 1;
+      }
+      if (i < lines.length) i += 1;
+      const pre = document.createElement("pre");
+      pre.className = "md-code";
+      pre.tabIndex = 0;
+      const code = document.createElement("code");
+      code.textContent = codeLines.join("\n");
+      pre.append(code);
+      container.append(pre);
+      continue;
+    }
+
+    if (!trimmed) {
+      flushPara();
+      i += 1;
+      continue;
+    }
+
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+      flushPara();
+      container.append(document.createElement("hr"));
+      i += 1;
+      continue;
+    }
+
+    const head = trimmed.match(/^(#{1,6})\s+(.*)$/);
+    if (head) {
+      flushPara();
+      const h = document.createElement(head[1].length <= 2 ? "h4" : "h5");
+      appendInlineMarkdown(h, head[2]);
+      container.append(h);
+      i += 1;
+      continue;
+    }
+
+    if (trimmed.startsWith(">")) {
+      flushPara();
+      const bq = document.createElement("blockquote");
+      const qLines = [];
+      while (i < lines.length && lines[i].trim().startsWith(">")) {
+        qLines.push(lines[i].trim().replace(/^>\s?/, ""));
+        i += 1;
+      }
+      const p = document.createElement("p");
+      appendInlineMarkdown(p, qLines.join(" "));
+      bq.append(p);
+      container.append(bq);
+      continue;
+    }
+
+    if (/^[-*+]\s+/.test(trimmed)) {
+      flushPara();
+      const ul = document.createElement("ul");
+      while (i < lines.length && /^[-*+]\s+/.test(lines[i].trim())) {
+        const li = document.createElement("li");
+        appendInlineMarkdown(li, lines[i].trim().replace(/^[-*+]\s+/, ""));
+        ul.append(li);
+        i += 1;
+      }
+      container.append(ul);
+      continue;
+    }
+
+    if (/^\d+\.\s+/.test(trimmed)) {
+      flushPara();
+      const ol = document.createElement("ol");
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+        const li = document.createElement("li");
+        appendInlineMarkdown(li, lines[i].trim().replace(/^\d+\.\s+/, ""));
+        ol.append(li);
+        i += 1;
+      }
+      container.append(ol);
+      continue;
+    }
+
+    para.push(line);
+    i += 1;
+  }
+  flushPara();
+}
+
 /* ---------------- home ---------------- */
 let ALL = [];
-let state = { sort: "stars", q: "", lang: "", onlyApk: false };
+const WEB_TOPICS = new Set(["webapp", "web-app", "pwa", "self-hosted", "selfhosted", "dashboard", "web", "website", "frontend", "nextjs", "react", "vue", "svelte"]);
+const PAGE_SIZE = 60;
+let state = { sort: "stars", q: "", lang: "", onlyApk: false, mode: "", limit: PAGE_SIZE };
+
+function isWebApp(a) {
+  const hp = (a.homepage || "").trim().toLowerCase();
+  if (hp.startsWith("http") && !(hp.includes("github.com/") && !hp.includes("github.io"))) return true;
+  return (a.topics || []).some((t) => WEB_TOPICS.has(String(t).toLowerCase()));
+}
 
 function apkBadge(a) {
   if (!a.apk_url) return "";
@@ -37,14 +318,15 @@ function apkBadge(a) {
   return `<span class="tag apk-tag" title="${esc(tip)}">APK</span>`;
 }
 
-function cardHTML(a) {
+function cardHTML(a, favs) {
   const lang = a.language
     ? `<span class="tag lang" style="--c:${(window.LANG_COLORS || {})[a.language] || "#888"}">${esc(a.language)}</span>` : "";
   const license = a.license ? `<span class="muted">${esc(a.license)}</span>` : "";
-  const topics = (a.topics || []).slice(0, 3).map(t => `<span class="tag">#${esc(t)}</span>`).join("");
+  const topics = (a.topics || []).slice(0, 3).map((t) => `<span class="tag">#${esc(t)}</span>`).join("");
   const rawDesc = a.description || "";
   const desc = esc(rawDesc.slice(0, 160)) + (rawDesc.length > 160 ? "…" : "");
   const detailHref = `${ROOT}app/${esc(a.full_name)}/index.html`;
+  const on = favs.has(a.full_name);
   return `<article class="card">
     <a class="card-top" href="${detailHref}" title="Abrir página de ${esc(a.name)} (detalhes, último release e APK)">
       ${a.owner_avatar ? `<img src="${esc(a.owner_avatar)}" alt="" width="38" height="38" loading="lazy">` : ""}
@@ -57,17 +339,32 @@ function cardHTML(a) {
       <span title="forks">⑂ ${fmt(a.forks)}</span>
       ${license}
       <span class="spacer"></span>
+      <button type="button" class="btn tiny fav-btn${on ? " active" : ""}" data-fav="${esc(a.full_name)}" aria-pressed="${on ? "true" : "false"}" title="${on ? "Remover dos favoritos" : "Salvar nos favoritos"}">${on ? "★" : "☆"}</button>
       <a class="btn tiny" href="${detailHref}">Ver detalhes</a>
       <a class="btn tiny" href="${esc(a.html_url || "#")}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article>`;
 }
 
+function syncModeUI() {
+  $$("#mode-filter .q-chip").forEach((b) => {
+    const active = (b.dataset.mode || "") === state.mode;
+    b.classList.toggle("active", active);
+  });
+  const apkEl = $("#only-apk");
+  if (apkEl) apkEl.checked = state.onlyApk;
+}
+
 function render() {
   const grid = $("#grid");
   if (!grid) return;
+  const favs = loadFavs();
   const q = state.q.trim().toLowerCase();
-  let list = ALL.filter(a => {
+  const list = ALL.filter((a) => {
     if (state.onlyApk && !a.apk_url) return false;
+    if (state.mode === "apk" && !a.apk_url) return false;
+    if (state.mode === "web" && (a.apk_url || !isWebApp(a))) return false;
+    if (state.mode === "termux" && (a.apk_url || isWebApp(a))) return false;
+    if (state.mode === "fav" && !favs.has(a.full_name)) return false;
     if (state.lang && a.language !== state.lang) return false;
     if (!q) return true;
     const hay = `${a.name} ${a.full_name} ${a.description || ""} ${(a.topics || []).join(" ")}`.toLowerCase();
@@ -80,15 +377,34 @@ function render() {
     name: (x, y) => (x.name || "").localeCompare(y.name || ""),
   };
   list.sort(sorters[state.sort] || sorters.stars);
-  grid.innerHTML = list.length ? list.map(cardHTML).join("")
-    : `<p class="empty">Nenhuma aplicação encontrada com esse termo. Tente outro nome, tópico ou linguagem.</p>`;
+  const shown = list.slice(0, state.limit);
+  grid.innerHTML = shown.length
+    ? shown.map((a) => cardHTML(a, favs)).join("")
+    : `<p class="empty">${state.mode === "fav"
+      ? "Você ainda não favoritou nenhum aplicativo. Toque em ☆ em qualquer card ou página para salvar aqui."
+      : "Nenhuma aplicação encontrada com esse filtro. Tente outro termo, linguagem ou categoria."}</p>`;
+
   const rc = $("#result-count");
   if (rc) {
-    const filtro = (state.lang ? ` em ${state.lang}` : "") + (state.onlyApk ? " · só com APK" : "");
+    const modeNames = { apk: "com APK", web: "Web / PWA", termux: "CLI / Termux", fav: "favoritos" };
+    const filtro = (state.lang ? ` em ${state.lang}` : "")
+      + (state.mode ? ` · ${modeNames[state.mode] || state.mode}` : (state.onlyApk ? " · só com APK" : ""));
+    const extra = list.length > shown.length ? ` — exibindo ${fmt(shown.length)}` : "";
     rc.textContent = list.length === ALL.length
-      ? `${fmt(ALL.length)} aplicações no catálogo${filtro}`
-      : `${fmt(list.length)} de ${fmt(ALL.length)} aplicações${filtro}`;
+      ? `${fmt(ALL.length)} aplicações no catálogo${filtro}${extra}`
+      : `${fmt(list.length)} de ${fmt(ALL.length)} aplicações${filtro}${extra}`;
   }
+
+  const more = $("#btn-more-home");
+  if (more) {
+    const rem = list.length - shown.length;
+    more.hidden = rem <= 0;
+    if (rem > 0) more.textContent = `Mostrar mais (${fmt(Math.min(rem, PAGE_SIZE))} de ${fmt(rem)} restantes)`;
+  }
+
+  const fc = $("#fav-count");
+  if (fc) fc.textContent = fmt(favs.size);
+  syncModeUI();
 }
 
 async function setupHome() {
@@ -98,31 +414,75 @@ async function setupHome() {
     const r = await fetch(`${ROOT}data/apps.json`);
     const d = await r.json();
     ALL = d.items || [];
-  } catch (e) { ALL = []; }
+  } catch (e) {
+    const pre = window.__APPS__;
+    ALL = Array.isArray(pre) ? pre : (pre && pre.items ? pre.items : []);
+  }
+
+  const apkCount = ALL.filter((a) => a.apk_url).length;
+  for (const id of ["#apk-count", "#mode-apk-count", "#st-apk"]) {
+    const el = $(id);
+    if (el) el.textContent = fmt(apkCount);
+  }
 
   const params = new URLSearchParams(location.search);
   state.q = params.get("q") || "";
-  const qEl = $("#q");
-  if (qEl) { qEl.value = state.q; qEl.addEventListener("input", e => { state.q = e.target.value; render(); }); }
+  if (params.get("apk") === "1") {
+    state.onlyApk = true;
+    state.mode = "apk";
+  } else if (["apk", "web", "termux", "fav"].includes(params.get("modo") || "")) {
+    state.mode = params.get("modo");
+    state.onlyApk = state.mode === "apk";
+  }
 
-  $$("#sort-seg button").forEach(b => b.addEventListener("click", () => {
-    $$("#sort-seg button").forEach(x => x.classList.remove("active"));
-    b.classList.add("active"); state.sort = b.dataset.sort; render();
+  const qEl = $("#q");
+  if (qEl) {
+    qEl.value = state.q;
+    let qTimer = null;
+    qEl.addEventListener("input", (e) => {
+      state.q = e.target.value;
+      state.limit = PAGE_SIZE;
+      clearTimeout(qTimer);
+      qTimer = setTimeout(render, 150);
+    });
+  }
+
+  $$("#sort-seg button").forEach((b) => b.addEventListener("click", () => {
+    $$("#sort-seg button").forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    state.sort = b.dataset.sort;
+    state.limit = PAGE_SIZE;
+    render();
   }));
 
-  $$("#lang-filter .tag").forEach(t => t.addEventListener("click", () => {
+  $$("#lang-filter .tag").forEach((t) => t.addEventListener("click", () => {
     const l = t.dataset.lang;
     state.lang = state.lang === l ? "" : l;
-    $$("#lang-filter .tag").forEach(x => x.classList.toggle("active", x.dataset.lang === state.lang));
+    state.limit = PAGE_SIZE;
+    $$("#lang-filter .tag").forEach((x) => x.classList.toggle("active", x.dataset.lang === state.lang));
+    render();
+  }));
+
+  $$("#mode-filter .q-chip").forEach((b) => b.addEventListener("click", () => {
+    state.mode = b.dataset.mode || "";
+    state.onlyApk = state.mode === "apk";
+    state.limit = PAGE_SIZE;
     render();
   }));
 
   const apkEl = $("#only-apk");
   if (apkEl) {
-    state.onlyApk = params.get("apk") === "1";
     apkEl.checked = state.onlyApk;
-    apkEl.addEventListener("change", e => { state.onlyApk = e.target.checked; render(); });
+    apkEl.addEventListener("change", (e) => {
+      state.onlyApk = e.target.checked;
+      state.mode = state.onlyApk ? "apk" : (state.mode === "apk" ? "" : state.mode);
+      state.limit = PAGE_SIZE;
+      render();
+    });
   }
+
+  const more = $("#btn-more-home");
+  if (more) more.addEventListener("click", () => { state.limit += PAGE_SIZE; render(); });
 
   render();
 }
@@ -326,7 +686,6 @@ function renderApkDownloadBox(app, apk, releasesUrl) {
     box.append(info, cta);
     upgradeGuideForApk(app);
 
-    // também adiciona o botão no topo da página se ainda não existir
     const actions = $("#detail-actions");
     if (actions && !$("#detail-apk-top")) {
       const topBtn = document.createElement("a");
@@ -422,10 +781,11 @@ function renderReleaseContent(rel, releasesUrl) {
   if (rel.body) {
     const notes = document.createElement("div");
     notes.className = "release-notes";
+    notes.id = "release-notes";
     notes.setAttribute("role", "region");
     notes.setAttribute("aria-label", "Notas do último release");
     notes.tabIndex = 0;
-    notes.textContent = rel.body;
+    renderSafeMarkdown(notes, rel.body);
     container.append(notes);
   } else {
     const empty = document.createElement("p");
@@ -439,6 +799,12 @@ async function hydrateDetail(app) {
   if (!app || !app.full_name) return;
   const ghUrl = (app.html_url || `https://github.com/${app.full_name}`).replace(/\/+$/, "");
   const releasesUrl = `${ghUrl}/releases`;
+
+  // formata notas pré-renderizadas em Markdown seguro imediatamente
+  const existingNotes = $("#release-notes");
+  if (existingNotes && existingNotes.textContent.trim()) {
+    renderSafeMarkdown(existingNotes, existingNotes.textContent);
+  }
 
   if ($("#release-section")) {
     try {
@@ -476,6 +842,8 @@ async function hydrateDetail(app) {
 
   const readmeBox = $("#readme-box");
   const readmeCode = $("#readme-code");
+  const readmeMd = $("#readme-md");
+  const readmePre = $("#readme-pre");
   if (readmeBox && readmeCode && !readmeCode.textContent.trim()) {
     try {
       const res = await fetch(`https://api.github.com/repos/${app.full_name}/readme`, {
@@ -484,7 +852,14 @@ async function hydrateDetail(app) {
       if (res.ok) {
         const txt = (await res.text()).trim();
         if (txt) {
-          readmeCode.textContent = txt.length > 8000 ? txt.slice(0, 8000) + "\n\n… (veja o README completo no GitHub)" : txt;
+          const clipped = txt.length > 8000 ? txt.slice(0, 8000) + "\n\n… (veja o README completo no GitHub)" : txt;
+          if (readmeMd) {
+            renderSafeMarkdown(readmeMd, clipped);
+            readmeMd.hidden = false;
+            if (readmePre) readmePre.hidden = true;
+          } else {
+            readmeCode.textContent = clipped;
+          }
           readmeBox.hidden = false;
           appendStoreLinks(findStoreLinks(txt));
         }
@@ -493,10 +868,40 @@ async function hydrateDetail(app) {
   }
 }
 
+function setupShareButton(app) {
+  const btn = $("#btn-share");
+  if (!btn || !app) return;
+  btn.addEventListener("click", async () => {
+    const title = `${app.name || app.full_name} · GitHub App Hub`;
+    const text = app.description || `Confira ${app.full_name} no GitHub App Hub`;
+    const url = location.href;
+    if (window.AndroidHub && typeof window.AndroidHub.share === "function") {
+      try {
+        window.AndroidHub.share(title, text, url);
+        return;
+      } catch (e) { /* fall through */ }
+    }
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text, url });
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
+    const ok = await writeClipboard(url);
+    const prev = btn.textContent;
+    btn.textContent = ok ? "Link copiado!" : "Falha ao copiar";
+    setTimeout(() => { btn.textContent = prev; }, 2000);
+  });
+}
+
 /* ---------------- detail ---------------- */
 function setupDetail() {
   const app = window.__APP__;
   if (!app) return;
+  syncFavButtons();
+  setupShareButton(app);
   hydrateDetail(app);
 
   const cv = $("#stars-chart");
@@ -509,18 +914,18 @@ function setupDetail() {
   const ctx = cv.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const pad = 22;
-  const pts = app.snapshots.map(s => s.stars);
+  const pts = app.snapshots.map((s) => s.stars);
   const min = Math.min(...pts), max = Math.max(...pts);
   const flat = max === min;
   const span = flat ? 1 : max - min;
-  const x = i => pts.length === 1 ? w / 2 : pad + (i / (pts.length - 1)) * (w - pad * 2);
-  const y = v => flat ? h - pad - 40 : h - pad - ((v - min) / span) * (h - pad * 2 - 8);
-  const full = v => Number(v).toLocaleString("pt-BR");
+  const x = (i) => pts.length === 1 ? w / 2 : pad + (i / (pts.length - 1)) * (w - pad * 2);
+  const y = (v) => flat ? h - pad - 40 : h - pad - ((v - min) / span) * (h - pad * 2 - 8);
+  const full = (v) => Number(v).toLocaleString("pt-BR");
 
   ctx.strokeStyle = "#30363d"; ctx.lineWidth = 1;
   ctx.fillStyle = "#8b949e"; ctx.font = "11px sans-serif"; ctx.textAlign = "right";
   const yTicks = flat ? [pts[0]] : [min, min + span / 2, max];
-  yTicks.forEach(v => {
+  yTicks.forEach((v) => {
     const yy = y(v);
     ctx.beginPath(); ctx.moveTo(pad, yy); ctx.lineTo(w - pad, yy); ctx.stroke();
     ctx.fillText(full(Math.round(v)), pad - 6, yy + 4);
@@ -542,15 +947,15 @@ function setupDetail() {
   ctx.fillStyle = "#e6edf3"; ctx.textAlign = "right"; ctx.font = "bold 12px sans-serif";
   ctx.fillText(full(pts[li]), w - pad, Math.max(14, y(pts[li]) - 10));
   ctx.fillStyle = "#8b949e"; ctx.textAlign = "center"; ctx.font = "10px sans-serif";
-  const stamp = t => {
+  const stamp = (t) => {
     const d = new Date(t);
     return isNaN(d) ? "" : d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })
       + " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
   };
   const step = Math.max(1, Math.ceil(app.snapshots.length / 4));
   const shown = app.snapshots.map((s, i) => i)
-    .filter(i => i % step === 0 || i === app.snapshots.length - 1);
-  shown.forEach(i => {
+    .filter((i) => i % step === 0 || i === app.snapshots.length - 1);
+  shown.forEach((i) => {
     const label = stamp(app.snapshots[i].at);
     const prev = shown.indexOf(i) - 1;
     if (prev >= 0 && x(i) - x(shown[prev]) < 90) return;
@@ -592,10 +997,18 @@ function setupPWA() {
 /* ---------------- boot ---------------- */
 window.LANG_COLORS = window.LANG_COLORS || {};
 document.addEventListener("DOMContentLoaded", () => {
+  setupCopyButtons();
+  document.addEventListener("click", (e) => {
+    const fb = e.target.closest(".fav-btn[data-fav]");
+    if (!fb) return;
+    e.preventDefault();
+    toggleFav(fb.dataset.fav);
+    if ($("#grid") && state.mode === "fav") render();
+  });
   setupHome(); setupDetail(); setupPWA();
   const g = $("#gen-at");
   if (g) {
-    fetch(`${ROOT}data/stats.json`).then(r => r.json()).then(s => {
+    fetch(`${ROOT}data/stats.json`).then((r) => r.json()).then((s) => {
       if (s.generated_at) g.textContent = "atualizado em " + new Date(s.generated_at).toLocaleString("pt-BR");
     }).catch(() => {});
   }

@@ -337,6 +337,74 @@ class AndroidInstallGuide(unittest.TestCase):
         self.assertEqual(g["kind"], "termux")
         self.assertIn("pkg install -y git python", g["commands"])
 
+    def test_android_repos_prioritized_in_refresh_apks(self):
+        import ingest
+        tmp = tempfile.mkdtemp()
+        old = db.DB_PATH
+        db.DB_PATH = os.path.join(tmp, "hub.db")
+        db._migrated_for.discard(db.DB_PATH)
+        try:
+            db.init()
+            db.upsert_app({"full_name": "d/popular-py", "name": "popular-py", "owner": "d",
+                           "description": "", "html_url": "https://x", "stars": 9999,
+                           "forks": 0, "language": "Python", "topics": ["cli"]})
+            db.upsert_app({"full_name": "d/kotlin-app", "name": "kotlin-app", "owner": "d",
+                           "description": "", "html_url": "https://x", "stars": 50,
+                           "forks": 0, "language": "Kotlin", "topics": ["android-app"]})
+            ing = ingest.Ingestor.__new__(ingest.Ingestor)
+            order = []
+
+            class FakeGH:
+                def release_info_for_repo(self, fn):
+                    order.append(fn)
+                    return {"release_tag": "v1.0", "release_assets": [
+                        {"name": "app.apk", "size": 100, "url": "https://example.test/app.apk"}
+                    ]}
+
+            ing.gh = FakeGH()
+            done = ing._refresh_apks(limit=2)
+            self.assertEqual(done, 2)
+            self.assertEqual(order, ["d/kotlin-app", "d/popular-py"])
+            saved = db.get_app("d/kotlin-app")
+            self.assertEqual(saved["release_assets"][0]["name"], "app.apk")
+        finally:
+            db.DB_PATH = old
+
+    def test_detail_renders_copy_share_fav_and_cached_assets(self):
+        app = {
+            "full_name": "dono/cli-tool", "name": "cli-tool", "owner": "dono",
+            "description": "Ferramenta CLI", "html_url": "https://github.com/dono/cli-tool",
+            "stars": 10, "forks": 1, "language": "Python", "topics": ["cli-app"],
+            "license": "MIT", "owner_avatar": None, "snapshots": [], "langs": [],
+            "release_tag": "v1.2", "release_body": "## Novidades\n- Item 1",
+            "release_assets": [
+                {"name": "cli-linux.tar.gz", "size": 2048, "url": "https://example.test/cli.tar.gz"}
+            ],
+            "android_stores": [
+                {"key": "fdroid", "label": "F-Droid", "url": "https://f-droid.org/packages/org.example.cli"}
+            ],
+        }
+        with tempfile.TemporaryDirectory() as out:
+            bs.build_detail(out, app)
+            with open(os.path.join(out, "app/dono/cli-tool/index.html"), encoding="utf-8") as f:
+                html = f.read()
+            self.assertIn('id="detail-fav-btn"', html)
+            self.assertIn('id="btn-share"', html)
+            self.assertIn("cli-linux.tar.gz", html)
+            self.assertIn("https://f-droid.org/packages/org.example.cli", html)
+            self.assertIn('id="release-notes"', html)
+
+    def test_index_has_quick_filters_and_load_more(self):
+        with tempfile.TemporaryDirectory() as out:
+            stats = {"apps": 1, "stars": 10, "new_7d": 0, "langs": []}
+            bs.build_index(out, stats, [Rendering.APP])
+            with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
+                html = f.read()
+            self.assertIn('id="mode-filter"', html)
+            self.assertIn('id="fav-count"', html)
+            self.assertIn('id="btn-more-home"', html)
+            self.assertIn('id="apk-count"', html)
+
 
 if __name__ == "__main__":
     unittest.main()

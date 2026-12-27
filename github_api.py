@@ -189,6 +189,17 @@ def find_apk(releases):
     return None
 
 
+def _asset_sort_key(name):
+    n = (name or "").lower()
+    if n.endswith(".apk"):
+        return (0, _apk_rank(n), n)
+    if n.endswith(".aab"):
+        return (1, 0, n)
+    if n.endswith((".appimage", ".deb", ".exe", ".msi", ".dmg")):
+        return (2, 0, n)
+    return (3, 0, n)
+
+
 def find_latest_release(releases):
     """Latest non-draft release metadata -> dict or None.
 
@@ -201,6 +212,13 @@ def find_latest_release(releases):
         if pool:
             rel = pool[0]
             body = (rel.get("body") or "").strip()
+            assets = [
+                {"name": a.get("name"), "size": a.get("size") or 0,
+                 "url": a.get("browser_download_url")}
+                for a in (rel.get("assets") or [])
+                if a.get("name") and a.get("browser_download_url")
+            ]
+            assets.sort(key=lambda a: _asset_sort_key(a["name"]))
             return {
                 "release_tag": rel.get("tag_name") or "",
                 "release_name": rel.get("name") or rel.get("tag_name") or "",
@@ -208,6 +226,7 @@ def find_latest_release(releases):
                 "release_date": rel.get("published_at") or rel.get("created_at") or "",
                 "release_url": rel.get("html_url") or "",
                 "release_prerelease": bool(rel.get("prerelease", False)),
+                "release_assets": assets[:10],
             }
     return None
 

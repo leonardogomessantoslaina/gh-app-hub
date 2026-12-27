@@ -37,8 +37,20 @@
     cat: initTipo && D.categories[initTipo] ? initTipo : "",
     q: params.get("q") || "",
     sort: params.get("ordem") || "stars",
-    limit: 120,
+    onlyApk: params.get("apk") === "1",
+    onlyFav: params.get("fav") === "1",
+    limit: 60,
   };
+
+  function getFavs() {
+    if (window.__HUB_FAVS__ && typeof window.__HUB_FAVS__.load === "function") {
+      return window.__HUB_FAVS__.load();
+    }
+    try {
+      const raw = JSON.parse(localStorage.getItem("gh_hub_favs_v1") || "[]");
+      return new Set(Array.isArray(raw) ? raw : []);
+    } catch (e) { return new Set(); }
+  }
 
   // itens fora do catálogo do grupo/categoria atual
   const items = Array.isArray(D.items) ? D.items : [];
@@ -58,9 +70,12 @@
 
   function filtered() {
     const q = state.q.trim().toLowerCase();
+    const favs = state.onlyFav ? getFavs() : null;
     let list = items.filter((x) => {
       if (x.group !== state.group) return false;
       if (state.cat && x.category !== state.cat) return false;
+      if (state.onlyApk && !x.apk_url) return false;
+      if (favs && !favs.has(x.full_name)) return false;
       if (!q) return true;
       const hay = `${x.name} ${x.full_name} ${x.description || ""} ${(x.topics || []).join(" ")} ${x.language || ""}`.toLowerCase();
       return hay.includes(q);
@@ -83,7 +98,7 @@
     return `<span class="tag apk-tag" title="${esc(tip)}">APK</span>`;
   }
 
-  function cardHTML(x) {
+  function cardHTML(x, favs) {
     const lang = x.language
       ? `<span class="tag lang" style="--c:${(window.LANG_COLORS || {})[x.language] || "#888"}">${esc(x.language)}</span>` : "";
     const catLabel = (D.categories[x.category] || {}).label || x.category;
@@ -91,6 +106,7 @@
     const topics = (x.topics || []).slice(0, 3).map((t) => `<span class="tag">#${esc(t)}</span>`).join("");
     const desc = (x.description || "").slice(0, 170) + ((x.description || "").length > 170 ? "…" : "");
     const detailHref = `${ROOT}ia/app/${esc(x.full_name)}/index.html`;
+    const on = favs.has(x.full_name);
     return `<article class="card" data-fn="${esc(x.full_name)}">
       <a class="card-top" href="${detailHref}" title="Abrir página de ${esc(x.name)} (detalhes, último release e APK)">
         ${x.owner_avatar ? `<img src="${esc(x.owner_avatar)}" alt="" width="38" height="38" loading="lazy">` : ""}
@@ -105,6 +121,7 @@
         <span title="estrelas">★ ${fmt(x.stars)}</span>
         <span title="forks">⑂ ${fmt(x.forks)}</span>
         <span class="spacer"></span>
+        <button type="button" class="btn tiny fav-btn${on ? " active" : ""}" data-fav="${esc(x.full_name)}" aria-pressed="${on ? "true" : "false"}" title="${on ? "Remover dos favoritos" : "Salvar nos favoritos"}">${on ? "★" : "☆"}</button>
         <a class="btn tiny" href="${detailHref}">Ver detalhes</a>
         <a class="btn tiny" href="${esc(x.html_url)}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
       </div></article>`;
@@ -160,15 +177,26 @@
     renderChips();
     const grid = $("#ai-grid");
     if (!grid) return;
+    const favs = getFavs();
     const list = filtered();
     const shown = list.slice(0, state.limit);
     grid.innerHTML = shown.length
-      ? shown.map(cardHTML).join("")
-      : `<p class="empty">Nenhum modelo corresponde a esse filtro. Tente outro termo de busca ou volte para "Todos os tipos".</p>`;
+      ? shown.map((x) => cardHTML(x, favs)).join("")
+      : `<p class="empty">${state.onlyFav
+        ? "Nenhum modelo favoritado neste grupo ainda. Toque em ☆ para salvar seus favoritos."
+        : 'Nenhum modelo corresponde a esse filtro. Tente outro termo de busca ou volte para "Todos os tipos".'}</p>`;
     const rc = $("#ai-count");
     if (rc) {
       const plural = state.group === "llm" ? "LLMs" : "modelos";
       rc.textContent = `${fmt(list.length)} ${plural} encontrado${list.length === 1 ? "" : "s"} — exibindo ${fmt(shown.length)}${list.length > shown.length ? ` de ${fmt(list.length)}` : ""}`;
+    }
+    const apkCountEl = $("#ai-apk-count");
+    if (apkCountEl) {
+      apkCountEl.textContent = fmt(items.filter((x) => x.group === state.group && x.apk_url).length);
+    }
+    const favCountEl = $("#ai-fav-count");
+    if (favCountEl) {
+      favCountEl.textContent = fmt(items.filter((x) => x.group === state.group && favs.has(x.full_name)).length);
     }
     const more = $("#btn-more");
     if (more) {
@@ -181,6 +209,8 @@
     if (state.cat) qs.set("tipo", state.cat);
     if (state.q) qs.set("q", state.q);
     if (state.sort !== "stars") qs.set("ordem", state.sort);
+    if (state.onlyApk) qs.set("apk", "1");
+    if (state.onlyFav) qs.set("fav", "1");
     const url = location.pathname + (qs.toString() ? "?" + qs.toString() : "");
     try { history.replaceState(null, "", url); } catch (e) { /* ignore */ }
   }
@@ -189,7 +219,23 @@
     const qEl = $("#ai-q");
     if (qEl) {
       qEl.value = state.q;
-      qEl.addEventListener("input", (e) => { state.q = e.target.value; state.limit = 120; render(); });
+      let qTimer = null;
+      qEl.addEventListener("input", (e) => {
+        state.q = e.target.value;
+        state.limit = 60;
+        clearTimeout(qTimer);
+        qTimer = setTimeout(render, 150);
+      });
+    }
+    const apkEl = $("#ai-only-apk");
+    if (apkEl) {
+      apkEl.checked = state.onlyApk;
+      apkEl.addEventListener("change", (e) => { state.onlyApk = e.target.checked; state.limit = 60; render(); });
+    }
+    const favEl = $("#ai-only-fav");
+    if (favEl) {
+      favEl.checked = state.onlyFav;
+      favEl.addEventListener("change", (e) => { state.onlyFav = e.target.checked; state.limit = 60; render(); });
     }
     const seg = $("#ai-sort");
     if (seg) {
@@ -199,26 +245,38 @@
           $$("button", seg).forEach((x) => x.classList.remove("active"));
           b.classList.add("active");
           state.sort = b.dataset.sort;
-          state.limit = 120;
+          state.limit = 60;
           render();
         });
       });
     }
     const tL = $("#tab-llm"), tM = $("#tab-model");
-    if (tL) tL.addEventListener("click", () => { state.group = "llm"; state.cat = ""; state.limit = 120; render(); });
-    if (tM) tM.addEventListener("click", () => { state.group = "model"; state.cat = ""; state.limit = 120; render(); });
+    if (tL) tL.addEventListener("click", () => { state.group = "llm"; state.cat = ""; state.limit = 60; render(); });
+    if (tM) tM.addEventListener("click", () => { state.group = "model"; state.cat = ""; state.limit = 60; render(); });
 
     document.addEventListener("click", (e) => {
       const chip = e.target.closest(".ai-chip");
       if (chip) {
         const cat = chip.dataset.cat || "";
         state.cat = state.cat === cat ? "" : cat;
-        state.limit = 120;
+        state.limit = 60;
         render();
+        return;
+      }
+      const fb = e.target.closest("#ai-grid .fav-btn[data-fav]");
+      if (fb) {
+        setTimeout(() => {
+          if (state.onlyFav) render();
+          else {
+            const favCountEl = $("#ai-fav-count");
+            const favs = getFavs();
+            if (favCountEl) favCountEl.textContent = fmt(items.filter((x) => x.group === state.group && favs.has(x.full_name)).length);
+          }
+        }, 0);
       }
     });
     const more = $("#btn-more");
-    if (more) more.addEventListener("click", () => { state.limit += 120; render(); });
+    if (more) more.addEventListener("click", () => { state.limit += 60; render(); });
 
     const upd = $("#ai-updated");
     if (upd && D.updated_at) {

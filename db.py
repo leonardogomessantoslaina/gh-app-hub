@@ -40,7 +40,8 @@ CREATE TABLE IF NOT EXISTS apps (
   apk_url TEXT, apk_name TEXT, apk_size INTEGER, apk_version TEXT,
   apk_checked_at TEXT,
   release_tag TEXT, release_name TEXT, release_body TEXT,
-  release_date TEXT, release_url TEXT, release_prerelease INTEGER DEFAULT 0
+  release_date TEXT, release_url TEXT, release_prerelease INTEGER DEFAULT 0,
+  release_assets TEXT, android_stores TEXT
 );
 CREATE TABLE IF NOT EXISTS languages (
   full_name TEXT, lang TEXT, bytes INTEGER,
@@ -78,6 +79,7 @@ _MIGRATIONS = {
         "release_tag": "TEXT", "release_name": "TEXT", "release_body": "TEXT",
         "release_date": "TEXT", "release_url": "TEXT",
         "release_prerelease": "INTEGER DEFAULT 0",
+        "release_assets": "TEXT", "android_stores": "TEXT",
     },
 }
 _migrated_for = set()
@@ -118,10 +120,15 @@ def set_setting(k, v):
 # ---------- apps ----------
 def _row(r):
     d = dict(r)
-    try:
-        d["topics"] = json.loads(d.get("topics") or "[]")
-    except Exception:
-        d["topics"] = []
+    for col in ("topics", "release_assets", "android_stores"):
+        raw = d.get(col)
+        if isinstance(raw, list):
+            continue
+        try:
+            parsed = json.loads(raw or "[]")
+            d[col] = parsed if isinstance(parsed, list) else []
+        except Exception:
+            d[col] = []
     return d
 
 
@@ -217,18 +224,23 @@ def set_apk(full_name, info):
 
 
 def set_release_info(full_name, info):
-    """Record both latest release metadata and best APK in one update."""
+    """Record latest release metadata, assets, store links, and best APK."""
     info = info or {}
+    assets = info.get("release_assets")
+    stores = info.get("android_stores")
     with connect() as con:
         con.execute("""UPDATE apps SET apk_url=?, apk_name=?, apk_size=?,
             apk_version=?, release_tag=?, release_name=?, release_body=?,
             release_date=?, release_url=?, release_prerelease=?,
+            release_assets=?, android_stores=?,
             apk_checked_at=? WHERE full_name=?""",
                     (info.get("apk_url"), info.get("apk_name"), info.get("apk_size"),
                      info.get("apk_version"), info.get("release_tag"),
                      info.get("release_name"), info.get("release_body"),
                      info.get("release_date"), info.get("release_url"),
                      int(bool(info.get("release_prerelease"))),
+                     json.dumps(assets if isinstance(assets, list) else []),
+                     json.dumps(stores if isinstance(stores, list) else []),
                      now(), full_name))
 
 

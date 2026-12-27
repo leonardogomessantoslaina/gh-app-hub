@@ -205,8 +205,94 @@ function setupDetail() {
   }
 }
 
+function setupCopyAndShare(app) {
+  const copyText = async (text) => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) { /* fallback */ }
+    const ta = Object.assign(document.createElement("textarea"), { value: text });
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+    document.body.append(ta);
+    ta.select();
+    try { return document.execCommand("copy"); } finally { ta.remove(); }
+  };
+
+  const runCopy = async (btn, target) => {
+    const txt = (target.innerText || target.textContent || "").trim();
+    if (!txt) return;
+    const ok = await copyText(txt);
+    const tip = btn.nextElementSibling;
+    btn.setAttribute(ok ? "data-copied" : "data-failed", "");
+    if (tip) tip.textContent = ok ? "Copiado!" : "Falha ao copiar";
+    setTimeout(() => {
+      btn.removeAttribute("data-copied");
+      btn.removeAttribute("data-failed");
+      if (tip) tip.textContent = "";
+    }, 2200);
+  };
+
+  if ("CommandEvent" in window) {
+    document.addEventListener("command", (e) => {
+      if (e.command && e.command.startsWith("--copy") && e.source && e.target) runCopy(e.source, e.target);
+    }, true);
+  } else {
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest('button[command^="--copy"]');
+      if (!btn) return;
+      const target = document.getElementById(btn.getAttribute("commandfor") || "");
+      if (target) runCopy(btn, target);
+    });
+  }
+
+  const shareBtn = $("#btn-share");
+  if (shareBtn && app) {
+    shareBtn.addEventListener("click", async () => {
+      const title = `${app.name || app.full_name} · GitHub App Hub`;
+      const text = app.description || `Confira ${app.full_name}`;
+      const url = location.href;
+      if (navigator.share) {
+        try { await navigator.share({ title, text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      const ok = await copyText(url);
+      const prev = shareBtn.textContent;
+      shareBtn.textContent = ok ? "Link copiado!" : "Falha ao copiar";
+      setTimeout(() => { shareBtn.textContent = prev; }, 2000);
+    });
+  }
+
+  const FAV_KEY = "gh_hub_favs_v1";
+  const loadFavs = () => {
+    try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); } catch (e) { return new Set(); }
+  };
+  const syncFav = () => {
+    const favs = loadFavs();
+    $$(".fav-btn[data-fav]").forEach((b) => {
+      const on = favs.has(b.dataset.fav);
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (b.id === "detail-fav-btn") b.textContent = on ? "★ Favoritado" : "☆ Favoritar";
+    });
+  };
+  syncFav();
+  document.addEventListener("click", (e) => {
+    const fb = e.target.closest(".fav-btn[data-fav]");
+    if (!fb) return;
+    const favs = loadFavs();
+    if (favs.has(fb.dataset.fav)) favs.delete(fb.dataset.fav);
+    else favs.add(fb.dataset.fav);
+    try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch (err) { /* ignore */ }
+    syncFav();
+  });
+}
+
 window.LANG_COLORS = window.LANG_COLORS || {};
-document.addEventListener("DOMContentLoaded", () => { setupHome(); setupDetail(); setupPWA(); });
+document.addEventListener("DOMContentLoaded", () => {
+  setupHome(); setupDetail(); setupPWA(); setupCopyAndShare(window.__APP__);
+});
 
 /* ---------------- PWA: service worker + instalar app ---------------- */
 let deferredInstall = null;

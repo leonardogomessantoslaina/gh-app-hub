@@ -326,8 +326,13 @@ def refresh_apks(items, client, limit=None):
             continue
         for k in ("apk_url", "apk_name", "apk_size", "apk_version",
                   "release_tag", "release_name", "release_body",
-                  "release_date", "release_url", "release_prerelease"):
+                  "release_date", "release_url", "release_prerelease",
+                  "release_assets"):
             row[k] = info.get(k)
+        from github_api import extract_android_store_links
+        row["android_stores"] = extract_android_store_links(
+            row.get("homepage"), row.get("description"), info.get("release_body")
+        )
         row["apk_checked_at"] = now_iso()
         done += 1
     return done

@@ -15,6 +15,8 @@
     </div>
     <div class="detail-actions">
       {% if a.apk_url %}<a class="btn primary apk-btn" href="{{ a.apk_url }}" download rel="noopener" title="Baixar o APK de {{ a.name }}{% if a.apk_version %} ({{ a.apk_version }}){% endif %}">⬇ Baixar APK{% if a.apk_version or a.apk_size %} ({{ [a.apk_version, ("%.1f MB"|format(a.apk_size/1048576))|replace(".", ",") if a.apk_size else None]|select|join(" · ") }}){% endif %}</a>{% endif %}
+      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="{{ a.full_name }}" aria-pressed="false">☆ Favoritar</button>
+      <button type="button" class="btn" id="btn-share">Compartilhar</button>
       {% if safe_home %}<a class="btn" href="{{ safe_home }}" target="_blank" rel="noopener">Site oficial ↗</a>{% endif %}
       <a class="btn{% if not a.apk_url %} primary{% endif %}" href="{{ a.html_url }}" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
       {% if not is_ai %}
@@ -101,7 +103,13 @@
         {% endif %}
         <ol class="guide-steps">{% for st in android_guide.steps %}<li>{{ st }}</li>{% endfor %}</ol>
         {% if android_guide.commands %}
-        <pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code>{{ android_guide.commands }}</code></pre>
+        <div class="cmd-wrap">
+          <span class="copy">
+            <button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+          <pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">{{ android_guide.commands }}</code></pre>
+        </div>
         {% endif %}
       </div>
       {% endif %}
@@ -120,12 +128,26 @@
     <h3 class="release-title">{{ a.release_name }}</h3>
     {% endif %}
     {% if a.release_body %}
-    <div class="release-notes" role="region" aria-label="Notas do último release" tabindex="0">{{ a.release_body }}</div>
+    <div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">{{ a.release_body }}</div>
     {% else %}
     <p class="muted">Sem notas detalhadas publicadas neste release.</p>
     {% endif %}
     {% else %}
     <p class="muted">Este projeto ainda não publicou releases no GitHub.</p>
+    {% endif %}
+
+    {% if a.release_assets %}
+    <div class="release-assets">
+      <h3>Arquivos disponíveis para download neste release</h3>
+      <ul class="asset-list">
+        {% for item in a.release_assets[:10] %}
+        <li class="asset-item">
+          <a href="{{ item.url }}" download rel="noopener">⬇ {{ item.name }}</a>
+          <span class="muted">{{ ("%.1f MB"|format(item.size/1048576))|replace(".", ",") if item.size and item.size >= 1048576 else ((item.size // 1024)|string ~ " KB" if item.size else "download") }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
     {% endif %}
   </section>
 

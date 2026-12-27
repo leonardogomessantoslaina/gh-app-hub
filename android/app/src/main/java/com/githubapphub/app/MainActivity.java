@@ -2,18 +2,26 @@ package com.githubapphub.app;
 
 import android.annotation.SuppressLint;
 import android.app.DownloadManager;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
+import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.Settings;
 import android.view.KeyEvent;
 import android.view.View;
 import android.webkit.CookieManager;
 import android.webkit.DownloadListener;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -26,17 +34,22 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+
+import java.io.File;
+import java.util.Locale;
 
 /**
  * GitHub App Hub – Android wrapper.
  *
  * Opens the public catalogue (GitHub Pages) inside a WebView with:
  *  - offline cache (last catalogue available without internet)
- *  - pull-to-refresh
- *  - back button navigation inside the site
- *  - external links (GitHub) opened in the browser
- *  - APK/other downloads handled by Android
+ *  - pull-to-refresh & back navigation
+ *  - deep link support for leonardogomessantoslaina.github.io/gh-app-hub
+ *  - in-app APK download bar with progress, cancel, and automatic Android installer launch
+ *  - native Android share bridge (window.AndroidHub.share)
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -48,6 +61,39 @@ public class MainActivity extends AppCompatActivity {
     private ProgressBar progress;
     private LinearLayout offlineBar;
     private TextView offlineText;
+
+    private LinearLayout downloadBar;
+    private TextView downloadText;
+    private TextView downloadCancel;
+    private ProgressBar downloadProgress;
+
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private long activeDownloadId = -1L;
+    private File activeDownloadFile = null;
+    private String activeDownloadName = "";
+    private File pendingInstallFile = null;
+    private boolean receiverRegistered = false;
+
+    private final Runnable progressPoller = new Runnable() {
+        @Override
+        public void run() {
+            if (activeDownloadId == -1L) return;
+            updateDownloadProgress();
+            if (activeDownloadId != -1L) {
+                handler.postDelayed(this, 400L);
+            }
+        }
+    };
+
+    private final BroadcastReceiver downloadReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            long id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L);
+            if (id != -1L && id == activeDownloadId) {
+                finishActiveDownload(id);
+            }
+        }
+    };
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -61,6 +107,13 @@ public class MainActivity extends AppCompatActivity {
         offlineBar = findViewById(R.id.offline_bar);
         offlineText = findViewById(R.id.offline_text);
 
+        downloadBar = findViewById(R.id.download_bar);
+        downloadText = findViewById(R.id.download_text);
+        downloadCancel = findViewById(R.id.download_cancel);
+        downloadProgress = findViewById(R.id.download_progress);
+
+        downloadCancel.setOnClickListener(v -> cancelActiveDownload());
+
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -70,7 +123,9 @@ public class MainActivity extends AppCompatActivity {
         s.setUseWideViewPort(true);
         s.setSupportZoom(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
-        s.setUserAgentString(s.getUserAgentString() + " GitHubAppHub/1.0 Android");
+        s.setUserAgentString(s.getUserAgentString() + " GitHubAppHub/1.1 Android");
+
+        web.addJavascriptInterface(new HubBridge(), "AndroidHub");
 
         CookieManager.getInstance().setAcceptCookie(true);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -84,7 +139,7 @@ public class MainActivity extends AppCompatActivity {
                 String host = uri.getHost() == null ? "" : uri.getHost();
                 String path = uri.getPath() == null ? "" : uri.getPath();
                 // qualquer .apk (do App Hub ou do programa na página de detalhes): baixa e abre o instalador
-                if (path.toLowerCase(java.util.Locale.ROOT).endsWith(".apk")) {
+                if (path.toLowerCase(Locale.ROOT).endsWith(".apk")) {
                     downloadApk(uri.toString());
                     return true;
                 }
@@ -126,50 +181,248 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // links like the APK download or "GitHub ↗" that trigger a download
         web.setDownloadListener(new DownloadListener() {
             @Override
             public void onDownloadStart(String url, String userAgent, String contentDisposition,
                                         String mimetype, long contentLength) {
+                String lower = url == null ? "" : url.toLowerCase(Locale.ROOT);
+                if (lower.endsWith(".apk") || "application/vnd.android.package-archive".equalsIgnoreCase(mimetype)) {
+                    downloadApk(url);
+                    return;
+                }
                 try {
                     DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
                     req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-                    req.setMimeType(mimetype);
+                    if (mimetype != null && !mimetype.isEmpty()) {
+                        req.setMimeType(mimetype);
+                    }
                     String file = Uri.parse(url).getLastPathSegment();
-                    req.setTitle(file == null || file.isEmpty() ? "App Hub" : file);
-                    req.setDescription("Baixando o aplicativo…");
+                    req.setTitle(file == null || file.isEmpty() ? "Download" : file);
+                    req.setDescription("Baixando arquivo…");
                     DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
                     dm.enqueue(req);
-                    toast("APK baixado — abra a notificação para instalar");
+                    toast("Download iniciado — acompanhe na notificação");
                 } catch (Exception e) {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                    } catch (Exception ignored) { }
                 }
             }
         });
 
         refresh.setOnRefreshListener(() -> web.reload());
 
-        web.loadUrl(HOME_URL);
+        ContextCompat.registerReceiver(
+                this,
+                downloadReceiver,
+                new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE),
+                ContextCompat.RECEIVER_EXPORTED
+        );
+        receiverRegistered = true;
+
+        String initialUrl = resolveStartUrl(getIntent());
+        web.loadUrl(initialUrl);
     }
 
-    /** Baixa um .apk (do App Hub ou do programa do card) e deixa o Android
-     *  abrir o instalador assim que o download terminar. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        String url = resolveStartUrl(intent);
+        if (web != null && url != null && !url.isEmpty()) {
+            web.loadUrl(url);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (pendingInstallFile != null && pendingInstallFile.exists()) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O
+                    || getPackageManager().canRequestPackageInstalls()) {
+                File f = pendingInstallFile;
+                pendingInstallFile = null;
+                launchApkInstaller(f);
+            }
+        }
+    }
+
+    private String resolveStartUrl(Intent intent) {
+        if (intent != null && Intent.ACTION_VIEW.equals(intent.getAction()) && intent.getData() != null) {
+            Uri data = intent.getData();
+            String host = data.getHost() == null ? "" : data.getHost();
+            if (host.endsWith("leonardogomessantoslaina.github.io")) {
+                return data.toString();
+            }
+        }
+        return HOME_URL;
+    }
+
+    /** Baixa um .apk em armazenamento privado do app, exibe progresso e abre o instalador ao concluir. */
     private void downloadApk(String url) {
         try {
-            String file = Uri.parse(url).getLastPathSegment();
-            String name = (file == null || file.isEmpty()) ? "App Hub" : file;
+            cancelActiveDownload();
+            String raw = Uri.parse(url).getLastPathSegment();
+            String safeName = sanitizeFilename(raw);
+            File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+            if (dir == null) {
+                throw new IllegalStateException("External downloads dir unavailable");
+            }
+            if (!dir.exists()) {
+                dir.mkdirs();
+            }
+            File target = new File(dir, safeName);
+            if (target.exists()) {
+                target.delete();
+            }
+
             DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
             req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             req.setMimeType("application/vnd.android.package-archive");
-            req.setTitle(name);
-            req.setDescription("Baixando " + name + "…");
+            req.setTitle(safeName);
+            req.setDescription("Baixando " + safeName + "…");
+            req.setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, safeName);
+
             DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
-            dm.enqueue(req);
-            toast("Download iniciado — instale na notificação");
+            long id = dm.enqueue(req);
+            activeDownloadId = id;
+            activeDownloadFile = target;
+            activeDownloadName = safeName;
+
+            downloadBar.setVisibility(View.VISIBLE);
+            downloadText.setText("Baixando " + safeName + "…");
+            downloadProgress.setIndeterminate(true);
+            handler.removeCallbacks(progressPoller);
+            handler.postDelayed(progressPoller, 350L);
+            toast("Download iniciado — o instalador abrirá automaticamente ao concluir");
         } catch (Exception e) {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
             } catch (Exception ignored) { }
+        }
+    }
+
+    private String sanitizeFilename(String raw) {
+        String name = (raw == null || raw.trim().isEmpty()) ? "app-hub.apk" : raw.trim();
+        name = name.replaceAll("[^A-Za-z0-9._-]", "_");
+        if (!name.toLowerCase(Locale.ROOT).endsWith(".apk")) {
+            name = name + ".apk";
+        }
+        return name;
+    }
+
+    private void updateDownloadProgress() {
+        long id = activeDownloadId;
+        if (id == -1L) return;
+        DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+        if (dm == null) return;
+        try (Cursor c = dm.query(new DownloadManager.Query().setFilterById(id))) {
+            if (c == null || !c.moveToFirst()) return;
+            int status = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
+            if (status == DownloadManager.STATUS_SUCCESSFUL || status == DownloadManager.STATUS_FAILED) {
+                finishActiveDownload(id);
+                return;
+            }
+            long downloaded = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
+            long total = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
+            if (total > 0) {
+                int pct = (int) Math.min(100L, (downloaded * 100L) / total);
+                downloadProgress.setIndeterminate(false);
+                downloadProgress.setProgress(pct);
+                downloadText.setText("Baixando " + activeDownloadName + " (" + pct + "%)");
+            } else {
+                downloadProgress.setIndeterminate(true);
+            }
+        } catch (Exception ignored) { }
+    }
+
+    private void finishActiveDownload(long id) {
+        handler.removeCallbacks(progressPoller);
+        File downloadedFile = activeDownloadFile;
+        String fileName = activeDownloadName;
+        activeDownloadId = -1L;
+        activeDownloadFile = null;
+        downloadBar.setVisibility(View.GONE);
+
+        DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+        int status = DownloadManager.STATUS_FAILED;
+        if (dm != null) {
+            try (Cursor c = dm.query(new DownloadManager.Query().setFilterById(id))) {
+                if (c != null && c.moveToFirst()) {
+                    status = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
+                }
+            } catch (Exception ignored) { }
+        }
+
+        if (status != DownloadManager.STATUS_SUCCESSFUL || downloadedFile == null || !downloadedFile.exists()) {
+            toast("Não foi possível concluir o download de " + fileName);
+            return;
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !getPackageManager().canRequestPackageInstalls()) {
+            pendingInstallFile = downloadedFile;
+            toast("Ative 'Permitir desta fonte' e volte para instalar " + fileName);
+            try {
+                Intent perm = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:" + getPackageName()));
+                startActivity(perm);
+                return;
+            } catch (Exception ignored) { }
+        }
+        launchApkInstaller(downloadedFile);
+    }
+
+    private void launchApkInstaller(File apkFile) {
+        try {
+            Uri contentUri = FileProvider.getUriForFile(
+                    this,
+                    getPackageName() + ".fileprovider",
+                    apkFile
+            );
+            Intent install = new Intent(Intent.ACTION_VIEW);
+            install.setDataAndType(contentUri, "application/vnd.android.package-archive");
+            install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(install);
+        } catch (Exception e) {
+            toast("APK baixado — abra na notificação para instalar");
+        }
+    }
+
+    private void cancelActiveDownload() {
+        handler.removeCallbacks(progressPoller);
+        if (activeDownloadId != -1L) {
+            try {
+                DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+                if (dm != null) dm.remove(activeDownloadId);
+            } catch (Exception ignored) { }
+            activeDownloadId = -1L;
+            activeDownloadFile = null;
+            downloadBar.setVisibility(View.GONE);
+            toast("Download cancelado");
+        }
+    }
+
+    /** Ponte JS para compartilhamento nativo no Android (window.AndroidHub.share). */
+    public class HubBridge {
+        @JavascriptInterface
+        public void share(final String title, final String text, final String url) {
+            runOnUiThread(() -> {
+                try {
+                    StringBuilder body = new StringBuilder();
+                    if (text != null && !text.trim().isEmpty()) {
+                        body.append(text.trim()).append("\n");
+                    }
+                    if (url != null && (url.startsWith("https://") || url.startsWith("http://"))) {
+                        body.append(url);
+                    }
+                    Intent send = new Intent(Intent.ACTION_SEND);
+                    send.setType("text/plain");
+                    if (title != null && !title.trim().isEmpty()) {
+                        send.putExtra(Intent.EXTRA_SUBJECT, title.trim());
+                    }
+                    send.putExtra(Intent.EXTRA_TEXT, body.toString().trim());
+                    startActivity(Intent.createChooser(send, "Compartilhar aplicativo"));
+                } catch (Exception ignored) { }
+            });
         }
     }
 
@@ -206,6 +459,13 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        handler.removeCallbacks(progressPoller);
+        if (receiverRegistered) {
+            try {
+                unregisterReceiver(downloadReceiver);
+            } catch (Exception ignored) { }
+            receiverRegistered = false;
+        }
         if (web != null) {
             web.destroy();
         }

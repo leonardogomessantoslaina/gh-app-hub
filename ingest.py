@@ -93,7 +93,11 @@ class Ingestor:
                 pass
             try:
                 if hasattr(self.gh, "release_info_for_repo"):
-                    db.set_release_info(full_name, self.gh.release_info_for_repo(full_name))
+                    info = self.gh.release_info_for_repo(full_name) or {}
+                    info["android_stores"] = gh.extract_android_store_links(
+                        data.get("homepage"), data.get("description"), info.get("release_body")
+                    )
+                    db.set_release_info(full_name, info)
                 else:
                     db.set_apk(full_name, self.gh.apk_for_repo(full_name))
             except Exception:
@@ -208,14 +212,13 @@ class Ingestor:
                 continue
 
     def _refresh_apks(self, limit=10, recheck_days=None):
-        """Look for an installable APK in each repo's recent releases.
+        """Look for an installable APK and latest release in each repo.
 
-        Budgeted per cycle (1 core-quota request per repo): repos never
-        checked come first (most-starred first), then the stalest checks,
-        so the whole catalogue is covered over successive cycles and a
-        known APK is re-checked after HUB_APK_RECHECK_DAYS for new versions.
-        Stops quietly on rate limit; a failed repo keeps its previous data
-        and simply stays in the queue.
+        Budgeted per cycle (1 core-quota request per repo): unchecked Android
+        candidates (Kotlin/Dart/android/f-droid/flutter/apk topics) come first,
+        then remaining unchecked repos (most-starred first), then the stalest
+        checks. Stops quietly on rate limit; a failed repo keeps its previous
+        data and simply stays in the queue.
         """
         if limit <= 0:
             return 0
@@ -223,10 +226,18 @@ class Ingestor:
         try:
             with db.connect() as con:
                 rows = con.execute(
-                    """SELECT full_name FROM apps WHERE status='active'
+                    """SELECT full_name, homepage, description FROM apps WHERE status='active'
                        AND (apk_checked_at IS NULL
                             OR apk_checked_at < datetime('now', ?))
                        ORDER BY (apk_checked_at IS NOT NULL),
+                                CASE WHEN apk_checked_at IS NULL AND (
+                                  language IN ('Kotlin', 'Dart')
+                                  OR lower(COALESCE(topics, '')) LIKE '%android%'
+                                  OR lower(COALESCE(topics, '')) LIKE '%f-droid%'
+                                  OR lower(COALESCE(topics, '')) LIKE '%fdroid%'
+                                  OR lower(COALESCE(topics, '')) LIKE '%flutter%'
+                                  OR lower(COALESCE(topics, '')) LIKE '%apk%'
+                                ) THEN 0 ELSE 1 END,
                                 apk_checked_at ASC, stars DESC
                        LIMIT ?""",
                     (f"-{int(days)} day", limit)).fetchall()
@@ -236,7 +247,11 @@ class Ingestor:
         for r in rows:
             try:
                 if hasattr(self.gh, "release_info_for_repo"):
-                    db.set_release_info(r["full_name"], self.gh.release_info_for_repo(r["full_name"]))
+                    info = self.gh.release_info_for_repo(r["full_name"]) or {}
+                    info["android_stores"] = gh.extract_android_store_links(
+                        r["homepage"], r["description"], info.get("release_body")
+                    )
+                    db.set_release_info(r["full_name"], info)
                 else:
                     db.set_apk(r["full_name"], self.gh.apk_for_repo(r["full_name"]))
                 done += 1
