@@ -20,6 +20,7 @@ ing = Ingestor()
 # ---------------------------------------------------------------- pages
 @app.route("/")
 def index():
+    import build_static as bs
     stats = db.stats()
     apps, total = db.list_apps(sort=request.args.get("sort", "stars"), limit=60,
                                only_apk=request.args.get("apk") in ("1", "true", "sim"))
@@ -27,7 +28,8 @@ def index():
     events = db.list_events(30)
     return render_template("index.html", stats=stats, apps=apps, total=total,
                            watches=watches, events=events, state=ing.state,
-                           lang_colors=LANG_COLORS, page="home")
+                           lang_colors=LANG_COLORS, install_mode=bs.install_mode,
+                           page="home")
 
 
 @app.route("/app/<path:full_name>")

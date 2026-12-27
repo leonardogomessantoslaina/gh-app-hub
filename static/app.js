@@ -10,12 +10,25 @@ function esc(s) {
 }
 
 /* ---------------- home page ---------------- */
-function apkBadge(a) {
-  if (!a.apk_url) return "";
-  const size = a.apk_size ? `${(a.apk_size / 1048576).toFixed(1).replace(".", ",")} MB` : "";
-  const bits = [a.apk_version, size].filter(Boolean).join(" · ");
-  const tip = `Possui instalador Android (APK) — abra a página para baixar${bits ? ` (${bits})` : ""}`;
-  return `<span class="tag apk-tag" title="${esc(tip)}">APK</span>`;
+const WEB_TOPICS = new Set(["webapp", "web-app", "pwa", "self-hosted", "selfhosted", "dashboard", "web", "website", "frontend", "nextjs", "react", "vue", "svelte"]);
+
+function isWebApp(a) {
+  const hp = (a.homepage || "").trim().toLowerCase();
+  if (hp.startsWith("http") && !(hp.includes("github.com/") && !hp.includes("github.io"))) return true;
+  return (a.topics || []).some((t) => WEB_TOPICS.has(String(t).toLowerCase()));
+}
+
+function installModeBadge(a) {
+  if (a.apk_url) {
+    const size = a.apk_size ? `${(a.apk_size / 1048576).toFixed(1).replace(".", ",")} MB` : "";
+    const bits = [a.apk_version, size].filter(Boolean).join(" · ");
+    const tip = `Possui instalador Android (APK) — abra a página para baixar${bits ? ` (${bits})` : ""}`;
+    return `<span class="tag apk-tag" title="${esc(tip)}">⬇ APK</span>`;
+  }
+  if (isWebApp(a)) {
+    return `<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span>`;
+  }
+  return `<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span>`;
 }
 
 function cardHTML(a) {
@@ -32,7 +45,7 @@ function cardHTML(a) {
       <div><h3>${esc(a.name)}</h3><div class="muted">${esc(a.owner)}/${esc(a.name)}</div></div>
     </a>
     <p class="desc">${desc}</p>
-    <div class="tags">${lang}${apkBadge(a)}${topics}</div>
+    <div class="tags">${installModeBadge(a)}${lang}${topics}</div>
     <div class="card-foot">
       <span title="estrelas">★ ${fmt(a.stars)}</span>
       <span title="forks">⑂ ${fmt(a.forks)}</span>

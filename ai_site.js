@@ -90,12 +90,25 @@
     return list;
   }
 
-  function apkBadge(x) {
-    if (!x.apk_url) return "";
-    const size = x.apk_size ? `${(x.apk_size / 1048576).toFixed(1).replace(".", ",")} MB` : "";
-    const bits = [x.apk_version, size].filter(Boolean).join(" · ");
-    const tip = `Possui instalador Android (APK) — abra a página para baixar${bits ? ` (${bits})` : ""}`;
-    return `<span class="tag apk-tag" title="${esc(tip)}">APK</span>`;
+  const WEB_TOPICS = new Set(["webapp", "web-app", "pwa", "self-hosted", "selfhosted", "dashboard", "web", "website", "frontend", "nextjs", "react", "vue", "svelte"]);
+
+  function isWebApp(x) {
+    const hp = (x.homepage || "").trim().toLowerCase();
+    if (hp.startsWith("http") && !(hp.includes("github.com/") && !hp.includes("github.io"))) return true;
+    return (x.topics || []).some((t) => WEB_TOPICS.has(String(t).toLowerCase()));
+  }
+
+  function installModeBadge(x) {
+    if (x.apk_url) {
+      const size = x.apk_size ? `${(x.apk_size / 1048576).toFixed(1).replace(".", ",")} MB` : "";
+      const bits = [x.apk_version, size].filter(Boolean).join(" · ");
+      const tip = `Possui instalador Android (APK) — abra a página para baixar${bits ? ` (${bits})` : ""}`;
+      return `<span class="tag apk-tag" title="${esc(tip)}">⬇ APK</span>`;
+    }
+    if (isWebApp(x)) {
+      return `<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span>`;
+    }
+    return `<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span>`;
   }
 
   function cardHTML(x, favs) {
@@ -115,7 +128,7 @@
       <p class="desc">${esc(desc)}</p>
       <div class="tags">
         <span class="tag" style="color:${color};border-color:${color}">${esc(catLabel)}</span>
-        ${lang}${apkBadge(x)}${topics}
+        ${installModeBadge(x)}${lang}${topics}
       </div>
       <div class="card-foot">
         <span title="estrelas">★ ${fmt(x.stars)}</span>

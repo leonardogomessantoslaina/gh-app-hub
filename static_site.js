@@ -311,11 +311,16 @@ function isWebApp(a) {
   return (a.topics || []).some((t) => WEB_TOPICS.has(String(t).toLowerCase()));
 }
 
-function apkBadge(a) {
-  if (!a.apk_url) return "";
-  const bits = [a.apk_version, fmtSize(a.apk_size)].filter(Boolean).join(" · ");
-  const tip = `Possui instalador Android (APK) — abra a página para baixar${bits ? ` (${bits})` : ""}`;
-  return `<span class="tag apk-tag" title="${esc(tip)}">APK</span>`;
+function installModeBadge(a) {
+  if (a.apk_url) {
+    const bits = [a.apk_version, fmtSize(a.apk_size)].filter(Boolean).join(" · ");
+    const tip = `Possui instalador Android (APK) — abra a página para baixar${bits ? ` (${bits})` : ""}`;
+    return `<span class="tag apk-tag" title="${esc(tip)}">⬇ APK</span>`;
+  }
+  if (isWebApp(a)) {
+    return `<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span>`;
+  }
+  return `<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span>`;
 }
 
 function cardHTML(a, favs) {
@@ -333,7 +338,7 @@ function cardHTML(a, favs) {
       <div><h3>${esc(a.name)}</h3><div class="muted">${esc(a.owner)}/${esc(a.name)}</div></div>
     </a>
     <p class="desc">${desc}</p>
-    <div class="tags">${lang}${apkBadge(a)}${topics}</div>
+    <div class="tags">${installModeBadge(a)}${lang}${topics}</div>
     <div class="card-foot">
       <span title="estrelas">★ ${fmt(a.stars)}</span>
       <span title="forks">⑂ ${fmt(a.forks)}</span>
@@ -386,7 +391,7 @@ function render() {
 
   const rc = $("#result-count");
   if (rc) {
-    const modeNames = { apk: "com APK", web: "Web / PWA", termux: "CLI / Termux", fav: "favoritos" };
+    const modeNames = { apk: "com APK", web: "Web (Navegador)", termux: "Linha de comando", fav: "favoritos" };
     const filtro = (state.lang ? ` em ${state.lang}` : "")
       + (state.mode ? ` · ${modeNames[state.mode] || state.mode}` : (state.onlyApk ? " · só com APK" : ""));
     const extra = list.length > shown.length ? ` — exibindo ${fmt(shown.length)}` : "";
@@ -420,10 +425,16 @@ async function setupHome() {
   }
 
   const apkCount = ALL.filter((a) => a.apk_url).length;
+  const webCount = ALL.filter((a) => !a.apk_url && isWebApp(a)).length;
+  const cliCount = ALL.length - apkCount - webCount;
   for (const id of ["#apk-count", "#mode-apk-count", "#st-apk"]) {
     const el = $(id);
     if (el) el.textContent = fmt(apkCount);
   }
+  const wc = $("#mode-web-count");
+  if (wc) wc.textContent = fmt(webCount);
+  const cc = $("#mode-cli-count");
+  if (cc) cc.textContent = fmt(cliCount);
 
   const params = new URLSearchParams(location.search);
   state.q = params.get("q") || "";

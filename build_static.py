@@ -81,13 +81,43 @@ def fmt_date_br(iso):
     return ""
 
 
+def _is_web_app(a):
+    """True when the repo has a non-GitHub homepage or web/PWA topics."""
+    u = safe_http_url(a.get("homepage"))
+    if u:
+        low = u.lower()
+        if not ("github.com/" in low and "github.io" not in low):
+            return True
+    topics = {str(t).lower() for t in (a.get("topics") or [])}
+    return bool(topics & _WEB_TOPICS)
+
+
+def install_mode(a):
+    """Primary access/install mode for card badges: 'apk' | 'web' | 'cli'."""
+    if a.get("apk_url"):
+        return "apk"
+    if _is_web_app(a):
+        return "web"
+    return "cli"
+
+
 def apk_badge(a):
     """Subtle 'APK' tag on listing cards; '' when the app has no known APK."""
     if not a.get("apk_url"):
         return ""
     bits = [b for b in (a.get("apk_version"), fmt_size(a.get("apk_size"))) if b]
     tip = "Possui instalador Android (APK) — abra a página para baixar" + (f" ({' · '.join(bits)})" if bits else "")
-    return f'<span class="tag apk-tag" title="{esc(tip)}">APK</span>'
+    return f'<span class="tag apk-tag" title="{esc(tip)}">⬇ APK</span>'
+
+
+def install_mode_badge(a):
+    """Clear badge on every card indicating APK, Web (Navegador), or Linha de comando."""
+    mode = install_mode(a)
+    if mode == "apk":
+        return apk_badge(a)
+    if mode == "web":
+        return '<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span>'
+    return '<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span>'
 
 
 def apk_button(a, cls="btn primary apk-btn", elem_id="", with_name=False):
@@ -199,7 +229,7 @@ def _card(a):
       <div><h3>{esc(name)}</h3><div class="muted">{esc(owner)}/{esc(name)}</div></div>
     </a>
     <p class="desc">{d}</p>
-    <div class="tags">{lang}{apk_badge(a)}{topics}</div>
+    <div class="tags">{install_mode_badge(a)}{lang}{topics}</div>
     <div class="card-foot">
       <span title="estrelas">★ {fmt(a.get("stars"))}</span>
       <span title="forks">⑂ {fmt(a.get("forks"))}</span>
@@ -212,7 +242,9 @@ def _card(a):
 
 
 def build_index(out, stats, apps):
-    apk_count = sum(1 for a in apps if a.get("apk_url"))
+    apk_count = sum(1 for a in apps if install_mode(a) == "apk")
+    web_count = sum(1 for a in apps if install_mode(a) == "web")
+    cli_count = sum(1 for a in apps if install_mode(a) == "cli")
     langs = "".join(
         f'<span class="tag lang" style="--c:{LANG_COLORS.get(l["l"], "#888")}" '
         f'data-lang="{esc(l["l"])}">{esc(l["l"])} <b>{l["c"]}</b></span>'
@@ -255,9 +287,9 @@ def build_index(out, stats, apps):
   <div class="filter-row">
     <div class="quick-filters" id="mode-filter" role="group" aria-label="Filtrar por tipo de instalação">
       <button type="button" class="q-chip active" data-mode="">Todos</button>
-      <button type="button" class="q-chip" data-mode="apk">Com APK <span class="n" id="mode-apk-count">{fmt(apk_count)}</span></button>
-      <button type="button" class="q-chip" data-mode="web">Web / PWA</button>
-      <button type="button" class="q-chip" data-mode="termux">CLI / Termux</button>
+      <button type="button" class="q-chip" data-mode="apk">⬇ Com APK <span class="n" id="mode-apk-count">{fmt(apk_count)}</span></button>
+      <button type="button" class="q-chip" data-mode="web">🌐 Web (Navegador) <span class="n" id="mode-web-count">{fmt(web_count)}</span></button>
+      <button type="button" class="q-chip" data-mode="termux">&gt;_ Linha de comando <span class="n" id="mode-cli-count">{fmt(cli_count)}</span></button>
       <button type="button" class="q-chip" data-mode="fav">★ Favoritos <span class="n" id="fav-count">0</span></button>
     </div>
     <label class="apk-filter"><input type="checkbox" id="only-apk"> Só com APK (<span id="apk-count">{fmt(apk_count)}</span>)</label>
@@ -689,7 +721,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v8";
+const CACHE = "gh-hub-static-v9";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -987,15 +1019,17 @@ def build(out):
 # ---------------------------------------------------------------- render sem JS + auto-recuperação de CSS
 _RENDER_GRID_JS = r"""
 (function(){var R=window.__APPS__;if(!R)return;var A=Array.isArray(R)?R:(R.items||[]);var ROOT=window.__ROOT__||"./";
+var WT={webapp:1,"web-app":1,pwa:1,"self-hosted":1,selfhosted:1,dashboard:1,web:1,website:1,frontend:1,nextjs:1,react:1,vue:1,svelte:1};
 function f(n){return Number(n||0).toLocaleString("pt-BR");}
 function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];});}
+function isW(a){var hp=(a.homepage||"").trim().toLowerCase();if(hp.indexOf("http")===0&&!(hp.indexOf("github.com/")>-1&&hp.indexOf("github.io")<0))return true;return (a.topics||[]).some(function(t){return !!WT[String(t).toLowerCase()];});}
+function mb(a){if(a.apk_url)return '<span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar">⬇ APK</span>';if(isW(a))return '<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span>';return '<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span>';}
 function card(a){var l=a.language?'<span class="tag lang" style="--c:'+((window.LANG_COLORS||{})[a.language]||"#888")+'">'+e(a.language)+'</span>':"";
 var li=a.license?'<span class="muted">'+e(a.license)+'</span>':"";
 var t=(a.topics||[]).slice(0,3).map(function(x){return '<span class="tag">#'+e(x)+'</span>';}).join("");
 var d=(a.description||"");var dd=e(d.slice(0,160))+(d.length>160?"…":"");
-var apkt=a.apk_url?'<span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar">APK</span>':"";
 var href=ROOT+'app/'+e(a.full_name)+'/index.html';
-return '<article class="card"><a class="card-top" href="'+href+'" title="Abrir página de '+e(a.name)+' (detalhes, último release e APK)">'+(a.owner_avatar?'<img src="'+e(a.owner_avatar)+'" alt="" width="38" height="38" loading="lazy">':"")+'<div><h3>'+e(a.name)+'</h3><div class="muted">'+e(a.owner)+'/'+e(a.name)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags">'+l+apkt+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(a.stars)+'</span><span title="forks">⑂ '+f(a.forks)+'</span>'+li+'<span class="spacer"></span><button type="button" class="btn tiny fav-btn" data-fav="'+e(a.full_name)+'" aria-pressed="false" title="Salvar nos favoritos">☆</button><a class="btn tiny" href="'+href+'">Ver detalhes</a><a class="btn tiny" href="'+e(a.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
+return '<article class="card"><a class="card-top" href="'+href+'" title="Abrir página de '+e(a.name)+' (detalhes, último release e APK)">'+(a.owner_avatar?'<img src="'+e(a.owner_avatar)+'" alt="" width="38" height="38" loading="lazy">':"")+'<div><h3>'+e(a.name)+'</h3><div class="muted">'+e(a.owner)+'/'+e(a.name)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags">'+mb(a)+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(a.stars)+'</span><span title="forks">⑂ '+f(a.forks)+'</span>'+li+'<span class="spacer"></span><button type="button" class="btn tiny fav-btn" data-fav="'+e(a.full_name)+'" aria-pressed="false" title="Salvar nos favoritos">☆</button><a class="btn tiny" href="'+href+'">Ver detalhes</a><a class="btn tiny" href="'+e(a.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
 var s=(A.slice().sort(function(x,y){return (y.stars||0)-(x.stars||0);}));var g=document.getElementById("grid");
 if(g&&!g.children.length){g.innerHTML=s.slice(0,60).map(card).join("");}
 var rc=document.getElementById("result-count");if(rc&&!rc.textContent)rc.textContent=f(s.length)+" aplicações no catálogo";
@@ -1003,16 +1037,18 @@ var rc=document.getElementById("result-count");if(rc&&!rc.textContent)rc.textCon
 
 _RENDER_MODEL_JS = r"""
 (function(){try{var D=window.__AI_DATA__;if(!D||!D.items)return;var ROOT=window.__ROOT__||"../";var CC={texto:"#2f81f7",codigo:"#3fb950",vlm:"#bc8cff",slm:"#39c5cf",imagem:"#f778ba",visao:"#58a6ff",audio:"#d29922",video:"#ff7b72",embeddings:"#a5d6ff",rl:"#56d364"};
+var WT={webapp:1,"web-app":1,pwa:1,"self-hosted":1,selfhosted:1,dashboard:1,web:1,website:1,frontend:1,nextjs:1,react:1,vue:1,svelte:1};
 function f(n){return Number(n||0).toLocaleString("pt-BR");}
 function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];});}
+function isW(a){var hp=(a.homepage||"").trim().toLowerCase();if(hp.indexOf("http")===0&&!(hp.indexOf("github.com/")>-1&&hp.indexOf("github.io")<0))return true;return (a.topics||[]).some(function(t){return !!WT[String(t).toLowerCase()];});}
+function mb(a){if(a.apk_url)return '<span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar">⬇ APK</span>';if(isW(a))return '<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span>';return '<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span>';}
 var items=D.items.filter(function(x){return x.group==="llm";}).sort(function(a,b){return (b.stars||0)-(a.stars||0);});
 function card(x){var l=x.language?'<span class="tag lang" style="--c:'+((window.LANG_COLORS||{})[x.language]||"#888")+'">'+e(x.language)+'</span>':"";
 var lab=(D.categories[x.category]||{}).label||x.category;var col=CC[x.category]||"#2f81f7";
 var t=(x.topics||[]).slice(0,3).map(function(z){return '<span class="tag">#'+e(z)+'</span>';}).join("");
 var d=(x.description||"");var dd=e(d.slice(0,170))+(d.length>170?"…":"");
-var apkt=x.apk_url?'<span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar">APK</span>':"";
 var href=ROOT+'ia/app/'+e(x.full_name)+'/index.html';
-return '<article class="card" data-fn="'+e(x.full_name)+'"><a class="card-top" href="'+href+'" title="Abrir página de '+e(x.name)+' (detalhes, último release e APK)">'+(x.owner_avatar?'<img src="'+e(x.owner_avatar)+'" alt="" width="38" height="38" loading="lazy">':"")+'<div><h3>'+e(x.name)+'</h3><div class="muted">'+e(x.owner)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags"><span class="tag" style="color:'+col+';border-color:'+col+'">'+e(lab)+'</span>'+l+apkt+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(x.stars)+'</span><span title="forks">⑂ '+f(x.forks)+'</span><span class="spacer"></span><button type="button" class="btn tiny fav-btn" data-fav="'+e(x.full_name)+'" aria-pressed="false" title="Salvar nos favoritos">☆</button><a class="btn tiny" href="'+href+'">Ver detalhes</a><a class="btn tiny" href="'+e(x.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
+return '<article class="card" data-fn="'+e(x.full_name)+'"><a class="card-top" href="'+href+'" title="Abrir página de '+e(x.name)+' (detalhes, último release e APK)">'+(x.owner_avatar?'<img src="'+e(x.owner_avatar)+'" alt="" width="38" height="38" loading="lazy">':"")+'<div><h3>'+e(x.name)+'</h3><div class="muted">'+e(x.owner)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags"><span class="tag" style="color:'+col+';border-color:'+col+'">'+e(lab)+'</span>'+mb(x)+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(x.stars)+'</span><span title="forks">⑂ '+f(x.forks)+'</span><span class="spacer"></span><button type="button" class="btn tiny fav-btn" data-fav="'+e(x.full_name)+'" aria-pressed="false" title="Salvar nos favoritos">☆</button><a class="btn tiny" href="'+href+'">Ver detalhes</a><a class="btn tiny" href="'+e(x.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
 var g=document.getElementById("ai-grid");if(g&&!g.children.length)g.innerHTML=items.slice(0,60).map(card).join("");
 var c=document.getElementById("ai-count");if(c&&!c.textContent)c.textContent=f(items.length)+" LLMs encontrados";
 }catch(__e){console.error(__e);}})();"""
@@ -1093,7 +1129,7 @@ def _ai_card(x, cats):
             f'<a class="card-top" href="{detail_href}" title="Abrir página de {esc(x.get("name"))} (detalhes, último release e APK)">{av}'
             f'<div><h3>{esc(x.get("name"))}</h3><div class="muted">{esc(x.get("owner"))}</div></div></a>'
             f'<p class="desc">{dd}</p><div class="tags"><span class="tag" style="color:{col};border-color:{col}">'
-            f'{esc(lab)}</span>{lang}{apk_badge(x)}{topics}</div>'
+            f'{esc(lab)}</span>{install_mode_badge(x)}{lang}{topics}</div>'
             f'<div class="card-foot"><span title="estrelas">★ {fmt(x.get("stars"))}</span>'
             f'<span title="forks">⑂ {fmt(x.get("forks"))}</span><span class="spacer"></span>'
             f'<button type="button" class="btn tiny fav-btn" data-fav="{esc(fn)}" aria-pressed="false" title="Salvar nos favoritos">☆</button>'

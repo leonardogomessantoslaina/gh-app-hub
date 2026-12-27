@@ -395,15 +395,58 @@ class AndroidInstallGuide(unittest.TestCase):
             self.assertIn('id="release-notes"', html)
 
     def test_index_has_quick_filters_and_load_more(self):
+        web_app = {"full_name": "dono/web-app", "name": "web-app", "owner": "dono",
+                   "description": "Web app", "html_url": "https://github.com/dono/web-app",
+                   "homepage": "https://web.example.test", "stars": 5, "forks": 0,
+                   "language": "TypeScript", "topics": ["webapp"]}
+        cli_app = {"full_name": "dono/cli-app", "name": "cli-app", "owner": "dono",
+                   "description": "CLI tool", "html_url": "https://github.com/dono/cli-app",
+                   "homepage": "", "stars": 3, "forks": 0,
+                   "language": "Rust", "topics": ["cli"]}
         with tempfile.TemporaryDirectory() as out:
-            stats = {"apps": 1, "stars": 10, "new_7d": 0, "langs": []}
-            bs.build_index(out, stats, [Rendering.APP])
+            stats = {"apps": 3, "stars": 18, "new_7d": 0, "langs": []}
+            bs.build_index(out, stats, [Rendering.APP, web_app, cli_app])
             with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
                 html = f.read()
             self.assertIn('id="mode-filter"', html)
+            self.assertIn('id="mode-apk-count">1<', html)
+            self.assertIn('id="mode-web-count">1<', html)
+            self.assertIn('id="mode-cli-count">1<', html)
             self.assertIn('id="fav-count"', html)
             self.assertIn('id="btn-more-home"', html)
             self.assertIn('id="apk-count"', html)
+
+    def test_card_install_mode_badges_apk_web_and_cli(self):
+        apk_card = bs._card(Rendering.APP)
+        self.assertEqual(bs.install_mode(Rendering.APP), "apk")
+        self.assertIn('class="tag apk-tag"', apk_card)
+        self.assertIn("⬇ APK", apk_card)
+
+        web_app = {"full_name": "dono/web-app", "name": "web-app", "owner": "dono",
+                   "description": "App Web", "html_url": "https://github.com/dono/web-app",
+                   "homepage": "https://web.example.test", "stars": 5, "forks": 0,
+                   "language": "TypeScript", "topics": ["webapp"]}
+        web_card = bs._card(web_app)
+        self.assertEqual(bs.install_mode(web_app), "web")
+        self.assertIn('class="tag web-tag"', web_card)
+        self.assertIn("🌐 Web (Navegador)", web_card)
+        self.assertNotIn("apk-tag", web_card)
+
+        cli_app = {"full_name": "dono/cli-app", "name": "cli-app", "owner": "dono",
+                   "description": "Ferramenta terminal", "html_url": "https://github.com/dono/cli-app",
+                   "homepage": "https://github.com/dono/cli-app", "stars": 3, "forks": 0,
+                   "language": "Go", "topics": ["terminal"]}
+        cli_card = bs._card(cli_app)
+        self.assertEqual(bs.install_mode(cli_app), "cli")
+        self.assertIn('class="tag cli-tag"', cli_card)
+        self.assertIn("&gt;_ Linha de comando", cli_card)
+        self.assertNotIn("apk-tag", cli_card)
+        self.assertNotIn("web-tag", cli_card)
+
+        ai_cli = dict(cli_app, category="texto", group="llm")
+        ai_html = bs._ai_card(ai_cli, {"texto": {"label": "Texto & Chat"}})
+        self.assertIn('class="tag cli-tag"', ai_html)
+        self.assertIn("&gt;_ Linha de comando", ai_html)
 
 
 if __name__ == "__main__":

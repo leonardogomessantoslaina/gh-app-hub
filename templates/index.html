@@ -75,8 +75,11 @@
     </a>
     <p class="desc">{{ a.description[:160] }}{% if a.description|length > 160 %}…{% endif %}</p>
     <div class="tags">
+      {% set mode = install_mode(a) %}
+      {% if mode == 'apk' %}<span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar">⬇ APK</span>
+      {% elif mode == 'web' %}<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span>
+      {% else %}<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span>{% endif %}
       {% if a.language %}<span class="tag lang" style="--c: {{ lang_colors.get(a.language, '#888') }}">{{ a.language }}</span>{% endif %}
-      {% if a.apk_url %}<span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar">APK</span>{% endif %}
       {% for t in a.topics[:3] %}<span class="tag">#{{ t }}</span>{% endfor %}
     </div>
     <div class="card-foot">
