@@ -32,16 +32,66 @@ def index():
 
 @app.route("/app/<path:full_name>")
 def app_detail(full_name):
+    full_name = full_name.removesuffix("/index.html").strip("/")
     a = db.get_app(full_name)
     if not a:
         return render_template("missing.html", full_name=full_name, state=ing.state), 404
+    client = gh.GitHub()
+    if not a.get("release_tag") and not a.get("apk_checked_at"):
+        try:
+            info = client.release_info_for_repo(full_name)
+            db.set_release_info(full_name, info)
+            a = db.get_app(full_name) or a
+        except Exception:
+            pass
     readme = ""
     try:
-        readme = gh.GitHub().readme(full_name) or ""
+        readme = client.readme(full_name) or ""
     except Exception:
         pass
     return render_template("app.html", a=a, readme=readme[:20000],
-                           lang_colors=LANG_COLORS, page="app", state=ing.state)
+                           lang_colors=LANG_COLORS, page="app", state=ing.state,
+                           back_url=url_for("index"), back_label="← Voltar ao catálogo",
+                           is_ai=False, cat_label=None)
+
+
+@app.route("/ia/app/<path:full_name>")
+def ai_app_detail(full_name):
+    """Página de detalhes de um modelo/app do Compilado de IA no Flask."""
+    from ai_ingest import CATEGORIES
+    full_name = full_name.removesuffix("/index.html").strip("/")
+    path = os.path.join(BASE, "ai_state.json")
+    item = None
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            st = json.load(f)
+        item = (st.get("items") or {}).get(full_name)
+    if not item:
+        return render_template("missing.html", full_name=full_name, state=ing.state), 404
+    a = dict(item)
+    a.setdefault("last_pushed", a.get("pushed_at"))
+    a.setdefault("first_seen", a.get("created_at") or "")
+    a["snapshots"] = [{"at": p[0], "stars": p[1]} for p in (a.get("history") or []) if len(p) >= 2]
+    a["langs"] = []
+    client = gh.GitHub()
+    if not a.get("release_tag") and not a.get("apk_checked_at"):
+        try:
+            info = client.release_info_for_repo(full_name) or {}
+            for k, v in info.items():
+                if v is not None:
+                    a[k] = v
+        except Exception:
+            pass
+    readme = ""
+    try:
+        readme = client.readme(full_name) or ""
+    except Exception:
+        pass
+    cat_label = (CATEGORIES.get(a.get("category")) or {}).get("label") or a.get("category")
+    return render_template("app.html", a=a, readme=readme[:20000],
+                           lang_colors=LANG_COLORS, page="ai", state=ing.state,
+                           back_url=url_for("ai_page"), back_label="← Voltar ao compilado de IA",
+                           is_ai=True, cat_label=cat_label)
 
 
 # ---------------------------------------------------------------- IA page
@@ -50,7 +100,7 @@ def app_detail(full_name):
 @app.get("/ia/index.html")
 def ai_page():
     """Compilado de IA (LLMs x Modelos de IA) servido pelo Flask."""
-    from flask import Response, send_from_directory
+    from flask import Response
     out = os.path.join(BASE, "docs")
     html_path = os.path.join(out, "ia", "index.html")
     if not os.path.isfile(html_path):
@@ -66,6 +116,7 @@ def ai_page():
         ('href="../apple-touch-icon.png"', 'href="/static/apple-touch-icon.png"'),
         ('href="../index.html"', 'href="/"'),
         ('href="../ia/index.html"', 'href="/ia"'),
+        ('href="../ia/app/', 'href="/ia/app/'),
         ('href="../downloads/app-hub.apk"', 'href="/downloads/app-hub.apk"'),
         ('src="../static_site.js"', 'src="/static_site.js"'),
         ('src="../ai_site.js"', 'src="/ai_site.js"'),

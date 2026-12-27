@@ -38,7 +38,9 @@ CREATE TABLE IF NOT EXISTS apps (
   first_seen  TEXT, last_synced TEXT, last_pushed TEXT,
   created_at  TEXT, updated_at TEXT,
   apk_url TEXT, apk_name TEXT, apk_size INTEGER, apk_version TEXT,
-  apk_checked_at TEXT
+  apk_checked_at TEXT,
+  release_tag TEXT, release_name TEXT, release_body TEXT,
+  release_date TEXT, release_url TEXT, release_prerelease INTEGER DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS languages (
   full_name TEXT, lang TEXT, bytes INTEGER,
@@ -73,6 +75,9 @@ _MIGRATIONS = {
     "apps": {
         "apk_url": "TEXT", "apk_name": "TEXT", "apk_size": "INTEGER",
         "apk_version": "TEXT", "apk_checked_at": "TEXT",
+        "release_tag": "TEXT", "release_name": "TEXT", "release_body": "TEXT",
+        "release_date": "TEXT", "release_url": "TEXT",
+        "release_prerelease": "INTEGER DEFAULT 0",
     },
 }
 _migrated_for = set()
@@ -209,6 +214,22 @@ def set_apk(full_name, info):
             apk_version=?, apk_checked_at=? WHERE full_name=?""",
                     (info.get("apk_url"), info.get("apk_name"), info.get("apk_size"),
                      info.get("apk_version"), now(), full_name))
+
+
+def set_release_info(full_name, info):
+    """Record both latest release metadata and best APK in one update."""
+    info = info or {}
+    with connect() as con:
+        con.execute("""UPDATE apps SET apk_url=?, apk_name=?, apk_size=?,
+            apk_version=?, release_tag=?, release_name=?, release_body=?,
+            release_date=?, release_url=?, release_prerelease=?,
+            apk_checked_at=? WHERE full_name=?""",
+                    (info.get("apk_url"), info.get("apk_name"), info.get("apk_size"),
+                     info.get("apk_version"), info.get("release_tag"),
+                     info.get("release_name"), info.get("release_body"),
+                     info.get("release_date"), info.get("release_url"),
+                     int(bool(info.get("release_prerelease"))),
+                     now(), full_name))
 
 
 def set_status(full_name, status):

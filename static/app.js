@@ -4,35 +4,42 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 function fmt(n) { return Number(n || 0).toLocaleString("pt-BR"); }
 
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
 /* ---------------- home page ---------------- */
-function apkBtn(a) {
+function apkBadge(a) {
   if (!a.apk_url) return "";
-  const size = a.apk_size ? ` · ${(a.apk_size / 1048576).toFixed(1).replace(".", ",")} MB` : "";
-  const bits = [a.apk_version, size ? size.slice(3) : ""].filter(Boolean).join(" · ");
-  const ver = bits ? ` (${bits})` : "";
-  return `<a class="btn tiny apk-btn" href="${a.apk_url}" download rel="noopener" title="Baixar o APK deste programa${ver}">⬇ Instalar APK${bits ? " " + bits : ""}</a>`;
+  const size = a.apk_size ? `${(a.apk_size / 1048576).toFixed(1).replace(".", ",")} MB` : "";
+  const bits = [a.apk_version, size].filter(Boolean).join(" · ");
+  const tip = `Possui instalador Android (APK) — abra a página para baixar${bits ? ` (${bits})` : ""}`;
+  return `<span class="tag apk-tag" title="${esc(tip)}">APK</span>`;
 }
 
 function cardHTML(a) {
   const lang = a.language
-    ? `<span class="tag lang" style="--c:${(window.LANG_COLORS || {})[a.language] || "#888"}">${a.language}</span>` : "";
-  const license = a.license ? `<span class="muted">${a.license}</span>` : "";
-  const topics = (a.topics || []).slice(0, 3).map(t => `<span class="tag">#${t}</span>`).join("");
-  const desc = (a.description || "").slice(0, 160) + ((a.description || "").length > 160 ? "…" : "");
+    ? `<span class="tag lang" style="--c:${(window.LANG_COLORS || {})[a.language] || "#888"}">${esc(a.language)}</span>` : "";
+  const license = a.license ? `<span class="muted">${esc(a.license)}</span>` : "";
+  const topics = (a.topics || []).slice(0, 3).map(t => `<span class="tag">#${esc(t)}</span>`).join("");
+  const rawDesc = a.description || "";
+  const desc = esc(rawDesc.slice(0, 160)) + (rawDesc.length > 160 ? "…" : "");
+  const href = `/app/${esc(a.full_name)}`;
   return `<article class="card">
-    <a class="card-top" href="/app/${a.full_name}">
-      ${a.owner_avatar ? `<img src="${a.owner_avatar}" alt="" loading="lazy">` : ""}
-      <div><h3>${a.name}</h3><div class="muted">${a.owner}/${a.name}</div></div>
+    <a class="card-top" href="${href}" title="Abrir página de ${esc(a.name)} (detalhes, último release e APK)">
+      ${a.owner_avatar ? `<img src="${esc(a.owner_avatar)}" alt="" width="38" height="38" loading="lazy">` : ""}
+      <div><h3>${esc(a.name)}</h3><div class="muted">${esc(a.owner)}/${esc(a.name)}</div></div>
     </a>
     <p class="desc">${desc}</p>
-    <div class="tags">${lang}${topics}</div>
+    <div class="tags">${lang}${apkBadge(a)}${topics}</div>
     <div class="card-foot">
       <span title="estrelas">★ ${fmt(a.stars)}</span>
       <span title="forks">⑂ ${fmt(a.forks)}</span>
       ${license}
       <span class="spacer"></span>
-      ${apkBtn(a)}
-      <a class="btn tiny" href="${a.html_url}" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn tiny" href="${href}">Ver detalhes</a>
+      <a class="btn tiny" href="${esc(a.html_url || "#")}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article>`;
 }
 

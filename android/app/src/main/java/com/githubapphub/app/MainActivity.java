@@ -83,8 +83,8 @@ public class MainActivity extends AppCompatActivity {
                 Uri uri = request.getUrl();
                 String host = uri.getHost() == null ? "" : uri.getHost();
                 String path = uri.getPath() == null ? "" : uri.getPath();
-                // o próprio APK: baixa e deixa o Android abrir o instalador
-                if (path.endsWith(".apk")) {
+                // qualquer .apk (do App Hub ou do programa na página de detalhes): baixa e abre o instalador
+                if (path.toLowerCase(java.util.Locale.ROOT).endsWith(".apk")) {
                     downloadApk(uri.toString());
                     return true;
                 }

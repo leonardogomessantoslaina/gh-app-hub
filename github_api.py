@@ -102,6 +102,10 @@ class GitHub:
         """
         return find_apk(self.releases(full_name, per_page=5))
 
+    def release_info_for_repo(self, full_name):
+        """Latest release metadata and best installable APK in one request."""
+        return extract_release_info(self.releases(full_name, per_page=5))
+
 
 def normalize_repo(x):
     lic = (x.get("license") or {}).get("spdx_id")
@@ -183,3 +187,40 @@ def find_apk(releases):
                     "apk_version": rel.get("tag_name") or rel.get("name"),
                 }
     return None
+
+
+def find_latest_release(releases):
+    """Latest non-draft release metadata -> dict or None.
+
+    Prefers the newest stable release; falls back to the newest prerelease
+    when no stable release exists in the window.
+    """
+    rels = [r for r in (releases or []) if not r.get("draft")]
+    for pool in ([r for r in rels if not r.get("prerelease")],
+                 [r for r in rels if r.get("prerelease")]):
+        if pool:
+            rel = pool[0]
+            body = (rel.get("body") or "").strip()
+            return {
+                "release_tag": rel.get("tag_name") or "",
+                "release_name": rel.get("name") or rel.get("tag_name") or "",
+                "release_body": body[:4000],
+                "release_date": rel.get("published_at") or rel.get("created_at") or "",
+                "release_url": rel.get("html_url") or "",
+                "release_prerelease": bool(rel.get("prerelease", False)),
+            }
+    return None
+
+
+def extract_release_info(releases):
+    """Combined latest release metadata and best APK info, or None."""
+    rel = find_latest_release(releases)
+    apk = find_apk(releases)
+    if not rel and not apk:
+        return None
+    out = {}
+    if rel:
+        out.update(rel)
+    if apk:
+        out.update(apk)
+    return out

@@ -75,12 +75,12 @@
     return list;
   }
 
-  function apkBtn(x) {
+  function apkBadge(x) {
     if (!x.apk_url) return "";
-    const size = x.apk_size ? ` · ${(x.apk_size / 1048576).toFixed(1).replace(".", ",")} MB` : "";
-    const bits = [x.apk_version, size ? size.slice(3) : ""].filter(Boolean).join(" · ");
-    const ver = bits ? ` (${bits})` : "";
-    return `<a class="btn tiny apk-btn" href="${esc(x.apk_url)}" download rel="noopener" title="Baixar o APK deste programa${ver}">⬇ Instalar APK${bits ? " " + bits : ""}</a>`;
+    const size = x.apk_size ? `${(x.apk_size / 1048576).toFixed(1).replace(".", ",")} MB` : "";
+    const bits = [x.apk_version, size].filter(Boolean).join(" · ");
+    const tip = `Possui instalador Android (APK) — abra a página para baixar${bits ? ` (${bits})` : ""}`;
+    return `<span class="tag apk-tag" title="${esc(tip)}">APK</span>`;
   }
 
   function cardHTML(x) {
@@ -90,22 +90,22 @@
     const color = CAT_COLORS[x.category] || "#2f81f7";
     const topics = (x.topics || []).slice(0, 3).map((t) => `<span class="tag">#${esc(t)}</span>`).join("");
     const desc = (x.description || "").slice(0, 170) + ((x.description || "").length > 170 ? "…" : "");
+    const detailHref = `${ROOT}ia/app/${esc(x.full_name)}/index.html`;
     return `<article class="card" data-fn="${esc(x.full_name)}">
-      <a class="card-top" href="${ROOT}downloads/app-hub.apk" download title="Instalar o App Hub no Android">
-        ${x.owner_avatar ? `<img src="${esc(x.owner_avatar)}" alt="" loading="lazy">` : ""}
+      <a class="card-top" href="${detailHref}" title="Abrir página de ${esc(x.name)} (detalhes, último release e APK)">
+        ${x.owner_avatar ? `<img src="${esc(x.owner_avatar)}" alt="" width="38" height="38" loading="lazy">` : ""}
         <div><h3>${esc(x.name)}</h3><div class="muted">${esc(x.owner)}</div></div>
       </a>
       <p class="desc">${esc(desc)}</p>
       <div class="tags">
         <span class="tag" style="color:${color};border-color:${color}">${esc(catLabel)}</span>
-        ${lang}${topics}
+        ${lang}${apkBadge(x)}${topics}
       </div>
       <div class="card-foot">
         <span title="estrelas">★ ${fmt(x.stars)}</span>
         <span title="forks">⑂ ${fmt(x.forks)}</span>
         <span class="spacer"></span>
-        ${apkBtn(x)}
-        <button class="btn tiny ai-detail-btn" type="button" data-fn="${esc(x.full_name)}">Ver detalhes</button>
+        <a class="btn tiny" href="${detailHref}">Ver detalhes</a>
         <a class="btn tiny" href="${esc(x.html_url)}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
       </div></article>`;
   }
@@ -167,10 +167,8 @@
       : `<p class="empty">Nenhum modelo corresponde a esse filtro. Tente outro termo de busca ou volte para "Todos os tipos".</p>`;
     const rc = $("#ai-count");
     if (rc) {
-      const groupLabel = state.group === "llm" ? "LLMs" : "modelos de IA";
       const plural = state.group === "llm" ? "LLMs" : "modelos";
       rc.textContent = `${fmt(list.length)} ${plural} encontrado${list.length === 1 ? "" : "s"} — exibindo ${fmt(shown.length)}${list.length > shown.length ? ` de ${fmt(list.length)}` : ""}`;
-      void groupLabel;
     }
     const more = $("#btn-more");
     if (more) {
@@ -185,70 +183,6 @@
     if (state.sort !== "stars") qs.set("ordem", state.sort);
     const url = location.pathname + (qs.toString() ? "?" + qs.toString() : "");
     try { history.replaceState(null, "", url); } catch (e) { /* ignore */ }
-  }
-
-  // ---- modal de detalhes ----
-  function drawSparkline(canvas, hist) {
-    const ctx = canvas.getContext("2d");
-    const w = (canvas.width = canvas.clientWidth * 2);
-    const h = (canvas.height = 150);
-    ctx.clearRect(0, 0, w, h);
-    if (!hist || hist.length < 2) {
-      ctx.fillStyle = "#8b949e";
-      ctx.font = "22px sans-serif";
-      ctx.fillText("Histórico de estrelas sendo coletado a cada ciclo…", 20, 80);
-      return;
-    }
-    const vals = hist.map((p) => Number(p[1]) || 0);
-    const min = Math.min(...vals), max = Math.max(...vals);
-    const pad = 24;
-    const x = (i) => pad + (i * (w - 2 * pad)) / (vals.length - 1);
-    const y = (v) => max === min ? h / 2 : h - pad - ((v - min) * (h - 2 * pad)) / (max - min);
-    ctx.strokeStyle = "#30363d";
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(pad, h - pad); ctx.lineTo(w - pad, h - pad); ctx.stroke();
-    ctx.strokeStyle = "#3fb950";
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    vals.forEach((v, i) => (i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v))));
-    ctx.stroke();
-  }
-
-  function openModal(fn) {
-    const x = items.find((it) => it.full_name === fn);
-    const modal = $("#ai-modal");
-    if (!x || !modal) return;
-    const catLabel = (D.categories[x.category] || {}).label || x.category;
-    $("#ai-modal-body").innerHTML = `
-      <div class="detail-title">
-        ${x.owner_avatar ? `<img class="avatar" src="${esc(x.owner_avatar)}" alt="">` : ""}
-        <div><h2>${esc(x.full_name)}</h2><div class="muted">${esc(catLabel)} · ${esc(x.language || "—")}</div></div>
-      </div>
-      <p class="lead">${esc(x.description || "Sem descrição.")}</p>
-      <div class="metrics">
-        <div class="metric"><b>★ ${fmt(x.stars)}</b><span>estrelas</span></div>
-        <div class="metric"><b>⑂ ${fmt(x.forks)}</b><span>forks</span></div>
-        <div class="metric"><b>${fmt(x.open_issues)}</b><span>issues abertas</span></div>
-        <div class="metric"><b>${esc(x.license || "—")}</b><span>licença</span></div>
-      </div>
-      <div class="panel">
-        <div class="panel-head"><h3>Histórico de estrelas</h3></div>
-        <canvas id="ai-spark" style="width:100%;display:block"></canvas>
-      </div>
-      <div class="tags" style="margin:12px 0 18px">
-        ${(x.topics || []).map((t) => `<span class="tag">#${esc(t)}</span>`).join("")}
-      </div>
-      <div class="muted" style="margin-bottom:16px">Último commit: ${esc(shortDate(x.pushed_at))} · Criado em: ${esc(shortDate(x.created_at))}</div>
-      ${x.apk_url ? `<a class="btn primary apk-btn" href="${esc(x.apk_url)}" download rel="noopener">⬇ Instalar APK${(() => { const b=[x.apk_version, x.apk_size ? (x.apk_size/1048576).toFixed(1).replace(".",",")+" MB" : ""].filter(Boolean).join(" · "); return b ? " " + esc(b) : ""; })()}</a> ` : ""}
-      <a class="btn${x.apk_url ? "" : " primary"}" href="${esc(x.html_url)}" target="_blank" rel="noopener">Abrir repositório no GitHub ↗</a>
-    `;
-    modal.hidden = false;
-    requestAnimationFrame(() => drawSparkline($("#ai-spark"), x.history));
-  }
-
-  function closeModal() {
-    const modal = $("#ai-modal");
-    if (modal) modal.hidden = true;
   }
 
   function setup() {
@@ -281,27 +215,10 @@
         state.cat = state.cat === cat ? "" : cat;
         state.limit = 120;
         render();
-        return;
       }
-      const det = e.target.closest(".ai-detail-btn");
-      if (det) openModal(det.dataset.fn);
     });
     const more = $("#btn-more");
     if (more) more.addEventListener("click", () => { state.limit += 120; render(); });
-
-    const modal = $("#ai-modal");
-    if (modal) {
-      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-      const closeBtn = $("#ai-modal-close");
-      if (closeBtn) closeBtn.addEventListener("click", closeModal);
-    }
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
-    window.addEventListener("resize", () => {
-      const m = $("#ai-modal");
-      if (m && !m.hidden) {
-        // redesenha o gráfico apenas se houver dados suficientes
-      }
-    });
 
     const upd = $("#ai-updated");
     if (upd && D.updated_at) {

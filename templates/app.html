@@ -1,40 +1,98 @@
 {% extends "base.html" %}
-{% block title %}{{ a.full_name }} · GitHub App Hub{% endblock %}
+{% block title %}{{ a.name or a.full_name }} · GitHub App Hub{% endblock %}
 {% block content %}
-<a class="back" href="{{ url_for('index') }}">← Voltar ao catálogo</a>
+{% set releases_url = (a.html_url or ('https://github.com/' ~ a.full_name)) ~ '/releases' %}
+{% set safe_home = a.homepage if a.homepage and (a.homepage.startswith('https://') or a.homepage.startswith('http://')) else '' %}
+<a class="back" href="{{ back_url or url_for('index') }}">{{ back_label or '← Voltar ao catálogo' }}</a>
 <section class="detail">
   <div class="detail-head">
     <div class="detail-title">
-      {% if a.owner_avatar %}<img src="{{ a.owner_avatar }}" alt="" class="avatar">{% endif %}
+      {% if a.owner_avatar %}<img src="{{ a.owner_avatar }}" alt="" width="58" height="58" class="avatar">{% endif %}
       <div>
         <h1>{{ a.name }}</h1>
         <div class="muted">{{ a.owner }} · {{ a.full_name }}</div>
       </div>
     </div>
     <div class="detail-actions">
+      {% if a.apk_url %}<a class="btn primary apk-btn" href="{{ a.apk_url }}" download rel="noopener" title="Baixar o APK de {{ a.name }}{% if a.apk_version %} ({{ a.apk_version }}){% endif %}">⬇ Baixar APK{% if a.apk_version or a.apk_size %} ({{ [a.apk_version, ("%.1f MB"|format(a.apk_size/1048576))|replace(".", ",") if a.apk_size else None]|select|join(" · ") }}){% endif %}</a>{% endif %}
+      {% if safe_home %}<a class="btn" href="{{ safe_home }}" target="_blank" rel="noopener">Site oficial ↗</a>{% endif %}
+      <a class="btn{% if not a.apk_url %} primary{% endif %}" href="{{ a.html_url }}" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+      {% if not is_ai %}
       <button class="btn" id="btn-refresh">Atualizar dados</button>
-      {% if a.apk_url %}<a class="btn primary apk-btn" href="{{ a.apk_url }}" download rel="noopener" title="Baixar o APK deste programa{% if a.apk_version %} ({{ a.apk_version }}){% endif %}">⬇ Instalar APK{% if a.apk_version or a.apk_size %} {{ [a.apk_version, ("%.1f MB"|format(a.apk_size/1048576))|replace(".", ",") if a.apk_size else None]|select|join(" · ") }}{% endif %}</a>{% endif %}
-      <a class="btn{% if not a.apk_url %} primary{% endif %}" href="{{ a.html_url }}" target="_blank" rel="noopener">Abrir repositório no GitHub ↗</a>
       <button class="btn danger" id="btn-remove">Remover do hub</button>
+      {% endif %}
     </div>
   </div>
 
-  <p class="lead">{{ a.description }}</p>
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      {% if cat_label %}<span class="tag">{{ cat_label }}</span>{% endif %}
+    </div>
+    <p class="about-text">{{ a.description or "Projeto open source hospedado no GitHub." }}</p>
+    <div class="metrics">
+      <div class="metric"><b>★ {{ a.stars }}</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ {{ a.forks }}</b><span>forks</span></div>
+      <div class="metric"><b>{{ a.language or "—" }}</b><span>linguagem principal</span></div>
+      <div class="metric"><b>{{ a.license or "—" }}</b><span>licença</span></div>
+      <div class="metric"><b>{{ a.last_pushed[:10] if a.last_pushed else "—" }}</b><span>último commit</span></div>
+      <div class="metric"><b>{{ a.first_seen[:10] if a.first_seen else "—" }}</b><span>no catálogo desde</span></div>
+    </div>
+    {% if a.topics %}
+    <div class="tags">
+      {% for t in a.topics %}<a class="tag" href="{{ back_url or url_for('index') }}?q={{ t }}">#{{ t }}</a>{% endfor %}
+    </div>
+    {% endif %}
+    {% if readme %}
+    <details class="readme-details" open>
+      <summary>Ler documentação (README) do projeto</summary>
+      <pre class="readme" role="region" aria-label="README do repositório" tabindex="0"><code>{{ readme }}</code></pre>
+    </details>
+    {% endif %}
+  </section>
 
-  <div class="metrics">
-    <div class="metric"><b>★ {{ a.stars }}</b><span>estrelas</span></div>
-    <div class="metric"><b>⑂ {{ a.forks }}</b><span>forks</span></div>
-    <div class="metric"><b>{{ a.language or "—" }}</b><span>linguagem</span></div>
-    <div class="metric"><b>{{ a.license or "—" }}</b><span>licença</span></div>
-    <div class="metric"><b>{{ a.last_pushed[:10] if a.last_pushed else "—" }}</b><span>último push</span></div>
-    <div class="metric"><b>{{ a.first_seen[:10] }}</b><span>no hub desde</span></div>
-  </div>
+  <section class="panel release-panel" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release</h2>
+      {% if a.release_tag or a.apk_version %}<span class="muted">Versão {{ a.release_tag or a.apk_version }}</span>{% endif %}
+    </div>
 
-  {% if a.topics %}
-  <div class="tags">
-    {% for t in a.topics %}<a class="tag" href="{{ url_for('index') }}?q={{ t }}">#{{ t }}</a>{% endfor %}
-  </div>
-  {% endif %}
+    {% if a.apk_url %}
+    <div class="apk-download-box">
+      <div>
+        <strong>Baixar {{ a.name }} para Android (.apk)</strong>
+        <div class="muted">{{ [a.apk_name, a.apk_version, ("%.1f MB"|format(a.apk_size/1048576))|replace(".", ",") if a.apk_size else None]|select|join(" · ") or "Instalador Android oficial publicado no GitHub" }}</div>
+      </div>
+      <a class="btn primary apk-btn apk-cta" href="{{ a.apk_url }}" download rel="noopener">⬇ Baixar APK de {{ a.name }}</a>
+    </div>
+    {% else %}
+    <div class="apk-unavailable">
+      <span>Nenhum arquivo .apk Android encontrado nas releases deste projeto.</span>
+      <a class="btn tiny" href="{{ releases_url }}" target="_blank" rel="noopener">Ver releases no GitHub ↗</a>
+    </div>
+    {% endif %}
+
+    {% if a.release_tag or a.release_name or a.release_body %}
+    <div class="release-top">
+      <div class="release-badges">
+        {% if a.release_tag %}<span class="release-tag">{{ a.release_tag }}</span>{% endif %}
+        {% if a.release_prerelease %}<span class="release-pre">Pré-lançamento</span>{% endif %}
+        {% if a.release_date %}<span class="muted">Publicado em {{ a.release_date[8:10] }}/{{ a.release_date[5:7] }}/{{ a.release_date[0:4] }}</span>{% endif %}
+      </div>
+      <a class="btn tiny" href="{{ a.release_url or releases_url }}" target="_blank" rel="noopener">Ver release no GitHub ↗</a>
+    </div>
+    {% if a.release_name and a.release_name != a.release_tag %}
+    <h3 class="release-title">{{ a.release_name }}</h3>
+    {% endif %}
+    {% if a.release_body %}
+    <div class="release-notes" role="region" aria-label="Notas do último release" tabindex="0">{{ a.release_body }}</div>
+    {% else %}
+    <p class="muted">Sem notas detalhadas publicadas neste release.</p>
+    {% endif %}
+    {% else %}
+    <p class="muted">Este projeto ainda não publicou releases no GitHub.</p>
+    {% endif %}
+  </section>
 
   {% if a.langs %}
   <section class="panel">
@@ -60,13 +118,6 @@
     {% if a.snapshots|length < 2 %}
     <p class="muted chart-note">Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
     {% endif %}
-  </section>
-  {% endif %}
-
-  {% if readme %}
-  <section class="panel">
-    <div class="panel-head"><h2>README</h2><span class="muted">prévia do README.md</span></div>
-    <pre class="readme">{{ readme }}</pre>
   </section>
   {% endif %}
 </section>

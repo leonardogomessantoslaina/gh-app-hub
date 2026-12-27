@@ -65,18 +65,42 @@ def fmt_size(n):
     return ""
 
 
-def apk_button(a, cls="btn tiny apk-btn"):
-    """'Instalar APK' button for the app's own APK; '' when it has none.
+def safe_http_url(url):
+    """Allow only http(s) URLs for external links such as repository homepages."""
+    u = (url or "").strip()
+    if u.startswith(("https://", "http://")):
+        return u
+    return ""
 
-    The card title keeps downloading the App Hub APK (unchanged); this
-    button downloads the programme's own APK so Android opens its installer.
-    """
+
+def fmt_date_br(iso):
+    """Format an ISO date/timestamp as DD/MM/AAAA (empty when invalid)."""
+    s = (iso or "").strip()
+    if len(s) >= 10 and s[4:5] == "-" and s[7:8] == "-":
+        return f"{s[8:10]}/{s[5:7]}/{s[0:4]}"
+    return ""
+
+
+def apk_badge(a):
+    """Subtle 'APK' tag on listing cards; '' when the app has no known APK."""
     if not a.get("apk_url"):
         return ""
     bits = [b for b in (a.get("apk_version"), fmt_size(a.get("apk_size"))) if b]
-    title = "Baixar o APK deste programa" + (f" ({' · '.join(bits)})" if bits else "")
-    label = "⬇ Instalar APK" + (f" {' · '.join(bits)}" if bits else "")
-    return (f'<a class="{cls}" href="{esc(a["apk_url"])}" download rel="noopener" '
+    tip = "Possui instalador Android (APK) — abra a página para baixar" + (f" ({' · '.join(bits)})" if bits else "")
+    return f'<span class="tag apk-tag" title="{esc(tip)}">APK</span>'
+
+
+def apk_button(a, cls="btn primary apk-btn", elem_id="", with_name=False):
+    """Download button for the app's own APK (used inside the detail page)."""
+    if not a.get("apk_url"):
+        return ""
+    bits = [b for b in (a.get("apk_version"), fmt_size(a.get("apk_size"))) if b]
+    name = (a.get("name") or "").strip()
+    base = f"⬇ Baixar APK de {name}" if (with_name and name) else "⬇ Baixar APK"
+    label = base + (f" ({' · '.join(bits)})" if (bits and not with_name) else "")
+    title = f"Baixar o APK de {name or 'deste programa'}" + (f" ({' · '.join(bits)})" if bits else "")
+    id_attr = f' id="{esc(elem_id)}"' if elem_id else ""
+    return (f'<a class="{cls}"{id_attr} href="{esc(a["apk_url"])}" download rel="noopener" '
             f'title="{esc(title)}">{esc(label)}</a>')
 
 
@@ -104,7 +128,7 @@ def _apk_banner(root):
     return (f'<section class="apk-banner">'
             f'<p><b>Instale o App Hub no Android</b> — o catálogo completo dentro de um aplicativo, '
             f'com busca offline e atualização automática.</p>'
-            f'<a class="btn primary" href="{root}downloads/app-hub.apk" download>⬇ Baixar APK</a>'
+            f'<a class="btn primary" href="{root}downloads/app-hub.apk" download>⬇ App Hub (APK)</a>'
             f'</section>')
 
 
@@ -135,7 +159,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
   </nav>
   <div class="topbar-right">
     <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="{root}downloads/app-hub.apk" download title="Baixar o aplicativo Android">⬇ Baixar APK</a>
+    <a class="btn" href="{root}downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
     <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
   </div>
 </header>
@@ -159,30 +183,28 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 def _card(a):
     lang = (f'<span class="tag lang" style="--c:{LANG_COLORS.get(a.get("language"), "#888")}">'
             f'{esc(a.get("language"))}</span>') if a.get("language") else ""
-    # the card is re-rendered by the client: carry the language colour with it
-    lang = lang.replace('style="--c:', 'style="--c:')
     topics = "".join(f'<span class="tag">#{esc(t)}</span>' for t in (a.get("topics") or [])[:3])
     lic = f'<span class="muted">{esc(a.get("license"))}</span>' if a.get("license") else ""
     desc = a.get("description") or ""
     d = esc(desc[:160]) + ("…" if len(desc) > 160 else "")
-    avatar = (f'<img src="{esc(a["owner_avatar"])}" alt="" loading="lazy">'
+    avatar = (f'<img src="{esc(a["owner_avatar"])}" alt="" width="38" height="38" loading="lazy">'
               if a.get("owner_avatar") else "")
     owner = a.get("owner") or ""
     name = a.get("name") or ""
+    detail_href = f"app/{esc(a['full_name'])}/index.html"
     return f"""<article class="card">
-    <a class="card-top" href="downloads/app-hub.apk" download title="Instalar o App Hub no Android">
+    <a class="card-top" href="{detail_href}" title="Abrir página de {esc(name)} (detalhes, último release e APK)">
       {avatar}
       <div><h3>{esc(name)}</h3><div class="muted">{esc(owner)}/{esc(name)}</div></div>
     </a>
     <p class="desc">{d}</p>
-    <div class="tags">{lang}{topics}</div>
+    <div class="tags">{lang}{apk_badge(a)}{topics}</div>
     <div class="card-foot">
       <span title="estrelas">★ {fmt(a.get("stars"))}</span>
       <span title="forks">⑂ {fmt(a.get("forks"))}</span>
       {lic}
       <span class="spacer"></span>
-      {apk_button(a)}
-      <a class="btn tiny" href="app/{esc(a['full_name'])}/index.html">Ver detalhes</a>
+      <a class="btn tiny" href="{detail_href}">Ver detalhes</a>
       <a class="btn tiny" href="{esc(a.get('html_url') or '#')}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article>"""
 
@@ -242,11 +264,70 @@ def build_index(out, stats, apps):
 
 
 # ---------------------------------------------------------------- detail
-def build_detail(out, a):
+def _apk_download_box(a, releases_url):
+    """Highlighted download box for THIS app's APK inside its detail page."""
+    if a.get("apk_url"):
+        name = a.get("name") or a.get("full_name") or "este programa"
+        meta_parts = [p for p in (a.get("apk_name"), a.get("apk_version"), fmt_size(a.get("apk_size"))) if p]
+        meta = " · ".join(meta_parts) if meta_parts else "Instalador Android oficial publicado no GitHub"
+        return (f'<div id="apk-download-box" class="apk-download-box">'
+                f'<div><strong>Baixar {esc(name)} para Android (.apk)</strong>'
+                f'<div class="muted">{esc(meta)}</div></div>'
+                f'{apk_button(a, cls="btn primary apk-btn apk-cta", with_name=True)}'
+                f'</div>')
+    if a.get("release_tag") or a.get("apk_checked_at"):
+        return (f'<div id="apk-download-box" class="apk-unavailable">'
+                f'<span>Nenhum arquivo .apk Android encontrado nas releases deste projeto.</span>'
+                f'<a class="btn tiny" href="{esc(releases_url)}" target="_blank" rel="noopener">Ver releases no GitHub ↗</a>'
+                f'</div>')
+    return '<div id="apk-download-box" hidden></div>'
+
+
+def _release_content_html(a, releases_url):
+    """Static HTML for the latest release panel (hydrated live if not cached yet)."""
+    has_release_meta = bool(a.get("release_tag") or a.get("release_name") or a.get("release_body"))
+    tag = (a.get("release_tag") or a.get("apk_version") or "").strip()
+    rname = (a.get("release_name") or "").strip()
+    rbody = (a.get("release_body") or "").strip()
+    rdate = fmt_date_br(a.get("release_date"))
+    rurl = safe_http_url(a.get("release_url")) or releases_url
+    is_pre = bool(a.get("release_prerelease"))
+    if not (tag or rname or rbody):
+        return (f'<div id="release-content">'
+                f'<p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p>'
+                f'<a class="btn tiny" href="{esc(releases_url)}" target="_blank" rel="noopener">Ver releases no GitHub ↗</a>'
+                f'</div>')
+    badges = []
+    if tag:
+        badges.append(f'<span class="release-tag">{esc(tag)}</span>')
+    if is_pre:
+        badges.append('<span class="release-pre">Pré-lançamento</span>')
+    if rdate:
+        badges.append(f'<span class="muted">Publicado em {esc(rdate)}</span>')
+    title_html = f'<h3 class="release-title">{esc(rname)}</h3>' if (rname and rname != tag) else ""
+    if rbody:
+        notes_html = f'<div class="release-notes" role="region" aria-label="Notas do último release" tabindex="0">{esc(rbody)}</div>'
+    elif has_release_meta:
+        notes_html = '<p class="muted">Sem notas detalhadas publicadas neste release.</p>'
+    else:
+        notes_html = '<p class="muted" id="release-status">Consultando notas do último release no GitHub…</p>'
+    return (f'<div id="release-content">'
+            f'<div class="release-top">'
+            f'<div class="release-badges">{"".join(badges)}</div>'
+            f'<a class="btn tiny" href="{esc(rurl)}" target="_blank" rel="noopener">Ver release no GitHub ↗</a>'
+            f'</div>'
+            f'{title_html}{notes_html}'
+            f'</div>')
+
+
+def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
+                 back_label="← Voltar ao catálogo", rel_root="../../../",
+                 subdir="app", cat_label=None):
     snap = a.get("snapshots") or []
     langs = a.get("langs") or []
+    topic_base = f"{back_href}?q="
     topics = "".join(
-        f'<a class="tag" href="../../../index.html?q={esc(t)}">#{esc(t)}</a>'
+        f'<a class="tag" href="{topic_base}{esc(t)}">#{esc(t)}</a>'
         for t in (a.get("topics") or []))
     langbar = ""
     if langs:
@@ -272,44 +353,76 @@ def build_detail(out, a):
     {"<p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>" if len(snap) < 2 else ""}
   </section>"""
 
+    html_url = safe_http_url(a.get("html_url")) or f"https://github.com/{a.get('full_name', '')}"
+    releases_url = html_url.rstrip("/") + "/releases"
+    homepage = safe_http_url(a.get("homepage"))
+    desc = (a.get("description") or "").strip() or "Projeto open source hospedado no GitHub."
+    pushed = fmt_date_br(a.get("last_pushed") or a.get("pushed_at")) or "—"
+    first_seen = fmt_date_br(a.get("first_seen") or a.get("created_at")) or "—"
+    cat_html = f'<span class="tag">{esc(cat_label)}</span>' if cat_label else ""
+    rel_meta = ""
+    if a.get("release_tag"):
+        rel_meta = f'Versão {esc(a["release_tag"])}'
+    elif a.get("apk_version"):
+        rel_meta = f'Versão {esc(a["apk_version"])}'
+
+    app_json = json.dumps(a, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\!--")
     body = f"""
-<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<a class="back" href="{esc(back_href)}">{esc(back_label)}</a>
 <section class="detail">
   <div class="detail-head">
     <div class="detail-title">
-      {f'<img src="{esc(a["owner_avatar"])}" alt="" class="avatar">' if a.get("owner_avatar") else ""}
+      {f'<img src="{esc(a["owner_avatar"])}" alt="" width="58" height="58" class="avatar">' if a.get("owner_avatar") else ""}
       <div>
         <h1>{esc(a.get("name"))}</h1>
         <div class="muted">{esc(a.get("owner"))} · {esc(a.get("full_name"))}</div>
       </div>
     </div>
-    <div class="detail-actions">
-      {apk_button(a, cls="btn primary apk-btn")}
-      <a class="btn{"" if a.get("apk_url") else " primary"}" href="../../../downloads/app-hub.apk" download>⬇ Instalar o App Hub no Android</a>
-      <a class="btn" href="{esc(a.get('html_url') or '#')}" target="_blank" rel="noopener">Abrir repositório no GitHub ↗</a>
+    <div class="detail-actions" id="detail-actions">
+      {apk_button(a, cls="btn primary apk-btn", elem_id="detail-apk-top")}
+      {f'<a class="btn" href="{esc(homepage)}" target="_blank" rel="noopener">Site oficial ↗</a>' if homepage else ""}
+      <a class="btn{"" if a.get("apk_url") else " primary"}" id="detail-gh-btn" href="{esc(html_url)}" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
     </div>
   </div>
 
-  <p class="lead">{esc(a.get("description"))}</p>
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      {cat_html}
+    </div>
+    <p class="about-text">{esc(desc)}</p>
+    <div class="metrics">
+      <div class="metric"><b>★ {fmt(a.get("stars"))}</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ {fmt(a.get("forks"))}</b><span>forks</span></div>
+      <div class="metric"><b>{esc(a.get("language") or "—")}</b><span>linguagem principal</span></div>
+      <div class="metric"><b>{esc(a.get("license") or "—")}</b><span>licença</span></div>
+      <div class="metric"><b>{esc(pushed)}</b><span>último commit</span></div>
+      <div class="metric"><b>{esc(first_seen)}</b><span>no catálogo desde</span></div>
+    </div>
+    {f'<div class="tags">{topics}</div>' if topics else ""}
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <pre class="readme" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
 
-  <div class="metrics">
-    <div class="metric"><b>★ {fmt(a.get("stars"))}</b><span>estrelas</span></div>
-    <div class="metric"><b>⑂ {fmt(a.get("forks"))}</b><span>forks</span></div>
-    <div class="metric"><b>{esc(a.get("language") or "—")}</b><span>linguagem principal</span></div>
-    <div class="metric"><b>{esc(a.get("license") or "—")}</b><span>licença</span></div>
-    <div class="metric"><b>{esc((a.get("last_pushed") or "")[:10] or "—")}</b><span>último commit</span></div>
-    <div class="metric"><b>{esc((a.get("first_seen") or "")[:10])}</b><span>no catálogo desde</span></div>
-  </div>
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release</h2>
+      <span class="muted" id="release-meta">{rel_meta}</span>
+    </div>
+    {_apk_download_box(a, releases_url)}
+    {_release_content_html(a, releases_url)}
+  </section>
 
-  {f'<div class="tags">{topics}</div>' if topics else ""}
   {langbar}
   {chart}
 </section>
-<script>window.__APP__ = {json.dumps(a, ensure_ascii=False)};</script>
+<script>window.__APP__ = {app_json};</script>
 """
-    title = f"{a.get('full_name')} · GitHub App Hub"
-    html = _base_html("../../../", title, body)
-    path = os.path.join(out, "app", a["full_name"], "index.html")
+    title = f"{a.get('name') or a.get('full_name')} · GitHub App Hub"
+    html = _base_html(rel_root, title, body, page=page, banner=False)
+    path = os.path.join(out, subdir, a["full_name"], "index.html")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(html)
@@ -317,7 +430,7 @@ def build_detail(out, a):
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v5";
+const CACHE = "gh-hub-static-v6";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -378,7 +491,7 @@ def build_assets(out):
 
 # ---------------------------------------------------------------- compilado de IA
 def build_ai(out, apk_map=None):
-    """Gera a página compilada de IA (LLMs × Modelos de IA) a partir de ai_state.json."""
+    """Gera a página compilada de IA (LLMs × Modelos de IA) e páginas de detalhe."""
     from ai_ingest import CATEGORIES
     state_path = os.path.join(BASE, "ai_state.json")
     state = {"items": {}, "updated_at": None}
@@ -390,12 +503,15 @@ def build_ai(out, apk_map=None):
     items_list = raw.values() if isinstance(raw, dict) else raw
     items = []
     for r in items_list:
+        fn = r.get("full_name")
+        extra = (apk_map or {}).get(fn, {})
         items.append({
-            "full_name": r.get("full_name"),
+            "full_name": fn,
             "name": r.get("name"),
             "owner": r.get("owner"),
             "description": r.get("description") or "",
             "html_url": r.get("html_url"),
+            "homepage": r.get("homepage") or extra.get("homepage") or "",
             "owner_avatar": r.get("owner_avatar"),
             "language": r.get("language"),
             "license": r.get("license"),
@@ -405,10 +521,18 @@ def build_ai(out, apk_map=None):
             "open_issues": r.get("open_issues") or 0,
             "created_at": r.get("created_at"),
             "pushed_at": r.get("pushed_at"),
-            "apk_url": r.get("apk_url") or (apk_map or {}).get(r.get("full_name"), {}).get("apk_url"),
-            "apk_name": r.get("apk_name") or (apk_map or {}).get(r.get("full_name"), {}).get("apk_name"),
-            "apk_size": r.get("apk_size") or (apk_map or {}).get(r.get("full_name"), {}).get("apk_size"),
-            "apk_version": r.get("apk_version") or (apk_map or {}).get(r.get("full_name"), {}).get("apk_version"),
+            "first_seen": r.get("first_seen") or r.get("created_at"),
+            "apk_url": r.get("apk_url") or extra.get("apk_url"),
+            "apk_name": r.get("apk_name") or extra.get("apk_name"),
+            "apk_size": r.get("apk_size") or extra.get("apk_size"),
+            "apk_version": r.get("apk_version") or extra.get("apk_version"),
+            "apk_checked_at": r.get("apk_checked_at") or extra.get("apk_checked_at"),
+            "release_tag": r.get("release_tag") or extra.get("release_tag"),
+            "release_name": r.get("release_name") or extra.get("release_name"),
+            "release_body": r.get("release_body") or extra.get("release_body"),
+            "release_date": r.get("release_date") or extra.get("release_date"),
+            "release_url": r.get("release_url") or extra.get("release_url"),
+            "release_prerelease": r.get("release_prerelease") or extra.get("release_prerelease") or False,
             "group": r.get("group") or "model",
             "category": r.get("category") or "texto",
             "history": (r.get("history") or [])[-24:],
@@ -471,15 +595,6 @@ def build_ai(out, apk_map=None):
 <div style="text-align:center;margin-bottom:30px">
   <button type="button" class="btn" id="btn-more" hidden></button>
 </div>
-
-<div id="ai-modal" class="ai-modal" hidden>
-  <div class="ai-modal-card panel">
-    <div style="display:flex;justify-content:flex-end;margin-bottom:6px">
-      <button type="button" id="ai-modal-close" class="btn tiny">Fechar ✕</button>
-    </div>
-    <div id="ai-modal-body"></div>
-  </div>
-</div>
 """
     extra_css = """
 <style>
@@ -495,10 +610,6 @@ def build_ai(out, apk_map=None):
 .ai-chip:hover{border-color:var(--cc, var(--accent))}
 .ai-chip.active{color:var(--text);border-color:var(--cc, var(--accent));background:var(--panel-2)}
 .ai-chip .n{color:var(--muted);font-size:11px;margin-left:4px}
-.ai-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;
-  align-items:center;justify-content:center;padding:16px}
-.ai-modal[hidden]{display:none}
-.ai-modal-card{max-width:680px;width:100%;max-height:90vh;overflow:auto;margin:0}
 </style>
 """
     data_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")
@@ -508,8 +619,6 @@ def build_ai(out, apk_map=None):
     html = html.replace("{_SELF_HEAL_JS}", _SELF_HEAL_JS)
     ia_dir = os.path.join(out, "ia")
     os.makedirs(ia_dir, exist_ok=True)
-    with open(os.path.join(ia_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(html.replace("{_SELF_HEAL_JS}", _SELF_HEAL_JS))
 
     os.makedirs(os.path.join(out, "data"), exist_ok=True)
     with open(os.path.join(out, "data", "ai.json"), "w", encoding="utf-8") as f:
@@ -522,6 +631,27 @@ def build_ai(out, apk_map=None):
     with open(os.path.join(ia_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(full_html)
     shutil.copyfile(os.path.join(BASE, "ai_site.js"), os.path.join(out, "ai_site.js"))
+
+    # página dedicada para cada modelo/app do compilado de IA
+    for x in items:
+        if not x.get("full_name"):
+            continue
+        detail = dict(x)
+        detail["last_pushed"] = x.get("pushed_at")
+        detail["snapshots"] = [{"at": p[0], "stars": p[1]} for p in (x.get("history") or []) if len(p) >= 2]
+        detail["langs"] = []
+        cat_label = (CATEGORIES.get(x.get("category")) or {}).get("label") or x.get("category")
+        build_detail(
+            out,
+            detail,
+            page="ai",
+            back_href="../../../index.html",
+            back_label="← Voltar ao compilado de IA",
+            rel_root="../../../../",
+            subdir=os.path.join("ia", "app"),
+            cat_label=cat_label,
+        )
+
     print(f"compilado de IA em {out}/ia/index.html: {len(items)} itens (LLMs={llm_n}, modelos={model_n})")
 
 
@@ -579,7 +709,7 @@ def build(out):
 
     build_index(out, stats, apps)
     build_assets(out)
-    build_ai(out, apk_map={a["full_name"]: a for a in apps if a.get("apk_url")})
+    build_ai(out, apk_map={a["full_name"]: a for a in apps if a.get("apk_url") or a.get("release_tag")})
     prerender(out)
     # Jekyll must not process the site on GitHub Pages
     open(os.path.join(out, ".nojekyll"), "w").close()
@@ -597,15 +727,16 @@ function card(a){var l=a.language?'<span class="tag lang" style="--c:'+((window.
 var li=a.license?'<span class="muted">'+e(a.license)+'</span>':"";
 var t=(a.topics||[]).slice(0,3).map(function(x){return '<span class="tag">#'+e(x)+'</span>';}).join("");
 var d=(a.description||"");var dd=e(d.slice(0,160))+(d.length>160?"…":"");
-var apkb=[a.apk_version,a.apk_size?(a.apk_size/1048576).toFixed(1).replace(".",",")+" MB":""].filter(Boolean).join(" · ");var apk=a.apk_url?'<a class="btn tiny apk-btn" href="'+e(a.apk_url)+'" download rel="noopener" title="Baixar o APK deste programa'+(apkb?' ('+e(apkb)+')':'')+'">⬇ Instalar APK'+(apkb?' '+e(apkb):'')+'</a>':"";
-return '<article class="card"><a class="card-top" href="'+ROOT+'downloads/app-hub.apk" download title="Instalar o App Hub no Android">'+(a.owner_avatar?'<img src="'+e(a.owner_avatar)+'" alt="" loading="lazy">':"")+'<div><h3>'+e(a.name)+'</h3><div class="muted">'+e(a.owner)+'/'+e(a.name)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags">'+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(a.stars)+'</span><span title="forks">⑂ '+f(a.forks)+'</span>'+li+'<span class="spacer"></span>'+apk+'<a class="btn tiny" href="'+ROOT+'app/'+e(a.full_name)+'/index.html">Ver detalhes</a><a class="btn tiny" href="'+e(a.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
+var apkt=a.apk_url?'<span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar">APK</span>':"";
+var href=ROOT+'app/'+e(a.full_name)+'/index.html';
+return '<article class="card"><a class="card-top" href="'+href+'" title="Abrir página de '+e(a.name)+' (detalhes, último release e APK)">'+(a.owner_avatar?'<img src="'+e(a.owner_avatar)+'" alt="" width="38" height="38" loading="lazy">':"")+'<div><h3>'+e(a.name)+'</h3><div class="muted">'+e(a.owner)+'/'+e(a.name)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags">'+l+apkt+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(a.stars)+'</span><span title="forks">⑂ '+f(a.forks)+'</span>'+li+'<span class="spacer"></span><a class="btn tiny" href="'+href+'">Ver detalhes</a><a class="btn tiny" href="'+e(a.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
 var s=(A.slice().sort(function(x,y){return (y.stars||0)-(x.stars||0);}));var g=document.getElementById("grid");
 if(g){g.innerHTML=s.map(card).join("");}
 var rc=document.getElementById("result-count");if(rc)rc.textContent=f(s.length)+" aplicações no catálogo";
 })();"""
 
 _RENDER_MODEL_JS = r"""
-(function(){try{var D=window.__AI_DATA__;if(!D||!D.items)return;var CC={texto:"#2f81f7",codigo:"#3fb950",vlm:"#bc8cff",slm:"#39c5cf",imagem:"#f778ba",visao:"#58a6ff",audio:"#d29922",video:"#ff7b72",embeddings:"#a5d6ff",rl:"#56d364"};
+(function(){try{var D=window.__AI_DATA__;if(!D||!D.items)return;var ROOT=window.__ROOT__||"../";var CC={texto:"#2f81f7",codigo:"#3fb950",vlm:"#bc8cff",slm:"#39c5cf",imagem:"#f778ba",visao:"#58a6ff",audio:"#d29922",video:"#ff7b72",embeddings:"#a5d6ff",rl:"#56d364"};
 function f(n){return Number(n||0).toLocaleString("pt-BR");}
 function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];});}
 var items=D.items.filter(function(x){return x.group==="llm";}).sort(function(a,b){return (b.stars||0)-(a.stars||0);});
@@ -613,8 +744,9 @@ function card(x){var l=x.language?'<span class="tag lang" style="--c:'+((window.
 var lab=(D.categories[x.category]||{}).label||x.category;var col=CC[x.category]||"#2f81f7";
 var t=(x.topics||[]).slice(0,3).map(function(z){return '<span class="tag">#'+e(z)+'</span>';}).join("");
 var d=(x.description||"");var dd=e(d.slice(0,170))+(d.length>170?"…":"");
-var apkb=[x.apk_version,x.apk_size?(x.apk_size/1048576).toFixed(1).replace(".",",")+" MB":""].filter(Boolean).join(" · ");var apk=x.apk_url?'<a class="btn tiny apk-btn" href="'+e(x.apk_url)+'" download rel="noopener" title="Baixar o APK deste programa'+(apkb?' ('+e(apkb)+')':'')+'">⬇ Instalar APK'+(apkb?' '+e(apkb):'')+'</a>':"";
-return '<article class="card" data-fn="'+e(x.full_name)+'"><a class="card-top" href="'+ROOT+'downloads/app-hub.apk" download title="Instalar o App Hub no Android">'+(x.owner_avatar?'<img src="'+e(x.owner_avatar)+'" alt="" loading="lazy">':"")+'<div><h3>'+e(x.name)+'</h3><div class="muted">'+e(x.owner)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags"><span class="tag" style="color:'+col+';border-color:'+col+'">'+e(lab)+'</span>'+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(x.stars)+'</span><span title="forks">⑂ '+f(x.forks)+'</span><span class="spacer"></span>'+apk+'<button class="btn tiny ai-detail-btn" type="button" data-fn="'+e(x.full_name)+'">Ver detalhes</button><a class="btn tiny" href="'+e(x.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
+var apkt=x.apk_url?'<span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar">APK</span>':"";
+var href=ROOT+'ia/app/'+e(x.full_name)+'/index.html';
+return '<article class="card" data-fn="'+e(x.full_name)+'"><a class="card-top" href="'+href+'" title="Abrir página de '+e(x.name)+' (detalhes, último release e APK)">'+(x.owner_avatar?'<img src="'+e(x.owner_avatar)+'" alt="" width="38" height="38" loading="lazy">':"")+'<div><h3>'+e(x.name)+'</h3><div class="muted">'+e(x.owner)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags"><span class="tag" style="color:'+col+';border-color:'+col+'">'+e(lab)+'</span>'+l+apkt+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(x.stars)+'</span><span title="forks">⑂ '+f(x.forks)+'</span><span class="spacer"></span><a class="btn tiny" href="'+href+'">Ver detalhes</a><a class="btn tiny" href="'+e(x.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
 var g=document.getElementById("ai-grid");if(g)g.innerHTML=items.map(card).join("");
 var c=document.getElementById("ai-count");if(c)c.textContent=f(items.length)+" LLMs encontrados";
 }catch(__e){console.error(__e);}})();"""
@@ -683,16 +815,16 @@ def _ai_card(x, cats):
     topics = "".join(f'<span class="tag">#{esc(t)}</span>' for t in (x.get("topics") or [])[:3])
     desc = x.get("description") or ""
     dd = esc(desc[:170]) + ("…" if len(desc) > 170 else "")
-    av = (f'<img src="{esc(x["owner_avatar"])}" alt="" loading="lazy">' if x.get("owner_avatar") else "")
+    av = (f'<img src="{esc(x["owner_avatar"])}" alt="" width="38" height="38" loading="lazy">' if x.get("owner_avatar") else "")
+    detail_href = f'../ia/app/{esc(x.get("full_name"))}/index.html'
     return (f'<article class="card" data-fn="{esc(x.get("full_name"))}">'
-            f'<a class="card-top" href="../downloads/app-hub.apk" download title="Instalar o App Hub no Android">{av}'
+            f'<a class="card-top" href="{detail_href}" title="Abrir página de {esc(x.get("name"))} (detalhes, último release e APK)">{av}'
             f'<div><h3>{esc(x.get("name"))}</h3><div class="muted">{esc(x.get("owner"))}</div></div></a>'
             f'<p class="desc">{dd}</p><div class="tags"><span class="tag" style="color:{col};border-color:{col}">'
-            f'{esc(lab)}</span>{lang}{topics}</div>'
+            f'{esc(lab)}</span>{lang}{apk_badge(x)}{topics}</div>'
             f'<div class="card-foot"><span title="estrelas">★ {fmt(x.get("stars"))}</span>'
             f'<span title="forks">⑂ {fmt(x.get("forks"))}</span><span class="spacer"></span>'
-            f'{apk_button(x)}'
-            f'<button class="btn tiny ai-detail-btn" type="button" data-fn="{esc(x.get("full_name"))}">Ver detalhes</button>'
+            f'<a class="btn tiny" href="{detail_href}">Ver detalhes</a>'
             f'<a class="btn tiny" href="{esc(x.get("html_url"))}" target="_blank" rel="noopener">Ver no GitHub ↗</a>'
             f'</div></article>')
 

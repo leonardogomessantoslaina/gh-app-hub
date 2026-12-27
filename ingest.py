@@ -89,7 +89,10 @@ class Ingestor:
             except Exception:
                 pass
             try:
-                db.set_apk(full_name, self.gh.apk_for_repo(full_name))
+                if hasattr(self.gh, "release_info_for_repo"):
+                    db.set_release_info(full_name, self.gh.release_info_for_repo(full_name))
+                else:
+                    db.set_apk(full_name, self.gh.apk_for_repo(full_name))
             except Exception:
                 pass
         return is_new, data
@@ -229,7 +232,10 @@ class Ingestor:
         done = 0
         for r in rows:
             try:
-                db.set_apk(r["full_name"], self.gh.apk_for_repo(r["full_name"]))
+                if hasattr(self.gh, "release_info_for_repo"):
+                    db.set_release_info(r["full_name"], self.gh.release_info_for_repo(r["full_name"]))
+                else:
+                    db.set_apk(r["full_name"], self.gh.apk_for_repo(r["full_name"]))
                 done += 1
             except RateLimited:
                 break

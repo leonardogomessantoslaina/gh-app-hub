@@ -255,6 +255,7 @@ def merge_item(items, it, group, category, ts):
             "owner": it.get("owner") or fn.split("/")[0],
             "description": (it.get("description") or "")[:400],
             "html_url": it.get("html_url"),
+            "homepage": it.get("homepage") or "",
             "owner_avatar": it.get("owner_avatar"),
             "language": it.get("language"),
             "license": it.get("license"),
@@ -271,7 +272,7 @@ def merge_item(items, it, group, category, ts):
             "history": [[ts, it.get("stars") or 0]],
         }
         return "new"
-    for k in ("description", "html_url", "owner_avatar", "language", "license",
+    for k in ("description", "html_url", "homepage", "owner_avatar", "language", "license",
               "topics", "stars", "forks", "open_issues", "pushed_at"):
         v = it.get(k)
         if v is not None and v != "":
@@ -287,11 +288,11 @@ def merge_item(items, it, group, category, ts):
 
 
 def refresh_apks(items, client, limit=None):
-    """Fill apk_* on AI items from their repos' recent releases.
+    """Fill apk_* and release_* on AI items from their repos' recent releases.
 
     Never-checked items first (most-starred first), then stalest checks;
-    stops quietly on rate limit. merge_item never touches apk_* fields,
-    so a catalogue refresh cannot erase a known APK.
+    stops quietly on rate limit. merge_item never touches apk_* or release_*
+    fields, so a catalogue refresh cannot erase them.
     """
     limit = APK_REFRESH if limit is None else limit
     if limit <= 0:
@@ -315,12 +316,17 @@ def refresh_apks(items, client, limit=None):
     done = 0
     for row in queue:
         try:
-            info = client.apk_for_repo(row["full_name"]) or {}
+            if hasattr(client, "release_info_for_repo"):
+                info = client.release_info_for_repo(row["full_name"]) or {}
+            else:
+                info = client.apk_for_repo(row["full_name"]) or {}
         except RateLimited:
             break
         except Exception:
             continue
-        for k in ("apk_url", "apk_name", "apk_size", "apk_version"):
+        for k in ("apk_url", "apk_name", "apk_size", "apk_version",
+                  "release_tag", "release_name", "release_body",
+                  "release_date", "release_url", "release_prerelease"):
             row[k] = info.get(k)
         row["apk_checked_at"] = now_iso()
         done += 1

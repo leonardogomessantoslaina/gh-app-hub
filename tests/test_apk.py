@@ -21,9 +21,12 @@ def asset(name, size=10_000_000):
             "browser_download_url": f"https://example.test/dl/{name}"}
 
 
-def release(tag, assets, prerelease=False, draft=False):
-    return {"tag_name": tag, "prerelease": prerelease, "draft": draft,
-            "assets": assets}
+def release(tag, assets, prerelease=False, draft=False, name=None, body="",
+            published_at="2026-12-20T12:00:00Z", html_url=None):
+    return {"tag_name": tag, "name": name or tag, "body": body,
+            "published_at": published_at,
+            "html_url": html_url or f"https://example.test/releases/{tag}",
+            "prerelease": prerelease, "draft": draft, "assets": assets}
 
 
 class PickAsset(unittest.TestCase):
@@ -79,13 +82,41 @@ class FindApk(unittest.TestCase):
                                 "apk_version": "v3.1"})
 
 
+class LatestRelease(unittest.TestCase):
+    def test_stable_beats_prerelease_and_extracts_notes(self):
+        info = gh.extract_release_info([
+            release("v2.0-rc1", [asset("app.apk")], prerelease=True, body="beta"),
+            release("v1.9", [asset("app-universal.apk", 500)], name="Versão 1.9",
+                    body="Novidades da 1.9", published_at="2026-12-25T10:00:00Z"),
+        ])
+        self.assertEqual(info["release_tag"], "v1.9")
+        self.assertEqual(info["release_name"], "Versão 1.9")
+        self.assertEqual(info["release_body"], "Novidades da 1.9")
+        self.assertEqual(info["release_date"], "2026-12-25T10:00:00Z")
+        self.assertFalse(info["release_prerelease"])
+        self.assertEqual(info["apk_name"], "app-universal.apk")
+
+    def test_release_without_apk_still_returns_release_info(self):
+        info = gh.extract_release_info([
+            release("v4.0", [asset("app.tar.gz")], body="Só Linux"),
+        ])
+        self.assertEqual(info["release_tag"], "v4.0")
+        self.assertEqual(info["release_body"], "Só Linux")
+        self.assertNotIn("apk_url", info)
+
+    def test_draft_only_returns_none(self):
+        self.assertIsNone(gh.extract_release_info([
+            release("v1.0", [asset("a.apk")], draft=True),
+        ]))
+
+
 class DbMigrationAndFilter(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         self.old_path = db.DB_PATH
         db.DB_PATH = os.path.join(self.tmp, "hub.db")
         db._migrated_for.discard(db.DB_PATH)
-        # banco antigo, sem as colunas de APK (como o cache do CI)
+        # banco antigo, sem as colunas de APK/release (como o cache do CI)
         con = sqlite3.connect(db.DB_PATH)
         con.executescript("""
         CREATE TABLE apps (full_name TEXT PRIMARY KEY, name TEXT, owner TEXT,
@@ -109,18 +140,28 @@ class DbMigrationAndFilter(unittest.TestCase):
         apps, total = db.list_apps()
         self.assertEqual(total, 2)
         self.assertIn("apk_url", apps[0])
+        self.assertIn("release_tag", apps[0])
+        self.assertIn("release_body", apps[0])
 
-    def test_set_apk_upsert_preserves_and_filter(self):
-        db.set_apk("dono/com-apk", {"apk_url": "https://example.test/a.apk",
-                                    "apk_name": "a.apk", "apk_size": 42,
-                                    "apk_version": "v1"})
+    def test_set_release_info_upsert_preserves_and_filter(self):
+        db.set_release_info("dono/com-apk", {
+            "apk_url": "https://example.test/a.apk",
+            "apk_name": "a.apk", "apk_size": 42, "apk_version": "v1",
+            "release_tag": "v1", "release_name": "Release v1",
+            "release_body": "Correções e melhorias",
+            "release_date": "2026-12-20T00:00:00Z",
+            "release_url": "https://example.test/releases/v1",
+            "release_prerelease": False,
+        })
         db.set_apk("dono/sem-apk", None)
-        # refresh do catálogo não pode apagar o APK conhecido
+        # refresh do catálogo não pode apagar o APK nem o último release conhecido
         db.upsert_app({"full_name": "dono/com-apk", "name": "com-apk", "owner": "dono",
                        "description": "novo", "html_url": "https://github.com/dono/com-apk",
                        "stars": 11, "forks": 2, "topics": []})
         a = db.get_app("dono/com-apk")
         self.assertEqual(a["apk_url"], "https://example.test/a.apk")
+        self.assertEqual(a["release_tag"], "v1")
+        self.assertEqual(a["release_body"], "Correções e melhorias")
         self.assertTrue(a["apk_checked_at"])
         only, total = db.list_apps(only_apk=True)
         self.assertEqual((total, only[0]["full_name"]), (1, "dono/com-apk"))
@@ -163,24 +204,40 @@ class RefreshBudget(unittest.TestCase):
 
 class Rendering(unittest.TestCase):
     APP = {"full_name": "dono/com-apk", "name": "com-apk", "owner": "dono",
-           "description": "desc", "html_url": "https://github.com/dono/com-apk",
+           "description": "Aplicação completa para testes",
+           "html_url": "https://github.com/dono/com-apk",
+           "homepage": "https://com-apk.example.test",
            "stars": 10, "forks": 1, "language": "Kotlin", "topics": ["android"],
            "license": "MIT", "owner_avatar": None,
            "apk_url": "https://example.test/app.apk", "apk_name": "app.apk",
-           "apk_size": 12_582_912, "apk_version": "v2.0"}
+           "apk_size": 12_582_912, "apk_version": "v2.0",
+           "release_tag": "v2.0", "release_name": "Lançamento 2.0",
+           "release_body": "Novo motor e suporte completo a Android.",
+           "release_date": "2026-12-20T12:00:00Z",
+           "release_url": "https://github.com/dono/com-apk/releases/tag/v2.0",
+           "release_prerelease": False}
 
-    def test_card_button_and_title_unchanged(self):
+    def test_card_title_links_to_detail_with_subtle_apk_badge(self):
         html = bs._card(self.APP)
-        self.assertIn('href="downloads/app-hub.apk"', html)          # título igual
-        self.assertIn("⬇ Instalar APK", html)
-        self.assertIn('href="https://example.test/app.apk" download rel="noopener"', html)
-        self.assertIn("v2.0 · 12,0 MB", html)
+        self.assertIn('class="card-top" href="app/dono/com-apk/index.html"', html)
+        self.assertNotIn('downloads/app-hub.apk', html)
+        self.assertIn('class="tag apk-tag"', html)
+        self.assertNotIn("⬇ Baixar APK", html)
+        self.assertNotIn("⬇ Instalar APK", html)
         self.assertIn("Ver detalhes", html)
         self.assertIn("Ver no GitHub", html)
 
-    def test_card_without_apk_has_no_button(self):
+    def test_card_without_apk_has_no_badge(self):
         a = {k: v for k, v in self.APP.items() if not k.startswith("apk_")}
-        self.assertNotIn("Instalar APK", bs._card(a))   # dados antigos não quebram
+        self.assertNotIn("apk-tag", bs._card(a))   # dados antigos não quebram
+
+    def test_ai_card_title_links_to_ai_detail_page(self):
+        ai_item = dict(self.APP, category="texto", group="llm")
+        html = bs._ai_card(ai_item, {"texto": {"label": "Texto & Chat"}})
+        self.assertIn('class="card-top" href="../ia/app/dono/com-apk/index.html"', html)
+        self.assertIn('class="tag apk-tag"', html)
+        self.assertNotIn("ai-detail-btn", html)
+        self.assertNotIn("downloads/app-hub.apk", html)
 
     def test_index_filter_and_detail(self):
         with tempfile.TemporaryDirectory() as out:
@@ -192,8 +249,16 @@ class Rendering(unittest.TestCase):
             bs.build_detail(out, dict(self.APP, snapshots=[], langs=[]))
             detail = open(os.path.join(out, "app/dono/com-apk/index.html"),
                           encoding="utf-8").read()
-            self.assertIn("⬇ Instalar APK", detail)
-            self.assertIn("Instalar o App Hub no Android", detail)
+            self.assertIn("Sobre a aplicação", detail)
+            self.assertIn("Aplicação completa para testes", detail)
+            self.assertIn("Último release", detail)
+            self.assertIn("Lançamento 2.0", detail)
+            self.assertIn("Novo motor e suporte completo a Android.", detail)
+            self.assertIn("Publicado em 20/12/2026", detail)
+            self.assertIn("⬇ Baixar APK de com-apk", detail)
+            self.assertIn('href="https://example.test/app.apk" download rel="noopener"', detail)
+            self.assertIn("v2.0 · 12,0 MB", detail)
+            self.assertNotIn("Instalar o App Hub no Android", detail)
 
 
 class PublishRebuild(unittest.TestCase):
@@ -202,24 +267,29 @@ class PublishRebuild(unittest.TestCase):
         with tempfile.TemporaryDirectory() as docs:
             os.makedirs(os.path.join(docs, "data", "apps", "dono"))
             item = dict(Rendering.APP)
-            old_item = {k: v for k, v in item.items() if not k.startswith("apk_")}
+            old_item = {k: v for k, v in item.items()
+                        if not k.startswith("apk_") and not k.startswith("release_")}
             old_item.update(full_name="dono/sem-apk", name="sem-apk")
             json.dump({"total": 2, "items": [item, old_item]},
                       open(os.path.join(docs, "data", "apps.json"), "w"))
             json.dump({"apps": 2, "stars": 20, "new_7d": 0, "langs": []},
                       open(os.path.join(docs, "data", "stats.json"), "w"))
-            for it in (item, old_item):  # detalhe antigo, sem campos de APK
-                det = {k: v for k, v in it.items() if not k.startswith("apk_")}
+            for it in (item, old_item):  # detalhe antigo, sem campos de APK/release
+                det = {k: v for k, v in it.items()
+                       if not k.startswith("apk_") and not k.startswith("release_")}
                 det.update(snapshots=[], langs=[])
                 json.dump(det, open(os.path.join(
                     docs, "data", "apps", f"{it['full_name']}.json"), "w"))
             publish_static.rebuild(docs)
             index = open(os.path.join(docs, "index.html"), encoding="utf-8").read()
-            self.assertIn("⬇ Instalar APK", index)
+            self.assertIn("apk-tag", index)
             self.assertIn('id="only-apk"', index)
+            self.assertIn('class="card-top" href="app/dono/com-apk/index.html"', index)
             detail = open(os.path.join(docs, "app/dono/com-apk/index.html"),
                           encoding="utf-8").read()
             self.assertIn("https://example.test/app.apk", detail)  # veio do catálogo
+            self.assertIn("Novo motor e suporte completo a Android.", detail)
+            self.assertIn("⬇ Baixar APK de com-apk", detail)
 
 
 if __name__ == "__main__":

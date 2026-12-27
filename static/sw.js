@@ -1,5 +1,5 @@
 /* GitHub App Hub – service worker (app shell + cache de navegação) */
-const CACHE = "gh-hub-v1";
+const CACHE = "gh-hub-v2";
 const SHELL = ["/", "/static/style.css", "/static/app.js", "/static/manifest.json",
                "/static/icon-192.png", "/static/icon-512.png"];
 

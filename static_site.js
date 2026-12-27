@@ -4,40 +4,61 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const ROOT = window.__ROOT__ || "./";
 
 function fmt(n) { return Number(n || 0).toLocaleString("pt-BR"); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function fmtSize(bytes) {
+  let n = Number(bytes);
+  if (!n || n <= 0) return "";
+  for (const unit of ["B", "KB", "MB", "GB"]) {
+    if (n < 1024 || unit === "GB") {
+      const txt = (unit === "B" || unit === "KB") ? Math.round(n).toString() : n.toFixed(1).replace(".", ",");
+      return `${txt} ${unit}`;
+    }
+    n /= 1024;
+  }
+  return "";
+}
+function fmtDateBR(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return isNaN(d) ? "" : d.toLocaleDateString("pt-BR");
+}
 
 /* ---------------- home ---------------- */
 let ALL = [];
 let state = { sort: "stars", q: "", lang: "", onlyApk: false };
 
-function apkBtn(a) {
+function apkBadge(a) {
   if (!a.apk_url) return "";
-  const size = a.apk_size ? ` · ${(a.apk_size / 1048576).toFixed(1).replace(".", ",")} MB` : "";
-  const bits = [a.apk_version, size ? size.slice(3) : ""].filter(Boolean).join(" · ");
-  const ver = bits ? ` (${bits})` : "";
-  return `<a class="btn tiny apk-btn" href="${a.apk_url}" download rel="noopener" title="Baixar o APK deste programa${ver}">⬇ Instalar APK${bits ? " " + bits : ""}</a>`;
+  const bits = [a.apk_version, fmtSize(a.apk_size)].filter(Boolean).join(" · ");
+  const tip = `Possui instalador Android (APK) — abra a página para baixar${bits ? ` (${bits})` : ""}`;
+  return `<span class="tag apk-tag" title="${esc(tip)}">APK</span>`;
 }
 
 function cardHTML(a) {
   const lang = a.language
-    ? `<span class="tag lang" style="--c:${(window.LANG_COLORS || {})[a.language] || "#888"}">${a.language}</span>` : "";
-  const license = a.license ? `<span class="muted">${a.license}</span>` : "";
-  const topics = (a.topics || []).slice(0, 3).map(t => `<span class="tag">#${t}</span>`).join("");
-  const desc = (a.description || "").slice(0, 160) + ((a.description || "").length > 160 ? "…" : "");
+    ? `<span class="tag lang" style="--c:${(window.LANG_COLORS || {})[a.language] || "#888"}">${esc(a.language)}</span>` : "";
+  const license = a.license ? `<span class="muted">${esc(a.license)}</span>` : "";
+  const topics = (a.topics || []).slice(0, 3).map(t => `<span class="tag">#${esc(t)}</span>`).join("");
+  const rawDesc = a.description || "";
+  const desc = esc(rawDesc.slice(0, 160)) + (rawDesc.length > 160 ? "…" : "");
+  const detailHref = `${ROOT}app/${esc(a.full_name)}/index.html`;
   return `<article class="card">
-    <a class="card-top" href="${ROOT}downloads/app-hub.apk" download title="Instalar o App Hub no Android">
-      ${a.owner_avatar ? `<img src="${a.owner_avatar}" alt="" loading="lazy">` : ""}
-      <div><h3>${a.name}</h3><div class="muted">${a.owner}/${a.name}</div></div>
+    <a class="card-top" href="${detailHref}" title="Abrir página de ${esc(a.name)} (detalhes, último release e APK)">
+      ${a.owner_avatar ? `<img src="${esc(a.owner_avatar)}" alt="" width="38" height="38" loading="lazy">` : ""}
+      <div><h3>${esc(a.name)}</h3><div class="muted">${esc(a.owner)}/${esc(a.name)}</div></div>
     </a>
     <p class="desc">${desc}</p>
-    <div class="tags">${lang}${topics}</div>
+    <div class="tags">${lang}${apkBadge(a)}${topics}</div>
     <div class="card-foot">
       <span title="estrelas">★ ${fmt(a.stars)}</span>
       <span title="forks">⑂ ${fmt(a.forks)}</span>
       ${license}
       <span class="spacer"></span>
-      ${apkBtn(a)}
-      <a class="btn tiny" href="${ROOT}app/${a.full_name}/index.html">Ver detalhes</a>
-      <a class="btn tiny" href="${a.html_url}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      <a class="btn tiny" href="${detailHref}">Ver detalhes</a>
+      <a class="btn tiny" href="${esc(a.html_url || "#")}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article>`;
 }
 
@@ -106,10 +127,266 @@ async function setupHome() {
   render();
 }
 
+/* ---------------- detail: live release / APK / README ---------------- */
+const ARCH_RANK = [
+  [0, ["universal", "noarch", "all-arch", "fat"]],
+  [1, ["arm64-v8a", "arm64", "aarch64"]],
+  [3, ["armeabi-v7a", "armeabi", "arm-v7", "armv7"]],
+  [4, ["x86_64", "x86-64", "amd64"]],
+  [5, ["x86", "i386", "i686"]],
+];
+
+function apkRank(name) {
+  const n = String(name || "").toLowerCase();
+  let rank = 2;
+  for (const [r, markers] of ARCH_RANK) {
+    if (markers.some((m) => n.includes(m))) { rank = r; break; }
+  }
+  if (n.includes("debug")) rank += 10;
+  if (n.includes("unsigned")) rank += 5;
+  return rank;
+}
+
+function pickApkAsset(assets) {
+  const apks = (assets || []).filter((a) =>
+    String(a.name || "").toLowerCase().endsWith(".apk") && a.browser_download_url
+  );
+  if (!apks.length) return null;
+  apks.sort((a, b) => {
+    const dr = apkRank(a.name) - apkRank(b.name);
+    if (dr !== 0) return dr;
+    const ds = (b.size || 0) - (a.size || 0);
+    if (ds !== 0) return ds;
+    return String(a.name || "").toLowerCase().localeCompare(String(b.name || "").toLowerCase());
+  });
+  return apks[0];
+}
+
+function extractReleaseAndApk(releases) {
+  const rels = (releases || []).filter((r) => !r.draft);
+  const stable = rels.filter((r) => !r.prerelease);
+  const pre = rels.filter((r) => r.prerelease);
+  const latest = stable[0] || pre[0] || null;
+
+  let apk = null;
+  for (const pool of [stable, pre]) {
+    for (const rel of pool) {
+      const asset = pickApkAsset(rel.assets);
+      if (asset) {
+        apk = {
+          apk_url: asset.browser_download_url,
+          apk_name: asset.name || "",
+          apk_size: asset.size || 0,
+          apk_version: rel.tag_name || rel.name || "",
+        };
+        break;
+      }
+    }
+    if (apk) break;
+  }
+
+  return {
+    release: latest ? {
+      tag: latest.tag_name || "",
+      name: latest.name || latest.tag_name || "",
+      body: String(latest.body || "").trim().slice(0, 4000),
+      date: latest.published_at || latest.created_at || "",
+      url: latest.html_url || "",
+      prerelease: Boolean(latest.prerelease),
+    } : null,
+    apk,
+  };
+}
+
+function renderApkDownloadBox(app, apk, releasesUrl) {
+  const box = $("#apk-download-box");
+  if (!box) return;
+  box.hidden = false;
+  box.replaceChildren();
+  if (apk && apk.apk_url) {
+    box.className = "apk-download-box";
+    const info = document.createElement("div");
+    const strong = document.createElement("strong");
+    strong.textContent = `Baixar ${app.name || app.full_name} para Android (.apk)`;
+    const meta = document.createElement("div");
+    meta.className = "muted";
+    const parts = [apk.apk_name, apk.apk_version, fmtSize(apk.apk_size)].filter(Boolean);
+    meta.textContent = parts.length ? parts.join(" · ") : "Instalador Android oficial publicado no GitHub";
+    info.append(strong, meta);
+
+    const cta = document.createElement("a");
+    cta.className = "btn primary apk-btn apk-cta";
+    cta.href = apk.apk_url;
+    cta.download = "";
+    cta.rel = "noopener";
+    cta.textContent = `⬇ Baixar APK de ${app.name || "este programa"}`;
+    box.append(info, cta);
+
+    // também adiciona o botão no topo da página se ainda não existir
+    const actions = $("#detail-actions");
+    if (actions && !$("#detail-apk-top")) {
+      const topBtn = document.createElement("a");
+      topBtn.id = "detail-apk-top";
+      topBtn.className = "btn primary apk-btn";
+      topBtn.href = apk.apk_url;
+      topBtn.download = "";
+      topBtn.rel = "noopener";
+      const bits = [apk.apk_version, fmtSize(apk.apk_size)].filter(Boolean).join(" · ");
+      topBtn.textContent = `⬇ Baixar APK${bits ? ` (${bits})` : ""}`;
+      actions.prepend(topBtn);
+      const ghBtn = $("#detail-gh-btn");
+      if (ghBtn) ghBtn.classList.remove("primary");
+    }
+  } else {
+    box.className = "apk-unavailable";
+    const msg = document.createElement("span");
+    msg.textContent = "Nenhum arquivo .apk Android encontrado nas releases deste projeto.";
+    const link = document.createElement("a");
+    link.className = "btn tiny";
+    link.href = releasesUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Ver releases no GitHub ↗";
+    box.append(msg, link);
+  }
+}
+
+function renderReleaseContent(rel, releasesUrl) {
+  const container = $("#release-content");
+  if (!container) return;
+  container.replaceChildren();
+  const metaEl = $("#release-meta");
+
+  if (!rel) {
+    if (metaEl) metaEl.textContent = "";
+    const p = document.createElement("p");
+    p.className = "muted";
+    p.textContent = "Este projeto ainda não publicou releases no GitHub.";
+    const link = document.createElement("a");
+    link.className = "btn tiny";
+    link.href = releasesUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Ver página de releases no GitHub ↗";
+    container.append(p, link);
+    return;
+  }
+
+  if (metaEl && rel.tag) metaEl.textContent = `Versão ${rel.tag}`;
+
+  const top = document.createElement("div");
+  top.className = "release-top";
+  const badges = document.createElement("div");
+  badges.className = "release-badges";
+
+  if (rel.tag) {
+    const tag = document.createElement("span");
+    tag.className = "release-tag";
+    tag.textContent = rel.tag;
+    badges.append(tag);
+  }
+  if (rel.prerelease) {
+    const pre = document.createElement("span");
+    pre.className = "release-pre";
+    pre.textContent = "Pré-lançamento";
+    badges.append(pre);
+  }
+  const d = fmtDateBR(rel.date);
+  if (d) {
+    const dt = document.createElement("span");
+    dt.className = "muted";
+    dt.textContent = `Publicado em ${d}`;
+    badges.append(dt);
+  }
+
+  const rlink = document.createElement("a");
+  rlink.className = "btn tiny";
+  rlink.href = rel.url && rel.url.startsWith("https://") ? rel.url : releasesUrl;
+  rlink.target = "_blank";
+  rlink.rel = "noopener";
+  rlink.textContent = "Ver release no GitHub ↗";
+  top.append(badges, rlink);
+  container.append(top);
+
+  if (rel.name && rel.name !== rel.tag) {
+    const h3 = document.createElement("h3");
+    h3.className = "release-title";
+    h3.textContent = rel.name;
+    container.append(h3);
+  }
+
+  if (rel.body) {
+    const notes = document.createElement("div");
+    notes.className = "release-notes";
+    notes.setAttribute("role", "region");
+    notes.setAttribute("aria-label", "Notas do último release");
+    notes.tabIndex = 0;
+    notes.textContent = rel.body;
+    container.append(notes);
+  } else {
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.textContent = "Sem notas detalhadas publicadas neste release.";
+    container.append(empty);
+  }
+}
+
+async function hydrateDetail(app) {
+  if (!app || !app.full_name) return;
+  const ghUrl = (app.html_url || `https://github.com/${app.full_name}`).replace(/\/+$/, "");
+  const releasesUrl = `${ghUrl}/releases`;
+
+  const needsRelease = !app.release_tag || (!app.apk_url && !app.apk_checked_at);
+  if (needsRelease && $("#release-section")) {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${app.full_name}/releases?per_page=5`, {
+        headers: { Accept: "application/vnd.github+json" },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          const { release, apk } = extractReleaseAndApk(data);
+          const effectiveApk = apk || (app.apk_url ? {
+            apk_url: app.apk_url, apk_name: app.apk_name,
+            apk_size: app.apk_size, apk_version: app.apk_version,
+          } : null);
+          renderApkDownloadBox(app, effectiveApk, releasesUrl);
+          renderReleaseContent(release, releasesUrl);
+        }
+      } else {
+        const st = $("#release-status");
+        if (st) st.textContent = "Não foi possível consultar o último release agora — abra no GitHub para conferir.";
+      }
+    } catch (e) {
+      const st = $("#release-status");
+      if (st) st.textContent = "Sem conexão para consultar o último release agora — abra no GitHub quando estiver online.";
+    }
+  }
+
+  const readmeBox = $("#readme-box");
+  const readmeCode = $("#readme-code");
+  if (readmeBox && readmeCode && !readmeCode.textContent.trim()) {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${app.full_name}/readme`, {
+        headers: { Accept: "application/vnd.github.raw+json" },
+      });
+      if (res.ok) {
+        const txt = (await res.text()).trim();
+        if (txt) {
+          readmeCode.textContent = txt.length > 8000 ? txt.slice(0, 8000) + "\n\n… (veja o README completo no GitHub)" : txt;
+          readmeBox.hidden = false;
+        }
+      }
+    } catch (e) { /* offline ou sem README */ }
+  }
+}
+
 /* ---------------- detail ---------------- */
 function setupDetail() {
   const app = window.__APP__;
   if (!app) return;
+  hydrateDetail(app);
+
   const cv = $("#stars-chart");
   if (!cv || !app.snapshots || app.snapshots.length === 0) return;
 

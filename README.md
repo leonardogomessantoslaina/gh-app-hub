@@ -28,18 +28,19 @@ tudo sozinho:
 4. compila o APK Android e publica em `docs/downloads/app-hub.apk`;
 5. commita e republica no GitHub Pages.
 
-Um clique no título de qualquer aplicativo do catálogo abre o **APK do App Hub** — o
-catálogo dentro de um app Android, com busca offline e atualização automática.
-O botão **Ver detalhes** continua levando à página do app no site.
+Ao clicar no título de qualquer aplicativo (no Catálogo ou no Compilado de IA),
+o usuário é redirecionado para a **página dedicada da aplicação**, contendo a
+explicação sobre o programa, o **último release** (versão, data e notas de
+lançamento) e o botão para baixar o **APK daquele aplicativo**.
 
-### Botão "Instalar APK" (APK do próprio programa)
+### Botão "Baixar APK" (APK do próprio programa)
 
 Quando o programa publica um instalador Android nas releases do GitHub, o card
-ganha um botão **⬇ Instalar APK** que baixa o APK **daquele programa** — o
-Android então abre o instalador dele (pode pedir permissão para instalar de
-fonte desconhecida, como em qualquer APK fora da Play Store). Programa sem
-release com APK simplesmente não mostra o botão. O filtro **Só com APK**,
-junto aos filtros do catálogo, mostra apenas os instaláveis.
+da listagem exibe um selo discreto **APK** e a página do programa mostra um
+quadro destacado com o botão **⬇ Baixar APK** daquele programa — o Android então
+abre o instalador dele (pode pedir permissão para instalar de fonte desconhecida,
+como em qualquer APK fora da Play Store). O filtro **Só com APK**, junto aos
+filtros do catálogo, mostra apenas os instaláveis.
 
 Como o APK é descoberto: a cada ciclo o coletor consulta as 5 releases mais
 recentes de um lote de repositórios (orçamento `HUB_APK_REFRESH` por ciclo,

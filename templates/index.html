@@ -66,8 +66,8 @@
 <section id="grid" class="grid">
   {% for a in apps %}
   <article class="card">
-    <a class="card-top" href="{{ url_for('app_detail', full_name=a.full_name) }}">
-      {% if a.owner_avatar %}<img src="{{ a.owner_avatar }}" alt="" loading="lazy">{% endif %}
+    <a class="card-top" href="{{ url_for('app_detail', full_name=a.full_name) }}" title="Abrir página de {{ a.name }} (detalhes, último release e APK)">
+      {% if a.owner_avatar %}<img src="{{ a.owner_avatar }}" alt="" width="38" height="38" loading="lazy">{% endif %}
       <div>
         <h3>{{ a.name }}</h3>
         <div class="muted">{{ a.owner }}/{{ a.name }}</div>
@@ -76,6 +76,7 @@
     <p class="desc">{{ a.description[:160] }}{% if a.description|length > 160 %}…{% endif %}</p>
     <div class="tags">
       {% if a.language %}<span class="tag lang" style="--c: {{ lang_colors.get(a.language, '#888') }}">{{ a.language }}</span>{% endif %}
+      {% if a.apk_url %}<span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar">APK</span>{% endif %}
       {% for t in a.topics[:3] %}<span class="tag">#{{ t }}</span>{% endfor %}
     </div>
     <div class="card-foot">
@@ -83,7 +84,7 @@
       <span title="forks">⑂ {{ a.forks }}</span>
       {% if a.license %}<span class="muted">{{ a.license }}</span>{% endif %}
       <span class="spacer"></span>
-      {% if a.apk_url %}<a class="btn tiny apk-btn" href="{{ a.apk_url }}" download rel="noopener" title="Baixar o APK deste programa{% if a.apk_version %} ({{ a.apk_version }}){% endif %}">⬇ Instalar APK{% if a.apk_version or a.apk_size %} {{ [a.apk_version, ("%.1f MB"|format(a.apk_size/1048576))|replace(".", ",") if a.apk_size else None]|select|join(" · ") }}{% endif %}</a>{% endif %}
+      <a class="btn tiny" href="{{ url_for('app_detail', full_name=a.full_name) }}">Ver detalhes</a>
       <a class="btn tiny" href="{{ a.html_url }}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div>
   </article>

@@ -82,7 +82,8 @@ input::placeholder{color:#6e7681;opacity:1}
 .card:hover{border-color:#4a5560}
 .card-top{display:flex;gap:10px;align-items:center;color:var(--text)}
 .card-top:hover{text-decoration:none}
-.card-top img{width:38px;height:38px;border-radius:50%}
+.card-top:hover h3{color:var(--accent)}
+.card-top img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
 .desc{color:var(--muted);font-size:13px;margin:0;flex:1}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:11px;background:var(--panel-2);border:1px solid var(--border);
@@ -90,6 +91,7 @@ input::placeholder{color:#6e7681;opacity:1}
 .tag.lang{color:var(--text);border-color:var(--c);box-shadow:inset 0 -2px 0 var(--c)}
 .tag.lang::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
   background:var(--c);margin-right:5px;vertical-align:middle}
+.tag.apk-tag{background:#0d2818;border-color:#2a4a33;color:#7ee2a0;font-weight:600}
 .card-foot{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .card-foot .spacer{flex:1}
 .card-foot .btn{white-space:nowrap;flex:none}
@@ -103,11 +105,13 @@ input::placeholder{color:#6e7681;opacity:1}
 
 /* detail */
 .back{display:inline-block;margin-bottom:14px}
-.detail-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.detail-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
 .detail-title{display:flex;gap:14px;align-items:center}
-.avatar{width:58px;height:58px;border-radius:50%}
+.avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:none}
 .detail-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .lead{color:var(--muted);margin:6px 0 18px}
+.about-text{color:var(--text);font-size:15px;line-height:1.65;margin:0 0 16px}
+.about-links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .metrics{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .metric{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px}
 .metric b{display:block;font-size:18px}
@@ -118,8 +122,32 @@ input::placeholder{color:#6e7681;opacity:1}
 #stars-chart{width:100%;display:block}
 .chart-note{margin:10px 0 0}
 .readme{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:14px;
-  white-space:pre-wrap;word-break:break-word;font-size:12.5px;max-height:420px;overflow:auto;color:var(--muted)}
+  white-space:pre-wrap;word-break:break-word;font-size:12.5px;max-height:420px;overflow:auto;color:var(--muted);margin:0}
+.readme-details{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}
+.readme-details summary{cursor:pointer;color:var(--text);font-weight:600;font-size:14px;margin-bottom:10px}
 .empty{color:var(--muted);grid-column:1/-1;text-align:center;padding:40px}
+
+/* último release e download do APK dentro da página do programa */
+.release-panel{border-color:#2a4a33}
+.release-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.release-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.release-tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;
+  font-size:13px;font-weight:600;background:#132a46;border:1px solid #2f81f7;color:#79c0ff}
+.release-pre{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;
+  font-size:11px;font-weight:600;background:#2b2111;border:1px solid #5a4a1c;color:var(--warn)}
+.release-title{margin:0 0 8px;font-size:16px;color:var(--text)}
+.release-notes{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:14px;
+  white-space:pre-wrap;word-break:break-word;font-size:13.5px;line-height:1.6;
+  max-height:360px;overflow:auto;color:var(--text);margin:10px 0 0}
+.apk-download-box{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  background:linear-gradient(90deg,#0d2818,#101923);border:1px solid #2ea043;border-radius:10px;
+  padding:14px 16px;margin-bottom:14px}
+.apk-download-box strong{display:block;font-size:15px;color:var(--text);margin-bottom:2px}
+.apk-download-box .apk-cta{padding:10px 18px;font-size:14px;font-weight:600;white-space:nowrap}
+.apk-unavailable{background:var(--panel-2);border:1px solid var(--border);border-radius:8px;
+  padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+@media (max-width:560px){.apk-download-box{flex-direction:column;align-items:flex-start}}
 
 /* faixa de instalação do APK */
 .apk-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
@@ -130,11 +158,9 @@ input::placeholder{color:#6e7681;opacity:1}
 .apk-banner .btn{white-space:nowrap}
 @media (max-width:560px){.apk-banner{flex-direction:column;align-items:flex-start}}
 
-/* botão Instalar APK (APK do próprio programa) + filtro "Só com APK" */
-.btn.apk-btn{background:#0d2818;border-color:#2a4a33;color:#7ee2a0;font-weight:600}
-.btn.apk-btn:hover{border-color:#3fb950}
-.card-foot .btn.apk-btn{padding:6px 12px;font-size:13px;min-height:32px;
-  display:inline-flex;align-items:center}
+/* botão Baixar APK (APK do próprio programa) + filtro "Só com APK" */
+.btn.apk-btn{background:#238636;border-color:#2ea043;color:#ffffff;font-weight:600}
+.btn.apk-btn:hover{background:#2ea043;border-color:#3fb950}
 .apk-filter{display:inline-flex;gap:8px;align-items:center;cursor:pointer;
   font-size:14px;padding:8px 0;min-height:36px}
 .apk-filter input{width:18px;height:18px;accent-color:#2ea043;cursor:pointer}
