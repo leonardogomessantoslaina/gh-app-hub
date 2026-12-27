@@ -41,7 +41,7 @@
     </div>
     <div class="detail-actions" id="detail-actions">
       
-      
+      <a class="btn" href="https://pypi.org/project/edge-tts/" target="_blank" rel="noopener">Site oficial ↗</a>
       <a class="btn primary" id="detail-gh-btn" href="https://github.com/rany2/edge-tts" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
     </div>
   </div>
@@ -53,11 +53,11 @@
     </div>
     <p class="about-text">Python library and CLI for Microsoft Edge's online text-to-speech: neural voices, MP3 output, SRT subtitles. No Edge or API key needed.</p>
     <div class="metrics">
-      <div class="metric"><b>★ 12.974</b><span>estrelas</span></div>
-      <div class="metric"><b>⑂ 1.283</b><span>forks</span></div>
+      <div class="metric"><b>★ 12.988</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 1.287</b><span>forks</span></div>
       <div class="metric"><b>Python</b><span>linguagem principal</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>26/12/2026</b><span>último commit</span></div>
+      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
       <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
     </div>
     <div class="tags"><a class="tag" href="../../../index.html?q=asyncio">#asyncio</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=microsoft-edge">#microsoft-edge</a><a class="tag" href="../../../index.html?q=neural-tts">#neural-tts</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=speech-synthesis">#speech-synthesis</a><a class="tag" href="../../../index.html?q=subtitles">#subtitles</a><a class="tag" href="../../../index.html?q=text-to-speech">#text-to-speech</a></div>
@@ -70,20 +70,56 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão 7.4.3</span>
     </div>
-    <div id="apk-download-box" hidden></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/rany2/edge-tts/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Nenhum arquivo .apk Android encontrado nas releases deste projeto.</span><a class="btn tiny" href="https://github.com/rany2/edge-tts/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">7.4.3</span><span class="muted">Publicado em 26/12/2026</span></div><a class="btn tiny" href="https://github.com/rany2/edge-tts/releases/tag/7.4.3" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## Bug fixes
+
+### Library
+* **Blank text now raises `NoAudioReceived`.** Empty or whitespace-only text used to finish without an error, and `save()` and the CLI left a 0-byte file. By @Happ11quokka in https://github.com/rany2/edge-tts/pull/566. Fixes #487 (reported by @creatorliao).
+* **Leaving `stream_sync()` early no longer waits for the whole text.** After a `break`, an exception or Ctrl+C, the remaining requests are cancelled. `save_sync()` now stops on Ctrl+C in the same way. By @Yasine8710 in https://github.com/rany2/edge-tts/pull/533
+* Leaving `stream()` early closes the connection right away, instead of leaving an unclosed session behind. By @Yasine8710 in https://github.com/rany2/edge-tts/pull/541
+* **Long Chinese and Japanese text is split after punctuation.** Text without spaces used to be cut at the byte limit, usually in the middle of a sentence, which added a pause to the audio and broke a subtitle in two. By @sjw0328 in https://github.com/rany2/edge-tts/pull/563
+* Short names of voices with a script subtag, such as `iu-Latn-CA-TaqqiqNeural`, are now accepted. By @Yasine8710 in https://github.com/rany2/edge-tts/pull/538
+* WebSocket frame headers are parsed correctly, and malformed frames raise `UnexpectedResponse` instead of an unhandled `ValueError`. By @TranHoaiPhu in https://github.com/rany2/edge-tts/pull/544
+* The `X-Timestamp` header no longer depends on the process locale. By @CharoenwitKunna in https://github.com/rany2/edge-tts/pull/545
+* Subtitle text with CRLF line endings or whitespace-only lines no longer leaves blank lines inside a cue. By @TranHoaiPhu in https://github.com/rany2/edge-tts/pull/543
+* `connect_timeout` and `receive_timeout` must be positive integers. Before, `receive_timeout=0` turned the timeout off, so a stalled read could hang forever. By @adityajai119 in https://github.com/rany2/edge-tts/pull/537
+* `retry_delay` rejects NaN and infinity. By @vefose in https://github.com/rany2/edge-tts/pull/564
+* An invalid `boundary` raises an error instead of silently falling back to `SentenceBoundary`. By @TranHoaiPhu in https://github.com/rany2/edge-tts/pull/542
+
+### `edge-tts`
+* Text piped in with `--file -` is read as UTF-8 instead of the locale encoding, which garbled it or crashed on Windows. By @Yasine8710 in https://github.com/rany2/edge-tts/pull/536
+* `--write-subtitles -` writes UTF-8 to stderr, so non-Latin subtitles are no longer escaped on Windows. By @SrCortez in https://github.com/rany2/edge-tts/pull/553
+* The first Ctrl+C now cancels the CLI on Python 3.11 and later while it waits for input. By @sjw0328 in https://github.com/rany2/edge-tts/pull/562
+* The progress bar is sized to the terminal it is drawn on, even when stdout is piped or redirected. By @Gaja1595 in https://github.com/rany2/edge-tts/pull/554
+* The progress bar keeps moving through text that contains control characters. By @1AbdullahButt in https://github.com/rany2/edge-tts/pull/540
+
+### `edge-playback`
+* It prefers the `edge-tts` installed in the same environment over the one on PATH, doesn't start the player when there is no audio, and exits with status 1 when mpv fails. By @sjw0328 in https://github.com/rany2/edge-tts/pull/561
+* Ctrl+C stops playback on Windows. By @Yasine8710 in https://github.com/rany2/edge-tts/pull/535
+
+## Performance
+* Splitting long text no longer copies all the remaining text for each chunk. By @Chorispora in https://github.com/rany2/edge-tts/pull/557
+* Cleaning long text uses less memory. By @Chorispora in https://github.com/rany2/edge-tts/pull/558
+* The CLI only collects subtitle cues when it is writing subtitles. By @Chorispora in https://github.com/rany2/edge-tts/pull/556
+
+## ⚠️ Behaviour change
+* Code that passes blank text now gets `NoAudioReceived` instead of no audio and no error.
+* `Communicate` now raises `TypeError` for zero, negative or boolean timeouts, and raises an error for a non-finite `retry_delay` or an invalid `boundary`.
+* Text piped to `edge-tts` must be UTF-8.
+
+## Typing</div></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">6 leituras · 12.974 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">7 leituras · 12.988 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "rany2/edge-tts", "name": "edge-tts", "owner": "rany2", "description": "Python library and CLI for Microsoft Edge's online text-to-speech: neural voices, MP3 output, SRT subtitles. No Edge or API key needed.", "html_url": "https://github.com/rany2/edge-tts", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/71077389?v=4", "language": "Python", "license": null, "topics": ["asyncio", "cli", "microsoft-edge", "neural-tts", "python", "speech-synthesis", "subtitles", "text-to-speech"], "stars": 12974, "forks": 1283, "open_issues": 3, "created_at": "2021-05-10T18:55:14Z", "pushed_at": "2026-12-26T08:40:06Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": false, "group": "model", "category": "audio", "history": [["2026-12-24T13:11:48Z", 12923], ["2026-12-24T16:02:08Z", 12925], ["2026-12-25T00:06:41Z", 12928], ["2026-12-25T19:27:59Z", 12949], ["2026-12-26T03:21:22Z", 12954], ["2026-12-26T20:48:32Z", 12974]], "last_pushed": "2026-12-26T08:40:06Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 12923}, {"at": "2026-12-24T16:02:08Z", "stars": 12925}, {"at": "2026-12-25T00:06:41Z", "stars": 12928}, {"at": "2026-12-25T19:27:59Z", "stars": 12949}, {"at": "2026-12-26T03:21:22Z", "stars": 12954}, {"at": "2026-12-26T20:48:32Z", "stars": 12974}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "rany2/edge-tts", "name": "edge-tts", "owner": "rany2", "description": "Python library and CLI for Microsoft Edge's online text-to-speech: neural voices, MP3 output, SRT subtitles. No Edge or API key needed.", "html_url": "https://github.com/rany2/edge-tts", "homepage": "https://pypi.org/project/edge-tts/", "owner_avatar": "https://avatars.githubusercontent.com/u/71077389?v=4", "language": "Python", "license": null, "topics": ["asyncio", "cli", "microsoft-edge", "neural-tts", "python", "speech-synthesis", "subtitles", "text-to-speech"], "stars": 12988, "forks": 1287, "open_issues": 3, "created_at": "2021-05-10T18:55:14Z", "pushed_at": "2026-12-27T11:19:37Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T13:24:41Z", "release_tag": "7.4.3", "release_name": "7.4.3", "release_body": "## Bug fixes\n\n### Library\n* **Blank text now raises `NoAudioReceived`.** Empty or whitespace-only text used to finish without an error, and `save()` and the CLI left a 0-byte file. By @Happ11quokka in https://github.com/rany2/edge-tts/pull/566. Fixes #487 (reported by @creatorliao).\n* **Leaving `stream_sync()` early no longer waits for the whole text.** After a `break`, an exception or Ctrl+C, the remaining requests are cancelled. `save_sync()` now stops on Ctrl+C in the same way. By @Yasine8710 in https://github.com/rany2/edge-tts/pull/533\n* Leaving `stream()` early closes the connection right away, instead of leaving an unclosed session behind. By @Yasine8710 in https://github.com/rany2/edge-tts/pull/541\n* **Long Chinese and Japanese text is split after punctuation.** Text without spaces used to be cut at the byte limit, usually in the middle of a sentence, which added a pause to the audio and broke a subtitle in two. By @sjw0328 in https://github.com/rany2/edge-tts/pull/563\n* Short names of voices with a script subtag, such as `iu-Latn-CA-TaqqiqNeural`, are now accepted. By @Yasine8710 in https://github.com/rany2/edge-tts/pull/538\n* WebSocket frame headers are parsed correctly, and malformed frames raise `UnexpectedResponse` instead of an unhandled `ValueError`. By @TranHoaiPhu in https://github.com/rany2/edge-tts/pull/544\n* The `X-Timestamp` header no longer depends on the process locale. By @CharoenwitKunna in https://github.com/rany2/edge-tts/pull/545\n* Subtitle text with CRLF line endings or whitespace-only lines no longer leaves blank lines inside a cue. By @TranHoaiPhu in https://github.com/rany2/edge-tts/pull/543\n* `connect_timeout` and `receive_timeout` must be positive integers. Before, `receive_timeout=0` turned the timeout off, so a stalled read could hang forever. By @adityajai119 in https://github.com/rany2/edge-tts/pull/537\n* `retry_delay` rejects NaN and infinity. By @vefose in https://github.com/rany2/edge-tts/pull/564\n* An invalid `boundary` raises an error instead of silently falling back to `SentenceBoundary`. By @TranHoaiPhu in https://github.com/rany2/edge-tts/pull/542\n\n### `edge-tts`\n* Text piped in with `--file -` is read as UTF-8 instead of the locale encoding, which garbled it or crashed on Windows. By @Yasine8710 in https://github.com/rany2/edge-tts/pull/536\n* `--write-subtitles -` writes UTF-8 to stderr, so non-Latin subtitles are no longer escaped on Windows. By @SrCortez in https://github.com/rany2/edge-tts/pull/553\n* The first Ctrl+C now cancels the CLI on Python 3.11 and later while it waits for input. By @sjw0328 in https://github.com/rany2/edge-tts/pull/562\n* The progress bar is sized to the terminal it is drawn on, even when stdout is piped or redirected. By @Gaja1595 in https://github.com/rany2/edge-tts/pull/554\n* The progress bar keeps moving through text that contains control characters. By @1AbdullahButt in https://github.com/rany2/edge-tts/pull/540\n\n### `edge-playback`\n* It prefers the `edge-tts` installed in the same environment over the one on PATH, doesn't start the player when there is no audio, and exits with status 1 when mpv fails. By @sjw0328 in https://github.com/rany2/edge-tts/pull/561\n* Ctrl+C stops playback on Windows. By @Yasine8710 in https://github.com/rany2/edge-tts/pull/535\n\n## Performance\n* Splitting long text no longer copies all the remaining text for each chunk. By @Chorispora in https://github.com/rany2/edge-tts/pull/557\n* Cleaning long text uses less memory. By @Chorispora in https://github.com/rany2/edge-tts/pull/558\n* The CLI only collects subtitle cues when it is writing subtitles. By @Chorispora in https://github.com/rany2/edge-tts/pull/556\n\n## ⚠️ Behaviour change\n* Code that passes blank text now gets `NoAudioReceived` instead of no audio and no error.\n* `Communicate` now raises `TypeError` for zero, negative or boolean timeouts, and raises an error for a non-finite `retry_delay` or an invalid `boundary`.\n* Text piped to `edge-tts` must be UTF-8.\n\n## Typing\n", "release_date": "2026-12-26T08:35:31Z", "release_url": "https://github.com/rany2/edge-tts/releases/tag/7.4.3", "release_prerelease": false, "group": "model", "category": "audio", "history": [["2026-12-24T13:11:48Z", 12923], ["2026-12-24T16:02:08Z", 12925], ["2026-12-25T00:06:41Z", 12928], ["2026-12-25T19:27:59Z", 12949], ["2026-12-26T03:21:22Z", 12954], ["2026-12-26T20:48:32Z", 12974], ["2026-12-27T13:23:43Z", 12988]], "last_pushed": "2026-12-27T11:19:37Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 12923}, {"at": "2026-12-24T16:02:08Z", "stars": 12925}, {"at": "2026-12-25T00:06:41Z", "stars": 12928}, {"at": "2026-12-25T19:27:59Z", "stars": 12949}, {"at": "2026-12-26T03:21:22Z", "stars": 12954}, {"at": "2026-12-26T20:48:32Z", "stars": 12974}, {"at": "2026-12-27T13:23:43Z", "stars": 12988}], "langs": []};</script>
 
 </main>
 <footer>
