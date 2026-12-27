@@ -73,14 +73,47 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.6.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/allenai/OLMo/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar OLMo no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://allenai.org/olmo" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de OLMo pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute OLMo no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/allenai/OLMo.git
 cd OLMo</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/allenai/OLMo/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.6.0</span><span class="muted">Publicado em 19/12/2024</span></div><a class="btn tiny" href="https://github.com/allenai/OLMo/releases/tag/v0.6.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## What's new
+
+### Added 🎉
+
+- A bunch of annealing configs
+- `constant_with_warmup` learning rate schedule
+- `one_in_eight` configuration for activation checkpointing
+- New tokenizer in the source instead of from huggingface
+- Improved support for GCS
+- `torch.compile()` now only compiles each block, not the whole model.
+- Support for `torch.compile()` with `dynamic=True`
+- Resetting the `torch.compile()` after every evaluation, because evaluation messes with the compiled versions
+- Added more in-loop evaluation tasks to pick from, mostly for scaling law.
+
+## Commits
+
+b41634f4 One more hint for what's going on.
+d74e8351 A little more help for getting started
+24ce0cae Merge pull request #756 from allenai/MoreCheckpoints2
+69d1e4ef Note about and link to Huggingface
+3c6d5150 Merge pull request #754 from allenai/MoreCheckpoints
+645587e9 Merge branch 'main' of https://github.com/allenai/LLM
+a3466749 Fix link
+4f0d7d1d We use safetensors now.
+a6e6e2b6 Remove links that don't work
+e6f6b455 Remove obsolete docs
+0d141580 Merge pull request #745 from allenai/improve-documentation
+1048c16c Merge pull request #750 from allenai/dave/annealing_peteish_v2
+767047c3 Merge pull request #749 from allenai/mattj/legalwhammy2-augusta
+9c677c90 Merge pull request #748 from allenai/oeeval-ladder-testtrain
+7e81a6c1 Merge pull request #739 from allenai/peteish13-augusta
+31c385f3 Merge pull request #742 from allenai/GoogleStorage
+afd728f2 Merge pull request #738 from allenai/annealing_peteish_v2_neweval
+837a4ff8 Merge pull request #687 from allenai/kylel/config-diff</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/allenai/OLMo/releases/download/v0.6.0/ai2_olmo-0.6.0-py3-none-any.whl" download rel="noopener">⬇ ai2_olmo-0.6.0-py3-none-any.whl</a><span class="muted">138,2 MB</span></li><li class="asset-item"><a href="https://github.com/allenai/OLMo/releases/download/v0.6.0/ai2_olmo-0.6.0.tar.gz" download rel="noopener">⬇ ai2_olmo-0.6.0.tar.gz</a><span class="muted">137,8 MB</span></li></ul></div>
   </section>
 
   
@@ -90,7 +123,7 @@ cd OLMo</code></pre></div></div>
     
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "allenai/OLMo", "name": "OLMo", "owner": "allenai", "description": "Modeling, training, eval, and inference code for OLMo", "html_url": "https://github.com/allenai/OLMo", "homepage": "https://allenai.org/olmo", "owner_avatar": "https://avatars.githubusercontent.com/u/5667695?v=4", "language": "Python", "license": "Apache-2.0", "topics": [], "stars": 6799, "forks": 829, "open_issues": 92, "created_at": "2023-02-20T22:29:43Z", "pushed_at": "2025-11-24T19:13:15Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-24T13:11:48Z", 6789], ["2026-12-24T15:18:44Z", 6790], ["2026-12-24T19:47:49Z", 6791], ["2026-12-25T05:51:55Z", 6793], ["2026-12-25T19:27:59Z", 6795], ["2026-12-26T20:48:32Z", 6797], ["2026-12-27T00:37:35Z", 6799], ["2026-12-27T13:23:43Z", 6800], ["2026-12-27T18:51:13Z", 6799]], "last_pushed": "2025-11-24T19:13:15Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 6789}, {"at": "2026-12-24T15:18:44Z", "stars": 6790}, {"at": "2026-12-24T19:47:49Z", "stars": 6791}, {"at": "2026-12-25T05:51:55Z", "stars": 6793}, {"at": "2026-12-25T19:27:59Z", "stars": 6795}, {"at": "2026-12-26T20:48:32Z", "stars": 6797}, {"at": "2026-12-27T00:37:35Z", "stars": 6799}, {"at": "2026-12-27T13:23:43Z", "stars": 6800}, {"at": "2026-12-27T18:51:13Z", "stars": 6799}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "allenai/OLMo", "name": "OLMo", "owner": "allenai", "description": "Modeling, training, eval, and inference code for OLMo", "html_url": "https://github.com/allenai/OLMo", "homepage": "https://allenai.org/olmo", "owner_avatar": "https://avatars.githubusercontent.com/u/5667695?v=4", "language": "Python", "license": "Apache-2.0", "topics": [], "stars": 6799, "forks": 829, "open_issues": 92, "created_at": "2023-02-20T22:29:43Z", "pushed_at": "2025-11-24T19:13:15Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T21:53:01Z", "release_tag": "v0.6.0", "release_name": "v0.6.0", "release_body": "## What's new\n\n### Added 🎉\n\n- A bunch of annealing configs\n- `constant_with_warmup` learning rate schedule\n- `one_in_eight` configuration for activation checkpointing\n- New tokenizer in the source instead of from huggingface\n- Improved support for GCS\n- `torch.compile()` now only compiles each block, not the whole model.\n- Support for `torch.compile()` with `dynamic=True`\n- Resetting the `torch.compile()` after every evaluation, because evaluation messes with the compiled versions\n- Added more in-loop evaluation tasks to pick from, mostly for scaling law.\n\n## Commits\n\nb41634f4 One more hint for what's going on.\nd74e8351 A little more help for getting started\n24ce0cae Merge pull request #756 from allenai/MoreCheckpoints2\n69d1e4ef Note about and link to Huggingface\n3c6d5150 Merge pull request #754 from allenai/MoreCheckpoints\n645587e9 Merge branch 'main' of https://github.com/allenai/LLM\na3466749 Fix link\n4f0d7d1d We use safetensors now.\na6e6e2b6 Remove links that don't work\ne6f6b455 Remove obsolete docs\n0d141580 Merge pull request #745 from allenai/improve-documentation\n1048c16c Merge pull request #750 from allenai/dave/annealing_peteish_v2\n767047c3 Merge pull request #749 from allenai/mattj/legalwhammy2-augusta\n9c677c90 Merge pull request #748 from allenai/oeeval-ladder-testtrain\n7e81a6c1 Merge pull request #739 from allenai/peteish13-augusta\n31c385f3 Merge pull request #742 from allenai/GoogleStorage\nafd728f2 Merge pull request #738 from allenai/annealing_peteish_v2_neweval\n837a4ff8 Merge pull request #687 from allenai/kylel/config-diff", "release_date": "2024-12-19T17:03:31Z", "release_url": "https://github.com/allenai/OLMo/releases/tag/v0.6.0", "release_prerelease": false, "release_assets": [{"name": "ai2_olmo-0.6.0-py3-none-any.whl", "size": 144888987, "url": "https://github.com/allenai/OLMo/releases/download/v0.6.0/ai2_olmo-0.6.0-py3-none-any.whl"}, {"name": "ai2_olmo-0.6.0.tar.gz", "size": 144494416, "url": "https://github.com/allenai/OLMo/releases/download/v0.6.0/ai2_olmo-0.6.0.tar.gz"}], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-24T13:11:48Z", 6789], ["2026-12-24T15:18:44Z", 6790], ["2026-12-24T19:47:49Z", 6791], ["2026-12-25T05:51:55Z", 6793], ["2026-12-25T19:27:59Z", 6795], ["2026-12-26T20:48:32Z", 6797], ["2026-12-27T00:37:35Z", 6799], ["2026-12-27T13:23:43Z", 6800], ["2026-12-27T18:51:13Z", 6799]], "last_pushed": "2025-11-24T19:13:15Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 6789}, {"at": "2026-12-24T15:18:44Z", "stars": 6790}, {"at": "2026-12-24T19:47:49Z", "stars": 6791}, {"at": "2026-12-25T05:51:55Z", "stars": 6793}, {"at": "2026-12-25T19:27:59Z", "stars": 6795}, {"at": "2026-12-26T20:48:32Z", "stars": 6797}, {"at": "2026-12-27T00:37:35Z", "stars": 6799}, {"at": "2026-12-27T13:23:43Z", "stars": 6800}, {"at": "2026-12-27T18:51:13Z", "stars": 6799}], "langs": []};</script>
 
 </main>
 <footer>

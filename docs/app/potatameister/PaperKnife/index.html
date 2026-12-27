@@ -40,11 +40,11 @@
       </div>
     </div>
     <div class="detail-actions" id="detail-actions">
-      
+      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/potatameister/PaperKnife/releases/download/v1.1.0/paperknife-v1.1.0.apk" download rel="noopener" title="Baixar o APK de PaperKnife (v1.1.0 · 24,6 MB)">⬇ Baixar APK (v1.1.0 · 24,6 MB)</a>
       <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="potatameister/PaperKnife" aria-pressed="false">☆ Favoritar</button>
       <button type="button" class="btn" id="btn-share">Compartilhar</button>
       <a class="btn" href="https://potatameister.github.io/PaperKnife/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/potatameister/PaperKnife" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+      <a class="btn" id="detail-gh-btn" href="https://github.com/potatameister/PaperKnife" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
     </div>
   </div>
 
@@ -73,22 +73,57 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.1.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
-    <div class="android-guide" id="android-guide"><h3>Como instalar PaperKnife no Android (sem APK pronto nas releases)</h3><p>Este projeto tem relação com Android, mas ainda não traz um arquivo .apk anexado diretamente nas releases recentes do GitHub (pode estar em loja como F-Droid/Google Play ou disponível apenas em código-fonte).</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://potatameister.github.io/PaperKnife/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Se houver botão da F-Droid ou Google Play abaixo, baixe diretamente pela loja oficial.</li><li>Instale o app Obtainium no Android (open source) e adicione o link deste repositório (https://github.com/potatameister/PaperKnife) para baixar e atualizar automaticamente quando um APK for publicado.</li><li>Abra a aba Releases (ou Actions) no GitHub para conferir se existe um pacote .apk, .aab ou .zip de teste.</li><li>Para gerar o APK manualmente, clone o projeto no PC e compile com Android Studio ou Gradle (./gradlew assembleRelease).</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/potatameister/PaperKnife/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="apk-download-box" class="apk-download-box"><div><strong>Baixar PaperKnife para Android (.apk)</strong><div class="muted">paperknife-v1.1.0.apk · v1.1.0 · 24,6 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/potatameister/PaperKnife/releases/download/v1.1.0/paperknife-v1.1.0.apk" download rel="noopener" title="Baixar o APK de PaperKnife (v1.1.0 · 24,6 MB)">⬇ Baixar APK de PaperKnife</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de PaperKnife no Android</summary><ol><li>Toque em Baixar APK de PaperKnife acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de PaperKnife ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.1.0</span><span class="muted">Publicado em 01/10/2026</span></div><a class="btn tiny" href="https://github.com/potatameister/PaperKnife/releases/tag/v1.1.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## PaperKnife v1.1.0 (10100)
+
+### Compress rebuilt — #16
+Medium and High tiers did little on real files. They now shrink embedded photos in place, leaving text sharp and selectable, with a full rebuild only as fallback. Smallest is untouched, and a file that can't shrink ships unchanged instead of growing.
+
+### Unlock rebuilt — #30, #60
+Unlock now performs real decryption: native engine on Android, qpdf on web, verified before reporting success. Every tool decrypts locked files in memory through one shared path; outputs of locked inputs are disclosed as unlocked. Repair refuses locked files and points at Unlock instead. Wrong passwords name the file.
+
+### Viewer zoom — #9 (zoom half; hyperlinks intentionally not built)
+100–300%: header buttons, smooth continuous pinch, double-tap 100%↔200%, gapless edge-to-edge pages, live page numbers, progressive rendering so heavy files stay smooth.
+
+### New options
+- PDF→Image quality picker (Draft 72 / Standard 150 / Print 300 DPI) and separate-files export alongside single ZIP — #22, #23
+- Signature auto-crop, on-device reuse library, multi-place stamping with exact preview↔output mapping — #42 (plus page selection — #54, supersedes #26)
+- Rename results after processing — #31
+- Tap-to-open PDFs from any file manager — #21, #25
+- Back-button order with preview/layers handling and app exit — #38, #40
+- Tesseract OCR engine fixed and vendored (v7) for web + full APK
+
+### Reliability + polish
+- History taps open/download/share/delete with saved result bytes — #6 (also resolves #37, #52); silent failures replaced with named errors; all 17 tools reduced to a single action
+- Merge/split hardening: worker names the failing file and reason; empty/zero-page pre-checks; quirky-but-readable files parse instead of throwing — #10, #12 family
+- Compress locked-file UX: badges, per-file unlock spinners, named errors
+- Watermark shows true output pixels in preview; signature placement verified exact
+- Unified Tools/Activity/Settings headers + search; Settings revamp; Support, Hall of Fame, and Source Code surfaces; About rewritten with open-source credits
+- Possibly also fixes #51, #27, #43, #44 — please retest and report
+
+### Contributors
+- @AndrewVoisovych — narrow-screen panel fix (#56, PR #58)
+- @Captain-Vikram — gallery picker for Image→PDF (#53, PR #53)
+
+### Technical notes (for packagers)
+R8 minify + shrink enabled (dex differs by design — re-proof expected). No new permissions, no new binaries, no recipe changes beyond two lite-build env lines. Privacy: zero servers, on-device only, no ads.
+
+### Full vs lite
+Two files are attached. **paperknife-v1.1.0.apk** is the full app with offline text recognition. **paperknife-lite-v1.1.0.apk** is the same app without it, for a smaller download (this is also the version on IzzyOnDroid).</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/potatameister/PaperKnife/releases/download/v1.1.0/paperknife-lite-v1.1.0.apk" download rel="noopener">⬇ paperknife-lite-v1.1.0.apk</a><span class="muted">11,2 MB</span></li><li class="asset-item"><a href="https://github.com/potatameister/PaperKnife/releases/download/v1.1.0/paperknife-v1.1.0.apk" download rel="noopener">⬇ paperknife-v1.1.0.apk</a><span class="muted">24,6 MB</span></li></ul></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 1.588 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">6 leituras · 1.588 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "potatameister/PaperKnife", "name": "PaperKnife", "owner": "potatameister", "description": "Privacy-first PDF utility (Zero-Server Architecture). Merge, split, compress, and edit PDFs 100% locally on your device. No uploads, no servers, no tracking.", "html_url": "https://github.com/potatameister/PaperKnife", "homepage": "https://potatameister.github.io/PaperKnife/", "stars": 1588, "forks": 116, "language": "TypeScript", "topics": ["android", "capacitor", "f-droid", "offline-first", "open-source", "pdf", "pdf-manipulation", "pdf-tools", "privacy", "react", "security", "typescript", "zero-server"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/180633607?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:19Z", "last_synced": "2026-12-27T19:55:22Z", "last_pushed": "2026-11-22T12:47:33Z", "created_at": "2026-01-26T08:49:20Z", "updated_at": "2026-12-27T17:41:33Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "snapshots": [{"stars": 1588, "forks": 116, "issues": 46, "at": "2026-12-27T19:52:50Z"}, {"stars": 1588, "forks": 116, "issues": 46, "at": "2026-12-27T19:53:58Z"}, {"stars": 1588, "forks": 116, "issues": 46, "at": "2026-12-27T19:54:56Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "potatameister/PaperKnife", "name": "PaperKnife", "owner": "potatameister", "description": "Privacy-first PDF utility (Zero-Server Architecture). Merge, split, compress, and edit PDFs 100% locally on your device. No uploads, no servers, no tracking.", "html_url": "https://github.com/potatameister/PaperKnife", "homepage": "https://potatameister.github.io/PaperKnife/", "stars": 1588, "forks": 116, "language": "TypeScript", "topics": ["android", "capacitor", "f-droid", "offline-first", "open-source", "pdf", "pdf-manipulation", "pdf-tools", "privacy", "react", "security", "typescript", "zero-server"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/180633607?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:19Z", "last_synced": "2026-12-27T21:51:31Z", "last_pushed": "2026-11-22T12:47:33Z", "created_at": "2026-01-26T08:49:20Z", "updated_at": "2026-12-27T17:41:33Z", "apk_url": "https://github.com/potatameister/PaperKnife/releases/download/v1.1.0/paperknife-v1.1.0.apk", "apk_name": "paperknife-v1.1.0.apk", "apk_size": 25770042, "apk_version": "v1.1.0", "apk_checked_at": "2026-12-27T21:50:43Z", "release_tag": "v1.1.0", "release_name": "v1.1.0", "release_body": "## PaperKnife v1.1.0 (10100)\n\n### Compress rebuilt — #16\nMedium and High tiers did little on real files. They now shrink embedded photos in place, leaving text sharp and selectable, with a full rebuild only as fallback. Smallest is untouched, and a file that can't shrink ships unchanged instead of growing.\n\n### Unlock rebuilt — #30, #60\nUnlock now performs real decryption: native engine on Android, qpdf on web, verified before reporting success. Every tool decrypts locked files in memory through one shared path; outputs of locked inputs are disclosed as unlocked. Repair refuses locked files and points at Unlock instead. Wrong passwords name the file.\n\n### Viewer zoom — #9 (zoom half; hyperlinks intentionally not built)\n100–300%: header buttons, smooth continuous pinch, double-tap 100%↔200%, gapless edge-to-edge pages, live page numbers, progressive rendering so heavy files stay smooth.\n\n### New options\n- PDF→Image quality picker (Draft 72 / Standard 150 / Print 300 DPI) and separate-files export alongside single ZIP — #22, #23\n- Signature auto-crop, on-device reuse library, multi-place stamping with exact preview↔output mapping — #42 (plus page selection — #54, supersedes #26)\n- Rename results after processing — #31\n- Tap-to-open PDFs from any file manager — #21, #25\n- Back-button order with preview/layers handling and app exit — #38, #40\n- Tesseract OCR engine fixed and vendored (v7) for web + full APK\n\n### Reliability + polish\n- History taps open/download/share/delete with saved result bytes — #6 (also resolves #37, #52); silent failures replaced with named errors; all 17 tools reduced to a single action\n- Merge/split hardening: worker names the failing file and reason; empty/zero-page pre-checks; quirky-but-readable files parse instead of throwing — #10, #12 family\n- Compress locked-file UX: badges, per-file unlock spinners, named errors\n- Watermark shows true output pixels in preview; signature placement verified exact\n- Unified Tools/Activity/Settings headers + search; Settings revamp; Support, Hall of Fame, and Source Code surfaces; About rewritten with open-source credits\n- Possibly also fixes #51, #27, #43, #44 — please retest and report\n\n### Contributors\n- @AndrewVoisovych — narrow-screen panel fix (#56, PR #58)\n- @Captain-Vikram — gallery picker for Image→PDF (#53, PR #53)\n\n### Technical notes (for packagers)\nR8 minify + shrink enabled (dex differs by design — re-proof expected). No new permissions, no new binaries, no recipe changes beyond two lite-build env lines. Privacy: zero servers, on-device only, no ads.\n\n### Full vs lite\nTwo files are attached. **paperknife-v1.1.0.apk** is the full app with offline text recognition. **paperknife-lite-v1.1.0.apk** is the same app without it, for a smaller download (this is also the version on IzzyOnDroid).", "release_date": "2026-10-01T16:59:28Z", "release_url": "https://github.com/potatameister/PaperKnife/releases/tag/v1.1.0", "release_prerelease": 0, "release_assets": [{"name": "paperknife-lite-v1.1.0.apk", "size": 11752909, "url": "https://github.com/potatameister/PaperKnife/releases/download/v1.1.0/paperknife-lite-v1.1.0.apk"}, {"name": "paperknife-v1.1.0.apk", "size": 25770042, "url": "https://github.com/potatameister/PaperKnife/releases/download/v1.1.0/paperknife-v1.1.0.apk"}], "android_stores": [], "snapshots": [{"stars": 1588, "forks": 116, "issues": 46, "at": "2026-12-27T19:52:50Z"}, {"stars": 1588, "forks": 116, "issues": 46, "at": "2026-12-27T19:53:58Z"}, {"stars": 1588, "forks": 116, "issues": 46, "at": "2026-12-27T19:54:56Z"}, {"stars": 1588, "forks": 116, "issues": 46, "at": "2026-12-27T21:49:23Z"}, {"stars": 1588, "forks": 116, "issues": 46, "at": "2026-12-27T21:50:16Z"}, {"stars": 1588, "forks": 116, "issues": 46, "at": "2026-12-27T21:51:07Z"}], "langs": []};</script>
 
 </main>
 <footer>

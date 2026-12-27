@@ -73,13 +73,47 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão 9.0.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/AbdBarho/stable-diffusion-webui-docker/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar stable-diffusion-webui-docker no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute stable-diffusion-webui-docker no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/AbdBarho/stable-diffusion-webui-docker.git
 cd stable-diffusion-webui-docker</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/AbdBarho/stable-diffusion-webui-docker/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">9.0.0</span><span class="muted">Publicado em 23/06/2024</span></div><a class="btn tiny" href="https://github.com/AbdBarho/stable-diffusion-webui-docker/releases/tag/9.0.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## Breaking Change: Invoke UI removed
+
+If you want to continue using Invoke, please refer to their excellent docs
+https://invoke-ai.github.io/InvokeAI/installation/040_INSTALL_DOCKER/
+
+Invoke was one of the first and honestly the most user-friendly UIs that popped up around the SD 1 and 1.5, unlike many others, who relied on gradio and streamlit, invoke had actual web-development inside of it with all the bells and whistles of a real webapp, and still strikes to this day how stunning it looks.
+
+When I started this project many years ago, docker was, and perhaps still is, alien to most people (_JUST GIVE ME THE DAMN .EXE_), and so I chose to maintain docker versions of the UI for the sake of simple usage. But now, the invoke team already maintains a docker setup for their UI, making the version in this repo irrelevant.
+And to be honest, I could not keep up with everything.
+
+Juggling 3 different UIs with their own setup / configuration / folder structure and requirements, while still trying to share data between them, was a good idea at first, but became daunting and not possible anymore.
+
+To increase maintainability, and to keep me motivated to work on this, I will try to simplify how everything works here for my own sake. Starting by removing Invoke, and more changes to come.
+
+
+
+
+
+## What's Changed
+* Update package index  by @AbdBarho in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/650
+* Pin xformers (for now) by @AbdBarho in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/651
+* Update Auto v1.9.3 by @SachiaLanlus in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/673
+* Updated docker-compose to remove obsolete version syntax by @derek-palmer in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/692
+* Add missing assets to auto1111 by @KagurazakaNyaa in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/684
+* Update Comfy by @AbdBarho in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/693
+* Bump pytorch containers by @AbdBarho in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/697
+* Update Auto to 1.9.4 by @mohamednabiel717 in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/700
+* Remove invoke by @AbdBarho in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/705
+
+## New Contributors
+* @SachiaLanlus made their first contribution in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/673
+* @derek-palmer made their first contribution in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/692
+* @mohamednabiel717 made their first contribution in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/700
+
+**Full Changelog**: https://github.com/AbdBarho/stable-diffusion-webui-docker/compare/8.2.0...9.0.0</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -90,7 +124,7 @@ cd stable-diffusion-webui-docker</code></pre></div></div>
     
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "AbdBarho/stable-diffusion-webui-docker", "name": "stable-diffusion-webui-docker", "owner": "AbdBarho", "description": "Easy Docker setup for Stable Diffusion with user-friendly UI", "html_url": "https://github.com/AbdBarho/stable-diffusion-webui-docker", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/24505302?v=4", "language": "Shell", "license": null, "topics": ["docker", "docker-compse", "gradio", "pytorch", "stable-diffusion"], "stars": 7284, "forks": 1228, "open_issues": 65, "created_at": "2022-08-27T11:05:15Z", "pushed_at": "2024-08-18T11:05:13Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "imagem", "history": [["2026-12-24T13:11:48Z", 7283], ["2026-12-27T18:51:13Z", 7284]], "last_pushed": "2024-08-18T11:05:13Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 7283}, {"at": "2026-12-27T18:51:13Z", "stars": 7284}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "AbdBarho/stable-diffusion-webui-docker", "name": "stable-diffusion-webui-docker", "owner": "AbdBarho", "description": "Easy Docker setup for Stable Diffusion with user-friendly UI", "html_url": "https://github.com/AbdBarho/stable-diffusion-webui-docker", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/24505302?v=4", "language": "Shell", "license": null, "topics": ["docker", "docker-compse", "gradio", "pytorch", "stable-diffusion"], "stars": 7284, "forks": 1228, "open_issues": 65, "created_at": "2022-08-27T11:05:15Z", "pushed_at": "2024-08-18T11:05:13Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T21:52:58Z", "release_tag": "9.0.0", "release_name": "9.0.0", "release_body": "## Breaking Change: Invoke UI removed\r\n\r\nIf you want to continue using Invoke, please refer to their excellent docs\r\nhttps://invoke-ai.github.io/InvokeAI/installation/040_INSTALL_DOCKER/\r\n\r\nInvoke was one of the first and honestly the most user-friendly UIs that popped up around the SD 1 and 1.5, unlike many others, who relied on gradio and streamlit, invoke had actual web-development inside of it with all the bells and whistles of a real webapp, and still strikes to this day how stunning it looks.\r\n\r\nWhen I started this project many years ago, docker was, and perhaps still is, alien to most people (_JUST GIVE ME THE DAMN .EXE_), and so I chose to maintain docker versions of the UI for the sake of simple usage. But now, the invoke team already maintains a docker setup for their UI, making the version in this repo irrelevant.\r\nAnd to be honest, I could not keep up with everything.\r\n\r\nJuggling 3 different UIs with their own setup / configuration / folder structure and requirements, while still trying to share data between them, was a good idea at first, but became daunting and not possible anymore.\r\n\r\nTo increase maintainability, and to keep me motivated to work on this, I will try to simplify how everything works here for my own sake. Starting by removing Invoke, and more changes to come.\r\n\r\n\r\n\r\n\r\n\r\n## What's Changed\r\n* Update package index  by @AbdBarho in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/650\r\n* Pin xformers (for now) by @AbdBarho in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/651\r\n* Update Auto v1.9.3 by @SachiaLanlus in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/673\r\n* Updated docker-compose to remove obsolete version syntax by @derek-palmer in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/692\r\n* Add missing assets to auto1111 by @KagurazakaNyaa in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/684\r\n* Update Comfy by @AbdBarho in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/693\r\n* Bump pytorch containers by @AbdBarho in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/697\r\n* Update Auto to 1.9.4 by @mohamednabiel717 in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/700\r\n* Remove invoke by @AbdBarho in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/705\r\n\r\n## New Contributors\r\n* @SachiaLanlus made their first contribution in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/673\r\n* @derek-palmer made their first contribution in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/692\r\n* @mohamednabiel717 made their first contribution in https://github.com/AbdBarho/stable-diffusion-webui-docker/pull/700\r\n\r\n**Full Changelog**: https://github.com/AbdBarho/stable-diffusion-webui-docker/compare/8.2.0...9.0.0", "release_date": "2024-06-23T09:29:42Z", "release_url": "https://github.com/AbdBarho/stable-diffusion-webui-docker/releases/tag/9.0.0", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "imagem", "history": [["2026-12-24T13:11:48Z", 7283], ["2026-12-27T18:51:13Z", 7284]], "last_pushed": "2024-08-18T11:05:13Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 7283}, {"at": "2026-12-27T18:51:13Z", "stars": 7284}], "langs": []};</script>
 
 </main>
 <footer>

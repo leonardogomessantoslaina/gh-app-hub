@@ -40,11 +40,11 @@
       </div>
     </div>
     <div class="detail-actions" id="detail-actions">
-      
+      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/cosmictaserdev-creator/Convx/releases/download/v1.5.2/convx-v1.5.2.apk" download rel="noopener" title="Baixar o APK de Convx (v1.5.2 · 41,0 MB)">⬇ Baixar APK (v1.5.2 · 41,0 MB)</a>
       <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="cosmictaserdev-creator/Convx" aria-pressed="false">☆ Favoritar</button>
       <button type="button" class="btn" id="btn-share">Compartilhar</button>
       <a class="btn" href="https://cosmictaser.de5.net" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/cosmictaserdev-creator/Convx" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+      <a class="btn" id="detail-gh-btn" href="https://github.com/cosmictaserdev-creator/Convx" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
     </div>
   </div>
 
@@ -73,22 +73,55 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.5.2</span>
     </div>
-    <div id="apk-download-box" hidden></div>
-    <div class="android-guide" id="android-guide"><h3>Como instalar Convx no Android (sem APK pronto nas releases)</h3><p>Este projeto tem relação com Android, mas ainda não traz um arquivo .apk anexado diretamente nas releases recentes do GitHub (pode estar em loja como F-Droid/Google Play ou disponível apenas em código-fonte).</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://cosmictaser.de5.net" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Se houver botão da F-Droid ou Google Play abaixo, baixe diretamente pela loja oficial.</li><li>Instale o app Obtainium no Android (open source) e adicione o link deste repositório (https://github.com/cosmictaserdev-creator/Convx) para baixar e atualizar automaticamente quando um APK for publicado.</li><li>Abra a aba Releases (ou Actions) no GitHub para conferir se existe um pacote .apk, .aab ou .zip de teste.</li><li>Para gerar o APK manualmente, clone o projeto no PC e compile com Android Studio ou Gradle (./gradlew assembleRelease).</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/cosmictaserdev-creator/Convx/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="apk-download-box" class="apk-download-box"><div><strong>Baixar Convx para Android (.apk)</strong><div class="muted">convx-v1.5.2.apk · v1.5.2 · 41,0 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/cosmictaserdev-creator/Convx/releases/download/v1.5.2/convx-v1.5.2.apk" download rel="noopener" title="Baixar o APK de Convx (v1.5.2 · 41,0 MB)">⬇ Baixar APK de Convx</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de Convx no Android</summary><ol><li>Toque em Baixar APK de Convx acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de Convx ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.5.2</span><span class="muted">Publicado em 15/08/2026</span></div><a class="btn tiny" href="https://github.com/cosmictaserdev-creator/Convx/releases/tag/v1.5.2" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Convx v1.5.2</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## Convx 1.5.2
+
+Bug-fix release. 40+ fixes across login, playback, downloads, local-only mode, the player, and theming.
+
+### Login &amp; accounts
+- Fixed the HTTP 500 on login and every authenticated request — the session id was being sent in a form the API rejects.
+- Login validation now actually retries on failure instead of silently getting stuck.
+- Saved-account switcher no longer stays empty for existing sessions.
+- Channel switching no longer silently reverts to your primary channel.
+
+### Playback
+- Fixed a bug where songs would fail to play — a missing field in the stream response was discarding an otherwise-working stream instead of using a sane default.
+- One playback error could previously cancel unrelated in-flight operations app-wide; fixed.
+- Fixed a crash on some devices (Android 16 / One UI) where the player's foreground notification could be refused by the OS and kill the service.
+- Crossfade timing now stays correct when playback speed is changed.
+
+### Downloads
+- Fixed downloaded stream links expiring incorrectly, causing repeated failures.
+- Auto-download-on-like now works from every screen (song menu, queue, swipe-like), not just the player's like button.
+
+### Local-only mode
+- Excluding a folder now actually keeps it excluded on refresh.
+- Excluded-folders screen rebuilt: permission prompt, scan button, per-folder song counts, and a folder picker for folders MediaStore hasn't indexed yet.
+- Local library screen gained a fast-scroll bar and auto-refreshes when opened.
+
+### Player &amp; UI
+- Fixed the player's &quot;more&quot; button and queue button not responding reliably.
+- Custom player icon settings now apply everywhere they should.
+- Your chosen text color now applies consistently across Home, Library, Search, Settings, and the player — instead of some screens staying on the old accent color.
+- Fixed hero backgrounds (artist/playlist pages) sometimes rendering solid black instead of a color.
+- Artist name now wraps to two lines and displays with correct capitalization instead of being cut off or forced lowercase.
+
+### Internal
+- App versioning is now derived from a single source instead of two independently-edited numbers that could drift out of sync.</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/cosmictaserdev-creator/Convx/releases/download/v1.5.2/convx-v1.5.2.apk" download rel="noopener">⬇ convx-v1.5.2.apk</a><span class="muted">41,0 MB</span></li></ul></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 1.712 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">6 leituras · 1.712 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "cosmictaserdev-creator/Convx", "name": "Convx", "owner": "cosmictaserdev-creator", "description": "A free, open-source Android music player for YouTube Music with an iOS-style Liquid Glass interface, synced lyrics, Automix and Listen Together.", "html_url": "https://github.com/cosmictaserdev-creator/Convx", "homepage": "https://cosmictaser.de5.net", "stars": 1712, "forks": 112, "language": "Kotlin", "topics": ["android", "android-app", "automix", "exoplayer", "ios-design", "jetpack-compose", "kotlin", "liquid-glass", "lyrics", "media3", "music-player", "open-source", "streaming", "youtube-music"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/278399831?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:17Z", "last_synced": "2026-12-27T19:55:19Z", "last_pushed": "2026-12-26T02:04:03Z", "created_at": "2026-07-23T08:19:17Z", "updated_at": "2026-12-27T15:03:11Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "snapshots": [{"stars": 1712, "forks": 112, "issues": 104, "at": "2026-12-27T19:52:50Z"}, {"stars": 1712, "forks": 112, "issues": 104, "at": "2026-12-27T19:53:58Z"}, {"stars": 1712, "forks": 112, "issues": 104, "at": "2026-12-27T19:54:56Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "cosmictaserdev-creator/Convx", "name": "Convx", "owner": "cosmictaserdev-creator", "description": "A free, open-source Android music player for YouTube Music with an iOS-style Liquid Glass interface, synced lyrics, Automix and Listen Together.", "html_url": "https://github.com/cosmictaserdev-creator/Convx", "homepage": "https://cosmictaser.de5.net", "stars": 1712, "forks": 112, "language": "Kotlin", "topics": ["android", "android-app", "automix", "exoplayer", "ios-design", "jetpack-compose", "kotlin", "liquid-glass", "lyrics", "media3", "music-player", "open-source", "streaming", "youtube-music"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/278399831?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:17Z", "last_synced": "2026-12-27T21:51:29Z", "last_pushed": "2026-12-26T02:04:03Z", "created_at": "2026-07-23T08:19:17Z", "updated_at": "2026-12-27T15:03:11Z", "apk_url": "https://github.com/cosmictaserdev-creator/Convx/releases/download/v1.5.2/convx-v1.5.2.apk", "apk_name": "convx-v1.5.2.apk", "apk_size": 42941838, "apk_version": "v1.5.2", "apk_checked_at": "2026-12-27T21:50:11Z", "release_tag": "v1.5.2", "release_name": "Convx v1.5.2", "release_body": "## Convx 1.5.2\n\nBug-fix release. 40+ fixes across login, playback, downloads, local-only mode, the player, and theming.\n\n### Login & accounts\n- Fixed the HTTP 500 on login and every authenticated request — the session id was being sent in a form the API rejects.\n- Login validation now actually retries on failure instead of silently getting stuck.\n- Saved-account switcher no longer stays empty for existing sessions.\n- Channel switching no longer silently reverts to your primary channel.\n\n### Playback\n- Fixed a bug where songs would fail to play — a missing field in the stream response was discarding an otherwise-working stream instead of using a sane default.\n- One playback error could previously cancel unrelated in-flight operations app-wide; fixed.\n- Fixed a crash on some devices (Android 16 / One UI) where the player's foreground notification could be refused by the OS and kill the service.\n- Crossfade timing now stays correct when playback speed is changed.\n\n### Downloads\n- Fixed downloaded stream links expiring incorrectly, causing repeated failures.\n- Auto-download-on-like now works from every screen (song menu, queue, swipe-like), not just the player's like button.\n\n### Local-only mode\n- Excluding a folder now actually keeps it excluded on refresh.\n- Excluded-folders screen rebuilt: permission prompt, scan button, per-folder song counts, and a folder picker for folders MediaStore hasn't indexed yet.\n- Local library screen gained a fast-scroll bar and auto-refreshes when opened.\n\n### Player & UI\n- Fixed the player's \"more\" button and queue button not responding reliably.\n- Custom player icon settings now apply everywhere they should.\n- Your chosen text color now applies consistently across Home, Library, Search, Settings, and the player — instead of some screens staying on the old accent color.\n- Fixed hero backgrounds (artist/playlist pages) sometimes rendering solid black instead of a color.\n- Artist name now wraps to two lines and displays with correct capitalization instead of being cut off or forced lowercase.\n\n### Internal\n- App versioning is now derived from a single source instead of two independently-edited numbers that could drift out of sync.", "release_date": "2026-08-15T07:36:45Z", "release_url": "https://github.com/cosmictaserdev-creator/Convx/releases/tag/v1.5.2", "release_prerelease": 0, "release_assets": [{"name": "convx-v1.5.2.apk", "size": 42941838, "url": "https://github.com/cosmictaserdev-creator/Convx/releases/download/v1.5.2/convx-v1.5.2.apk"}], "android_stores": [], "snapshots": [{"stars": 1712, "forks": 112, "issues": 104, "at": "2026-12-27T19:52:50Z"}, {"stars": 1712, "forks": 112, "issues": 104, "at": "2026-12-27T19:53:58Z"}, {"stars": 1712, "forks": 112, "issues": 104, "at": "2026-12-27T19:54:56Z"}, {"stars": 1712, "forks": 112, "issues": 104, "at": "2026-12-27T21:49:23Z"}, {"stars": 1712, "forks": 112, "issues": 104, "at": "2026-12-27T21:50:16Z"}, {"stars": 1712, "forks": 112, "issues": 104, "at": "2026-12-27T21:51:07Z"}], "langs": []};</script>
 
 </main>
 <footer>

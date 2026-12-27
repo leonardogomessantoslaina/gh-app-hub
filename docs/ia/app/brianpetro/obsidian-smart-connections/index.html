@@ -73,14 +73,77 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão 4.7.2</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/brianpetro/obsidian-smart-connections/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar obsidian-smart-connections no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://smartconnections.app" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de obsidian-smart-connections pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute obsidian-smart-connections no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git nodejs
 git clone https://github.com/brianpetro/obsidian-smart-connections.git
 cd obsidian-smart-connections</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/brianpetro/obsidian-smart-connections/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">4.7.2</span><span class="muted">Publicado em 06/08/2026</span></div><a class="btn tiny" href="https://github.com/brianpetro/obsidian-smart-connections/releases/tag/4.7.2" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># Smart Connections Core v4.7
+
+&gt; [!NOTE] What's new in `v4.7.2`
+&gt; Updated: Smart Environment
+&gt; Updated: minimum Obsidian app version to 1.8.7
+&gt; Added: Connections list display configuration
+
+## Related notes show up sooner. Change the anchor in place.
+
+Smart Connections still starts from the note in front of you. v4.7 removes the detour when another source should take over: choose a recent note, focus on one block, or drop a vault file onto Connections and let the list update in place.
+
+The larger upgrade is underneath the list. Smart Environment v3 gets Connections ready sooner, adds more built-in local embedding models, and lets you switch models without restarting Obsidian or deleting the embeddings you may want to return to.
+
+![](https://smartconnections.app/assets/connections-target-menu-history-populated-core-crop-desktop-2026-07-30.png)
+
+&gt; Update all installed Smart Plugins together, then restart Obsidian. Smart Connections Core v4.7 requires Smart Environment v3.
+
+## A stronger semantic engine before the first result
+
+Connections depends on the embedding model that turns your notes into semantic signals. v3 makes that choice less permanent and more useful:
+
+- Start using Connections sooner after opening Obsidian.
+- Choose from a broader built-in catalog, including more lightweight and multilingual local models.
+- Change the active model without deleting another model's stored embeddings.
+- Use the improved Environment Stats and source inspector when a note appears stale, skipped, or unexpectedly absent from results.
+
+![](https://smartconnections.app/assets/environment-settings-model-and-embedding-controls-embedding-chat-models-focused-crop-publication-srgb-2982b4f688a4-2026-07-29.png)
+
+Learn more about the release of [Smart Environment v3](https://smartconnections.app/smart-environment/releases/3-0/?utm_source=smart-connections-release).
+
+## Change the target without changing your workspace
+
+The active note remains the calm default. When it is not the source you want, the target menu now gives you three direct alternatives:
+
+- Pick a recent Connections target.
+- Focus on a specific block inside the current note.
+- Drop another vault file onto the Connections view.
+
+The related-note list updates around that source without making you navigate away first.
+
+![](https://smartconnections.app/assets/connections-target-menu-blocks-populated-core-crop-desktop-2026-07-27.png)
+
+## Keep a useful result set moving
+
+The list menu now follows the same shared action system used across Smart Environment v3. Pause or refresh discovery, open a random connection, copy the list, or continue with the reviewed sources in Context or Graph without rebuilding the set by hand.
+
+Source menus elsewhere in the suite can also open Connections for the item you are already looking at. The workflow begins from the source, not from hunting down the right plugin command.
+
+![](https://smartconnections.app/assets/connections-list-menu-core-crop-desktop-2026-07-27.png)
+
+## Put Connections where it helps
+
+Footer Connections now uses a configurable display component instead of a single graph on/off switch. Choose the supported presentation that fits the note surface and screen size. Scores also follow the final displayed ranking score when another ranking step provides one, so the number beside a result better matches the order you see.
+
+![](https://smartconnections.app/assets/connections-settings-display-controls-display-components-focused-crop-publication-srgb-78a34afa1fca-2026-07-29.png)
+
+
+## Before / After
+
+| Before | With Smart Connections Core v4.7 |
+| --- | --- |
+| Connections could take longer to become ready after startup. | Smart Environment v3 reduces blocking and repeated startup work. |
+| Trying another embedding model felt like committing to a rebuild. | Switch models without deleting the previous model's stored embeddings. |
+| Retargeting often meant navigating to another note first. | Choose a recent note, a current-note block, or drop a file</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/brianpetro/obsidian-smart-connections/releases/download/4.7.2/main.js" download rel="noopener">⬇ main.js</a><span class="muted">1,5 MB</span></li><li class="asset-item"><a href="https://github.com/brianpetro/obsidian-smart-connections/releases/download/4.7.2/manifest.json" download rel="noopener">⬇ manifest.json</a><span class="muted">409 B</span></li><li class="asset-item"><a href="https://github.com/brianpetro/obsidian-smart-connections/releases/download/4.7.2/styles.css" download rel="noopener">⬇ styles.css</a><span class="muted">111 KB</span></li></ul></div>
   </section>
 
   
@@ -90,7 +153,7 @@ cd obsidian-smart-connections</code></pre></div></div>
     
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "brianpetro/obsidian-smart-connections", "name": "obsidian-smart-connections", "owner": "brianpetro", "description": "Find related notes and excerpts while writing. Your link building copilot displays relevant content in graph + list view. A local embedding model powers semantic search. Zero setup. No API key.", "html_url": "https://github.com/brianpetro/obsidian-smart-connections", "homepage": "https://smartconnections.app", "owner_avatar": "https://avatars.githubusercontent.com/u/1886014?v=4", "language": "JavaScript", "license": null, "topics": ["chatgpt", "claude", "embeddings", "gemini", "obsidian", "obsidian-md", "obsidian-plugin", "related-items"], "stars": 5633, "forks": 352, "open_issues": 500, "created_at": "2022-12-26T20:21:13Z", "pushed_at": "2026-12-27T19:07:53Z", "first_seen": "2026-12-24T13:14:30Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "embeddings", "history": [["2026-12-24T13:14:30Z", 5625], ["2026-12-25T19:27:59Z", 5627], ["2026-12-26T03:21:22Z", 5629], ["2026-12-26T20:48:32Z", 5633], ["2026-12-27T13:23:43Z", 5632], ["2026-12-27T19:55:47Z", 5633]], "last_pushed": "2026-12-27T19:07:53Z", "snapshots": [{"at": "2026-12-24T13:14:30Z", "stars": 5625}, {"at": "2026-12-25T19:27:59Z", "stars": 5627}, {"at": "2026-12-26T03:21:22Z", "stars": 5629}, {"at": "2026-12-26T20:48:32Z", "stars": 5633}, {"at": "2026-12-27T13:23:43Z", "stars": 5632}, {"at": "2026-12-27T19:55:47Z", "stars": 5633}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "brianpetro/obsidian-smart-connections", "name": "obsidian-smart-connections", "owner": "brianpetro", "description": "Find related notes and excerpts while writing. Your link building copilot displays relevant content in graph + list view. A local embedding model powers semantic search. Zero setup. No API key.", "html_url": "https://github.com/brianpetro/obsidian-smart-connections", "homepage": "https://smartconnections.app", "owner_avatar": "https://avatars.githubusercontent.com/u/1886014?v=4", "language": "JavaScript", "license": null, "topics": ["chatgpt", "claude", "embeddings", "gemini", "obsidian", "obsidian-md", "obsidian-plugin", "related-items"], "stars": 5633, "forks": 352, "open_issues": 500, "created_at": "2022-12-26T20:21:13Z", "pushed_at": "2026-12-27T19:07:53Z", "first_seen": "2026-12-24T13:14:30Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T21:53:08Z", "release_tag": "4.7.2", "release_name": "4.7.2", "release_body": "# Smart Connections Core v4.7\n\n> [!NOTE] What's new in `v4.7.2`\n> Updated: Smart Environment\n> Updated: minimum Obsidian app version to 1.8.7\n> Added: Connections list display configuration\n\n## Related notes show up sooner. Change the anchor in place.\n\nSmart Connections still starts from the note in front of you. v4.7 removes the detour when another source should take over: choose a recent note, focus on one block, or drop a vault file onto Connections and let the list update in place.\n\nThe larger upgrade is underneath the list. Smart Environment v3 gets Connections ready sooner, adds more built-in local embedding models, and lets you switch models without restarting Obsidian or deleting the embeddings you may want to return to.\n\n![](https://smartconnections.app/assets/connections-target-menu-history-populated-core-crop-desktop-2026-07-30.png)\n\n> Update all installed Smart Plugins together, then restart Obsidian. Smart Connections Core v4.7 requires Smart Environment v3.\n\n## A stronger semantic engine before the first result\n\nConnections depends on the embedding model that turns your notes into semantic signals. v3 makes that choice less permanent and more useful:\n\n- Start using Connections sooner after opening Obsidian.\n- Choose from a broader built-in catalog, including more lightweight and multilingual local models.\n- Change the active model without deleting another model's stored embeddings.\n- Use the improved Environment Stats and source inspector when a note appears stale, skipped, or unexpectedly absent from results.\n\n![](https://smartconnections.app/assets/environment-settings-model-and-embedding-controls-embedding-chat-models-focused-crop-publication-srgb-2982b4f688a4-2026-07-29.png)\n\nLearn more about the release of [Smart Environment v3](https://smartconnections.app/smart-environment/releases/3-0/?utm_source=smart-connections-release).\n\n## Change the target without changing your workspace\n\nThe active note remains the calm default. When it is not the source you want, the target menu now gives you three direct alternatives:\n\n- Pick a recent Connections target.\n- Focus on a specific block inside the current note.\n- Drop another vault file onto the Connections view.\n\nThe related-note list updates around that source without making you navigate away first.\n\n![](https://smartconnections.app/assets/connections-target-menu-blocks-populated-core-crop-desktop-2026-07-27.png)\n\n## Keep a useful result set moving\n\nThe list menu now follows the same shared action system used across Smart Environment v3. Pause or refresh discovery, open a random connection, copy the list, or continue with the reviewed sources in Context or Graph without rebuilding the set by hand.\n\nSource menus elsewhere in the suite can also open Connections for the item you are already looking at. The workflow begins from the source, not from hunting down the right plugin command.\n\n![](https://smartconnections.app/assets/connections-list-menu-core-crop-desktop-2026-07-27.png)\n\n## Put Connections where it helps\n\nFooter Connections now uses a configurable display component instead of a single graph on/off switch. Choose the supported presentation that fits the note surface and screen size. Scores also follow the final displayed ranking score when another ranking step provides one, so the number beside a result better matches the order you see.\n\n![](https://smartconnections.app/assets/connections-settings-display-controls-display-components-focused-crop-publication-srgb-78a34afa1fca-2026-07-29.png)\n\n\n## Before / After\n\n| Before | With Smart Connections Core v4.7 |\n| --- | --- |\n| Connections could take longer to become ready after startup. | Smart Environment v3 reduces blocking and repeated startup work. |\n| Trying another embedding model felt like committing to a rebuild. | Switch models without deleting the previous model's stored embeddings. |\n| Retargeting often meant navigating to another note first. | Choose a recent note, a current-note block, or drop a file ", "release_date": "2026-08-06T12:06:31Z", "release_url": "https://github.com/brianpetro/obsidian-smart-connections/releases/tag/4.7.2", "release_prerelease": false, "release_assets": [{"name": "main.js", "size": 1526647, "url": "https://github.com/brianpetro/obsidian-smart-connections/releases/download/4.7.2/main.js"}, {"name": "manifest.json", "size": 409, "url": "https://github.com/brianpetro/obsidian-smart-connections/releases/download/4.7.2/manifest.json"}, {"name": "styles.css", "size": 113322, "url": "https://github.com/brianpetro/obsidian-smart-connections/releases/download/4.7.2/styles.css"}], "android_stores": [], "group": "model", "category": "embeddings", "history": [["2026-12-24T13:14:30Z", 5625], ["2026-12-25T19:27:59Z", 5627], ["2026-12-26T03:21:22Z", 5629], ["2026-12-26T20:48:32Z", 5633], ["2026-12-27T13:23:43Z", 5632], ["2026-12-27T19:55:47Z", 5633]], "last_pushed": "2026-12-27T19:07:53Z", "snapshots": [{"at": "2026-12-24T13:14:30Z", "stars": 5625}, {"at": "2026-12-25T19:27:59Z", "stars": 5627}, {"at": "2026-12-26T03:21:22Z", "stars": 5629}, {"at": "2026-12-26T20:48:32Z", "stars": 5633}, {"at": "2026-12-27T13:23:43Z", "stars": 5632}, {"at": "2026-12-27T19:55:47Z", "stars": 5633}], "langs": []};</script>
 
 </main>
 <footer>

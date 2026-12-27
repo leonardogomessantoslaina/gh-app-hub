@@ -40,11 +40,11 @@
       </div>
     </div>
     <div class="detail-actions" id="detail-actions">
-      
+      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/bloomee_tunes_android_v3.2.0%2B210_universal.apk" download rel="noopener" title="Baixar o APK de BloomeeTunes (v3.2.0+210 · 59,3 MB)">⬇ Baixar APK (v3.2.0+210 · 59,3 MB)</a>
       <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="HemantKArya/BloomeeTunes" aria-pressed="false">☆ Favoritar</button>
       <button type="button" class="btn" id="btn-share">Compartilhar</button>
       <a class="btn" href="https://tunes.bloomeex.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/HemantKArya/BloomeeTunes" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+      <a class="btn" id="detail-gh-btn" href="https://github.com/HemantKArya/BloomeeTunes" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
     </div>
   </div>
 
@@ -73,22 +73,70 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v3.2.0+210</span>
     </div>
-    <div id="apk-download-box" hidden></div>
-    <div class="android-guide" id="android-guide"><h3>Como instalar BloomeeTunes no Android (sem APK pronto nas releases)</h3><p>Este projeto tem relação com Android, mas ainda não traz um arquivo .apk anexado diretamente nas releases recentes do GitHub (pode estar em loja como F-Droid/Google Play ou disponível apenas em código-fonte).</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://tunes.bloomeex.org" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Se houver botão da F-Droid ou Google Play abaixo, baixe diretamente pela loja oficial.</li><li>Instale o app Obtainium no Android (open source) e adicione o link deste repositório (https://github.com/HemantKArya/BloomeeTunes) para baixar e atualizar automaticamente quando um APK for publicado.</li><li>Abra a aba Releases (ou Actions) no GitHub para conferir se existe um pacote .apk, .aab ou .zip de teste.</li><li>Para gerar o APK manualmente, clone o projeto no PC e compile com Android Studio ou Gradle (./gradlew assembleRelease).</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/HemantKArya/BloomeeTunes/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="apk-download-box" class="apk-download-box"><div><strong>Baixar BloomeeTunes para Android (.apk)</strong><div class="muted">bloomee_tunes_android_v3.2.0+210_universal.apk · v3.2.0+210 · 59,3 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/bloomee_tunes_android_v3.2.0%2B210_universal.apk" download rel="noopener" title="Baixar o APK de BloomeeTunes (v3.2.0+210 · 59,3 MB)">⬇ Baixar APK de BloomeeTunes</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de BloomeeTunes no Android</summary><ol><li>Toque em Baixar APK de BloomeeTunes acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de BloomeeTunes ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v3.2.0+210</span><span class="muted">Publicado em 24/12/2026</span></div><a class="btn tiny" href="https://github.com/HemantKArya/BloomeeTunes/releases/tag/v3.2.0%2B210" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># 🌸 Desktop Stability &amp; Player Polish
+
+This release focuses on Windows shutdown reliability, smoother player transitions, equalizer visibility, French localization updates, and improved test stability following `v3.1.2+208`.
+
+## ✨ Highlights
+
+- Fixed Windows audio shutdown crash on app exit
+- Fixed desktop title bar / caption geometry shifting during player transitions
+- Reduced unnecessary repainting in the mini-player and player overlay
+- Added visible EQ band gain values in the Equalizer view
+- Switched to the published `audio_service_win` (`0.1.1`) package
+- Added French translations for Plugin Manager status strings
+
+## 🖥️ Desktop &amp; Windows Improvements
+
+- Fixed a Windows audio shutdown crash when exiting Bloomee or closing via the system tray.
+- Kept desktop window caption and title-bar geometry fixed throughout player open/close transitions.
+- Fixed the Windows package name and updated Windows versioning.
+- Replaced the bundled `audio_service_win` copy with the published `audio_service_win` `0.1.1` package.
+
+## 🎵 Player &amp; Audio Improvements
+
+- Reduced unnecessary widget repainting in the mini-player (`mini_player_widget`) and player overlay (`player_overlay_wrapper`) for smoother playback UI performance.
+- Displayed equalizer (EQ) gain values directly in the Equalizer view.
+- Updated the app feed.
+
+## 🌍 Localization
+
+- Translated Plugin Manager status strings into French (thanks to @fjjjuv in #494).
+
+## 🧪 Developer &amp; Testing Improvements
+
+- Added a Windows shutdown integration test (`integration_test/windows_shutdown.ps1`).
+- Isolated Isar database tests with dedicated test support helpers for more reliable automated test runs.
+- Bumped application version to `3.2.0`.
+
+## 📦 Installation
+
+Download the latest build for your platform from the assets below.
+
+**Linux users:** Release builds may require `libayatana-appindicator3-dev`.
+
+## What's Changed
+* l10n(fr): translate plugin manager status strings by @fjjjuv in https://github.com/HemantKArya/BloomeeTunes/pull/494
+
+## New Contributors
+* @fjjjuv made their first contribution in https://github.com/HemantKArya/BloomeeTunes/pull/494
+
+**Full Changelog**: https://github.com/HemantKArya/BloomeeTunes/compare/v3.1.2+208...v3.2.0+210</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/bloomee_tunes_android_v3.2.0%2B210_universal.apk" download rel="noopener">⬇ bloomee_tunes_android_v3.2.0+210_universal.apk</a><span class="muted">59,3 MB</span></li><li class="asset-item"><a href="https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/bloomee_tunes_android_v3.2.0%2B210_arm64-v8a.apk" download rel="noopener">⬇ bloomee_tunes_android_v3.2.0+210_arm64-v8a.apk</a><span class="muted">24,0 MB</span></li><li class="asset-item"><a href="https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/bloomee_tunes_android_v3.2.0%2B210_armeabi-v7a.apk" download rel="noopener">⬇ bloomee_tunes_android_v3.2.0+210_armeabi-v7a.apk</a><span class="muted">23,1 MB</span></li><li class="asset-item"><a href="https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/bloomee_tunes_android_v3.2.0%2B210_x86_64.apk" download rel="noopener">⬇ bloomee_tunes_android_v3.2.0+210_x86_64.apk</a><span class="muted">24,4 MB</span></li><li class="asset-item"><a href="https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/bloomee_tunes_linux_x64_v3.2.0%2B210.tar.gz" download rel="noopener">⬇ bloomee_tunes_linux_x64_v3.2.0+210.tar.gz</a><span class="muted">21,8 MB</span></li><li class="asset-item"><a href="https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/bloomee_tunes_windows_x64_v3.2.0%2B210.zip" download rel="noopener">⬇ bloomee_tunes_windows_x64_v3.2.0+210.zip</a><span class="muted">31,7 MB</span></li><li class="asset-item"><a href="https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/build-number.txt" download rel="noopener">⬇ build-number.txt</a><span class="muted">4 B</span></li></ul></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 2.377 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">6 leituras · 2.377 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "HemantKArya/BloomeeTunes", "name": "BloomeeTunes", "owner": "HemantKArya", "description": "🌸Bloomee is a cross-platform music app designed to bring you ad-free tunes from various sources. 🌼🎵", "html_url": "https://github.com/HemantKArya/BloomeeTunes", "homepage": "https://tunes.bloomeex.org", "stars": 2377, "forks": 243, "language": "Dart", "topics": ["android", "android-app", "audio-player", "bloc", "dart", "downloader", "entertainment", "flutter", "flutter-apps", "just-audio", "music", "music-client", "music-player", "offline-first", "plugin", "windows"], "license": "GPL-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/65885023?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:17Z", "last_synced": "2026-12-27T19:55:19Z", "last_pushed": "2026-12-25T04:59:16Z", "created_at": "2023-12-07T08:26:08Z", "updated_at": "2026-12-27T18:03:38Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "snapshots": [{"stars": 2377, "forks": 243, "issues": 214, "at": "2026-12-27T19:52:50Z"}, {"stars": 2377, "forks": 243, "issues": 214, "at": "2026-12-27T19:53:58Z"}, {"stars": 2377, "forks": 243, "issues": 214, "at": "2026-12-27T19:54:56Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "HemantKArya/BloomeeTunes", "name": "BloomeeTunes", "owner": "HemantKArya", "description": "🌸Bloomee is a cross-platform music app designed to bring you ad-free tunes from various sources. 🌼🎵", "html_url": "https://github.com/HemantKArya/BloomeeTunes", "homepage": "https://tunes.bloomeex.org", "stars": 2377, "forks": 243, "language": "Dart", "topics": ["android", "android-app", "audio-player", "bloc", "dart", "downloader", "entertainment", "flutter", "flutter-apps", "just-audio", "music", "music-client", "music-player", "offline-first", "plugin", "windows"], "license": "GPL-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/65885023?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:17Z", "last_synced": "2026-12-27T21:51:29Z", "last_pushed": "2026-12-25T04:59:16Z", "created_at": "2023-12-07T08:26:08Z", "updated_at": "2026-12-27T18:03:38Z", "apk_url": "https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/bloomee_tunes_android_v3.2.0%2B210_universal.apk", "apk_name": "bloomee_tunes_android_v3.2.0+210_universal.apk", "apk_size": 62128552, "apk_version": "v3.2.0+210", "apk_checked_at": "2026-12-27T21:50:04Z", "release_tag": "v3.2.0+210", "release_name": "v3.2.0+210", "release_body": "# 🌸 Desktop Stability & Player Polish\r\n\r\nThis release focuses on Windows shutdown reliability, smoother player transitions, equalizer visibility, French localization updates, and improved test stability following `v3.1.2+208`.\r\n\r\n## ✨ Highlights\r\n\r\n- Fixed Windows audio shutdown crash on app exit\r\n- Fixed desktop title bar / caption geometry shifting during player transitions\r\n- Reduced unnecessary repainting in the mini-player and player overlay\r\n- Added visible EQ band gain values in the Equalizer view\r\n- Switched to the published `audio_service_win` (`0.1.1`) package\r\n- Added French translations for Plugin Manager status strings\r\n\r\n## 🖥️ Desktop & Windows Improvements\r\n\r\n- Fixed a Windows audio shutdown crash when exiting Bloomee or closing via the system tray.\r\n- Kept desktop window caption and title-bar geometry fixed throughout player open/close transitions.\r\n- Fixed the Windows package name and updated Windows versioning.\r\n- Replaced the bundled `audio_service_win` copy with the published `audio_service_win` `0.1.1` package.\r\n\r\n## 🎵 Player & Audio Improvements\r\n\r\n- Reduced unnecessary widget repainting in the mini-player (`mini_player_widget`) and player overlay (`player_overlay_wrapper`) for smoother playback UI performance.\r\n- Displayed equalizer (EQ) gain values directly in the Equalizer view.\r\n- Updated the app feed.\r\n\r\n## 🌍 Localization\r\n\r\n- Translated Plugin Manager status strings into French (thanks to @fjjjuv in #494).\r\n\r\n## 🧪 Developer & Testing Improvements\r\n\r\n- Added a Windows shutdown integration test (`integration_test/windows_shutdown.ps1`).\r\n- Isolated Isar database tests with dedicated test support helpers for more reliable automated test runs.\r\n- Bumped application version to `3.2.0`.\r\n\r\n## 📦 Installation\r\n\r\nDownload the latest build for your platform from the assets below.\r\n\r\n**Linux users:** Release builds may require `libayatana-appindicator3-dev`.\r\n\r\n## What's Changed\r\n* l10n(fr): translate plugin manager status strings by @fjjjuv in https://github.com/HemantKArya/BloomeeTunes/pull/494\r\n\r\n## New Contributors\r\n* @fjjjuv made their first contribution in https://github.com/HemantKArya/BloomeeTunes/pull/494\r\n\r\n**Full Changelog**: https://github.com/HemantKArya/BloomeeTunes/compare/v3.1.2+208...v3.2.0+210", "release_date": "2026-12-24T21:05:12Z", "release_url": "https://github.com/HemantKArya/BloomeeTunes/releases/tag/v3.2.0%2B210", "release_prerelease": 0, "release_assets": [{"name": "bloomee_tunes_android_v3.2.0+210_universal.apk", "size": 62128552, "url": "https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/bloomee_tunes_android_v3.2.0%2B210_universal.apk"}, {"name": "bloomee_tunes_android_v3.2.0+210_arm64-v8a.apk", "size": 25143494, "url": "https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/bloomee_tunes_android_v3.2.0%2B210_arm64-v8a.apk"}, {"name": "bloomee_tunes_android_v3.2.0+210_armeabi-v7a.apk", "size": 24239162, "url": "https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/bloomee_tunes_android_v3.2.0%2B210_armeabi-v7a.apk"}, {"name": "bloomee_tunes_android_v3.2.0+210_x86_64.apk", "size": 25603188, "url": "https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/bloomee_tunes_android_v3.2.0%2B210_x86_64.apk"}, {"name": "bloomee_tunes_linux_x64_v3.2.0+210.tar.gz", "size": 22865325, "url": "https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/bloomee_tunes_linux_x64_v3.2.0%2B210.tar.gz"}, {"name": "bloomee_tunes_windows_x64_v3.2.0+210.zip", "size": 33207869, "url": "https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/bloomee_tunes_windows_x64_v3.2.0%2B210.zip"}, {"name": "build-number.txt", "size": 4, "url": "https://github.com/HemantKArya/BloomeeTunes/releases/download/v3.2.0%2B210/build-number.txt"}], "android_stores": [], "snapshots": [{"stars": 2377, "forks": 243, "issues": 214, "at": "2026-12-27T19:52:50Z"}, {"stars": 2377, "forks": 243, "issues": 214, "at": "2026-12-27T19:53:58Z"}, {"stars": 2377, "forks": 243, "issues": 214, "at": "2026-12-27T19:54:56Z"}, {"stars": 2377, "forks": 243, "issues": 214, "at": "2026-12-27T21:49:23Z"}, {"stars": 2377, "forks": 243, "issues": 214, "at": "2026-12-27T21:50:16Z"}, {"stars": 2377, "forks": 243, "issues": 214, "at": "2026-12-27T21:51:07Z"}], "langs": []};</script>
 
 </main>
 <footer>
