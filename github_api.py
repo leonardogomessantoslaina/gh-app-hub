@@ -83,7 +83,7 @@ class GitHub:
         except Exception:
             return []
 
-    def releases(self, full_name, per_page=5):
+    def releases(self, full_name, per_page=8):
         """Most recent releases (newest first). [] when the repo has none."""
         r = self._get(f"/repos/{full_name}/releases", {"per_page": per_page}, raw=True)
         if r.status_code == 404:
@@ -95,16 +95,16 @@ class GitHub:
     def apk_for_repo(self, full_name):
         """Best installable APK from the repo's recent releases, or None.
 
-        One core-quota request (up to 5 releases). Drafts are ignored;
+        One core-quota request (up to 8 releases). Drafts are ignored;
         a stable release with an APK wins over a newer prerelease, and a
         prerelease APK is only used when no stable release in the window
         ships one. Raises RateLimited like every other call.
         """
-        return find_apk(self.releases(full_name, per_page=5))
+        return find_apk(self.releases(full_name, per_page=8))
 
     def release_info_for_repo(self, full_name):
         """Latest release metadata and best installable APK in one request."""
-        return extract_release_info(self.releases(full_name, per_page=5))
+        return extract_release_info(self.releases(full_name, per_page=8))
 
 
 def normalize_repo(x):
@@ -224,3 +224,29 @@ def extract_release_info(releases):
     if apk:
         out.update(apk)
     return out
+
+
+_STORE_PATTERNS = (
+    ("fdroid", "F-Droid",
+     r"https://(?:www\.)?f-droid\.org/(?:[a-z_-]+/)?packages/[A-Za-z0-9._-]+/?"),
+    ("izzy", "IzzyOnDroid",
+     r"https://apt\.izzysoft\.de/fdroid/index/apk/[A-Za-z0-9._-]+/?"),
+    ("play", "Google Play",
+     r"https://play\.google\.com/store/apps/details\?id=[A-Za-z0-9._-]+"),
+)
+
+
+def extract_android_store_links(*texts):
+    """Find official Android store links (F-Droid, IzzyOnDroid, Google Play) in text."""
+    import re
+    blob = "\n".join(str(t) for t in texts if t)
+    if not blob:
+        return []
+    found = []
+    seen = set()
+    for key, label, pattern in _STORE_PATTERNS:
+        m = re.search(pattern, blob)
+        if m and key not in seen:
+            seen.add(key)
+            found.append({"key": key, "label": label, "url": m.group(0)})
+    return found

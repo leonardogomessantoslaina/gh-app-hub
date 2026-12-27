@@ -162,6 +162,69 @@ function pickApkAsset(assets) {
   return apks[0];
 }
 
+const STORE_PATTERNS = [
+  ["fdroid", "F-Droid", /https:\/\/(?:www\.)?f-droid\.org\/(?:[a-z_-]+\/)?packages\/[A-Za-z0-9._-]+\/?/i],
+  ["izzy", "IzzyOnDroid", /https:\/\/apt\.izzysoft\.de\/fdroid\/index\/apk\/[A-Za-z0-9._-]+\/?/i],
+  ["play", "Google Play", /https:\/\/play\.google\.com\/store\/apps\/details\?id=[A-Za-z0-9._-]+/i],
+];
+
+function findStoreLinks(...texts) {
+  const blob = texts.filter(Boolean).join("\n");
+  if (!blob) return [];
+  const found = [];
+  for (const [key, label, rx] of STORE_PATTERNS) {
+    const m = blob.match(rx);
+    if (m) found.push({ key, label, url: m[0] });
+  }
+  return found;
+}
+
+function appendStoreLinks(links) {
+  const box = $("#android-store-links");
+  if (!box || !links || !links.length) return;
+  const existing = new Set([...box.querySelectorAll("a")].map((a) => a.href));
+  let added = 0;
+  for (const s of links) {
+    if (!s.url || existing.has(s.url)) continue;
+    const a = document.createElement("a");
+    a.className = "btn primary apk-btn";
+    a.href = s.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = `⬇ Baixar no ${s.label} ↗`;
+    box.prepend(a);
+    existing.add(s.url);
+    added += 1;
+  }
+  if (added > 0) box.hidden = false;
+}
+
+function renderReleaseAssets(assets) {
+  const wrap = $("#release-assets");
+  if (!wrap || !assets || !assets.length) return;
+  wrap.replaceChildren();
+  const h3 = document.createElement("h3");
+  h3.textContent = "Arquivos disponíveis para download neste release";
+  const ul = document.createElement("ul");
+  ul.className = "asset-list";
+  for (const item of assets.slice(0, 10)) {
+    const li = document.createElement("li");
+    li.className = "asset-item";
+    const link = document.createElement("a");
+    link.href = item.url;
+    link.download = "";
+    link.rel = "noopener";
+    link.textContent = `⬇ ${item.name}`;
+    const sz = document.createElement("span");
+    sz.className = "muted";
+    sz.textContent = fmtSize(item.size) || "download";
+    li.append(link, sz);
+    ul.append(li);
+  }
+  wrap.append(h3, ul);
+  wrap.hidden = false;
+}
+
 function extractReleaseAndApk(releases) {
   const rels = (releases || []).filter((r) => !r.draft);
   const stable = rels.filter((r) => !r.prerelease);
@@ -185,6 +248,21 @@ function extractReleaseAndApk(releases) {
     if (apk) break;
   }
 
+  const rawAssets = (latest && Array.isArray(latest.assets)) ? latest.assets : [];
+  const assets = rawAssets
+    .filter((a) => a && a.name && a.browser_download_url)
+    .map((a) => ({ name: a.name, size: a.size || 0, url: a.browser_download_url }))
+    .sort((a, b) => {
+      const score = (n) => {
+        const l = n.toLowerCase();
+        if (l.endsWith(".apk")) return 0;
+        if (l.endsWith(".aab")) return 1;
+        if (l.endsWith(".appimage") || l.endsWith(".deb") || l.endsWith(".exe") || l.endsWith(".dmg")) return 2;
+        return 3;
+      };
+      return score(a.name) - score(b.name);
+    });
+
   return {
     release: latest ? {
       tag: latest.tag_name || "",
@@ -195,7 +273,32 @@ function extractReleaseAndApk(releases) {
       prerelease: Boolean(latest.prerelease),
     } : null,
     apk,
+    assets,
   };
+}
+
+function upgradeGuideForApk(app) {
+  const old = $("#android-guide");
+  if (!old || old.tagName === "DETAILS") return;
+  const name = app.name || app.full_name || "este programa";
+  const details = document.createElement("details");
+  details.id = "android-guide";
+  details.className = "install-help";
+  const sum = document.createElement("summary");
+  sum.textContent = `Como instalar o APK de ${name} no Android`;
+  const ol = document.createElement("ol");
+  for (const txt of [
+    `Toque em Baixar APK de ${name} acima e aguarde o download concluir.`,
+    "Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.",
+    "Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.",
+    `Pronto! O ícone de ${name} ficará disponível na tela inicial do seu Android.`,
+  ]) {
+    const li = document.createElement("li");
+    li.textContent = txt;
+    ol.append(li);
+  }
+  details.append(sum, ol);
+  old.replaceWith(details);
 }
 
 function renderApkDownloadBox(app, apk, releasesUrl) {
@@ -221,6 +324,7 @@ function renderApkDownloadBox(app, apk, releasesUrl) {
     cta.rel = "noopener";
     cta.textContent = `⬇ Baixar APK de ${app.name || "este programa"}`;
     box.append(info, cta);
+    upgradeGuideForApk(app);
 
     // também adiciona o botão no topo da página se ainda não existir
     const actions = $("#detail-actions");
@@ -240,7 +344,7 @@ function renderApkDownloadBox(app, apk, releasesUrl) {
   } else {
     box.className = "apk-unavailable";
     const msg = document.createElement("span");
-    msg.textContent = "Nenhum arquivo .apk Android encontrado nas releases deste projeto.";
+    msg.textContent = "Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.";
     const link = document.createElement("a");
     link.className = "btn tiny";
     link.href = releasesUrl;
@@ -336,22 +440,29 @@ async function hydrateDetail(app) {
   const ghUrl = (app.html_url || `https://github.com/${app.full_name}`).replace(/\/+$/, "");
   const releasesUrl = `${ghUrl}/releases`;
 
-  const needsRelease = !app.release_tag || (!app.apk_url && !app.apk_checked_at);
-  if (needsRelease && $("#release-section")) {
+  if ($("#release-section")) {
     try {
-      const res = await fetch(`https://api.github.com/repos/${app.full_name}/releases?per_page=5`, {
+      const res = await fetch(`https://api.github.com/repos/${app.full_name}/releases?per_page=8`, {
         headers: { Accept: "application/vnd.github+json" },
       });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) {
-          const { release, apk } = extractReleaseAndApk(data);
+          const { release, apk, assets } = extractReleaseAndApk(data);
           const effectiveApk = apk || (app.apk_url ? {
             apk_url: app.apk_url, apk_name: app.apk_name,
             apk_size: app.apk_size, apk_version: app.apk_version,
           } : null);
           renderApkDownloadBox(app, effectiveApk, releasesUrl);
-          renderReleaseContent(release, releasesUrl);
+          if (release || !app.release_tag) {
+            renderReleaseContent(release, releasesUrl);
+          }
+          if (assets && assets.length) {
+            renderReleaseAssets(assets);
+          }
+          if (release && release.body) {
+            appendStoreLinks(findStoreLinks(release.body));
+          }
         }
       } else {
         const st = $("#release-status");
@@ -375,6 +486,7 @@ async function hydrateDetail(app) {
         if (txt) {
           readmeCode.textContent = txt.length > 8000 ? txt.slice(0, 8000) + "\n\n… (veja o README completo no GitHub)" : txt;
           readmeBox.hidden = false;
+          appendStoreLinks(findStoreLinks(txt));
         }
       }
     } catch (e) { /* offline ou sem README */ }

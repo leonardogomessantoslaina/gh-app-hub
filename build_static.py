@@ -264,6 +264,217 @@ def build_index(out, stats, apps):
 
 
 # ---------------------------------------------------------------- detail
+_ANDROID_TOPICS = {
+    "android", "android-app", "f-droid", "fdroid", "foss-android",
+    "flutter", "flutter-app", "flutter-apps", "react-native",
+    "jetpack-compose", "apk", "capacitor", "ionic", "maui", "kotlin-android",
+}
+_WEB_TOPICS = {
+    "webapp", "web-app", "pwa", "self-hosted", "selfhosted", "dashboard",
+    "web", "website", "frontend", "nextjs", "react", "vue", "svelte",
+}
+_AI_TOPICS = {
+    "llm", "llms", "large-language-model", "stable-diffusion", "diffusion",
+    "text-to-image", "text-to-speech", "tts", "whisper", "yolo",
+    "vision-language-model", "reinforcement-learning", "transformers",
+    "pytorch", "vlm", "slm",
+}
+_TERMUX_PKGS = {
+    "Python": "git python",
+    "JavaScript": "git nodejs",
+    "TypeScript": "git nodejs",
+    "Go": "git golang",
+    "Rust": "git rust",
+    "C": "git clang make cmake",
+    "C++": "git clang make cmake",
+    "Ruby": "git ruby",
+    "PHP": "git php",
+    "Java": "git openjdk-17",
+    "Kotlin": "git openjdk-17",
+}
+
+
+def _clean_web_homepage(a):
+    """Return a non-GitHub http(s) homepage URL if present, else ''."""
+    u = safe_http_url(a.get("homepage"))
+    if not u:
+        return ""
+    low = u.lower()
+    if "github.com/" in low and "github.io" not in low:
+        return ""
+    return u
+
+
+def android_install_guide(a, *, is_ai=False, readme=""):
+    """Build a tailored Android download/install guide for any catalog or AI app."""
+    import github_api as gh_mod
+    name = (a.get("name") or a.get("full_name") or "este programa").strip()
+    html_url = safe_http_url(a.get("html_url")) or f"https://github.com/{a.get('full_name', '')}"
+    homepage = _clean_web_homepage(a)
+    lang = (a.get("language") or "").strip()
+    topics = {str(t).lower() for t in (a.get("topics") or [])}
+    desc_low = (a.get("description") or "").lower()
+    stores = gh_mod.extract_android_store_links(
+        a.get("homepage"), a.get("description"), a.get("release_body"), readme
+    )
+
+    if a.get("apk_url"):
+        return {
+            "kind": "apk",
+            "title": f"Como instalar o APK de {name} no Android",
+            "summary": "",
+            "stores": stores,
+            "homepage": homepage,
+            "steps": [
+                f"Toque em Baixar APK de {name} acima e aguarde o download concluir.",
+                "Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.",
+                "Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.",
+                f"Pronto! O ícone de {name} ficará disponível na tela inicial do seu Android.",
+            ],
+            "commands": "",
+        }
+
+    is_android_proj = (
+        lang in ("Kotlin", "Dart")
+        or bool(topics & _ANDROID_TOPICS)
+        or "android" in desc_low
+        or bool(stores)
+    )
+    is_web_proj = bool(homepage) or bool(topics & _WEB_TOPICS)
+    is_ai_proj = bool(is_ai) or bool(topics & _AI_TOPICS)
+
+    if is_android_proj:
+        return {
+            "kind": "android_source",
+            "title": f"Como instalar {name} no Android (sem APK pronto nas releases)",
+            "summary": (
+                "Este projeto tem relação com Android, mas ainda não traz um arquivo .apk "
+                "anexado diretamente nas releases recentes do GitHub (pode estar em loja "
+                "como F-Droid/Google Play ou disponível apenas em código-fonte)."
+            ),
+            "stores": stores,
+            "homepage": homepage,
+            "steps": [
+                "Se houver botão da F-Droid ou Google Play abaixo, baixe diretamente pela loja oficial.",
+                f"Instale o app Obtainium no Android (open source) e adicione o link deste repositório ({html_url}) para baixar e atualizar automaticamente quando um APK for publicado.",
+                "Abra a aba Releases (ou Actions) no GitHub para conferir se existe um pacote .apk, .aab ou .zip de teste.",
+                "Para gerar o APK manualmente, clone o projeto no PC e compile com Android Studio ou Gradle (./gradlew assembleRelease).",
+            ],
+            "commands": "",
+        }
+
+    if is_web_proj and not is_ai_proj:
+        if homepage:
+            steps = [
+                f"Toque em Abrir versão Web ↗ abaixo para abrir {name} no Chrome (ou Edge/Firefox) no Android.",
+                "Toque no menu (⋮) no canto superior direito do navegador.",
+                "Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.",
+                f"O atalho de {name} aparecerá na tela inicial e abrirá em tela cheia como um app.",
+            ]
+        else:
+            steps = [
+                f"Este projeto é uma aplicação web/self-hosted: siga o README para hospedar {name} em um PC, servidor ou Docker.",
+                "No Android, abra o endereço da sua instância no navegador Chrome.",
+                "Toque no menu (⋮) → Adicionar à tela inicial para usar como aplicativo no celular.",
+            ]
+        return {
+            "kind": "web",
+            "title": f"Como instalar {name} como app no Android (versão Web / PWA)",
+            "summary": (
+                "Este programa funciona pelo navegador e não precisa de um instalador .apk separado. "
+                "Você pode instalá-lo na tela inicial do Android como aplicativo web:"
+            ),
+            "stores": stores,
+            "homepage": homepage,
+            "steps": steps,
+            "commands": "",
+        }
+
+    if is_ai_proj:
+        pkg = _TERMUX_PKGS.get(lang, "git python")
+        cmd = f"pkg update && pkg install -y {pkg}\ngit clone {html_url}.git\ncd {name}"
+        steps = [
+            "Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.",
+            f"Para modelos pesados ou interface completa: execute {name} no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.",
+            "Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.",
+        ]
+        if homepage:
+            steps.insert(0, f"Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de {name} pelo navegador do Android.")
+        return {
+            "kind": "ai",
+            "title": f"Como usar {name} no Android (modelo/ferramenta de IA)",
+            "summary": (
+                "Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque "
+                "exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:"
+            ),
+            "stores": stores,
+            "homepage": homepage,
+            "steps": steps,
+            "commands": cmd,
+        }
+
+    pkg = _TERMUX_PKGS.get(lang, "git")
+    extra = "\nnpm install" if lang in ("JavaScript", "TypeScript") else (
+        "\ncargo build --release" if lang == "Rust" else ""
+    )
+    cmd = f"pkg update && pkg install -y {pkg}\ngit clone {html_url}.git\ncd {name}{extra}"
+    return {
+        "kind": "termux",
+        "title": f"Como rodar {name} no Android (via Termux)",
+        "summary": (
+            f"Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor"
+            f"{f' ({lang})' if lang else ''}, por isso não possui instalador .apk nativo. "
+            "Você pode executá-lo no Android pelo terminal Linux Termux:"
+        ),
+        "stores": stores,
+        "homepage": homepage,
+        "steps": [
+            "Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).",
+            f"Abra o Termux e execute os comandos abaixo para instalar as dependências{f' de {lang}' if lang else ''} e baixar o projeto.",
+            "Siga as instruções de uso no README acima para executar o programa.",
+        ],
+        "commands": cmd,
+    }
+
+
+def _android_guide_html(a, releases_url, *, is_ai=False, readme=""):
+    """Render the Android download / installation guide block inside the detail page."""
+    guide = android_install_guide(a, is_ai=is_ai, readme=readme)
+    stores_html = ""
+    store_btns = [
+        f'<a class="btn primary apk-btn" href="{esc(s["url"])}" target="_blank" rel="noopener">⬇ Baixar no {esc(s["label"])} ↗</a>'
+        for s in guide["stores"]
+    ]
+    if guide["kind"] != "apk" and guide["homepage"]:
+        store_btns.append(
+            f'<a class="btn primary" href="{esc(guide["homepage"])}" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a>'
+        )
+    if store_btns:
+        stores_html = f'<div class="store-links" id="android-store-links">{"".join(store_btns)}</div>'
+    else:
+        stores_html = '<div class="store-links" id="android-store-links" hidden></div>'
+
+    steps_li = "".join(f"<li>{esc(s)}</li>" for s in guide["steps"])
+    if guide["kind"] == "apk":
+        return (f'{stores_html}'
+                f'<details class="install-help" id="android-guide">'
+                f'<summary>{esc(guide["title"])}</summary>'
+                f'<ol>{steps_li}</ol>'
+                f'</details>')
+
+    cmd_html = ""
+    if guide["commands"]:
+        cmd_html = (f'<pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0">'
+                    f'<code>{esc(guide["commands"])}</code></pre>')
+    return (f'<div class="android-guide" id="android-guide">'
+            f'<h3>{esc(guide["title"])}</h3>'
+            f'<p>{esc(guide["summary"])}</p>'
+            f'{stores_html}'
+            f'<ol class="guide-steps">{steps_li}</ol>'
+            f'{cmd_html}'
+            f'</div>')
+
+
 def _apk_download_box(a, releases_url):
     """Highlighted download box for THIS app's APK inside its detail page."""
     if a.get("apk_url"):
@@ -277,7 +488,7 @@ def _apk_download_box(a, releases_url):
                 f'</div>')
     if a.get("release_tag") or a.get("apk_checked_at"):
         return (f'<div id="apk-download-box" class="apk-unavailable">'
-                f'<span>Nenhum arquivo .apk Android encontrado nas releases deste projeto.</span>'
+                f'<span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span>'
                 f'<a class="btn tiny" href="{esc(releases_url)}" target="_blank" rel="noopener">Ver releases no GitHub ↗</a>'
                 f'</div>')
     return '<div id="apk-download-box" hidden></div>'
@@ -408,11 +619,13 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
-      <h2 id="release-heading">Último release</h2>
+      <h2 id="release-heading">Último release e instalação no Android</h2>
       <span class="muted" id="release-meta">{rel_meta}</span>
     </div>
     {_apk_download_box(a, releases_url)}
+    {_android_guide_html(a, releases_url, is_ai=(page == "ai"))}
     {_release_content_html(a, releases_url)}
+    <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
   {langbar}
@@ -430,7 +643,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v6";
+const CACHE = "gh-hub-static-v7";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {

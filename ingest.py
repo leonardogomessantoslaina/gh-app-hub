@@ -44,6 +44,9 @@ CONFIG = {
         ("topic", "webapp"),
         ("topic", "chatbot"),
         ("topic", "automation"),
+        ("topic", "android-app"),
+        ("topic", "f-droid"),
+        ("topic", "foss-android"),
         ("query", "stars:>1000 pushed:>2026-01-01"),
     ],
 }
@@ -277,13 +280,19 @@ class Ingestor:
 def bootstrap():
     """First run: seed watches + a couple of queries to have content."""
     db.init()
-    if db.get_setting("bootstrapped"):
+    if not db.get_setting("bootstrapped"):
+        for kind, value in CONFIG["default_watches"]:
+            db.add_watch(kind, value)
+        # a couple of generic "app" queries so the catalog has substance even offline
+        db.add_watch("query", "stars:>2000 language:python pushed:>2025-01-01")
+        db.set_setting("bootstrapped", True)
+        db.set_setting("android_watches_v1", True)
         return
-    for kind, value in CONFIG["default_watches"]:
-        db.add_watch(kind, value)
-    # a couple of generic "app" queries so the catalog has substance even offline
-    db.add_watch("query", "stars:>2000 language:python pushed:>2025-01-01")
-    db.set_setting("bootstrapped", True)
+    if not db.get_setting("android_watches_v1"):
+        for kind, value in (("topic", "android-app"), ("topic", "f-droid"),
+                            ("topic", "foss-android")):
+            db.add_watch(kind, value)
+        db.set_setting("android_watches_v1", True)
 
 
 if __name__ == "__main__":

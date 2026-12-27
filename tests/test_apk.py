@@ -292,5 +292,51 @@ class PublishRebuild(unittest.TestCase):
             self.assertIn("⬇ Baixar APK de com-apk", detail)
 
 
+class AndroidInstallGuide(unittest.TestCase):
+    def test_extract_store_links(self):
+        links = gh.extract_android_store_links(
+            "Baixe em https://f-droid.org/packages/org.example.app/ ou "
+            "https://play.google.com/store/apps/details?id=org.example.app"
+        )
+        keys = [x["key"] for x in links]
+        self.assertEqual(keys, ["fdroid", "play"])
+
+    def test_guide_for_apk_shows_collapsible_apk_steps(self):
+        g = bs.android_install_guide(Rendering.APP)
+        self.assertEqual(g["kind"], "apk")
+        self.assertIn("Como instalar o APK de com-apk", g["title"])
+
+    def test_guide_for_web_app_suggests_pwa(self):
+        app = {"full_name": "d/web", "name": "web", "html_url": "https://github.com/d/web",
+               "homepage": "https://web.example.test", "language": "TypeScript", "topics": ["webapp"]}
+        g = bs.android_install_guide(app)
+        self.assertEqual(g["kind"], "web")
+        self.assertEqual(g["homepage"], "https://web.example.test")
+        self.assertTrue(any("tela inicial" in s for s in g["steps"]))
+
+    def test_guide_for_android_source_includes_fdroid_and_obtainium(self):
+        app = {"full_name": "d/droid", "name": "droid", "html_url": "https://github.com/d/droid",
+               "description": "An open source Android app", "language": "Kotlin", "topics": ["android"],
+               "release_body": "Also on https://f-droid.org/packages/dev.droid.app"}
+        g = bs.android_install_guide(app)
+        self.assertEqual(g["kind"], "android_source")
+        self.assertEqual(g["stores"][0]["key"], "fdroid")
+        self.assertTrue(any("Obtainium" in s for s in g["steps"]))
+
+    def test_guide_for_ai_model(self):
+        app = {"full_name": "ollama/ollama", "name": "ollama",
+               "html_url": "https://github.com/ollama/ollama", "language": "Go", "topics": ["llm"]}
+        g = bs.android_install_guide(app, is_ai=True)
+        self.assertEqual(g["kind"], "ai")
+        self.assertIn("pkg install -y git golang", g["commands"])
+
+    def test_guide_for_cli_uses_termux(self):
+        app = {"full_name": "d/tool", "name": "tool", "html_url": "https://github.com/d/tool",
+               "language": "Python", "topics": ["cli-app"]}
+        g = bs.android_install_guide(app)
+        self.assertEqual(g["kind"], "termux")
+        self.assertIn("pkg install -y git python", g["commands"])
+
+
 if __name__ == "__main__":
     unittest.main()

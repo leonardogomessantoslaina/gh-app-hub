@@ -53,7 +53,7 @@
 
   <section class="panel release-panel" aria-labelledby="release-heading">
     <div class="panel-head">
-      <h2 id="release-heading">Último release</h2>
+      <h2 id="release-heading">Último release e instalação no Android</h2>
       {% if a.release_tag or a.apk_version %}<span class="muted">Versão {{ a.release_tag or a.apk_version }}</span>{% endif %}
     </div>
 
@@ -67,9 +67,44 @@
     </div>
     {% else %}
     <div class="apk-unavailable">
-      <span>Nenhum arquivo .apk Android encontrado nas releases deste projeto.</span>
+      <span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span>
       <a class="btn tiny" href="{{ releases_url }}" target="_blank" rel="noopener">Ver releases no GitHub ↗</a>
     </div>
+    {% endif %}
+
+    {% if android_guide %}
+      {% if android_guide.kind == 'apk' %}
+      {% if android_guide.stores %}
+      <div class="store-links">
+        {% for s in android_guide.stores %}
+        <a class="btn primary apk-btn" href="{{ s.url }}" target="_blank" rel="noopener">⬇ Baixar no {{ s.label }} ↗</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <details class="install-help">
+        <summary>{{ android_guide.title }}</summary>
+        <ol>{% for st in android_guide.steps %}<li>{{ st }}</li>{% endfor %}</ol>
+      </details>
+      {% else %}
+      <div class="android-guide">
+        <h3>{{ android_guide.title }}</h3>
+        <p>{{ android_guide.summary }}</p>
+        {% if android_guide.stores or android_guide.homepage %}
+        <div class="store-links">
+          {% for s in android_guide.stores %}
+          <a class="btn primary apk-btn" href="{{ s.url }}" target="_blank" rel="noopener">⬇ Baixar no {{ s.label }} ↗</a>
+          {% endfor %}
+          {% if android_guide.homepage %}
+          <a class="btn primary" href="{{ android_guide.homepage }}" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a>
+          {% endif %}
+        </div>
+        {% endif %}
+        <ol class="guide-steps">{% for st in android_guide.steps %}<li>{{ st }}</li>{% endfor %}</ol>
+        {% if android_guide.commands %}
+        <pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code>{{ android_guide.commands }}</code></pre>
+        {% endif %}
+      </div>
+      {% endif %}
     {% endif %}
 
     {% if a.release_tag or a.release_name or a.release_body %}

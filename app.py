@@ -49,15 +49,18 @@ def app_detail(full_name):
         readme = client.readme(full_name) or ""
     except Exception:
         pass
+    import build_static as bs
+    guide = bs.android_install_guide(a, is_ai=False, readme=readme)
     return render_template("app.html", a=a, readme=readme[:20000],
                            lang_colors=LANG_COLORS, page="app", state=ing.state,
                            back_url=url_for("index"), back_label="← Voltar ao catálogo",
-                           is_ai=False, cat_label=None)
+                           is_ai=False, cat_label=None, android_guide=guide)
 
 
 @app.route("/ia/app/<path:full_name>")
 def ai_app_detail(full_name):
     """Página de detalhes de um modelo/app do Compilado de IA no Flask."""
+    import build_static as bs
     from ai_ingest import CATEGORIES
     full_name = full_name.removesuffix("/index.html").strip("/")
     path = os.path.join(BASE, "ai_state.json")
@@ -88,10 +91,11 @@ def ai_app_detail(full_name):
     except Exception:
         pass
     cat_label = (CATEGORIES.get(a.get("category")) or {}).get("label") or a.get("category")
+    guide = bs.android_install_guide(a, is_ai=True, readme=readme)
     return render_template("app.html", a=a, readme=readme[:20000],
                            lang_colors=LANG_COLORS, page="ai", state=ing.state,
                            back_url=url_for("ai_page"), back_label="← Voltar ao compilado de IA",
-                           is_ai=True, cat_label=cat_label)
+                           is_ai=True, cat_label=cat_label, android_guide=guide)
 
 
 # ---------------------------------------------------------------- IA page
