@@ -59,7 +59,7 @@
         <div>
           <h1>pinkbin</h1>
           <div class="muted">cccyd2003-qwq · cccyd2003-qwq/pinkbin</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag win-tag" title="Possui instalador para Microsoft Windows (MSI · 6,5 MB) — abra a página para baixar">🪟 Windows</span><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.1.2</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,14 +83,59 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.1.2</span>
     </div>
-    <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card win-card" data-os="windows"><div class="os-card-head"><span class="os-card-title">🪟 <strong>Microsoft Windows</strong></span><span class="tag">MSI</span></div><div class="muted os-card-meta">Pinkbin_0.1.2_x64_en-US.msi · v0.1.2 · 6,5 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/cccyd2003-qwq/pinkbin/releases/download/v0.1.2/Pinkbin_0.1.2_x64_en-US.msi" download rel="noopener">⬇ Baixar para Windows</a></div></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android.</span><a class="btn tiny" href="https://github.com/cccyd2003-qwq/pinkbin/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar pinkbin como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Este projeto é uma aplicação web/self-hosted: siga o README para hospedar pinkbin em um PC, servidor ou Docker.</li><li>No Android, abra o endereço da sua instância no navegador Chrome.</li><li>Toque no menu (⋮) → Adicionar à tela inicial para usar como aplicativo no celular.</li></ol></div>
-    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar pinkbin no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search pinkbin) ou clonar via PowerShell/Git: git clone https://github.com/cccyd2003-qwq/pinkbin.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/cccyd2003-qwq/pinkbin.git (TypeScript)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search pinkbin) ou rode via Terminal: git clone https://github.com/cccyd2003-qwq/pinkbin.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/cccyd2003-qwq/pinkbin/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar pinkbin no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Baixe Pinkbin_0.1.2_x64_en-US.msi (MSI) acima e clique duas vezes para instalar. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo.</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/cccyd2003-qwq/pinkbin.git (TypeScript)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search pinkbin) ou rode via Terminal: git clone https://github.com/cccyd2003-qwq/pinkbin.git</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.1.2</span><span class="muted">Publicado em 06/05/2026</span></div><a class="btn tiny" href="https://github.com/cccyd2003-qwq/pinkbin/releases/tag/v0.1.2" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Pinkbin v0.1.2</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## ⚠️ 第一次启动看到 &quot;Windows 已保护你的电脑&quot; 怎么办？
+
+Pinkbin 当前未做代码签名（独立开源项目，签名证书需要后续 sponsor），Windows SmartScreen 会拦截首次运行。
+
+**正确流程**：双击安装包 → 点 **&quot;更多信息&quot;** → **&quot;仍要运行&quot;**。
+
+如果想自己核对没有被中间人篡改，下面有 SHA256 校验值。在 PowerShell 里跑：
+```powershell
+Get-FileHash -Algorithm SHA256 .\Pinkbin_0.1.2_x64-setup.exe
+```
+对照下面的值。
+
+---
+
+## ✨ 新增
+
+- **Steam 库 Inspector + 创意工坊查看器** — 按游戏列出库占用、识别 Steam Workshop 内容
+- **真触发清理按钮的进度条组件**（ProgressButton）— 长时间清理任务有可视化进度
+
+## 🩹 修复
+
+- **Portable raw exe 加载 0 个 scaffold 的关键 bug** — `target/release/pinkbin.exe` 直传时没有 NSIS/MSI 资源目录陪伴，loader 5 个候选路径全 miss，Studio 面板空。现在用 `include_dir!` 编译期把 `scaffolds/*.toml` 嵌进 binary 兜底（`2fb2db2`）
+- **WeChat PC 4.x / 3.x 路径布局按实测勘测重写** — 之前 4.x 的目录结构是从文档推测的，跟实机不一致
+- **Scanner 跳过 `$Recycle.Bin` / 系统卷元数据目录** — 避免扫描进度被 NTFS 内部目录拖累
+- **Conda base 环境独立渲染** — 之前 user envs 为空时 base 行也不显示，现在解耦
+- **扫描进度条 clamp 到 total** — 不会再看到 `1.2GB / 1.0GB` 这种异步快照超限的诡异显示
+- **Advisor 修复**：Anthropic API 响应里的 `content[]` 正确遍历取 text block（跳过 thinking block）；`detectProvider` 识别 anthropic 子域名代理
+
+## 📚 文档
+
+- 加 `docs/cross-device-test-checklist.md`（85 行跨设备测试清单）
+- 加 `docs/why-pinkbin.md`（项目立项 / 定位）
+
+## 📦 下载校验
+
+| 文件 | SHA256 |
+|---|---|
+| `Pinkbin_0.1.2_portable_x64.exe` | `f80ec783672af269dc8dd2c060d860f2997d617caa97eecb246eb7e741b52f9f` |
+| `Pinkbin_0.1.2_x64-setup.exe` | `ab8d17735e84658488397da413e3d45f4d7d1784cbeb164cf20f0c2087644e06` |
+| `Pinkbin_0.1.2_x64_en-US.msi` | `cccaaec348c85ac15cfc22406a361dd0a0e2f17cef0cc8f9c81ffcd95bf9e433` |
+
+## 🛡️ 隐私
+
+Pinkbin 不会读取你的文件内容。只把目录路径、大小、文件数、扩展名分布、≤20 条样本路径发给你配置的 AI（Anthropic / OpenAI / Ollama / Gemini，BYOK）。AI 配置不上传到任何地方，只存本机。
+
+**Full Changelog**: https://github.com/cccyd2003-qwq/pinkbin/compare/v0.1.1...v0.1.2</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/cccyd2003-qwq/pinkbin/releases/download/v0.1.2/Pinkbin_0.1.2_x64-setup.exe" download rel="noopener">⬇ Pinkbin_0.1.2_x64-setup.exe</a><span class="muted">4,2 MB</span></li><li class="asset-item"><a href="https://github.com/cccyd2003-qwq/pinkbin/releases/download/v0.1.2/Pinkbin_0.1.2_x64_en-US.msi" download rel="noopener">⬇ Pinkbin_0.1.2_x64_en-US.msi</a><span class="muted">6,5 MB</span></li><li class="asset-item"><a href="https://github.com/cccyd2003-qwq/pinkbin/releases/download/v0.1.2/Pinkbin_0.1.2_portable_x64.exe" download rel="noopener">⬇ Pinkbin_0.1.2_portable_x64.exe</a><span class="muted">18,1 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -109,9 +154,9 @@
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 1.443 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 1.443 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -120,7 +165,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://github.com/cccyd2003-qwq/pinkbin" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "cccyd2003-qwq/pinkbin", "name": "pinkbin", "owner": "cccyd2003-qwq", "description": "扫盘 · 看懂 · 删除。磁盘扫描+清理Agent（Tauri 2 + React + Rust）", "html_url": "https://github.com/cccyd2003-qwq/pinkbin", "homepage": "https://github.com/cccyd2003-qwq/pinkbin", "stars": 1443, "forks": 66, "language": "TypeScript", "topics": ["ai", "conda", "disk-analyzer", "disk-cleaner", "open-source", "react", "rust", "tauri", "wechat", "windows"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/229804532?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:06Z", "last_synced": "2026-12-28T15:03:06Z", "last_pushed": "2026-07-14T15:34:49Z", "created_at": "2026-05-02T10:45:43Z", "updated_at": "2026-12-28T08:23:50Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1443, "forks": 66, "issues": 21, "at": "2026-12-28T15:02:59Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "cccyd2003-qwq/pinkbin", "name": "pinkbin", "owner": "cccyd2003-qwq", "description": "扫盘 · 看懂 · 删除。磁盘扫描+清理Agent（Tauri 2 + React + Rust）", "html_url": "https://github.com/cccyd2003-qwq/pinkbin", "homepage": "https://github.com/cccyd2003-qwq/pinkbin", "stars": 1443, "forks": 66, "language": "TypeScript", "topics": ["ai", "conda", "disk-analyzer", "disk-cleaner", "open-source", "react", "rust", "tauri", "wechat", "windows"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/229804532?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:06Z", "last_synced": "2026-12-28T15:17:38Z", "last_pushed": "2026-07-14T15:34:49Z", "created_at": "2026-05-02T10:45:43Z", "updated_at": "2026-12-28T08:23:50Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T15:16:07Z", "release_tag": "v0.1.2", "release_name": "Pinkbin v0.1.2", "release_body": "## ⚠️ 第一次启动看到 \"Windows 已保护你的电脑\" 怎么办？\n\nPinkbin 当前未做代码签名（独立开源项目，签名证书需要后续 sponsor），Windows SmartScreen 会拦截首次运行。\n\n**正确流程**：双击安装包 → 点 **\"更多信息\"** → **\"仍要运行\"**。\n\n如果想自己核对没有被中间人篡改，下面有 SHA256 校验值。在 PowerShell 里跑：\n```powershell\nGet-FileHash -Algorithm SHA256 .\\Pinkbin_0.1.2_x64-setup.exe\n```\n对照下面的值。\n\n---\n\n## ✨ 新增\n\n- **Steam 库 Inspector + 创意工坊查看器** — 按游戏列出库占用、识别 Steam Workshop 内容\n- **真触发清理按钮的进度条组件**（ProgressButton）— 长时间清理任务有可视化进度\n\n## 🩹 修复\n\n- **Portable raw exe 加载 0 个 scaffold 的关键 bug** — `target/release/pinkbin.exe` 直传时没有 NSIS/MSI 资源目录陪伴，loader 5 个候选路径全 miss，Studio 面板空。现在用 `include_dir!` 编译期把 `scaffolds/*.toml` 嵌进 binary 兜底（`2fb2db2`）\n- **WeChat PC 4.x / 3.x 路径布局按实测勘测重写** — 之前 4.x 的目录结构是从文档推测的，跟实机不一致\n- **Scanner 跳过 `$Recycle.Bin` / 系统卷元数据目录** — 避免扫描进度被 NTFS 内部目录拖累\n- **Conda base 环境独立渲染** — 之前 user envs 为空时 base 行也不显示，现在解耦\n- **扫描进度条 clamp 到 total** — 不会再看到 `1.2GB / 1.0GB` 这种异步快照超限的诡异显示\n- **Advisor 修复**：Anthropic API 响应里的 `content[]` 正确遍历取 text block（跳过 thinking block）；`detectProvider` 识别 anthropic 子域名代理\n\n## 📚 文档\n\n- 加 `docs/cross-device-test-checklist.md`（85 行跨设备测试清单）\n- 加 `docs/why-pinkbin.md`（项目立项 / 定位）\n\n## 📦 下载校验\n\n| 文件 | SHA256 |\n|---|---|\n| `Pinkbin_0.1.2_portable_x64.exe` | `f80ec783672af269dc8dd2c060d860f2997d617caa97eecb246eb7e741b52f9f` |\n| `Pinkbin_0.1.2_x64-setup.exe` | `ab8d17735e84658488397da413e3d45f4d7d1784cbeb164cf20f0c2087644e06` |\n| `Pinkbin_0.1.2_x64_en-US.msi` | `cccaaec348c85ac15cfc22406a361dd0a0e2f17cef0cc8f9c81ffcd95bf9e433` |\n\n## 🛡️ 隐私\n\nPinkbin 不会读取你的文件内容。只把目录路径、大小、文件数、扩展名分布、≤20 条样本路径发给你配置的 AI（Anthropic / OpenAI / Ollama / Gemini，BYOK）。AI 配置不上传到任何地方，只存本机。\n\n**Full Changelog**: https://github.com/cccyd2003-qwq/pinkbin/compare/v0.1.1...v0.1.2", "release_date": "2026-05-06T14:33:41Z", "release_url": "https://github.com/cccyd2003-qwq/pinkbin/releases/tag/v0.1.2", "release_prerelease": 0, "release_assets": [{"name": "Pinkbin_0.1.2_x64-setup.exe", "size": 4439204, "url": "https://github.com/cccyd2003-qwq/pinkbin/releases/download/v0.1.2/Pinkbin_0.1.2_x64-setup.exe"}, {"name": "Pinkbin_0.1.2_x64_en-US.msi", "size": 6815744, "url": "https://github.com/cccyd2003-qwq/pinkbin/releases/download/v0.1.2/Pinkbin_0.1.2_x64_en-US.msi"}, {"name": "Pinkbin_0.1.2_portable_x64.exe", "size": 19015168, "url": "https://github.com/cccyd2003-qwq/pinkbin/releases/download/v0.1.2/Pinkbin_0.1.2_portable_x64.exe"}], "android_stores": [], "snapshots": [{"stars": 1443, "forks": 66, "issues": 21, "at": "2026-12-28T15:02:59Z"}, {"stars": 1443, "forks": 66, "issues": 21, "at": "2026-12-28T15:17:33Z"}], "langs": []};</script>
 
 </main>
 <footer>

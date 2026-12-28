@@ -59,7 +59,7 @@
         <div>
           <h1>geminidock</h1>
           <div class="muted">hejingzhouai · hejingzhouai/geminidock</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v1.4.5</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,15 +83,21 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.4.5</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/hejingzhouai/geminidock/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar geminidock no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Python), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Python e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/hejingzhouai/geminidock.git
 cd geminidock</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar geminidock no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search geminidock) ou clonar via PowerShell/Git: git clone https://github.com/hejingzhouai/geminidock.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/hejingzhouai/geminidock.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search geminidock) ou rode via Terminal: git clone https://github.com/hejingzhouai/geminidock.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/hejingzhouai/geminidock/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.4.5</span><span class="muted">Publicado em 22/12/2026</span></div><a class="btn tiny" href="https://github.com/hejingzhouai/geminidock/releases/tag/v1.4.5" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">### Bug Fixes
+
+- **修复免密唤醒过渡期 `exit 11` 竞态、补充进程级防二次息屏保活与锁屏诊断（#20，感谢 @jianminLee）**
+  - 引入单次 `CGSessionCopyCurrentDictionary()` 原子快照 `ScreenLockSleepSnapshot` 与纯逻辑状态机 `runSafeWakeLoop`：入口保持严格 fail-safe，明确真密码锁屏零延迟中止，解盾过渡期瞬态 `nil` 具备 `1.2s` 有界防抖（防抖期不调 `stopSaver`），并要求 `!screenLocked &amp;&amp; !displayAsleep` 才返回窗口；黑屏态不再在首帧浪费 `SACScreenSaverStopNow()` 机会。
+  - 通过标准 `IOKit.pwr_mgt` 的 `IOPMAssertionCreateWithName`（`PreventUserIdleDisplaySleep`）为长 AX 命令提供进程级防二次熄屏保活，防止 20–50s 派发途中屏幕再度熄灭导致 `code 12` / `code 14 MAYBE_SENT`；中止与进程退出（`emitAndExit`）立即释放断言，不影响命令结束后正常息屏。
+  - 补齐 `continue-conv` / `stop-conv` / `rename-conv` 唤醒失败 `exit 11` 早退、`conv-status` 真锁屏入口拦截、`dispatch` 默认 `reuse` 分支 `skipPostWait` 透传，并将 `composer-ready` / `read-model` 调用超时由 `5s` 调整至 `10s` 以覆盖 `6s` 唤醒轮询窗口。
+  - 在 `gemini-app-run` 的 `cmd_run`（含 `--conv-id` 追问失败）与 `cmd_prepare_pool` 中持久化锁屏/休眠诊断字段至任务 JSON 与 stderr；补充 7 组回归与静态护栏测试及无副作用状态机自测 `self-test-wake-transition`。</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -111,9 +117,9 @@ cd geminidock</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 1.231 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 1.231 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -122,7 +128,7 @@ cd geminidock</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/hejingzhouai/geminidock" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "hejingzhouai/geminidock", "name": "geminidock", "owner": "hejingzhouai", "description": "GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn macOS Gemini.app into a zero-popup background subagent via MCP & CLI", "html_url": "https://github.com/hejingzhouai/geminidock", "homepage": "", "stars": 1231, "forks": 157, "language": "Python", "topics": ["ai-coding", "antigravity", "claude-code", "codex", "cursor", "gemini", "geminidock", "macos", "mcp", "subagent", "swift"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/3816997?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:16Z", "last_synced": "2026-12-28T15:03:16Z", "last_pushed": "2026-12-22T14:17:25Z", "created_at": "2026-12-12T03:51:51Z", "updated_at": "2026-12-28T14:55:20Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1231, "forks": 157, "issues": 10, "at": "2026-12-28T15:02:59Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "hejingzhouai/geminidock", "name": "geminidock", "owner": "hejingzhouai", "description": "GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn macOS Gemini.app into a zero-popup background subagent via MCP & CLI", "html_url": "https://github.com/hejingzhouai/geminidock", "homepage": "", "stars": 1231, "forks": 157, "language": "Python", "topics": ["ai-coding", "antigravity", "claude-code", "codex", "cursor", "gemini", "geminidock", "macos", "mcp", "subagent", "swift"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/3816997?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:16Z", "last_synced": "2026-12-28T15:17:47Z", "last_pushed": "2026-12-22T14:17:25Z", "created_at": "2026-12-12T03:51:51Z", "updated_at": "2026-12-28T14:55:20Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T15:16:15Z", "release_tag": "v1.4.5", "release_name": "v1.4.5", "release_body": "### Bug Fixes\n\n- **修复免密唤醒过渡期 `exit 11` 竞态、补充进程级防二次息屏保活与锁屏诊断（#20，感谢 @jianminLee）**\n  - 引入单次 `CGSessionCopyCurrentDictionary()` 原子快照 `ScreenLockSleepSnapshot` 与纯逻辑状态机 `runSafeWakeLoop`：入口保持严格 fail-safe，明确真密码锁屏零延迟中止，解盾过渡期瞬态 `nil` 具备 `1.2s` 有界防抖（防抖期不调 `stopSaver`），并要求 `!screenLocked && !displayAsleep` 才返回窗口；黑屏态不再在首帧浪费 `SACScreenSaverStopNow()` 机会。\n  - 通过标准 `IOKit.pwr_mgt` 的 `IOPMAssertionCreateWithName`（`PreventUserIdleDisplaySleep`）为长 AX 命令提供进程级防二次熄屏保活，防止 20–50s 派发途中屏幕再度熄灭导致 `code 12` / `code 14 MAYBE_SENT`；中止与进程退出（`emitAndExit`）立即释放断言，不影响命令结束后正常息屏。\n  - 补齐 `continue-conv` / `stop-conv` / `rename-conv` 唤醒失败 `exit 11` 早退、`conv-status` 真锁屏入口拦截、`dispatch` 默认 `reuse` 分支 `skipPostWait` 透传，并将 `composer-ready` / `read-model` 调用超时由 `5s` 调整至 `10s` 以覆盖 `6s` 唤醒轮询窗口。\n  - 在 `gemini-app-run` 的 `cmd_run`（含 `--conv-id` 追问失败）与 `cmd_prepare_pool` 中持久化锁屏/休眠诊断字段至任务 JSON 与 stderr；补充 7 组回归与静态护栏测试及无副作用状态机自测 `self-test-wake-transition`。", "release_date": "2026-12-22T14:17:27Z", "release_url": "https://github.com/hejingzhouai/geminidock/releases/tag/v1.4.5", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1231, "forks": 157, "issues": 10, "at": "2026-12-28T15:02:59Z"}, {"stars": 1231, "forks": 157, "issues": 10, "at": "2026-12-28T15:17:33Z"}], "langs": []};</script>
 
 </main>
 <footer>

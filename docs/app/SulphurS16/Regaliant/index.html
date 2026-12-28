@@ -59,7 +59,7 @@
         <div>
           <h1>Regaliant</h1>
           <div class="muted">SulphurS16 · SulphurS16/Regaliant</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.2.3</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,17 +83,62 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.2.3</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/SulphurS16/Regaliant/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar Regaliant no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Rust), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Rust e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git rust
 git clone https://github.com/SulphurS16/Regaliant.git
 cd Regaliant
 cargo build --release</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar Regaliant no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search Regaliant) ou clonar via PowerShell/Git: git clone https://github.com/SulphurS16/Regaliant.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/SulphurS16/Regaliant.git (Rust)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search Regaliant) ou rode via Terminal: git clone https://github.com/SulphurS16/Regaliant.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/SulphurS16/Regaliant/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.2.3</span><span class="muted">Publicado em 16/12/2026</span></div><a class="btn tiny" href="https://github.com/SulphurS16/Regaliant/releases/tag/v0.2.3" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Regaliant 0.2.3</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">Regaliant 0.2.3, an early version of an unofficial PC port of Demon's Souls (PS5, PPSA01341 or the US release PPSA01342, at 01.007.000). It runs the game's own program from your copy of the game files. Nothing of the game is included.
+
+## Changes
+Since 0.2.2:
+
+- A stutter that came back about every second is fixed. It came on PCs with less than about 4 GB
+  of memory free, even with 32 GB installed, and on 8 GB cards. In several logs from players it
+  was most of the stutter, and it held the frame rate down too.
+- Random crashes during play are fixed. When the graphics driver took over some of the game's
+  memory, a few bytes the game had just written could be lost.
+- One cause of the distance or the whole screen turning black, white, green or blue (the fog fault)
+  is fixed. It can still happen. Restarting the game clears it, and the search goes on.
+- On AMD RX 5000 and 6000 cards the crash or white screen at the start is fixed. It was tested
+  with AMD's own driver, but not on a real card yet (issue #53).
+- On AMD and Intel cards many shaders ran in a way they were not made for. This likely caused the
+  black parts in the sky and the very low frame rates some saw (issues #65 and #68). Not yet
+  tested on a real card. The shader preparation runs once more there after this update.
+- Choosing an option in Graphics &amp; Display no longer changes a controller button (issue #71).
+- Up to 9 percent more frames in the busiest places.
+- The performance overlay shows the right 1% and 0.1% lows with DLSS Frame Generation on RTX 50
+  cards. Before, it showed about half.
+
+## Getting started
+1. Unzip `Regaliant-0.2.3.zip` into a folder.
+2. Start `regaliant-launcher.exe`. If Windows says &quot;Windows protected your PC&quot;, click **More info**, then **Run anyway**.
+3. Choose your game folder on the **Game** page. The executable and its two libraries must be decrypted.
+4. Click **Play**. The first Play prepares the shaders from the game's files, hidden and silent, for about 20 minutes on a fast PC, longer on others, once.
+
+## What is in it
+- No CPU emulation: the game's own x86-64 code runs directly on your processor.
+- A PC tab in the game's own SETTINGS screen. Most settings take effect at once.
+- Windowed, borderless or exclusive fullscreen with a choice of monitor, resolution and refresh rate.
+- 16:9, 16:10, 21:9 and 32:9 without stretching. A wider screen shows more to the sides, and the HUD can stay in a 16:9 or 21:9 area.
+- HDR output through the game's own HDR mode.
+- NVIDIA DLSS, AMD FSR and Intel XeSS, fed the game's own motion vectors and jitter: upscaling to your screen's resolution (Quality, Balanced, Performance, Ultra Performance) or anti-aliasing at it (Native AA). DLSS needs NVIDIA's DLSS file, which the launcher can download for you.
+- Frame generation: DLSS Frame Generation on RTX 40 and RTX 50 cards (3x and 4x on RTX 50), and FSR Frame Generation on other cards.
+- Every language of the game's releases, Thai, Korean and Chinese included.
+- Render scale, sharpening, quality presets, geometry detail, texture detail, shadow distance, texture filtering, bloom and vignette.
+- A frame rate limit of 30, 60 or uncapped. The game keeps its normal speed at any frame rate.
+- A performance overlay with the frame rate, its 1% and 0.1% lows, the frames frame generation adds, and the CPU, GPU and memory use.
+- Even frame pacing at any refresh rate, with G-SYNC and FreeSync.
+- Keyboard and mouse with raw mouse look, a mouse pointer in menus and prompts for the keys you bound. Every key can be changed in the game.
+- Xbox and PlayStation controllers with their own button prompts. A DualSense works directly over USB or Bluetooth, without Steam Input.
+- 5.1 and 7.1 sound, and headphone output of the game's 3D sound, also through Windows Sonic or Dolby Atmos for Headphones.
+- Trophies as achievements with a pop-up and a list.
+- A launcher that checks your game files, sets the display before the game starts, p</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/SulphurS16/Regaliant/releases/download/v0.2.3/Regaliant-0.2.3.zip" download rel="noopener">⬇ Regaliant-0.2.3.zip</a><span class="muted">114,9 MB</span></li><li class="asset-item"><a href="https://github.com/SulphurS16/Regaliant/releases/download/v0.2.3/Regaliant-0.2.3.zip.sig" download rel="noopener">⬇ Regaliant-0.2.3.zip.sig</a><span class="muted">64 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -112,9 +157,9 @@ cargo build --release</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 676 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 676 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -123,7 +168,7 @@ cargo build --release</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/SulphurS16/Regaliant" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "SulphurS16/Regaliant", "name": "Regaliant", "owner": "SulphurS16", "description": "Unofficial Windows PC port of Demon's Souls (2020), Bluepoint's PS5 remake. Runs your own copy of the PS5 game (PPSA01341, version 1.07). No game files included.", "html_url": "https://github.com/SulphurS16/Regaliant", "homepage": "", "stars": 676, "forks": 35, "language": "Rust", "topics": ["bluepoint", "demons-souls", "demons-souls-remake", "fromsoftware", "pc-port", "playstation-5", "ps5", "rust", "vulkan", "windows"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/74686463?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:11Z", "last_synced": "2026-12-28T15:03:11Z", "last_pushed": "2026-12-16T09:14:07Z", "created_at": "2026-11-23T12:11:38Z", "updated_at": "2026-12-28T01:55:37Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 676, "forks": 35, "issues": 46, "at": "2026-12-28T15:02:59Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "SulphurS16/Regaliant", "name": "Regaliant", "owner": "SulphurS16", "description": "Unofficial Windows PC port of Demon's Souls (2020), Bluepoint's PS5 remake. Runs your own copy of the PS5 game (PPSA01341, version 1.07). No game files included.", "html_url": "https://github.com/SulphurS16/Regaliant", "homepage": "", "stars": 676, "forks": 35, "language": "Rust", "topics": ["bluepoint", "demons-souls", "demons-souls-remake", "fromsoftware", "pc-port", "playstation-5", "ps5", "rust", "vulkan", "windows"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/74686463?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:11Z", "last_synced": "2026-12-28T15:17:43Z", "last_pushed": "2026-12-16T09:14:07Z", "created_at": "2026-11-23T12:11:38Z", "updated_at": "2026-12-28T01:55:37Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T15:17:26Z", "release_tag": "v0.2.3", "release_name": "Regaliant 0.2.3", "release_body": "Regaliant 0.2.3, an early version of an unofficial PC port of Demon's Souls (PS5, PPSA01341 or the US release PPSA01342, at 01.007.000). It runs the game's own program from your copy of the game files. Nothing of the game is included.\r\n\r\n## Changes\r\nSince 0.2.2:\r\n\r\n- A stutter that came back about every second is fixed. It came on PCs with less than about 4 GB\r\n  of memory free, even with 32 GB installed, and on 8 GB cards. In several logs from players it\r\n  was most of the stutter, and it held the frame rate down too.\r\n- Random crashes during play are fixed. When the graphics driver took over some of the game's\r\n  memory, a few bytes the game had just written could be lost.\r\n- One cause of the distance or the whole screen turning black, white, green or blue (the fog fault)\r\n  is fixed. It can still happen. Restarting the game clears it, and the search goes on.\r\n- On AMD RX 5000 and 6000 cards the crash or white screen at the start is fixed. It was tested\r\n  with AMD's own driver, but not on a real card yet (issue #53).\r\n- On AMD and Intel cards many shaders ran in a way they were not made for. This likely caused the\r\n  black parts in the sky and the very low frame rates some saw (issues #65 and #68). Not yet\r\n  tested on a real card. The shader preparation runs once more there after this update.\r\n- Choosing an option in Graphics & Display no longer changes a controller button (issue #71).\r\n- Up to 9 percent more frames in the busiest places.\r\n- The performance overlay shows the right 1% and 0.1% lows with DLSS Frame Generation on RTX 50\r\n  cards. Before, it showed about half.\r\n\r\n## Getting started\r\n1. Unzip `Regaliant-0.2.3.zip` into a folder.\r\n2. Start `regaliant-launcher.exe`. If Windows says \"Windows protected your PC\", click **More info**, then **Run anyway**.\r\n3. Choose your game folder on the **Game** page. The executable and its two libraries must be decrypted.\r\n4. Click **Play**. The first Play prepares the shaders from the game's files, hidden and silent, for about 20 minutes on a fast PC, longer on others, once.\r\n\r\n## What is in it\r\n- No CPU emulation: the game's own x86-64 code runs directly on your processor.\r\n- A PC tab in the game's own SETTINGS screen. Most settings take effect at once.\r\n- Windowed, borderless or exclusive fullscreen with a choice of monitor, resolution and refresh rate.\r\n- 16:9, 16:10, 21:9 and 32:9 without stretching. A wider screen shows more to the sides, and the HUD can stay in a 16:9 or 21:9 area.\r\n- HDR output through the game's own HDR mode.\r\n- NVIDIA DLSS, AMD FSR and Intel XeSS, fed the game's own motion vectors and jitter: upscaling to your screen's resolution (Quality, Balanced, Performance, Ultra Performance) or anti-aliasing at it (Native AA). DLSS needs NVIDIA's DLSS file, which the launcher can download for you.\r\n- Frame generation: DLSS Frame Generation on RTX 40 and RTX 50 cards (3x and 4x on RTX 50), and FSR Frame Generation on other cards.\r\n- Every language of the game's releases, Thai, Korean and Chinese included.\r\n- Render scale, sharpening, quality presets, geometry detail, texture detail, shadow distance, texture filtering, bloom and vignette.\r\n- A frame rate limit of 30, 60 or uncapped. The game keeps its normal speed at any frame rate.\r\n- A performance overlay with the frame rate, its 1% and 0.1% lows, the frames frame generation adds, and the CPU, GPU and memory use.\r\n- Even frame pacing at any refresh rate, with G-SYNC and FreeSync.\r\n- Keyboard and mouse with raw mouse look, a mouse pointer in menus and prompts for the keys you bound. Every key can be changed in the game.\r\n- Xbox and PlayStation controllers with their own button prompts. A DualSense works directly over USB or Bluetooth, without Steam Input.\r\n- 5.1 and 7.1 sound, and headphone output of the game's 3D sound, also through Windows Sonic or Dolby Atmos for Headphones.\r\n- Trophies as achievements with a pop-up and a list.\r\n- A launcher that checks your game files, sets the display before the game starts, p", "release_date": "2026-12-16T09:14:07Z", "release_url": "https://github.com/SulphurS16/Regaliant/releases/tag/v0.2.3", "release_prerelease": 0, "release_assets": [{"name": "Regaliant-0.2.3.zip", "size": 120471561, "url": "https://github.com/SulphurS16/Regaliant/releases/download/v0.2.3/Regaliant-0.2.3.zip"}, {"name": "Regaliant-0.2.3.zip.sig", "size": 64, "url": "https://github.com/SulphurS16/Regaliant/releases/download/v0.2.3/Regaliant-0.2.3.zip.sig"}], "android_stores": [], "snapshots": [{"stars": 676, "forks": 35, "issues": 46, "at": "2026-12-28T15:02:59Z"}, {"stars": 676, "forks": 35, "issues": 46, "at": "2026-12-28T15:17:33Z"}], "langs": []};</script>
 
 </main>
 <footer>

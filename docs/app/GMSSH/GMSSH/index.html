@@ -59,7 +59,7 @@
         <div>
           <h1>GMSSH</h1>
           <div class="muted">GMSSH · GMSSH/GMSSH</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v2.0.14</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,13 +83,56 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v2.0.14</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/GMSSH/GMSSH/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar GMSSH como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://www.gmssh.com" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir GMSSH no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de GMSSH aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar GMSSH no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search GMSSH) ou clonar via PowerShell/Git: git clone https://github.com/GMSSH/GMSSH.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/GMSSH/GMSSH.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search GMSSH) ou rode via Terminal: git clone https://github.com/GMSSH/GMSSH.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/GMSSH/GMSSH/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.0.14</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/GMSSH/GMSSH/releases/tag/v2.0.14" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">GMSSH v2.0.14: GM WAF, GM VM, Redesigned Nginx Manager &amp; Split Terminal</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">GMSSH v2.0.14 ships two major free official micro-apps (**GM WAF** and **GM VM**), redesigned **Nginx Manager** and **Daemon Manager**, a new **GoLang Manager**, quick split panes in Terminal, and broad desktop client performance optimizations.
+
+&gt; **Download GMSSH v2.0.14 (Windows &amp; macOS):** [gmssh.com/download](https://www.gmssh.com/download)
+&gt; **Full Release History:** [gmssh.com/changelog](https://www.gmssh.com/changelog/) · **Docs:** [docs.gmssh.com/en](https://docs.gmssh.com/en/)
+
+---
+
+## Highlights in v2.0.14
+
+### New Official Micro-Apps &amp; Environments
+- **Web Firewall (GM WAF)** ([GMSSH/gm-waf](https://github.com/GMSSH/gm-waf)): Host-Nginx Web Application Firewall with zero Docker required (~68 MB idle RSS). Covers 17 application-layer attack categories (SQLi, XSS, SSRF, malicious uploads) and 13 CVE virtual patches (including Next.js `CVE-2025-29927`), with 84.50% detection and 12.89 ms average latency on the 33,877-sample BlazeHTTP corpus, automatic Nginx config backup/rollback, native static asset delivery, and 50 ms fail-open protection.
+- **VM Manager (GM VM)** ([GMSSH/gm-vm](https://github.com/GMSSH/gm-vm)): Free KVM and libvirt virtual machine manager built as a ~5.8 MB zero-CGO pure Go binary (`linux/amd64` and `linux/arm64`, zero Docker). Create Linux, Windows, or soft-router VMs in three steps with Cloud-Init, loopback-only noVNC and serial consoles, NAT/bridge/OVS/passthrough networking, port forwarding with SSH anti-lockout rules, and snapshots.
+- **GoLang Manager**: Unified Go toolchain management with online version downloads, mirror acceleration, one-click default version and `GOPROXY` switching, 12 built-in Go tools, and visual `GOROOT` / `GOPATH` / `GOBIN` configuration.
+
+### Redesigned Core Apps &amp; Workspace Upgrades
+- **Nginx Manager (Redesigned)**: Live traffic dashboard and site reports (PV/UV, bandwidth, error rates, traffic sources), one-click Tengine/OpenResty switching, takeover of existing Nginx installations, WebDAV shared directories, and concurrency/Gzip tuning.
+- **Daemon Manager (Redesigned)**: One-click Supervisor installation or linking, unified process supervision with automatic restart on abnormal exit, live output logs, and operation audit trails.
+- **Terminal**: Added quick split panes.
+- **File Manager**: Preview now supports password-protected PDF and Office files.
+- **GM Code**: Added &quot;Open in Terminal&quot; to the right-click context menu.
+
+### Performance &amp; Bug Fixes
+- **Desktop Client**: Faster cold start, Windows install/upgrade/uninstall, resource hot updates, Electron sandbox startup, machine list loading, wallpaper and tab switching, quick commands, batch tasks, GMAI writing, and i18n rendering.
+- **Desktop**: Fixed initialization failure triggered by oversized wallpaper files.
+- **Redis Manager**: Fixed compatibility issues for improved stability.
+
+---
+
+## Also Shipped Recently (v2.0.12 - v2.0.13)
+
+If you are updating from an earlier GitHub release, recent releases also added:
+- **Rebuilt Docker Manager (v2.0.13)**: Visual management for containers, images, networks, volumes, and Docker Compose on the new micro-app architecture.
+- **ARM64 Micro-App Ecosystem (v2.0.13)**: Expanded official App Center support for 64-bit ARM (`aarch64`) Linux servers (such as Oracle Cloud Free Tier, AWS Graviton, and Raspberry Pi).
+- **Scheduled Task Manager (Beta, v2.0.13)**: Visual cron jobs, script management, execution history, environment variables, and notifications.
+- **GMAI 2.0 Upgrades (v2.0.12)**: Added Anthropic API protocol support (BYO API alongside OpenAI-compatible endpoints) and live session context usage indicators.
+
+---
+
+## Links &amp; Community
+- **Download Desktop Client:** [gmssh.com/download](https://www.gmssh.com/download)
+- **Web Edition:** [web.gmssh.com](https://web.gmssh.com/newweb/)
+- **Self-Hosted Enterprise:** [gmssh.com/enterprise](https://www.gmssh.com/enterprise/)
+- **Documentation:** [docs.gmssh.com/en](https://docs.gmssh.com/en/)
+- **Discussions (Q&amp;A &amp; Ideas):** [Git</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -109,9 +152,9 @@
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 843 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 843 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -120,7 +163,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.gmssh.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "GMSSH/GMSSH", "name": "GMSSH", "owner": "GMSSH", "description": "No Panel to Install. Just SSH. Visual Linux server desktop over SSH with Private Deployment support | 极目Linux桌面（GMSSH）— 无需安装面板，通过 SSH 直连的桌面化 Linux 运维工具，支持私有部署", "html_url": "https://github.com/GMSSH/GMSSH", "homepage": "https://www.gmssh.com", "stars": 843, "forks": 99, "language": "Python", "topics": ["ai-ops", "desktop", "developer-tools", "devops", "linux", "linux-desktop", "linux-server-management", "linux-server-panel", "mcp", "nas", "remote-desktop", "self-hosted", "server-management", "server-panel", "ssh", "ssh-client", "waf", "web-terminal"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/203582536?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:13Z", "last_synced": "2026-12-28T15:03:13Z", "last_pushed": "2026-12-27T17:28:52Z", "created_at": "2025-03-17T01:55:20Z", "updated_at": "2026-12-28T13:17:34Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 843, "forks": 99, "issues": 21, "at": "2026-12-28T15:02:59Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "GMSSH/GMSSH", "name": "GMSSH", "owner": "GMSSH", "description": "No Panel to Install. Just SSH. Visual Linux server desktop over SSH with Private Deployment support | 极目Linux桌面（GMSSH）— 无需安装面板，通过 SSH 直连的桌面化 Linux 运维工具，支持私有部署", "html_url": "https://github.com/GMSSH/GMSSH", "homepage": "https://www.gmssh.com", "stars": 843, "forks": 99, "language": "Python", "topics": ["ai-ops", "desktop", "developer-tools", "devops", "linux", "linux-desktop", "linux-server-management", "linux-server-panel", "mcp", "nas", "remote-desktop", "self-hosted", "server-management", "server-panel", "ssh", "ssh-client", "waf", "web-terminal"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/203582536?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:13Z", "last_synced": "2026-12-28T15:17:46Z", "last_pushed": "2026-12-27T17:28:52Z", "created_at": "2025-03-17T01:55:20Z", "updated_at": "2026-12-28T13:17:34Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T15:17:15Z", "release_tag": "v2.0.14", "release_name": "GMSSH v2.0.14: GM WAF, GM VM, Redesigned Nginx Manager & Split Terminal", "release_body": "GMSSH v2.0.14 ships two major free official micro-apps (**GM WAF** and **GM VM**), redesigned **Nginx Manager** and **Daemon Manager**, a new **GoLang Manager**, quick split panes in Terminal, and broad desktop client performance optimizations.\n\n> **Download GMSSH v2.0.14 (Windows & macOS):** [gmssh.com/download](https://www.gmssh.com/download)\n> **Full Release History:** [gmssh.com/changelog](https://www.gmssh.com/changelog/) · **Docs:** [docs.gmssh.com/en](https://docs.gmssh.com/en/)\n\n---\n\n## Highlights in v2.0.14\n\n### New Official Micro-Apps & Environments\n- **Web Firewall (GM WAF)** ([GMSSH/gm-waf](https://github.com/GMSSH/gm-waf)): Host-Nginx Web Application Firewall with zero Docker required (~68 MB idle RSS). Covers 17 application-layer attack categories (SQLi, XSS, SSRF, malicious uploads) and 13 CVE virtual patches (including Next.js `CVE-2025-29927`), with 84.50% detection and 12.89 ms average latency on the 33,877-sample BlazeHTTP corpus, automatic Nginx config backup/rollback, native static asset delivery, and 50 ms fail-open protection.\n- **VM Manager (GM VM)** ([GMSSH/gm-vm](https://github.com/GMSSH/gm-vm)): Free KVM and libvirt virtual machine manager built as a ~5.8 MB zero-CGO pure Go binary (`linux/amd64` and `linux/arm64`, zero Docker). Create Linux, Windows, or soft-router VMs in three steps with Cloud-Init, loopback-only noVNC and serial consoles, NAT/bridge/OVS/passthrough networking, port forwarding with SSH anti-lockout rules, and snapshots.\n- **GoLang Manager**: Unified Go toolchain management with online version downloads, mirror acceleration, one-click default version and `GOPROXY` switching, 12 built-in Go tools, and visual `GOROOT` / `GOPATH` / `GOBIN` configuration.\n\n### Redesigned Core Apps & Workspace Upgrades\n- **Nginx Manager (Redesigned)**: Live traffic dashboard and site reports (PV/UV, bandwidth, error rates, traffic sources), one-click Tengine/OpenResty switching, takeover of existing Nginx installations, WebDAV shared directories, and concurrency/Gzip tuning.\n- **Daemon Manager (Redesigned)**: One-click Supervisor installation or linking, unified process supervision with automatic restart on abnormal exit, live output logs, and operation audit trails.\n- **Terminal**: Added quick split panes.\n- **File Manager**: Preview now supports password-protected PDF and Office files.\n- **GM Code**: Added \"Open in Terminal\" to the right-click context menu.\n\n### Performance & Bug Fixes\n- **Desktop Client**: Faster cold start, Windows install/upgrade/uninstall, resource hot updates, Electron sandbox startup, machine list loading, wallpaper and tab switching, quick commands, batch tasks, GMAI writing, and i18n rendering.\n- **Desktop**: Fixed initialization failure triggered by oversized wallpaper files.\n- **Redis Manager**: Fixed compatibility issues for improved stability.\n\n---\n\n## Also Shipped Recently (v2.0.12 - v2.0.13)\n\nIf you are updating from an earlier GitHub release, recent releases also added:\n- **Rebuilt Docker Manager (v2.0.13)**: Visual management for containers, images, networks, volumes, and Docker Compose on the new micro-app architecture.\n- **ARM64 Micro-App Ecosystem (v2.0.13)**: Expanded official App Center support for 64-bit ARM (`aarch64`) Linux servers (such as Oracle Cloud Free Tier, AWS Graviton, and Raspberry Pi).\n- **Scheduled Task Manager (Beta, v2.0.13)**: Visual cron jobs, script management, execution history, environment variables, and notifications.\n- **GMAI 2.0 Upgrades (v2.0.12)**: Added Anthropic API protocol support (BYO API alongside OpenAI-compatible endpoints) and live session context usage indicators.\n\n---\n\n## Links & Community\n- **Download Desktop Client:** [gmssh.com/download](https://www.gmssh.com/download)\n- **Web Edition:** [web.gmssh.com](https://web.gmssh.com/newweb/)\n- **Self-Hosted Enterprise:** [gmssh.com/enterprise](https://www.gmssh.com/enterprise/)\n- **Documentation:** [docs.gmssh.com/en](https://docs.gmssh.com/en/)\n- **Discussions (Q&A & Ideas):** [Git", "release_date": "2026-12-27T17:25:06Z", "release_url": "https://github.com/GMSSH/GMSSH/releases/tag/v2.0.14", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 843, "forks": 99, "issues": 21, "at": "2026-12-28T15:02:59Z"}, {"stars": 843, "forks": 99, "issues": 21, "at": "2026-12-28T15:17:33Z"}], "langs": []};</script>
 
 </main>
 <footer>

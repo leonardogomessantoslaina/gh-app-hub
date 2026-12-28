@@ -59,7 +59,7 @@
         <div>
           <h1>apple-notes-exporter</h1>
           <div class="muted">kzaremski · kzaremski/apple-notes-exporter</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v2.2.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,16 +83,57 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v2.2.0</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/kzaremski/apple-notes-exporter/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar apple-notes-exporter no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Swift), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Swift e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git
 git clone https://github.com/kzaremski/apple-notes-exporter.git
 cd apple-notes-exporter</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar apple-notes-exporter no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search apple-notes-exporter) ou clonar via PowerShell/Git: git clone https://github.com/kzaremski/apple-notes-exporter.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/kzaremski/apple-notes-exporter.git (Swift)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search apple-notes-exporter) ou rode via Terminal: git clone https://github.com/kzaremski/apple-notes-exporter.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/kzaremski/apple-notes-exporter/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.2.0</span><span class="muted">Publicado em 21/12/2026</span></div><a class="btn tiny" href="https://github.com/kzaremski/apple-notes-exporter/releases/tag/v2.2.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">The promised update before the new year.
+
+### Updates
+- **Automatic update checks** (Sparkle), at most once a day and only with your permission. Nothing about your notes is sent. Turn it off under Apple Notes Exporter &gt; Automatically Check for Updates.
+- The update dialog shows the release notes before you install.
+- **Updating from 2.1 is a manual download, once.** Every release after this one can be installed from inside the app.
+
+### Exporting
+- **Export progress tree.** The export sheet shows every note's status as it goes, following the note being exported. Right-click a note to show it in Finder, open it, retry it if it failed, or copy its details. Show Only Problems filters the tree, and File &gt; Show Last Export reopens a finished export. The plain log is still one toggle away, with copy and an errors-only filter. (#46)
+- **Recently Deleted and hidden folders are left out by default.** Folders Apple Notes itself hides (deleted, in the trash, from a removed account, or under a hidden parent) no longer appear or export unless Include Recently Deleted is on in the note selector. (#56)
+- **No more empty &quot;2001-01-01&quot; notes.** Contentless placeholder rows in the Notes database are skipped. (#45, thanks @Xenvius)
+- **Better time estimate**, weighted by attachments and following the recent rate, in the app and on the command line.
+- **The app remembers** the format, its options, the destination (when it is still reachable) and the note selection between launches.
+- **Default paper follows your region:** Letter in North America and a few other regions, A4 elsewhere.
+
+### Formats
+- **Text colors and highlights** carry into HTML, PDF, EPUB, ENEX, DOCX, ODT and RTF. (#47, thanks @joefirstme)
+- **DOCX and ODT options:** body font and size, page size, orientation, margins and line spacing, in the app, CLI (`--docx-font`, `--docx-font-size`) and MCP. (#48, thanks @woodjobsandtips-cell)
+- **Anytype** export format, Markdown shaped for Anytype's importer with YAML front matter that becomes object properties. (#43)
+- **Vector PDF** for handwritten notes. It reads the Apple Pencil strokes out of the note and redraws them as vector paths, split across pages or one iPad screen per page. Only the handwriting is kept. (#44, thanks @MuhannadYT)
+
+### Incremental sync
+- **Syncs from the app pick up deleted and renamed notes.** The app re-reads the Notes library before every export instead of reporting &quot;all notes are up to date&quot; from a stale copy. (#49, thanks @joefirstme)
+- **A format change is noticed** and every selected note is re-exported in the new format. Only files the sync wrote itself are removed, and it never overwrites a file it did not create.
+- Files that could not be pruned stay in the manifest, so they are retried rather than forgotten.
+
+### Shortcuts, CLI and MCP
+- **Shortcuts can use the app's format options**, with overrides for fonts and PDF page setup.
+- `list-folders --diagnose` and `--include-hidden` explain why a folder is hidden; MCP `list_folders` gains `include_hidden`.
+- MCP `export_notes` gains `docx_font`, `docx_font_size`, `page_size`, `landscape` and `split`.
+- The CLI shows the time left on the progress line.
+
+### Fixes
+- **Notes whose titles differ only by case overwrote each other** on case-insensitive disks. (#52, thanks @camilledamore)
+- **Faster export of notes with attachments.** The Notes database was copied once per note with attachments; it is now copied once per export. (#50, thanks @vzd3v)
+- Links in DOCX and ODT were plain text, and a blocked link's underline leaked into the text after it.
+- ZIP exports shifted file dates an hour during daylight saving time, and a ZIP export now keeps the existing archive until the new one is finished.
+- Each run left a temporary copy of the Notes database behind.
+- Note contents no longer appear in the export log.
+
+### Behavior changes
+- **Recently Deleted and hidden-folder notes are no longer exported by default.** The first in</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/kzaremski/apple-notes-exporter/releases/download/v2.2.0/AppleNotesExporter_v2.2.0.zip" download rel="noopener">⬇ AppleNotesExporter_v2.2.0.zip</a><span class="muted">13,5 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -111,9 +152,9 @@ cd apple-notes-exporter</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 816 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 816 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -122,7 +163,7 @@ cd apple-notes-exporter</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/kzaremski/apple-notes-exporter" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "kzaremski/apple-notes-exporter", "name": "apple-notes-exporter", "owner": "kzaremski", "description": "MacOS app written in Swift that bulk exports Apple Notes (including iCloud Notes) to a multitude of formats preserving note folder structure.", "html_url": "https://github.com/kzaremski/apple-notes-exporter", "homepage": "", "stars": 816, "forks": 52, "language": "Swift", "topics": ["apple-notes", "bulk-operation", "etl", "evernote", "exporter", "macos-app", "obsidian", "pipeline", "swift"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/5505035?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:04Z", "last_synced": "2026-12-28T15:03:04Z", "last_pushed": "2026-12-21T06:33:02Z", "created_at": "2023-02-15T19:31:26Z", "updated_at": "2026-12-28T05:41:29Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 816, "forks": 52, "issues": 1, "at": "2026-12-28T15:02:59Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "kzaremski/apple-notes-exporter", "name": "apple-notes-exporter", "owner": "kzaremski", "description": "MacOS app written in Swift that bulk exports Apple Notes (including iCloud Notes) to a multitude of formats preserving note folder structure.", "html_url": "https://github.com/kzaremski/apple-notes-exporter", "homepage": "", "stars": 816, "forks": 52, "language": "Swift", "topics": ["apple-notes", "bulk-operation", "etl", "evernote", "exporter", "macos-app", "obsidian", "pipeline", "swift"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/5505035?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:04Z", "last_synced": "2026-12-28T15:17:35Z", "last_pushed": "2026-12-21T06:33:02Z", "created_at": "2023-02-15T19:31:26Z", "updated_at": "2026-12-28T05:41:29Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T15:17:17Z", "release_tag": "v2.2.0", "release_name": "v2.2.0", "release_body": "The promised update before the new year.\r\n\r\n### Updates\r\n- **Automatic update checks** (Sparkle), at most once a day and only with your permission. Nothing about your notes is sent. Turn it off under Apple Notes Exporter > Automatically Check for Updates.\r\n- The update dialog shows the release notes before you install.\r\n- **Updating from 2.1 is a manual download, once.** Every release after this one can be installed from inside the app.\r\n\r\n### Exporting\r\n- **Export progress tree.** The export sheet shows every note's status as it goes, following the note being exported. Right-click a note to show it in Finder, open it, retry it if it failed, or copy its details. Show Only Problems filters the tree, and File > Show Last Export reopens a finished export. The plain log is still one toggle away, with copy and an errors-only filter. (#46)\r\n- **Recently Deleted and hidden folders are left out by default.** Folders Apple Notes itself hides (deleted, in the trash, from a removed account, or under a hidden parent) no longer appear or export unless Include Recently Deleted is on in the note selector. (#56)\r\n- **No more empty \"2001-01-01\" notes.** Contentless placeholder rows in the Notes database are skipped. (#45, thanks @Xenvius)\r\n- **Better time estimate**, weighted by attachments and following the recent rate, in the app and on the command line.\r\n- **The app remembers** the format, its options, the destination (when it is still reachable) and the note selection between launches.\r\n- **Default paper follows your region:** Letter in North America and a few other regions, A4 elsewhere.\r\n\r\n### Formats\r\n- **Text colors and highlights** carry into HTML, PDF, EPUB, ENEX, DOCX, ODT and RTF. (#47, thanks @joefirstme)\r\n- **DOCX and ODT options:** body font and size, page size, orientation, margins and line spacing, in the app, CLI (`--docx-font`, `--docx-font-size`) and MCP. (#48, thanks @woodjobsandtips-cell)\r\n- **Anytype** export format, Markdown shaped for Anytype's importer with YAML front matter that becomes object properties. (#43)\r\n- **Vector PDF** for handwritten notes. It reads the Apple Pencil strokes out of the note and redraws them as vector paths, split across pages or one iPad screen per page. Only the handwriting is kept. (#44, thanks @MuhannadYT)\r\n\r\n### Incremental sync\r\n- **Syncs from the app pick up deleted and renamed notes.** The app re-reads the Notes library before every export instead of reporting \"all notes are up to date\" from a stale copy. (#49, thanks @joefirstme)\r\n- **A format change is noticed** and every selected note is re-exported in the new format. Only files the sync wrote itself are removed, and it never overwrites a file it did not create.\r\n- Files that could not be pruned stay in the manifest, so they are retried rather than forgotten.\r\n\r\n### Shortcuts, CLI and MCP\r\n- **Shortcuts can use the app's format options**, with overrides for fonts and PDF page setup.\r\n- `list-folders --diagnose` and `--include-hidden` explain why a folder is hidden; MCP `list_folders` gains `include_hidden`.\r\n- MCP `export_notes` gains `docx_font`, `docx_font_size`, `page_size`, `landscape` and `split`.\r\n- The CLI shows the time left on the progress line.\r\n\r\n### Fixes\r\n- **Notes whose titles differ only by case overwrote each other** on case-insensitive disks. (#52, thanks @camilledamore)\r\n- **Faster export of notes with attachments.** The Notes database was copied once per note with attachments; it is now copied once per export. (#50, thanks @vzd3v)\r\n- Links in DOCX and ODT were plain text, and a blocked link's underline leaked into the text after it.\r\n- ZIP exports shifted file dates an hour during daylight saving time, and a ZIP export now keeps the existing archive until the new one is finished.\r\n- Each run left a temporary copy of the Notes database behind.\r\n- Note contents no longer appear in the export log.\r\n\r\n### Behavior changes\r\n- **Recently Deleted and hidden-folder notes are no longer exported by default.** The first in", "release_date": "2026-12-21T05:58:49Z", "release_url": "https://github.com/kzaremski/apple-notes-exporter/releases/tag/v2.2.0", "release_prerelease": 0, "release_assets": [{"name": "AppleNotesExporter_v2.2.0.zip", "size": 14202214, "url": "https://github.com/kzaremski/apple-notes-exporter/releases/download/v2.2.0/AppleNotesExporter_v2.2.0.zip"}], "android_stores": [], "snapshots": [{"stars": 816, "forks": 52, "issues": 1, "at": "2026-12-28T15:02:59Z"}, {"stars": 816, "forks": 52, "issues": 1, "at": "2026-12-28T15:17:33Z"}], "langs": []};</script>
 
 </main>
 <footer>

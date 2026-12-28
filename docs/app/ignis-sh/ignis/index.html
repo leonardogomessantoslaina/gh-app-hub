@@ -59,7 +59,7 @@
         <div>
           <h1>ignis</h1>
           <div class="muted">ignis-sh · ignis-sh/ignis</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.6.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,13 +83,50 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.6.0</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/ignis-sh/ignis/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar ignis como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://ignis-sh.github.io/ignis/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir ignis no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de ignis aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar ignis no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search ignis) ou clonar via PowerShell/Git: git clone https://github.com/ignis-sh/ignis.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/ignis-sh/ignis.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search ignis) ou rode via Terminal: git clone https://github.com/ignis-sh/ignis.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/ignis-sh/ignis/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.6.0</span><span class="muted">Publicado em 01/08/2026</span></div><a class="btn tiny" href="https://github.com/ignis-sh/ignis/releases/tag/v0.6.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">This is the final release of Ignis implemented in Python before the Rust rewrite.
+
+If you are on `v0.5.1`, it is recommended to stick with it and move once the rewrite is complete.
+
+## What's Changed
+* fix(HyprlandService): parse event data correctly with multiple &quot;&gt;&gt;&quot; by @ratson in https://github.com/ignis-sh/ignis/pull/222
+* fix!(`HyprlandService`): rename method to match return type by @ratson in https://github.com/ignis-sh/ignis/pull/223
+* fix(`SystemTrayService`): do not init item if another task with the same bus name is already running by @linkfrg in https://github.com/ignis-sh/ignis/pull/224
+* feat!: store options in `XDG_DATA_HOME` by @linkfrg in https://github.com/ignis-sh/ignis/pull/225
+* fix(`HyprlandService`): do not add object if its data is empty by @linkfrg in https://github.com/ignis-sh/ignis/pull/229
+* refactor: unify `Gio.Menu` generation via `IgnisMenuModel` by @linkfrg in https://github.com/ignis-sh/ignis/pull/236
+* fix(`IgnisApp`): inherit parameters passed to `apply_css()` in `reload_css()` by @linkfrg in https://github.com/ignis-sh/ignis/pull/245
+* fix!(`ListBox`): do not activate row on `select_row()` by @linkfrg in https://github.com/ignis-sh/ignis/pull/248
+* fix(`ListBox`): update `rows` property when child list is modified via methods by @linkfrg in https://github.com/ignis-sh/ignis/pull/246
+* feat(cli): support relative file paths by @linkfrg in https://github.com/ignis-sh/ignis/pull/247
+* fix(`IgnisMenuModel`): correctly release items and actions of the old menu model by @linkfrg in https://github.com/ignis-sh/ignis/pull/238
+* refactor: move to using linkfrg/gi-stubs-extra by @linkfrg in https://github.com/ignis-sh/ignis/pull/252
+* nix: General improvements to the package by @MOIS3Y in https://github.com/ignis-sh/ignis/pull/239
+* fix(nix): directly use the Ignis executable on reload by @linkfrg in https://github.com/ignis-sh/ignis/pull/268
+* feat(`HyprlandService`): support `moveworkspace` event by @linkfrg in https://github.com/ignis-sh/ignis/pull/272
+* fix(`Window`): improve handling of size changes for `dynamic_input_region` by @linkfrg in https://github.com/ignis-sh/ignis/pull/274
+* feat!(cli): move to `typer` by @linkfrg in https://github.com/ignis-sh/ignis/pull/277
+* feat!: use `rich` exception tracebacks by @linkfrg in https://github.com/ignis-sh/ignis/pull/279
+* fix(`HyprlandService`): use `moveworkspacev2` instead of `moveworkspace` by @linkfrg in https://github.com/ignis-sh/ignis/pull/281
+* feat: add support for `end_char` in `Utils.send_socket()` by @linkfrg in https://github.com/ignis-sh/ignis/pull/282
+* fix(`NiriService`): use end character in `send_command()` by @linkfrg in https://github.com/ignis-sh/ignis/pull/283
+* docs: add ``Void Linux`` installation section by @linkfrg in https://github.com/ignis-sh/ignis/pull/286
+* feat(`NiriService`): add `overview_opened` property by @Rikiub in https://github.com/ignis-sh/ignis/pull/289
+* fix(NiriService): adapt event stream initialization to new IPC event by @regenman in https://github.com/ignis-sh/ignis/pull/291
+* fix(`utils/file`): raise `TypeError` exceptions by @emmanuel-ferdman in https://github.com/ignis-sh/ignis/pull/292
+* Revert &quot;feat!(cli): move to `typer` (#277)&quot; by @linkfrg in https://github.com/ignis-sh/ignis/pull/301
+* feat!(cli): small improvements to CLI messages &amp; command names by @linkfrg in https://github.com/ignis-sh/ignis/pull/302
+* docs: use `sphinx-click` to autogenerate cli documentation by @linkfrg in https://github.com/ignis-sh/ignis/pull/303
+* github(workflows): cache `libcairo2-dev` in `static.yaml` by @linkfrg in https://github.com/ignis-sh/ignis/pull/304
+* feat!: export widgets by @linkfrg in https://github.com/ignis-sh/ignis/pull/299
+* feat!: export utils by @linkfrg in https://github.com/ignis-sh/ignis/pull/300
+* fix(options): remove `is_sphinx_build` check where unnecessary by @linkfrg in https://github.com/ignis-sh/ignis/pull/308
+* github(workflows): cache pip dependencie</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -109,9 +146,9 @@
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 698 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 698 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -120,7 +157,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://ignis-sh.github.io/ignis/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "ignis-sh/ignis", "name": "ignis", "owner": "ignis-sh", "description": "A widget framework for building desktop shells, written and configurable in Python", "html_url": "https://github.com/ignis-sh/ignis", "homepage": "https://ignis-sh.github.io/ignis/", "stars": 698, "forks": 46, "language": "Python", "topics": ["desktop-environment", "gtk4", "ignis", "linux-desktop", "python", "unixporn", "wayland", "widget"], "license": "LGPL-2.1", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/214555942?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:13Z", "last_synced": "2026-12-28T15:03:13Z", "last_pushed": "2026-12-25T16:57:55Z", "created_at": "2024-07-28T11:31:25Z", "updated_at": "2026-12-24T16:27:26Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 698, "forks": 46, "issues": 68, "at": "2026-12-28T15:02:59Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "ignis-sh/ignis", "name": "ignis", "owner": "ignis-sh", "description": "A widget framework for building desktop shells, written and configurable in Python", "html_url": "https://github.com/ignis-sh/ignis", "homepage": "https://ignis-sh.github.io/ignis/", "stars": 698, "forks": 46, "language": "Python", "topics": ["desktop-environment", "gtk4", "ignis", "linux-desktop", "python", "unixporn", "wayland", "widget"], "license": "LGPL-2.1", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/214555942?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:13Z", "last_synced": "2026-12-28T15:17:46Z", "last_pushed": "2026-12-25T16:57:55Z", "created_at": "2024-07-28T11:31:25Z", "updated_at": "2026-12-24T16:27:26Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T15:17:25Z", "release_tag": "v0.6.0", "release_name": "v0.6.0", "release_body": "This is the final release of Ignis implemented in Python before the Rust rewrite.\r\n\r\nIf you are on `v0.5.1`, it is recommended to stick with it and move once the rewrite is complete.\r\n\r\n## What's Changed\r\n* fix(HyprlandService): parse event data correctly with multiple \">>\" by @ratson in https://github.com/ignis-sh/ignis/pull/222\r\n* fix!(`HyprlandService`): rename method to match return type by @ratson in https://github.com/ignis-sh/ignis/pull/223\r\n* fix(`SystemTrayService`): do not init item if another task with the same bus name is already running by @linkfrg in https://github.com/ignis-sh/ignis/pull/224\r\n* feat!: store options in `XDG_DATA_HOME` by @linkfrg in https://github.com/ignis-sh/ignis/pull/225\r\n* fix(`HyprlandService`): do not add object if its data is empty by @linkfrg in https://github.com/ignis-sh/ignis/pull/229\r\n* refactor: unify `Gio.Menu` generation via `IgnisMenuModel` by @linkfrg in https://github.com/ignis-sh/ignis/pull/236\r\n* fix(`IgnisApp`): inherit parameters passed to `apply_css()` in `reload_css()` by @linkfrg in https://github.com/ignis-sh/ignis/pull/245\r\n* fix!(`ListBox`): do not activate row on `select_row()` by @linkfrg in https://github.com/ignis-sh/ignis/pull/248\r\n* fix(`ListBox`): update `rows` property when child list is modified via methods by @linkfrg in https://github.com/ignis-sh/ignis/pull/246\r\n* feat(cli): support relative file paths by @linkfrg in https://github.com/ignis-sh/ignis/pull/247\r\n* fix(`IgnisMenuModel`): correctly release items and actions of the old menu model by @linkfrg in https://github.com/ignis-sh/ignis/pull/238\r\n* refactor: move to using linkfrg/gi-stubs-extra by @linkfrg in https://github.com/ignis-sh/ignis/pull/252\r\n* nix: General improvements to the package by @MOIS3Y in https://github.com/ignis-sh/ignis/pull/239\r\n* fix(nix): directly use the Ignis executable on reload by @linkfrg in https://github.com/ignis-sh/ignis/pull/268\r\n* feat(`HyprlandService`): support `moveworkspace` event by @linkfrg in https://github.com/ignis-sh/ignis/pull/272\r\n* fix(`Window`): improve handling of size changes for `dynamic_input_region` by @linkfrg in https://github.com/ignis-sh/ignis/pull/274\r\n* feat!(cli): move to `typer` by @linkfrg in https://github.com/ignis-sh/ignis/pull/277\r\n* feat!: use `rich` exception tracebacks by @linkfrg in https://github.com/ignis-sh/ignis/pull/279\r\n* fix(`HyprlandService`): use `moveworkspacev2` instead of `moveworkspace` by @linkfrg in https://github.com/ignis-sh/ignis/pull/281\r\n* feat: add support for `end_char` in `Utils.send_socket()` by @linkfrg in https://github.com/ignis-sh/ignis/pull/282\r\n* fix(`NiriService`): use end character in `send_command()` by @linkfrg in https://github.com/ignis-sh/ignis/pull/283\r\n* docs: add ``Void Linux`` installation section by @linkfrg in https://github.com/ignis-sh/ignis/pull/286\r\n* feat(`NiriService`): add `overview_opened` property by @Rikiub in https://github.com/ignis-sh/ignis/pull/289\r\n* fix(NiriService): adapt event stream initialization to new IPC event by @regenman in https://github.com/ignis-sh/ignis/pull/291\r\n* fix(`utils/file`): raise `TypeError` exceptions by @emmanuel-ferdman in https://github.com/ignis-sh/ignis/pull/292\r\n* Revert \"feat!(cli): move to `typer` (#277)\" by @linkfrg in https://github.com/ignis-sh/ignis/pull/301\r\n* feat!(cli): small improvements to CLI messages & command names by @linkfrg in https://github.com/ignis-sh/ignis/pull/302\r\n* docs: use `sphinx-click` to autogenerate cli documentation by @linkfrg in https://github.com/ignis-sh/ignis/pull/303\r\n* github(workflows): cache `libcairo2-dev` in `static.yaml` by @linkfrg in https://github.com/ignis-sh/ignis/pull/304\r\n* feat!: export widgets by @linkfrg in https://github.com/ignis-sh/ignis/pull/299\r\n* feat!: export utils by @linkfrg in https://github.com/ignis-sh/ignis/pull/300\r\n* fix(options): remove `is_sphinx_build` check where unnecessary by @linkfrg in https://github.com/ignis-sh/ignis/pull/308\r\n* github(workflows): cache pip dependencie", "release_date": "2026-08-01T13:57:29Z", "release_url": "https://github.com/ignis-sh/ignis/releases/tag/v0.6.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 698, "forks": 46, "issues": 68, "at": "2026-12-28T15:02:59Z"}, {"stars": 698, "forks": 46, "issues": 68, "at": "2026-12-28T15:17:33Z"}], "langs": []};</script>
 
 </main>
 <footer>

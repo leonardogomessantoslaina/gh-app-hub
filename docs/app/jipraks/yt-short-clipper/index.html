@@ -59,7 +59,7 @@
         <div>
           <h1>yt-short-clipper</h1>
           <div class="muted">jipraks · jipraks/yt-short-clipper</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v2.0.7-beta</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,16 +83,98 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v2.0.7-beta</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/jipraks/yt-short-clipper/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar yt-short-clipper no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute yt-short-clipper no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git nodejs
 git clone https://github.com/jipraks/yt-short-clipper.git
 cd yt-short-clipper</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar yt-short-clipper no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search yt-short-clipper) ou clonar via PowerShell/Git: git clone https://github.com/jipraks/yt-short-clipper.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/jipraks/yt-short-clipper.git (TypeScript)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search yt-short-clipper) ou rode via Terminal: git clone https://github.com/jipraks/yt-short-clipper.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/jipraks/yt-short-clipper/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.0.7-beta</span><span class="muted">Publicado em 20/09/2026</span></div><a class="btn tiny" href="https://github.com/jipraks/yt-short-clipper/releases/tag/v2.0.7-beta" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">YT Short Clipper v2.0.7-beta</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># YT Short Clipper v2.0.7-beta
+
+This release removes the API key as a starting requirement, adds a raw 16:9 export for manual editing, and stops clips from cutting off mid-sentence.
+
+---
+
+## ✨ What's New
+
+### 💳 In-App AI Credit — No API Key Needed
+
+You can now use the app without signing up for an AI provider or pasting an API key anywhere.
+
+An AI wallet is created for you automatically on first launch. Your balance sits at the bottom of the sidebar, and **Top Up** opens a QRIS invoice you pay with any Indonesian e-wallet or banking app.
+
+| | |
+|---|---|
+| Quick amounts | $5, $10, $25, $50 — or any amount in between |
+| Payment | QRIS — scan, pay, balance lands automatically |
+| Signup | None. No email, no password |
+| Existing setup | Untouched — your own API key still works, see below |
+
+Bringing your own provider still works exactly as before. Pick it under **AI Models**; nothing about that flow changed.
+
+#### ⚠️ Important Notes
+
+- **Back up your account key.** Your balance belongs to a key stored on this computer, not to an email address. Go to **AI Models → Export Account Key** and keep the file somewhere safe. If you reinstall Windows, move to another PC, or your disk fails without that key, **the balance cannot be recovered — not even by support.**
+- That same key is also how you *move* your balance to another computer: export it here, then restore it there.
+- Anyone holding the key can spend the balance. Treat it like cash.
+
+---
+
+### 🖼 Original 16:9 Reframe Mode
+
+A third option in the **Process Clips** dialog, next to Face Tracking and Centered.
+
+It keeps the source framing instead of producing a 9:16 portrait clip — full-quality footage you can take into Premiere, CapCut, or DaVinci and frame yourself.
+
+It is also the **fastest** of the three by a wide margin, because it skips the reframing pass entirely: no face tracking, and no re-encode of the video.
+
+Captions, hook text, and watermarks all still work in this mode if you want them burned in.
+
+---
+
+### ⏱ Clip Timing — No More Sentences Cut Off
+
+Clips used to end while the speaker was still talking. That was not a bug in the cutting — it came from how YouTube subtitles are timed. A subtitle cue ends where the *next* cue begins, not where the sentence ends, so a clip cut exactly at the cue boundary lands mid-thought.
+
+Every clip now keeps a little footage on both sides. Under **Settings → Clip Timing**:
+
+| Setting | Default | What it does |
+|---|---|---|
+| Lead-in | 1.5s | Kept before the start the AI picked |
+| Tail-out | 2.5s | Kept after the end the AI picked |
+
+The defaults are deliberately uneven — the trailing edge is the one that actually cuts explanations off. Set both to `0` to get the old exact-range behaviour back.
+
+Captions shift along with the cut, so they stay in sync.
+
+---
+
+### 🤖 Model Picker in the Sidebar
+
+Which model to run is a per-video decision — a long interview wants something cheap, a dense talk wants something better — so it now lives in the sidebar where every page can reach it, instead of only on the AI Models page.
+
+---
+
+## 🛠 Bug Fixes &amp; Improvements
+
+### 💬 Captions Sized to the Actual Frame
+
+- Caption styling was hardcoded to a 1080×1920 portrait canvas. On any other aspect ratio the text came out stretched flat and unreadable.
+- Captions now scale to the clip's real resolution. Portrait output is **unchanged** — pixel for pixel identical to previous releases.
+
+### 🔍 Clearer Errors
+
+- A failed run used to say only &quot;The AI service rejected the request&quot;. Errors now name the request that failed, its status, and what the app was doing at the time.
+- Key issuance is reported in the run log, which separates an account problem from an inference problem at a glance.
+- A failed activation no longer looks like a successful one.
+
+### 🌐 Faster, Leaner Launch Requests
+
+- Update checks, notifications, and the sidebar links moved to the new v2 API.
+- These requests no longe</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/jipraks/yt-short-clipper/releases/download/v2.0.7-beta/YTShortClipperV2_2.0.7-beta_x64_portable.zip" download rel="noopener">⬇ YTShortClipperV2_2.0.7-beta_x64_portable.zip</a><span class="muted">221,9 MB</span></li><li class="asset-item"><a href="https://github.com/jipraks/yt-short-clipper/releases/download/v2.0.7-beta/YTShortClipperV2_2.0.7-beta_x64_update.zip" download rel="noopener">⬇ YTShortClipperV2_2.0.7-beta_x64_update.zip</a><span class="muted">100,2 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -111,9 +193,9 @@ cd yt-short-clipper</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 1.152 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 1.152 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -122,7 +204,7 @@ cd yt-short-clipper</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/jipraks/yt-short-clipper" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "jipraks/yt-short-clipper", "name": "yt-short-clipper", "owner": "jipraks", "description": "Windows desktop app that turns long-form YouTube videos into 9:16 short-form clips — AI highlight detection, face-tracking portrait reframe, and word-by-word captions.", "html_url": "https://github.com/jipraks/yt-short-clipper", "homepage": "", "stars": 1152, "forks": 323, "language": "TypeScript", "topics": ["ai-video", "content-creation", "ffmpeg", "instagram-reels", "llm", "mediapipe", "python", "react", "rust", "short-form-video", "tauri", "tauri-app", "tiktok", "typescript", "video-editing", "youtube-shorts", "yt-dlp"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/10278519?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:06Z", "last_synced": "2026-12-28T15:03:06Z", "last_pushed": "2026-11-26T07:39:43Z", "created_at": "2026-01-15T09:55:34Z", "updated_at": "2026-12-26T19:18:04Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1152, "forks": 323, "issues": 1, "at": "2026-12-28T15:02:59Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "jipraks/yt-short-clipper", "name": "yt-short-clipper", "owner": "jipraks", "description": "Windows desktop app that turns long-form YouTube videos into 9:16 short-form clips — AI highlight detection, face-tracking portrait reframe, and word-by-word captions.", "html_url": "https://github.com/jipraks/yt-short-clipper", "homepage": "", "stars": 1152, "forks": 323, "language": "TypeScript", "topics": ["ai-video", "content-creation", "ffmpeg", "instagram-reels", "llm", "mediapipe", "python", "react", "rust", "short-form-video", "tauri", "tauri-app", "tiktok", "typescript", "video-editing", "youtube-shorts", "yt-dlp"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/10278519?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:06Z", "last_synced": "2026-12-28T15:17:38Z", "last_pushed": "2026-11-26T07:39:43Z", "created_at": "2026-01-15T09:55:34Z", "updated_at": "2026-12-26T19:18:04Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T15:16:19Z", "release_tag": "v2.0.7-beta", "release_name": "YT Short Clipper v2.0.7-beta", "release_body": "# YT Short Clipper v2.0.7-beta\r\n\r\nThis release removes the API key as a starting requirement, adds a raw 16:9 export for manual editing, and stops clips from cutting off mid-sentence.\r\n\r\n---\r\n\r\n## ✨ What's New\r\n\r\n### 💳 In-App AI Credit — No API Key Needed\r\n\r\nYou can now use the app without signing up for an AI provider or pasting an API key anywhere.\r\n\r\nAn AI wallet is created for you automatically on first launch. Your balance sits at the bottom of the sidebar, and **Top Up** opens a QRIS invoice you pay with any Indonesian e-wallet or banking app.\r\n\r\n| | |\r\n|---|---|\r\n| Quick amounts | $5, $10, $25, $50 — or any amount in between |\r\n| Payment | QRIS — scan, pay, balance lands automatically |\r\n| Signup | None. No email, no password |\r\n| Existing setup | Untouched — your own API key still works, see below |\r\n\r\nBringing your own provider still works exactly as before. Pick it under **AI Models**; nothing about that flow changed.\r\n\r\n#### ⚠️ Important Notes\r\n\r\n- **Back up your account key.** Your balance belongs to a key stored on this computer, not to an email address. Go to **AI Models → Export Account Key** and keep the file somewhere safe. If you reinstall Windows, move to another PC, or your disk fails without that key, **the balance cannot be recovered — not even by support.**\r\n- That same key is also how you *move* your balance to another computer: export it here, then restore it there.\r\n- Anyone holding the key can spend the balance. Treat it like cash.\r\n\r\n---\r\n\r\n### 🖼 Original 16:9 Reframe Mode\r\n\r\nA third option in the **Process Clips** dialog, next to Face Tracking and Centered.\r\n\r\nIt keeps the source framing instead of producing a 9:16 portrait clip — full-quality footage you can take into Premiere, CapCut, or DaVinci and frame yourself.\r\n\r\nIt is also the **fastest** of the three by a wide margin, because it skips the reframing pass entirely: no face tracking, and no re-encode of the video.\r\n\r\nCaptions, hook text, and watermarks all still work in this mode if you want them burned in.\r\n\r\n---\r\n\r\n### ⏱ Clip Timing — No More Sentences Cut Off\r\n\r\nClips used to end while the speaker was still talking. That was not a bug in the cutting — it came from how YouTube subtitles are timed. A subtitle cue ends where the *next* cue begins, not where the sentence ends, so a clip cut exactly at the cue boundary lands mid-thought.\r\n\r\nEvery clip now keeps a little footage on both sides. Under **Settings → Clip Timing**:\r\n\r\n| Setting | Default | What it does |\r\n|---|---|---|\r\n| Lead-in | 1.5s | Kept before the start the AI picked |\r\n| Tail-out | 2.5s | Kept after the end the AI picked |\r\n\r\nThe defaults are deliberately uneven — the trailing edge is the one that actually cuts explanations off. Set both to `0` to get the old exact-range behaviour back.\r\n\r\nCaptions shift along with the cut, so they stay in sync.\r\n\r\n---\r\n\r\n### 🤖 Model Picker in the Sidebar\r\n\r\nWhich model to run is a per-video decision — a long interview wants something cheap, a dense talk wants something better — so it now lives in the sidebar where every page can reach it, instead of only on the AI Models page.\r\n\r\n---\r\n\r\n## 🛠 Bug Fixes & Improvements\r\n\r\n### 💬 Captions Sized to the Actual Frame\r\n\r\n- Caption styling was hardcoded to a 1080×1920 portrait canvas. On any other aspect ratio the text came out stretched flat and unreadable.\r\n- Captions now scale to the clip's real resolution. Portrait output is **unchanged** — pixel for pixel identical to previous releases.\r\n\r\n### 🔍 Clearer Errors\r\n\r\n- A failed run used to say only \"The AI service rejected the request\". Errors now name the request that failed, its status, and what the app was doing at the time.\r\n- Key issuance is reported in the run log, which separates an account problem from an inference problem at a glance.\r\n- A failed activation no longer looks like a successful one.\r\n\r\n### 🌐 Faster, Leaner Launch Requests\r\n\r\n- Update checks, notifications, and the sidebar links moved to the new v2 API.\r\n- These requests no longe", "release_date": "2026-09-20T13:44:05Z", "release_url": "https://github.com/jipraks/yt-short-clipper/releases/tag/v2.0.7-beta", "release_prerelease": 0, "release_assets": [{"name": "YTShortClipperV2_2.0.7-beta_x64_portable.zip", "size": 232676682, "url": "https://github.com/jipraks/yt-short-clipper/releases/download/v2.0.7-beta/YTShortClipperV2_2.0.7-beta_x64_portable.zip"}, {"name": "YTShortClipperV2_2.0.7-beta_x64_update.zip", "size": 105081031, "url": "https://github.com/jipraks/yt-short-clipper/releases/download/v2.0.7-beta/YTShortClipperV2_2.0.7-beta_x64_update.zip"}], "android_stores": [], "snapshots": [{"stars": 1152, "forks": 323, "issues": 1, "at": "2026-12-28T15:02:59Z"}, {"stars": 1152, "forks": 323, "issues": 1, "at": "2026-12-28T15:17:33Z"}], "langs": []};</script>
 
 </main>
 <footer>

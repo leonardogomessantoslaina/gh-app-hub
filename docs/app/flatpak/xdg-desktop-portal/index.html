@@ -59,7 +59,7 @@
         <div>
           <h1>xdg-desktop-portal</h1>
           <div class="muted">flatpak · flatpak/xdg-desktop-portal</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">1.22.2</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,14 +83,64 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão 1.22.2</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/flatpak/xdg-desktop-portal/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar xdg-desktop-portal como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://flatpak.github.io/xdg-desktop-portal/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir xdg-desktop-portal no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de xdg-desktop-portal aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar xdg-desktop-portal no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search xdg-desktop-portal) ou clonar via PowerShell/Git: git clone https://github.com/flatpak/xdg-desktop-portal.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/flatpak/xdg-desktop-portal.git (C)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search xdg-desktop-portal) ou rode via Terminal: git clone https://github.com/flatpak/xdg-desktop-portal.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/flatpak/xdg-desktop-portal/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">1.22.2</span><span class="muted">Publicado em 16/12/2026</span></div><a class="btn tiny" href="https://github.com/flatpak/xdg-desktop-portal/releases/tag/1.22.2" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">Bug Fixes:
+
+- Fix PID namespace detection always failing for Flatpak applications
+  (#2176)
+- Harden the handling of untrusted file descriptor indices and PID
+  lookups by validating file descriptor handle indices in the Document
+  Portal and File Transfer portals and verifying Flatpak callers are
+  still alive when opening their sandbox pidfd (#2156, #2176)
+- Fix the whole portal aborting when a session is created without a handle
+  token (#2038)
+- Fix the whole portal crashing with a use-after-free when a caller
+  disconnects during a method call (#2074)
+- Fix long freezes when a D-Bus peer disconnects while a portal handler is
+  running, e.g. when opening a directory D-Bus activates a file manager
+  (#2108)
+- Fix a deadlock in the Document Portal when a sandboxed application
+  selects many files at once (#2134)
+- Fix a race in the Inhibit portal where closing a request early could
+  keep the inhibition active until the caller disconnects (#2199)
+- Fix Dynamic Launcher tokens not being redeemable by a different process
+  than the requesting one, e.g. when GNOME Software passes a token to
+  Epiphany (#2216)
+- Fix the File Chooser not opening in the requested current folder for
+  sandboxed applications (#2226)
+- Fix opening files via the Document Portal on systems with a
+  non-standard XDG_RUNTIME_DIR (#2021)
+- Fix registering file:// URIs for the right application in the OpenURI
+  Portal (#2046)
+- Fix trashing files when the trash directory has unexpected permissions
+  (#2088)
+- Fix file transfers of files on filesystems using large inode numbers
+  (#2106)
+- Fix crashes and leaks when handling session restore tokens (#2114)
+- Fix PID mapping failing when duplicate PIDs are passed (#2135)
+- Fix a use-after-free in the File Transfer portal (#2155)
+- Fix spurious duplicate instances of Flatpak applications being launched
+  (#2166)
+- Fix launched applications inheriting the portal's environment overrides,
+  e.g. GIO_USE_VFS, which broke GVfs usage in launched applications
+  (#2186)
+- Fix stale directory entries in the Document Portal FUSE filesystem
+  (#2202)
+- Fix the Document Portal taking over a FUSE mount that is still in use
+  by another instance (#2223)
+- Fix the Location portal failing against some geoclue servers (#2225)
+- Fix reference leaks when closing sessions and fix the Location portal
+  handling location updates for closed sessions (#2236)
+- Fix sharing memfds that already have the required seals (#2240)
+- Fix build failures with newer GLib versions (#2051)
+- Fix build failures against libfuse 3.15 (#2256)
+- Fix several memory leaks (#2149, #2221)</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/flatpak/xdg-desktop-portal/releases/download/1.22.2/xdg-desktop-portal-1.22.2.tar.xz" download rel="noopener">⬇ xdg-desktop-portal-1.22.2.tar.xz</a><span class="muted">1,2 MB</span></li><li class="asset-item"><a href="https://github.com/flatpak/xdg-desktop-portal/releases/download/1.22.2/xdg-desktop-portal-1.22.2.tar.xz.sha256sum" download rel="noopener">⬇ xdg-desktop-portal-1.22.2.tar.xz.sha256sum</a><span class="muted">99 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -109,9 +159,9 @@
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 854 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 854 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -120,7 +170,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://flatpak.github.io/xdg-desktop-portal/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "flatpak/xdg-desktop-portal", "name": "xdg-desktop-portal", "owner": "flatpak", "description": "Desktop integration portal", "html_url": "https://github.com/flatpak/xdg-desktop-portal", "homepage": "https://flatpak.github.io/xdg-desktop-portal/", "stars": 854, "forks": 306, "language": "C", "topics": ["flatpak", "linux", "linux-desktop", "sandboxing"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/19473042?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:13Z", "last_synced": "2026-12-28T15:03:13Z", "last_pushed": "2026-12-18T00:35:49Z", "created_at": "2016-06-20T13:39:37Z", "updated_at": "2026-12-27T07:14:25Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 854, "forks": 306, "issues": 261, "at": "2026-12-28T15:02:59Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "flatpak/xdg-desktop-portal", "name": "xdg-desktop-portal", "owner": "flatpak", "description": "Desktop integration portal", "html_url": "https://github.com/flatpak/xdg-desktop-portal", "homepage": "https://flatpak.github.io/xdg-desktop-portal/", "stars": 854, "forks": 306, "language": "C", "topics": ["flatpak", "linux", "linux-desktop", "sandboxing"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/19473042?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:13Z", "last_synced": "2026-12-28T15:17:46Z", "last_pushed": "2026-12-18T00:35:49Z", "created_at": "2016-06-20T13:39:37Z", "updated_at": "2026-12-27T07:14:25Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T15:17:14Z", "release_tag": "1.22.2", "release_name": "1.22.2", "release_body": "Bug Fixes:\n\n- Fix PID namespace detection always failing for Flatpak applications\n  (#2176)\n- Harden the handling of untrusted file descriptor indices and PID\n  lookups by validating file descriptor handle indices in the Document\n  Portal and File Transfer portals and verifying Flatpak callers are\n  still alive when opening their sandbox pidfd (#2156, #2176)\n- Fix the whole portal aborting when a session is created without a handle\n  token (#2038)\n- Fix the whole portal crashing with a use-after-free when a caller\n  disconnects during a method call (#2074)\n- Fix long freezes when a D-Bus peer disconnects while a portal handler is\n  running, e.g. when opening a directory D-Bus activates a file manager\n  (#2108)\n- Fix a deadlock in the Document Portal when a sandboxed application\n  selects many files at once (#2134)\n- Fix a race in the Inhibit portal where closing a request early could\n  keep the inhibition active until the caller disconnects (#2199)\n- Fix Dynamic Launcher tokens not being redeemable by a different process\n  than the requesting one, e.g. when GNOME Software passes a token to\n  Epiphany (#2216)\n- Fix the File Chooser not opening in the requested current folder for\n  sandboxed applications (#2226)\n- Fix opening files via the Document Portal on systems with a\n  non-standard XDG_RUNTIME_DIR (#2021)\n- Fix registering file:// URIs for the right application in the OpenURI\n  Portal (#2046)\n- Fix trashing files when the trash directory has unexpected permissions\n  (#2088)\n- Fix file transfers of files on filesystems using large inode numbers\n  (#2106)\n- Fix crashes and leaks when handling session restore tokens (#2114)\n- Fix PID mapping failing when duplicate PIDs are passed (#2135)\n- Fix a use-after-free in the File Transfer portal (#2155)\n- Fix spurious duplicate instances of Flatpak applications being launched\n  (#2166)\n- Fix launched applications inheriting the portal's environment overrides,\n  e.g. GIO_USE_VFS, which broke GVfs usage in launched applications\n  (#2186)\n- Fix stale directory entries in the Document Portal FUSE filesystem\n  (#2202)\n- Fix the Document Portal taking over a FUSE mount that is still in use\n  by another instance (#2223)\n- Fix the Location portal failing against some geoclue servers (#2225)\n- Fix reference leaks when closing sessions and fix the Location portal\n  handling location updates for closed sessions (#2236)\n- Fix sharing memfds that already have the required seals (#2240)\n- Fix build failures with newer GLib versions (#2051)\n- Fix build failures against libfuse 3.15 (#2256)\n- Fix several memory leaks (#2149, #2221)", "release_date": "2026-12-16T02:31:01Z", "release_url": "https://github.com/flatpak/xdg-desktop-portal/releases/tag/1.22.2", "release_prerelease": 0, "release_assets": [{"name": "xdg-desktop-portal-1.22.2.tar.xz", "size": 1270180, "url": "https://github.com/flatpak/xdg-desktop-portal/releases/download/1.22.2/xdg-desktop-portal-1.22.2.tar.xz"}, {"name": "xdg-desktop-portal-1.22.2.tar.xz.sha256sum", "size": 99, "url": "https://github.com/flatpak/xdg-desktop-portal/releases/download/1.22.2/xdg-desktop-portal-1.22.2.tar.xz.sha256sum"}], "android_stores": [], "snapshots": [{"stars": 854, "forks": 306, "issues": 261, "at": "2026-12-28T15:02:59Z"}, {"stars": 854, "forks": 306, "issues": 261, "at": "2026-12-28T15:17:33Z"}], "langs": []};</script>
 
 </main>
 <footer>

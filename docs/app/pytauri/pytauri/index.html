@@ -59,7 +59,7 @@
         <div>
           <h1>pytauri</h1>
           <div class="muted">pytauri · pytauri/pytauri</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.8.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,13 +83,116 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.8.0</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/pytauri/pytauri/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar pytauri como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://pytauri.github.io/pytauri/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir pytauri no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de pytauri aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar pytauri no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search pytauri) ou clonar via PowerShell/Git: git clone https://github.com/pytauri/pytauri.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/pytauri/pytauri.git (Rust)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search pytauri) ou rode via Terminal: git clone https://github.com/pytauri/pytauri.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/pytauri/pytauri/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.8.0</span><span class="muted">Publicado em 02/09/2025</span></div><a class="btn tiny" href="https://github.com/pytauri/pytauri/releases/tag/v0.8.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## Highlights
+
+### Official Discord Server
+
+&gt; - [#266](https://github.com/pytauri/pytauri/pull/266) - docs: add discord server link.
+
+[![Discord]][Discord#link]
+
+PyTauri now has an [official Discord server](https://discord.gg/TaXhVp7Shw)! Everyone is welcome to join and chat with PyTauri users and developers 😇!
+
+[Discord]: https://img.shields.io/discord/1411349756202188942?logo=discord&amp;label=discord
+[Discord#link]: https://discord.gg/TaXhVp7Shw
+
+### `WebviewWindowBuilder` bindings
+
+&gt; - [#265](https://github.com/pytauri/pytauri/pull/265) - feat(pytauri): add `WebviewWindowBuilder` bindings.
+
+Now we can create new `WebviewWindow` from python:
+
+```python
+import json
+
+from pytauri import AppHandle, WebviewUrl
+from pytauri.webview import WebviewWindow, WebviewWindowBuilder
+
+
+def create_new_webview_window(manager: AppHandle) -&gt; WebviewWindow:
+    webview_window = WebviewWindow(
+        manager,
+        &quot;new_window&quot;,
+        WebviewUrl.External(&quot;https://example.com&quot;),
+        transparent=True,
+    )
+
+    # or use `WebviewWindowBuilder`
+    webview_window = WebviewWindowBuilder.from_config(
+        manager,
+        {&quot;label&quot;: &quot;new_window_1&quot;, &quot;url&quot;: &quot;https://example.com&quot;, &quot;transparent&quot;: True},
+    )
+
+    # or use json str/bytes config
+    webview_window = WebviewWindowBuilder.from_config(
+        manager,
+        json.dumps(
+            {&quot;label&quot;: &quot;new_window_2&quot;, &quot;url&quot;: &quot;https://example.com&quot;, &quot;transparent&quot;: True}
+        ),
+    )
+
+    return webview_window
+```
+
+- Added `tauri-macos-private-api` feature
+- mod `tauri::`
+    - struct `{WebviewUrl, WebviewUrlType}`
+    - `mod webview::`
+        - struct `{WebviewWindowBuilder, WebviewWindowBuilderArgs}`
+        - fn `WebviewWindow::{__new__}`
+
+### More `WebviewWindow` and `AppHandle` bindings
+
+&gt; - [#259](https://github.com/pytauri/pytauri/pull/259) - feat(pytauri): more `WebviewWindow` and `AppHandle` bindings.
+
+- Added `tauri-devtools` feature
+- mod `tauri::`
+    - fn `App::{run_on_main_thread}`
+    - fn `AppHandle::{remove_plugin, restart, request_restart, set_dock_visibility, config, primary_monitor, monitor_from_point, available_monitors, cursor_position, cleanup_before_exit}`
+    - struct `{PhysicalRect, LogicalRect, UserAttentionType, CursorIcon}`
+    - mod `webview::`
+        - fn `WebviewWindow::{scale_factor, inner_position, outer_position, inner_size, outer_size, is_always_on_top, current_monitor, primary_monitor, monitor_from_point, available_monitors, cursor_position, request_user_attention, set_effects, set_size, set_min_size, set_max_size, set_position, set_background_color, set_cursor_icon, set_cursor_position, set_overlay_icon, set_badge_label, set_progress_bar, set_title_bar_style, reload, open_devtools, close_devtools, is_devtools_open, cookies_for_url, cookies, set_cookie, delete_cookie}`
+        - struct `{Color, SameSite, Cookie}`
+    - mod `window::`
+        - struct `{Monitor, Effect, EffectState, Effects, ProgressBarStatus, ProgressBarState, TitleBarStyle}`
+
+### Registering Plugin From Python
+
+&gt; - [#220](https://github.com/pytauri/pytauri/pull/220) - feat: support registering plugin from python.
+
+See &lt;https://pytauri.github.io/pytauri/0.8/usage/tutorial/using-plugins/#install-tauri-plugin&gt;, now we support registering plugins from Python:
+
+```python
+from pytauri import (
+    builder_factory,
+    context_factory,
+)
+from pytauri_plugins import notification
+
+app = builder_factory().build(
+    context=context_factory(),
+    invoke_handler=None,
+    plugins=[notification.init()],  # 👈
+)
+```
+
+### More Plugin Bindings
+
+&gt; - [#220](https://github.com/pytauri/pytauri/pull/220) - feat: support registering plugin from python.
+
+See &lt;https://pytauri.github.io/pytauri/0.8/usage/tutorial/using-plugins/#all-plugins-we-support&gt;, now we add more plugin bindings for Python.
+
+- mod `tauri::`
+    - mod `plugin`
+    - field `BuilderArgs::plugins`
+    - fn `AppHandle::plugin`
+- mod `tauri_pl</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -109,9 +212,9 @@
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 1.438 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 1.438 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -120,7 +223,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://pytauri.github.io/pytauri/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "pytauri/pytauri", "name": "pytauri", "owner": "pytauri", "description": "Tauri binding for Python through Pyo3", "html_url": "https://github.com/pytauri/pytauri", "homepage": "https://pytauri.github.io/pytauri/", "stars": 1438, "forks": 32, "language": "Rust", "topics": ["bindings", "desktop-app", "gui", "python", "tauri", "webview"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/196544107?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:06Z", "last_synced": "2026-12-28T15:03:06Z", "last_pushed": "2026-12-27T21:17:58Z", "created_at": "2024-10-16T15:19:48Z", "updated_at": "2026-12-27T13:36:09Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1438, "forks": 32, "issues": 33, "at": "2026-12-28T15:02:59Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "pytauri/pytauri", "name": "pytauri", "owner": "pytauri", "description": "Tauri binding for Python through Pyo3", "html_url": "https://github.com/pytauri/pytauri", "homepage": "https://pytauri.github.io/pytauri/", "stars": 1438, "forks": 32, "language": "Rust", "topics": ["bindings", "desktop-app", "gui", "python", "tauri", "webview"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/196544107?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:06Z", "last_synced": "2026-12-28T15:17:38Z", "last_pushed": "2026-12-27T21:17:58Z", "created_at": "2024-10-16T15:19:48Z", "updated_at": "2026-12-27T13:36:09Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T15:16:07Z", "release_tag": "v0.8.0", "release_name": "v0.8.0", "release_body": "## Highlights\r\n\r\n### Official Discord Server\r\n\r\n> - [#266](https://github.com/pytauri/pytauri/pull/266) - docs: add discord server link.\r\n\r\n[![Discord]][Discord#link]\r\n\r\nPyTauri now has an [official Discord server](https://discord.gg/TaXhVp7Shw)! Everyone is welcome to join and chat with PyTauri users and developers 😇!\r\n\r\n[Discord]: https://img.shields.io/discord/1411349756202188942?logo=discord&label=discord\r\n[Discord#link]: https://discord.gg/TaXhVp7Shw\r\n\r\n### `WebviewWindowBuilder` bindings\r\n\r\n> - [#265](https://github.com/pytauri/pytauri/pull/265) - feat(pytauri): add `WebviewWindowBuilder` bindings.\r\n\r\nNow we can create new `WebviewWindow` from python:\r\n\r\n```python\r\nimport json\r\n\r\nfrom pytauri import AppHandle, WebviewUrl\r\nfrom pytauri.webview import WebviewWindow, WebviewWindowBuilder\r\n\r\n\r\ndef create_new_webview_window(manager: AppHandle) -> WebviewWindow:\r\n    webview_window = WebviewWindow(\r\n        manager,\r\n        \"new_window\",\r\n        WebviewUrl.External(\"https://example.com\"),\r\n        transparent=True,\r\n    )\r\n\r\n    # or use `WebviewWindowBuilder`\r\n    webview_window = WebviewWindowBuilder.from_config(\r\n        manager,\r\n        {\"label\": \"new_window_1\", \"url\": \"https://example.com\", \"transparent\": True},\r\n    )\r\n\r\n    # or use json str/bytes config\r\n    webview_window = WebviewWindowBuilder.from_config(\r\n        manager,\r\n        json.dumps(\r\n            {\"label\": \"new_window_2\", \"url\": \"https://example.com\", \"transparent\": True}\r\n        ),\r\n    )\r\n\r\n    return webview_window\r\n```\r\n\r\n- Added `tauri-macos-private-api` feature\r\n- mod `tauri::`\r\n    - struct `{WebviewUrl, WebviewUrlType}`\r\n    - `mod webview::`\r\n        - struct `{WebviewWindowBuilder, WebviewWindowBuilderArgs}`\r\n        - fn `WebviewWindow::{__new__}`\r\n\r\n### More `WebviewWindow` and `AppHandle` bindings\r\n\r\n> - [#259](https://github.com/pytauri/pytauri/pull/259) - feat(pytauri): more `WebviewWindow` and `AppHandle` bindings.\r\n\r\n- Added `tauri-devtools` feature\r\n- mod `tauri::`\r\n    - fn `App::{run_on_main_thread}`\r\n    - fn `AppHandle::{remove_plugin, restart, request_restart, set_dock_visibility, config, primary_monitor, monitor_from_point, available_monitors, cursor_position, cleanup_before_exit}`\r\n    - struct `{PhysicalRect, LogicalRect, UserAttentionType, CursorIcon}`\r\n    - mod `webview::`\r\n        - fn `WebviewWindow::{scale_factor, inner_position, outer_position, inner_size, outer_size, is_always_on_top, current_monitor, primary_monitor, monitor_from_point, available_monitors, cursor_position, request_user_attention, set_effects, set_size, set_min_size, set_max_size, set_position, set_background_color, set_cursor_icon, set_cursor_position, set_overlay_icon, set_badge_label, set_progress_bar, set_title_bar_style, reload, open_devtools, close_devtools, is_devtools_open, cookies_for_url, cookies, set_cookie, delete_cookie}`\r\n        - struct `{Color, SameSite, Cookie}`\r\n    - mod `window::`\r\n        - struct `{Monitor, Effect, EffectState, Effects, ProgressBarStatus, ProgressBarState, TitleBarStyle}`\r\n\r\n### Registering Plugin From Python\r\n\r\n> - [#220](https://github.com/pytauri/pytauri/pull/220) - feat: support registering plugin from python.\r\n\r\nSee <https://pytauri.github.io/pytauri/0.8/usage/tutorial/using-plugins/#install-tauri-plugin>, now we support registering plugins from Python:\r\n\r\n```python\r\nfrom pytauri import (\r\n    builder_factory,\r\n    context_factory,\r\n)\r\nfrom pytauri_plugins import notification\r\n\r\napp = builder_factory().build(\r\n    context=context_factory(),\r\n    invoke_handler=None,\r\n    plugins=[notification.init()],  # 👈\r\n)\r\n```\r\n\r\n### More Plugin Bindings\r\n\r\n> - [#220](https://github.com/pytauri/pytauri/pull/220) - feat: support registering plugin from python.\r\n\r\nSee <https://pytauri.github.io/pytauri/0.8/usage/tutorial/using-plugins/#all-plugins-we-support>, now we add more plugin bindings for Python.\r\n\r\n- mod `tauri::`\r\n    - mod `plugin`\r\n    - field `BuilderArgs::plugins`\r\n    - fn `AppHandle::plugin`\r\n- mod `tauri_pl", "release_date": "2025-09-02T17:33:23Z", "release_url": "https://github.com/pytauri/pytauri/releases/tag/v0.8.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1438, "forks": 32, "issues": 33, "at": "2026-12-28T15:02:59Z"}, {"stars": 1438, "forks": 32, "issues": 33, "at": "2026-12-28T15:17:33Z"}], "langs": []};</script>
 
 </main>
 <footer>
