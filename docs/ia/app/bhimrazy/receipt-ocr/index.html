@@ -73,13 +73,34 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.5.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/bhimrazy/receipt-ocr/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar receipt-ocr no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://receipt-ocr.bhimraj.com.np/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=receipt-ocr-oss" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de receipt-ocr pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute receipt-ocr no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/bhimrazy/receipt-ocr.git
 cd receipt-ocr</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/bhimrazy/receipt-ocr/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.5.0</span><span class="muted">Publicado em 12/12/2026</span></div><a class="btn tiny" href="https://github.com/bhimrazy/receipt-ocr/releases/tag/v0.5.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## Highlights
+
+- **New default model: `gpt-6-luna`.** OpenAI shuts down `gpt-4.1`, `gpt-4.1-mini`, `gpt-4o` and `gpt-4o-mini` on 2027-01-14. Set `OPENAI_MODEL` or pass `--model` / `model=` to use another one.
+- **Python 3.11 to 3.15.** Python 3.10 is no longer supported; 3.15 is new. Users on 3.10 keep getting 0.4.x.
+- **`temperature` is no longer sent by default.** Some newer models reject any value but their own default. Versions before 0.5 always sent `0.2`; pass `temperature=0.2` (or `--temperature 0.2` in the CLI) to keep that.
+
+## Fixes
+
+- A reply with text around the JSON now parses, and code fences are handled more reliably.
+- An empty reply or a refusal returns an error naming the reason (for example `finish_reason=length`) instead of crashing.
+- Phone photos stored sideways with an EXIF rotation are now straightened before upload.
+- The CLI loads `.env` from the folder you run it in.
+
+## Upgrading
+
+```bash
+pip install -U receipt-ocr
+```
+
+Custom providers written against the older `LLMProvider.get_response` signature (without `temperature`) keep working.
+
+**Full Changelog**: https://github.com/bhimrazy/receipt-ocr/compare/v0.4.0...v0.5.0</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -90,7 +111,7 @@ cd receipt-ocr</code></pre></div></div>
     
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "bhimrazy/receipt-ocr", "name": "receipt-ocr", "owner": "bhimrazy", "description": "Receipt OCR: turn receipt photos into structured JSON with vision LLMs. CLI, library and API for any OpenAI-compatible provider.", "html_url": "https://github.com/bhimrazy/receipt-ocr", "homepage": "https://receipt-ocr.bhimraj.com.np/?utm_source=github&utm_medium=referral&utm_campaign=receipt-ocr-oss", "owner_avatar": "https://avatars.githubusercontent.com/u/46085301?v=4", "language": "Python", "license": "MIT", "topics": ["cli", "data-extraction", "document-parsing", "fastapi", "information-extraction", "llm", "llm-ocr", "ocr"], "stars": 777, "forks": 93, "open_issues": 10, "created_at": "2023-12-01T04:28:14Z", "pushed_at": "2026-12-20T19:43:15Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "vlm", "history": [["2026-12-24T13:11:48Z", 776], ["2026-12-26T10:35:08Z", 777]], "last_pushed": "2026-12-20T19:43:15Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 776}, {"at": "2026-12-26T10:35:08Z", "stars": 777}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "bhimrazy/receipt-ocr", "name": "receipt-ocr", "owner": "bhimrazy", "description": "Receipt OCR: turn receipt photos into structured JSON with vision LLMs. CLI, library and API for any OpenAI-compatible provider.", "html_url": "https://github.com/bhimrazy/receipt-ocr", "homepage": "https://receipt-ocr.bhimraj.com.np/?utm_source=github&utm_medium=referral&utm_campaign=receipt-ocr-oss", "owner_avatar": "https://avatars.githubusercontent.com/u/46085301?v=4", "language": "Python", "license": "MIT", "topics": ["cli", "data-extraction", "document-parsing", "fastapi", "information-extraction", "llm", "llm-ocr", "ocr"], "stars": 777, "forks": 93, "open_issues": 10, "created_at": "2023-12-01T04:28:14Z", "pushed_at": "2026-12-20T19:43:15Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:57:40Z", "release_tag": "v0.5.0", "release_name": "v0.5.0", "release_body": "## Highlights\n\n- **New default model: `gpt-6-luna`.** OpenAI shuts down `gpt-4.1`, `gpt-4.1-mini`, `gpt-4o` and `gpt-4o-mini` on 2027-01-14. Set `OPENAI_MODEL` or pass `--model` / `model=` to use another one.\n- **Python 3.11 to 3.15.** Python 3.10 is no longer supported; 3.15 is new. Users on 3.10 keep getting 0.4.x.\n- **`temperature` is no longer sent by default.** Some newer models reject any value but their own default. Versions before 0.5 always sent `0.2`; pass `temperature=0.2` (or `--temperature 0.2` in the CLI) to keep that.\n\n## Fixes\n\n- A reply with text around the JSON now parses, and code fences are handled more reliably.\n- An empty reply or a refusal returns an error naming the reason (for example `finish_reason=length`) instead of crashing.\n- Phone photos stored sideways with an EXIF rotation are now straightened before upload.\n- The CLI loads `.env` from the folder you run it in.\n\n## Upgrading\n\n```bash\npip install -U receipt-ocr\n```\n\nCustom providers written against the older `LLMProvider.get_response` signature (without `temperature`) keep working.\n\n**Full Changelog**: https://github.com/bhimrazy/receipt-ocr/compare/v0.4.0...v0.5.0", "release_date": "2026-12-12T13:19:46Z", "release_url": "https://github.com/bhimrazy/receipt-ocr/releases/tag/v0.5.0", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "vlm", "history": [["2026-12-24T13:11:48Z", 776], ["2026-12-26T10:35:08Z", 777]], "last_pushed": "2026-12-20T19:43:15Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 776}, {"at": "2026-12-26T10:35:08Z", "stars": 777}], "langs": []};</script>
 
 </main>
 <footer>

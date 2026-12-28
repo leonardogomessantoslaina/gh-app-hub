@@ -55,8 +55,8 @@
     </div>
     <p class="about-text">Excel MCP server: let AI (Claude, Cursor, Codex) create and edit Excel files with charts, PivotTables, slicers and formulas. No Excel required.</p>
     <div class="metrics">
-      <div class="metric"><b>★ 4.445</b><span>estrelas</span></div>
-      <div class="metric"><b>⑂ 529</b><span>forks</span></div>
+      <div class="metric"><b>★ 4.447</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 530</b><span>forks</span></div>
       <div class="metric"><b>Python</b><span>linguagem principal</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
       <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
@@ -73,24 +73,51 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v2.6.2</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/haris-musa/excel-mcp-server/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar excel-mcp-server no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://excelmcpserver.com" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de excel-mcp-server pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute excel-mcp-server no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/haris-musa/excel-mcp-server.git
 cd excel-mcp-server</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/haris-musa/excel-mcp-server/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.6.2</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/haris-musa/excel-mcp-server/releases/tag/v2.6.2" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">### Security
+
+- `import_workbook` could be led past a link to a network location, a macro of another workbook or
+  a cell of another workbook in a legacy (VML) drawing, by a quote opened in a comment or in
+  another attribute before it. Such a drawing is now refused
+  (GHSA-rffh-2qh9-g6m6, reported by @mrAndreyIsachenko).
+- A small workbook whose drawing repeats one chart or picture many times could fill the server's
+  memory when it was opened. Charts and pictures now count towards `--max-loaded-cells`, each time
+  they are repeated (GHSA-r5fj-g5jm-h644, reported by @Mort1d).
+
+### Fixed
+
+- `sort_range` leaves rows hidden by a filter or by hand where they are, as Excel does, and says
+  how many. It moved their values into visible rows, so a filtered sheet or table showed rows that
+  fail the filter and hid rows that pass. Hidden rows in an outline group are now rejected.
+- `set_sheet_layout` accepted column widths and autofit for columns past XFD, Excel's
+  last column, writing a column definition outside the grid. They are now refused.
+- `sort_range`, `transform_range` and the auto filter of `set_sheet_layout` given an unknown
+  column of up to three letters outside A-Z, such as `año` or `年纪`, list the headers and columns
+  to use instead of reporting an unexpected error.
+- `add_data_validation` accepted `between`/`notBetween` without a maximum (and a
+  maximum for single-bound operators), writing a rule Excel cannot use; a date before
+  1900 was stored as serial 0 and `24:00` as midnight. All are now refused.
+- Any edit of a workbook, even of a cell on another sheet, rebuilt every chart in it and lost what
+  openpyxl has no model for: labels taken from cells, series hidden with the chart filter, text
+  boxes and pictures drawn on a chart, the rotation of 3-D charts, automatic titles and chart
+  styles. Charts are now saved as Excel wrote them, and inserting or deleting rows and columns,
+  renaming a sheet and `copy_sheet` update the references in them.</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/haris-musa/excel-mcp-server/releases/download/v2.6.2/excel-mcp-server-2.6.2.mcpb" download rel="noopener">⬇ excel-mcp-server-2.6.2.mcpb</a><span class="muted">702 KB</span></li><li class="asset-item"><a href="https://github.com/haris-musa/excel-mcp-server/releases/download/v2.6.2/excel-mcp-server.mcpb" download rel="noopener">⬇ excel-mcp-server.mcpb</a><span class="muted">702 KB</span></li><li class="asset-item"><a href="https://github.com/haris-musa/excel-mcp-server/releases/download/v2.6.2/excel_mcp_server-2.6.2-py3-none-any.whl" download rel="noopener">⬇ excel_mcp_server-2.6.2-py3-none-any.whl</a><span class="muted">558 KB</span></li><li class="asset-item"><a href="https://github.com/haris-musa/excel-mcp-server/releases/download/v2.6.2/excel_mcp_server-2.6.2.tar.gz" download rel="noopener">⬇ excel_mcp_server-2.6.2.tar.gz</a><span class="muted">453 KB</span></li></ul></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 4.445 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 4.447 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "haris-musa/excel-mcp-server", "name": "excel-mcp-server", "owner": "haris-musa", "description": "Excel MCP server: let AI (Claude, Cursor, Codex) create and edit Excel files with charts, PivotTables, slicers and formulas. No Excel required.", "html_url": "https://github.com/haris-musa/excel-mcp-server", "homepage": "https://excelmcpserver.com", "stars": 4445, "forks": 529, "language": "Python", "topics": ["ai", "automation", "charts", "claude", "cursor", "excel", "formulas", "llm", "mcp", "mcp-server", "model-context-protocol", "openpyxl", "pivot-table", "python", "spreadsheet", "stdio", "streamable-http", "toolcalling", "vba", "xlsx"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/79357181?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:36Z", "last_synced": "2026-12-27T22:52:36Z", "last_pushed": "2026-12-27T08:36:40Z", "created_at": "2025-02-12T06:39:48Z", "updated_at": "2026-12-27T20:05:39Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 4445, "forks": 529, "issues": 2, "at": "2026-12-27T22:52:19Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "haris-musa/excel-mcp-server", "name": "excel-mcp-server", "owner": "haris-musa", "description": "Excel MCP server: let AI (Claude, Cursor, Codex) create and edit Excel files with charts, PivotTables, slicers and formulas. No Excel required.", "html_url": "https://github.com/haris-musa/excel-mcp-server", "homepage": "https://excelmcpserver.com", "stars": 4447, "forks": 530, "language": "Python", "topics": ["ai", "automation", "charts", "claude", "cursor", "excel", "formulas", "llm", "mcp", "mcp-server", "model-context-protocol", "openpyxl", "pivot-table", "python", "spreadsheet", "stdio", "streamable-http", "toolcalling", "vba", "xlsx"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/79357181?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:36Z", "last_synced": "2026-12-28T07:55:50Z", "last_pushed": "2026-12-27T08:36:40Z", "created_at": "2025-02-12T06:39:48Z", "updated_at": "2026-12-28T07:28:40Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:56:14Z", "release_tag": "v2.6.2", "release_name": "v2.6.2", "release_body": "### Security\n\n- `import_workbook` could be led past a link to a network location, a macro of another workbook or\n  a cell of another workbook in a legacy (VML) drawing, by a quote opened in a comment or in\n  another attribute before it. Such a drawing is now refused\n  (GHSA-rffh-2qh9-g6m6, reported by @mrAndreyIsachenko).\n- A small workbook whose drawing repeats one chart or picture many times could fill the server's\n  memory when it was opened. Charts and pictures now count towards `--max-loaded-cells`, each time\n  they are repeated (GHSA-r5fj-g5jm-h644, reported by @Mort1d).\n\n### Fixed\n\n- `sort_range` leaves rows hidden by a filter or by hand where they are, as Excel does, and says\n  how many. It moved their values into visible rows, so a filtered sheet or table showed rows that\n  fail the filter and hid rows that pass. Hidden rows in an outline group are now rejected.\n- `set_sheet_layout` accepted column widths and autofit for columns past XFD, Excel's\n  last column, writing a column definition outside the grid. They are now refused.\n- `sort_range`, `transform_range` and the auto filter of `set_sheet_layout` given an unknown\n  column of up to three letters outside A-Z, such as `año` or `年纪`, list the headers and columns\n  to use instead of reporting an unexpected error.\n- `add_data_validation` accepted `between`/`notBetween` without a maximum (and a\n  maximum for single-bound operators), writing a rule Excel cannot use; a date before\n  1900 was stored as serial 0 and `24:00` as midnight. All are now refused.\n- Any edit of a workbook, even of a cell on another sheet, rebuilt every chart in it and lost what\n  openpyxl has no model for: labels taken from cells, series hidden with the chart filter, text\n  boxes and pictures drawn on a chart, the rotation of 3-D charts, automatic titles and chart\n  styles. Charts are now saved as Excel wrote them, and inserting or deleting rows and columns,\n  renaming a sheet and `copy_sheet` update the references in them.", "release_date": "2026-12-27T08:34:32Z", "release_url": "https://github.com/haris-musa/excel-mcp-server/releases/tag/v2.6.2", "release_prerelease": 0, "release_assets": [{"name": "excel-mcp-server-2.6.2.mcpb", "size": 719243, "url": "https://github.com/haris-musa/excel-mcp-server/releases/download/v2.6.2/excel-mcp-server-2.6.2.mcpb"}, {"name": "excel-mcp-server.mcpb", "size": 719243, "url": "https://github.com/haris-musa/excel-mcp-server/releases/download/v2.6.2/excel-mcp-server.mcpb"}, {"name": "excel_mcp_server-2.6.2-py3-none-any.whl", "size": 570976, "url": "https://github.com/haris-musa/excel-mcp-server/releases/download/v2.6.2/excel_mcp_server-2.6.2-py3-none-any.whl"}, {"name": "excel_mcp_server-2.6.2.tar.gz", "size": 463930, "url": "https://github.com/haris-musa/excel-mcp-server/releases/download/v2.6.2/excel_mcp_server-2.6.2.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 4445, "forks": 529, "issues": 2, "at": "2026-12-27T22:52:19Z"}, {"stars": 4447, "forks": 530, "issues": 5, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>

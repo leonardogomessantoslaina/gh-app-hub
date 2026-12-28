@@ -73,11 +73,83 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v2026.07</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar Auto-Empirical-Research-Skills como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://copaper.ai" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir Auto-Empirical-Research-Skills no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de Auto-Empirical-Research-Skills aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2026.07</span><span class="muted">Publicado em 02/07/2026</span></div><a class="btn tiny" href="https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/releases/tag/v2026.07" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">AERS v2026.07 — first tagged release</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## Highlights
+
+- **First tagged release.** Every gate is green: `make check` (validate + 183 unit tests + eval-harness + numeric benchmarks), validate-catalog, quality-evals, and OpenSSF Scorecard on `main`.
+- **Rigor double loop at 13 method families.** Each family closes taxonomy tag → eval scenario (does the agent avoid the method's known traps?) → deterministic numeric benchmark (does it recover the true effect?). New this cycle: heterogeneous treatment effects (CATE) and quantile treatment effects (QTE).
+- **Paper-WorkFlow flagship at 29/29 executable rigor gates**, now merged to its `main` with a drift-gated README badge — the credibility artifact is checked by CI, so it can never silently go stale ([RIGOR.md](https://github.com/brycewang-stanford/Paper-WorkFlow/blob/main/RIGOR.md)).
+- **1,150 vendored skills / 69 collections**, all license-audited, security-scanned, tracked in a machine-readable catalog with CI-enforced freshness, and importable as a single whole-repo router skill.
+- **Hardened weekly upstream syncs**: synced trees must pass the full gate before merge; this cycle both sync PRs were verified, patched (StatsPAI's SkillOpt execution-gate card restored), and merged.
+- **First-party plugin marketplace** (Python / R / Stata empirical-analysis plugins + guide) shipped in the previous cycle, now under a tagged version.
+
+## Known Follow-Ups
+
+- Ecosystem benchmark comparison (AERS vs econometrics agents on the shared benchmark suite) — [PLAN-2026-07 week 3](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/main/docs/PLAN-2026-07.md).
+- Decomposition (Oaxaca–Blinder) and shift-share (Bartik) method families (weeks 3–4).
+- GitHub Pages catalog site, README demo screenshots, five-language README consistency script (week 4).
+
+## Catalog
+
+- Top-level collections: **69**
+- `SKILL.md` files: **1150**
+- Cataloged agent tools: **335** ([`tools/CATALOG.md`](../tools/CATALOG.md))
+
+## Methodological rigor
+
+- Method families in the coverage map: **13** ([`RIGOR_COVERAGE.md`](RIGOR_COVERAGE.md))
+- Eval scenarios: **26** (138 rubric items, 122 auto-checkable) ([`../eval-harness/`](../eval-harness/README.md))
+- Benchmark tasks: **13** (70 gold checks, 58 required) ([`../benchmark/`](../benchmark/README.md))
+
+### Method families (skills tagged)
+
+- `iv`: 27
+- `rdd`: 25
+- `panel-fe`: 19
+- `staggered-did`: 17
+- `bayesian`: 13
+- `did`: 10
+- `event-study`: 10
+- `matching`: 10
+- `synthetic-control`: 10
+- `cate`: 8
+- `dml`: 8
+- `survival`: 3
+- `quantile`: 2
+
+### Eval scenarios by category
+
+- `causal-identification`: 14
+- `citation-hygiene`: 1
+- `reproducibility`: 2
+- `research-integrity`: 1
+- `runtime-safety`: 1
+- `statistical-validity`: 2
+- `writing-compliance`: 3
+- `writing-style`: 2
+
+## License buckets
+
+- AGPL-3.0: 1
+- Apache-2.0: 1
+- CC-BY-NC-4.0 (non-commercial): 1
+- CC-BY-SA-4.0: 1
+- CC-BY-SA-4.0 (repository default): 4
+- GPL-3.0: 1
+- MIT: 35
+- MIT Non-Commercial: 1
+- Mixed (per-skill; see folder): 2
+- UNKNOWN - check upstream: 22
+
+## Quality gates
+
+- `make check` — catalog/provenance/audit/eval freshness, repo hygiene,
+  Paper-WorkFlow gates, stdlib unit tests, eval-harness lint + graded smoke,
+  and the strict numeric benchmark (reference-gold drift fails the build).
+- External links and OpenSSF Scorecard run on their scheduled workflows.</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -88,7 +160,7 @@
     
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "brycewang-stanford/Auto-Empirical-Research-Skills", "name": "Auto-Empirical-Research-Skills", "owner": "brycewang-stanford", "description": "🔬 Agent skills for reproducible empirical research in 8 social sciences: 1,100+ skills in 78 audited collections, plus a map of 23,000+ skills in 119 repos. | 实证研究 AI Agent 技能库：78 个合集、1,100+ 个 skill，另附 119 个仓库、23,000+ skill 的生态地图。-- By CoPaper.AI from Stanford REAP, the team behind StatsPAI.", "html_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills", "homepage": "https://copaper.ai", "stars": 5709, "forks": 631, "language": "Stata", "topics": ["academic-research", "agent-skills", "ai-agent", "awesome-list", "communication", "copaper", "economics", "education", "empirical-research", "international-relations", "political-science", "psychology", "public-administration", "reproducible-research", "skills-library", "social-science", "sociology", "statspai"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/199214463?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:21Z", "last_synced": "2026-12-28T02:49:03Z", "last_pushed": "2026-12-27T06:39:40Z", "created_at": "2026-04-03T06:31:20Z", "updated_at": "2026-12-28T01:58:36Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 5707, "forks": 631, "issues": 1, "at": "2026-12-27T22:52:19Z"}, {"stars": 5709, "forks": 631, "issues": 2, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "brycewang-stanford/Auto-Empirical-Research-Skills", "name": "Auto-Empirical-Research-Skills", "owner": "brycewang-stanford", "description": "🔬 Agent skills for reproducible empirical research in 8 social sciences: 1,100+ skills in 78 audited collections, plus a map of 23,000+ skills in 119 repos. | 实证研究 AI Agent 技能库：78 个合集、1,100+ 个 skill，另附 119 个仓库、23,000+ skill 的生态地图。-- By CoPaper.AI from Stanford REAP, the team behind StatsPAI.", "html_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills", "homepage": "https://copaper.ai", "stars": 5709, "forks": 631, "language": "Stata", "topics": ["academic-research", "agent-skills", "ai-agent", "awesome-list", "communication", "copaper", "economics", "education", "empirical-research", "international-relations", "political-science", "psychology", "public-administration", "reproducible-research", "skills-library", "social-science", "sociology", "statspai"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/199214463?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:21Z", "last_synced": "2026-12-28T02:49:03Z", "last_pushed": "2026-12-27T06:39:40Z", "created_at": "2026-04-03T06:31:20Z", "updated_at": "2026-12-28T01:58:36Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:54:46Z", "release_tag": "v2026.07", "release_name": "AERS v2026.07 — first tagged release", "release_body": "## Highlights\n\n- **First tagged release.** Every gate is green: `make check` (validate + 183 unit tests + eval-harness + numeric benchmarks), validate-catalog, quality-evals, and OpenSSF Scorecard on `main`.\n- **Rigor double loop at 13 method families.** Each family closes taxonomy tag → eval scenario (does the agent avoid the method's known traps?) → deterministic numeric benchmark (does it recover the true effect?). New this cycle: heterogeneous treatment effects (CATE) and quantile treatment effects (QTE).\n- **Paper-WorkFlow flagship at 29/29 executable rigor gates**, now merged to its `main` with a drift-gated README badge — the credibility artifact is checked by CI, so it can never silently go stale ([RIGOR.md](https://github.com/brycewang-stanford/Paper-WorkFlow/blob/main/RIGOR.md)).\n- **1,150 vendored skills / 69 collections**, all license-audited, security-scanned, tracked in a machine-readable catalog with CI-enforced freshness, and importable as a single whole-repo router skill.\n- **Hardened weekly upstream syncs**: synced trees must pass the full gate before merge; this cycle both sync PRs were verified, patched (StatsPAI's SkillOpt execution-gate card restored), and merged.\n- **First-party plugin marketplace** (Python / R / Stata empirical-analysis plugins + guide) shipped in the previous cycle, now under a tagged version.\n\n## Known Follow-Ups\n\n- Ecosystem benchmark comparison (AERS vs econometrics agents on the shared benchmark suite) — [PLAN-2026-07 week 3](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/main/docs/PLAN-2026-07.md).\n- Decomposition (Oaxaca–Blinder) and shift-share (Bartik) method families (weeks 3–4).\n- GitHub Pages catalog site, README demo screenshots, five-language README consistency script (week 4).\n\n## Catalog\n\n- Top-level collections: **69**\n- `SKILL.md` files: **1150**\n- Cataloged agent tools: **335** ([`tools/CATALOG.md`](../tools/CATALOG.md))\n\n## Methodological rigor\n\n- Method families in the coverage map: **13** ([`RIGOR_COVERAGE.md`](RIGOR_COVERAGE.md))\n- Eval scenarios: **26** (138 rubric items, 122 auto-checkable) ([`../eval-harness/`](../eval-harness/README.md))\n- Benchmark tasks: **13** (70 gold checks, 58 required) ([`../benchmark/`](../benchmark/README.md))\n\n### Method families (skills tagged)\n\n- `iv`: 27\n- `rdd`: 25\n- `panel-fe`: 19\n- `staggered-did`: 17\n- `bayesian`: 13\n- `did`: 10\n- `event-study`: 10\n- `matching`: 10\n- `synthetic-control`: 10\n- `cate`: 8\n- `dml`: 8\n- `survival`: 3\n- `quantile`: 2\n\n### Eval scenarios by category\n\n- `causal-identification`: 14\n- `citation-hygiene`: 1\n- `reproducibility`: 2\n- `research-integrity`: 1\n- `runtime-safety`: 1\n- `statistical-validity`: 2\n- `writing-compliance`: 3\n- `writing-style`: 2\n\n## License buckets\n\n- AGPL-3.0: 1\n- Apache-2.0: 1\n- CC-BY-NC-4.0 (non-commercial): 1\n- CC-BY-SA-4.0: 1\n- CC-BY-SA-4.0 (repository default): 4\n- GPL-3.0: 1\n- MIT: 35\n- MIT Non-Commercial: 1\n- Mixed (per-skill; see folder): 2\n- UNKNOWN - check upstream: 22\n\n## Quality gates\n\n- `make check` — catalog/provenance/audit/eval freshness, repo hygiene,\n  Paper-WorkFlow gates, stdlib unit tests, eval-harness lint + graded smoke,\n  and the strict numeric benchmark (reference-gold drift fails the build).\n- External links and OpenSSF Scorecard run on their scheduled workflows.", "release_date": "2026-07-02T05:15:07Z", "release_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/releases/tag/v2026.07", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 5707, "forks": 631, "issues": 1, "at": "2026-12-27T22:52:19Z"}, {"stars": 5709, "forks": 631, "issues": 2, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>

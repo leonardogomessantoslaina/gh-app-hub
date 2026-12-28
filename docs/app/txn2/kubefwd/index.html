@@ -40,11 +40,11 @@
       </div>
     </div>
     <div class="detail-actions" id="detail-actions">
-      
+      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_arm64.apk" download rel="noopener" title="Baixar o APK de kubefwd (v1.25.18 · 19,9 MB)">⬇ Baixar APK (v1.25.18 · 19,9 MB)</a>
       <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="txn2/kubefwd" aria-pressed="false">☆ Favoritar</button>
       <button type="button" class="btn" id="btn-share">Compartilhar</button>
       <a class="btn" href="http://kubefwd.com/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/txn2/kubefwd" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+      <a class="btn" id="detail-gh-btn" href="https://github.com/txn2/kubefwd" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
     </div>
   </div>
 
@@ -73,12 +73,81 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.25.18</span>
     </div>
-    <div id="apk-download-box" hidden></div>
-    <div class="android-guide" id="android-guide"><h3>Como instalar kubefwd como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="http://kubefwd.com/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir kubefwd no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de kubefwd aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/txn2/kubefwd/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="apk-download-box" class="apk-download-box"><div><strong>Baixar kubefwd para Android (.apk)</strong><div class="muted">kubefwd_arm64.apk · v1.25.18 · 19,9 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_arm64.apk" download rel="noopener" title="Baixar o APK de kubefwd (v1.25.18 · 19,9 MB)">⬇ Baixar APK de kubefwd</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de kubefwd no Android</summary><ol><li>Toque em Baixar APK de kubefwd acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de kubefwd ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.25.18</span><span class="muted">Publicado em 16/10/2026</span></div><a class="btn tiny" href="https://github.com/txn2/kubefwd/releases/tag/v1.25.18" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">kubefwd-v1.25.18</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># kubefwd v1.25.18
+
+**Security release. Everyone on v1.25.17 or earlier should upgrade.**
+
+v1.25.17 shipped with known vulnerabilities in `golang.org/x/net`, `golang.org/x/crypto` and `golang.org/x/text`. This release updates those modules and has no other changes. It includes all of v1.25.17's bug fixes. See the [v1.25.17 notes](https://github.com/txn2/kubefwd/releases/tag/v1.25.17) for those.
+
+## Advisories fixed (#623)
+
+| Advisory | Module | Reachable from kubefwd | Summary |
+|---|---|---|---|
+| [GO-2026-6617](https://pkg.go.dev/vuln/GO-2026-6617) | x/net | yes | HTTP/2 server crash from an HPACK encoder race |
+| [GO-2026-6612](https://pkg.go.dev/vuln/GO-2026-6612) | x/net | yes | Double flow-control refund on HTTP/2 server streams |
+| [GO-2026-6611](https://pkg.go.dev/vuln/GO-2026-6611) | x/net | yes | Excessive CPU from repeated initial window changes |
+| [GO-2026-6610](https://pkg.go.dev/vuln/GO-2026-6610) | x/net | yes | HTTP/2 transport accepts malformed framing headers |
+| [GO-2026-6603](https://pkg.go.dev/vuln/GO-2026-6603) | x/net | yes | HTTP/2 server memory exhaustion from Trailer headers |
+| [GO-2026-6355](https://pkg.go.dev/vuln/GO-2026-6355), [GO-2026-6354](https://pkg.go.dev/vuln/GO-2026-6354) | x/crypto | no (ssh) | DoS on deadlocked SSH channels |
+| [GO-2026-6303](https://pkg.go.dev/vuln/GO-2026-6303) | x/crypto | no (ssh) | SSH source-address option not enforced |
+| [GO-2026-6629](https://pkg.go.dev/vuln/GO-2026-6629) | x/text | no (precis) | Panic parsing crafted input |
+
+&quot;Reachable&quot; is govulncheck's call-graph result for kubefwd's source.
+
+| Module | v1.25.17 | v1.25.18 |
+|---|---|---|
+| `golang.org/x/net` | 0.57.0 | **0.60.0** |
+| `golang.org/x/crypto` | 0.54.0 | **0.57.0** |
+| `golang.org/x/text` | 0.40.0 | **0.42.0** |
+| `golang.org/x/sync` | 0.22.0 | 0.23.0 |
+| `golang.org/x/term` | 0.45.0 | 0.46.0 |
+
+The integration-test module also moves to `x/crypto` 0.57.0 and `x/sys` 0.48.0. That module isn't part of the binary.
+
+## Verification
+
+Built with Go 1.26.9. `govulncheck` reports **no vulnerabilities** in:
+- kubefwd's source, the root module (`./...`)
+- the integration-test module (`-tags=integration ./...`)
+- an unstripped binary built from the release commit (`-mode binary`)
+
+Scanning the released binaries (`-mode binary` on `kubefwd_Darwin_arm64` and `kubefwd_Linux_x86_64`) reports one advisory, [GO-2026-5932](https://pkg.go.dev/vuln/GO-2026-5932): the `golang.org/x/crypto/openpgp` package is deprecated, and no fixed version exists. This is a false positive:
+- **kubefwd doesn't include the package.** `go list -deps` on the release build configuration shows no `openpgp` package.
+- **The scanner can't check symbols in release binaries.** They're stripped (`-ldflags &quot;-s -w&quot;`), so govulncheck falls back to matching the whole `x/crypto` module.
+- **Stripping is the only difference.** The same code built unstripped scans clean.
+
+Check the build provenance of any asset:
+
+```bash
+gh attestation verify kubefwd_Darwin_arm64.tar.gz --repo txn2/kubefwd
+```
+
+Checksums are in `kubefwd_checksums.txt`, which also has a sigstore bundle.
+
+## Install / upgrade
+
+```bash
+# Homebrew (macOS / Linux)
+brew upgrade kubefwd        # or: brew install txn2/tap/kubefwd
+
+# Docker
+docker pull txn2/kubefwd:v1.25.18              # also :v1.25.18_alpine-3, :v1.25.18_ubuntu-24.04
+
+# Or download a binary or package (deb, rpm, apk) for your platform from the assets below.
+```
+
+Run it (requires root for /etc/hosts and loopback aliases):
+
+```bash
+sudo -E kubefwd svc -n &lt;namespace&gt; --tui
+```
+
+Full changelog: https://github.com/txn2/kubefwd/compare/v1.25.17...v1.25.18</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_arm64.apk" download rel="noopener">⬇ kubefwd_arm64.apk</a><span class="muted">19,9 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_386.apk" download rel="noopener">⬇ kubefwd_386.apk</a><span class="muted">20,8 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_armv6.apk" download rel="noopener">⬇ kubefwd_armv6.apk</a><span class="muted">21,0 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_amd64.apk" download rel="noopener">⬇ kubefwd_amd64.apk</a><span class="muted">22,4 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_386.deb" download rel="noopener">⬇ kubefwd_386.deb</a><span class="muted">20,0 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_amd64.deb" download rel="noopener">⬇ kubefwd_amd64.deb</a><span class="muted">21,4 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_arm64.deb" download rel="noopener">⬇ kubefwd_arm64.deb</a><span class="muted">19,2 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_armv6.deb" download rel="noopener">⬇ kubefwd_armv6.deb</a><span class="muted">20,2 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd-1.25.18-darwin-amd64.mcpb" download rel="noopener">⬇ kubefwd-1.25.18-darwin-amd64.mcpb</a><span class="muted">21,4 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd-1.25.18-darwin-amd64.mcpb.sigstore.json" download rel="noopener">⬇ kubefwd-1.25.18-darwin-amd64.mcpb.sigstore.json</a><span class="muted">10 KB</span></li></ul></div>
   </section>
 
   
@@ -88,7 +157,7 @@
     
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "txn2/kubefwd", "name": "kubefwd", "owner": "txn2", "description": "Bulk port forwarding Kubernetes services for local development.", "html_url": "https://github.com/txn2/kubefwd", "homepage": "http://kubefwd.com/", "stars": 4193, "forks": 239, "language": "Go", "topics": ["api-rest", "developer-tools", "devops", "devops-tools", "devtools", "k8s", "kubefwd", "kubernetes", "kubernetes-clusters", "kubernetes-namespace", "mcp-server", "networking", "port-forward", "port-forwarding", "proxy"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/38636502?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:28Z", "last_synced": "2026-12-28T02:49:10Z", "last_pushed": "2026-12-22T22:35:39Z", "created_at": "2018-08-05T22:05:58Z", "updated_at": "2026-12-24T23:19:43Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 4193, "forks": 239, "issues": 12, "at": "2026-12-27T22:52:19Z"}, {"stars": 4193, "forks": 239, "issues": 12, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "txn2/kubefwd", "name": "kubefwd", "owner": "txn2", "description": "Bulk port forwarding Kubernetes services for local development.", "html_url": "https://github.com/txn2/kubefwd", "homepage": "http://kubefwd.com/", "stars": 4193, "forks": 239, "language": "Go", "topics": ["api-rest", "developer-tools", "devops", "devops-tools", "devtools", "k8s", "kubefwd", "kubernetes", "kubernetes-clusters", "kubernetes-namespace", "mcp-server", "networking", "port-forward", "port-forwarding", "proxy"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/38636502?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:28Z", "last_synced": "2026-12-28T02:49:10Z", "last_pushed": "2026-12-22T22:35:39Z", "created_at": "2018-08-05T22:05:58Z", "updated_at": "2026-12-24T23:19:43Z", "apk_url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_arm64.apk", "apk_name": "kubefwd_arm64.apk", "apk_size": 20861369, "apk_version": "v1.25.18", "apk_checked_at": "2026-12-28T07:56:20Z", "release_tag": "v1.25.18", "release_name": "kubefwd-v1.25.18", "release_body": "# kubefwd v1.25.18\n\n**Security release. Everyone on v1.25.17 or earlier should upgrade.**\n\nv1.25.17 shipped with known vulnerabilities in `golang.org/x/net`, `golang.org/x/crypto` and `golang.org/x/text`. This release updates those modules and has no other changes. It includes all of v1.25.17's bug fixes. See the [v1.25.17 notes](https://github.com/txn2/kubefwd/releases/tag/v1.25.17) for those.\n\n## Advisories fixed (#623)\n\n| Advisory | Module | Reachable from kubefwd | Summary |\n|---|---|---|---|\n| [GO-2026-6617](https://pkg.go.dev/vuln/GO-2026-6617) | x/net | yes | HTTP/2 server crash from an HPACK encoder race |\n| [GO-2026-6612](https://pkg.go.dev/vuln/GO-2026-6612) | x/net | yes | Double flow-control refund on HTTP/2 server streams |\n| [GO-2026-6611](https://pkg.go.dev/vuln/GO-2026-6611) | x/net | yes | Excessive CPU from repeated initial window changes |\n| [GO-2026-6610](https://pkg.go.dev/vuln/GO-2026-6610) | x/net | yes | HTTP/2 transport accepts malformed framing headers |\n| [GO-2026-6603](https://pkg.go.dev/vuln/GO-2026-6603) | x/net | yes | HTTP/2 server memory exhaustion from Trailer headers |\n| [GO-2026-6355](https://pkg.go.dev/vuln/GO-2026-6355), [GO-2026-6354](https://pkg.go.dev/vuln/GO-2026-6354) | x/crypto | no (ssh) | DoS on deadlocked SSH channels |\n| [GO-2026-6303](https://pkg.go.dev/vuln/GO-2026-6303) | x/crypto | no (ssh) | SSH source-address option not enforced |\n| [GO-2026-6629](https://pkg.go.dev/vuln/GO-2026-6629) | x/text | no (precis) | Panic parsing crafted input |\n\n\"Reachable\" is govulncheck's call-graph result for kubefwd's source.\n\n| Module | v1.25.17 | v1.25.18 |\n|---|---|---|\n| `golang.org/x/net` | 0.57.0 | **0.60.0** |\n| `golang.org/x/crypto` | 0.54.0 | **0.57.0** |\n| `golang.org/x/text` | 0.40.0 | **0.42.0** |\n| `golang.org/x/sync` | 0.22.0 | 0.23.0 |\n| `golang.org/x/term` | 0.45.0 | 0.46.0 |\n\nThe integration-test module also moves to `x/crypto` 0.57.0 and `x/sys` 0.48.0. That module isn't part of the binary.\n\n## Verification\n\nBuilt with Go 1.26.9. `govulncheck` reports **no vulnerabilities** in:\n- kubefwd's source, the root module (`./...`)\n- the integration-test module (`-tags=integration ./...`)\n- an unstripped binary built from the release commit (`-mode binary`)\n\nScanning the released binaries (`-mode binary` on `kubefwd_Darwin_arm64` and `kubefwd_Linux_x86_64`) reports one advisory, [GO-2026-5932](https://pkg.go.dev/vuln/GO-2026-5932): the `golang.org/x/crypto/openpgp` package is deprecated, and no fixed version exists. This is a false positive:\n- **kubefwd doesn't include the package.** `go list -deps` on the release build configuration shows no `openpgp` package.\n- **The scanner can't check symbols in release binaries.** They're stripped (`-ldflags \"-s -w\"`), so govulncheck falls back to matching the whole `x/crypto` module.\n- **Stripping is the only difference.** The same code built unstripped scans clean.\n\nCheck the build provenance of any asset:\n\n```bash\ngh attestation verify kubefwd_Darwin_arm64.tar.gz --repo txn2/kubefwd\n```\n\nChecksums are in `kubefwd_checksums.txt`, which also has a sigstore bundle.\n\n## Install / upgrade\n\n```bash\n# Homebrew (macOS / Linux)\nbrew upgrade kubefwd        # or: brew install txn2/tap/kubefwd\n\n# Docker\ndocker pull txn2/kubefwd:v1.25.18              # also :v1.25.18_alpine-3, :v1.25.18_ubuntu-24.04\n\n# Or download a binary or package (deb, rpm, apk) for your platform from the assets below.\n```\n\nRun it (requires root for /etc/hosts and loopback aliases):\n\n```bash\nsudo -E kubefwd svc -n <namespace> --tui\n```\n\nFull changelog: https://github.com/txn2/kubefwd/compare/v1.25.17...v1.25.18", "release_date": "2026-10-16T23:34:15Z", "release_url": "https://github.com/txn2/kubefwd/releases/tag/v1.25.18", "release_prerelease": 0, "release_assets": [{"name": "kubefwd_arm64.apk", "size": 20861369, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_arm64.apk"}, {"name": "kubefwd_386.apk", "size": 21859071, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_386.apk"}, {"name": "kubefwd_armv6.apk", "size": 22002738, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_armv6.apk"}, {"name": "kubefwd_amd64.apk", "size": 23471796, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_amd64.apk"}, {"name": "kubefwd_386.deb", "size": 20939402, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_386.deb"}, {"name": "kubefwd_amd64.deb", "size": 22467122, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_amd64.deb"}, {"name": "kubefwd_arm64.deb", "size": 20103500, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_arm64.deb"}, {"name": "kubefwd_armv6.deb", "size": 21189604, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_armv6.deb"}, {"name": "kubefwd-1.25.18-darwin-amd64.mcpb", "size": 22439595, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd-1.25.18-darwin-amd64.mcpb"}, {"name": "kubefwd-1.25.18-darwin-amd64.mcpb.sigstore.json", "size": 10131, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd-1.25.18-darwin-amd64.mcpb.sigstore.json"}], "android_stores": [], "snapshots": [{"stars": 4193, "forks": 239, "issues": 12, "at": "2026-12-27T22:52:19Z"}, {"stars": 4193, "forks": 239, "issues": 12, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>

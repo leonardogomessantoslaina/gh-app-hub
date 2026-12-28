@@ -55,7 +55,7 @@
     </div>
     <p class="about-text">A Modbus library for Linux, Mac OS, FreeBSD and Windows</p>
     <div class="metrics">
-      <div class="metric"><b>★ 4.320</b><span>estrelas</span></div>
+      <div class="metric"><b>★ 4.321</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.962</b><span>forks</span></div>
       <div class="metric"><b>C</b><span>linguagem principal</span></div>
       <div class="metric"><b>LGPL-2.1</b><span>licença</span></div>
@@ -73,22 +73,83 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v3.2.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/stephane/libmodbus/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar libmodbus como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="http://libmodbus.org" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir libmodbus no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de libmodbus aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/stephane/libmodbus/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v3.2.0</span><span class="muted">Publicado em 02/07/2026</span></div><a class="btn tiny" href="https://github.com/stephane/libmodbus/releases/tag/v3.2.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## libmodbus 3.2.0 (2026-07-02)
+
+- Add `modbus_proxy()` to bridge two Modbus backends (closes #70).
+- Add termios2 support to allow custom baud rates (RTU).
+- Return an exception response for READ EXCEPTION STATUS (0x07).
+- Use `EMBXILVAL` instead of `EMBMDATA` for illegal data value errors.
+- `modbus_reply`: reject NULL `req` and `mb_mapping` arguments.
+- `modbus_reply`: validate request length before reading per-function fields.
+- Fix signed integer overflow in `modbus_get_float_*()` (reported by Dominik
+  Blain and Henrik Brodin).
+- Fix signed integer overflow in the `MODBUS_GET_INT*_FROM_INT*` macros;
+  `MODBUS_GET_INT16_FROM_INT8()` now returns a signed `int16_t` in every context
+  (reported by Henrik Brodin - Trail of Bits).
+- Fix strict aliasing violation in `modbus_set_float_*()` by using `memcpy`
+  (reported by Henrik Brodin).
+- Remove dead code (Coverity CID 561619).
+- modbus-rtu: don't use `O_EXCL` when opening the device (#760).
+- WIN32 compatibility for `setsockopt()` in modbus-tcp.c (#800).
+- Check if `ai_list` is null before freeing it (#831).
+- Respect user-provided CFLAGS (closes #836).
+- Fix test to use `ctx` instead of `invalid_ctx` (closes #791, #792).
+- Update documentation of float functions (closes #838).
+- Fix documentation examples of `modbus_get_float_*` functions.
+- `modbus_reply_exception`: reject a NULL request pointer.
+- `modbus_mask_write_register`: validate that `ctx` is not NULL.
+- `modbus_write_and_read_registers`: validate `src`/`dest` pointers and counts.
+- `modbus_report_slave_id`: reject a NULL `dest` buffer.
+- `modbus_get_*_timeout`: validate that the output pointers are not NULL.
+- `modbus_mapping_new_start_address`: cap table dimensions.
+- `modbus_mapping_new`: reject negative counts.
+- `modbus_rtu_set_custom_rts`: reject a NULL callback.
+- modbus-rtu: avoid integer overflow in the RTS post-send delay.
+- modbus-rtu: check the return values of the RTS ioctl calls.
+- modbus-rtu: check the return value when saving termios settings on connect.
+- modbus-rtu: report a failure to restore termios settings on close.
+- `modbus_new_rtu`: reject negative baud rates.
+- modbus-tcp: guard `freeaddrinfo()` against NULL on resolver failure.
+- `modbus_new_tcp`: NUL-terminate the IP string when `ip` is NULL.
+- `modbus_reply`: validate FC22 request length before writing the register.
+- modbus-tcp: keep `ctx-&gt;s` consistent across failed or repeated connects (no
+  false success on a stale descriptor, no socket leak on reconnect).
+- modbus-tcp: don't override the user error recovery mode in the flush overflow
+  path.
+- modbus-tcp: fully initialize the sigaction struct for the SIGPIPE handler on
+  BSD.
+- modbus-rtu: fix the Windows serial handle lifecycle (initialize the handle,
+  guard close against a never-opened handle and reset it after close).
+- modbus-rtu: sleep the RTS turnaround delay in chunks to stay portable with
+  `usleep()`.
+- `modbus_new_rtu`: validate `data_bit` and `stop_bit` arguments.
+- `modbus_send_raw_request_tid`: reject NULL `raw_req` with `EINVAL`.
+- `modbus_get_byte_from_bits`: remove an always-false assert and clamp `nb_bits`
+  consistently in debug and release builds.
+- Preserve errno across the Windows error-recovery paths.
+- tests: don't kill the unit test server on RTU bad-CRC frames.
+- tests: fix integer overflow in the bandwidth-client rate computation.
+
+## New Contributors
+* @micrictor made their first contribution in https://github.com/stephane/libmodbus/pull/831
+* @desteemy made their first contribution in https://github.com/stephane/libmodbus/pull/800
+
+**Full Changelog**: https://github.com/stephane/libmodbus/compare/v3.1.12...v3.2.0</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/stephane/libmodbus/releases/download/v3.2.0/libmodbus-3.2.0.tar.gz" download rel="noopener">⬇ libmodbus-3.2.0.tar.gz</a><span class="muted">480 KB</span></li></ul></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 4.320 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 4.321 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "stephane/libmodbus", "name": "libmodbus", "owner": "stephane", "description": "A Modbus library for Linux, Mac OS, FreeBSD and Windows", "html_url": "https://github.com/stephane/libmodbus", "homepage": "http://libmodbus.org", "stars": 4320, "forks": 1962, "language": "C", "topics": ["automation", "c", "libmodbus", "modbus"], "license": "LGPL-2.1", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/1815?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:36Z", "last_synced": "2026-12-27T22:52:36Z", "last_pushed": "2026-07-02T10:16:05Z", "created_at": "2010-01-21T10:42:06Z", "updated_at": "2026-12-26T02:46:19Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 4320, "forks": 1962, "issues": 218, "at": "2026-12-27T22:52:19Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "stephane/libmodbus", "name": "libmodbus", "owner": "stephane", "description": "A Modbus library for Linux, Mac OS, FreeBSD and Windows", "html_url": "https://github.com/stephane/libmodbus", "homepage": "http://libmodbus.org", "stars": 4321, "forks": 1962, "language": "C", "topics": ["automation", "c", "libmodbus", "modbus"], "license": "LGPL-2.1", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/1815?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:36Z", "last_synced": "2026-12-28T07:55:50Z", "last_pushed": "2026-07-02T10:16:05Z", "created_at": "2010-01-21T10:42:06Z", "updated_at": "2026-12-28T05:34:47Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:56:17Z", "release_tag": "v3.2.0", "release_name": "v3.2.0", "release_body": "## libmodbus 3.2.0 (2026-07-02)\r\n\r\n- Add `modbus_proxy()` to bridge two Modbus backends (closes #70).\r\n- Add termios2 support to allow custom baud rates (RTU).\r\n- Return an exception response for READ EXCEPTION STATUS (0x07).\r\n- Use `EMBXILVAL` instead of `EMBMDATA` for illegal data value errors.\r\n- `modbus_reply`: reject NULL `req` and `mb_mapping` arguments.\r\n- `modbus_reply`: validate request length before reading per-function fields.\r\n- Fix signed integer overflow in `modbus_get_float_*()` (reported by Dominik\r\n  Blain and Henrik Brodin).\r\n- Fix signed integer overflow in the `MODBUS_GET_INT*_FROM_INT*` macros;\r\n  `MODBUS_GET_INT16_FROM_INT8()` now returns a signed `int16_t` in every context\r\n  (reported by Henrik Brodin - Trail of Bits).\r\n- Fix strict aliasing violation in `modbus_set_float_*()` by using `memcpy`\r\n  (reported by Henrik Brodin).\r\n- Remove dead code (Coverity CID 561619).\r\n- modbus-rtu: don't use `O_EXCL` when opening the device (#760).\r\n- WIN32 compatibility for `setsockopt()` in modbus-tcp.c (#800).\r\n- Check if `ai_list` is null before freeing it (#831).\r\n- Respect user-provided CFLAGS (closes #836).\r\n- Fix test to use `ctx` instead of `invalid_ctx` (closes #791, #792).\r\n- Update documentation of float functions (closes #838).\r\n- Fix documentation examples of `modbus_get_float_*` functions.\r\n- `modbus_reply_exception`: reject a NULL request pointer.\r\n- `modbus_mask_write_register`: validate that `ctx` is not NULL.\r\n- `modbus_write_and_read_registers`: validate `src`/`dest` pointers and counts.\r\n- `modbus_report_slave_id`: reject a NULL `dest` buffer.\r\n- `modbus_get_*_timeout`: validate that the output pointers are not NULL.\r\n- `modbus_mapping_new_start_address`: cap table dimensions.\r\n- `modbus_mapping_new`: reject negative counts.\r\n- `modbus_rtu_set_custom_rts`: reject a NULL callback.\r\n- modbus-rtu: avoid integer overflow in the RTS post-send delay.\r\n- modbus-rtu: check the return values of the RTS ioctl calls.\r\n- modbus-rtu: check the return value when saving termios settings on connect.\r\n- modbus-rtu: report a failure to restore termios settings on close.\r\n- `modbus_new_rtu`: reject negative baud rates.\r\n- modbus-tcp: guard `freeaddrinfo()` against NULL on resolver failure.\r\n- `modbus_new_tcp`: NUL-terminate the IP string when `ip` is NULL.\r\n- `modbus_reply`: validate FC22 request length before writing the register.\r\n- modbus-tcp: keep `ctx->s` consistent across failed or repeated connects (no\r\n  false success on a stale descriptor, no socket leak on reconnect).\r\n- modbus-tcp: don't override the user error recovery mode in the flush overflow\r\n  path.\r\n- modbus-tcp: fully initialize the sigaction struct for the SIGPIPE handler on\r\n  BSD.\r\n- modbus-rtu: fix the Windows serial handle lifecycle (initialize the handle,\r\n  guard close against a never-opened handle and reset it after close).\r\n- modbus-rtu: sleep the RTS turnaround delay in chunks to stay portable with\r\n  `usleep()`.\r\n- `modbus_new_rtu`: validate `data_bit` and `stop_bit` arguments.\r\n- `modbus_send_raw_request_tid`: reject NULL `raw_req` with `EINVAL`.\r\n- `modbus_get_byte_from_bits`: remove an always-false assert and clamp `nb_bits`\r\n  consistently in debug and release builds.\r\n- Preserve errno across the Windows error-recovery paths.\r\n- tests: don't kill the unit test server on RTU bad-CRC frames.\r\n- tests: fix integer overflow in the bandwidth-client rate computation.\r\n\r\n## New Contributors\r\n* @micrictor made their first contribution in https://github.com/stephane/libmodbus/pull/831\r\n* @desteemy made their first contribution in https://github.com/stephane/libmodbus/pull/800\r\n\r\n**Full Changelog**: https://github.com/stephane/libmodbus/compare/v3.1.12...v3.2.0", "release_date": "2026-07-02T10:20:16Z", "release_url": "https://github.com/stephane/libmodbus/releases/tag/v3.2.0", "release_prerelease": 0, "release_assets": [{"name": "libmodbus-3.2.0.tar.gz", "size": 491480, "url": "https://github.com/stephane/libmodbus/releases/download/v3.2.0/libmodbus-3.2.0.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 4320, "forks": 1962, "issues": 218, "at": "2026-12-27T22:52:19Z"}, {"stars": 4321, "forks": 1962, "issues": 218, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>

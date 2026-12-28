@@ -73,13 +73,53 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v2.8.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/argilla-io/argilla/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar argilla no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://argilla-io.github.io/argilla/latest/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de argilla pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute argilla no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/argilla-io/argilla.git
 cd argilla</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/argilla-io/argilla/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.8.0</span><span class="muted">Publicado em 11/03/2025</span></div><a class="btn tiny" href="https://github.com/argilla-io/argilla/releases/tag/v2.8.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># 🔆 Release highlights
+
+The **v2.8.0** comes with a better OAuth integration, and some other improvements and bug fixes.
+
+### Better OAuth integration
+
+Now, you can extend the supported providers by adding social backends classes in the configuration file:
+
+```yaml
+
+providers:
+  - name: apple-id
+    client_id: &quot;&lt;client_id&gt;&quot; # You can use the ARGILLA_OAUTH2_APPLE_ID_CLIENT_ID environment variable
+    client_secret: &quot;&lt;client_secret&gt;&quot; # You can use the ARGILLA_OAUTH2_APPLE_ID_CLIENT_SECRET environment variable
+
+extra_backends:
+    - social_core.backends.apple.AppleIdAuth # Register the Apple OAuth2 provider backend
+...
+```
+
+Also, the KeyCloak provider is supported by default.
+
+
+You can visit [the docs](https://docs.argilla.io/latest/reference/argilla-server/oauth2_configuration) for more info.
+
+
+Some relevant improvements and bugfixes are:
+
+* Add keycloak SSO by @paulbauriegel in https://github.com/argilla-io/argilla/pull/5711
+* [BUGFIXES] Fixing error when using PostgreSQL by @frascuchon in https://github.com/argilla-io/argilla/pull/5795
+* [BUGFIX] Redirect slash when defining `ARGILLA_BASE_URL` by @frascuchon in https://github.com/argilla-io/argilla/pull/5796
+* [BUGFIX] get dataset settings when using `client.datasets.list()` by @frascuchon in https://github.com/argilla-io/argilla/pull/5810
+* [FEAT][HELM] set ES SSL verification by @omarmoo5 in https://github.com/argilla-io/argilla/pull/5807
+* feat: Add Japanese translation by @Tomoya-Matsubara in https://github.com/argilla-io/argilla/pull/5816
+
+## New Contributors
+* @omarmoo5 made their first contribution in https://github.com/argilla-io/argilla/pull/5807
+* @patrickfleith made their first contribution in https://github.com/argilla-io/argilla/pull/5806
+* @Tomoya-Matsubara made their first contribution in https://github.com/argilla-io/argilla/pull/5816
+
+**Full Changelog**: https://github.com/argilla-io/argilla/compare/v2.7.1...v2.8.0</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -90,7 +130,7 @@ cd argilla</code></pre></div></div>
     
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "argilla-io/argilla", "name": "argilla", "owner": "argilla-io", "description": "Argilla is a collaboration tool for AI engineers and domain experts to build high-quality datasets", "html_url": "https://github.com/argilla-io/argilla", "homepage": "https://argilla-io.github.io/argilla/latest/", "stars": 5252, "forks": 524, "language": "Python", "topics": ["active-learning", "ai", "annotation-tool", "developer-tools", "gpt-4", "human-in-the-loop", "langchain", "llm", "machine-learning", "mlops", "natural-language-processing", "nlp", "rlhf", "text-annotation", "text-labeling", "weak-supervision", "weakly-supervised-learning"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/18415507?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:28Z", "last_synced": "2026-12-28T02:49:10Z", "last_pushed": "2026-12-21T23:38:24Z", "created_at": "2021-04-28T14:37:42Z", "updated_at": "2026-12-25T14:55:16Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 5252, "forks": 524, "issues": 40, "at": "2026-12-27T22:52:19Z"}, {"stars": 5252, "forks": 524, "issues": 40, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "argilla-io/argilla", "name": "argilla", "owner": "argilla-io", "description": "Argilla is a collaboration tool for AI engineers and domain experts to build high-quality datasets", "html_url": "https://github.com/argilla-io/argilla", "homepage": "https://argilla-io.github.io/argilla/latest/", "stars": 5252, "forks": 524, "language": "Python", "topics": ["active-learning", "ai", "annotation-tool", "developer-tools", "gpt-4", "human-in-the-loop", "langchain", "llm", "machine-learning", "mlops", "natural-language-processing", "nlp", "rlhf", "text-annotation", "text-labeling", "weak-supervision", "weakly-supervised-learning"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/18415507?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:28Z", "last_synced": "2026-12-28T02:49:10Z", "last_pushed": "2026-12-21T23:38:24Z", "created_at": "2021-04-28T14:37:42Z", "updated_at": "2026-12-25T14:55:16Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:55:39Z", "release_tag": "v2.8.0", "release_name": "v2.8.0", "release_body": "# 🔆 Release highlights\r\n\r\nThe **v2.8.0** comes with a better OAuth integration, and some other improvements and bug fixes.\r\n\r\n### Better OAuth integration\r\n\r\nNow, you can extend the supported providers by adding social backends classes in the configuration file:\r\n\r\n```yaml\r\n\r\nproviders:\r\n  - name: apple-id\r\n    client_id: \"<client_id>\" # You can use the ARGILLA_OAUTH2_APPLE_ID_CLIENT_ID environment variable\r\n    client_secret: \"<client_secret>\" # You can use the ARGILLA_OAUTH2_APPLE_ID_CLIENT_SECRET environment variable\r\n\r\nextra_backends:\r\n    - social_core.backends.apple.AppleIdAuth # Register the Apple OAuth2 provider backend\r\n...\r\n```\r\n\r\nAlso, the KeyCloak provider is supported by default.\r\n\r\n\r\nYou can visit [the docs](https://docs.argilla.io/latest/reference/argilla-server/oauth2_configuration) for more info.\r\n\r\n\r\nSome relevant improvements and bugfixes are:\r\n\r\n* Add keycloak SSO by @paulbauriegel in https://github.com/argilla-io/argilla/pull/5711\r\n* [BUGFIXES] Fixing error when using PostgreSQL by @frascuchon in https://github.com/argilla-io/argilla/pull/5795\r\n* [BUGFIX] Redirect slash when defining `ARGILLA_BASE_URL` by @frascuchon in https://github.com/argilla-io/argilla/pull/5796\r\n* [BUGFIX] get dataset settings when using `client.datasets.list()` by @frascuchon in https://github.com/argilla-io/argilla/pull/5810\r\n* [FEAT][HELM] set ES SSL verification by @omarmoo5 in https://github.com/argilla-io/argilla/pull/5807\r\n* feat: Add Japanese translation by @Tomoya-Matsubara in https://github.com/argilla-io/argilla/pull/5816\r\n\r\n## New Contributors\r\n* @omarmoo5 made their first contribution in https://github.com/argilla-io/argilla/pull/5807\r\n* @patrickfleith made their first contribution in https://github.com/argilla-io/argilla/pull/5806\r\n* @Tomoya-Matsubara made their first contribution in https://github.com/argilla-io/argilla/pull/5816\r\n\r\n**Full Changelog**: https://github.com/argilla-io/argilla/compare/v2.7.1...v2.8.0", "release_date": "2025-03-11T08:58:41Z", "release_url": "https://github.com/argilla-io/argilla/releases/tag/v2.8.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 5252, "forks": 524, "issues": 40, "at": "2026-12-27T22:52:19Z"}, {"stars": 5252, "forks": 524, "issues": 40, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>

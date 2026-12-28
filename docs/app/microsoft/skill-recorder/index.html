@@ -73,25 +73,66 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.9.4</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/microsoft/skill-recorder/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar skill-recorder no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (TypeScript), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de TypeScript e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git nodejs
 git clone https://github.com/microsoft/skill-recorder.git
 cd skill-recorder
 npm install</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/microsoft/skill-recorder/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.9.4</span><span class="muted">Publicado em 23/11/2026</span></div><a class="btn tiny" href="https://github.com/microsoft/skill-recorder/releases/tag/v0.9.4" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Skill Recorder v0.9.4</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># Skill Recorder v0.9.4
+
+This is a **source-only release**. No application installers or portable binaries are attached. GitHub's source archives contain the tagged repository source; the commands below build the application locally.
+
+**Release commit:** `f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8`
+
+## Security and compatibility
+
+- Mask detected secrets even when terminal chunks, pagination, time windows, or excerpt boundaries split their values.
+- Detect printed multiline private keys using bounded, overlapping scan windows.
+- Preserve ANSI control-sequence state across terminal chunks so split color sequences do not hide tokens from detection.
+- Mask raw text before JSON escaping and truncation in analysis tools.
+- Preserve existing UI/UX flows, tool result formats, saved recordings, pagination, and protection-off behavior. No dependencies or recording formats changed.
+
+These fixes address four independently reproduced redaction gaps in v0.9.3. Protection remains a best-effort safety net: avoid recording real credentials. Upgrading does not remove data previously sent to an AI provider or alter existing local recordings. If real credentials were captured and analyzed, consider them potentially exposed and rotate them according to your organization's security procedures.
+
+## Commit-pinned installation
+
+To upgrade, use the appropriate command below. Finish any active recording and quit running copies before launching the new version. Windows installation does not launch the app automatically; use the Skill Recorder (Source) shortcut after installation completes.
+
+### Windows 11 x64 or ARM64
+
+```powershell
+$commit=&quot;f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8&quot;; $env:SKILL_RECORDER_COMMIT=$commit; irm &quot;https://raw.githubusercontent.com/microsoft/skill-recorder/$commit/install.ps1&quot; | iex
+```
+
+### macOS or Ubuntu
+
+```sh
+commit=&quot;f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8&quot;; curl -fsSL &quot;https://raw.githubusercontent.com/microsoft/skill-recorder/$commit/install.sh&quot; | SKILL_RECORDER_COMMIT=&quot;$commit&quot; bash
+```
+
+For inspect-first installation and advanced options, see [INSTALL.md at the release commit](https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/INSTALL.md).
+
+## Installer-script SHA-256
+
+Calculated from the exact release commit's Git blobs:
+
+```text
+766a2797cff1223266fb56b8c82bb77653dd42dcf3bcc7ffeefa6328bcd8c22d  install.ps1
+bd8b5200a2c140c5a5ed9299d565ac72cee5420181774008977eaf75f210db1d  install.sh
+```</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 6.060 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 6.060 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "microsoft/skill-recorder", "name": "skill-recorder", "owner": "microsoft", "description": "Desktop app that records your on-screen work session and uses the GitHub Copilot SDK to reconstruct it as an intent + ordered steps, then builds a reusable Skill or Automation for Microsoft Autopilots like Scout, Microsoft Copilot Cowork, or Copilot Studio.", "html_url": "https://github.com/microsoft/skill-recorder", "homepage": "", "stars": 6060, "forks": 681, "language": "TypeScript", "topics": ["agent-skills", "ai-agents", "automation", "copilot", "copilot-cli", "copilot-cowork", "copilot-studio", "electron", "microsoft-scout", "screen-recording"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/6154722?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:36Z", "last_synced": "2026-12-27T22:52:36Z", "last_pushed": "2026-11-25T11:44:37Z", "created_at": "2026-07-29T18:16:14Z", "updated_at": "2026-12-27T20:55:53Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 6060, "forks": 681, "issues": 53, "at": "2026-12-27T22:52:19Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "microsoft/skill-recorder", "name": "skill-recorder", "owner": "microsoft", "description": "Desktop app that records your on-screen work session and uses the GitHub Copilot SDK to reconstruct it as an intent + ordered steps, then builds a reusable Skill or Automation for Microsoft Autopilots like Scout, Microsoft Copilot Cowork, or Copilot Studio.", "html_url": "https://github.com/microsoft/skill-recorder", "homepage": "", "stars": 6060, "forks": 681, "language": "TypeScript", "topics": ["agent-skills", "ai-agents", "automation", "copilot", "copilot-cli", "copilot-cowork", "copilot-studio", "electron", "microsoft-scout", "screen-recording"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/6154722?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:36Z", "last_synced": "2026-12-28T07:55:50Z", "last_pushed": "2026-11-25T11:44:37Z", "created_at": "2026-07-29T18:16:14Z", "updated_at": "2026-12-28T07:22:18Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:54:42Z", "release_tag": "v0.9.4", "release_name": "Skill Recorder v0.9.4", "release_body": "# Skill Recorder v0.9.4\r\n\r\nThis is a **source-only release**. No application installers or portable binaries are attached. GitHub's source archives contain the tagged repository source; the commands below build the application locally.\r\n\r\n**Release commit:** `f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8`\r\n\r\n## Security and compatibility\r\n\r\n- Mask detected secrets even when terminal chunks, pagination, time windows, or excerpt boundaries split their values.\r\n- Detect printed multiline private keys using bounded, overlapping scan windows.\r\n- Preserve ANSI control-sequence state across terminal chunks so split color sequences do not hide tokens from detection.\r\n- Mask raw text before JSON escaping and truncation in analysis tools.\r\n- Preserve existing UI/UX flows, tool result formats, saved recordings, pagination, and protection-off behavior. No dependencies or recording formats changed.\r\n\r\nThese fixes address four independently reproduced redaction gaps in v0.9.3. Protection remains a best-effort safety net: avoid recording real credentials. Upgrading does not remove data previously sent to an AI provider or alter existing local recordings. If real credentials were captured and analyzed, consider them potentially exposed and rotate them according to your organization's security procedures.\r\n\r\n## Commit-pinned installation\r\n\r\nTo upgrade, use the appropriate command below. Finish any active recording and quit running copies before launching the new version. Windows installation does not launch the app automatically; use the Skill Recorder (Source) shortcut after installation completes.\r\n\r\n### Windows 11 x64 or ARM64\r\n\r\n```powershell\r\n$commit=\"f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8\"; $env:SKILL_RECORDER_COMMIT=$commit; irm \"https://raw.githubusercontent.com/microsoft/skill-recorder/$commit/install.ps1\" | iex\r\n```\r\n\r\n### macOS or Ubuntu\r\n\r\n```sh\r\ncommit=\"f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8\"; curl -fsSL \"https://raw.githubusercontent.com/microsoft/skill-recorder/$commit/install.sh\" | SKILL_RECORDER_COMMIT=\"$commit\" bash\r\n```\r\n\r\nFor inspect-first installation and advanced options, see [INSTALL.md at the release commit](https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/INSTALL.md).\r\n\r\n## Installer-script SHA-256\r\n\r\nCalculated from the exact release commit's Git blobs:\r\n\r\n```text\r\n766a2797cff1223266fb56b8c82bb77653dd42dcf3bcc7ffeefa6328bcd8c22d  install.ps1\r\nbd8b5200a2c140c5a5ed9299d565ac72cee5420181774008977eaf75f210db1d  install.sh\r\n```", "release_date": "2026-11-23T08:34:09Z", "release_url": "https://github.com/microsoft/skill-recorder/releases/tag/v0.9.4", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 6060, "forks": 681, "issues": 53, "at": "2026-12-27T22:52:19Z"}, {"stars": 6060, "forks": 681, "issues": 53, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
