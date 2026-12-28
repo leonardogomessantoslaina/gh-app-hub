@@ -64,7 +64,7 @@
         <div>
           <h1>mist</h1>
           <div class="muted">wiktor-jozwiak · wiktor-jozwiak/mist</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.6.1</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,17 +88,54 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.6.1</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/wiktor-jozwiak/mist/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar mist no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Rust), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Rust e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git rust
 git clone https://github.com/wiktor-jozwiak/mist.git
 cd mist
 cargo build --release</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar mist no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search mist) ou clonar via PowerShell/Git: git clone https://github.com/wiktor-jozwiak/mist.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/wiktor-jozwiak/mist.git (Rust)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search mist) ou rode via Terminal: git clone https://github.com/wiktor-jozwiak/mist.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/wiktor-jozwiak/mist/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.6.1</span><span class="muted">Publicado em 25/12/2026</span></div><a class="btn tiny" href="https://github.com/wiktor-jozwiak/mist/releases/tag/v0.6.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Mist v0.6.1</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">Binaries for any x86-64 (Arch, Hyprland 0.55+). Unpack, then:
+
+    cp mist-v0.6.1-x86_64/bin/* ~/.local/bin/
+    mkdir -p ~/.local/share/mist &amp;&amp; cp -r mist-v0.6.1-x86_64/share/mist ~/.local/share/mist/shell
+    ~/.local/share/mist/shell/scripts/launchers.sh   # the apps' launchers and icons
+
+and load `~/.local/share/mist/shell/examples/hyprland/mist.lua` from your Hyprland config.
+
+## Changes
+
+Less work at rest, and the apps' launchers with a release install.
+
+### Added
+
+- The release tarball carries the apps' launchers and icons: `scripts/launchers.sh` puts them into `~/.local/share`,
+  and updates from Settings run it. An update from 0.6.0 is still done by the old updater, so run it once by hand:
+  `~/.local/share/mist/shell/scripts/launchers.sh`.
+
+### Changed
+
+- mist-wall on NVIDIA asks for `egl-wayland2` where it is installed. The 580 driver takes the older platform by
+  itself, with a thread per monitor and two more wake-ups per frame: 125 wake-ups/s before, 25/s now (live scene, two
+  monitors, headless Sway, RTX 4060). Where it does not work, mist-wall starts again with the driver's own choice.
+  `MIST_WALL_EGL1=1` turns this off; `__EGL_EXTERNAL_PLATFORM_CONFIG_*` set by you is respected.
+- The bar is repainted for the CPU, memory and network readings (every 2 s) only when a figure it shows changed. The dock
+  is no longer repainted for them, nor for volume, network, Bluetooth, phone and Do Not Disturb changes.
+  A newly drawn icon tile repaints it by itself, and `mistd tiles` no longer stays behind as a zombie process.
+- Without a sound server mist-ui asks for one ever more rarely (every 30 s at most; before: several programs started
+  every 2 s).
+
+### Fixed
+
+- `mist-try` did not start where no X11 keyboard layout is set: `localectl` prints `(unset)` there, and that was taken
+  for a layout. It now uses `us`. It also finds the binaries in `~/.local/bin` and next to itself again.
+- mist-comp starts with `us` and a warning in the log when `comp.conf` names a keyboard layout that does not exist
+  (before: it crashed).
+- No more black desktop on a new install when the GPU cannot draw the live wallpaper (it needs OpenGL 3.3): the default
+  photo was never part of Mist. A picture like it is now computed on the CPU, also on the lock screen.</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/wiktor-jozwiak/mist/releases/download/v0.6.1/mist-v0.6.1-x86_64.tar.gz" download rel="noopener">⬇ mist-v0.6.1-x86_64.tar.gz</a><span class="muted">16,9 MB</span></li><li class="asset-item"><a href="https://github.com/wiktor-jozwiak/mist/releases/download/v0.6.1/mist-v0.6.1-x86_64.tar.gz.sha256" download rel="noopener">⬇ mist-v0.6.1-x86_64.tar.gz.sha256</a><span class="muted">92 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -125,7 +162,7 @@ cargo build --release</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">6 leituras · 75 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">7 leituras · 75 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -136,7 +173,7 @@ cargo build --release</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/wiktor-jozwiak/mist" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "wiktor-jozwiak/mist", "name": "mist", "owner": "wiktor-jozwiak", "description": "Wayland desktop shell and compositor for Linux in Rust, drawn on the CPU: bar, dock, Dynamic Island, widgets, launcher, lock screen, settings, live wallpapers, file manager, video player. 44 MB at idle. Runs on Hyprland or its own Smithay compositor.", "html_url": "https://github.com/wiktor-jozwiak/mist", "homepage": "", "stars": 75, "forks": 5, "language": "Rust", "topics": ["arch-linux", "desktop-environment", "desktop-shell", "dock", "dynamic-island", "file-manager", "hyprland", "linux-desktop", "lock-screen", "macos", "notification-daemon", "ricing", "rust", "smithay", "status-bar", "tiny-skia", "unixporn", "wayland", "wayland-compositor", "widgets"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/61411400?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:14Z", "last_synced": "2026-12-28T22:59:53Z", "last_pushed": "2026-12-26T23:18:24Z", "created_at": "2026-10-16T07:55:18Z", "updated_at": "2026-12-28T16:53:32Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 73, "forks": 4, "issues": 1, "at": "2026-12-28T15:02:59Z"}, {"stars": 73, "forks": 4, "issues": 1, "at": "2026-12-28T15:17:33Z"}, {"stars": 74, "forks": 4, "issues": 1, "at": "2026-12-28T16:04:08Z"}, {"stars": 75, "forks": 5, "issues": 1, "at": "2026-12-28T22:26:38Z"}, {"stars": 75, "forks": 5, "issues": 1, "at": "2026-12-28T22:40:28Z"}, {"stars": 75, "forks": 5, "issues": 1, "at": "2026-12-28T22:59:37Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "wiktor-jozwiak/mist", "name": "mist", "owner": "wiktor-jozwiak", "description": "Wayland desktop shell and compositor for Linux in Rust, drawn on the CPU: bar, dock, Dynamic Island, widgets, launcher, lock screen, settings, live wallpapers, file manager, video player. 44 MB at idle. Runs on Hyprland or its own Smithay compositor.", "html_url": "https://github.com/wiktor-jozwiak/mist", "homepage": "", "stars": 75, "forks": 5, "language": "Rust", "topics": ["arch-linux", "desktop-environment", "desktop-shell", "dock", "dynamic-island", "file-manager", "hyprland", "linux-desktop", "lock-screen", "macos", "notification-daemon", "ricing", "rust", "smithay", "status-bar", "tiny-skia", "unixporn", "wayland", "wayland-compositor", "widgets"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/61411400?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:14Z", "last_synced": "2026-12-28T23:07:58Z", "last_pushed": "2026-12-26T23:18:24Z", "created_at": "2026-10-16T07:55:18Z", "updated_at": "2026-12-28T16:53:32Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T23:08:22Z", "release_tag": "v0.6.1", "release_name": "Mist v0.6.1", "release_body": "Binaries for any x86-64 (Arch, Hyprland 0.55+). Unpack, then:\n\n    cp mist-v0.6.1-x86_64/bin/* ~/.local/bin/\n    mkdir -p ~/.local/share/mist && cp -r mist-v0.6.1-x86_64/share/mist ~/.local/share/mist/shell\n    ~/.local/share/mist/shell/scripts/launchers.sh   # the apps' launchers and icons\n\nand load `~/.local/share/mist/shell/examples/hyprland/mist.lua` from your Hyprland config.\n\n## Changes\n\nLess work at rest, and the apps' launchers with a release install.\n\n### Added\n\n- The release tarball carries the apps' launchers and icons: `scripts/launchers.sh` puts them into `~/.local/share`,\n  and updates from Settings run it. An update from 0.6.0 is still done by the old updater, so run it once by hand:\n  `~/.local/share/mist/shell/scripts/launchers.sh`.\n\n### Changed\n\n- mist-wall on NVIDIA asks for `egl-wayland2` where it is installed. The 580 driver takes the older platform by\n  itself, with a thread per monitor and two more wake-ups per frame: 125 wake-ups/s before, 25/s now (live scene, two\n  monitors, headless Sway, RTX 4060). Where it does not work, mist-wall starts again with the driver's own choice.\n  `MIST_WALL_EGL1=1` turns this off; `__EGL_EXTERNAL_PLATFORM_CONFIG_*` set by you is respected.\n- The bar is repainted for the CPU, memory and network readings (every 2 s) only when a figure it shows changed. The dock\n  is no longer repainted for them, nor for volume, network, Bluetooth, phone and Do Not Disturb changes.\n  A newly drawn icon tile repaints it by itself, and `mistd tiles` no longer stays behind as a zombie process.\n- Without a sound server mist-ui asks for one ever more rarely (every 30 s at most; before: several programs started\n  every 2 s).\n\n### Fixed\n\n- `mist-try` did not start where no X11 keyboard layout is set: `localectl` prints `(unset)` there, and that was taken\n  for a layout. It now uses `us`. It also finds the binaries in `~/.local/bin` and next to itself again.\n- mist-comp starts with `us` and a warning in the log when `comp.conf` names a keyboard layout that does not exist\n  (before: it crashed).\n- No more black desktop on a new install when the GPU cannot draw the live wallpaper (it needs OpenGL 3.3): the default\n  photo was never part of Mist. A picture like it is now computed on the CPU, also on the lock screen.", "release_date": "2026-12-25T19:04:41Z", "release_url": "https://github.com/wiktor-jozwiak/mist/releases/tag/v0.6.1", "release_prerelease": 0, "release_assets": [{"name": "mist-v0.6.1-x86_64.tar.gz", "size": 17737002, "url": "https://github.com/wiktor-jozwiak/mist/releases/download/v0.6.1/mist-v0.6.1-x86_64.tar.gz"}, {"name": "mist-v0.6.1-x86_64.tar.gz.sha256", "size": 92, "url": "https://github.com/wiktor-jozwiak/mist/releases/download/v0.6.1/mist-v0.6.1-x86_64.tar.gz.sha256"}], "android_stores": [], "snapshots": [{"stars": 73, "forks": 4, "issues": 1, "at": "2026-12-28T15:02:59Z"}, {"stars": 73, "forks": 4, "issues": 1, "at": "2026-12-28T15:17:33Z"}, {"stars": 74, "forks": 4, "issues": 1, "at": "2026-12-28T16:04:08Z"}, {"stars": 75, "forks": 5, "issues": 1, "at": "2026-12-28T22:26:38Z"}, {"stars": 75, "forks": 5, "issues": 1, "at": "2026-12-28T22:40:28Z"}, {"stars": 75, "forks": 5, "issues": 1, "at": "2026-12-28T22:59:37Z"}, {"stars": 75, "forks": 5, "issues": 1, "at": "2026-12-28T23:07:46Z"}], "langs": []};</script>
 
 </main>
 <footer>
