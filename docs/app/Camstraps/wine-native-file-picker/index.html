@@ -64,7 +64,7 @@
         <div>
           <h1>wine-native-file-picker</h1>
           <div class="muted">Camstraps · Camstraps/wine-native-file-picker</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.2.0-beta</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,16 +88,70 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.2.0-beta</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/Camstraps/wine-native-file-picker/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar wine-native-file-picker no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (C), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de C e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git clang make cmake
 git clone https://github.com/Camstraps/wine-native-file-picker.git
 cd wine-native-file-picker</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar wine-native-file-picker no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search wine-native-file-picker) ou clonar via PowerShell/Git: git clone https://github.com/Camstraps/wine-native-file-picker.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/Camstraps/wine-native-file-picker.git (C)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search wine-native-file-picker) ou rode via Terminal: git clone https://github.com/Camstraps/wine-native-file-picker.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/Camstraps/wine-native-file-picker/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.2.0-beta</span><span class="release-pre">Pré-lançamento</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/Camstraps/wine-native-file-picker/releases/tag/v0.2.0-beta" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Wine Native File Picker v0.2.0-beta</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># Wine Native File Picker v0.2.0-beta
+
+Folders now open in your own file manager too. When a Windows program shows a folder, for example with &quot;Open in Explorer&quot;, your default Linux file manager opens instead of Wine's Explorer.
+
+&gt; [!WARNING]
+&gt; **Do not use it with games protected by an anti-cheat, nor with competitive online games.** The program sees a replaced `comdlg32.dll` and a changed `explorer.exe`, which could lead to a refused start or a ban. This has never been tested. WNFP now stays out when it finds traces of a known anti-cheat, but **this is not a guarantee**: it cannot recognise them all.
+
+## Highlights
+
+- **Your file manager for folders.** WNFP asks XDG Desktop Portal, which opens your default one. If that is not possible, Wine's Explorer opens as before.
+- **One command for both.** `wnfp` turns on the file picker and the file manager.
+- **Precaution against anti-cheats.** If the game's folder holds traces of a known one, WNFP lays nothing, says so, and starts the game normally.
+
+- **Reorganised documentation.** New pages about [dependencies](https://github.com/Camstraps/wine-native-file-picker/blob/main/docs/DEPENDENCIES.md), [choosing your file picker](https://github.com/Camstraps/wine-native-file-picker/blob/main/docs/FILE-PICKER.md) and [troubleshooting](https://github.com/Camstraps/wine-native-file-picker/blob/main/docs/TROUBLESHOOTING.md).
+
+## If you already use WNFP
+
+**Folders now open in your file manager by default.** Your launch options stay the same. To change that, add this in front of `wnfp`:
+
+| To turn off | Add |
+|---|---|
+| Folders alone, and keep the file picker | `WINE_NATIVE_PICKER_FOLDERS=0` |
+| Everything | `WINE_NATIVE_PICKER_DISABLE=1` |
+
+For example, in Steam: `WINE_NATIVE_PICKER_FOLDERS=0 wnfp %command%`
+
+## Fixed
+
+- **A file of WNFP could stay in a prefix.** With v0.1.1-alpha and earlier, if a program updated the prefix while it ran (`wineboot -u`), WNFP's `comdlg32.dll` could be copied into it. In our tests Wine did not run that file, but WNFP no longer recognised the prefix and left Wine's dialogs there. This is now prevented, except in one rare case described in [Limitations and risks](https://github.com/Camstraps/wine-native-file-picker/blob/main/docs/LIMITATIONS.md#repair-of-a-prefix).
+- **Affected prefixes are repaired** at the next start with `wnfp`: Wine's own file is put back. Only a file that is WNFP's own, to the last byte, is replaced. Anything else is left alone.
+
+## Install or update
+
+Needs bubblewrap, Python 3.9 or later, and xdg-desktop-portal with a backend that provides a file chooser. New in this version:
+
+- With a Proton that copies its DLLs into the prefix, such as GE-Proton 10, bubblewrap must be 0.11 or later, and not setuid. Otherwise, Wine's dialogs remain. With the other Protons, only folders need it.
+- WNFP now checks that Proton's container can start under it. If not, the program starts without WNFP.
+- WNFP never installs packages. [Packages for each distribution](https://github.com/Camstraps/wine-native-file-picker/blob/main/docs/DEPENDENCIES.md).
+- Opening folders needs a portal backend that provides `AppChooser`: GTK, KDE and GNOME do; LXQt, COSMIC and Folio do not, but another installed backend can.
+
+Close the programs started with `wnfp` first.
+
+```sh
+sha256sum -c wine-native-file-picker-0.2.0-beta.tar.gz.sha256
+tar -xzf wine-native-file-picker-0.2.0-beta.tar.gz
+cd wine-native-file-picker-0.2.0-beta
+./install.sh
+```
+
+The version before is kept: `~/.local/share/wine-native-picker.previous/install.sh` goes back to it.
+
+## What was tested
+
+- **By hand**, with a development version, on Omarchy with Hyprland, Folio and Wine 11.23 (Staging), in Mod Organizer 2.5.2: a mod was installed from an archive chosen in the picker, &quot;Open in Explorer&quot; opened the right folder in Folio, and folders could be turned off alone. Wine's files in the prefixes were intact afterwards.
+- **Automatically**, on one Arch Linux machine: 9,300 checks of the file dialogs with each of Wine</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Camstraps/wine-native-file-picker/releases/download/v0.2.0-beta/wine-native-file-picker-0.2.0-beta.tar.gz" download rel="noopener">⬇ wine-native-file-picker-0.2.0-beta.tar.gz</a><span class="muted">746 KB</span></li><li class="asset-item"><a href="https://github.com/Camstraps/wine-native-file-picker/releases/download/v0.2.0-beta/wine-native-file-picker-0.2.0-beta.tar.gz.sha256" download rel="noopener">⬇ wine-native-file-picker-0.2.0-beta.tar.gz.sha256</a><span class="muted">108 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -135,7 +189,7 @@ cd wine-native-file-picker</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/Camstraps/wine-native-file-picker" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "Camstraps/wine-native-file-picker", "name": "wine-native-file-picker", "owner": "Camstraps", "description": "Native Linux file dialogs for Wine and Proton via XDG Desktop Portal.", "html_url": "https://github.com/Camstraps/wine-native-file-picker", "homepage": "", "stars": 62, "forks": 1, "language": "C", "topics": ["file-chooser", "file-picker", "hyprland", "kde", "linux", "linux-desktop", "linux-gaming", "proton", "steam", "wayland", "wine", "xdg-desktop-portal"], "license": "LGPL-2.1", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/53534657?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:12Z", "last_synced": "2026-12-28T23:07:58Z", "last_pushed": "2026-12-28T14:49:30Z", "created_at": "2026-12-25T20:53:38Z", "updated_at": "2026-12-28T22:13:58Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 60, "forks": 1, "issues": 0, "at": "2026-12-28T15:02:09Z"}, {"stars": 62, "forks": 1, "issues": 0, "at": "2026-12-28T22:26:38Z"}, {"stars": 62, "forks": 1, "issues": 0, "at": "2026-12-28T22:40:28Z"}, {"stars": 62, "forks": 1, "issues": 0, "at": "2026-12-28T22:59:37Z"}, {"stars": 62, "forks": 1, "issues": 0, "at": "2026-12-28T23:07:46Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "Camstraps/wine-native-file-picker", "name": "wine-native-file-picker", "owner": "Camstraps", "description": "Native Linux file dialogs for Wine and Proton via XDG Desktop Portal.", "html_url": "https://github.com/Camstraps/wine-native-file-picker", "homepage": "", "stars": 62, "forks": 1, "language": "C", "topics": ["file-chooser", "file-picker", "hyprland", "kde", "linux", "linux-desktop", "linux-gaming", "proton", "steam", "wayland", "wine", "xdg-desktop-portal"], "license": "LGPL-2.1", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/53534657?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:12Z", "last_synced": "2026-12-28T23:07:58Z", "last_pushed": "2026-12-28T14:49:30Z", "created_at": "2026-12-25T20:53:38Z", "updated_at": "2026-12-28T22:13:58Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T23:20:18Z", "release_tag": "v0.2.0-beta", "release_name": "Wine Native File Picker v0.2.0-beta", "release_body": "# Wine Native File Picker v0.2.0-beta\n\nFolders now open in your own file manager too. When a Windows program shows a folder, for example with \"Open in Explorer\", your default Linux file manager opens instead of Wine's Explorer.\n\n> [!WARNING]\n> **Do not use it with games protected by an anti-cheat, nor with competitive online games.** The program sees a replaced `comdlg32.dll` and a changed `explorer.exe`, which could lead to a refused start or a ban. This has never been tested. WNFP now stays out when it finds traces of a known anti-cheat, but **this is not a guarantee**: it cannot recognise them all.\n\n## Highlights\n\n- **Your file manager for folders.** WNFP asks XDG Desktop Portal, which opens your default one. If that is not possible, Wine's Explorer opens as before.\n- **One command for both.** `wnfp` turns on the file picker and the file manager.\n- **Precaution against anti-cheats.** If the game's folder holds traces of a known one, WNFP lays nothing, says so, and starts the game normally.\n\n- **Reorganised documentation.** New pages about [dependencies](https://github.com/Camstraps/wine-native-file-picker/blob/main/docs/DEPENDENCIES.md), [choosing your file picker](https://github.com/Camstraps/wine-native-file-picker/blob/main/docs/FILE-PICKER.md) and [troubleshooting](https://github.com/Camstraps/wine-native-file-picker/blob/main/docs/TROUBLESHOOTING.md).\n\n## If you already use WNFP\n\n**Folders now open in your file manager by default.** Your launch options stay the same. To change that, add this in front of `wnfp`:\n\n| To turn off | Add |\n|---|---|\n| Folders alone, and keep the file picker | `WINE_NATIVE_PICKER_FOLDERS=0` |\n| Everything | `WINE_NATIVE_PICKER_DISABLE=1` |\n\nFor example, in Steam: `WINE_NATIVE_PICKER_FOLDERS=0 wnfp %command%`\n\n## Fixed\n\n- **A file of WNFP could stay in a prefix.** With v0.1.1-alpha and earlier, if a program updated the prefix while it ran (`wineboot -u`), WNFP's `comdlg32.dll` could be copied into it. In our tests Wine did not run that file, but WNFP no longer recognised the prefix and left Wine's dialogs there. This is now prevented, except in one rare case described in [Limitations and risks](https://github.com/Camstraps/wine-native-file-picker/blob/main/docs/LIMITATIONS.md#repair-of-a-prefix).\n- **Affected prefixes are repaired** at the next start with `wnfp`: Wine's own file is put back. Only a file that is WNFP's own, to the last byte, is replaced. Anything else is left alone.\n\n## Install or update\n\nNeeds bubblewrap, Python 3.9 or later, and xdg-desktop-portal with a backend that provides a file chooser. New in this version:\n\n- With a Proton that copies its DLLs into the prefix, such as GE-Proton 10, bubblewrap must be 0.11 or later, and not setuid. Otherwise, Wine's dialogs remain. With the other Protons, only folders need it.\n- WNFP now checks that Proton's container can start under it. If not, the program starts without WNFP.\n- WNFP never installs packages. [Packages for each distribution](https://github.com/Camstraps/wine-native-file-picker/blob/main/docs/DEPENDENCIES.md).\n- Opening folders needs a portal backend that provides `AppChooser`: GTK, KDE and GNOME do; LXQt, COSMIC and Folio do not, but another installed backend can.\n\nClose the programs started with `wnfp` first.\n\n```sh\nsha256sum -c wine-native-file-picker-0.2.0-beta.tar.gz.sha256\ntar -xzf wine-native-file-picker-0.2.0-beta.tar.gz\ncd wine-native-file-picker-0.2.0-beta\n./install.sh\n```\n\nThe version before is kept: `~/.local/share/wine-native-picker.previous/install.sh` goes back to it.\n\n## What was tested\n\n- **By hand**, with a development version, on Omarchy with Hyprland, Folio and Wine 11.23 (Staging), in Mod Organizer 2.5.2: a mod was installed from an archive chosen in the picker, \"Open in Explorer\" opened the right folder in Folio, and folders could be turned off alone. Wine's files in the prefixes were intact afterwards.\n- **Automatically**, on one Arch Linux machine: 9,300 checks of the file dialogs with each of Wine", "release_date": "2026-12-27T19:17:28Z", "release_url": "https://github.com/Camstraps/wine-native-file-picker/releases/tag/v0.2.0-beta", "release_prerelease": 1, "release_assets": [{"name": "wine-native-file-picker-0.2.0-beta.tar.gz", "size": 764079, "url": "https://github.com/Camstraps/wine-native-file-picker/releases/download/v0.2.0-beta/wine-native-file-picker-0.2.0-beta.tar.gz"}, {"name": "wine-native-file-picker-0.2.0-beta.tar.gz.sha256", "size": 108, "url": "https://github.com/Camstraps/wine-native-file-picker/releases/download/v0.2.0-beta/wine-native-file-picker-0.2.0-beta.tar.gz.sha256"}], "android_stores": [], "snapshots": [{"stars": 60, "forks": 1, "issues": 0, "at": "2026-12-28T15:02:09Z"}, {"stars": 62, "forks": 1, "issues": 0, "at": "2026-12-28T22:26:38Z"}, {"stars": 62, "forks": 1, "issues": 0, "at": "2026-12-28T22:40:28Z"}, {"stars": 62, "forks": 1, "issues": 0, "at": "2026-12-28T22:59:37Z"}, {"stars": 62, "forks": 1, "issues": 0, "at": "2026-12-28T23:07:46Z"}], "langs": []};</script>
 
 </main>
 <footer>
