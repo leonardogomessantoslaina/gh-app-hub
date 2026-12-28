@@ -486,7 +486,7 @@ def build_index(out, stats, apps):
     <span class="search-ico" aria-hidden="true">🔍</span>
     <label for="q" class="sr-only">Buscar aplicativos no catálogo</label>
     <input id="q" type="search" autocomplete="off" spellcheck="false"
-           placeholder="Buscar apps, jogos, ferramentas ou desenvolvedores…"
+           placeholder="Buscar por nome, linguagem, licença, .exe/.dmg/.apk ou estrelas:>1000…"
            aria-label="Buscar no catálogo">
     <button type="button" id="q-clear" class="search-clear" aria-label="Limpar busca" hidden>×</button>
   </div>
@@ -519,8 +519,33 @@ def build_index(out, stats, apps):
       <button type="button" data-sort="stars" class="active">Em alta</button>
       <button type="button" data-sort="updated">Atualizados</button>
       <button type="button" data-sort="new">Novos</button>
+      <button type="button" data-sort="forks">Forks</button>
       <button type="button" data-sort="name">A–Z</button>
     </div>
+  </div>
+
+  <div class="meta-filters" id="meta-filters" role="group" aria-label="Filtros por estrelas e informações">
+    <select id="min-stars" class="meta-select" aria-label="Número mínimo de estrelas">
+      <option value="0">★ Estrelas: qualquer</option>
+      <option value="100">★ 100+ estrelas</option>
+      <option value="500">★ 500+ estrelas</option>
+      <option value="1000">★ 1.000+ estrelas</option>
+      <option value="5000">★ 5.000+ estrelas</option>
+      <option value="10000">★ 10.000+ estrelas</option>
+      <option value="50000">★ 50.000+ estrelas</option>
+    </select>
+    <select id="license-filter" class="meta-select" aria-label="Filtrar por licença">
+      <option value="">⚖️ Licença: todas</option>
+    </select>
+    <select id="updated-filter" class="meta-select" aria-label="Filtrar por última atualização">
+      <option value="0">🕒 Atualizado: qualquer data</option>
+      <option value="7">🕒 Últimos 7 dias</option>
+      <option value="30">🕒 Últimos 30 dias</option>
+      <option value="90">🕒 Últimos 90 dias</option>
+      <option value="365">🕒 Último ano</option>
+    </select>
+    <label class="meta-check"><input type="checkbox" id="only-release"> 🏷️ Com release</label>
+    <button type="button" class="btn tiny" id="btn-clear-filters" hidden>✕ Limpar filtros</button>
   </div>
 
   <div class="result-bar">
@@ -1088,7 +1113,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v15";
+const CACHE = "gh-hub-static-v16";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {

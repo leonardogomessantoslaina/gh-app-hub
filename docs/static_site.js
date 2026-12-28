@@ -355,7 +355,11 @@ const CAT_RULES = {
   },
 };
 
-let state = { tab: "explore", cat: "", sort: "stars", q: "", lang: "", onlyApk: false, mode: "", limit: PAGE_SIZE };
+let state = {
+  tab: "explore", cat: "", sort: "stars", q: "", lang: "",
+  onlyApk: false, mode: "", minStars: 0, license: "", updatedDays: 0, onlyRelease: false,
+  limit: PAGE_SIZE,
+};
 
 const NOISE_EXT_RX = /\.(sha256|sha512|sha1|md5|sig|asc|minisig|blockmap|yml|yaml|txt|json|zsync|pdb|map|sbom|spdx|checksum|checksums|sum|sums)$/i;
 
@@ -580,6 +584,94 @@ function syncStoreHeaderUI() {
   if (clr) clr.hidden = !state.q;
 }
 
+function parseCompactNum(raw) {
+  const s = String(raw || "").trim().toLowerCase().replace(/\./g, "").replace(",", ".");
+  const m = s.match(/^(\d+(?:\.\d+)?)(k|m)?\+?$/);
+  if (!m) return NaN;
+  const n = parseFloat(m[1]);
+  if (m[2] === "k") return Math.round(n * 1000);
+  if (m[2] === "m") return Math.round(n * 1000000);
+  return Math.round(n);
+}
+
+function parseSearchQuery(raw) {
+  const out = { terms: [], minStars: 0, maxStars: Infinity, minForks: 0, os: "", lang: "", lic: "" };
+  const tokens = String(raw || "").trim().split(/\s+/).filter(Boolean);
+  for (const tok of tokens) {
+    const low = tok.toLowerCase();
+    // stars:>1000 | estrelas:>=500 | stars:1000+ | stars:<5000
+    let m = low.match(/^(?:stars?|estrelas?):(>=?|<=?)?([0-9.,]+[km]?\+?)$/);
+    if (m) {
+      const val = parseCompactNum(m[2]);
+      if (!isNaN(val)) {
+        if (m[1] === "<" || m[1] === "<=") out.maxStars = Math.min(out.maxStars, val);
+        else out.minStars = Math.max(out.minStars, val);
+        continue;
+      }
+    }
+    // >1000 | >=5000 | 1000+ (atalho rápido por estrelas)
+    m = low.match(/^(>=?|<=?)([0-9.,]+[km]?)$/);
+    if (m) {
+      const val = parseCompactNum(m[2]);
+      if (!isNaN(val)) {
+        if (m[1].startsWith("<")) out.maxStars = Math.min(out.maxStars, val);
+        else out.minStars = Math.max(out.minStars, val);
+        continue;
+      }
+    }
+    m = low.match(/^([0-9.,]+[km]?)\+$/);
+    if (m) {
+      const val = parseCompactNum(m[1]);
+      if (!isNaN(val)) { out.minStars = Math.max(out.minStars, val); continue; }
+    }
+    // forks:>100
+    m = low.match(/^forks?:(>=?)?([0-9.,]+[km]?\+?)$/);
+    if (m) {
+      const val = parseCompactNum(m[2]);
+      if (!isNaN(val)) { out.minForks = Math.max(out.minForks, val); continue; }
+    }
+    // os:windows | so:linux | sistema:macos
+    m = low.match(/^(?:os|so|sistema):([a-z0-9_-]+)$/);
+    if (m) {
+      const map = {
+        win: "windows", windows: "windows", microsoft: "windows",
+        linux: "linux", mac: "macos", macos: "macos", osx: "macos",
+        android: "apk", apk: "apk", web: "web", pwa: "web", cli: "termux", terminal: "termux",
+      };
+      if (map[m[1]]) { out.os = map[m[1]]; continue; }
+    }
+    // lang:rust | linguagem:python
+    m = low.match(/^(?:lang|linguagem):(.+)$/);
+    if (m) { out.lang = m[1]; continue; }
+    // lic:mit | license:apache | licenca:gpl
+    m = low.match(/^(?:lic|license|licen[cç]a):(.+)$/);
+    if (m) { out.lic = m[1]; continue; }
+
+    out.terms.push(low);
+  }
+  return out;
+}
+
+function getSearchHay(a) {
+  if (a.__searchHay) return a.__searchHay;
+  const plats = getAppPlatforms(a);
+  const osWords = [];
+  if (a.apk_url) osWords.push("android apk");
+  if (plats.windows) osWords.push("windows microsoft " + (plats.windows.fmt || ""));
+  if (plats.linux) osWords.push("linux " + (plats.linux.fmt || ""));
+  if (plats.macos) osWords.push("macos mac apple " + (plats.macos.fmt || ""));
+  if (!a.apk_url && isWebApp(a)) osWords.push("web navegador pwa");
+  const assetNames = (a.release_assets || []).map((x) => (x && x.name) || "").join(" ");
+  a.__searchHay = [
+    a.name, a.full_name, a.owner, a.description,
+    (a.topics || []).join(" "),
+    a.language, a.license,
+    a.release_tag, a.release_name, a.apk_version, a.apk_name,
+    assetNames, osWords.join(" "),
+  ].filter(Boolean).join(" ").toLowerCase();
+  return a.__searchHay;
+}
+
 function syncModeUI() {
   $$("#mode-filter .q-chip").forEach((b) => {
     const active = (b.dataset.mode || "") === state.mode;
@@ -587,6 +679,32 @@ function syncModeUI() {
   });
   const apkEl = $("#only-apk");
   if (apkEl) apkEl.checked = state.onlyApk;
+
+  const starsEl = $("#min-stars");
+  if (starsEl) {
+    starsEl.value = String(state.minStars || 0);
+    starsEl.classList.toggle("active", state.minStars > 0);
+  }
+  const licEl = $("#license-filter");
+  if (licEl) {
+    licEl.value = state.license || "";
+    licEl.classList.toggle("active", Boolean(state.license));
+  }
+  const updEl = $("#updated-filter");
+  if (updEl) {
+    updEl.value = String(state.updatedDays || 0);
+    updEl.classList.toggle("active", state.updatedDays > 0);
+  }
+  const relEl = $("#only-release");
+  if (relEl) relEl.checked = state.onlyRelease;
+
+  const hasFilters = Boolean(
+    state.q || state.cat || state.lang || state.mode || state.onlyApk
+    || state.minStars > 0 || state.license || state.updatedDays > 0 || state.onlyRelease
+  );
+  const clrAll = $("#btn-clear-filters");
+  if (clrAll) clrAll.hidden = !hasFilters;
+
   syncStoreHeaderUI();
 }
 
@@ -594,28 +712,44 @@ function render() {
   const grid = $("#grid");
   if (!grid) return;
   const favs = loadFavs();
-  const q = state.q.trim().toLowerCase();
-  const inLibrary = state.tab === "library" || state.mode === "fav";
+  const parsedQ = parseSearchQuery(state.q);
+  const effMinStars = Math.max(state.minStars || 0, parsedQ.minStars || 0);
+  const effMaxStars = parsedQ.maxStars;
+  const effMode = parsedQ.os || state.mode;
+  const inLibrary = state.tab === "library" || effMode === "fav";
+  const cutoffIso = state.updatedDays > 0
+    ? new Date(Date.now() - state.updatedDays * 86400000).toISOString()
+    : "";
+
   const list = ALL.filter((a) => {
     const plats = getAppPlatforms(a);
     if (inLibrary && !favs.has(a.full_name)) return false;
     if (state.onlyApk && !a.apk_url) return false;
-    if (state.mode === "apk" && !a.apk_url) return false;
-    if (state.mode === "windows" && !plats.windows) return false;
-    if (state.mode === "linux" && !plats.linux) return false;
-    if (state.mode === "macos" && !plats.macos) return false;
-    if (state.mode === "web" && (a.apk_url || !isWebApp(a))) return false;
-    if (state.mode === "termux" && (a.apk_url || isWebApp(a))) return false;
+    if (effMode === "apk" && !a.apk_url) return false;
+    if (effMode === "windows" && !plats.windows) return false;
+    if (effMode === "linux" && !plats.linux) return false;
+    if (effMode === "macos" && !plats.macos) return false;
+    if (effMode === "web" && (a.apk_url || !isWebApp(a))) return false;
+    if (effMode === "termux" && (a.apk_url || isWebApp(a))) return false;
     if (!inLibrary && state.cat && !matchesCategory(a, state.cat)) return false;
     if (state.lang && a.language !== state.lang) return false;
-    if (!q) return true;
-    const hay = `${a.name} ${a.full_name} ${a.description || ""} ${(a.topics || []).join(" ")}`.toLowerCase();
-    return hay.includes(q);
+    if (parsedQ.lang && String(a.language || "").toLowerCase() !== parsedQ.lang) return false;
+    if (effMinStars > 0 && Number(a.stars || 0) < effMinStars) return false;
+    if (effMaxStars < Infinity && Number(a.stars || 0) > effMaxStars) return false;
+    if (parsedQ.minForks > 0 && Number(a.forks || 0) < parsedQ.minForks) return false;
+    if (state.license && String(a.license || "") !== state.license) return false;
+    if (parsedQ.lic && !String(a.license || "").toLowerCase().includes(parsedQ.lic)) return false;
+    if (cutoffIso && String(a.last_pushed || a.updated_at || "") < cutoffIso) return false;
+    if (state.onlyRelease && !(a.release_tag || a.apk_version)) return false;
+    if (!parsedQ.terms.length) return true;
+    const hay = getSearchHay(a);
+    return parsedQ.terms.every((t) => hay.includes(t));
   });
   const sorters = {
     stars: (x, y) => (y.stars || 0) - (x.stars || 0),
     updated: (x, y) => (y.last_pushed || "").localeCompare(x.last_pushed || ""),
     new: (x, y) => (y.first_seen || "").localeCompare(x.first_seen || ""),
+    forks: (x, y) => (y.forks || 0) - (x.forks || 0),
     name: (x, y) => (x.name || "").localeCompare(y.name || ""),
   };
   list.sort(sorters[state.sort] || sorters.stars);
@@ -625,7 +759,7 @@ function render() {
     ? shown.map((a, idx) => cardHTML(a, favs, isCharts ? idx + 1 : 0)).join("")
     : `<p class="empty">${inLibrary
       ? "Sua Biblioteca ainda está vazia. Toque em ☆ em qualquer aplicativo para salvá-lo aqui."
-      : "Nenhum aplicativo encontrado com esse filtro. Tente outro termo, sistema ou categoria."}</p>`;
+      : "Nenhum aplicativo encontrado com essa combinação de filtros. Tente reduzir o mínimo de estrelas ou limpar os filtros."}</p>`;
 
   const rc = $("#result-count");
   if (rc) {
@@ -638,8 +772,15 @@ function render() {
       termux: "Linha de comando",
       fav: "Biblioteca",
     };
-    const filtro = (state.lang ? ` em ${state.lang}` : "")
-      + (state.mode ? ` · ${modeNames[state.mode] || state.mode}` : (state.onlyApk ? " · só com APK" : ""));
+    const bits = [];
+    if (effMode) bits.push(modeNames[effMode] || effMode);
+    else if (state.onlyApk) bits.push("só com APK");
+    if (effMinStars > 0) bits.push(`★ ${fmt(effMinStars)}+`);
+    if (state.license) bits.push(state.license);
+    if (state.updatedDays > 0) bits.push(`últimos ${state.updatedDays}d`);
+    if (state.onlyRelease) bits.push("com release");
+    if (state.lang) bits.push(state.lang);
+    const filtro = bits.length ? ` · ${bits.join(" · ")}` : "";
     const extra = list.length > shown.length ? ` — exibindo ${fmt(shown.length)}` : "";
     rc.textContent = list.length === ALL.length
       ? `${fmt(ALL.length)} aplicativos no catálogo${filtro}${extra}`
@@ -684,6 +825,7 @@ async function setupHome() {
   }
 
   let apkCount = 0, winCount = 0, linuxCount = 0, macCount = 0, desktopCount = 0, webCount = 0, cliCount = 0;
+  const licCounts = {};
   for (const a of ALL) {
     const plats = getAppPlatforms(a);
     if (a.apk_url) apkCount += 1;
@@ -695,6 +837,7 @@ async function setupHome() {
       if (isWebApp(a)) webCount += 1;
       else cliCount += 1;
     }
+    if (a.license) licCounts[a.license] = (licCounts[a.license] || 0) + 1;
   }
   for (const id of ["#apk-count", "#mode-apk-count", "#st-apk"]) {
     const el = $(id);
@@ -711,6 +854,18 @@ async function setupHome() {
   for (const [id, val] of countsMap) {
     const el = $(id);
     if (el) el.textContent = fmt(val);
+  }
+
+  // Popula dropdown de licenças com as principais licenças reais do catálogo
+  const licEl = $("#license-filter");
+  if (licEl) {
+    const topLics = Object.entries(licCounts).sort((a, b) => b[1] - a[1]).slice(0, 18);
+    for (const [lic, cnt] of topLics) {
+      const opt = document.createElement("option");
+      opt.value = lic;
+      opt.textContent = `⚖️ ${lic} (${fmt(cnt)})`;
+      licEl.append(opt);
+    }
   }
 
   // Atualiza contadores das categorias da loja
@@ -735,7 +890,7 @@ async function setupHome() {
     state.cat = params.get("cat");
   }
   const initSort = params.get("sort") || "";
-  if (["stars", "updated", "new", "name"].includes(initSort)) {
+  if (["stars", "updated", "new", "forks", "name"].includes(initSort)) {
     state.sort = initSort;
   }
   if (params.get("apk") === "1") {
@@ -746,6 +901,13 @@ async function setupHome() {
     state.onlyApk = state.mode === "apk";
     if (state.mode === "fav") state.tab = "library";
   }
+  const initStars = Number(params.get("stars") || 0);
+  if (initStars > 0) state.minStars = initStars;
+  if (params.get("lic")) state.license = params.get("lic");
+  const initRec = Number(params.get("rec") || 0);
+  if (initRec > 0) state.updatedDays = initRec;
+  if (params.get("lang")) state.lang = params.get("lang");
+  if (params.get("rel") === "1") state.onlyRelease = true;
 
   const qEl = $("#q");
   const qClear = $("#q-clear");
@@ -768,6 +930,57 @@ async function setupHome() {
       state.limit = PAGE_SIZE;
       render();
       qEl.focus();
+    });
+  }
+
+  const starsEl = $("#min-stars");
+  if (starsEl) {
+    starsEl.addEventListener("change", (e) => {
+      state.minStars = Number(e.target.value) || 0;
+      state.limit = PAGE_SIZE;
+      render();
+    });
+  }
+  if (licEl) {
+    licEl.addEventListener("change", (e) => {
+      state.license = e.target.value || "";
+      state.limit = PAGE_SIZE;
+      render();
+    });
+  }
+  const updEl = $("#updated-filter");
+  if (updEl) {
+    updEl.addEventListener("change", (e) => {
+      state.updatedDays = Number(e.target.value) || 0;
+      state.limit = PAGE_SIZE;
+      render();
+    });
+  }
+  const relEl = $("#only-release");
+  if (relEl) {
+    relEl.addEventListener("change", (e) => {
+      state.onlyRelease = e.target.checked;
+      state.limit = PAGE_SIZE;
+      render();
+    });
+  }
+  const clrAll = $("#btn-clear-filters");
+  if (clrAll) {
+    clrAll.addEventListener("click", () => {
+      state.q = "";
+      state.cat = "";
+      state.lang = "";
+      state.mode = "";
+      state.onlyApk = false;
+      state.minStars = 0;
+      state.license = "";
+      state.updatedDays = 0;
+      state.onlyRelease = false;
+      if (state.tab === "library") state.tab = "explore";
+      state.limit = PAGE_SIZE;
+      if (qEl) qEl.value = "";
+      $$("#lang-filter .tag").forEach((x) => x.classList.remove("active"));
+      render();
     });
   }
 

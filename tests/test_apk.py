@@ -691,6 +691,19 @@ class MultiPlatformDesktop(unittest.TestCase):
             self.assertIn('<dialog id="about-dialog" class="about-dialog" closedby="any"', html)
             self.assertIn('id="about-catalog-stats"', html)
 
+    def test_index_renders_stars_and_metadata_filters(self):
+        with tempfile.TemporaryDirectory() as out:
+            stats = {"apps": 1, "stars": 320, "new_7d": 1, "langs": []}
+            bs.build_index(out, stats, [self.DESKTOP_APP])
+            with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
+                html = f.read()
+            self.assertIn('id="min-stars"', html)
+            self.assertIn('id="license-filter"', html)
+            self.assertIn('id="updated-filter"', html)
+            self.assertIn('id="only-release"', html)
+            self.assertIn('id="btn-clear-filters"', html)
+            self.assertIn('data-sort="forks"', html)
+
 
 if __name__ == "__main__":
     unittest.main()
