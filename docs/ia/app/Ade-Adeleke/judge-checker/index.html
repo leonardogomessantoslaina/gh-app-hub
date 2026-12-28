@@ -59,7 +59,7 @@
         <div>
           <h1>judge-checker</h1>
           <div class="muted">Ade-Adeleke · Ade-Adeleke/judge-checker</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.5.3</span><span class="tag">Texto &amp; Chat</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.6.0</span><span class="tag">Texto &amp; Chat</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -71,11 +71,11 @@
       </div>
     </div>
     <div class="metrics">
-      <div class="metric"><b>★ 236</b><span>estrelas</span></div>
-      <div class="metric"><b>⑂ 53</b><span>forks</span></div>
+      <div class="metric"><b>★ 286</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 65</b><span>forks</span></div>
       <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
       <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
   </div>
@@ -83,7 +83,7 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta">Versão v0.5.3</span>
+      <span class="muted" id="release-meta">Versão v0.6.0</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
     <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/Ade-Adeleke/judge-checker/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
@@ -91,31 +91,40 @@
 git clone https://github.com/Ade-Adeleke/judge-checker.git
 cd judge-checker</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar judge-checker no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search judge-checker) ou clonar via PowerShell/Git: git clone https://github.com/Ade-Adeleke/judge-checker.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/Ade-Adeleke/judge-checker.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search judge-checker) ou rode via Terminal: git clone https://github.com/Ade-Adeleke/judge-checker.git</li></ul></details>
-    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.5.3</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/Ade-Adeleke/judge-checker/releases/tag/v0.5.3" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">judge-checker 0.5.3</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">Install with `pip install judge-checker`, `pip install &quot;judge-checker[llm]&quot;` to run LLM judges, or `pip install &quot;judge-checker[inspect]&quot;` to read Inspect `.eval` logs on Python before 3.14.
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.6.0</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/Ade-Adeleke/judge-checker/releases/tag/v0.6.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">judge-checker 0.6.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">Check your LLM judge on every pull request with one step:
 
-**If you run ordinal judges, rerun them without the old cache.** Earlier versions could drop the minus sign from a score, or take a number from elsewhere in the reply when the judge gave a range. Cached verdicts keep the old reading, so use `--no-cache` or a new `--cache-dir`.
+```yaml
+- uses: Ade-Adeleke/judge-checker@v0.6.0
+  with:
+    labels: labels.jsonl
+    verdicts: verdicts.jsonl
+    fail-under-kappa: 0.6
+```
+
+The [README](https://github.com/Ade-Adeleke/judge-checker/blob/v0.6.0/README.md#github-action) lists every input and shows how to run a live judge.
+
+Install the package with `pip install judge-checker`, `pip install &quot;judge-checker[llm]&quot;` to run LLM judges, or `pip install &quot;judge-checker[inspect]&quot;` to read Inspect `.eval` logs on Python before 3.14.
 
 ### Added
 
-- The contributor guide explains how to agree on a design, prepare an AI-assisted
-  contribution and check what reviewers expect. Contributed by @tahaakkbar.
-- `CITATION.cff` lists 张朗宁 (@Boulea7) as an author, for pass@k and pass^k on agent trials and for
-  rendering saved cards as Markdown or HTML.
+- A GitHub Action: `uses: Ade-Adeleke/judge-checker@v0.6.0` checks saved verdicts or runs a live
+  judge, fails the run when kappa is below `fail-under-kappa`, and shows and uploads the judge card
+  either way. It installs the versions in this repository's `uv.lock`.
+
+### Changed
+
+- The example GitHub Actions workflow and the README install judge-checker from your project's
+  development dependencies (`uv add --dev judge-checker`). `uv.lock` then pins the packages it uses
+  too; before, only judge-checker itself was pinned. Workflows you already copied keep working.
 
 ### Fixed
 
-- An ordinal judge's reply keeps its minus sign when `levels` start below 0: &quot;Score: -1&quot; on
-  `levels: [-1, 1]` was read as 1, the best score instead of the worst. &quot;Score: 3-4&quot; is now
-  unreadable (asked once more, then the run stops); before, the range was dropped and a number in
-  an earlier line, such as &quot;2 factual errors&quot;, became the score. Verdicts already in the cache keep
-  the label they were read with, so give such judges `--no-cache` or a new `--cache-dir`.
-  Contributed by @davidcelekli.
-- A range given as an ordinal score is also unreadable in other words: &quot;Overall: 3-4&quot;,
-  &quot;&lt;score&gt;3-4&lt;/score&gt;&quot;, &quot;I'd say 3-4&quot;, &quot;So, 3-4&quot;, &quot;3-4 stars&quot; and &quot;Score: 3-4 (2 errors)&quot;. Before,
-  a number in an earlier line, or in the note, became the score. &quot;Score: 3.5-4&quot;, which was read as
-  3, is unreadable too. Contributed by @davidcelekli.
+- The example-data tests now pass on Windows with both `core.autocrlf=true` and
+  `core.autocrlf=false`: `examples/make_example.py` writes LF line endings, and
+  `.gitattributes` keeps `*.jsonl` files LF on checkout. The workflow example test that
+  needs Bash is skipped on Windows. Contributed by @Djekia.
 
-**Full changelog:** https://github.com/Ade-Adeleke/judge-checker/compare/v0.5.2...v0.5.3</div></div>
+**Full changelog:** https://github.com/Ade-Adeleke/judge-checker/compare/v0.5.3...v0.6.0</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -135,9 +144,9 @@ cd judge-checker</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 236 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 286 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -146,7 +155,7 @@ cd judge-checker</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://judge-checker.dev/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "Ade-Adeleke/judge-checker", "name": "judge-checker", "owner": "Ade-Adeleke", "description": "Every eval tool asks an LLM for a score. judge-checker tells you whether to believe it, and corrects the scores it produces.", "html_url": "https://github.com/Ade-Adeleke/judge-checker", "homepage": "https://judge-checker.dev/", "owner_avatar": "https://avatars.githubusercontent.com/u/31112486?v=4", "language": "Python", "license": "Apache-2.0", "topics": ["evals", "evaluation-framework", "judge", "llm", "llm-agents", "llm-evaluation"], "stars": 236, "forks": 53, "open_issues": 13, "created_at": "2026-12-10T21:10:57Z", "pushed_at": "2026-12-27T22:32:48Z", "first_seen": "2026-12-28T09:49:09Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:11:26Z", "release_tag": "v0.5.3", "release_name": "judge-checker 0.5.3", "release_body": "Install with `pip install judge-checker`, `pip install \"judge-checker[llm]\"` to run LLM judges, or `pip install \"judge-checker[inspect]\"` to read Inspect `.eval` logs on Python before 3.14.\n\n**If you run ordinal judges, rerun them without the old cache.** Earlier versions could drop the minus sign from a score, or take a number from elsewhere in the reply when the judge gave a range. Cached verdicts keep the old reading, so use `--no-cache` or a new `--cache-dir`.\n\n### Added\n\n- The contributor guide explains how to agree on a design, prepare an AI-assisted\n  contribution and check what reviewers expect. Contributed by @tahaakkbar.\n- `CITATION.cff` lists 张朗宁 (@Boulea7) as an author, for pass@k and pass^k on agent trials and for\n  rendering saved cards as Markdown or HTML.\n\n### Fixed\n\n- An ordinal judge's reply keeps its minus sign when `levels` start below 0: \"Score: -1\" on\n  `levels: [-1, 1]` was read as 1, the best score instead of the worst. \"Score: 3-4\" is now\n  unreadable (asked once more, then the run stops); before, the range was dropped and a number in\n  an earlier line, such as \"2 factual errors\", became the score. Verdicts already in the cache keep\n  the label they were read with, so give such judges `--no-cache` or a new `--cache-dir`.\n  Contributed by @davidcelekli.\n- A range given as an ordinal score is also unreadable in other words: \"Overall: 3-4\",\n  \"<score>3-4<\/score>\", \"I'd say 3-4\", \"So, 3-4\", \"3-4 stars\" and \"Score: 3-4 (2 errors)\". Before,\n  a number in an earlier line, or in the note, became the score. \"Score: 3.5-4\", which was read as\n  3, is unreadable too. Contributed by @davidcelekli.\n\n**Full changelog:** https://github.com/Ade-Adeleke/judge-checker/compare/v0.5.2...v0.5.3", "release_date": "2026-12-28T10:10:19Z", "release_url": "https://github.com/Ade-Adeleke/judge-checker/releases/tag/v0.5.3", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-28T09:49:09Z", 236]], "last_pushed": "2026-12-27T22:32:48Z", "snapshots": [{"at": "2026-12-28T09:49:09Z", "stars": 236}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "Ade-Adeleke/judge-checker", "name": "judge-checker", "owner": "Ade-Adeleke", "description": "Every eval tool asks an LLM for a score. judge-checker tells you whether to believe it, and corrects the scores it produces.", "html_url": "https://github.com/Ade-Adeleke/judge-checker", "homepage": "https://judge-checker.dev/", "owner_avatar": "https://avatars.githubusercontent.com/u/31112486?v=4", "language": "Python", "license": "Apache-2.0", "topics": ["evals", "evaluation-framework", "judge", "llm", "llm-agents", "llm-evaluation"], "stars": 286, "forks": 65, "open_issues": 6, "created_at": "2026-12-10T21:10:57Z", "pushed_at": "2026-12-28T13:38:36Z", "first_seen": "2026-12-28T09:49:09Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T21:44:37Z", "release_tag": "v0.6.0", "release_name": "judge-checker 0.6.0", "release_body": "Check your LLM judge on every pull request with one step:\r\n\r\n```yaml\r\n- uses: Ade-Adeleke/judge-checker@v0.6.0\r\n  with:\r\n    labels: labels.jsonl\r\n    verdicts: verdicts.jsonl\r\n    fail-under-kappa: 0.6\r\n```\r\n\r\nThe [README](https://github.com/Ade-Adeleke/judge-checker/blob/v0.6.0/README.md#github-action) lists every input and shows how to run a live judge.\r\n\r\nInstall the package with `pip install judge-checker`, `pip install \"judge-checker[llm]\"` to run LLM judges, or `pip install \"judge-checker[inspect]\"` to read Inspect `.eval` logs on Python before 3.14.\r\n\r\n### Added\r\n\r\n- A GitHub Action: `uses: Ade-Adeleke/judge-checker@v0.6.0` checks saved verdicts or runs a live\r\n  judge, fails the run when kappa is below `fail-under-kappa`, and shows and uploads the judge card\r\n  either way. It installs the versions in this repository's `uv.lock`.\r\n\r\n### Changed\r\n\r\n- The example GitHub Actions workflow and the README install judge-checker from your project's\r\n  development dependencies (`uv add --dev judge-checker`). `uv.lock` then pins the packages it uses\r\n  too; before, only judge-checker itself was pinned. Workflows you already copied keep working.\r\n\r\n### Fixed\r\n\r\n- The example-data tests now pass on Windows with both `core.autocrlf=true` and\r\n  `core.autocrlf=false`: `examples/make_example.py` writes LF line endings, and\r\n  `.gitattributes` keeps `*.jsonl` files LF on checkout. The workflow example test that\r\n  needs Bash is skipped on Windows. Contributed by @Djekia.\r\n\r\n**Full changelog:** https://github.com/Ade-Adeleke/judge-checker/compare/v0.5.3...v0.6.0", "release_date": "2026-12-28T13:41:38Z", "release_url": "https://github.com/Ade-Adeleke/judge-checker/releases/tag/v0.6.0", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-28T09:49:09Z", 236], ["2026-12-28T21:43:24Z", 286]], "last_pushed": "2026-12-28T13:38:36Z", "snapshots": [{"at": "2026-12-28T09:49:09Z", "stars": 236}, {"at": "2026-12-28T21:43:24Z", "stars": 286}], "langs": []};</script>
 
 </main>
 <footer>
