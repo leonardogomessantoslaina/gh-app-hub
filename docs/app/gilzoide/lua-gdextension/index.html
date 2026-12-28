@@ -64,7 +64,7 @@
         <div>
           <h1>lua-gdextension</h1>
           <div class="muted">gilzoide · gilzoide/lua-gdextension</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">0.8.2</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,14 +88,26 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão 0.8.2</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/gilzoide/lua-gdextension/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar lua-gdextension como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://godotengine.org/asset-library/asset/2330" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir lua-gdextension no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de lua-gdextension aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar lua-gdextension no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search lua-gdextension) ou clonar via PowerShell/Git: git clone https://github.com/gilzoide/lua-gdextension.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/gilzoide/lua-gdextension.git (C++)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search lua-gdextension) ou rode via Terminal: git clone https://github.com/gilzoide/lua-gdextension.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/gilzoide/lua-gdextension/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">0.8.2</span><span class="muted">Publicado em 12/07/2026</span></div><a class="btn tiny" href="https://github.com/gilzoide/lua-gdextension/releases/tag/0.8.2" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">### Added
+- Implemented `get_property_list` for LuaScriptInstance
+
+### Fixed
+- Exported properties of tool scripts now appear in the inspector
+- Yielding from coroutines now work in Web builds.
+  ⚠️ Warning: we're using `longjmp` because Web export templates do not ship with C++ exception support.
+  This works but **memory will leak**, since objects in the stack are not cleaned by the `longjmp` as they are when handling exceptions.
+- Fixed a crash when comparing Callables created from Lua functions.
+  This happened for example when connecting 2 Lua Callables to the same Signal.
+
+### Changed
+- Printing Callables created from Lua functions now contain which LuaFunction the Callable refers to</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/gilzoide/lua-gdextension/releases/download/0.8.2/lua-gdextension%2Bluajit.zip" download rel="noopener">⬇ lua-gdextension+luajit.zip</a><span class="muted">58,0 MB</span></li><li class="asset-item"><a href="https://github.com/gilzoide/lua-gdextension/releases/download/0.8.2/lua-gdextension.zip" download rel="noopener">⬇ lua-gdextension.zip</a><span class="muted">53,5 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -122,9 +134,9 @@
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 493 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 493 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -133,7 +145,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://godotengine.org/asset-library/asset/2330" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "gilzoide/lua-gdextension", "name": "lua-gdextension", "owner": "gilzoide", "description": "Script Godot objects directly in Lua or create sandboxed LuaStates for modding (Godot 4.5+)", "html_url": "https://github.com/gilzoide/lua-gdextension", "homepage": "https://godotengine.org/asset-library/asset/2330", "stars": 493, "forks": 47, "language": "C++", "topics": ["addon", "gdextension", "godot", "godot-engine", "godot-engine-4", "lua", "luajit", "plugin", "scripting", "scripting-language"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/4603360?v=4", "source": "auto", "first_seen": "2026-12-28T22:42:21Z", "last_synced": "2026-12-28T22:42:21Z", "last_pushed": "2026-11-30T13:07:58Z", "created_at": "2023-03-19T11:00:41Z", "updated_at": "2026-12-25T12:43:49Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 493, "forks": 47, "issues": 36, "at": "2026-12-28T22:42:19Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "gilzoide/lua-gdextension", "name": "lua-gdextension", "owner": "gilzoide", "description": "Script Godot objects directly in Lua or create sandboxed LuaStates for modding (Godot 4.5+)", "html_url": "https://github.com/gilzoide/lua-gdextension", "homepage": "https://godotengine.org/asset-library/asset/2330", "stars": 493, "forks": 47, "language": "C++", "topics": ["addon", "gdextension", "godot", "godot-engine", "godot-engine-4", "lua", "luajit", "plugin", "scripting", "scripting-language"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/4603360?v=4", "source": "auto", "first_seen": "2026-12-28T22:42:21Z", "last_synced": "2026-12-28T23:00:43Z", "last_pushed": "2026-11-30T13:07:58Z", "created_at": "2023-03-19T11:00:41Z", "updated_at": "2026-12-25T12:43:49Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T22:59:31Z", "release_tag": "0.8.2", "release_name": "0.8.2", "release_body": "### Added\r\n- Implemented `get_property_list` for LuaScriptInstance\r\n\r\n### Fixed\r\n- Exported properties of tool scripts now appear in the inspector\r\n- Yielding from coroutines now work in Web builds.\r\n  ⚠️ Warning: we're using `longjmp` because Web export templates do not ship with C++ exception support.\r\n  This works but **memory will leak**, since objects in the stack are not cleaned by the `longjmp` as they are when handling exceptions.\r\n- Fixed a crash when comparing Callables created from Lua functions.\r\n  This happened for example when connecting 2 Lua Callables to the same Signal.\r\n\r\n### Changed\r\n- Printing Callables created from Lua functions now contain which LuaFunction the Callable refers to", "release_date": "2026-07-12T00:11:04Z", "release_url": "https://github.com/gilzoide/lua-gdextension/releases/tag/0.8.2", "release_prerelease": 0, "release_assets": [{"name": "lua-gdextension+luajit.zip", "size": 60781369, "url": "https://github.com/gilzoide/lua-gdextension/releases/download/0.8.2/lua-gdextension%2Bluajit.zip"}, {"name": "lua-gdextension.zip", "size": 56099319, "url": "https://github.com/gilzoide/lua-gdextension/releases/download/0.8.2/lua-gdextension.zip"}], "android_stores": [], "snapshots": [{"stars": 493, "forks": 47, "issues": 36, "at": "2026-12-28T22:42:19Z"}, {"stars": 493, "forks": 47, "issues": 36, "at": "2026-12-28T23:00:31Z"}], "langs": []};</script>
 
 </main>
 <footer>

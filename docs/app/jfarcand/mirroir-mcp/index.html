@@ -64,7 +64,7 @@
         <div>
           <h1>mirroir-mcp</h1>
           <div class="muted">jfarcand · jfarcand/mirroir-mcp</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag mac-tag" title="Possui instalador para macOS (TAR · 5,0 MB) — abra a página para baixar">🍎 macOS</span><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.57.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,14 +88,48 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.57.0</span>
     </div>
-    <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card mac-card" data-os="macos"><div class="os-card-head"><span class="os-card-title">🍎 <strong>macOS</strong></span><span class="tag">TAR</span></div><div class="muted os-card-meta">mirroir-mcp-darwin-arm64.tar.gz · v0.57.0 · 5,0 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/jfarcand/mirroir-mcp/releases/download/v0.57.0/mirroir-mcp-darwin-arm64.tar.gz" download rel="noopener">⬇ Baixar para macOS</a></div></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android.</span><a class="btn tiny" href="https://github.com/jfarcand/mirroir-mcp/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar mirroir-mcp como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://mirroir.dev" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir mirroir-mcp no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de mirroir-mcp aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar mirroir-mcp no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search mirroir-mcp) ou clonar via PowerShell/Git: git clone https://github.com/jfarcand/mirroir-mcp.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/jfarcand/mirroir-mcp.git (Swift)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search mirroir-mcp) ou rode via Terminal: git clone https://github.com/jfarcand/mirroir-mcp.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/jfarcand/mirroir-mcp/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar mirroir-mcp no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search mirroir-mcp) ou clonar via PowerShell/Git: git clone https://github.com/jfarcand/mirroir-mcp.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/jfarcand/mirroir-mcp.git (Swift)</li><li><strong>🍎 macOS:</strong> Descompacte mirroir-mcp-darwin-arm64.tar.gz e mova o aplicativo (.app) para a pasta Aplicativos.</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.57.0</span><span class="muted">Publicado em 19/12/2026</span></div><a class="btn tiny" href="https://github.com/jfarcand/mirroir-mcp/releases/tag/v0.57.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## What's Changed
+
+### Features
+- **relay:** mirroir-mcp relay opens setup screens and a live panel in the terminal
+- **doctor:** warn when the mirror shows the iPhone screen cropped
+- **relay:** watch Certificate Transparency; stop the relay on a certificate this Mac did not order
+- **website:** the relay on mirroir.dev: home section, relay page, privacy policy and terms
+- **relay:** notify the Mac's owner when another machine takes its tunnel
+
+### Bug Fixes
+- **reset_app:** never match the App Switcher card on the icon detector's generic labels
+- **relay:** certificate watch checks at a random minute and names mirroir.dev in its User-Agent
+- **serve|relay:** harden approval, OAuth, tunnel limits and key storage
+- **doctor:** name the pane each macOS grants Accessibility in, with the 27.3 steps (#114)
+- **input:** Connect on iPhone in Use is pressed, even on an unlocked iPhone
+
+### Performance
+- **capture:** keep the window's ScreenCaptureKit lookup between the frames of a settle wait
+
+### Documentation
+- **relay:** the waitlist, the approval e-mail and what each account can do on mirroir.dev
+- **website|readme:** the relay serves claude.ai, ChatGPT and any MCP client
+- **website:** relay section before the viewer, with what you can do and room under its button
+- **website|readme:** move the relay section up, center its button, describe the relay in the README
+- **website:** lead the relay page with end-to-end encryption, as messaging apps do
+
+### Refactoring
+- **crates:** move runner/ to crates/mirroir-run under a root Cargo workspace
+
+### Chores
+- bump version to 0.57.0
+- drop the fswatch rebuild script, which MCP clients never connected to
+- drop the editor settings folder and ignore it
+
+**Full Changelog**: https://github.com/jfarcand/mirroir-mcp/compare/v0.56.0...v0.57.0</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/jfarcand/mirroir-mcp/releases/download/v0.57.0/mirroir-mcp-darwin-arm64.tar.gz" download rel="noopener">⬇ mirroir-mcp-darwin-arm64.tar.gz</a><span class="muted">5,0 MB</span></li><li class="asset-item"><a href="https://github.com/jfarcand/mirroir-mcp/releases/download/v0.57.0/mirroir-mcp.mcpb" download rel="noopener">⬇ mirroir-mcp.mcpb</a><span class="muted">5,2 MB</span></li><li class="asset-item"><a href="https://github.com/jfarcand/mirroir-mcp/releases/download/v0.57.0/SHA256SUMS" download rel="noopener">⬇ SHA256SUMS</a><span class="muted">181 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -133,7 +167,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://mirroir.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "jfarcand/mirroir-mcp", "name": "mirroir-mcp", "owner": "jfarcand", "description": "Let your agent use your real iPhone: errands across your apps, automations, even games. Works from any MCP client through macOS iPhone Mirroring, with nothing installed on the phone.", "html_url": "https://github.com/jfarcand/mirroir-mcp", "homepage": "https://mirroir.dev", "stars": 618, "forks": 66, "language": "Swift", "topics": ["agent-skills", "ai-agent", "ai-testing", "claude-code", "ios", "iphone", "iphone-mirroring", "mcp", "mcp-server", "mobile-ai", "mobile-automation", "model-context-protocol"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/51285?v=4", "source": "auto", "first_seen": "2026-12-28T22:41:32Z", "last_synced": "2026-12-28T22:41:32Z", "last_pushed": "2026-12-28T21:41:02Z", "created_at": "2026-02-06T21:20:07Z", "updated_at": "2026-12-28T08:35:50Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 618, "forks": 66, "issues": 16, "at": "2026-12-28T22:41:26Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "jfarcand/mirroir-mcp", "name": "mirroir-mcp", "owner": "jfarcand", "description": "Let your agent use your real iPhone: errands across your apps, automations, even games. Works from any MCP client through macOS iPhone Mirroring, with nothing installed on the phone.", "html_url": "https://github.com/jfarcand/mirroir-mcp", "homepage": "https://mirroir.dev", "stars": 618, "forks": 66, "language": "Swift", "topics": ["agent-skills", "ai-agent", "ai-testing", "claude-code", "ios", "iphone", "iphone-mirroring", "mcp", "mcp-server", "mobile-ai", "mobile-automation", "model-context-protocol"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/51285?v=4", "source": "auto", "first_seen": "2026-12-28T22:41:32Z", "last_synced": "2026-12-28T22:41:32Z", "last_pushed": "2026-12-28T21:41:02Z", "created_at": "2026-02-06T21:20:07Z", "updated_at": "2026-12-28T08:35:50Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T22:59:23Z", "release_tag": "v0.57.0", "release_name": "v0.57.0", "release_body": "## What's Changed\n\n### Features\n- **relay:** mirroir-mcp relay opens setup screens and a live panel in the terminal\n- **doctor:** warn when the mirror shows the iPhone screen cropped\n- **relay:** watch Certificate Transparency; stop the relay on a certificate this Mac did not order\n- **website:** the relay on mirroir.dev: home section, relay page, privacy policy and terms\n- **relay:** notify the Mac's owner when another machine takes its tunnel\n\n### Bug Fixes\n- **reset_app:** never match the App Switcher card on the icon detector's generic labels\n- **relay:** certificate watch checks at a random minute and names mirroir.dev in its User-Agent\n- **serve|relay:** harden approval, OAuth, tunnel limits and key storage\n- **doctor:** name the pane each macOS grants Accessibility in, with the 27.3 steps (#114)\n- **input:** Connect on iPhone in Use is pressed, even on an unlocked iPhone\n\n### Performance\n- **capture:** keep the window's ScreenCaptureKit lookup between the frames of a settle wait\n\n### Documentation\n- **relay:** the waitlist, the approval e-mail and what each account can do on mirroir.dev\n- **website|readme:** the relay serves claude.ai, ChatGPT and any MCP client\n- **website:** relay section before the viewer, with what you can do and room under its button\n- **website|readme:** move the relay section up, center its button, describe the relay in the README\n- **website:** lead the relay page with end-to-end encryption, as messaging apps do\n\n### Refactoring\n- **crates:** move runner/ to crates/mirroir-run under a root Cargo workspace\n\n### Chores\n- bump version to 0.57.0\n- drop the fswatch rebuild script, which MCP clients never connected to\n- drop the editor settings folder and ignore it\n\n**Full Changelog**: https://github.com/jfarcand/mirroir-mcp/compare/v0.56.0...v0.57.0", "release_date": "2026-12-19T20:19:29Z", "release_url": "https://github.com/jfarcand/mirroir-mcp/releases/tag/v0.57.0", "release_prerelease": 0, "release_assets": [{"name": "mirroir-mcp-darwin-arm64.tar.gz", "size": 5287813, "url": "https://github.com/jfarcand/mirroir-mcp/releases/download/v0.57.0/mirroir-mcp-darwin-arm64.tar.gz"}, {"name": "mirroir-mcp.mcpb", "size": 5427199, "url": "https://github.com/jfarcand/mirroir-mcp/releases/download/v0.57.0/mirroir-mcp.mcpb"}, {"name": "SHA256SUMS", "size": 181, "url": "https://github.com/jfarcand/mirroir-mcp/releases/download/v0.57.0/SHA256SUMS"}], "android_stores": [], "snapshots": [{"stars": 618, "forks": 66, "issues": 16, "at": "2026-12-28T22:41:26Z"}], "langs": []};</script>
 
 </main>
 <footer>

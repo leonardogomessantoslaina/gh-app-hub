@@ -64,7 +64,7 @@
         <div>
           <h1>clot</h1>
           <div class="muted">isthisben · isthisben/clot</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag mac-tag" title="Possui instalador para macOS (TAR · 179 KB) — abra a página para baixar">🍎 macOS</span><span class="release-tag">v0.3.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,16 +88,51 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.3.0</span>
     </div>
-    <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card mac-card" data-os="macos"><div class="os-card-head"><span class="os-card-title">🍎 <strong>macOS</strong></span><span class="tag">TAR</span></div><div class="muted os-card-meta">clot-macos-arm64.tar.gz · v0.3.0 · 179 KB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/isthisben/clot/releases/download/v0.3.0/clot-macos-arm64.tar.gz" download rel="noopener">⬇ Baixar para macOS</a></div></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android.</span><a class="btn tiny" href="https://github.com/isthisben/clot/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar clot no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Objective-C), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Objective-C e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git
 git clone https://github.com/isthisben/clot.git
 cd clot</code></pre></div></div>
-    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar clot no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search clot) ou clonar via PowerShell/Git: git clone https://github.com/isthisben/clot.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/isthisben/clot.git (Objective-C)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search clot) ou rode via Terminal: git clone https://github.com/isthisben/clot.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/isthisben/clot/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar clot no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search clot) ou clonar via PowerShell/Git: git clone https://github.com/isthisben/clot.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/isthisben/clot.git (Objective-C)</li><li><strong>🍎 macOS:</strong> Descompacte clot-macos-arm64.tar.gz e mova o aplicativo (.app) para a pasta Aplicativos.</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.3.0</span><span class="muted">Publicado em 26/12/2026</span></div><a class="btn tiny" href="https://github.com/isthisben/clot/releases/tag/v0.3.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">clot v0.3.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">Blur up to eight areas of a window in `clot record` or `clot demo`. The masks stay on the same part of the window as the camera zooms and pans. Metal blurs the source before drawing the pointer and click rings.
+
+```sh
+clot demo --blur 0.10,0,0.12,0.09 --blur 0.70,0.12,0.27,0.10 --out preview.mp4
+```
+
+Use `x,y,w,h` as fractions of the source window, measured from the top left. MCP clients can pass the same regions to `start_recording` or `record_demo` in a `blur` array. This example covers the left quarter.
+
+```json
+{&quot;blur&quot;:[{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:0.25,&quot;h&quot;:1}]}
+```
+
+The masks stay fixed when content scrolls. Hide secrets at the source and review recordings before sharing.
+
+### Recorder CPU and memory
+
+The Apple Silicon executable is **384,864 bytes**. It uses only system libraries and targets macOS 15 or later.
+
+| 1080p60 H.264 | Median CPU | Peak CPU | Median RSS | Peak RSS |
+| --- | ---: | ---: | ---: | ---: |
+| Video only | 13.85% | 26.11% | 56.06 MiB | 56.75 MiB |
+| System audio | 17.70% | 25.86% | 61.10 MiB | 61.86 MiB |
+
+Three six-second runs per mode on an Apple M5 Pro running macOS 26.5.2, with blur off. One logical core is 100% CPU. Medians use the three run medians and peaks use the highest sample. All 2,160 frames decoded with valid timestamps.
+
+CPU varies between runs. A separate [clean rebuild check](https://github.com/isthisben/clot/blob/v0.3.0/BENCHMARKS.md#clean-rebuild-check) measured CPU medians of 17.11% and 21.18% on the same Mac.
+
+[Method and per-run results](https://github.com/isthisben/clot/blob/v0.3.0/BENCHMARKS.md) · [Raw samples](https://github.com/isthisben/clot/blob/v0.3.0/benchmarks/cpu-rss.json)
+
+### Install
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/isthisben/clot/v0.3.0/install.sh | CLOT_VERSION=v0.3.0 sh
+```
+
+The installer checks the archive against its `.sha256` file and verifies the ad hoc signature. `SHA256SUMS` includes the executable, archive and checksum file.</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/isthisben/clot/releases/download/v0.3.0/clot-macos-arm64.tar.gz" download rel="noopener">⬇ clot-macos-arm64.tar.gz</a><span class="muted">179 KB</span></li><li class="asset-item"><a href="https://github.com/isthisben/clot/releases/download/v0.3.0/clot-macos-arm64.tar.gz.sha256" download rel="noopener">⬇ clot-macos-arm64.tar.gz.sha256</a><span class="muted">90 B</span></li><li class="asset-item"><a href="https://github.com/isthisben/clot/releases/download/v0.3.0/SHA256SUMS" download rel="noopener">⬇ SHA256SUMS</a><span class="muted">258 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -124,9 +159,9 @@ cd clot</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 149 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 149 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -135,7 +170,7 @@ cd clot</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/isthisben/clot" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "isthisben/clot", "name": "clot", "owner": "isthisben", "description": "350 KB native macOS screen recorder + MCP server in Blood & Objective-C", "html_url": "https://github.com/isthisben/clot", "homepage": "", "stars": 149, "forks": 8, "language": "Objective-C", "topics": ["blood", "bloodlang", "claude-code", "codex", "macos", "mcp", "screen-recorder"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/174613155?v=4", "source": "auto", "first_seen": "2026-12-28T22:41:28Z", "last_synced": "2026-12-28T22:41:28Z", "last_pushed": "2026-12-28T22:14:18Z", "created_at": "2026-12-25T13:46:32Z", "updated_at": "2026-12-28T20:56:25Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 149, "forks": 8, "issues": 3, "at": "2026-12-28T22:41:26Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "isthisben/clot", "name": "clot", "owner": "isthisben", "description": "350 KB native macOS screen recorder + MCP server in Blood & Objective-C", "html_url": "https://github.com/isthisben/clot", "homepage": "", "stars": 149, "forks": 8, "language": "Objective-C", "topics": ["blood", "bloodlang", "claude-code", "codex", "macos", "mcp", "screen-recorder"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/174613155?v=4", "source": "auto", "first_seen": "2026-12-28T22:41:28Z", "last_synced": "2026-12-28T22:59:55Z", "last_pushed": "2026-12-28T22:14:18Z", "created_at": "2026-12-25T13:46:32Z", "updated_at": "2026-12-28T20:56:25Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T23:00:27Z", "release_tag": "v0.3.0", "release_name": "clot v0.3.0", "release_body": "Blur up to eight areas of a window in `clot record` or `clot demo`. The masks stay on the same part of the window as the camera zooms and pans. Metal blurs the source before drawing the pointer and click rings.\n\n```sh\nclot demo --blur 0.10,0,0.12,0.09 --blur 0.70,0.12,0.27,0.10 --out preview.mp4\n```\n\nUse `x,y,w,h` as fractions of the source window, measured from the top left. MCP clients can pass the same regions to `start_recording` or `record_demo` in a `blur` array. This example covers the left quarter.\n\n```json\n{\"blur\":[{\"x\":0,\"y\":0,\"w\":0.25,\"h\":1}]}\n```\n\nThe masks stay fixed when content scrolls. Hide secrets at the source and review recordings before sharing.\n\n### Recorder CPU and memory\n\nThe Apple Silicon executable is **384,864 bytes**. It uses only system libraries and targets macOS 15 or later.\n\n| 1080p60 H.264 | Median CPU | Peak CPU | Median RSS | Peak RSS |\n| --- | ---: | ---: | ---: | ---: |\n| Video only | 13.85% | 26.11% | 56.06 MiB | 56.75 MiB |\n| System audio | 17.70% | 25.86% | 61.10 MiB | 61.86 MiB |\n\nThree six-second runs per mode on an Apple M5 Pro running macOS 26.5.2, with blur off. One logical core is 100% CPU. Medians use the three run medians and peaks use the highest sample. All 2,160 frames decoded with valid timestamps.\n\nCPU varies between runs. A separate [clean rebuild check](https://github.com/isthisben/clot/blob/v0.3.0/BENCHMARKS.md#clean-rebuild-check) measured CPU medians of 17.11% and 21.18% on the same Mac.\n\n[Method and per-run results](https://github.com/isthisben/clot/blob/v0.3.0/BENCHMARKS.md) · [Raw samples](https://github.com/isthisben/clot/blob/v0.3.0/benchmarks/cpu-rss.json)\n\n### Install\n\n```sh\ncurl -fsSL https://raw.githubusercontent.com/isthisben/clot/v0.3.0/install.sh | CLOT_VERSION=v0.3.0 sh\n```\n\nThe installer checks the archive against its `.sha256` file and verifies the ad hoc signature. `SHA256SUMS` includes the executable, archive and checksum file.", "release_date": "2026-12-26T09:48:48Z", "release_url": "https://github.com/isthisben/clot/releases/tag/v0.3.0", "release_prerelease": 0, "release_assets": [{"name": "clot-macos-arm64.tar.gz", "size": 183674, "url": "https://github.com/isthisben/clot/releases/download/v0.3.0/clot-macos-arm64.tar.gz"}, {"name": "clot-macos-arm64.tar.gz.sha256", "size": 90, "url": "https://github.com/isthisben/clot/releases/download/v0.3.0/clot-macos-arm64.tar.gz.sha256"}, {"name": "SHA256SUMS", "size": 258, "url": "https://github.com/isthisben/clot/releases/download/v0.3.0/SHA256SUMS"}], "android_stores": [], "snapshots": [{"stars": 149, "forks": 8, "issues": 3, "at": "2026-12-28T22:41:26Z"}, {"stars": 149, "forks": 8, "issues": 3, "at": "2026-12-28T22:59:37Z"}], "langs": []};</script>
 
 </main>
 <footer>
