@@ -697,12 +697,33 @@ class MultiPlatformDesktop(unittest.TestCase):
             bs.build_index(out, stats, [self.DESKTOP_APP])
             with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
                 html = f.read()
+            self.assertIn('data-cat="games"', html)
+            self.assertIn("🎮 Jogos", html)
             self.assertIn('id="min-stars"', html)
             self.assertIn('id="license-filter"', html)
             self.assertIn('id="updated-filter"', html)
             self.assertIn('id="only-release"', html)
             self.assertIn('id="btn-clear-filters"', html)
             self.assertIn('data-sort="forks"', html)
+
+    def test_bootstrap_adds_games_watches_v4_to_existing_db(self):
+        import ingest
+        tmp = tempfile.mkdtemp()
+        old = db.DB_PATH
+        db.DB_PATH = os.path.join(tmp, "hub.db")
+        db._migrated_for.discard(db.DB_PATH)
+        try:
+            db.init()
+            db.set_setting("bootstrapped", True)
+            db.set_setting("android_watches_v1", True)
+            db.set_setting("discovery_watches_v2", True)
+            db.set_setting("desktop_watches_v3", True)
+            ingest.bootstrap()
+            values = {w["value"] for w in db.list_watch()}
+            for _, v in ingest.GAMES_WATCHES_V4:
+                self.assertIn(v, values)
+        finally:
+            db.DB_PATH = old
 
 
 if __name__ == "__main__":

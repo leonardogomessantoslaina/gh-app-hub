@@ -51,6 +51,17 @@ DESKTOP_WATCHES_V3 = [
     ("query", "topic:desktop stars:>30 created:>{days_ago:60}"),
 ]
 
+GAMES_WATCHES_V4 = [
+    ("topic", "open-source-game"),
+    ("topic", "game"),
+    ("topic", "android-game"),
+    ("topic", "retro-gaming"),
+    ("topic", "game-launcher"),
+    ("topic", "godot"),
+    ("query", "topic:game stars:>50 created:>{days_ago:90}"),
+    ("query", "topic:game-emulator stars:>30 pushed:>{days_ago:90}"),
+]
+
 CONFIG = {
     "interval_min": int(os.environ.get("HUB_INTERVAL_MIN", "10")),
     "seed_queries": [
@@ -70,6 +81,7 @@ CONFIG = {
         ("query", "stars:>1000 pushed:>{days_ago:90}"),
         *DISCOVERY_WATCHES_V2,
         *DESKTOP_WATCHES_V3,
+        *GAMES_WATCHES_V4,
     ],
 }
 
@@ -302,6 +314,8 @@ class Ingestor:
                                     OR lower(COALESCE(topics, '')) LIKE '%linux-app%'
                                     OR lower(COALESCE(topics, '')) LIKE '%tauri%'
                                     OR lower(COALESCE(topics, '')) LIKE '%electron%'
+                                    OR lower(COALESCE(topics, '')) LIKE '%game%'
+                                    OR lower(COALESCE(topics, '')) LIKE '%godot%'
                                   ) THEN 1
                                   WHEN apk_checked_at IS NULL THEN 2
                                   WHEN last_pushed IS NOT NULL AND last_pushed > apk_checked_at AND (
@@ -313,6 +327,8 @@ class Ingestor:
                                     OR lower(COALESCE(topics, '')) LIKE '%macos%'
                                     OR lower(COALESCE(topics, '')) LIKE '%tauri%'
                                     OR lower(COALESCE(topics, '')) LIKE '%electron%'
+                                    OR lower(COALESCE(topics, '')) LIKE '%game%'
+                                    OR lower(COALESCE(topics, '')) LIKE '%godot%'
                                   ) THEN 3
                                   WHEN last_pushed IS NOT NULL AND last_pushed > apk_checked_at THEN 4
                                   ELSE 5
@@ -383,6 +399,7 @@ def bootstrap():
         db.set_setting("android_watches_v1", True)
         db.set_setting("discovery_watches_v2", True)
         db.set_setting("desktop_watches_v3", True)
+        db.set_setting("games_watches_v4", True)
         return
     if not db.get_setting("android_watches_v1"):
         for kind, value in (("topic", "android-app"), ("topic", "f-droid"),
@@ -397,6 +414,10 @@ def bootstrap():
         for kind, value in DESKTOP_WATCHES_V3:
             db.add_watch(kind, value)
         db.set_setting("desktop_watches_v3", True)
+    if not db.get_setting("games_watches_v4"):
+        for kind, value in GAMES_WATCHES_V4:
+            db.add_watch(kind, value)
+        db.set_setting("games_watches_v4", True)
 
 
 if __name__ == "__main__":

@@ -493,6 +493,7 @@ def build_index(out, stats, apps):
 
   <div class="cat-rail" id="cat-rail" role="group" aria-label="Categorias da loja">
     <button type="button" class="cat-chip active" data-cat="">✨ Todos</button>
+    <button type="button" class="cat-chip" data-cat="games">🎮 Jogos</button>
     <button type="button" class="cat-chip" data-cat="android">📱 Android</button>
     <button type="button" class="cat-chip" data-cat="desktop">🖥️ Desktop</button>
     <button type="button" class="cat-chip" data-cat="ai">🤖 IA &amp; Agentes</button>
@@ -1113,7 +1114,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v16";
+const CACHE = "gh-hub-static-v17";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {

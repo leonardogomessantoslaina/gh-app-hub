@@ -313,6 +313,22 @@ let ALL = [];
 const WEB_TOPICS = new Set(["webapp", "web-app", "pwa", "self-hosted", "selfhosted", "dashboard", "web", "website", "frontend", "nextjs", "react", "vue", "svelte"]);
 const PAGE_SIZE = 60;
 const CAT_RULES = {
+  games: {
+    topics: [
+      "game", "games", "gaming", "open-source-game", "opensource-game", "indie-game",
+      "android-game", "game-engine", "gamedev", "game-dev", "game-development",
+      "retro-gaming", "retrogaming", "retroarch", "game-emulator", "console-emulator",
+      "minecraft", "roblox", "steam", "game-launcher", "mod-manager", "modding",
+      "godot", "bevy", "pygame", "phaser", "rpg", "roguelike", "fps", "chess",
+      "arcade", "platformer", "puzzle-game", "sandbox-game", "voxel", "voxels",
+      "terraria", "factorio", "palworld", "gta", "unity3d", "unreal-engine",
+      "nintendo", "playstation", "xbox", "nintendo-switch", "gameboy", "snes", "nes",
+      "ps2", "ps3", "psp", "gba", "nds", "rom-manager", "esports",
+    ],
+    excludeTopics: ["terminal", "terminal-emulator", "aws", "cloud", "docker", "devops", "kubernetes"],
+    langs: [],
+    rx: /\b(video ?game|open[- ]source game|indie game|game engine|game ?dev|gaming|retro ?gaming|rom manager|multi-emulator|console emulator|game emulator|minecraft|roblox|steam|game launcher|mod manager|roguelike|rpg game|platformer|arcade game|chess engine|voxel|terraria|factorio|palworld|genshin|godot|bevy|retroarch|pcsx2|rpcs3|dolphin|ppsspp|duckstation|ryujinx|yuzu|gameboy|nintendo|playstation|xbox|atari|sega|switch games)\b/i,
+  },
   android: {
     topics: ["android", "android-app", "f-droid", "fdroid", "foss-android", "apk", "flutter", "react-native", "jetpack-compose", "kotlin-android"],
     langs: ["Kotlin", "Dart"],
@@ -487,6 +503,7 @@ function matchesCategory(a, cat) {
   if (cat === "web" && !a.apk_url && isWebApp(a)) return true;
   const topics = (a.topics || []).map((t) => String(t).toLowerCase());
   if (rule.topics.some((k) => topics.includes(k))) return true;
+  if (rule.excludeTopics && rule.excludeTopics.some((k) => topics.includes(k))) return false;
   if (rule.langs.length && rule.langs.includes(a.language)) return true;
   const text = `${a.name || ""} ${a.description || ""}`;
   return rule.rx.test(text);
@@ -560,7 +577,10 @@ function syncStoreHeaderUI() {
     charts: ["Top Charts", "Os projetos mais populares e em destaque no momento, classificados por estrelas."],
     library: ["Minha Biblioteca", "Seus aplicativos salvos para acompanhar releases e instalar quando quiser."],
   };
-  const pair = titles[state.tab] || titles.explore;
+  let pair = titles[state.tab] || titles.explore;
+  if (state.tab === "explore" && state.cat === "games") {
+    pair = ["🎮 Jogos", "Jogos open source, emuladores, launchers e ferramentas gamer — filtre abaixo pelo Sistema Operacional."];
+  }
   const h1 = $("#store-title");
   if (h1) h1.textContent = pair[0];
   const sub = $("#store-subtitle");
@@ -595,7 +615,7 @@ function parseCompactNum(raw) {
 }
 
 function parseSearchQuery(raw) {
-  const out = { terms: [], minStars: 0, maxStars: Infinity, minForks: 0, os: "", lang: "", lic: "" };
+  const out = { terms: [], minStars: 0, maxStars: Infinity, minForks: 0, os: "", cat: "", lang: "", lic: "" };
   const tokens = String(raw || "").trim().split(/\s+/).filter(Boolean);
   for (const tok of tokens) {
     const low = tok.toLowerCase();
@@ -639,6 +659,17 @@ function parseSearchQuery(raw) {
         android: "apk", apk: "apk", web: "web", pwa: "web", cli: "termux", terminal: "termux",
       };
       if (map[m[1]]) { out.os = map[m[1]]; continue; }
+    }
+    // cat:jogos | categoria:games
+    m = low.match(/^(?:cat|categoria):([a-z0-9_-]+)$/);
+    if (m) {
+      const cmap = {
+        jogos: "games", jogo: "games", games: "games", game: "games",
+        android: "android", desktop: "desktop", ia: "ai", ai: "ai",
+        ferramentas: "tools", tools: "tools", midia: "media", media: "media",
+        privacidade: "privacy", privacy: "privacy", web: "web", dev: "dev",
+      };
+      if (cmap[m[1]]) { out.cat = cmap[m[1]]; continue; }
     }
     // lang:rust | linguagem:python
     m = low.match(/^(?:lang|linguagem):(.+)$/);
@@ -708,6 +739,33 @@ function syncModeUI() {
   syncStoreHeaderUI();
 }
 
+function updateDynamicModeCounts(pool) {
+  let apkN = 0, winN = 0, linN = 0, macN = 0, webN = 0, cliN = 0;
+  for (const a of pool) {
+    const plats = getAppPlatforms(a);
+    if (a.apk_url) apkN += 1;
+    if (plats.windows) winN += 1;
+    if (plats.linux) linN += 1;
+    if (plats.macos) macN += 1;
+    if (!a.apk_url) {
+      if (isWebApp(a)) webN += 1;
+      else cliN += 1;
+    }
+  }
+  const pairs = [
+    ["#mode-apk-count", apkN],
+    ["#mode-win-count", winN],
+    ["#mode-linux-count", linN],
+    ["#mode-mac-count", macN],
+    ["#mode-web-count", webN],
+    ["#mode-cli-count", cliN],
+  ];
+  for (const [id, val] of pairs) {
+    const el = $(id);
+    if (el) el.textContent = fmt(val);
+  }
+}
+
 function render() {
   const grid = $("#grid");
   if (!grid) return;
@@ -716,12 +774,17 @@ function render() {
   const effMinStars = Math.max(state.minStars || 0, parsedQ.minStars || 0);
   const effMaxStars = parsedQ.maxStars;
   const effMode = parsedQ.os || state.mode;
+  const effCat = parsedQ.cat || state.cat;
   const inLibrary = state.tab === "library" || effMode === "fav";
   const cutoffIso = state.updatedDays > 0
     ? new Date(Date.now() - state.updatedDays * 86400000).toISOString()
     : "";
 
-  const list = ALL.filter((a) => {
+  // Base da categoria ativa (para atualizar contadores de SO dinamicamente dentro de Jogos etc.)
+  const catPool = (!inLibrary && effCat) ? ALL.filter((a) => matchesCategory(a, effCat)) : ALL;
+  updateDynamicModeCounts(catPool);
+
+  const list = catPool.filter((a) => {
     const plats = getAppPlatforms(a);
     if (inLibrary && !favs.has(a.full_name)) return false;
     if (state.onlyApk && !a.apk_url) return false;
@@ -731,7 +794,6 @@ function render() {
     if (effMode === "macos" && !plats.macos) return false;
     if (effMode === "web" && (a.apk_url || !isWebApp(a))) return false;
     if (effMode === "termux" && (a.apk_url || isWebApp(a))) return false;
-    if (!inLibrary && state.cat && !matchesCategory(a, state.cat)) return false;
     if (state.lang && a.language !== state.lang) return false;
     if (parsedQ.lang && String(a.language || "").toLowerCase() !== parsedQ.lang) return false;
     if (effMinStars > 0 && Number(a.stars || 0) < effMinStars) return false;
@@ -772,7 +834,19 @@ function render() {
       termux: "Linha de comando",
       fav: "Biblioteca",
     };
+    const catNames = {
+      games: "🎮 Jogos",
+      android: "📱 Android",
+      desktop: "🖥️ Desktop",
+      ai: "🤖 IA & Agentes",
+      tools: "🛠️ Ferramentas",
+      media: "🎵 Mídia & Leitura",
+      privacy: "🔒 Privacidade",
+      web: "🌐 Web & Self-hosted",
+      dev: "💻 Dev",
+    };
     const bits = [];
+    if (!inLibrary && effCat) bits.push(catNames[effCat] || effCat);
     if (effMode) bits.push(modeNames[effMode] || effMode);
     else if (state.onlyApk) bits.push("só com APK");
     if (effMinStars > 0) bits.push(`★ ${fmt(effMinStars)}+`);
