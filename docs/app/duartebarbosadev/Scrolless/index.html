@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>Scrolless · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/13065435?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>Scrolless</h1>
-        <div class="muted">duartebarbosadev · duartebarbosadev/Scrolless</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/13065435?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Scrolless</h1>
+          <div class="muted">duartebarbosadev · duartebarbosadev/Scrolless</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.9.0 · 3,6 MB)">⬇ APK</span><span class="release-tag">v1.9.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/duartebarbosadev/Scrolless/releases/download/v1.9.0/app-play-release.apk" download rel="noopener" title="Baixar o APK de Scrolless (v1.9.0 · 3,6 MB)">⬇ Baixar APK (v1.9.0 · 3,6 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="duartebarbosadev/Scrolless" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/duartebarbosadev/Scrolless" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/duartebarbosadev/Scrolless/releases/download/v1.9.0/app-play-release.apk" download rel="noopener" title="Baixar o APK de Scrolless (v1.9.0 · 3,6 MB)">⬇ Baixar APK (v1.9.0 · 3,6 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="duartebarbosadev/Scrolless" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn" id="detail-gh-btn" href="https://github.com/duartebarbosadev/Scrolless" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Block Reels &amp; Shorts and other forms of addictive content!</p>
     <div class="metrics">
       <div class="metric"><b>★ 104</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 26</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=accessibility-service">#accessibility-service</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=brain-rot">#brain-rot</a><a class="tag" href="../../../index.html?q=brain-rot-prevention">#brain-rot-prevention</a><a class="tag" href="../../../index.html?q=compose">#compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=kotlin-android">#kotlin-android</a><a class="tag" href="../../../index.html?q=kotlin-compose">#kotlin-compose</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=screen-time-control">#screen-time-control</a><a class="tag" href="../../../index.html?q=social-media-blocker">#social-media-blocker</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -127,6 +121,20 @@ Fixes:
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/duartebarbosadev/Scrolless/releases/download/v1.9.0/app-oss-release.apk" download rel="noopener">⬇ app-oss-release.apk</a><span class="muted">3,6 MB</span></li><li class="asset-item"><a href="https://github.com/duartebarbosadev/Scrolless/releases/download/v1.9.0/app-play-release.apk" download rel="noopener">⬇ app-play-release.apk</a><span class="muted">3,6 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Block Reels &amp; Shorts and other forms of addictive content!</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=accessibility-service">#accessibility-service</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=brain-rot">#brain-rot</a><a class="tag" href="../../../index.html?q=brain-rot-prevention">#brain-rot-prevention</a><a class="tag" href="../../../index.html?q=compose">#compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=kotlin-android">#kotlin-android</a><a class="tag" href="../../../index.html?q=kotlin-compose">#kotlin-compose</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=screen-time-control">#screen-time-control</a><a class="tag" href="../../../index.html?q=social-media-blocker">#social-media-blocker</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 104 agora</span></div>
@@ -134,13 +142,22 @@ Fixes:
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="duartebarbosadev/Scrolless" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/duartebarbosadev/Scrolless/releases/download/v1.9.0/app-play-release.apk" download rel="noopener" title="Baixar o APK de Scrolless (v1.9.0 · 3,6 MB)">⬇ Baixar APK (v1.9.0 · 3,6 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "duartebarbosadev/Scrolless", "name": "Scrolless", "owner": "duartebarbosadev", "description": "Block Reels & Shorts and other forms of addictive content!", "html_url": "https://github.com/duartebarbosadev/Scrolless", "homepage": "", "stars": 104, "forks": 26, "language": "Kotlin", "topics": ["accessibility-service", "android-app", "brain-rot", "brain-rot-prevention", "compose", "kotlin", "kotlin-android", "kotlin-compose", "open-source", "screen-time-control", "social-media-blocker"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/13065435?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:35Z", "last_synced": "2026-12-28T02:48:13Z", "last_pushed": "2026-12-27T23:09:14Z", "created_at": "2024-12-10T22:03:26Z", "updated_at": "2026-12-27T23:13:35Z", "apk_url": "https://github.com/duartebarbosadev/Scrolless/releases/download/v1.9.0/app-play-release.apk", "apk_name": "app-play-release.apk", "apk_size": 3792489, "apk_version": "v1.9.0", "apk_checked_at": "2026-12-27T22:52:12Z", "release_tag": "v1.9.0", "release_name": "v1.9.0", "release_body": "Scrolless v1.9.0 is another big one!\r\n\r\nThis one took a while, sorry for that!\r\n\r\nYou can now set Blocked hours: pick the times and days when short videos are always blocked, for example 09:00–18:00 from Monday to Friday. It works with any mode, or with no mode at all.\r\n\r\nScrolless now also blocks full-screen videos on X (the ones where you swipe up for the next one) and Reels on Instagram Lite. Stories on Facebook Lite can be blocked too, and YouTube patched with Morphe is supported.\r\n\r\nBlocking is also faster, mostly when your phone is busy. The home screen got a fresh look, and the weekday chart now shows how much time went to each app.\r\n\r\nIf you're on a Xiaomi, Scrolless can now see if Autostart is already on. And if your phone force-closes Scrolless, the app tells you what happened and how to turn it back on.\r\n\r\nSpecial thanks to @St0rmingBr4in for the Xiaomi and force-close help, @lucianodato for blocking videos on X, and @LeonRein for the Morphe support!\r\n\r\n\r\nAnd to the people who sent ideas and bug reports:\r\n\r\n- @tihonchik found four of the bugs fixed here: Reels in chats closing when you hold for 2x, Reels in chats closing when you write a comment, Shorts opened from a link not closing when your time runs out, and the home screen staying on yesterday after midnight\r\n- @OleKrone Suggested the idea to block certain times of the day, which is now Blocked hours\r\n- @Pandeypushpesh told us Scrolless wasn't working on Instagram Lite, and now it does!!\r\n\r\nFixes:\r\n\r\n- Reels sent in Instagram chats no longer close when you hold for 2x or write a comment, and going back no longer closes the chat too\r\n- Shorts opened from a link now close when your time runs out\r\n- Normal videos on Facebook Lite are no longer blocked as if they were Reels\r\n- The home screen no longer stays on yesterday after midnight\r\n\r\n--\r\n\r\n## What's Changed\r\n* feat: block instagram lite reels by @duartebarbosadev in https://github.com/duartebarbosadev/Scrolless/pull/216\r\n* feat(home): Material 3 Expressive polish on the home screen by @duartebarbosadev in https://github.com/duartebarbosadev/Scrolless/pull/220\r\n* fix(home): keep the stopped sheet closed on theme change by @duartebarbosadev in https://github.com/duartebarbosadev/Scrolless/pull/222\r\n* fix(core): stop blocking facebook lite feed videos by @duartebarbosadev in https://github.com/duartebarbosadev/Scrolless/pull/217\r\n* feat(core): add facebook lite to include stories by @duartebarbosadev in https://github.com/duartebarbosadev/Scrolless/pull/218\r\n* feat(home): block shorts at set times in any mode by @duartebarbosadev in https://github.com/duartebarbosadev/Scrolless/pull/213\r\n* fix(home): home screen not rolling over to the new day (#206) by @duartebarbosadev in https://github.com/duartebarbosadev/Scrolless/pull/211\r\n* feat(core): support YouTube patched with Morphe by @LeonRein in https://github.com/duartebarbosadev/Scrolless/pull/234\r\n* ci: keep the gradle daemon running between build steps by @duartebarbosadev in https://github.com/duartebarbosadev/Scrolless/pull/235\r\n* fix(instagram): don't kick out of a shared reel when holding for 2x by @duartebarbosadev in https://github.com/duartebarbosadev/Scrolless/pull/237\r\n* fix(instagram): keep the keyboard open in shared reel comments by @duartebarbosadev in https://github.com/duartebarbosadev/Scrolless/pull/239\r\n* fix(core): leave a short opened from a link by @duartebarbosadev in https://github.com/duartebarbosadev/Scrolless/pull/236\r\n* perf(core): block without waiting behind queued screen scans by @duartebarbosadev in https://github.com/duartebarbosadev/Scrolless/pull/240\r\n* feat(home): choose the days blocked hours apply by @duartebarbosadev in https://github.com/duartebarbosadev/Scrolless/pull/238\r\n* fix(core): don't press back in the other split screen app by @duartebarbosadev in https://github.com/duartebarbosadev/Scrolless/pull/241\r\n* fix(core): allow wide facebook lite videos from search by @duartebarbosadev in https://github.com/duartebarbosad", "release_date": "2026-12-25T04:38:11Z", "release_url": "https://github.com/duartebarbosadev/Scrolless/releases/tag/v1.9.0", "release_prerelease": 0, "release_assets": [{"name": "app-oss-release.apk", "size": 3790868, "url": "https://github.com/duartebarbosadev/Scrolless/releases/download/v1.9.0/app-oss-release.apk"}, {"name": "app-play-release.apk", "size": 3792489, "url": "https://github.com/duartebarbosadev/Scrolless/releases/download/v1.9.0/app-play-release.apk"}], "android_stores": [], "snapshots": [{"stars": 104, "forks": 26, "issues": 22, "at": "2026-12-27T22:51:33Z"}, {"stars": 104, "forks": 26, "issues": 21, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>Archon · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/47287758?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>Archon</h1>
-        <div class="muted">coleam00 · coleam00/Archon</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/47287758?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Archon</h1>
+          <div class="muted">coleam00 · coleam00/Archon</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.20.2</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="coleam00/Archon" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://archon.diy" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/coleam00/Archon" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="coleam00/Archon" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://archon.diy" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/coleam00/Archon" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The first open-source harness builder for AI coding. Make AI coding deterministic and repeatable.</p>
     <div class="metrics">
       <div class="metric"><b>★ 24.224</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 3.547</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>23/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>23/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=bun">#bun</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=coding-assistant">#coding-assistant</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a><a class="tag" href="../../../index.html?q=workflow-engine">#workflow-engine</a><a class="tag" href="../../../index.html?q=yaml">#yaml</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -159,6 +153,20 @@ Download `archon-windows-x64.exe` from the assets below, rename to `archon.exe`,
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The first open-source harness builder for AI coding. Make AI coding deterministic and repeatable.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=bun">#bun</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=coding-assistant">#coding-assistant</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a><a class="tag" href="../../../index.html?q=workflow-engine">#workflow-engine</a><a class="tag" href="../../../index.html?q=yaml">#yaml</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">59 leituras · 24.224 agora</span></div>
@@ -166,13 +174,22 @@ Download `archon-windows-x64.exe` from the assets below, rename to `archon.exe`,
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="coleam00/Archon" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://archon.diy" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "coleam00/Archon", "name": "Archon", "owner": "coleam00", "description": "The first open-source harness builder for AI coding. Make AI coding deterministic and repeatable.", "html_url": "https://github.com/coleam00/Archon", "homepage": "https://archon.diy", "stars": 24224, "forks": 3547, "language": "TypeScript", "topics": ["ai", "automation", "bun", "claude", "cli", "coding-assistant", "developer-tools", "typescript", "workflow-engine", "yaml"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/47287758?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:52Z", "last_synced": "2026-12-28T07:54:11Z", "last_pushed": "2026-12-23T15:53:27Z", "created_at": "2025-02-07T21:04:12Z", "updated_at": "2026-12-28T06:33:23Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T18:51:12Z", "release_tag": "v0.20.2", "release_name": "Archon CLI v0.20.2", "release_body": "A patch for 0.20: commands work from the home directory again, scheduled runs work on Windows, and a reply cut off at the output limit can no longer pass as a node's structured output.\n\n### Changed\n\n- `archon chat` exits 1 when its message fails, still printing the error reply; it used to exit 0. Scripts that read its exit status now see the failure. (#8125)\n- `archon doctor`'s Database check names every engine table the connected SQLite or PostgreSQL store lacks, and fails (exit 1) when any are missing. The troubleshooting and database docs use it instead of raw `psql` probes. (#8108)\n- A detached node's timeout is reported only after its whole process group is gone: a child that ignores SIGTERM is killed and confirmed gone first. If the process tracker has died and absence cannot be confirmed, the node fails as a cleanup failure instead of a clean timeout. (#8129)\n- A failed `bash:` node names the executable it ran in its error, such as `failed [exit 66] running 'C:\\Program Files\\Git\\bin\\bash.exe'`, and the `dag_node_failed` log carries it as `command`. (#8124)\n\n### Fixed\n\n- Every `archon` command run from the home directory exited 1 when `~/.archon/.env` set a GitHub App key, because the install's own env file was also read as a repository's and refused. It now loads once, as the install's file; a repository's `.archon/.env` that sets those keys is still refused. (#8123)\n- On Windows, a run started by an `archon trigger schedule install` timer failed at its first `bash:` node with exit 66 and no output. The schedule launcher closed its hidden desktop before the detached run attached to it; the desktop now stays open for the whole run. Installed timers pick this up once their `archon` binary is updated. (#8130)\n- A reply a provider cut off at its output-token limit could still be accepted as a node's structured output, after JSON repair closed the truncated object: a review cut between two findings read as a shorter, valid review. Such a reply is now never accepted. (#8141)\n- A compiled Archon finds Codex installed at `~/.local/bin/codex` or on PATH, after `CODEX_BIN_PATH`, `codexBinaryPath`, the vendor folder and the npm install folders. Claude and Codex share one lookup. (#8128)\n- `archon trigger retry` of a fired start that is refused again names the file it was fired from and its fix, as the first refusal does. (#8139)\n- The console's runs feed and draft run card show a Retry after a failed load and recover without a page reload, keeping a re-run's inputs. (#8138)\n- The docs say how to delete an Archon home whose workflow sources are sealed read-only (`chmod -R u+w` first). (#8122)\n\n\n## Installation\n\n### Quick Install (Recommended)\n\n**macOS / Linux**\n```bash\ncurl -fsSL https://archon.diy/install | bash\n```\n\n**Windows (PowerShell)**\n```powershell\nirm https://archon.diy/install.ps1 | iex\n```\n\n**Homebrew (macOS / Linux)**\n```bash\nbrew install coleam00/archon/archon\n```\n\n**Docker**\n```bash\ndocker run --rm -v \"$PWD:/workspace\" ghcr.io/coleam00/archon:latest workflow list\n```\n\n### Manual Installation\n\n**macOS (Apple Silicon)**\n```bash\ncurl -fsSL https://github.com/coleam00/Archon/releases/latest/download/archon-darwin-arm64 -o /usr/local/bin/archon\nchmod +x /usr/local/bin/archon\n```\n\n**macOS (Intel)**\n```bash\ncurl -fsSL https://github.com/coleam00/Archon/releases/latest/download/archon-darwin-x64 -o /usr/local/bin/archon\nchmod +x /usr/local/bin/archon\n```\n\n**Linux (x64)**\n```bash\ncurl -fsSL https://github.com/coleam00/Archon/releases/latest/download/archon-linux-x64 -o /usr/local/bin/archon\nchmod +x /usr/local/bin/archon\n```\n\n**Linux (ARM64)**\n```bash\ncurl -fsSL https://github.com/coleam00/Archon/releases/latest/download/archon-linux-arm64 -o /usr/local/bin/archon\nchmod +x /usr/local/bin/archon\n```\n\n**Windows (Manual)**\nDownload `archon-windows-x64.exe` from the assets below, rename to `archon.exe`, and add to your PATH.\n\n### Release assets\n\n| Asset | Purpose |\n| --- | --- |\n| `archon-<os>-<arch>[.exe]` | CLI |\n| `archon-serve", "release_date": "2026-12-19T06:24:32Z", "release_url": "https://github.com/coleam00/Archon/releases/tag/v0.20.2", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 24194, "forks": 3543, "issues": 241, "at": "2026-12-24T19:46:37Z"}, {"stars": 24194, "forks": 3543, "issues": 241, "at": "2026-12-24T19:47:03Z"}, {"stars": 24194, "forks": 3543, "issues": 241, "at": "2026-12-24T19:47:28Z"}, {"stars": 24194, "forks": 3543, "issues": 241, "at": "2026-12-25T00:05:29Z"}, {"stars": 24194, "forks": 3543, "issues": 241, "at": "2026-12-25T00:05:53Z"}, {"stars": 24194, "forks": 3543, "issues": 241, "at": "2026-12-25T00:06:18Z"}, {"stars": 24200, "forks": 3543, "issues": 241, "at": "2026-12-25T05:50:47Z"}, {"stars": 24200, "forks": 3543, "issues": 241, "at": "2026-12-25T05:51:11Z"}, {"stars": 24200, "forks": 3543, "issues": 241, "at": "2026-12-25T05:51:35Z"}, {"stars": 24204, "forks": 3541, "issues": 241, "at": "2026-12-25T13:33:23Z"}, {"stars": 24204, "forks": 3541, "issues": 241, "at": "2026-12-25T13:33:48Z"}, {"stars": 24204, "forks": 3541, "issues": 241, "at": "2026-12-25T13:34:13Z"}, {"stars": 24208, "forks": 3541, "issues": 242, "at": "2026-12-25T19:26:51Z"}, {"stars": 24208, "forks": 3541, "issues": 242, "at": "2026-12-25T19:27:15Z"}, {"stars": 24208, "forks": 3541, "issues": 242, "at": "2026-12-25T19:27:38Z"}, {"stars": 24208, "forks": 3541, "issues": 242, "at": "2026-12-25T19:36:22Z"}, {"stars": 24208, "forks": 3541, "issues": 242, "at": "2026-12-25T19:36:49Z"}, {"stars": 24208, "forks": 3541, "issues": 242, "at": "2026-12-25T19:37:15Z"}, {"stars": 24209, "forks": 3542, "issues": 242, "at": "2026-12-25T23:32:59Z"}, {"stars": 24209, "forks": 3542, "issues": 242, "at": "2026-12-25T23:33:25Z"}, {"stars": 24209, "forks": 3542, "issues": 242, "at": "2026-12-25T23:33:50Z"}, {"stars": 24209, "forks": 3542, "issues": 242, "at": "2026-12-26T03:20:08Z"}, {"stars": 24209, "forks": 3542, "issues": 242, "at": "2026-12-26T03:20:34Z"}, {"stars": 24209, "forks": 3542, "issues": 242, "at": "2026-12-26T03:20:59Z"}, {"stars": 24210, "forks": 3543, "issues": 242, "at": "2026-12-26T10:33:50Z"}, {"stars": 24210, "forks": 3543, "issues": 242, "at": "2026-12-26T10:34:18Z"}, {"stars": 24210, "forks": 3543, "issues": 242, "at": "2026-12-26T10:34:45Z"}, {"stars": 24210, "forks": 3543, "issues": 242, "at": "2026-12-26T16:38:02Z"}, {"stars": 24210, "forks": 3543, "issues": 242, "at": "2026-12-26T16:38:29Z"}, {"stars": 24210, "forks": 3543, "issues": 242, "at": "2026-12-26T16:38:56Z"}, {"stars": 24214, "forks": 3543, "issues": 243, "at": "2026-12-26T20:47:17Z"}, {"stars": 24214, "forks": 3543, "issues": 243, "at": "2026-12-26T20:47:45Z"}, {"stars": 24214, "forks": 3543, "issues": 243, "at": "2026-12-26T20:48:10Z"}, {"stars": 24216, "forks": 3543, "issues": 243, "at": "2026-12-27T00:36:18Z"}, {"stars": 24216, "forks": 3543, "issues": 243, "at": "2026-12-27T00:36:46Z"}, {"stars": 24216, "forks": 3543, "issues": 243, "at": "2026-12-27T00:37:12Z"}, {"stars": 24217, "forks": 3544, "issues": 246, "at": "2026-12-27T06:32:33Z"}, {"stars": 24217, "forks": 3544, "issues": 246, "at": "2026-12-27T06:32:59Z"}, {"stars": 24217, "forks": 3544, "issues": 246, "at": "2026-12-27T06:33:26Z"}, {"stars": 24220, "forks": 3546, "issues": 248, "at": "2026-12-27T13:22:27Z"}, {"stars": 24220, "forks": 3546, "issues": 248, "at": "2026-12-27T13:22:54Z"}, {"stars": 24220, "forks": 3546, "issues": 248, "at": "2026-12-27T13:23:20Z"}, {"stars": 24220, "forks": 3546, "issues": 249, "at": "2026-12-27T13:55:05Z"}, {"stars": 24220, "forks": 3546, "issues": 249, "at": "2026-12-27T13:55:31Z"}, {"stars": 24220, "forks": 3546, "issues": 249, "at": "2026-12-27T13:55:57Z"}, {"stars": 24221, "forks": 3547, "issues": 250, "at": "2026-12-27T18:49:56Z"}, {"stars": 24221, "forks": 3547, "issues": 250, "at": "2026-12-27T18:50:22Z"}, {"stars": 24221, "forks": 3547, "issues": 250, "at": "2026-12-27T18:50:50Z"}, {"stars": 24221, "forks": 3547, "issues": 250, "at": "2026-12-27T19:52:50Z"}, {"stars": 24221, "forks": 3547, "issues": 250, "at": "2026-12-27T19:53:58Z"}, {"stars": 24221, "forks": 3547, "issues": 250, "at": "2026-12-27T19:54:56Z"}, {"stars": 24221, "forks": 3547, "issues": 250, "at": "2026-12-27T21:49:23Z"}, {"stars": 24221, "forks": 3547, "issues": 250, "at": "2026-12-27T21:50:16Z"}, {"stars": 24221, "forks": 3547, "issues": 250, "at": "2026-12-27T21:51:07Z"}, {"stars": 24221, "forks": 3547, "issues": 250, "at": "2026-12-27T22:07:40Z"}, {"stars": 24221, "forks": 3547, "issues": 250, "at": "2026-12-27T22:08:30Z"}, {"stars": 24221, "forks": 3547, "issues": 250, "at": "2026-12-27T22:09:17Z"}, {"stars": 24222, "forks": 3547, "issues": 250, "at": "2026-12-27T22:50:41Z"}, {"stars": 24224, "forks": 3547, "issues": 250, "at": "2026-12-28T07:54:03Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

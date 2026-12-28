@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>paseo · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/259503569?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>paseo</h1>
-        <div class="muted">getpaseo · getpaseo/paseo</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/259503569?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>paseo</h1>
+          <div class="muted">getpaseo · getpaseo/paseo</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v0.22.4 · 339,5 MB)">⬇ APK</span><span class="release-tag">v0.22.4</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/getpaseo/paseo/releases/download/v0.22.4/paseo-v0.22.4-android.apk" download rel="noopener" title="Baixar o APK de paseo (v0.22.4 · 339,5 MB)">⬇ Baixar APK (v0.22.4 · 339,5 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="getpaseo/paseo" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://paseo.sh" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/getpaseo/paseo" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/getpaseo/paseo/releases/download/v0.22.4/paseo-v0.22.4-android.apk" download rel="noopener" title="Baixar o APK de paseo (v0.22.4 · 339,5 MB)">⬇ Baixar APK (v0.22.4 · 339,5 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="getpaseo/paseo" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://paseo.sh" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/getpaseo/paseo" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Orchestrate multiple coding agents from desktop and mobile</p>
     <div class="metrics">
       <div class="metric"><b>★ 29.072</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 3.652</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ade">#ade</a><a class="tag" href="../../../index.html?q=agents">#agents</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=copilot">#copilot</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=hermes">#hermes</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=mobile">#mobile</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=orchestration">#orchestration</a><a class="tag" href="../../../index.html?q=pi">#pi</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -110,6 +104,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/getpaseo/paseo/releases/download/v0.22.4/paseo-v0.22.4-android.apk" download rel="noopener">⬇ paseo-v0.22.4-android.apk</a><span class="muted">339,5 MB</span></li><li class="asset-item"><a href="https://github.com/getpaseo/paseo/releases/download/v0.22.4/Paseo-0.22.4-amd64.deb" download rel="noopener">⬇ Paseo-0.22.4-amd64.deb</a><span class="muted">144,1 MB</span></li><li class="asset-item"><a href="https://github.com/getpaseo/paseo/releases/download/v0.22.4/Paseo-0.22.4-arm64.dmg" download rel="noopener">⬇ Paseo-0.22.4-arm64.dmg</a><span class="muted">195,0 MB</span></li><li class="asset-item"><a href="https://github.com/getpaseo/paseo/releases/download/v0.22.4/Paseo-0.22.4-x64.dmg" download rel="noopener">⬇ Paseo-0.22.4-x64.dmg</a><span class="muted">206,4 MB</span></li><li class="asset-item"><a href="https://github.com/getpaseo/paseo/releases/download/v0.22.4/Paseo-Setup-0.22.4-arm64.exe" download rel="noopener">⬇ Paseo-Setup-0.22.4-arm64.exe</a><span class="muted">153,0 MB</span></li><li class="asset-item"><a href="https://github.com/getpaseo/paseo/releases/download/v0.22.4/Paseo-Setup-0.22.4-x64.exe" download rel="noopener">⬇ Paseo-Setup-0.22.4-x64.exe</a><span class="muted">158,4 MB</span></li><li class="asset-item"><a href="https://github.com/getpaseo/paseo/releases/download/v0.22.4/Paseo-Setup-0.22.4.exe" download rel="noopener">⬇ Paseo-Setup-0.22.4.exe</a><span class="muted">310,9 MB</span></li><li class="asset-item"><a href="https://github.com/getpaseo/paseo/releases/download/v0.22.4/Paseo-x86_64.AppImage" download rel="noopener">⬇ Paseo-x86_64.AppImage</a><span class="muted">176,9 MB</span></li><li class="asset-item"><a href="https://github.com/getpaseo/paseo/releases/download/v0.22.4/latest-linux.yml" download rel="noopener">⬇ latest-linux.yml</a><span class="muted">689 B</span></li><li class="asset-item"><a href="https://github.com/getpaseo/paseo/releases/download/v0.22.4/latest-mac.yml" download rel="noopener">⬇ latest-mac.yml</a><span class="muted">843 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Orchestrate multiple coding agents from desktop and mobile</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ade">#ade</a><a class="tag" href="../../../index.html?q=agents">#agents</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=copilot">#copilot</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=hermes">#hermes</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=mobile">#mobile</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=orchestration">#orchestration</a><a class="tag" href="../../../index.html?q=pi">#pi</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">60 leituras · 29.072 agora</span></div>
@@ -117,13 +125,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="getpaseo/paseo" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/getpaseo/paseo/releases/download/v0.22.4/paseo-v0.22.4-android.apk" download rel="noopener" title="Baixar o APK de paseo (v0.22.4 · 339,5 MB)">⬇ Baixar APK (v0.22.4 · 339,5 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "getpaseo/paseo", "name": "paseo", "owner": "getpaseo", "description": "Orchestrate multiple coding agents from desktop and mobile", "html_url": "https://github.com/getpaseo/paseo", "homepage": "https://paseo.sh", "stars": 29072, "forks": 3652, "language": "TypeScript", "topics": ["ade", "agents", "android", "claude-code", "codex", "copilot", "developer-tools", "hermes", "ios", "linux", "mobile", "opencode", "orchestration", "pi", "windows"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/259503569?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:52Z", "last_synced": "2026-12-28T07:55:12Z", "last_pushed": "2026-12-28T07:43:42Z", "created_at": "2025-10-13T12:27:02Z", "updated_at": "2026-12-28T07:51:02Z", "apk_url": "https://github.com/getpaseo/paseo/releases/download/v0.22.4/paseo-v0.22.4-android.apk", "apk_name": "paseo-v0.22.4-android.apk", "apk_size": 356029821, "apk_version": "v0.22.4", "apk_checked_at": "2026-12-27T22:51:08Z", "release_tag": "v0.22.4", "release_name": "Paseo v0.22.4", "release_body": "## 0.22.4 - 2026-12-22\n\n### Added\n\n- Added an opt-in **Hide notification previews** toggle under **Settings → Notifications** on push-capable iOS and non-F-Droid Android builds so notification payloads sent through Expo, APNs, and FCM omit message text, commands, paths, and plugin details ([#13799](https://github.com/getpaseo/paseo/pull/13799))\n\n### Changed\n\n- Changed the Docker base image from Debian 12 (`node:22-bookworm-slim`) to Debian 13 (`node:22-trixie-slim`), so child images installing packages with `apt-get` receive Debian 13 packages such as Git 2.47.3 ([#14272](https://github.com/getpaseo/paseo/pull/14272) by @ShockaKhan)\n\n### Fixed\n\n- Fixed wide native dialogs on iPad and desktop sliding up from the bottom instead of fading in and out with their backdrop ([#13995](https://github.com/getpaseo/paseo/pull/13995))\n- Fixed sidebar workspace rows, group headers, and section headers keeping fixed heights when increasing Interface size in Settings ([#12957](https://github.com/getpaseo/paseo/pull/12957) by @jasonhnd)\n- Fixed dragging a tab over an HTML preview stalling the drag instead of splitting the pane ([#14187](https://github.com/getpaseo/paseo/pull/14187) by @haehoonseo)\n- Fixed inline code spans separated by CJK punctuation failing to wrap and overflowing the chat pane on desktop and web ([#14489](https://github.com/getpaseo/paseo/pull/14489))\n- Fixed pressing Enter in the desktop browser address bar dropping or overwriting the typed URL when a same-URL navigation fires ([#14204](https://github.com/getpaseo/paseo/pull/14204))\n- Fixed **Copy path** and **Copy relative path** in Files trimming leading or trailing spaces from filenames ([#14399](https://github.com/getpaseo/paseo/pull/14399) by @vh53)\n- Fixed the voice thinking tone continuing to loop when a late transcript or turn arrives while stopping voice mode ([#13975](https://github.com/getpaseo/paseo/pull/13975))\n- Fixed audible pauses between TTS sentences in voice mode by sending up to two unconfirmed audio segments ahead ([#14374](https://github.com/getpaseo/paseo/pull/14374) by @bg172)\n- Fixed gateway-prefixed Claude model IDs (such as `gateway/claude-opus-5-5[1m]`) missing `xhigh` when the underlying model supports it ([#12941](https://github.com/getpaseo/paseo/pull/12941) by @puchkoff)\n- Fixed OpenCode step usage reports picking up token totals and model limits from a newer session refresh ([#13726](https://github.com/getpaseo/paseo/pull/13726) by @chanhopk)\n- Fixed the composer continuing to show the previous mode after an OpenCode v2 command switches modes ([#14396](https://github.com/getpaseo/paseo/pull/14396) by @axsuul)\n- Fixed Muse turns failing with `Invalid MSP frame` when returned text contains raw U+2028 or U+2029 Unicode line separators ([#8626](https://github.com/getpaseo/paseo/pull/8626) by @kbitz, @pernakor)\n- Fixed background subagents staying stuck as running after a conversation rewind stops their turn ([#14312](https://github.com/getpaseo/paseo/pull/14312))\n- Fixed rewinding a conversation hiding queued messages delivered together as one prompt along with their reply ([#14461](https://github.com/getpaseo/paseo/pull/14461) by @NightMachinery)\n- Fixed queued follow-up messages between local agents displaying the sender's initial creation title instead of its renamed title ([#14363](https://github.com/getpaseo/paseo/pull/14363))\n- Fixed Copilot Free usage reports omitting chat credits and inline completions while showing a disabled premium entry as fully used ([#14094](https://github.com/getpaseo/paseo/pull/14094))\n- Fixed `servicePorts.portScript` bypassing plugins' `command.run.before` hook, which now runs with `purpose: \"port\"` so plugins can wrap or refuse port scripts ([#14382](https://github.com/getpaseo/paseo/pull/14382) by @mygrexit)\n- Fixed change requests whose head cannot be verified as a live base-repository branch (such as pull-ref heads on Gitea, Forgejo, or Codeberg) running workspace setup, scripts, and teardown automatically", "release_date": "2026-12-23T01:45:09Z", "release_url": "https://github.com/getpaseo/paseo/releases/tag/v0.22.4", "release_prerelease": 0, "release_assets": [{"name": "paseo-v0.22.4-android.apk", "size": 356029821, "url": "https://github.com/getpaseo/paseo/releases/download/v0.22.4/paseo-v0.22.4-android.apk"}, {"name": "Paseo-0.22.4-amd64.deb", "size": 151059272, "url": "https://github.com/getpaseo/paseo/releases/download/v0.22.4/Paseo-0.22.4-amd64.deb"}, {"name": "Paseo-0.22.4-arm64.dmg", "size": 204524379, "url": "https://github.com/getpaseo/paseo/releases/download/v0.22.4/Paseo-0.22.4-arm64.dmg"}, {"name": "Paseo-0.22.4-x64.dmg", "size": 216463414, "url": "https://github.com/getpaseo/paseo/releases/download/v0.22.4/Paseo-0.22.4-x64.dmg"}, {"name": "Paseo-Setup-0.22.4-arm64.exe", "size": 160414164, "url": "https://github.com/getpaseo/paseo/releases/download/v0.22.4/Paseo-Setup-0.22.4-arm64.exe"}, {"name": "Paseo-Setup-0.22.4-x64.exe", "size": 166136544, "url": "https://github.com/getpaseo/paseo/releases/download/v0.22.4/Paseo-Setup-0.22.4-x64.exe"}, {"name": "Paseo-Setup-0.22.4.exe", "size": 325979650, "url": "https://github.com/getpaseo/paseo/releases/download/v0.22.4/Paseo-Setup-0.22.4.exe"}, {"name": "Paseo-x86_64.AppImage", "size": 185493549, "url": "https://github.com/getpaseo/paseo/releases/download/v0.22.4/Paseo-x86_64.AppImage"}, {"name": "latest-linux.yml", "size": 689, "url": "https://github.com/getpaseo/paseo/releases/download/v0.22.4/latest-linux.yml"}, {"name": "latest-mac.yml", "size": 843, "url": "https://github.com/getpaseo/paseo/releases/download/v0.22.4/latest-mac.yml"}], "android_stores": [], "snapshots": [{"stars": 28821, "forks": 3620, "issues": 2122, "at": "2026-12-24T19:46:37Z"}, {"stars": 28821, "forks": 3620, "issues": 2122, "at": "2026-12-24T19:47:03Z"}, {"stars": 28821, "forks": 3620, "issues": 2122, "at": "2026-12-24T19:47:28Z"}, {"stars": 28824, "forks": 3620, "issues": 2114, "at": "2026-12-25T00:05:29Z"}, {"stars": 28824, "forks": 3620, "issues": 2114, "at": "2026-12-25T00:05:53Z"}, {"stars": 28824, "forks": 3620, "issues": 2114, "at": "2026-12-25T00:06:18Z"}, {"stars": 28852, "forks": 3623, "issues": 2116, "at": "2026-12-25T05:50:47Z"}, {"stars": 28852, "forks": 3623, "issues": 2116, "at": "2026-12-25T05:51:11Z"}, {"stars": 28852, "forks": 3623, "issues": 2116, "at": "2026-12-25T05:51:35Z"}, {"stars": 28880, "forks": 3631, "issues": 2123, "at": "2026-12-25T13:33:23Z"}, {"stars": 28880, "forks": 3631, "issues": 2123, "at": "2026-12-25T13:33:48Z"}, {"stars": 28880, "forks": 3631, "issues": 2123, "at": "2026-12-25T13:34:13Z"}, {"stars": 28905, "forks": 3630, "issues": 2127, "at": "2026-12-25T19:26:51Z"}, {"stars": 28905, "forks": 3630, "issues": 2127, "at": "2026-12-25T19:27:15Z"}, {"stars": 28905, "forks": 3630, "issues": 2126, "at": "2026-12-25T19:27:38Z"}, {"stars": 28906, "forks": 3630, "issues": 2127, "at": "2026-12-25T19:36:22Z"}, {"stars": 28906, "forks": 3630, "issues": 2128, "at": "2026-12-25T19:36:49Z"}, {"stars": 28906, "forks": 3630, "issues": 2128, "at": "2026-12-25T19:37:15Z"}, {"stars": 28912, "forks": 3632, "issues": 2128, "at": "2026-12-25T23:32:59Z"}, {"stars": 28912, "forks": 3632, "issues": 2128, "at": "2026-12-25T23:33:25Z"}, {"stars": 28912, "forks": 3632, "issues": 2128, "at": "2026-12-25T23:33:50Z"}, {"stars": 28922, "forks": 3632, "issues": 2131, "at": "2026-12-26T03:20:08Z"}, {"stars": 28922, "forks": 3632, "issues": 2131, "at": "2026-12-26T03:20:34Z"}, {"stars": 28922, "forks": 3632, "issues": 2131, "at": "2026-12-26T03:20:59Z"}, {"stars": 28941, "forks": 3634, "issues": 2143, "at": "2026-12-26T10:33:50Z"}, {"stars": 28941, "forks": 3634, "issues": 2143, "at": "2026-12-26T10:34:18Z"}, {"stars": 28941, "forks": 3634, "issues": 2143, "at": "2026-12-26T10:34:45Z"}, {"stars": 28958, "forks": 3636, "issues": 2127, "at": "2026-12-26T16:38:02Z"}, {"stars": 28958, "forks": 3636, "issues": 2127, "at": "2026-12-26T16:38:29Z"}, {"stars": 28958, "forks": 3636, "issues": 2127, "at": "2026-12-26T16:38:56Z"}, {"stars": 28973, "forks": 3638, "issues": 2129, "at": "2026-12-26T20:47:17Z"}, {"stars": 28973, "forks": 3638, "issues": 2129, "at": "2026-12-26T20:47:45Z"}, {"stars": 28973, "forks": 3638, "issues": 2129, "at": "2026-12-26T20:48:10Z"}, {"stars": 28980, "forks": 3641, "issues": 2128, "at": "2026-12-27T00:36:18Z"}, {"stars": 28980, "forks": 3641, "issues": 2128, "at": "2026-12-27T00:36:46Z"}, {"stars": 28980, "forks": 3641, "issues": 2128, "at": "2026-12-27T00:37:12Z"}, {"stars": 28997, "forks": 3640, "issues": 2127, "at": "2026-12-27T06:32:33Z"}, {"stars": 28997, "forks": 3640, "issues": 2127, "at": "2026-12-27T06:32:59Z"}, {"stars": 28997, "forks": 3640, "issues": 2127, "at": "2026-12-27T06:33:26Z"}, {"stars": 29016, "forks": 3643, "issues": 2137, "at": "2026-12-27T13:22:27Z"}, {"stars": 29016, "forks": 3643, "issues": 2137, "at": "2026-12-27T13:22:54Z"}, {"stars": 29016, "forks": 3643, "issues": 2138, "at": "2026-12-27T13:23:20Z"}, {"stars": 29020, "forks": 3645, "issues": 2141, "at": "2026-12-27T13:55:05Z"}, {"stars": 29020, "forks": 3645, "issues": 2141, "at": "2026-12-27T13:55:31Z"}, {"stars": 29020, "forks": 3645, "issues": 2141, "at": "2026-12-27T13:55:57Z"}, {"stars": 29030, "forks": 3647, "issues": 2130, "at": "2026-12-27T18:49:56Z"}, {"stars": 29030, "forks": 3647, "issues": 2130, "at": "2026-12-27T18:50:22Z"}, {"stars": 29030, "forks": 3647, "issues": 2130, "at": "2026-12-27T18:50:50Z"}, {"stars": 29032, "forks": 3649, "issues": 2130, "at": "2026-12-27T19:52:50Z"}, {"stars": 29032, "forks": 3649, "issues": 2130, "at": "2026-12-27T19:53:58Z"}, {"stars": 29032, "forks": 3649, "issues": 2130, "at": "2026-12-27T19:54:56Z"}, {"stars": 29037, "forks": 3650, "issues": 2128, "at": "2026-12-27T21:49:23Z"}, {"stars": 29037, "forks": 3650, "issues": 2128, "at": "2026-12-27T21:50:16Z"}, {"stars": 29037, "forks": 3650, "issues": 2128, "at": "2026-12-27T21:51:07Z"}, {"stars": 29037, "forks": 3650, "issues": 2130, "at": "2026-12-27T22:07:40Z"}, {"stars": 29037, "forks": 3650, "issues": 2130, "at": "2026-12-27T22:08:30Z"}, {"stars": 29037, "forks": 3650, "issues": 2130, "at": "2026-12-27T22:09:17Z"}, {"stars": 29037, "forks": 3650, "issues": 2130, "at": "2026-12-27T22:50:41Z"}, {"stars": 29048, "forks": 3651, "issues": 2138, "at": "2026-12-28T02:47:59Z"}, {"stars": 29072, "forks": 3652, "issues": 2129, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

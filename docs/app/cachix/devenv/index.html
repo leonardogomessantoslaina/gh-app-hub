@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>devenv · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/36824654?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>devenv</h1>
-        <div class="muted">cachix · cachix/devenv</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/36824654?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>devenv</h1>
+          <div class="muted">cachix · cachix/devenv</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2.4.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="cachix/devenv" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://devenv.sh" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/cachix/devenv" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="cachix/devenv" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://devenv.sh" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/cachix/devenv" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Fast, Declarative, Reproducible, and Composable Developer Environments using Nix</p>
     <div class="metrics">
       <div class="metric"><b>★ 7.916</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 611</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=devenv">#devenv</a><a class="tag" href="../../../index.html?q=nix">#nix</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -103,6 +97,20 @@
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Fast, Declarative, Reproducible, and Composable Developer Environments using Nix</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=devenv">#devenv</a><a class="tag" href="../../../index.html?q=nix">#nix</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 7.916 agora</span></div>
@@ -110,13 +118,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="cachix/devenv" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://devenv.sh" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "cachix/devenv", "name": "devenv", "owner": "cachix", "description": "Fast, Declarative, Reproducible, and Composable Developer Environments using Nix", "html_url": "https://github.com/cachix/devenv", "homepage": "https://devenv.sh", "stars": 7916, "forks": 611, "language": "Rust", "topics": ["developer-tools", "devenv", "nix"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/36824654?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:28Z", "last_synced": "2026-12-28T02:49:10Z", "last_pushed": "2026-12-27T19:38:25Z", "created_at": "2022-10-22T20:10:10Z", "updated_at": "2026-12-27T18:29:32Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:28Z", "release_tag": "v2.4.0", "release_name": "v2.4.0", "release_body": "### Machines (experimental)\n\n- Added `devenv machines` to define, build, install, and deploy machines alongside a development environment. It supports NixOS, nix-darwin, and home-manager. Use `devenv machines info` to inspect a configuration or `devenv build machines.<name>` to build it without contacting the target.\n- `devenv machines install <name>` sets up a new NixOS host over SSH. It detects hardware, builds the system before partitioning disks, installs NixOS, and reboots. A failed build stops before disk changes; explicit disk-only operations can still run without a build. Installation can also bootstrap secrets with SecretSpec.\n- `devenv machines deploy` builds the outputs, shows what will change, and asks for confirmation before activating them. Use `--yes` for automation. To review now and deploy later, save a plan with `devenv machines plan` and apply its plan ID with `devenv machines apply`; `--json` can export the plan.\n- `devenv machines check` reviews NixOS SSH access changes without building. Deployments reject configurations that disable SSH or root login, flag uncertain access changes, and reject stale plans.\n- NixOS activation runs on the target under a lock, with health checks and automatic rollback if it fails or is not confirmed before the deadline. Recovery can also run after reboot once NixOS reaches userspace. Use `devenv machines status` and `devenv machines rollback` to inspect or recover a deployment.\n- A single plan can include NixOS, nix-darwin, and home-manager roles. All roles are built and remote outputs copied before activation; system roles activate before home-manager. `--max-concurrent` limits parallel activation and stops later batches after a failure. NixOS checks the current generation and supports rollback; nix-darwin and home-manager activate directly.\n\n### Improvements\n\n- Added `tasks.<name>.wantedBy` to select a task when another task runs. `after` and `before` still control ordering. Garage now sets up its layout and buckets with both `devenv up garage` and `devenv up` ([#2852](https://github.com/cachix/devenv/issues/2852)).\n\n### Bug Fixes\n\n- `devenv shell` and direnv now use the port allocated to a running service instead of its base port. For example, PostgreSQL's `PGPORT` points to the running database. Direnv and the hot reloading shell also update their environments when processes start or stop ([#3208](https://github.com/cachix/devenv/issues/3208)).\n- `devenv shell` now handles quoted commands such as `devenv shell \"git log\"` ([#3187](https://github.com/cachix/devenv/issues/3187)).\n- Closing a terminal while `devenv shell` writes output no longer crashes it or leaves a coredump ([#3203](https://github.com/cachix/devenv/issues/3203)).\n- `devenv shell` no longer runs test setup, including `devenv:git-hooks:run` and tasks with `before = [ \"devenv:enterTest\" ]` ([#3184](https://github.com/cachix/devenv/issues/3184)).\n- Treefmt now runs after `devenv:files` during shell entry, avoiding intermittent errors when it reads managed files.\n- `devenv mcp` releases evaluation memory after loading its package and option caches, reducing idle memory use ([#3065](https://github.com/cachix/devenv/issues/3065)).\n- `devenv lsp` no longer fails at startup with `Already registered store with name 'Dummy Store'` ([#3196](https://github.com/cachix/devenv/issues/3196)).\n- Nested `devenv` commands in `devenv-run-tests --override-input` now use the same overridden inputs.", "release_date": "2026-09-24T18:27:35Z", "release_url": "https://github.com/cachix/devenv/releases/tag/v2.4.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 7916, "forks": 611, "issues": 418, "at": "2026-12-27T22:52:19Z"}, {"stars": 7916, "forks": 611, "issues": 418, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

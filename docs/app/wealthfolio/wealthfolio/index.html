@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>wealthfolio · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/183885451?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>wealthfolio</h1>
-        <div class="muted">wealthfolio · wealthfolio/wealthfolio</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/183885451?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>wealthfolio</h1>
+          <div class="muted">wealthfolio · wealthfolio/wealthfolio</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v3.14.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="wealthfolio/wealthfolio" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://wealthfolio.app" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/wealthfolio/wealthfolio" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="wealthfolio/wealthfolio" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://wealthfolio.app" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/wealthfolio/wealthfolio" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A beautiful, private, local-first personal finance tracker. Investments, net worth, spending, and simulations.</p>
     <div class="metrics">
       <div class="metric"><b>★ 10.082</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 925</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>26/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>26/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=macos-app">#macos-app</a><a class="tag" href="../../../index.html?q=portfolio-tracker">#portfolio-tracker</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=tauri-app">#tauri-app</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -109,6 +103,20 @@ This release lets you arrange your accounts, shows what you owe on each card in 
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_aarch64.AppImage" download rel="noopener">⬇ Wealthfolio_3.14.1_aarch64.AppImage</a><span class="muted">140,7 MB</span></li><li class="asset-item"><a href="https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_aarch64.dmg" download rel="noopener">⬇ Wealthfolio_3.14.1_aarch64.dmg</a><span class="muted">66,5 MB</span></li><li class="asset-item"><a href="https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_amd64.AppImage" download rel="noopener">⬇ Wealthfolio_3.14.1_amd64.AppImage</a><span class="muted">141,2 MB</span></li><li class="asset-item"><a href="https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_amd64.deb" download rel="noopener">⬇ Wealthfolio_3.14.1_amd64.deb</a><span class="muted">70,9 MB</span></li><li class="asset-item"><a href="https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_arm64-setup.exe" download rel="noopener">⬇ Wealthfolio_3.14.1_arm64-setup.exe</a><span class="muted">51,5 MB</span></li><li class="asset-item"><a href="https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_arm64.deb" download rel="noopener">⬇ Wealthfolio_3.14.1_arm64.deb</a><span class="muted">72,6 MB</span></li><li class="asset-item"><a href="https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_arm64_en-US.msi" download rel="noopener">⬇ Wealthfolio_3.14.1_arm64_en-US.msi</a><span class="muted">62,4 MB</span></li><li class="asset-item"><a href="https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_x64-setup.exe" download rel="noopener">⬇ Wealthfolio_3.14.1_x64-setup.exe</a><span class="muted">54,5 MB</span></li><li class="asset-item"><a href="https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_x64.dmg" download rel="noopener">⬇ Wealthfolio_3.14.1_x64.dmg</a><span class="muted">69,5 MB</span></li><li class="asset-item"><a href="https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_x64_en-US.msi" download rel="noopener">⬇ Wealthfolio_3.14.1_x64_en-US.msi</a><span class="muted">65,5 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A beautiful, private, local-first personal finance tracker. Investments, net worth, spending, and simulations.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=macos-app">#macos-app</a><a class="tag" href="../../../index.html?q=portfolio-tracker">#portfolio-tracker</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=tauri-app">#tauri-app</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 10.082 agora</span></div>
@@ -116,13 +124,22 @@ This release lets you arrange your accounts, shows what you owe on each card in 
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="wealthfolio/wealthfolio" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://wealthfolio.app" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "wealthfolio/wealthfolio", "name": "wealthfolio", "owner": "wealthfolio", "description": "A beautiful, private, local-first personal finance tracker. Investments, net worth, spending, and simulations.", "html_url": "https://github.com/wealthfolio/wealthfolio", "homepage": "https://wealthfolio.app", "stars": 10082, "forks": 925, "language": "Rust", "topics": ["macos-app", "portfolio-tracker", "self-hosted", "tauri-app"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/183885451?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T02:49:07Z", "last_pushed": "2026-12-26T01:57:58Z", "created_at": "2024-05-27T14:44:18Z", "updated_at": "2026-12-27T22:30:18Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:17Z", "release_tag": "v3.14.1", "release_name": "v3.14.1", "release_body": "<img width=\"1600\" height=\"900\" alt=\"Wealthfolio 3.14.1: group and sort accounts, what you owe on each card, redesigned goals and Dashboard, new lists on phones, approving transactions in the list, changing an activity's type and clearer price charts\" src=\"https://assets.wealthfolio.app/screenshots/v3141-release-note.jpg\" />\n\nThis release lets you arrange your accounts, shows what you owe on each card in Spending, and brings new lists to phones.\n\n## Highlights\n\n- **Arrange your accounts.** On the Dashboard, group accounts by your own groups or by institution, sort them by value or name, or put accounts and groups in your own order. The order you set syncs to your paired devices. (#3046, #3110)\n- **Logos on accounts.** Dashboard accounts and account pages show the logo you uploaded, or your connected broker's. Broker logos are loaded from the internet, as they already were in Settings. To hide logos on the Dashboard, turn off **Show logos and icons** in the menu beside Accounts. (#3046)\n- **Institutions page.** Settings → Accounts → **Institutions** lists your banks and brokers and how many accounts you have at each. Add one, change its name or logo, or delete it; its accounts stay. (#3046)\n- **Goals and Dashboard redesign.** Each goal shows its progress as a ring, with what you have, your target and the time left, and says when it's at risk or off track. Accounts, Holdings and Goals now share one layout, long account names wrap instead of being cut, and cards have a glass look in the Signature and Cupertino themes. (#3046)\n- **Cards and bank accounts in Spending.** The Spending tab lists the accounts you track there, with what you owe on each card and what each bank account holds. A card's page shows the amount owed over time, and its menu includes **Record Transaction**. (#3103)\n- **New lists on phones.** Activities are grouped by day, with a logo and two lines each. Hold a row for its menu, or tap **Select** to change several at once. Holdings are split into cash and investments, each with its total. (#3097, #3098)\n- **Approve transactions in Spending.** Approve one from its menu, or select several and approve them together. Opening one that needs review says so, and saving it marks it reviewed. (#3081)\n- **Change an activity's type.** Recorded a withdrawal as a transfer? Open the activity and choose **Change type** (**Activity Type** on phones) instead of deleting it and entering it again. (#2850, #3118)\n\n## Upgrading\n\n- **Returns still missing, or a very large database?** Open the Dashboard's Investments view and choose **More options** (⋮) → **Refresh full history** once. This brings back returns that a pending transfer had hidden, and clears old rows from accounts with many closed positions, such as options accounts. (#3048, #3050)\n- **Net worth:** An investment or cash account with cash below zero now shows that amount under Liabilities, not as negative cash. Your net worth doesn't change, but total assets and total liabilities both go up. (#2986)\n- **Spending reports and budgets:** Voided, draft and pending transactions are no longer counted, so some past totals may change. (#3032)\n- **UK dividends from an add-on:** For London-listed shares priced in pounds, the Dividends Importer add-on previously saved some dividends at 100× their actual value. New imports are fixed; correct or delete any affected past entries. (#3088)\n- **Holdings on phones:** Realized P&L is now hidden in the list by default. Turn it back on in **Display Options**. (#3098)\n\n## Improvements\n\n- **Price charts:** Prices are spaced by date, weekends and holidays take up less space, and the line uses your loss color when the price fell over the period. Buy, sell and dividend markers are easier to click or tap. (#3105, #3111)\n- **Value charts:** Charts now draw straight lines from day to day instead of rounded curves. (#3111)\n- **Net Deposit line:** When you point at the chart, it now shows on 1M and 3M as often as it does on 6M. (#3112)\n- **Charts on tou", "release_date": "2026-12-23T01:46:11Z", "release_url": "https://github.com/wealthfolio/wealthfolio/releases/tag/v3.14.1", "release_prerelease": 0, "release_assets": [{"name": "Wealthfolio_3.14.1_aarch64.AppImage", "size": 147540488, "url": "https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_aarch64.AppImage"}, {"name": "Wealthfolio_3.14.1_aarch64.dmg", "size": 69758263, "url": "https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_aarch64.dmg"}, {"name": "Wealthfolio_3.14.1_amd64.AppImage", "size": 148101624, "url": "https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_amd64.AppImage"}, {"name": "Wealthfolio_3.14.1_amd64.deb", "size": 74329612, "url": "https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_amd64.deb"}, {"name": "Wealthfolio_3.14.1_arm64-setup.exe", "size": 53991880, "url": "https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_arm64-setup.exe"}, {"name": "Wealthfolio_3.14.1_arm64.deb", "size": 76141474, "url": "https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_arm64.deb"}, {"name": "Wealthfolio_3.14.1_arm64_en-US.msi", "size": 65462272, "url": "https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_arm64_en-US.msi"}, {"name": "Wealthfolio_3.14.1_x64-setup.exe", "size": 57194528, "url": "https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_x64-setup.exe"}, {"name": "Wealthfolio_3.14.1_x64.dmg", "size": 72839478, "url": "https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_x64.dmg"}, {"name": "Wealthfolio_3.14.1_x64_en-US.msi", "size": 68718592, "url": "https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_x64_en-US.msi"}], "android_stores": [], "snapshots": [{"stars": 10082, "forks": 923, "issues": 571, "at": "2026-12-27T22:52:19Z"}, {"stars": 10082, "forks": 925, "issues": 571, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -116,13 +116,17 @@
       ? `<span class="tag lang" style="--c:${(window.LANG_COLORS || {})[x.language] || "#888"}">${esc(x.language)}</span>` : "";
     const catLabel = (D.categories[x.category] || {}).label || x.category;
     const color = CAT_COLORS[x.category] || "#2f81f7";
-    const topics = (x.topics || []).slice(0, 3).map((t) => `<span class="tag">#${esc(t)}</span>`).join("");
+    const topics = (x.topics || []).slice(0, 2).map((t) => `<span class="tag">#${esc(t)}</span>`).join("");
     const desc = (x.description || "").slice(0, 170) + ((x.description || "").length > 170 ? "…" : "");
     const detailHref = `${ROOT}ia/app/${esc(x.full_name)}/index.html`;
     const on = favs.has(x.full_name);
+    const initial = esc((x.name || x.full_name || "I").slice(0, 1).toUpperCase());
+    const avatar = x.owner_avatar
+      ? `<img src="${esc(x.owner_avatar)}" alt="" width="46" height="46" loading="lazy">`
+      : `<span class="app-monogram" aria-hidden="true">${initial}</span>`;
     return `<article class="card" data-fn="${esc(x.full_name)}">
       <a class="card-top" href="${detailHref}" title="Abrir página de ${esc(x.name)} (detalhes, último release e APK)">
-        ${x.owner_avatar ? `<img src="${esc(x.owner_avatar)}" alt="" width="38" height="38" loading="lazy">` : ""}
+        ${avatar}
         <div><h3>${esc(x.name)}</h3><div class="muted">${esc(x.owner)}</div></div>
       </a>
       <p class="desc">${esc(desc)}</p>
@@ -134,8 +138,8 @@
         <span title="estrelas">★ ${fmt(x.stars)}</span>
         <span title="forks">⑂ ${fmt(x.forks)}</span>
         <span class="spacer"></span>
-        <button type="button" class="btn tiny fav-btn${on ? " active" : ""}" data-fav="${esc(x.full_name)}" aria-pressed="${on ? "true" : "false"}" title="${on ? "Remover dos favoritos" : "Salvar nos favoritos"}">${on ? "★" : "☆"}</button>
-        <a class="btn tiny" href="${detailHref}">Ver detalhes</a>
+        <button type="button" class="btn tiny fav-btn${on ? " active" : ""}" data-fav="${esc(x.full_name)}" aria-pressed="${on ? "true" : "false"}" title="${on ? "Remover da biblioteca" : "Salvar na biblioteca"}">${on ? "★" : "☆"}</button>
+        <a class="btn tiny tonal" href="${detailHref}">Ver detalhes</a>
         <a class="btn tiny" href="${esc(x.html_url)}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
       </div></article>`;
   }

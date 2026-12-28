@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>creatorhub · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/122080135?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>creatorhub</h1>
-        <div class="muted">3441293738 · 3441293738/creatorhub</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/122080135?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>creatorhub</h1>
+          <div class="muted">3441293738 · 3441293738/creatorhub</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.14.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="3441293738/creatorhub" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://3441293738.github.io/creatorhub/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/3441293738/creatorhub" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="3441293738/creatorhub" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://3441293738.github.io/creatorhub/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/3441293738/creatorhub" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">本地优先的 11 平台内容监控采集与矩阵运营工作台：关键词与推荐流采集 → 主页/评论/弹幕与增长预警 → 文案提取与 AI 拆解 → 矩阵群发与私信（支持指纹浏览器与 MCP）。覆盖抖音/小红书/海外小红书(RedNote)/快手/视频号/哔哩哔哩/TikTok/YouTube/Instagram/X(Twitter)/Facebook | Local-first Social Monitoring &amp; Matrix Workbench</p>
     <div class="metrics">
       <div class="metric"><b>★ 5.650</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.151</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=bilibili">#bilibili</a><a class="tag" href="../../../index.html?q=content-monitoring">#content-monitoring</a><a class="tag" href="../../../index.html?q=douyin">#douyin</a><a class="tag" href="../../../index.html?q=facebook">#facebook</a><a class="tag" href="../../../index.html?q=instagram">#instagram</a><a class="tag" href="../../../index.html?q=kuaishou">#kuaishou</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=rednote">#rednote</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=shipinhao">#shipinhao</a><a class="tag" href="../../../index.html?q=social-media-automation">#social-media-automation</a><a class="tag" href="../../../index.html?q=social-media-management">#social-media-management</a><a class="tag" href="../../../index.html?q=social-media-monitoring">#social-media-monitoring</a><a class="tag" href="../../../index.html?q=tiktok">#tiktok</a><a class="tag" href="../../../index.html?q=twitter">#twitter</a><a class="tag" href="../../../index.html?q=video-downloader">#video-downloader</a><a class="tag" href="../../../index.html?q=web-scraping">#web-scraping</a><a class="tag" href="../../../index.html?q=xiaohongshu">#xiaohongshu</a><a class="tag" href="../../../index.html?q=youtube">#youtube</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -101,6 +95,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/3441293738/creatorhub/releases/download/v0.14.1/CreatorHub-Setup-0.14.1-windows-x64.exe" download rel="noopener">⬇ CreatorHub-Setup-0.14.1-windows-x64.exe</a><span class="muted">102,1 MB</span></li><li class="asset-item"><a href="https://github.com/3441293738/creatorhub/releases/download/v0.14.1/CreatorHub-Delta-0.14.0-to-0.14.1-windows-x64.zip" download rel="noopener">⬇ CreatorHub-Delta-0.14.0-to-0.14.1-windows-x64.zip</a><span class="muted">35,2 MB</span></li><li class="asset-item"><a href="https://github.com/3441293738/creatorhub/releases/download/v0.14.1/CreatorHub-Update-0.14.1-windows-x64.json" download rel="noopener">⬇ CreatorHub-Update-0.14.1-windows-x64.json</a><span class="muted">629 KB</span></li><li class="asset-item"><a href="https://github.com/3441293738/creatorhub/releases/download/v0.14.1/SHA256.txt" download rel="noopener">⬇ SHA256.txt</a><span class="muted">333 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">本地优先的 11 平台内容监控采集与矩阵运营工作台：关键词与推荐流采集 → 主页/评论/弹幕与增长预警 → 文案提取与 AI 拆解 → 矩阵群发与私信（支持指纹浏览器与 MCP）。覆盖抖音/小红书/海外小红书(RedNote)/快手/视频号/哔哩哔哩/TikTok/YouTube/Instagram/X(Twitter)/Facebook | Local-first Social Monitoring &amp; Matrix Workbench</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=bilibili">#bilibili</a><a class="tag" href="../../../index.html?q=content-monitoring">#content-monitoring</a><a class="tag" href="../../../index.html?q=douyin">#douyin</a><a class="tag" href="../../../index.html?q=facebook">#facebook</a><a class="tag" href="../../../index.html?q=instagram">#instagram</a><a class="tag" href="../../../index.html?q=kuaishou">#kuaishou</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=rednote">#rednote</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=shipinhao">#shipinhao</a><a class="tag" href="../../../index.html?q=social-media-automation">#social-media-automation</a><a class="tag" href="../../../index.html?q=social-media-management">#social-media-management</a><a class="tag" href="../../../index.html?q=social-media-monitoring">#social-media-monitoring</a><a class="tag" href="../../../index.html?q=tiktok">#tiktok</a><a class="tag" href="../../../index.html?q=twitter">#twitter</a><a class="tag" href="../../../index.html?q=video-downloader">#video-downloader</a><a class="tag" href="../../../index.html?q=web-scraping">#web-scraping</a><a class="tag" href="../../../index.html?q=xiaohongshu">#xiaohongshu</a><a class="tag" href="../../../index.html?q=youtube">#youtube</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">4 leituras · 5.650 agora</span></div>
@@ -108,13 +116,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="3441293738/creatorhub" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://3441293738.github.io/creatorhub/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "3441293738/creatorhub", "name": "creatorhub", "owner": "3441293738", "description": "本地优先的 11 平台内容监控采集与矩阵运营工作台：关键词与推荐流采集 → 主页/评论/弹幕与增长预警 → 文案提取与 AI 拆解 → 矩阵群发与私信（支持指纹浏览器与 MCP）。覆盖抖音/小红书/海外小红书(RedNote)/快手/视频号/哔哩哔哩/TikTok/YouTube/Instagram/X(Twitter)/Facebook | Local-first Social Monitoring & Matrix Workbench", "html_url": "https://github.com/3441293738/creatorhub", "homepage": "https://3441293738.github.io/creatorhub/", "stars": 5650, "forks": 1151, "language": "Python", "topics": ["ai-agent", "bilibili", "content-monitoring", "douyin", "facebook", "instagram", "kuaishou", "mcp-server", "rednote", "self-hosted", "shipinhao", "social-media-automation", "social-media-management", "social-media-monitoring", "tiktok", "twitter", "video-downloader", "web-scraping", "xiaohongshu", "youtube"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/122080135?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:21Z", "last_synced": "2026-12-28T07:55:05Z", "last_pushed": "2026-12-28T07:03:22Z", "created_at": "2026-07-03T08:43:10Z", "updated_at": "2026-12-28T07:02:47Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:54:48Z", "release_tag": "v0.14.1", "release_name": "CreatorHub v0.14.1", "release_body": "# CreatorHub v0.14.1\r\n\r\n### 小红书 / 海外小红书评论采集与防弹窗修复、HTTP 461 人机验证识别与分域冷却\r\n\r\n- **HTTP 461 / 471 人机验证精准识别与分域冷却隔离（`app/platforms/xhs/responses.py`、`app/platforms/xhs/client.py`、`app/platforms/rednote/client.py`、`app/engine/comment_watches_ext.py`、`app/api/risk_control.py`、`app/api/settings.py`）**：精准解析 HTTP 461 / 471 响应头中的 `verifytype` / `verifyuuid` 并标记为 `verification_required` 风险异常，避免按普通接口错误盲目重试或误回退弹出浏览器；小红书与海外小红书 API 兼容冷却按业务域（`scope`）隔离，风控人工解除或切换读取模式（`PUT /api/settings/engine`）时立即清理残留冷却，切至纯 API 直连时自动回收闲置后台常驻有头浏览器（不干扰手动打开的登录/查看窗口）。\r\n- **Windows 后台常驻浏览器置底防抢焦与关窗识别（`app/windowing.py`、`app/browser/manager.py`、`app/risk.py`、`app/diagnostics.py`、`app/browser/proxy.py`）**：新增 `restore_windows_to_back` 与按浏览器 PID 精准匹配置底逻辑，避免后台恢复或评论采集时浏览器窗口弹出抢夺桌面焦点；新增 `is_browser_closed_error` 识别手动关闭浏览器窗口（`browser_closed`），诊断摘要新增常驻后台浏览器数量与平台分布统计并细化 SOCKS5 上游代理错误日志。\r\n\r\n### 全平台风控早停、主页监控同账号熔断与人机验证页面一键直达闭环\r\n\r\n- **人机验证页面自动记录与风控中心「去验证」一键直达（`app/models.py` `AccountRiskState.verification_url`、`app/risk.py`、`app/api/risk_control.py`、`app/api/account_browser.py`、`frontend/app/06-risk-center.js`、`frontend/app/07-account-hub.js`）**：持久化记录触发平台风控/验证码的原始业务页或小红书/海外小红书官方验证码页地址（严格校验平台域名白名单，YouTube 同步放行 `accounts.google.com`）；风控中心账号操作栏自动展示「去验证」按钮，一键拉起对应账号独立浏览器直达验证页，完成人机验证并关窗同步 Cookie 后再点「解除」清空验证记录并恢复调度。\r\n- **全平台风控早停与主页 / 评论监控同账号熔断（`app/engine/target_scans.py`、`app/engine/target_scans_notes.py`、`app/engine/comment_watches.py`、`app/engine/monitor.py`、`app/engine/collection_discover.py`、`app/engine/work_sync.py`、`app/browser/xhs_fetcher.py`、`app/browser/rednote_fetcher.py`）**：主页监控重构为同账号执行通道（`_run_target_lane`）并与评论监控、关键词采集、作品同步统一接入风控/登录失效早停熔断（`_raise_if_fatal_work_error`）；即便关闭全局风控开关，单账号命中安全验证、硬风控、登录失效或手动关窗时仍自动熔断本轮同账号其余任务，避免反复撞风控加重限流或连续弹窗。\r\n\r\n### 小红书主站扫码自动同步创作者登录态、统计拉取及关窗误报超时修复\r\n\r\n- **小红书主站扫码自动同步创作者会话与登录态细化（`app/browser/login_xhs.py`、`app/services/login_flows.py`、`app/services/login_sessions.py`、`app/api/accounts.py`、`app/platforms/xhs/cookies.py`、`app/api/browser_runtimes.py`、`app/services/task_rules.py`、`frontend/matrix/account-matrix.jsx`）**：小红书主站扫码完成后自动经创作中心 SSO 同步 `creator.xiaohongshu.com` 登录态（`xhs_creator_sso_synced`），手动开浏览器进入创作中心页亦自动同步回写并清除创作者过期标记；补齐 `x-user-id-creator.xiaohongshu.com` Cookie 识别，调整重登 `scope=auto` 策略（仅补创作者登录时保留有效主站态），并优化缺创作者登录时的角色与补登提示。\r\n- **小红书粉丝 / 获赞 / 发布笔记总数统计与关窗状态修复（`app/platforms/xhs/creator_api.py`、`app/browser/xhs_fetcher.py`、`app/services/account_profiles.py`、`app/browser/identity.py`、`app/browser/login_platforms.py`、`app/browser/login_rednote.py`、`frontend/app/04-auth-login.js`）**：新增 `XhsCreatorApi.personal_info` 与 `XhsCreatorApi.note_count` 接口并完善 `parse_creator_user` 字段映射，修复小红书账号粉丝数、关注数、获赞与收藏及已发布作品数拉取不全的问题；通过 `login_abort_reason` 区分手动关闭登录窗口（`cancelled`）与真实扫码超时（`expired`），前端扫码与批量补登队列不再误报超时，并细化经代理访问海外平台连接重置时的中文排查引导。\r\n\r\n### 品牌图标、内置公告、客户端健康检查与静态预览兼容\r\n\r\n- **全站 CreatorHub 品牌 favicon 与根路径图标路由（`app/api/pages.py`、`frontend/favicon.svg`、`frontend/favicon.ico`、`frontend/html/01-shell-header.html`、`frontend/build.mjs`、`guide/index.html`、`preview/build_preview.py`）**：补齐 Web 工作台、使用指南与 GitHub Pages 在线预览的 SVG / ICO 双格式 CreatorHub 品牌 favicon 及后端 `/favicon.ico`、`/favicon.svg` 根路径路由。\r\n- **内置系统公告、客户端健康检查与静态在线预览兼容**：同步更新内置系统公告至 `v0.14.1`（`seq=7`）并重新构建前端与桌面端资源；补齐桌面增量更新健康检查对 HTTP 461 验证页解析、人机验证地址持久化与风控直达、同账号风控早停熔断、后台置底防抢焦、小红书创作者统计与 SSO 同步及品牌 favicon 路由的校验，并更新静态在线预览的风控验证地址字段、账号浏览器验证直达与版本号兼容；v0.2.0 及以上 Windows 客户端可在启动中心检查更新，请先完成正在运行的任务，安装后手动启动服务。", "release_date": "2026-12-18T09:01:00Z", "release_url": "https://github.com/3441293738/creatorhub/releases/tag/v0.14.1", "release_prerelease": 0, "release_assets": [{"name": "CreatorHub-Setup-0.14.1-windows-x64.exe", "size": 107082726, "url": "https://github.com/3441293738/creatorhub/releases/download/v0.14.1/CreatorHub-Setup-0.14.1-windows-x64.exe"}, {"name": "CreatorHub-Delta-0.14.0-to-0.14.1-windows-x64.zip", "size": 36904239, "url": "https://github.com/3441293738/creatorhub/releases/download/v0.14.1/CreatorHub-Delta-0.14.0-to-0.14.1-windows-x64.zip"}, {"name": "CreatorHub-Update-0.14.1-windows-x64.json", "size": 644541, "url": "https://github.com/3441293738/creatorhub/releases/download/v0.14.1/CreatorHub-Update-0.14.1-windows-x64.json"}, {"name": "SHA256.txt", "size": 333, "url": "https://github.com/3441293738/creatorhub/releases/download/v0.14.1/SHA256.txt"}], "android_stores": [], "snapshots": [{"stars": 5641, "forks": 1148, "issues": 29, "at": "2026-12-27T22:52:19Z"}, {"stars": 5646, "forks": 1149, "issues": 29, "at": "2026-12-28T02:47:59Z"}, {"stars": 5646, "forks": 1149, "issues": 29, "at": "2026-12-28T02:48:50Z"}, {"stars": 5650, "forks": 1151, "issues": 26, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

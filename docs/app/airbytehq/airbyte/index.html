@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>airbyte · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/59758427?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>airbyte</h1>
-        <div class="muted">airbytehq · airbytehq/airbyte</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/59758427?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>airbyte</h1>
+          <div class="muted">airbytehq · airbytehq/airbyte</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2.0.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="airbytehq/airbyte" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://airbyte.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/airbytehq/airbyte" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="airbytehq/airbyte" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://airbyte.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/airbytehq/airbyte" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Open-source data movement for ELT pipelines and AI agents — from APIs, databases &amp; files to warehouses, lakes, and AI applications. Both self-hosted and Cloud.</p>
     <div class="metrics">
       <div class="metric"><b>★ 22.568</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 5.520</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>24/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>24/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=bigquery">#bigquery</a><a class="tag" href="../../../index.html?q=change-data-capture">#change-data-capture</a><a class="tag" href="../../../index.html?q=data">#data</a><a class="tag" href="../../../index.html?q=data-analysis">#data-analysis</a><a class="tag" href="../../../index.html?q=data-collection">#data-collection</a><a class="tag" href="../../../index.html?q=data-engineering">#data-engineering</a><a class="tag" href="../../../index.html?q=data-integration">#data-integration</a><a class="tag" href="../../../index.html?q=data-pipeline">#data-pipeline</a><a class="tag" href="../../../index.html?q=elt">#elt</a><a class="tag" href="../../../index.html?q=etl">#etl</a><a class="tag" href="../../../index.html?q=java">#java</a><a class="tag" href="../../../index.html?q=mssql">#mssql</a><a class="tag" href="../../../index.html?q=mysql">#mysql</a><a class="tag" href="../../../index.html?q=pipeline">#pipeline</a><a class="tag" href="../../../index.html?q=postgresql">#postgresql</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=redshift">#redshift</a><a class="tag" href="../../../index.html?q=s3">#s3</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=snowflake">#snowflake</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -125,6 +119,20 @@ Here's what's changed.
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Open-source data movement for ELT pipelines and AI agents — from APIs, databases &amp; files to warehouses, lakes, and AI applications. Both self-hosted and Cloud.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=bigquery">#bigquery</a><a class="tag" href="../../../index.html?q=change-data-capture">#change-data-capture</a><a class="tag" href="../../../index.html?q=data">#data</a><a class="tag" href="../../../index.html?q=data-analysis">#data-analysis</a><a class="tag" href="../../../index.html?q=data-collection">#data-collection</a><a class="tag" href="../../../index.html?q=data-engineering">#data-engineering</a><a class="tag" href="../../../index.html?q=data-integration">#data-integration</a><a class="tag" href="../../../index.html?q=data-pipeline">#data-pipeline</a><a class="tag" href="../../../index.html?q=elt">#elt</a><a class="tag" href="../../../index.html?q=etl">#etl</a><a class="tag" href="../../../index.html?q=java">#java</a><a class="tag" href="../../../index.html?q=mssql">#mssql</a><a class="tag" href="../../../index.html?q=mysql">#mysql</a><a class="tag" href="../../../index.html?q=pipeline">#pipeline</a><a class="tag" href="../../../index.html?q=postgresql">#postgresql</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=redshift">#redshift</a><a class="tag" href="../../../index.html?q=s3">#s3</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=snowflake">#snowflake</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 22.568 agora</span></div>
@@ -132,13 +140,22 @@ Here's what's changed.
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="airbytehq/airbyte" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://airbyte.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "airbytehq/airbyte", "name": "airbyte", "owner": "airbytehq", "description": "Open-source data movement for ELT pipelines and AI agents — from APIs, databases & files to warehouses, lakes, and AI applications. Both self-hosted and Cloud.", "html_url": "https://github.com/airbytehq/airbyte", "homepage": "https://airbyte.com", "stars": 22568, "forks": 5520, "language": "Python", "topics": ["bigquery", "change-data-capture", "data", "data-analysis", "data-collection", "data-engineering", "data-integration", "data-pipeline", "elt", "etl", "java", "mssql", "mysql", "pipeline", "postgresql", "python", "redshift", "s3", "self-hosted", "snowflake"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/59758427?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:49Z", "last_synced": "2026-12-27T22:50:53Z", "last_pushed": "2026-12-24T18:24:53Z", "created_at": "2020-07-27T23:55:54Z", "updated_at": "2026-12-27T17:40:18Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T19:53:24Z", "release_tag": "v2.0.0", "release_name": "Airbyte 2.0", "release_body": "We're back, fast, and furious. 🏎️ 🏁 Airbyte version 2.0 was released on October 14, 2025. This version marks a major achievement in Airbyte's platform architecture. We're excited to share new improvements and changes to the Airbyte platform.\r\n\r\n<\!-- vale on -->\r\n\r\n## Faster sync speed\r\n\r\nFaster sync speed is now generally available. When using faster sync speed, Airbyte syncs data 4-6 times faster, on average, while consuming resources more economically. [**Learn more about faster sync speed >**](https://docs.airbyte.com/integrations/speed-improvements)\r\n\r\n## Data activation\r\n\r\nData activation is now generally available. It enables you to move data out of your data warehouse and into the operational tools where work happens, like CRMs, marketing platforms, and support systems. With this capability, you can deliver modeled data directly to points of action and systems people already use, helping your organization respond faster and more effectively.\r\n\r\nInstead of limiting insights to dashboards and reports, data activation powers workflows and decisions in real time and in the places people need data. [**Learn more about data activation >**](https://docs.airbyte.com/platform/next/move-data/elt-data-activation)\r\n\r\n## Airbyte Enterprise Flex\r\n\r\nAirbyte Enterprise Flex is a hybrid solution that consists of a fully managed Cloud control plane that supports separate data planes that run in your own infrastructure. It's ideal for organizations with data sovereignty and compliance requirements who need to carefully manage data movement while also minimizing the time and effort needed to self-manage Airbyte.\r\n\r\nManaging operational and compliance requirements with more infrastructure often means increased maintenance commitments, higher spend, and greater complexity. Airbyte built Enterprise Flex to ensure you don't have to choose between data sovereignty and ease of deployment.\r\n\r\nIf you're an Airbyte Cloud customer, any Cloud organization can upgrade to an Enterprise Flex organization. [Talk to Sales](https://airbyte.com/company/talk-to-sales) to get started. [**Learn more about Enterprise Flex >**](https://docs.airbyte.com/platform/next/enterprise-flex/)\r\n\r\n## Better Connector Builder interface\r\n\r\nAirbyte has aligned the Connector Builder's user interface with the YAML specification it represents. You should find it more intuitive to switch between UI and YAML modes. These changes also ensure that virtually all the capabilities of YAML mode are available in the UI. Future new features can be available in the UI at release time, and you no longer need to write YAML to handle _most_ complex APIs.\r\n\r\n**Your custom connectors still work normally and migrate seamlessly to the new user interface**. You don't need to take any action. If you need help with any of the fields, see [the documentation](https://docs.airbyte.com/platform/next/connector-development/connector-builder-ui/overview).\r\n\r\nHere's what's changed.\r\n\r\n### Global configuration\r\n\r\n- The **API base URL** and **Authentication method** fields have been removed from this form. You now define URLs and authentication on each stream.\r\n\r\n- Use the **Global Configuration** page to control which streams are included in check operations, set concurrency, and adjust request frequency with HTTP budgets.\r\n\r\n### Streams\r\n\r\n- **URL path** is removed. The new **API Endpoint URL** field replaces both the **URL path** and the **API base URL** from the Global Configuration. Each stream can now use a different base URL if needed.\r\n\r\n- The **Authenticator** panel handles authentication for each stream. Each stream can use a different authentication method if needed. [OAuth 2.0](https://docs.airbyte.com/platform/using-airbyte/oauth) flows are now fully supported in the Connector Builder, including in asynchronous streams.\r\n\r\n- The **Parent Streams** and **Parameterized Requests** panels are now merged into the **Partition Router** panel.\r\n\r\n- Added a new **Advanced** panel at the bottom of the page", "release_date": "2025-10-15T21:21:41Z", "release_url": "https://github.com/airbytehq/airbyte/releases/tag/v2.0.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 22562, "forks": 5519, "issues": 2870, "at": "2026-12-24T19:46:37Z"}, {"stars": 22562, "forks": 5519, "issues": 2870, "at": "2026-12-24T19:47:03Z"}, {"stars": 22562, "forks": 5519, "issues": 2870, "at": "2026-12-24T19:47:28Z"}, {"stars": 22564, "forks": 5519, "issues": 2870, "at": "2026-12-25T00:05:29Z"}, {"stars": 22564, "forks": 5519, "issues": 2870, "at": "2026-12-25T00:05:53Z"}, {"stars": 22564, "forks": 5519, "issues": 2870, "at": "2026-12-25T00:06:18Z"}, {"stars": 22565, "forks": 5519, "issues": 2870, "at": "2026-12-25T05:50:47Z"}, {"stars": 22565, "forks": 5519, "issues": 2870, "at": "2026-12-25T05:51:11Z"}, {"stars": 22565, "forks": 5519, "issues": 2870, "at": "2026-12-25T05:51:35Z"}, {"stars": 22565, "forks": 5519, "issues": 2870, "at": "2026-12-25T13:33:23Z"}, {"stars": 22565, "forks": 5519, "issues": 2870, "at": "2026-12-25T13:33:48Z"}, {"stars": 22565, "forks": 5519, "issues": 2870, "at": "2026-12-25T13:34:13Z"}, {"stars": 22566, "forks": 5520, "issues": 2870, "at": "2026-12-25T19:26:51Z"}, {"stars": 22566, "forks": 5520, "issues": 2870, "at": "2026-12-25T19:27:15Z"}, {"stars": 22566, "forks": 5520, "issues": 2870, "at": "2026-12-25T19:27:38Z"}, {"stars": 22566, "forks": 5520, "issues": 2870, "at": "2026-12-25T19:36:22Z"}, {"stars": 22566, "forks": 5520, "issues": 2870, "at": "2026-12-25T19:36:49Z"}, {"stars": 22566, "forks": 5520, "issues": 2870, "at": "2026-12-25T19:37:15Z"}, {"stars": 22566, "forks": 5519, "issues": 2871, "at": "2026-12-25T23:32:59Z"}, {"stars": 22566, "forks": 5519, "issues": 2871, "at": "2026-12-25T23:33:25Z"}, {"stars": 22566, "forks": 5519, "issues": 2871, "at": "2026-12-25T23:33:50Z"}, {"stars": 22566, "forks": 5519, "issues": 2871, "at": "2026-12-26T03:20:08Z"}, {"stars": 22566, "forks": 5519, "issues": 2871, "at": "2026-12-26T03:20:34Z"}, {"stars": 22566, "forks": 5519, "issues": 2871, "at": "2026-12-26T03:20:59Z"}, {"stars": 22565, "forks": 5518, "issues": 2871, "at": "2026-12-26T10:33:50Z"}, {"stars": 22565, "forks": 5518, "issues": 2871, "at": "2026-12-26T10:34:18Z"}, {"stars": 22565, "forks": 5518, "issues": 2871, "at": "2026-12-26T10:34:45Z"}, {"stars": 22566, "forks": 5518, "issues": 2871, "at": "2026-12-26T16:38:02Z"}, {"stars": 22566, "forks": 5518, "issues": 2871, "at": "2026-12-26T16:38:29Z"}, {"stars": 22566, "forks": 5518, "issues": 2871, "at": "2026-12-26T16:38:56Z"}, {"stars": 22566, "forks": 5517, "issues": 2871, "at": "2026-12-26T20:47:17Z"}, {"stars": 22566, "forks": 5517, "issues": 2871, "at": "2026-12-26T20:47:45Z"}, {"stars": 22566, "forks": 5517, "issues": 2871, "at": "2026-12-26T20:48:10Z"}, {"stars": 22566, "forks": 5517, "issues": 2871, "at": "2026-12-27T00:36:18Z"}, {"stars": 22566, "forks": 5517, "issues": 2871, "at": "2026-12-27T00:36:46Z"}, {"stars": 22566, "forks": 5517, "issues": 2871, "at": "2026-12-27T00:37:12Z"}, {"stars": 22566, "forks": 5519, "issues": 2874, "at": "2026-12-27T06:32:33Z"}, {"stars": 22566, "forks": 5519, "issues": 2874, "at": "2026-12-27T06:32:59Z"}, {"stars": 22566, "forks": 5519, "issues": 2874, "at": "2026-12-27T06:33:26Z"}, {"stars": 22566, "forks": 5518, "issues": 2874, "at": "2026-12-27T13:22:27Z"}, {"stars": 22566, "forks": 5518, "issues": 2874, "at": "2026-12-27T13:22:54Z"}, {"stars": 22566, "forks": 5518, "issues": 2874, "at": "2026-12-27T13:23:20Z"}, {"stars": 22566, "forks": 5518, "issues": 2874, "at": "2026-12-27T13:55:05Z"}, {"stars": 22566, "forks": 5518, "issues": 2874, "at": "2026-12-27T13:55:31Z"}, {"stars": 22566, "forks": 5518, "issues": 2874, "at": "2026-12-27T13:55:57Z"}, {"stars": 22568, "forks": 5519, "issues": 2874, "at": "2026-12-27T18:49:56Z"}, {"stars": 22568, "forks": 5519, "issues": 2874, "at": "2026-12-27T18:50:22Z"}, {"stars": 22568, "forks": 5519, "issues": 2874, "at": "2026-12-27T18:50:50Z"}, {"stars": 22568, "forks": 5519, "issues": 2875, "at": "2026-12-27T19:52:50Z"}, {"stars": 22568, "forks": 5519, "issues": 2875, "at": "2026-12-27T19:53:58Z"}, {"stars": 22568, "forks": 5519, "issues": 2875, "at": "2026-12-27T19:54:56Z"}, {"stars": 22568, "forks": 5520, "issues": 2875, "at": "2026-12-27T21:49:23Z"}, {"stars": 22568, "forks": 5520, "issues": 2875, "at": "2026-12-27T21:50:16Z"}, {"stars": 22568, "forks": 5520, "issues": 2875, "at": "2026-12-27T21:51:07Z"}, {"stars": 22568, "forks": 5520, "issues": 2875, "at": "2026-12-27T22:07:40Z"}, {"stars": 22568, "forks": 5520, "issues": 2875, "at": "2026-12-27T22:08:30Z"}, {"stars": 22568, "forks": 5520, "issues": 2875, "at": "2026-12-27T22:09:17Z"}, {"stars": 22568, "forks": 5520, "issues": 2875, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

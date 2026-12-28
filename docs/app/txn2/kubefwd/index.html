@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>kubefwd · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/38636502?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>kubefwd</h1>
-        <div class="muted">txn2 · txn2/kubefwd</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/38636502?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>kubefwd</h1>
+          <div class="muted">txn2 · txn2/kubefwd</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.25.18 · 19,9 MB)">⬇ APK</span><span class="release-tag">v1.25.18</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_arm64.apk" download rel="noopener" title="Baixar o APK de kubefwd (v1.25.18 · 19,9 MB)">⬇ Baixar APK (v1.25.18 · 19,9 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="txn2/kubefwd" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="http://kubefwd.com/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/txn2/kubefwd" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_arm64.apk" download rel="noopener" title="Baixar o APK de kubefwd (v1.25.18 · 19,9 MB)">⬇ Baixar APK (v1.25.18 · 19,9 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="txn2/kubefwd" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="http://kubefwd.com/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/txn2/kubefwd" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Bulk port forwarding Kubernetes services for local development.</p>
     <div class="metrics">
       <div class="metric"><b>★ 4.193</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 239</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>22/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>22/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=api-rest">#api-rest</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=devops">#devops</a><a class="tag" href="../../../index.html?q=devops-tools">#devops-tools</a><a class="tag" href="../../../index.html?q=devtools">#devtools</a><a class="tag" href="../../../index.html?q=k8s">#k8s</a><a class="tag" href="../../../index.html?q=kubefwd">#kubefwd</a><a class="tag" href="../../../index.html?q=kubernetes">#kubernetes</a><a class="tag" href="../../../index.html?q=kubernetes-clusters">#kubernetes-clusters</a><a class="tag" href="../../../index.html?q=kubernetes-namespace">#kubernetes-namespace</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=networking">#networking</a><a class="tag" href="../../../index.html?q=port-forward">#port-forward</a><a class="tag" href="../../../index.html?q=port-forwarding">#port-forwarding</a><a class="tag" href="../../../index.html?q=proxy">#proxy</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -150,6 +144,20 @@ Full changelog: https://github.com/txn2/kubefwd/compare/v1.25.17...v1.25.18</div
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_arm64.apk" download rel="noopener">⬇ kubefwd_arm64.apk</a><span class="muted">19,9 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_386.apk" download rel="noopener">⬇ kubefwd_386.apk</a><span class="muted">20,8 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_armv6.apk" download rel="noopener">⬇ kubefwd_armv6.apk</a><span class="muted">21,0 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_amd64.apk" download rel="noopener">⬇ kubefwd_amd64.apk</a><span class="muted">22,4 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_386.deb" download rel="noopener">⬇ kubefwd_386.deb</a><span class="muted">20,0 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_amd64.deb" download rel="noopener">⬇ kubefwd_amd64.deb</a><span class="muted">21,4 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_arm64.deb" download rel="noopener">⬇ kubefwd_arm64.deb</a><span class="muted">19,2 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_armv6.deb" download rel="noopener">⬇ kubefwd_armv6.deb</a><span class="muted">20,2 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd-1.25.18-darwin-amd64.mcpb" download rel="noopener">⬇ kubefwd-1.25.18-darwin-amd64.mcpb</a><span class="muted">21,4 MB</span></li><li class="asset-item"><a href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd-1.25.18-darwin-amd64.mcpb.sigstore.json" download rel="noopener">⬇ kubefwd-1.25.18-darwin-amd64.mcpb.sigstore.json</a><span class="muted">10 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Bulk port forwarding Kubernetes services for local development.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=api-rest">#api-rest</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=devops">#devops</a><a class="tag" href="../../../index.html?q=devops-tools">#devops-tools</a><a class="tag" href="../../../index.html?q=devtools">#devtools</a><a class="tag" href="../../../index.html?q=k8s">#k8s</a><a class="tag" href="../../../index.html?q=kubefwd">#kubefwd</a><a class="tag" href="../../../index.html?q=kubernetes">#kubernetes</a><a class="tag" href="../../../index.html?q=kubernetes-clusters">#kubernetes-clusters</a><a class="tag" href="../../../index.html?q=kubernetes-namespace">#kubernetes-namespace</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=networking">#networking</a><a class="tag" href="../../../index.html?q=port-forward">#port-forward</a><a class="tag" href="../../../index.html?q=port-forwarding">#port-forwarding</a><a class="tag" href="../../../index.html?q=proxy">#proxy</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 4.193 agora</span></div>
@@ -157,13 +165,22 @@ Full changelog: https://github.com/txn2/kubefwd/compare/v1.25.17...v1.25.18</div
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="txn2/kubefwd" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_arm64.apk" download rel="noopener" title="Baixar o APK de kubefwd (v1.25.18 · 19,9 MB)">⬇ Baixar APK (v1.25.18 · 19,9 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "txn2/kubefwd", "name": "kubefwd", "owner": "txn2", "description": "Bulk port forwarding Kubernetes services for local development.", "html_url": "https://github.com/txn2/kubefwd", "homepage": "http://kubefwd.com/", "stars": 4193, "forks": 239, "language": "Go", "topics": ["api-rest", "developer-tools", "devops", "devops-tools", "devtools", "k8s", "kubefwd", "kubernetes", "kubernetes-clusters", "kubernetes-namespace", "mcp-server", "networking", "port-forward", "port-forwarding", "proxy"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/38636502?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:28Z", "last_synced": "2026-12-28T02:49:10Z", "last_pushed": "2026-12-22T22:35:39Z", "created_at": "2018-08-05T22:05:58Z", "updated_at": "2026-12-24T23:19:43Z", "apk_url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_arm64.apk", "apk_name": "kubefwd_arm64.apk", "apk_size": 20861369, "apk_version": "v1.25.18", "apk_checked_at": "2026-12-28T07:56:20Z", "release_tag": "v1.25.18", "release_name": "kubefwd-v1.25.18", "release_body": "# kubefwd v1.25.18\n\n**Security release. Everyone on v1.25.17 or earlier should upgrade.**\n\nv1.25.17 shipped with known vulnerabilities in `golang.org/x/net`, `golang.org/x/crypto` and `golang.org/x/text`. This release updates those modules and has no other changes. It includes all of v1.25.17's bug fixes. See the [v1.25.17 notes](https://github.com/txn2/kubefwd/releases/tag/v1.25.17) for those.\n\n## Advisories fixed (#623)\n\n| Advisory | Module | Reachable from kubefwd | Summary |\n|---|---|---|---|\n| [GO-2026-6617](https://pkg.go.dev/vuln/GO-2026-6617) | x/net | yes | HTTP/2 server crash from an HPACK encoder race |\n| [GO-2026-6612](https://pkg.go.dev/vuln/GO-2026-6612) | x/net | yes | Double flow-control refund on HTTP/2 server streams |\n| [GO-2026-6611](https://pkg.go.dev/vuln/GO-2026-6611) | x/net | yes | Excessive CPU from repeated initial window changes |\n| [GO-2026-6610](https://pkg.go.dev/vuln/GO-2026-6610) | x/net | yes | HTTP/2 transport accepts malformed framing headers |\n| [GO-2026-6603](https://pkg.go.dev/vuln/GO-2026-6603) | x/net | yes | HTTP/2 server memory exhaustion from Trailer headers |\n| [GO-2026-6355](https://pkg.go.dev/vuln/GO-2026-6355), [GO-2026-6354](https://pkg.go.dev/vuln/GO-2026-6354) | x/crypto | no (ssh) | DoS on deadlocked SSH channels |\n| [GO-2026-6303](https://pkg.go.dev/vuln/GO-2026-6303) | x/crypto | no (ssh) | SSH source-address option not enforced |\n| [GO-2026-6629](https://pkg.go.dev/vuln/GO-2026-6629) | x/text | no (precis) | Panic parsing crafted input |\n\n\"Reachable\" is govulncheck's call-graph result for kubefwd's source.\n\n| Module | v1.25.17 | v1.25.18 |\n|---|---|---|\n| `golang.org/x/net` | 0.57.0 | **0.60.0** |\n| `golang.org/x/crypto` | 0.54.0 | **0.57.0** |\n| `golang.org/x/text` | 0.40.0 | **0.42.0** |\n| `golang.org/x/sync` | 0.22.0 | 0.23.0 |\n| `golang.org/x/term` | 0.45.0 | 0.46.0 |\n\nThe integration-test module also moves to `x/crypto` 0.57.0 and `x/sys` 0.48.0. That module isn't part of the binary.\n\n## Verification\n\nBuilt with Go 1.26.9. `govulncheck` reports **no vulnerabilities** in:\n- kubefwd's source, the root module (`./...`)\n- the integration-test module (`-tags=integration ./...`)\n- an unstripped binary built from the release commit (`-mode binary`)\n\nScanning the released binaries (`-mode binary` on `kubefwd_Darwin_arm64` and `kubefwd_Linux_x86_64`) reports one advisory, [GO-2026-5932](https://pkg.go.dev/vuln/GO-2026-5932): the `golang.org/x/crypto/openpgp` package is deprecated, and no fixed version exists. This is a false positive:\n- **kubefwd doesn't include the package.** `go list -deps` on the release build configuration shows no `openpgp` package.\n- **The scanner can't check symbols in release binaries.** They're stripped (`-ldflags \"-s -w\"`), so govulncheck falls back to matching the whole `x/crypto` module.\n- **Stripping is the only difference.** The same code built unstripped scans clean.\n\nCheck the build provenance of any asset:\n\n```bash\ngh attestation verify kubefwd_Darwin_arm64.tar.gz --repo txn2/kubefwd\n```\n\nChecksums are in `kubefwd_checksums.txt`, which also has a sigstore bundle.\n\n## Install / upgrade\n\n```bash\n# Homebrew (macOS / Linux)\nbrew upgrade kubefwd        # or: brew install txn2/tap/kubefwd\n\n# Docker\ndocker pull txn2/kubefwd:v1.25.18              # also :v1.25.18_alpine-3, :v1.25.18_ubuntu-24.04\n\n# Or download a binary or package (deb, rpm, apk) for your platform from the assets below.\n```\n\nRun it (requires root for /etc/hosts and loopback aliases):\n\n```bash\nsudo -E kubefwd svc -n <namespace> --tui\n```\n\nFull changelog: https://github.com/txn2/kubefwd/compare/v1.25.17...v1.25.18", "release_date": "2026-10-16T23:34:15Z", "release_url": "https://github.com/txn2/kubefwd/releases/tag/v1.25.18", "release_prerelease": 0, "release_assets": [{"name": "kubefwd_arm64.apk", "size": 20861369, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_arm64.apk"}, {"name": "kubefwd_386.apk", "size": 21859071, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_386.apk"}, {"name": "kubefwd_armv6.apk", "size": 22002738, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_armv6.apk"}, {"name": "kubefwd_amd64.apk", "size": 23471796, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_amd64.apk"}, {"name": "kubefwd_386.deb", "size": 20939402, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_386.deb"}, {"name": "kubefwd_amd64.deb", "size": 22467122, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_amd64.deb"}, {"name": "kubefwd_arm64.deb", "size": 20103500, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_arm64.deb"}, {"name": "kubefwd_armv6.deb", "size": 21189604, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd_armv6.deb"}, {"name": "kubefwd-1.25.18-darwin-amd64.mcpb", "size": 22439595, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd-1.25.18-darwin-amd64.mcpb"}, {"name": "kubefwd-1.25.18-darwin-amd64.mcpb.sigstore.json", "size": 10131, "url": "https://github.com/txn2/kubefwd/releases/download/v1.25.18/kubefwd-1.25.18-darwin-amd64.mcpb.sigstore.json"}], "android_stores": [], "snapshots": [{"stars": 4193, "forks": 239, "issues": 12, "at": "2026-12-27T22:52:19Z"}, {"stars": 4193, "forks": 239, "issues": 12, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

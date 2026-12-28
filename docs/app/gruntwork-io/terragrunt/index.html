@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>terragrunt · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/17118990?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>terragrunt</h1>
-        <div class="muted">gruntwork-io · gruntwork-io/terragrunt</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/17118990?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>terragrunt</h1>
+          <div class="muted">gruntwork-io · gruntwork-io/terragrunt</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.2.4</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="gruntwork-io/terragrunt" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://terragrunt.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/gruntwork-io/terragrunt" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="gruntwork-io/terragrunt" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://terragrunt.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/gruntwork-io/terragrunt" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Terragrunt is a flexible orchestration tool that allows Infrastructure as Code written in OpenTofu/Terraform to scale.</p>
     <div class="metrics">
       <div class="metric"><b>★ 9.969</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.267</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>25/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>25/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=aws">#aws</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=devops">#devops</a><a class="tag" href="../../../index.html?q=opentofu">#opentofu</a><a class="tag" href="../../../index.html?q=terraform">#terraform</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -168,6 +162,20 @@ The functions keep their behavior. See the [`commands` variable reference](https
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Terragrunt is a flexible orchestration tool that allows Infrastructure as Code written in OpenTofu/Terraform to scale.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=aws">#aws</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=devops">#devops</a><a class="tag" href="../../../index.html?q=opentofu">#opentofu</a><a class="tag" href="../../../index.html?q=terraform">#terraform</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 9.969 agora</span></div>
@@ -175,13 +183,22 @@ The functions keep their behavior. See the [`commands` variable reference](https
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="gruntwork-io/terragrunt" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://terragrunt.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "gruntwork-io/terragrunt", "name": "terragrunt", "owner": "gruntwork-io", "description": "Terragrunt is a flexible orchestration tool that allows Infrastructure as Code written in OpenTofu/Terraform to scale.", "html_url": "https://github.com/gruntwork-io/terragrunt", "homepage": "https://terragrunt.com", "stars": 9969, "forks": 1267, "language": "Go", "topics": ["aws", "cli", "developer-tools", "devops", "opentofu", "terraform"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/17118990?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:52Z", "last_synced": "2026-12-27T22:50:55Z", "last_pushed": "2026-12-25T14:53:36Z", "created_at": "2016-05-23T22:17:48Z", "updated_at": "2026-12-27T10:19:06Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T19:55:32Z", "release_tag": "v1.2.4", "release_name": "v1.2.4", "release_body": "## 💡 Tips Added\r\n\r\n## `read-not-tracked` — Points at every file read that reading filters miss\r\n\r\nTerragrunt does not track a file read in a part of a config it evaluates only when it runs the unit: `inputs`, `generate`, `remote_state`, the hooks and `extra_arguments` of `terraform`, and the `inputs` of a `variables` block. A unit with this configuration is not selected by `--filter 'reading=shared/provider.tf'` or by a Git filter when `shared/provider.tf` changes:\r\n\r\n```hcl\r\n# terragrunt.hcl\r\n\r\ngenerate \"provider\" {\r\n  path      = \"provider.tf\"\r\n  if_exists = \"overwrite\"\r\n  contents  = file(\"../shared/provider.tf\")\r\n}\r\n```\r\n\r\nThe `inputs-read-not-tracked` tip pointed only at reads in `inputs`. The new `read-not-tracked` tip replaces it and points at a call to any file-reading function in any of these parts, including `mark_as_read` and `mark_glob_as_read`:\r\n\r\n```text\r\nTIP (read-not-tracked): Terragrunt does not track files read in the parts of a config it evaluates only when it runs the unit, such as `inputs`, `generate`, and hooks, so reading and Git filters miss the units and stacks that read them.\r\n\r\nUntracked file read in `generate`\r\n --> app/terragrunt.hcl:4:15\r\n  |\r\n4 |   contents  = file(\"../shared/provider.tf\")\r\n  |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  |\r\n  = Call `file` in `locals` and reference the local here.\r\n\r\nSee https://docs.terragrunt.com/features/filter/attributes#reading-based-expressions\r\n```\r\n\r\nCommands that track reads, such as `run --all` with a reading or Git filter and `find --reading`, print the tip.\r\n\r\nSee [Reading-Based Expressions](https://docs.terragrunt.com/features/filter/attributes#reading-based-expressions). Suppress the tip with `--no-tip read-not-tracked` or `--no-tips`. `--no-tip inputs-read-not-tracked` still works and suppresses the new tip.\r\n\r\n## `variables-block` — Points at inputs too large to pass to OpenTofu/Terraform\r\n\r\nA unit with very large `inputs` can stop OpenTofu/Terraform from starting, with an `argument list too long` error.\r\n\r\nWith the [`variables-block`](https://docs.terragrunt.com/reference/experiments/active#variables-block) experiment enabled, Terragrunt now prints the `variables-block` tip before the run when a unit's inputs are large enough to risk this error. It points at each input over the limit and shows the [`variables`](https://docs.terragrunt.com/reference/hcl/blocks/variables) block to move it to:\r\n\r\n```text\r\nTIP (variables-block): Terragrunt passes inputs to OpenTofu/Terraform as `TF_VAR_` environment variables, and inputs this large can make OpenTofu/Terraform fail with `argument list too long`.\r\n\r\nInput over the 32 KiB soft limit\r\n --> ./terragrunt.hcl:6:3\r\n  |\r\n6 |   policy = local.policy\r\n  |   ^^^^^^ `TF_VAR_policy` would be 41 KiB.\r\n  |\r\n  = Move it to a `variables` block, which writes it to a variables file:\r\n\r\n    variables {\r\n      kind     = \"tfvar\"\r\n      nullable = true\r\n\r\n      inputs = {\r\n        policy = local.policy\r\n      }\r\n    }\r\n\r\nSee https://docs.terragrunt.com/reference/hcl/blocks/variables\r\n```\r\n\r\nSuppress the tip with `--no-tip variables-block` or `--no-tips`.\r\n\r\n## 🧪 Experiments Added\r\n\r\n## `commands-variable` — Read the lists of commands by name with the `commands` variable\r\n\r\nFour functions, e.g. `get_terraform_commands_that_need_vars()`, each return the list of OpenTofu/Terraform commands that accept one set of flags. Enable the [`commands-variable`](https://docs.terragrunt.com/reference/experiments/active#commands-variable) experiment to read the lists by name: `commands.accept_vars`, `commands.accept_locking`, `commands.accept_input`, and `commands.accept_parallelism`.\r\n\r\n```hcl\r\n# root.hcl\r\nterraform {\r\n  extra_arguments \"retry_lock\" {\r\n    commands  = commands.accept_locking\r\n    arguments = [\"-lock-timeout=20m\"]\r\n  }\r\n}\r\n```\r\n\r\n```bash\r\nterragrunt run --all --experiment commands-variable -- plan\r\n```\r\n\r\nThe functions keep their behavior. See the [`commands` variable reference](https://docs.terragrunt.com/reference/hc", "release_date": "2026-12-03T13:52:58Z", "release_url": "https://github.com/gruntwork-io/terragrunt/releases/tag/v1.2.4", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-24T19:46:37Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-24T19:47:03Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-24T19:47:28Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T00:05:29Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T00:05:53Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T00:06:18Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T05:50:47Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T05:51:11Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T05:51:35Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T13:33:23Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T13:33:48Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T13:34:13Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T19:26:51Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T19:27:15Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T19:27:38Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T19:36:22Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T19:36:49Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T19:37:15Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T23:32:59Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T23:33:25Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-25T23:33:50Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-26T03:20:08Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-26T03:20:34Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-26T03:20:59Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-26T10:33:50Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-26T10:34:18Z"}, {"stars": 9968, "forks": 1264, "issues": 202, "at": "2026-12-26T10:34:45Z"}, {"stars": 9968, "forks": 1264, "issues": 201, "at": "2026-12-26T16:38:02Z"}, {"stars": 9968, "forks": 1264, "issues": 201, "at": "2026-12-26T16:38:29Z"}, {"stars": 9968, "forks": 1264, "issues": 201, "at": "2026-12-26T16:38:56Z"}, {"stars": 9968, "forks": 1264, "issues": 201, "at": "2026-12-26T20:47:17Z"}, {"stars": 9968, "forks": 1264, "issues": 201, "at": "2026-12-26T20:47:45Z"}, {"stars": 9968, "forks": 1264, "issues": 201, "at": "2026-12-26T20:48:10Z"}, {"stars": 9968, "forks": 1264, "issues": 201, "at": "2026-12-27T00:36:18Z"}, {"stars": 9968, "forks": 1264, "issues": 201, "at": "2026-12-27T00:36:46Z"}, {"stars": 9968, "forks": 1264, "issues": 201, "at": "2026-12-27T00:37:12Z"}, {"stars": 9968, "forks": 1264, "issues": 201, "at": "2026-12-27T06:32:33Z"}, {"stars": 9968, "forks": 1264, "issues": 201, "at": "2026-12-27T06:32:59Z"}, {"stars": 9968, "forks": 1264, "issues": 201, "at": "2026-12-27T06:33:26Z"}, {"stars": 9969, "forks": 1265, "issues": 207, "at": "2026-12-27T13:22:27Z"}, {"stars": 9969, "forks": 1265, "issues": 207, "at": "2026-12-27T13:22:54Z"}, {"stars": 9969, "forks": 1265, "issues": 207, "at": "2026-12-27T13:23:20Z"}, {"stars": 9969, "forks": 1265, "issues": 207, "at": "2026-12-27T13:55:05Z"}, {"stars": 9969, "forks": 1265, "issues": 207, "at": "2026-12-27T13:55:31Z"}, {"stars": 9969, "forks": 1265, "issues": 207, "at": "2026-12-27T13:55:57Z"}, {"stars": 9969, "forks": 1267, "issues": 210, "at": "2026-12-27T18:49:56Z"}, {"stars": 9969, "forks": 1267, "issues": 210, "at": "2026-12-27T18:50:22Z"}, {"stars": 9969, "forks": 1267, "issues": 210, "at": "2026-12-27T18:50:50Z"}, {"stars": 9969, "forks": 1267, "issues": 212, "at": "2026-12-27T19:52:50Z"}, {"stars": 9969, "forks": 1268, "issues": 213, "at": "2026-12-27T19:53:58Z"}, {"stars": 9969, "forks": 1268, "issues": 213, "at": "2026-12-27T19:54:56Z"}, {"stars": 9969, "forks": 1268, "issues": 215, "at": "2026-12-27T21:49:23Z"}, {"stars": 9969, "forks": 1268, "issues": 215, "at": "2026-12-27T21:50:16Z"}, {"stars": 9969, "forks": 1268, "issues": 215, "at": "2026-12-27T21:51:07Z"}, {"stars": 9969, "forks": 1268, "issues": 215, "at": "2026-12-27T22:07:40Z"}, {"stars": 9969, "forks": 1267, "issues": 215, "at": "2026-12-27T22:08:30Z"}, {"stars": 9969, "forks": 1267, "issues": 215, "at": "2026-12-27T22:09:17Z"}, {"stars": 9969, "forks": 1267, "issues": 215, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

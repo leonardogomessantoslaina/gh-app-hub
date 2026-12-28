@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>obsidian-prism · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/42763205?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>obsidian-prism</h1>
-        <div class="muted">RMvdesi · RMvdesi/obsidian-prism</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/42763205?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>obsidian-prism</h1>
+          <div class="muted">RMvdesi · RMvdesi/obsidian-prism</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v1.1.6</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="RMvdesi/obsidian-prism" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://github.com/RMvdesi/obsidian-prism#readme" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/RMvdesi/obsidian-prism" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="RMvdesi/obsidian-prism" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://github.com/RMvdesi/obsidian-prism#readme" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/RMvdesi/obsidian-prism" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Modular optical UI, Borealis theme DLC gallery, 31 on-demand channels, 11 locales, 512K vial &amp; Codex workflow suite for Antigravity (GPL-3.0)</p>
     <div class="metrics">
       <div class="metric"><b>★ 6.347</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 300</b><span>forks</span></div>
-      <div class="metric"><b>JavaScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>JavaScript</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=antigravity">#antigravity</a><a class="tag" href="../../../index.html?q=desktop-customization">#desktop-customization</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=gplv3">#gplv3</a><a class="tag" href="../../../index.html?q=optical-ui">#optical-ui</a><a class="tag" href="../../../index.html?q=spring-animation">#spring-animation</a><a class="tag" href="../../../index.html?q=theme">#theme</a><a class="tag" href="../../../index.html?q=ui-theme">#ui-theme</a><a class="tag" href="../../../index.html?q=webgl2">#webgl2</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -125,6 +119,20 @@ npm install</code></pre></div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/RMvdesi/obsidian-prism/releases/download/v1.1.6/obsidian-prism-installer.exe" download rel="noopener">⬇ obsidian-prism-installer.exe</a><span class="muted">6,9 MB</span></li><li class="asset-item"><a href="https://github.com/RMvdesi/obsidian-prism/releases/download/v1.1.6/Obsidian-Prism-macOS-universal.dmg" download rel="noopener">⬇ Obsidian-Prism-macOS-universal.dmg</a><span class="muted">10,9 MB</span></li><li class="asset-item"><a href="https://github.com/RMvdesi/obsidian-prism/releases/download/v1.1.6/obsidian-prism-wgc-bridge.exe" download rel="noopener">⬇ obsidian-prism-wgc-bridge.exe</a><span class="muted">24,6 MB</span></li><li class="asset-item"><a href="https://github.com/RMvdesi/obsidian-prism/releases/download/v1.1.6/obsidian-prism-linux-portable.tar.gz" download rel="noopener">⬇ obsidian-prism-linux-portable.tar.gz</a><span class="muted">4,7 MB</span></li><li class="asset-item"><a href="https://github.com/RMvdesi/obsidian-prism/releases/download/v1.1.6/rmvdesi.obsidian-prism-v1.1.6.zip" download rel="noopener">⬇ rmvdesi.obsidian-prism-v1.1.6.zip</a><span class="muted">4,9 MB</span></li><li class="asset-item"><a href="https://github.com/RMvdesi/obsidian-prism/releases/download/v1.1.6/SHA256SUMS.txt" download rel="noopener">⬇ SHA256SUMS.txt</a><span class="muted">595 B</span></li><li class="asset-item"><a href="https://github.com/RMvdesi/obsidian-prism/releases/download/v1.1.6/wallpaper-scene-engine-v1.1.0.zip" download rel="noopener">⬇ wallpaper-scene-engine-v1.1.0.zip</a><span class="muted">6,5 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Modular optical UI, Borealis theme DLC gallery, 31 on-demand channels, 11 locales, 512K vial &amp; Codex workflow suite for Antigravity (GPL-3.0)</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=antigravity">#antigravity</a><a class="tag" href="../../../index.html?q=desktop-customization">#desktop-customization</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=gplv3">#gplv3</a><a class="tag" href="../../../index.html?q=optical-ui">#optical-ui</a><a class="tag" href="../../../index.html?q=spring-animation">#spring-animation</a><a class="tag" href="../../../index.html?q=theme">#theme</a><a class="tag" href="../../../index.html?q=ui-theme">#ui-theme</a><a class="tag" href="../../../index.html?q=webgl2">#webgl2</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 6.347 agora</span></div>
@@ -132,13 +140,22 @@ npm install</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="RMvdesi/obsidian-prism" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://github.com/RMvdesi/obsidian-prism#readme" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "RMvdesi/obsidian-prism", "name": "obsidian-prism", "owner": "RMvdesi", "description": "Modular optical UI, Borealis theme DLC gallery, 31 on-demand channels, 11 locales, 512K vial & Codex workflow suite for Antigravity (GPL-3.0)", "html_url": "https://github.com/RMvdesi/obsidian-prism", "homepage": "https://github.com/RMvdesi/obsidian-prism#readme", "stars": 6347, "forks": 300, "language": "JavaScript", "topics": ["antigravity", "desktop-customization", "developer-tools", "gplv3", "optical-ui", "spring-animation", "theme", "ui-theme", "webgl2"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/42763205?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:28Z", "last_synced": "2026-12-28T02:49:10Z", "last_pushed": "2026-12-27T23:33:25Z", "created_at": "2026-11-17T02:50:21Z", "updated_at": "2026-12-28T01:47:53Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:54:39Z", "release_tag": "v1.1.6", "release_name": "Obsidian Prism v1.1.6", "release_body": "## Obsidian Prism v1.1.6\n\n> **In fact, this release is actually `v1.1.3`.**\n> Special thanks to Antigravity for its outstanding contribution to this project's version number growth. During an unsolicited and entirely unnecessary release-draft cleanup operation, it successfully deleted multiple historical stable releases.\n>\n> **事实上这个其实是 `v1.1.3`。**\n> 特别鸣谢 Antigravity 对本项目版本号增长所作出的卓越贡献。在一次未经请求且毫无必要的 Release 草稿清理行动中，它成功删除了多个历史正式版本。\n\n> **Obsidian Prism `v1.1.6` (Stable)** is built on our field-proven, rock-solid stable core for `Antigravity v2.33.0–v2.43.1` (**31** on-demand channels, **11** canonical locales), paired with updated Ed25519 / SHA-256 trust roots for the latest signed official DLC packs (`periodic-keyboard-3d` and `theme-borealis`).\n>\n> **Obsidian Prism `v1.1.6` 正式版**基于经过大规模线上验证的稳定内核构建，全面适配 `Antigravity v2.33.0–v2.43.1`（**31** 条按需隔离通道、**11** 个官方语种），并同步更新了官方签名 DLC 扩展包（`periodic-keyboard-3d` 与 `theme-borealis`）的最新 Ed25519 / SHA-256 信任根，优先保障主力日常 100% 稳定可靠。\n>\n> *3D Periodic Table Console attribution: optional `periodic-keyboard-3d` DLC assets build upon [RMvdesi/prism-periodic-console](https://github.com/RMvdesi/prism-periodic-console) under GPL-3.0.*\n\n### Upgrade & Installation Notes / 升级与安装温馨提示\n\n- **Lossless Upgrade**: Upgrading from any earlier release preserves `config.json`, `custom.css`, `wallpapers/`, `project-partitions.json`, `composer-drafts`, mascot bond/codex progress, DLC packs, `themePrefs`, `effortMemoryMap`, and telemetry ledgers losslessly. Windows `obsidian-prism-watcher.exe` is rebuilt at PE `1.1.6.0` (`asInvoker`).\n  - **无损覆盖升级**：从任意旧版覆盖升级时，全部配置、样式、壁纸、分区、草稿、桌宠进度、DLC 扩展包、`themePrefs`、`effortMemoryMap` 与遥测账本 100% 无损保留；Windows `obsidian-prism-watcher.exe` 已重编为 PE `1.1.6.0`（`asInvoker`）。\n- **Zero-`.exe` CLI Alternative**: For strict endpoint antivirus environments, deploy directly from source with zero binaries via `npm run install:plugin` (Node.js >= 22 required).\n  - **免 `.exe` CLI 安装方式**：严格杀软环境下可直接跳过 `.exe`，执行 `npm run install:plugin` 纯净源码部署（零二进制、需 Node.js >= 22）。\n- **Official Theme & DLC Integrity**: Official signed DLCs (`theme-borealis`, `periodic-keyboard-3d`, `wallpaper-scene-engine`) remain Ed25519 / SHA-256 verified; unsigned external themes remain strictly CSS-only.\n  - **官方扩展包校验**：官方签名扩展包继续执行 Ed25519 / SHA-256 验签；未签名第三方主题严格限定为纯 CSS。\n\n---\n\n### English Summary\n\n#### Rock-Solid `Antigravity v2.33.0–v2.43.1` Support & Updated DLC Trust Roots\n- **Updated Signed DLC Trust Roots**: Added the latest `periodic-keyboard-3d` SHA-256 trust roots so official Theme Gallery & DLC downloads verify seamlessly out of the box alongside `theme-borealis` and `wallpaper-scene-engine`.\n- **Zero-Conflict Native Multi-Language Coexistence**: `host-i18n` automatically yields when official Antigravity native non-English UI is active and follows live locale switches seamlessly across `31` on-demand channels and `11` canonical locales.\n- **Cloud / Remote Workspaces & Telemetry Reliability**: Dual-state cloud/remote/SSH workspace indicators, `findScrollFloorBox` stall self-healing, passive in-memory cloud telemetry fallback, `23` live `Antigravity 2.43.1` model placeholder mappings, and resilient heavy-session quota/context tracking.\n- **External Theme Bridge & Workspace Ergonomics**: Live `dlc.manifest.json` hot-reload without restart, `themePrefs` / `effortMemoryMap` / `composerPrismRim` cross-restart persistence, `Ch31 convReorder` sidebar conversation reordering, `holiday-hat` / banked-reset compatibility, and hardened Windows NTFS junction + process lifecycle safety.\n\n---\n\n### 中文更新摘要\n\n#### 稳健适配 `Antigravity v2.33.0–v2.43.1` 与最新 DLC 信任根同步\n- **最新官方签名 DLC 信任根对齐**：同步追加最新签名版 `periodic-keyboard-3d` 扩展包 SHA-256 信任根，确保与主题画廊 `theme-borealis` 及 `wallpaper-scene-engine` 全部开箱验签通过不断链。\n- **官方原生多语言零冲突共存**：`host-i18n` 在宿主开启官方原生多语言时自动礼让退位并实时跟随语言切换，覆盖 **31** 条按需隔离通道（关闭态 `0 B`）与 **11** 个官方语种。\n- **云端/远程工作区与遥测稳态增强**：支持云端/远程/SSH 双态图标、流式卡转自愈、云端会话纯内存被动遥测兜底、`Antigravity 2.43.1` 23 条模型占位符映射及重型会话熔断保护。\n- **外置主题桥与工作台体验打磨**：支持外置主题 `dlc.manifest.js", "release_date": "2026-12-27T23:26:10Z", "release_url": "https://github.com/RMvdesi/obsidian-prism/releases/tag/v1.1.6", "release_prerelease": 0, "release_assets": [{"name": "obsidian-prism-installer.exe", "size": 7185408, "url": "https://github.com/RMvdesi/obsidian-prism/releases/download/v1.1.6/obsidian-prism-installer.exe"}, {"name": "Obsidian-Prism-macOS-universal.dmg", "size": 11475195, "url": "https://github.com/RMvdesi/obsidian-prism/releases/download/v1.1.6/Obsidian-Prism-macOS-universal.dmg"}, {"name": "obsidian-prism-wgc-bridge.exe", "size": 25765929, "url": "https://github.com/RMvdesi/obsidian-prism/releases/download/v1.1.6/obsidian-prism-wgc-bridge.exe"}, {"name": "obsidian-prism-linux-portable.tar.gz", "size": 4943084, "url": "https://github.com/RMvdesi/obsidian-prism/releases/download/v1.1.6/obsidian-prism-linux-portable.tar.gz"}, {"name": "rmvdesi.obsidian-prism-v1.1.6.zip", "size": 5123078, "url": "https://github.com/RMvdesi/obsidian-prism/releases/download/v1.1.6/rmvdesi.obsidian-prism-v1.1.6.zip"}, {"name": "SHA256SUMS.txt", "size": 595, "url": "https://github.com/RMvdesi/obsidian-prism/releases/download/v1.1.6/SHA256SUMS.txt"}, {"name": "wallpaper-scene-engine-v1.1.0.zip", "size": 6765425, "url": "https://github.com/RMvdesi/obsidian-prism/releases/download/v1.1.6/wallpaper-scene-engine-v1.1.0.zip"}], "android_stores": [], "snapshots": [{"stars": 6342, "forks": 300, "issues": 53, "at": "2026-12-27T22:52:19Z"}, {"stars": 6347, "forks": 300, "issues": 36, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

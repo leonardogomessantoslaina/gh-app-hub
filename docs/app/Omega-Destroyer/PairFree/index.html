@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>PairFree · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/256994551?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>PairFree</h1>
-        <div class="muted">Omega-Destroyer · Omega-Destroyer/PairFree</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/256994551?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>PairFree</h1>
+          <div class="muted">Omega-Destroyer · Omega-Destroyer/PairFree</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v0.40.0 · 11,2 MB)">⬇ APK</span><span class="release-tag">v0.40.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0.apk" download rel="noopener" title="Baixar o APK de PairFree (v0.40.0 · 11,2 MB)">⬇ Baixar APK (v0.40.0 · 11,2 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Omega-Destroyer/PairFree" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://omega-destroyer.github.io/PairFree/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Omega-Destroyer/PairFree" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0.apk" download rel="noopener" title="Baixar o APK de PairFree (v0.40.0 · 11,2 MB)">⬇ Baixar APK (v0.40.0 · 11,2 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Omega-Destroyer/PairFree" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://omega-destroyer.github.io/PairFree/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/Omega-Destroyer/PairFree" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Open-source Android and PC app to control earbuds and headphones: Soundcore, Bose, JBL, Sony, Galaxy Buds, AirPods, Nothing, Pixel Buds, SOUNDPEATS, QCY, Xiaomi, TOZO, Sennheiser, Jabra, OnePlus, Huawei and many more. Noise cancelling, equalizer, touch controls. No account, no internet.</p>
     <div class="metrics">
       <div class="metric"><b>★ 609</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 49</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=airpods">#airpods</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=bluetooth">#bluetooth</a><a class="tag" href="../../../index.html?q=bose">#bose</a><a class="tag" href="../../../index.html?q=earbuds">#earbuds</a><a class="tag" href="../../../index.html?q=equalizer">#equalizer</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=galaxy-buds">#galaxy-buds</a><a class="tag" href="../../../index.html?q=headphones">#headphones</a><a class="tag" href="../../../index.html?q=huawei">#huawei</a><a class="tag" href="../../../index.html?q=jbl">#jbl</a><a class="tag" href="../../../index.html?q=noise-cancelling">#noise-cancelling</a><a class="tag" href="../../../index.html?q=nothing-ear">#nothing-ear</a><a class="tag" href="../../../index.html?q=oneplus">#oneplus</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=pixel-buds">#pixel-buds</a><a class="tag" href="../../../index.html?q=sennheiser">#sennheiser</a><a class="tag" href="../../../index.html?q=sony">#sony</a><a class="tag" href="../../../index.html?q=soundcore">#soundcore</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -130,6 +124,20 @@ SHA-256:
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0.apk" download rel="noopener">⬇ PairFree-0.40.0.apk</a><span class="muted">11,2 MB</span></li><li class="asset-item"><a href="https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0-linux-x86_64.AppImage" download rel="noopener">⬇ PairFree-0.40.0-linux-x86_64.AppImage</a><span class="muted">20,5 MB</span></li><li class="asset-item"><a href="https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree.exe" download rel="noopener">⬇ PairFree.exe</a><span class="muted">36,9 MB</span></li><li class="asset-item"><a href="https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0-linux-x86_64.AppImage.sig" download rel="noopener">⬇ PairFree-0.40.0-linux-x86_64.AppImage.sig</a><span class="muted">64 B</span></li><li class="asset-item"><a href="https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0-linux-x86_64.AppImage.zsync" download rel="noopener">⬇ PairFree-0.40.0-linux-x86_64.AppImage.zsync</a><span class="muted">72 KB</span></li><li class="asset-item"><a href="https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0-linux-x86_64.tar.gz" download rel="noopener">⬇ PairFree-0.40.0-linux-x86_64.tar.gz</a><span class="muted">10,7 MB</span></li><li class="asset-item"><a href="https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0-linux-x86_64.tar.gz.sig" download rel="noopener">⬇ PairFree-0.40.0-linux-x86_64.tar.gz.sig</a><span class="muted">64 B</span></li><li class="asset-item"><a href="https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree.exe.sig" download rel="noopener">⬇ PairFree.exe.sig</a><span class="muted">64 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Open-source Android and PC app to control earbuds and headphones: Soundcore, Bose, JBL, Sony, Galaxy Buds, AirPods, Nothing, Pixel Buds, SOUNDPEATS, QCY, Xiaomi, TOZO, Sennheiser, Jabra, OnePlus, Huawei and many more. Noise cancelling, equalizer, touch controls. No account, no internet.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=airpods">#airpods</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=bluetooth">#bluetooth</a><a class="tag" href="../../../index.html?q=bose">#bose</a><a class="tag" href="../../../index.html?q=earbuds">#earbuds</a><a class="tag" href="../../../index.html?q=equalizer">#equalizer</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=galaxy-buds">#galaxy-buds</a><a class="tag" href="../../../index.html?q=headphones">#headphones</a><a class="tag" href="../../../index.html?q=huawei">#huawei</a><a class="tag" href="../../../index.html?q=jbl">#jbl</a><a class="tag" href="../../../index.html?q=noise-cancelling">#noise-cancelling</a><a class="tag" href="../../../index.html?q=nothing-ear">#nothing-ear</a><a class="tag" href="../../../index.html?q=oneplus">#oneplus</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=pixel-buds">#pixel-buds</a><a class="tag" href="../../../index.html?q=sennheiser">#sennheiser</a><a class="tag" href="../../../index.html?q=sony">#sony</a><a class="tag" href="../../../index.html?q=soundcore">#soundcore</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">12 leituras · 609 agora</span></div>
@@ -137,13 +145,22 @@ SHA-256:
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Omega-Destroyer/PairFree" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0.apk" download rel="noopener" title="Baixar o APK de PairFree (v0.40.0 · 11,2 MB)">⬇ Baixar APK (v0.40.0 · 11,2 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "Omega-Destroyer/PairFree", "name": "PairFree", "owner": "Omega-Destroyer", "description": "Open-source Android and PC app to control earbuds and headphones: Soundcore, Bose, JBL, Sony, Galaxy Buds, AirPods, Nothing, Pixel Buds, SOUNDPEATS, QCY, Xiaomi, TOZO, Sennheiser, Jabra, OnePlus, Huawei and many more. Noise cancelling, equalizer, touch controls. No account, no internet.", "html_url": "https://github.com/Omega-Destroyer/PairFree", "homepage": "https://omega-destroyer.github.io/PairFree/", "stars": 609, "forks": 49, "language": "Kotlin", "topics": ["airpods", "android", "bluetooth", "bose", "earbuds", "equalizer", "f-droid", "galaxy-buds", "headphones", "huawei", "jbl", "noise-cancelling", "nothing-ear", "oneplus", "open-source", "pixel-buds", "sennheiser", "sony", "soundcore", "windows"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/256994551?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:19Z", "last_synced": "2026-12-28T07:54:16Z", "last_pushed": "2026-12-28T00:48:30Z", "created_at": "2026-10-13T02:19:57Z", "updated_at": "2026-12-28T02:08:44Z", "apk_url": "https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0.apk", "apk_name": "PairFree-0.40.0.apk", "apk_size": 11742281, "apk_version": "v0.40.0", "apk_checked_at": "2026-12-27T21:50:55Z", "release_tag": "v0.40.0", "release_name": "PairFree 0.40.0", "release_body": "## PairFree 0.40.0\r\n\r\n| For | Download |\r\n|---|---|\r\n| Android | [PairFree-0.40.0.apk](https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0.apk) |\r\n| Windows | [PairFree.exe](https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree.exe) |\r\n| Linux, AppImage | [PairFree-0.40.0-linux-x86_64.AppImage](https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0-linux-x86_64.AppImage) |\r\n| Linux, tarball | [PairFree-0.40.0-linux-x86_64.tar.gz](https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0-linux-x86_64.tar.gz) |\r\n\r\nThe other files are signatures and update data that the apps use themselves.\r\n\r\nShokz support: the app's controls for its products, built from the vendor's own app and the research that came with it. It has not been tried on any device yet, so the pages say so.\r\n\r\n### Changes since the last release\r\n\r\n- Merge brand/shokz: Shokz's TLV and GAIA families, from the app 6.3.0\r\n- Merge brand/lenovo: the Lenovo PS-1551B and Smart Wearable+'s \"BN\" protocol\r\n- Merge brand/hoco: both chip stacks, from hoco.music 1.3.32\r\n- Merge brand/goboult: the maker's catalogue and the long-press/triple-tap fix\r\n- Merge brand/technics: Technics, from Technics Audio Connect 5.0.1\r\n- Merge brand/goboult: GOBOULT (Boult) earbuds\r\n- Merge pull request #507: Polish translation, by bartoszsz7\r\n- Merge brand/boat: the server's button mappings\r\n- Merge brand/boat: the product list, the Nirvana Eutopia and what boAt Hearables 1.9.1 adds\r\n- Merge brand/boat: per-product button choices and the Nirvana Crown's case\r\n- Merge brand/boat: social preview picture\r\n- Merge brand/boat: boAt Bluetrum noise cancelling strength and the registry's open choices\r\n- Merge brand/boat: boAt earbuds, headphones and neckbands\r\n- Merge brand/honor: HONOR earbuds and headphones\r\n- Merge fix/reported-bugs: TOZO #498\r\n- Merge fix/reported-bugs: Motorola Fusion #482\r\n- Merge fix/reported-bugs: #501, #317, #496\r\n- Merge brand/epos: EPOS headsets and earbuds (EPOS Connect 2.5.0)\r\n- Merge brand/walkers: Walker's earmuffs, walkie-talkie muffs and earbuds (Walker's Link 6.0.4)\r\n\r\n### Newly tried on real earbuds\r\n\r\n- SOUNDPEATS: Aura Nebula\r\n- QCY: QCY MeloBuds N30\r\n- OnePlus, OPPO and realme: realme Buds T300\r\n- Sennheiser: Momentum 4 Wireless\r\n- Huawei: HUAWEI Eyewear 2\r\n\r\n### Files\r\n\r\nSHA-256:\r\n- `PairFree-0.40.0.apk`: `b6e4e373d11f694fabdfac8ad3e6c5f2eb3590525caa06146bc90cbe66bb84b8`\r\n- `PairFree.exe`: `acdc87a7f7581a2856a44af4dd24aadc01134098f7d8edc355202e01ab8093a1`\r\n- `PairFree-0.40.0-linux-x86_64.AppImage`: `13b502671321e3bd1c74e453ac340bc920a50eabd2140fee51e419227f9a8087`\r\n- `PairFree-0.40.0-linux-x86_64.tar.gz`: `8c757953f65ab47ef422b6fab62ef0a5f565e6fcab551dfcd483ba21e4a19cd8`", "release_date": "2026-12-25T17:28:16Z", "release_url": "https://github.com/Omega-Destroyer/PairFree/releases/tag/v0.40.0", "release_prerelease": 0, "release_assets": [{"name": "PairFree-0.40.0.apk", "size": 11742281, "url": "https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0.apk"}, {"name": "PairFree-0.40.0-linux-x86_64.AppImage", "size": 21465592, "url": "https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0-linux-x86_64.AppImage"}, {"name": "PairFree.exe", "size": 38675456, "url": "https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree.exe"}, {"name": "PairFree-0.40.0-linux-x86_64.AppImage.sig", "size": 64, "url": "https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0-linux-x86_64.AppImage.sig"}, {"name": "PairFree-0.40.0-linux-x86_64.AppImage.zsync", "size": 73619, "url": "https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0-linux-x86_64.AppImage.zsync"}, {"name": "PairFree-0.40.0-linux-x86_64.tar.gz", "size": 11259208, "url": "https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0-linux-x86_64.tar.gz"}, {"name": "PairFree-0.40.0-linux-x86_64.tar.gz.sig", "size": 64, "url": "https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree-0.40.0-linux-x86_64.tar.gz.sig"}, {"name": "PairFree.exe.sig", "size": 64, "url": "https://github.com/Omega-Destroyer/PairFree/releases/download/v0.40.0/PairFree.exe.sig"}], "android_stores": [], "snapshots": [{"stars": 602, "forks": 49, "issues": 70, "at": "2026-12-27T19:52:50Z"}, {"stars": 602, "forks": 49, "issues": 70, "at": "2026-12-27T19:53:58Z"}, {"stars": 602, "forks": 49, "issues": 70, "at": "2026-12-27T19:54:56Z"}, {"stars": 606, "forks": 49, "issues": 70, "at": "2026-12-27T21:49:23Z"}, {"stars": 606, "forks": 49, "issues": 70, "at": "2026-12-27T21:50:16Z"}, {"stars": 606, "forks": 49, "issues": 70, "at": "2026-12-27T21:51:07Z"}, {"stars": 607, "forks": 49, "issues": 70, "at": "2026-12-27T22:07:40Z"}, {"stars": 607, "forks": 49, "issues": 70, "at": "2026-12-27T22:08:30Z"}, {"stars": 607, "forks": 49, "issues": 70, "at": "2026-12-27T22:09:17Z"}, {"stars": 607, "forks": 49, "issues": 70, "at": "2026-12-27T22:51:33Z"}, {"stars": 609, "forks": 49, "issues": 71, "at": "2026-12-28T02:47:59Z"}, {"stars": 609, "forks": 49, "issues": 74, "at": "2026-12-28T07:54:03Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

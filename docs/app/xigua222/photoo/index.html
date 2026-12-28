@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>photoo · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/52056870?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>photoo</h1>
-        <div class="muted">xigua222 · xigua222/photoo</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/52056870?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>photoo</h1>
+          <div class="muted">xigua222 · xigua222/photoo</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v4.1 · 83,2 MB)">⬇ APK</span><span class="release-tag">v4.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/xigua222/photoo/releases/download/v4.1/app-arm64-v8a-release.apk" download rel="noopener" title="Baixar o APK de photoo (v4.1 · 83,2 MB)">⬇ Baixar APK (v4.1 · 83,2 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="xigua222/photoo" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://photooapp.com/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/xigua222/photoo" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/xigua222/photoo/releases/download/v4.1/app-arm64-v8a-release.apk" download rel="noopener" title="Baixar o APK de photoo (v4.1 · 83,2 MB)">⬇ Baixar APK (v4.1 · 83,2 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="xigua222/photoo" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://photooapp.com/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/xigua222/photoo" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">photoo 是一款 Android 原生的极简照片整理工具。滑动卡片就能快速整理相册——左滑删除，右滑收藏，上滑保留。还有一系列&quot;该有的全都有&quot;的功能：相册分析生成专属摄影画像、沉浸式回顾喜爱照片、智能识别相似照片和低质量图片、视频和图片压缩......  但 photoo 不只是一个&quot;清理&quot;软件，它更是&quot;回忆&quot;。</p>
     <div class="metrics">
       <div class="metric"><b>★ 935</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 40</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>03/11/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>03/11/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=gallery">#gallery</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=organizer">#organizer</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -103,6 +97,20 @@ Photoo 4.1
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/xigua222/photoo/releases/download/v4.1/app-arm64-v8a-release.apk" download rel="noopener">⬇ app-arm64-v8a-release.apk</a><span class="muted">83,2 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">photoo 是一款 Android 原生的极简照片整理工具。滑动卡片就能快速整理相册——左滑删除，右滑收藏，上滑保留。还有一系列&quot;该有的全都有&quot;的功能：相册分析生成专属摄影画像、沉浸式回顾喜爱照片、智能识别相似照片和低质量图片、视频和图片压缩......  但 photoo 不只是一个&quot;清理&quot;软件，它更是&quot;回忆&quot;。</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=gallery">#gallery</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=organizer">#organizer</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 935 agora</span></div>
@@ -110,13 +118,22 @@ Photoo 4.1
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="xigua222/photoo" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/xigua222/photoo/releases/download/v4.1/app-arm64-v8a-release.apk" download rel="noopener" title="Baixar o APK de photoo (v4.1 · 83,2 MB)">⬇ Baixar APK (v4.1 · 83,2 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "xigua222/photoo", "name": "photoo", "owner": "xigua222", "description": "photoo 是一款 Android 原生的极简照片整理工具。滑动卡片就能快速整理相册——左滑删除，右滑收藏，上滑保留。还有一系列\"该有的全都有\"的功能：相册分析生成专属摄影画像、沉浸式回顾喜爱照片、智能识别相似照片和低质量图片、视频和图片压缩......  但 photoo 不只是一个\"清理\"软件，它更是\"回忆\"。", "html_url": "https://github.com/xigua222/photoo", "homepage": "https://photooapp.com/", "stars": 935, "forks": 40, "language": "Kotlin", "topics": ["android-app", "gallery", "kotlin", "organizer"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/52056870?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:38Z", "last_synced": "2026-12-28T07:55:53Z", "last_pushed": "2026-11-03T09:51:06Z", "created_at": "2026-02-08T13:30:10Z", "updated_at": "2026-12-27T13:53:57Z", "apk_url": "https://github.com/xigua222/photoo/releases/download/v4.1/app-arm64-v8a-release.apk", "apk_name": "app-arm64-v8a-release.apk", "apk_size": 87254036, "apk_version": "v4.1", "apk_checked_at": "2026-12-27T22:52:46Z", "release_tag": "v4.1", "release_name": "v4.1", "release_body": "中文\r\n\r\nPhotoo 4.1\r\n- 新增照片墙：整面相册铺开浏览，按住照片甩出即可标记删除\r\n- 待删除页不再默认全选，点选要保留的照片即可\r\n- 新增全卡模式，可在设置中切换回经典卡片样式\r\n- 照片四周的空白处也能拖动卡片，小图和横图更好整理\r\n- 每组整理张数上限恢复为 60 张\r\n- 折叠屏和平板横屏时，照片详情常驻在卡片旁\r\n- 新增 14 种语言，现已支持 29 种语言\r\n- 支持 Android 13 及以上的主题图标\r\n\r\nEnglish\r\n\r\nPhotoo 4.1\r\n- New Photo Wall: spread out your whole library and flick photos away to mark them for deletion\r\n- Pending Delete no longer starts with everything selected; just tap the photos you want to keep\r\n- New Full card mode in Settings brings back\r\n- Drag cards from the space around the photo too, so small and wide photos are easier to sort\r\n- Up to 60 photos per batch again\r\n- On foldables and tablets in landscape, photcards\r\n- 14 more languages, 29 in total\r\n- Themed app icon on Android 13 and later", "release_date": "2026-11-03T06:08:33Z", "release_url": "https://github.com/xigua222/photoo/releases/tag/v4.1", "release_prerelease": 0, "release_assets": [{"name": "app-arm64-v8a-release.apk", "size": 87254036, "url": "https://github.com/xigua222/photoo/releases/download/v4.1/app-arm64-v8a-release.apk"}], "android_stores": [], "snapshots": [{"stars": 935, "forks": 40, "issues": 17, "at": "2026-12-27T22:52:19Z"}, {"stars": 935, "forks": 40, "issues": 17, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

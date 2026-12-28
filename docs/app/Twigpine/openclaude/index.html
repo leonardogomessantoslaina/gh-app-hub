@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>openclaude · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/268502891?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>openclaude</h1>
-        <div class="muted">Twigpine · Twigpine/openclaude</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/268502891?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>openclaude</h1>
+          <div class="muted">Twigpine · Twigpine/openclaude</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.39.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Twigpine/openclaude" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://openclaude.twigpine.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Twigpine/openclaude" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Twigpine/openclaude" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://openclaude.twigpine.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/Twigpine/openclaude" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Open terminal for any LLM</p>
     <div class="metrics">
       <div class="metric"><b>★ 34.892</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 9.133</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-tools">#ai-tools</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=coding">#coding</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -102,6 +96,20 @@
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Open terminal for any LLM</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-tools">#ai-tools</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=coding">#coding</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">59 leituras · 34.892 agora</span></div>
@@ -109,13 +117,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Twigpine/openclaude" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://openclaude.twigpine.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "Twigpine/openclaude", "name": "openclaude", "owner": "Twigpine", "description": "Open terminal for any LLM", "html_url": "https://github.com/Twigpine/openclaude", "homepage": "https://openclaude.twigpine.com", "stars": 34892, "forks": 9133, "language": "TypeScript", "topics": ["ai", "ai-agent", "ai-tools", "cli", "coding"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/268502891?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:44Z", "last_synced": "2026-12-28T02:47:22Z", "last_pushed": "2026-12-28T02:07:00Z", "created_at": "2026-04-01T03:15:49Z", "updated_at": "2026-12-28T02:41:26Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T13:23:17Z", "release_tag": "v0.39.1", "release_name": "v0.39.1", "release_body": "## [0.39.1](https://github.com/Twigpine/openclaude/compare/v0.39.0...v0.39.1) (2026-12-20)\n\n\n### Bug Fixes\n\n* **dream:** cap the background dream at 30 turns ([#2660](https://github.com/Twigpine/openclaude/issues/2660)) ([e3898c0](https://github.com/Twigpine/openclaude/commit/e3898c065ef917acbccf250a409bafdea7a9df2f))\n* **dream:** stamp the consolidation clock when /dream completes ([#2661](https://github.com/Twigpine/openclaude/issues/2661)) ([34dd15a](https://github.com/Twigpine/openclaude/commit/34dd15aac6c9fa0e9f2d00998dc8c8a32b2c186c))\n* **env:** support TWIGPINE settings for the custom model picker ([#2671](https://github.com/Twigpine/openclaude/issues/2671)) ([2fb88b8](https://github.com/Twigpine/openclaude/commit/2fb88b8f9820f2cb2a3fc3389091feb118ca4e78))\n* **gemini-vertex:** use .rep hosts for us and eu multi-region locations ([#2683](https://github.com/Twigpine/openclaude/issues/2683)) ([13d5617](https://github.com/Twigpine/openclaude/commit/13d5617a5ecdb37311824af6e6a67c125ea35d1e))\n* **gemini:** show a blocked-reply notice for non-streaming SAFETY/RECITATION ([#2681](https://github.com/Twigpine/openclaude/issues/2681)) ([8b9f8e0](https://github.com/Twigpine/openclaude/commit/8b9f8e0a70865c2b6a0319a651b38885dc92a150))\n* **ide:** install OpenClaude's VS Code extension instead of Claude Code ([#2680](https://github.com/Twigpine/openclaude/issues/2680)) ([d70d40a](https://github.com/Twigpine/openclaude/commit/d70d40a1b5302ffa3fa27c8b2ebdb22e511ee1b8))\n* **memdir:** index memories under their name frontmatter field ([#2656](https://github.com/Twigpine/openclaude/issues/2656)) ([2993701](https://github.com/Twigpine/openclaude/commit/2993701e5676016af9c3aac74728c232e70eae2e))\n* **memdir:** only use the team memory prompt when sync can run ([#2662](https://github.com/Twigpine/openclaude/issues/2662)) ([79eb2af](https://github.com/Twigpine/openclaude/commit/79eb2afdfd8beed656559d0926f77e3dd54004ab))\n* **memdir:** reuse the persisted search index instead of always rebuilding ([#2657](https://github.com/Twigpine/openclaude/issues/2657)) ([f24678c](https://github.com/Twigpine/openclaude/commit/f24678cddba69417d0adf523fff345851336b2ae))\n* **memdir:** share one traversal rule between memory scan and index ([#2658](https://github.com/Twigpine/openclaude/issues/2658)) ([56a9ab4](https://github.com/Twigpine/openclaude/commit/56a9ab4d78e66cb9f2b7f4759d5a88edccd8d862))\n* **memdir:** tell the model when a memory index outgrows its load cap ([#2663](https://github.com/Twigpine/openclaude/issues/2663)) ([2be5377](https://github.com/Twigpine/openclaude/commit/2be53777a43a559a0632f94700a40165be4e2dcf))\n* **memory:** prevent overlapping dreams, stamp on success and require GitHub for team prompts ([#2670](https://github.com/Twigpine/openclaude/issues/2670)) ([0df5f64](https://github.com/Twigpine/openclaude/commit/0df5f64ebafee9ab5a920c891666a5f82696aec5))\n* **openai:** refresh the direct GPT catalog with Astra, Sol, Terra and Luna ([#2669](https://github.com/Twigpine/openclaude/issues/2669)) ([7e5b907](https://github.com/Twigpine/openclaude/commit/7e5b9078106c0a9f1a49d6311dd984f7359168b8))\n* **openai:** replace retiring direct OpenAI defaults with GPT-6 Luna ([#2668](https://github.com/Twigpine/openclaude/issues/2668)) ([db8a2d7](https://github.com/Twigpine/openclaude/commit/db8a2d72be7e6915f1d753a5f780c85dd1af2015))\n* **query:** explain unavailable compaction at the active-message limit ([#2667](https://github.com/Twigpine/openclaude/issues/2667)) ([cbf33d2](https://github.com/Twigpine/openclaude/commit/cbf33d27582b642e7d0101c3e7f9f5bad1764f5f))\n* **query:** loop-guard trip diagnostics; AgentTool deny-rule and routing enforcement ([#2677](https://github.com/Twigpine/openclaude/issues/2677)) ([9f6de0c](https://github.com/Twigpine/openclaude/commit/9f6de0c793eedf3c816687c68708f146f90dd823))\n* **tasks:** normalize task subjects to a single line ([#2678](https://github.com/Twigpine/openclaude/issues/2678)) ([c4da75f](https://github.com/Twigpi", "release_date": "2026-12-21T02:12:10Z", "release_url": "https://github.com/Twigpine/openclaude/releases/tag/v0.39.1", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 34879, "forks": 9130, "issues": 53, "at": "2026-12-24T19:46:37Z"}, {"stars": 34879, "forks": 9130, "issues": 53, "at": "2026-12-24T19:47:03Z"}, {"stars": 34879, "forks": 9130, "issues": 53, "at": "2026-12-24T19:47:28Z"}, {"stars": 34880, "forks": 9132, "issues": 50, "at": "2026-12-25T00:05:29Z"}, {"stars": 34880, "forks": 9132, "issues": 50, "at": "2026-12-25T00:05:53Z"}, {"stars": 34880, "forks": 9132, "issues": 50, "at": "2026-12-25T00:06:18Z"}, {"stars": 34882, "forks": 9131, "issues": 54, "at": "2026-12-25T05:50:47Z"}, {"stars": 34882, "forks": 9131, "issues": 54, "at": "2026-12-25T05:51:11Z"}, {"stars": 34882, "forks": 9131, "issues": 54, "at": "2026-12-25T05:51:35Z"}, {"stars": 34882, "forks": 9129, "issues": 58, "at": "2026-12-25T13:33:23Z"}, {"stars": 34882, "forks": 9129, "issues": 58, "at": "2026-12-25T13:33:48Z"}, {"stars": 34882, "forks": 9129, "issues": 58, "at": "2026-12-25T13:34:13Z"}, {"stars": 34879, "forks": 9131, "issues": 59, "at": "2026-12-25T19:26:51Z"}, {"stars": 34879, "forks": 9131, "issues": 59, "at": "2026-12-25T19:27:15Z"}, {"stars": 34879, "forks": 9131, "issues": 59, "at": "2026-12-25T19:27:38Z"}, {"stars": 34879, "forks": 9131, "issues": 59, "at": "2026-12-25T19:36:22Z"}, {"stars": 34879, "forks": 9131, "issues": 59, "at": "2026-12-25T19:36:49Z"}, {"stars": 34879, "forks": 9131, "issues": 59, "at": "2026-12-25T19:37:15Z"}, {"stars": 34880, "forks": 9130, "issues": 59, "at": "2026-12-25T23:32:59Z"}, {"stars": 34880, "forks": 9130, "issues": 59, "at": "2026-12-25T23:33:25Z"}, {"stars": 34880, "forks": 9130, "issues": 59, "at": "2026-12-25T23:33:50Z"}, {"stars": 34881, "forks": 9130, "issues": 58, "at": "2026-12-26T03:20:08Z"}, {"stars": 34881, "forks": 9130, "issues": 58, "at": "2026-12-26T03:20:34Z"}, {"stars": 34881, "forks": 9130, "issues": 58, "at": "2026-12-26T03:20:59Z"}, {"stars": 34881, "forks": 9132, "issues": 61, "at": "2026-12-26T10:33:50Z"}, {"stars": 34881, "forks": 9132, "issues": 61, "at": "2026-12-26T10:34:18Z"}, {"stars": 34881, "forks": 9132, "issues": 61, "at": "2026-12-26T10:34:45Z"}, {"stars": 34885, "forks": 9132, "issues": 61, "at": "2026-12-26T16:38:02Z"}, {"stars": 34885, "forks": 9132, "issues": 61, "at": "2026-12-26T16:38:29Z"}, {"stars": 34885, "forks": 9132, "issues": 61, "at": "2026-12-26T16:38:56Z"}, {"stars": 34885, "forks": 9133, "issues": 64, "at": "2026-12-26T20:47:17Z"}, {"stars": 34885, "forks": 9133, "issues": 64, "at": "2026-12-26T20:47:45Z"}, {"stars": 34885, "forks": 9133, "issues": 64, "at": "2026-12-26T20:48:10Z"}, {"stars": 34885, "forks": 9133, "issues": 65, "at": "2026-12-27T00:36:18Z"}, {"stars": 34885, "forks": 9133, "issues": 65, "at": "2026-12-27T00:36:46Z"}, {"stars": 34885, "forks": 9133, "issues": 65, "at": "2026-12-27T00:37:12Z"}, {"stars": 34886, "forks": 9132, "issues": 69, "at": "2026-12-27T06:32:33Z"}, {"stars": 34886, "forks": 9132, "issues": 69, "at": "2026-12-27T06:32:59Z"}, {"stars": 34886, "forks": 9132, "issues": 69, "at": "2026-12-27T06:33:26Z"}, {"stars": 34885, "forks": 9132, "issues": 72, "at": "2026-12-27T13:22:27Z"}, {"stars": 34885, "forks": 9132, "issues": 72, "at": "2026-12-27T13:22:54Z"}, {"stars": 34885, "forks": 9132, "issues": 72, "at": "2026-12-27T13:23:20Z"}, {"stars": 34886, "forks": 9133, "issues": 72, "at": "2026-12-27T13:55:05Z"}, {"stars": 34886, "forks": 9133, "issues": 72, "at": "2026-12-27T13:55:31Z"}, {"stars": 34886, "forks": 9133, "issues": 72, "at": "2026-12-27T13:55:57Z"}, {"stars": 34891, "forks": 9133, "issues": 70, "at": "2026-12-27T18:49:56Z"}, {"stars": 34891, "forks": 9133, "issues": 70, "at": "2026-12-27T18:50:22Z"}, {"stars": 34891, "forks": 9133, "issues": 70, "at": "2026-12-27T18:50:50Z"}, {"stars": 34892, "forks": 9133, "issues": 53, "at": "2026-12-27T19:52:50Z"}, {"stars": 34892, "forks": 9133, "issues": 53, "at": "2026-12-27T19:53:58Z"}, {"stars": 34892, "forks": 9133, "issues": 53, "at": "2026-12-27T19:54:56Z"}, {"stars": 34892, "forks": 9134, "issues": 46, "at": "2026-12-27T21:49:23Z"}, {"stars": 34892, "forks": 9134, "issues": 46, "at": "2026-12-27T21:50:16Z"}, {"stars": 34892, "forks": 9134, "issues": 46, "at": "2026-12-27T21:51:07Z"}, {"stars": 34892, "forks": 9134, "issues": 44, "at": "2026-12-27T22:07:40Z"}, {"stars": 34892, "forks": 9134, "issues": 44, "at": "2026-12-27T22:08:30Z"}, {"stars": 34892, "forks": 9134, "issues": 44, "at": "2026-12-27T22:09:17Z"}, {"stars": 34892, "forks": 9134, "issues": 40, "at": "2026-12-27T22:50:41Z"}, {"stars": 34892, "forks": 9133, "issues": 30, "at": "2026-12-28T02:46:53Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

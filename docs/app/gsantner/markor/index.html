@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>markor · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/6735650?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>markor</h1>
-        <div class="muted">gsantner · gsantner/markor</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/6735650?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>markor</h1>
+          <div class="muted">gsantner · gsantner/markor</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v2026.10.0 · 11,3 MB)">⬇ APK</span><span class="release-tag">v2026.10.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/gsantner/markor/releases/download/v2026.10.0/net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk" download rel="noopener" title="Baixar o APK de markor (v2026.10.0 · 11,3 MB)">⬇ Baixar APK (v2026.10.0 · 11,3 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="gsantner/markor" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://github.com/gsantner/markor/discussions/2269" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/gsantner/markor" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/gsantner/markor/releases/download/v2026.10.0/net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk" download rel="noopener" title="Baixar o APK de markor (v2026.10.0 · 11,3 MB)">⬇ Baixar APK (v2026.10.0 · 11,3 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="gsantner/markor" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://github.com/gsantner/markor/discussions/2269" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/gsantner/markor" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Text editor - Notes, ToDo &amp; Filemanager (for Android) - Markdown, todo.txt, plaintext, math, ..</p>
     <div class="metrics">
       <div class="metric"><b>★ 6.639</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 593</b><span>forks</span></div>
-      <div class="metric"><b>Java</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Java</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>26/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>26/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=asciidoc">#asciidoc</a><a class="tag" href="../../../index.html?q=clipboard">#clipboard</a><a class="tag" href="../../../index.html?q=csv-reader">#csv-reader</a><a class="tag" href="../../../index.html?q=editor">#editor</a><a class="tag" href="../../../index.html?q=education">#education</a><a class="tag" href="../../../index.html?q=filemanager">#filemanager</a><a class="tag" href="../../../index.html?q=markdown">#markdown</a><a class="tag" href="../../../index.html?q=markdown-editor">#markdown-editor</a><a class="tag" href="../../../index.html?q=org-mode">#org-mode</a><a class="tag" href="../../../index.html?q=org-mode-notes">#org-mode-notes</a><a class="tag" href="../../../index.html?q=orgmode">#orgmode</a><a class="tag" href="../../../index.html?q=plaintext">#plaintext</a><a class="tag" href="../../../index.html?q=school">#school</a><a class="tag" href="../../../index.html?q=syncthing">#syncthing</a><a class="tag" href="../../../index.html?q=task-list">#task-list</a><a class="tag" href="../../../index.html?q=todo">#todo</a><a class="tag" href="../../../index.html?q=todotxt">#todotxt</a><a class="tag" href="../../../index.html?q=university">#university</a><a class="tag" href="../../../index.html?q=zim-wiki">#zim-wiki</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -118,6 +112,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/gsantner/markor/releases/download/v2026.10.0/net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk" download rel="noopener">⬇ net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk</a><span class="muted">11,3 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Text editor - Notes, ToDo &amp; Filemanager (for Android) - Markdown, todo.txt, plaintext, math, ..</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=asciidoc">#asciidoc</a><a class="tag" href="../../../index.html?q=clipboard">#clipboard</a><a class="tag" href="../../../index.html?q=csv-reader">#csv-reader</a><a class="tag" href="../../../index.html?q=editor">#editor</a><a class="tag" href="../../../index.html?q=education">#education</a><a class="tag" href="../../../index.html?q=filemanager">#filemanager</a><a class="tag" href="../../../index.html?q=markdown">#markdown</a><a class="tag" href="../../../index.html?q=markdown-editor">#markdown-editor</a><a class="tag" href="../../../index.html?q=org-mode">#org-mode</a><a class="tag" href="../../../index.html?q=org-mode-notes">#org-mode-notes</a><a class="tag" href="../../../index.html?q=orgmode">#orgmode</a><a class="tag" href="../../../index.html?q=plaintext">#plaintext</a><a class="tag" href="../../../index.html?q=school">#school</a><a class="tag" href="../../../index.html?q=syncthing">#syncthing</a><a class="tag" href="../../../index.html?q=task-list">#task-list</a><a class="tag" href="../../../index.html?q=todo">#todo</a><a class="tag" href="../../../index.html?q=todotxt">#todotxt</a><a class="tag" href="../../../index.html?q=university">#university</a><a class="tag" href="../../../index.html?q=zim-wiki">#zim-wiki</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">13 leituras · 6.639 agora</span></div>
@@ -125,13 +133,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="gsantner/markor" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/gsantner/markor/releases/download/v2026.10.0/net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk" download rel="noopener" title="Baixar o APK de markor (v2026.10.0 · 11,3 MB)">⬇ Baixar APK (v2026.10.0 · 11,3 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "gsantner/markor", "name": "markor", "owner": "gsantner", "description": "Text editor - Notes, ToDo & Filemanager (for Android) - Markdown, todo.txt, plaintext, math, ..", "html_url": "https://github.com/gsantner/markor", "homepage": "https://github.com/gsantner/markor/discussions/2269", "stars": 6639, "forks": 593, "language": "Java", "topics": ["android-app", "asciidoc", "clipboard", "csv-reader", "editor", "education", "filemanager", "markdown", "markdown-editor", "org-mode", "org-mode-notes", "orgmode", "plaintext", "school", "syncthing", "task-list", "todo", "todotxt", "university", "zim-wiki"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/6735650?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:17Z", "last_synced": "2026-12-28T07:56:00Z", "last_pushed": "2026-12-26T20:32:41Z", "created_at": "2017-08-26T00:08:35Z", "updated_at": "2026-12-28T05:07:57Z", "apk_url": "https://github.com/gsantner/markor/releases/download/v2026.10.0/net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk", "apk_name": "net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk", "apk_size": 11861047, "apk_version": "v2026.10.0", "apk_checked_at": "2026-12-27T21:49:51Z", "release_tag": "v2026.10.0", "release_name": "Markor v2026.10.0", "release_body": "### Markor v2026.10.0\r\n- <https://github.com/gsantner/markor/issues/95#issuecomment-6403280827>\r\n- [2.16.1 - 2026.10.0](https://github.com/gsantner/markor/compare/v2.16.1...v2026.10.0)\r\n- markor:// deep link scheme, Improvements to opening external links (PR #2842 by @harshad1)\r\n- Improve the interface of keyboard shortcuts and implement many essential shortcuts, fixes #154 fixes #2768 fixes #2613 fixes #2818 (#2733 by @guanglinn)\r\n- Markdown: ToDo/CheckBox state ViewMode to Edit - Closes #497, #504, #997, #1320, #1506, #1926 (PR #2886 by @harshad1)\r\n- Add options for app appearance (PR #2803 by @harshad1)\r\n- ViewMode: Update Mermaid from 11.6.0 to 11.17.2, closes #2874 (#2882)\r\n- Editor: Non-blinking (static) cursor settings option, closes #2525 #2790 #2792 (PR #2807 by @guanglinn)\r\n- ViewMode: Add support for viewing link addresses (PR #2798 closes #2800 #2749 by @guanglinn)\r\n- Fix newline indentation before nested list items (Fixes #2884, PR #2887)\r\n- Improvements to search / replace dialog (PR #2821 by @harshad1)\r\n- Search/Replace: Fix regex capture replacement, closes #2872 (PR #2879 by @harshad1)\r\n- Zim (view mode): Support negative timezone offsets (PR #2852 by @bruvellu)\r\n- WikiText/Zim: Fix multiline code block rendering (PR #2808 by Self-Perfection)\r\n- GsFileBrowserFragment: auto-refresh on filesystem changes (FileObserver) (#2823 by @dsremo)\r\n- Natural sort order default for filenames (PR #2779 closes #2734 by @Hill134Z)\r\n- Show toast notification when opening a large file (PR #2778 by @lrq3000)\r\n- Fix webview jumping + other improvements (closes #2726, PR #2736 by @harshad1)\r\n- Allow starting on TV device, by @gsantner\r\n- MainActivity FAB LongPress: Switch between directory and storage location instead of favorites, by @gsantner\r\n- Fix document creation (PR #2858 by @harshad1)\r\n- Snippets: Support extensionless snippets, closes #2875 (PR #2876 by @harshad1)\r\n- FileManager: Fix Favourite state not in sync, closes #2786 (PR #2878 by @harshad1)\r\n- FileManager: Allows navigation up even if the parent isn't writable, closes #2859 (PR #2877 by @harshad1)\r\n- Markdown format: View-Mode Checkboxes toggleable temporary (drop default disabled flag) - makes it usable for holiday pack lists :) (by @gsantner)\r\n- Disable invalid attachment save targets (PR #2799 by @harshad1)\r\n- Fix line number misalignment when syntax highlighting is switched, closes #2810 (PR #2811 by @guanglinn)\r\n- Due Android minSdk21 update, Remove multiDex (by default in 21+) - drop dependency androidx.multidex:multidex, remove androidx.multidex.MultiDexApplication\r\n- Update Android minSdk to 21 (dep requires), update dependencies to recent versions, by @gsantner\r\n- Update Markdown parser dependency flexmark 0.64.8, fix build errors due library API changes (#2407)\r\n- Project configuration: Update to latest AGP (9.4.1), Gradle (9.6.0)\r\n- [Android16/SDK36,GsActivityBase] Keep onBackPressed working - by default not called anymore but needs dedicated callback registration (PR #2927)\r\n- Settings->Other: Add button to view Android storage permission settings again for Markor (by @gsantner closes #2719)\r\n- Adjust large file toast - disable for EMBEDBINARY, lower threshold (by @gsantner #2778)\r\n- Add Markor settings shortcut to Android system settings, by @gsantner\r\n- Minor spelling corrections, by @gsantner based on #2806 @dvmukul\r\n- Update translations (PR #2929, #2883, #2864, #2835, #2831, #2828, #2784)", "release_date": "2026-10-25T21:23:23Z", "release_url": "https://github.com/gsantner/markor/releases/tag/v2026.10.0", "release_prerelease": 0, "release_assets": [{"name": "net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk", "size": 11861047, "url": "https://github.com/gsantner/markor/releases/download/v2026.10.0/net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk"}], "android_stores": [], "snapshots": [{"stars": 6637, "forks": 594, "issues": 228, "at": "2026-12-27T19:52:50Z"}, {"stars": 6637, "forks": 594, "issues": 228, "at": "2026-12-27T19:53:58Z"}, {"stars": 6637, "forks": 594, "issues": 228, "at": "2026-12-27T19:54:56Z"}, {"stars": 6637, "forks": 594, "issues": 229, "at": "2026-12-27T21:49:23Z"}, {"stars": 6637, "forks": 594, "issues": 229, "at": "2026-12-27T21:50:16Z"}, {"stars": 6637, "forks": 594, "issues": 229, "at": "2026-12-27T21:51:07Z"}, {"stars": 6637, "forks": 594, "issues": 229, "at": "2026-12-27T22:07:40Z"}, {"stars": 6637, "forks": 594, "issues": 229, "at": "2026-12-27T22:08:30Z"}, {"stars": 6637, "forks": 594, "issues": 229, "at": "2026-12-27T22:09:17Z"}, {"stars": 6638, "forks": 594, "issues": 229, "at": "2026-12-28T02:46:53Z"}, {"stars": 6638, "forks": 594, "issues": 229, "at": "2026-12-28T02:48:50Z"}, {"stars": 6639, "forks": 593, "issues": 229, "at": "2026-12-28T07:54:03Z"}, {"stars": 6639, "forks": 593, "issues": 229, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

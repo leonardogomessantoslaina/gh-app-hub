@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>saber · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/148824533?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>saber</h1>
-        <div class="muted">saber-notes · saber-notes/saber</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/148824533?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>saber</h1>
+          <div class="muted">saber-notes · saber-notes/saber</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.38.0 · 132,6 MB)">⬇ APK</span><span class="release-tag">v1.38.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber_v1.38.0.apk" download rel="noopener" title="Baixar o APK de saber (v1.38.0 · 132,6 MB)">⬇ Baixar APK (v1.38.0 · 132,6 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="saber-notes/saber" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://saber.adil.hanney.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/saber-notes/saber" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber_v1.38.0.apk" download rel="noopener" title="Baixar o APK de saber (v1.38.0 · 132,6 MB)">⬇ Baixar APK (v1.38.0 · 132,6 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="saber-notes/saber" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://saber.adil.hanney.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/saber-notes/saber" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The cross-platform open-source app built for handwriting</p>
     <div class="metrics">
       <div class="metric"><b>★ 5.233</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 478</b><span>forks</span></div>
-      <div class="metric"><b>Dart</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Dart</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>22/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>22/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=cross-platform">#cross-platform</a><a class="tag" href="../../../index.html?q=dart">#dart</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=flatpak">#flatpak</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=handwritten-notes">#handwritten-notes</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=notes">#notes</a><a class="tag" href="../../../index.html?q=notes-app">#notes-app</a><a class="tag" href="../../../index.html?q=saber">#saber</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -115,6 +109,20 @@ For other downloads, scroll down and find the relevant file under &quot;Assets&q
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber_FOSS_v1.38.0.apk" download rel="noopener">⬇ Saber_FOSS_v1.38.0.apk</a><span class="muted">107,6 MB</span></li><li class="asset-item"><a href="https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber_v1.38.0.apk" download rel="noopener">⬇ Saber_v1.38.0.apk</a><span class="muted">132,6 MB</span></li><li class="asset-item"><a href="https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber-1.38.0-arm64.AppImage" download rel="noopener">⬇ Saber-1.38.0-arm64.AppImage</a><span class="muted">30,1 MB</span></li><li class="asset-item"><a href="https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber-1.38.0-x86_64.AppImage" download rel="noopener">⬇ Saber-1.38.0-x86_64.AppImage</a><span class="muted">32,8 MB</span></li><li class="asset-item"><a href="https://github.com/saber-notes/saber/releases/download/v1.38.0/SaberInstaller_v1.38.0.exe" download rel="noopener">⬇ SaberInstaller_v1.38.0.exe</a><span class="muted">39,5 MB</span></li><li class="asset-item"><a href="https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber-1.38.0-arm64.AppImage.zsync" download rel="noopener">⬇ Saber-1.38.0-arm64.AppImage.zsync</a><span class="muted">106 KB</span></li><li class="asset-item"><a href="https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber-1.38.0-x86_64.AppImage.zsync" download rel="noopener">⬇ Saber-1.38.0-x86_64.AppImage.zsync</a><span class="muted">115 KB</span></li><li class="asset-item"><a href="https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber_v1.38.0.ipa" download rel="noopener">⬇ Saber_v1.38.0.ipa</a><span class="muted">39,3 MB</span></li><li class="asset-item"><a href="https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber_v1.38.0_Linux_arm64.tar.gz" download rel="noopener">⬇ Saber_v1.38.0_Linux_arm64.tar.gz</a><span class="muted">19,7 MB</span></li><li class="asset-item"><a href="https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber_v1.38.0_Linux_x86_64.tar.gz" download rel="noopener">⬇ Saber_v1.38.0_Linux_x86_64.tar.gz</a><span class="muted">20,1 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The cross-platform open-source app built for handwriting</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=cross-platform">#cross-platform</a><a class="tag" href="../../../index.html?q=dart">#dart</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=flatpak">#flatpak</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=handwritten-notes">#handwritten-notes</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=notes">#notes</a><a class="tag" href="../../../index.html?q=notes-app">#notes-app</a><a class="tag" href="../../../index.html?q=saber">#saber</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">12 leituras · 5.233 agora</span></div>
@@ -122,13 +130,22 @@ For other downloads, scroll down and find the relevant file under &quot;Assets&q
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="saber-notes/saber" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber_v1.38.0.apk" download rel="noopener" title="Baixar o APK de saber (v1.38.0 · 132,6 MB)">⬇ Baixar APK (v1.38.0 · 132,6 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "saber-notes/saber", "name": "saber", "owner": "saber-notes", "description": "The cross-platform open-source app built for handwriting", "html_url": "https://github.com/saber-notes/saber", "homepage": "https://saber.adil.hanney.org", "stars": 5233, "forks": 478, "language": "Dart", "topics": ["android", "cross-platform", "dart", "f-droid", "flatpak", "flutter", "handwritten-notes", "ios", "linux", "macos", "notes", "notes-app", "saber", "windows"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/148824533?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:19Z", "last_synced": "2026-12-28T07:54:16Z", "last_pushed": "2026-12-22T02:43:34Z", "created_at": "2022-07-22T03:39:01Z", "updated_at": "2026-12-28T06:04:43Z", "apk_url": "https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber_v1.38.0.apk", "apk_name": "Saber_v1.38.0.apk", "apk_size": 139000638, "apk_version": "v1.38.0", "apk_checked_at": "2026-12-27T21:49:54Z", "release_tag": "v1.38.0", "release_name": "v1.38.0", "release_body": "## External links\r\n\r\n[<img src='https://github.com/adil192/saber/blob/main/assets_raw/badges/google-play-badge.svg'\r\n    alt='Get it on Google Play'\r\n    height=50>][google_play]&nbsp;[<img src=\"https://github.com/adil192/saber/blob/main/assets_raw/badges/f-droid-badge.svg\"\r\n    alt=\"Get it on F-Droid\"\r\n    height=50>][f-droid]&nbsp;[<img src=\"https://github.com/adil192/saber/blob/main/assets_raw/badges/app-store-badge.svg\"\r\n    alt=\"Download on the App Store\"\r\n    height=50>][app_store]&nbsp;[<img src=\"https://github.com/adil192/saber/blob/main/assets_raw/badges/flathub-badge.svg\"\r\n    alt=\"Download on Flathub\"\r\n    height=50>][flathub]\r\n\r\nFor other downloads, scroll down and find the relevant file under \"Assets\".\r\n\r\n[f-droid]: https://f-droid.org/packages/com.adilhanney.saber/\r\n[flathub]: https://flathub.org/apps/details/com.adilhanney.saber\r\n[google_play]: https://play.google.com/store/apps/details?id=com.adilhanney.saber\r\n[app_store]: https://apps.apple.com/us/app/saber/id1671523739\r\n[releases]: https://github.com/adil192/saber/releases\r\n\r\n## Changelog\r\n\r\n- A PDF import is grouped into one atomic history item, rather than one per page, letting you undo the import with one click. https://github.com/saber-notes/saber/pull/1896\r\n- Improved sizing of imported PDFs of differing aspect ratios, particularly landscape ones. 6fe5a4711a77098b6b0d4bac5d90e4a055f9b3d1\r\n- Slightly improved scrolling performance. 67af0d296cb0da9771fda18bf2bc9c765305da9e\r\n- Fixed pages imported from a PDF not registering changes from the typed text tool. dacc5a20a19a2ef9a3d992f3e23707c3a0118ede\r\n- Removed an unused WebKit dependency from the Linux/Windows builds. 7d8d75c853196c2bb81997b893bdffc4e2447ba6\r\n- Updated to [Flutter 3.50](https://flutter.dev/blog/whats-new-in-flutter-3-50)\r\n\r\n- Translations:\r\n  - i18n: Update Korean by @eevexuuu in 5ef91605173b5a2b976d53b6d03c3a8b09c266ce\r\n  - i18n: Update Chinese (Traditional Han script) by Jeff Huang in 59197a77a32a8879231e1056135425af3f54b13a\r\n  - i18n: Update Korean by @eevexuuu in e63a480f72b785448be1fb42d10c46425a33f377\r\n\r\n- **Full Changelog**: https://github.com/saber-notes/saber/compare/v1.37.2...v1.38.0", "release_date": "2026-11-21T20:26:35Z", "release_url": "https://github.com/saber-notes/saber/releases/tag/v1.38.0", "release_prerelease": 0, "release_assets": [{"name": "Saber_FOSS_v1.38.0.apk", "size": 112792573, "url": "https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber_FOSS_v1.38.0.apk"}, {"name": "Saber_v1.38.0.apk", "size": 139000638, "url": "https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber_v1.38.0.apk"}, {"name": "Saber-1.38.0-arm64.AppImage", "size": 31566344, "url": "https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber-1.38.0-arm64.AppImage"}, {"name": "Saber-1.38.0-x86_64.AppImage", "size": 34413048, "url": "https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber-1.38.0-x86_64.AppImage"}, {"name": "SaberInstaller_v1.38.0.exe", "size": 41408421, "url": "https://github.com/saber-notes/saber/releases/download/v1.38.0/SaberInstaller_v1.38.0.exe"}, {"name": "Saber-1.38.0-arm64.AppImage.zsync", "size": 108123, "url": "https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber-1.38.0-arm64.AppImage.zsync"}, {"name": "Saber-1.38.0-x86_64.AppImage.zsync", "size": 117855, "url": "https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber-1.38.0-x86_64.AppImage.zsync"}, {"name": "Saber_v1.38.0.ipa", "size": 41255445, "url": "https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber_v1.38.0.ipa"}, {"name": "Saber_v1.38.0_Linux_arm64.tar.gz", "size": 20624078, "url": "https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber_v1.38.0_Linux_arm64.tar.gz"}, {"name": "Saber_v1.38.0_Linux_x86_64.tar.gz", "size": 21104237, "url": "https://github.com/saber-notes/saber/releases/download/v1.38.0/Saber_v1.38.0_Linux_x86_64.tar.gz"}], "android_stores": [{"key": "fdroid", "label": "F-Droid", "url": "https://f-droid.org/packages/com.adilhanney.saber/"}, {"key": "play", "label": "Google Play", "url": "https://play.google.com/store/apps/details?id=com.adilhanney.saber"}], "snapshots": [{"stars": 5230, "forks": 478, "issues": 438, "at": "2026-12-27T19:52:50Z"}, {"stars": 5230, "forks": 478, "issues": 438, "at": "2026-12-27T19:53:58Z"}, {"stars": 5230, "forks": 478, "issues": 438, "at": "2026-12-27T19:54:56Z"}, {"stars": 5230, "forks": 478, "issues": 438, "at": "2026-12-27T21:49:23Z"}, {"stars": 5230, "forks": 478, "issues": 438, "at": "2026-12-27T21:50:16Z"}, {"stars": 5230, "forks": 478, "issues": 438, "at": "2026-12-27T21:51:07Z"}, {"stars": 5230, "forks": 478, "issues": 438, "at": "2026-12-27T22:07:40Z"}, {"stars": 5230, "forks": 478, "issues": 438, "at": "2026-12-27T22:08:30Z"}, {"stars": 5230, "forks": 478, "issues": 438, "at": "2026-12-27T22:09:17Z"}, {"stars": 5230, "forks": 478, "issues": 438, "at": "2026-12-27T22:51:33Z"}, {"stars": 5231, "forks": 478, "issues": 438, "at": "2026-12-28T02:47:59Z"}, {"stars": 5233, "forks": 478, "issues": 438, "at": "2026-12-28T07:54:03Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

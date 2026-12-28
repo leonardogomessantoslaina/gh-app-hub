@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>Trackhop · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/72248161?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>Trackhop</h1>
-        <div class="muted">xlollx · xlollx/Trackhop</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/72248161?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Trackhop</h1>
+          <div class="muted">xlollx · xlollx/Trackhop</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v2.5.0 · 14,8 MB)">⬇ APK</span><span class="release-tag">v2.5.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/xlollx/Trackhop/releases/download/v2.5.0/Trackhop-v2.5.0.apk" download rel="noopener" title="Baixar o APK de Trackhop (v2.5.0 · 14,8 MB)">⬇ Baixar APK (v2.5.0 · 14,8 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="xlollx/Trackhop" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://trackhop.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/xlollx/Trackhop" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/xlollx/Trackhop/releases/download/v2.5.0/Trackhop-v2.5.0.apk" download rel="noopener" title="Baixar o APK de Trackhop (v2.5.0 · 14,8 MB)">⬇ Baixar APK (v2.5.0 · 14,8 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="xlollx/Trackhop" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://trackhop.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/xlollx/Trackhop" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Free, open-source playlist sync for Android, Windows, macOS, Linux and Docker. Keeps playlists identical across Spotify, YouTube Music, Apple Music, Amazon Music, TIDAL, Deezer, LiveOne, Anghami, Navidrome, Jellyfin and Plex. Scheduled syncs, easy review of tracks not found. No Trackhop account or server: everything stays on your devices.</p>
     <div class="metrics">
       <div class="metric"><b>★ 357</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 13</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=amazon-music">#amazon-music</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=apple-music">#apple-music</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=jellyfin">#jellyfin</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=liveone">#liveone</a><a class="tag" href="../../../index.html?q=music-library">#music-library</a><a class="tag" href="../../../index.html?q=music-playlists">#music-playlists</a><a class="tag" href="../../../index.html?q=navidrome">#navidrome</a><a class="tag" href="../../../index.html?q=playlist">#playlist</a><a class="tag" href="../../../index.html?q=playlist-management">#playlist-management</a><a class="tag" href="../../../index.html?q=playlist-manager">#playlist-manager</a><a class="tag" href="../../../index.html?q=playlist-sync">#playlist-sync</a><a class="tag" href="../../../index.html?q=playlists">#playlists</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=spotify">#spotify</a><a class="tag" href="../../../index.html?q=spotify-playlist">#spotify-playlist</a><a class="tag" href="../../../index.html?q=youtube-music">#youtube-music</a><a class="tag" href="../../../index.html?q=youtube-music-playlist">#youtube-music-playlist</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -109,6 +103,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/xlollx/Trackhop/releases/download/v2.5.0/Trackhop-v2.5.0.apk" download rel="noopener">⬇ Trackhop-v2.5.0.apk</a><span class="muted">14,8 MB</span></li><li class="asset-item"><a href="https://github.com/xlollx/Trackhop/releases/download/v2.5.0/Trackhop-v2.5.0-play.aab" download rel="noopener">⬇ Trackhop-v2.5.0-play.aab</a><span class="muted">19,6 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Free, open-source playlist sync for Android, Windows, macOS, Linux and Docker. Keeps playlists identical across Spotify, YouTube Music, Apple Music, Amazon Music, TIDAL, Deezer, LiveOne, Anghami, Navidrome, Jellyfin and Plex. Scheduled syncs, easy review of tracks not found. No Trackhop account or server: everything stays on your devices.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=amazon-music">#amazon-music</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=apple-music">#apple-music</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=jellyfin">#jellyfin</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=liveone">#liveone</a><a class="tag" href="../../../index.html?q=music-library">#music-library</a><a class="tag" href="../../../index.html?q=music-playlists">#music-playlists</a><a class="tag" href="../../../index.html?q=navidrome">#navidrome</a><a class="tag" href="../../../index.html?q=playlist">#playlist</a><a class="tag" href="../../../index.html?q=playlist-management">#playlist-management</a><a class="tag" href="../../../index.html?q=playlist-manager">#playlist-manager</a><a class="tag" href="../../../index.html?q=playlist-sync">#playlist-sync</a><a class="tag" href="../../../index.html?q=playlists">#playlists</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=spotify">#spotify</a><a class="tag" href="../../../index.html?q=spotify-playlist">#spotify-playlist</a><a class="tag" href="../../../index.html?q=youtube-music">#youtube-music</a><a class="tag" href="../../../index.html?q=youtube-music-playlist">#youtube-music-playlist</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">12 leituras · 357 agora</span></div>
@@ -116,13 +124,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="xlollx/Trackhop" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/xlollx/Trackhop/releases/download/v2.5.0/Trackhop-v2.5.0.apk" download rel="noopener" title="Baixar o APK de Trackhop (v2.5.0 · 14,8 MB)">⬇ Baixar APK (v2.5.0 · 14,8 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "xlollx/Trackhop", "name": "Trackhop", "owner": "xlollx", "description": "Free, open-source playlist sync for Android, Windows, macOS, Linux and Docker. Keeps playlists identical across Spotify, YouTube Music, Apple Music, Amazon Music, TIDAL, Deezer, LiveOne, Anghami, Navidrome, Jellyfin and Plex. Scheduled syncs, easy review of tracks not found. No Trackhop account or server: everything stays on your devices.", "html_url": "https://github.com/xlollx/Trackhop", "homepage": "https://trackhop.org", "stars": 357, "forks": 13, "language": "Kotlin", "topics": ["amazon-music", "android", "apple-music", "f-droid", "jellyfin", "kotlin", "liveone", "music-library", "music-playlists", "navidrome", "playlist", "playlist-management", "playlist-manager", "playlist-sync", "playlists", "self-hosted", "spotify", "spotify-playlist", "youtube-music", "youtube-music-playlist"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/72248161?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:19Z", "last_synced": "2026-12-28T07:54:16Z", "last_pushed": "2026-12-28T07:28:57Z", "created_at": "2026-09-16T07:25:02Z", "updated_at": "2026-12-27T21:16:50Z", "apk_url": "https://github.com/xlollx/Trackhop/releases/download/v2.5.0/Trackhop-v2.5.0.apk", "apk_name": "Trackhop-v2.5.0.apk", "apk_size": 15540639, "apk_version": "v2.5.0", "apk_checked_at": "2026-12-27T21:50:59Z", "release_tag": "v2.5.0", "release_name": "v2.5.0", "release_body": "**Happy holidays from Trackhop!**\r\n\r\n**What you notice first**\r\n\r\n- **A new sync set for a time of day starts by itself.** Before, it waited until you ran it once by hand. Syncs that never ran start at their next set time after the update.\r\n- **Multi syncs in plain words.** Copy from one playlist to the others, or keep them all equal: you choose at the top, and tap a playlist to say what happens when you change it. The multi syncs you have stay as they are.\r\n- **A copy stopped by YouTube's daily limit goes on by itself**, every day after the limit renews, until it is done. The sync's card says when, and can turn it off. A copy that was already stopped before the update starts again only if you tap *Continue by itself*.\r\n- **Songs your own server no longer has are not taken off your other playlists.** In two-way and multi syncs, a song that left a playlist because its file was deleted, moved or on a disk that is not mounted, or because a service that can tell (Qobuz, TIDAL) withdrew it, stays on the others. The sync says so, and its preview can confirm the removal. On Navidrome, Jellyfin, Emby, Plex and the like it comes back to the playlist when the file does. A server that cannot say whether it still has a song (Kodi, Lyrion, Mopidy, Synology) waits for the preview too. A song you take out yourself is removed from the others as before.\r\n- **A change made right after a sync is seen by the next one.**\r\n- **A playlist added to a multi sync keeps what you had chosen for its songs before**: songs you ignored stay ignored, and the matches you chose by hand are used again, instead of being searched as new.\r\n- **Multi syncs take less time**: however many services they have, up to three are updated at the same moment, never two playlists on one service. On phones with little memory they still go one at a time.\r\n- **Stop on a multi sync stops the whole of it**, and *Stop all* in the notification also stops the syncs that wait.\r\n- **Songs your own server has and its search does not give** are looked for among the artist's songs, on Plex, Jellyfin, Emby, Navidrome, Kodi, Lyrion, Mopidy and others. A search by hand shows that artist's songs first, and more results (for [#220](https://github.com/xlollx/Trackhop/issues/220)).\r\n- **A restored backup no longer empties your lists**: on a Trackhop already in use, the blocklist and the artists and venues you follow are joined with the file's. After a restore the app also says what does not come back by itself, like automatic backups and their folder, with buttons to choose them again.\r\n- **The app opens without a blank screen** when there are many syncs.\r\n- **New sync**: choosing a service that is not connected goes straight to its sign-in or key, then back to the sync. The question about notifications comes after the first sync that went well.\r\n\r\n**Also new**\r\n\r\n- New songs in shared playlists arrive within about an hour, for groups on a channel or a Trackhop server.\r\n- Unplayable tracks: on TIDAL the version that plays takes the old song's place, and Undo puts it back. When a service asks for a pause half way, what was replaced can be undone and the app says what is left.\r\n- The encrypted backup carries the notification channels' keys to and from Desktop and Docker.\r\n- Your own server: an address typed without `http://` works at home, and when https does not answer the app says what to write.\r\n- Accounts: when the phone's secure storage does not open and a sign-in is kept unencrypted, its card says so.\r\n\r\n- App lock: asked again after five minutes away, and Trackhop's pages stay out of the recent apps. Before Android 13 this also turns screenshots of Trackhop off while the lock is on.\r\n- When the phone is full and Trackhop cannot save, it says so and tries again by itself.\r\n- If you do not open Trackhop for two months and Android may pause it, a notification says so before your scheduled syncs stop.\r\n- Playlist files in old encodings (Russian, Greek, Japanese, Chinese and others) are read with", "release_date": "2026-12-25T11:11:14Z", "release_url": "https://github.com/xlollx/Trackhop/releases/tag/v2.5.0", "release_prerelease": 0, "release_assets": [{"name": "Trackhop-v2.5.0.apk", "size": 15540639, "url": "https://github.com/xlollx/Trackhop/releases/download/v2.5.0/Trackhop-v2.5.0.apk"}, {"name": "Trackhop-v2.5.0-play.aab", "size": 20582174, "url": "https://github.com/xlollx/Trackhop/releases/download/v2.5.0/Trackhop-v2.5.0-play.aab"}], "android_stores": [], "snapshots": [{"stars": 356, "forks": 13, "issues": 6, "at": "2026-12-27T19:52:50Z"}, {"stars": 356, "forks": 13, "issues": 6, "at": "2026-12-27T19:53:58Z"}, {"stars": 356, "forks": 13, "issues": 6, "at": "2026-12-27T19:54:56Z"}, {"stars": 357, "forks": 13, "issues": 6, "at": "2026-12-27T21:49:23Z"}, {"stars": 357, "forks": 13, "issues": 6, "at": "2026-12-27T21:50:16Z"}, {"stars": 357, "forks": 13, "issues": 6, "at": "2026-12-27T21:51:07Z"}, {"stars": 357, "forks": 13, "issues": 6, "at": "2026-12-27T22:07:40Z"}, {"stars": 357, "forks": 13, "issues": 6, "at": "2026-12-27T22:08:30Z"}, {"stars": 357, "forks": 13, "issues": 6, "at": "2026-12-27T22:09:17Z"}, {"stars": 357, "forks": 13, "issues": 6, "at": "2026-12-27T22:51:33Z"}, {"stars": 357, "forks": 13, "issues": 6, "at": "2026-12-28T02:47:59Z"}, {"stars": 357, "forks": 13, "issues": 5, "at": "2026-12-28T07:54:03Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>pinky · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/8266075?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>pinky</h1>
-        <div class="muted">DIYgod · DIYgod/pinky</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/8266075?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>pinky</h1>
+          <div class="muted">DIYgod · DIYgod/pinky</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v2026.1227.5 · 26,6 MB)">⬇ APK</span><span class="release-tag">v2026.1227.5</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-android.apk" download rel="noopener" title="Baixar o APK de pinky (v2026.1227.5 · 26,6 MB)">⬇ Baixar APK (v2026.1227.5 · 26,6 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="DIYgod/pinky" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/DIYgod/pinky" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-android.apk" download rel="noopener" title="Baixar o APK de pinky (v2026.1227.5 · 26,6 MB)">⬇ Baixar APK (v2026.1227.5 · 26,6 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="DIYgod/pinky" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn" id="detail-gh-btn" href="https://github.com/DIYgod/pinky" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Let AI use your iPhone or Android phone, with you in the loop: any MCP agent from macOS, Windows or Linux, or Pinky itself, right on the phone.</p>
     <div class="metrics">
       <div class="metric"><b>★ 3.680</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 399</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=iphone">#iphone</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=phone-automation">#phone-automation</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -93,6 +87,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-android.apk" download rel="noopener">⬇ pinky-android.apk</a><span class="muted">26,6 MB</span></li><li class="asset-item"><a href="https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-2026.1227.5-amd64.dmg" download rel="noopener">⬇ pinky-2026.1227.5-amd64.dmg</a><span class="muted">29,6 MB</span></li><li class="asset-item"><a href="https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-2026.1227.5-arm64.dmg" download rel="noopener">⬇ pinky-2026.1227.5-arm64.dmg</a><span class="muted">26,5 MB</span></li><li class="asset-item"><a href="https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-setup-2026.1227.5-amd64.exe" download rel="noopener">⬇ pinky-setup-2026.1227.5-amd64.exe</a><span class="muted">27,4 MB</span></li><li class="asset-item"><a href="https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky_2026.1227.5_amd64.deb" download rel="noopener">⬇ pinky_2026.1227.5_amd64.deb</a><span class="muted">35,5 MB</span></li><li class="asset-item"><a href="https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/changelog.json" download rel="noopener">⬇ changelog.json</a><span class="muted">349 KB</span></li><li class="asset-item"><a href="https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/latest.json" download rel="noopener">⬇ latest.json</a><span class="muted">2 KB</span></li><li class="asset-item"><a href="https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-2026.1227.5-darwin-amd64.zip" download rel="noopener">⬇ pinky-2026.1227.5-darwin-amd64.zip</a><span class="muted">36,5 MB</span></li><li class="asset-item"><a href="https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-2026.1227.5-darwin-arm64.zip" download rel="noopener">⬇ pinky-2026.1227.5-darwin-arm64.zip</a><span class="muted">34,0 MB</span></li><li class="asset-item"><a href="https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-2026.1227.5-linux-amd64.tar.gz" download rel="noopener">⬇ pinky-2026.1227.5-linux-amd64.tar.gz</a><span class="muted">35,8 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Let AI use your iPhone or Android phone, with you in the loop: any MCP agent from macOS, Windows or Linux, or Pinky itself, right on the phone.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=iphone">#iphone</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=phone-automation">#phone-automation</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 3.680 agora</span></div>
@@ -100,13 +108,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="DIYgod/pinky" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-android.apk" download rel="noopener" title="Baixar o APK de pinky (v2026.1227.5 · 26,6 MB)">⬇ Baixar APK (v2026.1227.5 · 26,6 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "DIYgod/pinky", "name": "pinky", "owner": "DIYgod", "description": "Let AI use your iPhone or Android phone, with you in the loop: any MCP agent from macOS, Windows or Linux, or Pinky itself, right on the phone.", "html_url": "https://github.com/DIYgod/pinky", "homepage": "", "stars": 3680, "forks": 399, "language": "Go", "topics": ["ai-agent", "android", "claude-code", "ios", "iphone", "mcp", "mcp-server", "phone-automation"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/8266075?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:22Z", "last_synced": "2026-12-28T02:49:03Z", "last_pushed": "2026-12-28T01:20:37Z", "created_at": "2026-11-06T16:53:14Z", "updated_at": "2026-12-28T02:19:02Z", "apk_url": "https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-android.apk", "apk_name": "pinky-android.apk", "apk_size": 27888495, "apk_version": "v2026.1227.5", "apk_checked_at": "2026-12-27T22:52:42Z", "release_tag": "v2026.1227.5", "release_name": "Pinky 2026.1227.5", "release_body": "- On an iPhone, when another app is in front after Pinky typed text by keys, Pinky now only tells the agent to check the field first, and no longer also to type the text again. Thanks to @HanjingLaura.\n\n---\n\n### 中文\n\n- 在 iPhone 上，Pinky 改用按键输入后，如果最前面是别的应用，现在只会让智能体先核对输入框，不会再同时建议重新输入。感谢 @HanjingLaura。\n\n---\n\n**macOS:** `brew install --cask diygod/tap/pinky`, or the `.dmg` for your Mac below (`arm64` for Apple silicon, `amd64` for Intel).\n**Windows:** `pinky-setup-2026.1227.5-amd64.exe`. **Linux:** `pinky_2026.1227.5_amd64.deb`, or `pinky-2026.1227.5-linux-amd64.tar.gz`.\n**Claude Desktop:** with Pinky installed, open `pinky-2026.1227.5.mcpb` to add Pinky to Claude Desktop as an extension; Settings › Agents in Pinky connects Claude Code, Codex, Cursor and others with a click.", "release_date": "2026-12-27T16:09:22Z", "release_url": "https://github.com/DIYgod/pinky/releases/tag/v2026.1227.5", "release_prerelease": 0, "release_assets": [{"name": "pinky-android.apk", "size": 27888495, "url": "https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-android.apk"}, {"name": "pinky-2026.1227.5-amd64.dmg", "size": 31004244, "url": "https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-2026.1227.5-amd64.dmg"}, {"name": "pinky-2026.1227.5-arm64.dmg", "size": 27839060, "url": "https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-2026.1227.5-arm64.dmg"}, {"name": "pinky-setup-2026.1227.5-amd64.exe", "size": 28727305, "url": "https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-setup-2026.1227.5-amd64.exe"}, {"name": "pinky_2026.1227.5_amd64.deb", "size": 37264466, "url": "https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky_2026.1227.5_amd64.deb"}, {"name": "changelog.json", "size": 357399, "url": "https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/changelog.json"}, {"name": "latest.json", "size": 2034, "url": "https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/latest.json"}, {"name": "pinky-2026.1227.5-darwin-amd64.zip", "size": 38254398, "url": "https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-2026.1227.5-darwin-amd64.zip"}, {"name": "pinky-2026.1227.5-darwin-arm64.zip", "size": 35643917, "url": "https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-2026.1227.5-darwin-arm64.zip"}, {"name": "pinky-2026.1227.5-linux-amd64.tar.gz", "size": 37524740, "url": "https://github.com/DIYgod/pinky/releases/download/v2026.1227.5/pinky-2026.1227.5-linux-amd64.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 3677, "forks": 399, "issues": 28, "at": "2026-12-27T22:52:19Z"}, {"stars": 3680, "forks": 399, "issues": 27, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

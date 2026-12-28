@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>tether · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/39718754?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>tether</h1>
-        <div class="muted">ldakhoa · ldakhoa/tether</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/39718754?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>tether</h1>
+          <div class="muted">ldakhoa · ldakhoa/tether</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.8.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ldakhoa/tether" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://tethercli.space/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/ldakhoa/tether" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ldakhoa/tether" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://tethercli.space/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/ldakhoa/tether" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Mirror and control iOS simulators, iPhones and Android from your Mac or browser. MCP server and CLI for AI coding agents, plus a self-hosted device farm.</p>
     <div class="metrics">
       <div class="metric"><b>★ 51</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 6</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=accessibility-testing">#accessibility-testing</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-emulator">#android-emulator</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=device-farm">#device-farm</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=ios-simulator">#ios-simulator</a><a class="tag" href="../../../index.html?q=iphone-mirroring">#iphone-mirroring</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=mobile-automation">#mobile-automation</a><a class="tag" href="../../../index.html?q=mobile-testing">#mobile-testing</a><a class="tag" href="../../../index.html?q=screen-mirroring">#screen-mirroring</a><a class="tag" href="../../../index.html?q=simulator">#simulator</a><a class="tag" href="../../../index.html?q=swift">#swift</a><a class="tag" href="../../../index.html?q=ui-automation">#ui-automation</a><a class="tag" href="../../../index.html?q=xcode">#xcode</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -106,6 +100,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/ldakhoa/tether/releases/download/v0.8.0/Tether-0.8.0.dmg" download rel="noopener">⬇ Tether-0.8.0.dmg</a><span class="muted">54,7 MB</span></li><li class="asset-item"><a href="https://github.com/ldakhoa/tether/releases/download/v0.8.0/appcast.xml" download rel="noopener">⬇ appcast.xml</a><span class="muted">989 B</span></li><li class="asset-item"><a href="https://github.com/ldakhoa/tether/releases/download/v0.8.0/tether-cli-tether-0.8.0.tgz" download rel="noopener">⬇ tether-cli-tether-0.8.0.tgz</a><span class="muted">49,7 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Mirror and control iOS simulators, iPhones and Android from your Mac or browser. MCP server and CLI for AI coding agents, plus a self-hosted device farm.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=accessibility-testing">#accessibility-testing</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-emulator">#android-emulator</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=device-farm">#device-farm</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=ios-simulator">#ios-simulator</a><a class="tag" href="../../../index.html?q=iphone-mirroring">#iphone-mirroring</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=mobile-automation">#mobile-automation</a><a class="tag" href="../../../index.html?q=mobile-testing">#mobile-testing</a><a class="tag" href="../../../index.html?q=screen-mirroring">#screen-mirroring</a><a class="tag" href="../../../index.html?q=simulator">#simulator</a><a class="tag" href="../../../index.html?q=swift">#swift</a><a class="tag" href="../../../index.html?q=ui-automation">#ui-automation</a><a class="tag" href="../../../index.html?q=xcode">#xcode</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 51 agora</span></div>
@@ -113,13 +121,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="ldakhoa/tether" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://tethercli.space/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "ldakhoa/tether", "name": "tether", "owner": "ldakhoa", "description": "Mirror and control iOS simulators, iPhones and Android from your Mac or browser. MCP server and CLI for AI coding agents, plus a self-hosted device farm.", "html_url": "https://github.com/ldakhoa/tether", "homepage": "https://tethercli.space/", "stars": 51, "forks": 6, "language": "Rust", "topics": ["accessibility-testing", "ai-agents", "android", "android-emulator", "claude-code", "developer-tools", "device-farm", "ios", "ios-simulator", "iphone-mirroring", "macos", "mcp", "mcp-server", "mobile-automation", "mobile-testing", "screen-mirroring", "simulator", "swift", "ui-automation", "xcode"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/39718754?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:40Z", "last_synced": "2026-12-28T07:55:12Z", "last_pushed": "2026-12-28T07:50:09Z", "created_at": "2026-12-03T14:33:02Z", "updated_at": "2026-12-28T04:39:53Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:47:47Z", "release_tag": "v0.8.0", "release_name": "Tether 0.8.0", "release_body": "## Highlights\n\n**A steadier, sharper mirror of your iPhone.** iPhones and iPads whose iOS offers it are now mirrored over the CoreDevice display stream, by USB or Wi-Fi, in full color where the Mac and the device support it. Frames keep the rhythm the device drew them in, up to 60 a second, and each model is drawn with its own frame and Dynamic Island. Plug in the cable while the mirror runs over Wi-Fi and it moves to USB by itself. Screen capture and screenshots remain as fallbacks, and a setting chooses between the sharpest picture and the device's sound. See [real iPhones and iPads](https://github.com/ldakhoa/tether/blob/v0.8.0/docs/devices.md#real-iphones-and-ipads) and [the measurements](https://github.com/ldakhoa/tether/blob/v0.8.0/docs/benchmarks.md).\n\n**Unlock your iPhone from the Mac, a browser or the terminal.** Check **Remember Passcode** in the Unlock keypad once, and Touch ID on the Mac can enter that code the next time. It works with 4 and 6 digit passcodes. An encrypted copy stays on this Mac, tied to its Secure Enclave. Turn **Require Touch ID** off to keep the code in the Keychain alone and unlock with one click. The same keypad is in the browser page, `tether unlock` does it from a terminal, `tether serve` needs no Mac app for it, and agents have `unlock_device`. An agent can use a saved passcode after you allow it and can never read one. A browser uses a passcode saved without Touch ID once you have entered it there with **Remember Passcode** on, or after you allow every paired browser in Settings. See [how it works](https://github.com/ldakhoa/tether/blob/v0.8.0/docs/devices.md#unlocking-an-iphone-or-ipad).\n\n**See what a device needs from you, in the browser too.** When an agent meets a passcode prompt, a locked device or a sign-in, a small card over the device says so and takes the passcode. The browser page shows the same card and can send you a notification.\n\n**Book devices from scripts, CI and agents.** Bookings wait in a queue with priorities, survive a lost connection and hand devices back clean. Files, ports, recordings and app launches end with the hold they belong to. Start with [device control for agents and CI](https://github.com/ldakhoa/tether/blob/v0.8.0/docs/fleet-device-control.md).\n\n**Run a fleet from the terminal.** `tether hub init` sets up a hub, and Linux machines with KVM can [lend disposable Android emulators](https://github.com/ldakhoa/tether/blob/v0.8.0/docs/fleet-disposable-workers.md#workers-on-a-linux-machine). [`tether update`](https://github.com/ldakhoa/tether/blob/v0.8.0/docs/fleet-operations.md#update-tether) replaces an installed Tether and goes back if the new version does not start.\n\n**Take over from an agent.** Taking control of a device stops the agent's run, and what it left running is stopped before the next person gets the device. References now tell repeated controls apart, such as an Edit button on every card of a list.\n\n**Follow a fleet in the browser.** Watch agents' devices in a live grid, search, go through a run step by step and import a build from an HTTPS link.\n\n## Worth knowing when you update a fleet\n\n- Launching an app in a flow or from an agent waits up to 30 seconds for its first screen instead of 5. A screen that draws sooner costs no more. For a game or another app that draws no accessibility elements, [set `wait_seconds: 5`](https://github.com/ldakhoa/tether/blob/v0.8.0/docs/flows.md) to keep the old wait.\n- In the `tether` command, `--socket` now wins over `TETHER_URL` and a saved connection.\n- Disposable emulators run in a sandbox without Bluetooth, are offered a few seconds later and end when Android restarts.\n- The fleet protocol only gains fields, so older Macs, clients and hubs keep working without the new parts.\n\n## What's Changed\n* Check each disposable Fleet worker before the next job by @ldakhoa in https://github.com/ldakhoa/tether/pull/93\n* Measure recording time and observe camera and display changes in tests by @ldakhoa in https://github.co", "release_date": "2026-12-24T11:49:34Z", "release_url": "https://github.com/ldakhoa/tether/releases/tag/v0.8.0", "release_prerelease": 0, "release_assets": [{"name": "Tether-0.8.0.dmg", "size": 57356746, "url": "https://github.com/ldakhoa/tether/releases/download/v0.8.0/Tether-0.8.0.dmg"}, {"name": "appcast.xml", "size": 989, "url": "https://github.com/ldakhoa/tether/releases/download/v0.8.0/appcast.xml"}, {"name": "tether-cli-tether-0.8.0.tgz", "size": 52164660, "url": "https://github.com/ldakhoa/tether/releases/download/v0.8.0/tether-cli-tether-0.8.0.tgz"}], "android_stores": [], "snapshots": [{"stars": 49, "forks": 6, "issues": 3, "at": "2026-12-27T22:51:33Z"}, {"stars": 51, "forks": 6, "issues": 2, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

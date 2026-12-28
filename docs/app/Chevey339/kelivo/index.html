@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>kelivo · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/49580479?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>kelivo</h1>
-        <div class="muted">Chevey339 · Chevey339/kelivo</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/49580479?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>kelivo</h1>
+          <div class="muted">Chevey339 · Chevey339/kelivo</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.3.10 · 47,6 MB)">⬇ APK</span><span class="release-tag">v1.3.10</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_android_1.3.10%2B95_arm64-v8a.apk" download rel="noopener" title="Baixar o APK de kelivo (v1.3.10 · 47,6 MB)">⬇ Baixar APK (v1.3.10 · 47,6 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Chevey339/kelivo" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://kelivo.psycheas.top" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Chevey339/kelivo" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_android_1.3.10%2B95_arm64-v8a.apk" download rel="noopener" title="Baixar o APK de kelivo (v1.3.10 · 47,6 MB)">⬇ Baixar APK (v1.3.10 · 47,6 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Chevey339/kelivo" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://kelivo.psycheas.top" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/Chevey339/kelivo" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A Flutter LLM Chat Client. Support Mobile &amp; Desktop.</p>
     <div class="metrics">
       <div class="metric"><b>★ 5.217</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 621</b><span>forks</span></div>
-      <div class="metric"><b>Dart</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Dart</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=chatbot">#chatbot</a><a class="tag" href="../../../index.html?q=chatbox">#chatbox</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=flutter-apps">#flutter-apps</a><a class="tag" href="../../../index.html?q=harmony">#harmony</a><a class="tag" href="../../../index.html?q=harmonyos">#harmonyos</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=openharmony">#openharmony</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -110,6 +104,20 @@ Full Changelog: https://github.com/Chevey339/kelivo/compare/v1.3.9...v1.3.10</di
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_android_1.3.10%2B95_arm64-v8a.apk" download rel="noopener">⬇ Kelivo_android_1.3.10+95_arm64-v8a.apk</a><span class="muted">47,6 MB</span></li><li class="asset-item"><a href="https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_android_1.3.10%2B95_armeabi-v7a.apk" download rel="noopener">⬇ Kelivo_android_1.3.10+95_armeabi-v7a.apk</a><span class="muted">48,1 MB</span></li><li class="asset-item"><a href="https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_android_1.3.10%2B95_x86_64.apk" download rel="noopener">⬇ Kelivo_android_1.3.10+95_x86_64.apk</a><span class="muted">49,0 MB</span></li><li class="asset-item"><a href="https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo-1.3.10%2B95-NoImpeller-x86_64.AppImage" download rel="noopener">⬇ Kelivo-1.3.10+95-NoImpeller-x86_64.AppImage</a><span class="muted">122,4 MB</span></li><li class="asset-item"><a href="https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo-1.3.10%2B95-x86_64.AppImage" download rel="noopener">⬇ Kelivo-1.3.10+95-x86_64.AppImage</a><span class="muted">122,4 MB</span></li><li class="asset-item"><a href="https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_linux_1.3.10%2B95-NoImpeller_amd64.deb" download rel="noopener">⬇ Kelivo_linux_1.3.10+95-NoImpeller_amd64.deb</a><span class="muted">34,6 MB</span></li><li class="asset-item"><a href="https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_linux_1.3.10%2B95-NoImpeller_arm64.deb" download rel="noopener">⬇ Kelivo_linux_1.3.10+95-NoImpeller_arm64.deb</a><span class="muted">33,4 MB</span></li><li class="asset-item"><a href="https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_linux_1.3.10%2B95_amd64.deb" download rel="noopener">⬇ Kelivo_linux_1.3.10+95_amd64.deb</a><span class="muted">34,6 MB</span></li><li class="asset-item"><a href="https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_linux_1.3.10%2B95_arm64.deb" download rel="noopener">⬇ Kelivo_linux_1.3.10+95_arm64.deb</a><span class="muted">33,4 MB</span></li><li class="asset-item"><a href="https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_macos_1.3.10%2B95-NoImpeller.dmg" download rel="noopener">⬇ Kelivo_macos_1.3.10+95-NoImpeller.dmg</a><span class="muted">86,2 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A Flutter LLM Chat Client. Support Mobile &amp; Desktop.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=chatbot">#chatbot</a><a class="tag" href="../../../index.html?q=chatbox">#chatbox</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=flutter-apps">#flutter-apps</a><a class="tag" href="../../../index.html?q=harmony">#harmony</a><a class="tag" href="../../../index.html?q=harmonyos">#harmonyos</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=openharmony">#openharmony</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">61 leituras · 5.217 agora</span></div>
@@ -117,13 +125,22 @@ Full Changelog: https://github.com/Chevey339/kelivo/compare/v1.3.9...v1.3.10</di
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Chevey339/kelivo" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_android_1.3.10%2B95_arm64-v8a.apk" download rel="noopener" title="Baixar o APK de kelivo (v1.3.10 · 47,6 MB)">⬇ Baixar APK (v1.3.10 · 47,6 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "Chevey339/kelivo", "name": "kelivo", "owner": "Chevey339", "description": "A Flutter LLM Chat Client. Support Mobile & Desktop.", "html_url": "https://github.com/Chevey339/kelivo", "homepage": "https://kelivo.psycheas.top", "stars": 5217, "forks": 621, "language": "Dart", "topics": ["ai", "android", "chatbot", "chatbox", "flutter", "flutter-apps", "harmony", "harmonyos", "ios", "llm", "openharmony"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/49580479?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:57Z", "last_synced": "2026-12-28T07:55:17Z", "last_pushed": "2026-12-28T06:51:59Z", "created_at": "2025-08-29T08:57:55Z", "updated_at": "2026-12-28T07:52:56Z", "apk_url": "https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_android_1.3.10%2B95_arm64-v8a.apk", "apk_name": "Kelivo_android_1.3.10+95_arm64-v8a.apk", "apk_size": 49870706, "apk_version": "v1.3.10", "apk_checked_at": "2026-12-27T21:49:54Z", "release_tag": "v1.3.10", "release_name": "v1.3.10", "release_body": "## What's Changed\n\n- feat: Add assistant subtask delegation with concurrent subagents, favorite model selection, follow-ups, and promotion to standalone chats.\n- feat: Add assistant-scoped app control to inspect and update Kelivo settings in chat with approval prompts and undo.\n- feat: Redesign the mobile provider details page.\n- feat: Add an optional two-line layout and scrubbable right-side provider index to the mobile model picker.\n- feat: Support per-request context-length pricing tiers and fixed per-request model pricing.\n- feat: Add options to show cumulative conversation cost in token details and display the message usage footer in English.\n- feat: Support GPT-6.3 Astra audio and hosted video inputs in the OpenAI Responses API.\n- feat: Add Volcengine Doubao Speech 3.0 and 2.0 text-to-speech services.\n- feat: Support Nano Banana 3 image generation options in Creation, including 8K resolution, transparent backgrounds, and output formats.\n- feat: Allow previewing draft reference images in the Creation workbench.\n- feat: Add a setting to choose whether chat titles generate after the first message or the first reply.\n- feat: Add long-press image actions in the Android built-in browser to save, copy, copy image address, or open externally.\n- feat: Allow revisiting the current version's release notes from the About header.\n- feat: Show confirmation feedback after duplicating a conversation and add haptic feedback when copying translations.\n- fix: Honor OpenAI Codex reasoning effort presets and enable Fast mode for GPT-6.3 Astra.\n- fix: Preserve original message timestamps across context compression, edits, and conversation copies, and show the configured model display name in compression settings.\n- fix: Preserve decimal precision for partial cache hit rates so they are not rounded to 0% or 100%.\n- fix: Honor aspect ratios and custom sizes on OpenAI-compatible image endpoints, show friendly model names, and sharpen high-density covers in Creation.\n- fix: Restore chat reading position when returning from Creation and keep the Android navigation bar transparent on the Creation page.\n- fix: Fix desktop input focus after sending, keyboard paging when replies scroll off-screen, and duplicate reasoning titles during rapid slider drags.\n- fix: Keep keyboard-shared stickers in the focused chat composer on Android.\n- fix: Refine mobile chat font size adjustment to 1% steps and fix mobile assistant tab sizing and tool detail header alignment.\n- fix: Isolate orphan session cleanup failures, recover inaccessible orphan directories, and protect active terminal sessions.\n- fix: Skip unreadable entries, sockets, and pipes during recursive workspace grep and glob searches.\n- fix: Recognize additional OpenRouter model families and Dots with updated grouping and icons.\n- fix: Reword the shared skill prompt to avoid triggering HTTP 429 errors on Antigravity.\n\nFull Changelog: https://github.com/Chevey339/kelivo/compare/v1.3.9...v1.3.10", "release_date": "2026-12-14T04:08:41Z", "release_url": "https://github.com/Chevey339/kelivo/releases/tag/v1.3.10", "release_prerelease": 0, "release_assets": [{"name": "Kelivo_android_1.3.10+95_arm64-v8a.apk", "size": 49870706, "url": "https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_android_1.3.10%2B95_arm64-v8a.apk"}, {"name": "Kelivo_android_1.3.10+95_armeabi-v7a.apk", "size": 50404654, "url": "https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_android_1.3.10%2B95_armeabi-v7a.apk"}, {"name": "Kelivo_android_1.3.10+95_x86_64.apk", "size": 51424018, "url": "https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_android_1.3.10%2B95_x86_64.apk"}, {"name": "Kelivo-1.3.10+95-NoImpeller-x86_64.AppImage", "size": 128326136, "url": "https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo-1.3.10%2B95-NoImpeller-x86_64.AppImage"}, {"name": "Kelivo-1.3.10+95-x86_64.AppImage", "size": 128326136, "url": "https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo-1.3.10%2B95-x86_64.AppImage"}, {"name": "Kelivo_linux_1.3.10+95-NoImpeller_amd64.deb", "size": 36268244, "url": "https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_linux_1.3.10%2B95-NoImpeller_amd64.deb"}, {"name": "Kelivo_linux_1.3.10+95-NoImpeller_arm64.deb", "size": 34988560, "url": "https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_linux_1.3.10%2B95-NoImpeller_arm64.deb"}, {"name": "Kelivo_linux_1.3.10+95_amd64.deb", "size": 36273630, "url": "https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_linux_1.3.10%2B95_amd64.deb"}, {"name": "Kelivo_linux_1.3.10+95_arm64.deb", "size": 34986998, "url": "https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_linux_1.3.10%2B95_arm64.deb"}, {"name": "Kelivo_macos_1.3.10+95-NoImpeller.dmg", "size": 90409551, "url": "https://github.com/Chevey339/kelivo/releases/download/v1.3.10/Kelivo_macos_1.3.10%2B95-NoImpeller.dmg"}], "android_stores": [], "snapshots": [{"stars": 5179, "forks": 609, "issues": 767, "at": "2026-12-24T19:46:37Z"}, {"stars": 5179, "forks": 609, "issues": 767, "at": "2026-12-24T19:47:03Z"}, {"stars": 5179, "forks": 609, "issues": 767, "at": "2026-12-24T19:47:28Z"}, {"stars": 5180, "forks": 610, "issues": 767, "at": "2026-12-25T00:05:29Z"}, {"stars": 5180, "forks": 610, "issues": 767, "at": "2026-12-25T00:05:53Z"}, {"stars": 5180, "forks": 610, "issues": 767, "at": "2026-12-25T00:06:18Z"}, {"stars": 5187, "forks": 611, "issues": 769, "at": "2026-12-25T05:50:47Z"}, {"stars": 5187, "forks": 611, "issues": 769, "at": "2026-12-25T05:51:11Z"}, {"stars": 5187, "forks": 611, "issues": 769, "at": "2026-12-25T05:51:35Z"}, {"stars": 5191, "forks": 613, "issues": 773, "at": "2026-12-25T13:33:23Z"}, {"stars": 5191, "forks": 613, "issues": 773, "at": "2026-12-25T13:33:48Z"}, {"stars": 5191, "forks": 613, "issues": 773, "at": "2026-12-25T13:34:13Z"}, {"stars": 5191, "forks": 615, "issues": 774, "at": "2026-12-25T19:26:51Z"}, {"stars": 5191, "forks": 615, "issues": 774, "at": "2026-12-25T19:27:15Z"}, {"stars": 5191, "forks": 615, "issues": 774, "at": "2026-12-25T19:27:38Z"}, {"stars": 5191, "forks": 615, "issues": 774, "at": "2026-12-25T19:36:22Z"}, {"stars": 5191, "forks": 615, "issues": 774, "at": "2026-12-25T19:36:49Z"}, {"stars": 5191, "forks": 615, "issues": 774, "at": "2026-12-25T19:37:15Z"}, {"stars": 5192, "forks": 615, "issues": 774, "at": "2026-12-25T23:32:59Z"}, {"stars": 5192, "forks": 615, "issues": 774, "at": "2026-12-25T23:33:25Z"}, {"stars": 5192, "forks": 615, "issues": 774, "at": "2026-12-25T23:33:50Z"}, {"stars": 5192, "forks": 615, "issues": 772, "at": "2026-12-26T03:20:08Z"}, {"stars": 5192, "forks": 615, "issues": 772, "at": "2026-12-26T03:20:34Z"}, {"stars": 5192, "forks": 615, "issues": 772, "at": "2026-12-26T03:20:59Z"}, {"stars": 5196, "forks": 614, "issues": 773, "at": "2026-12-26T10:33:50Z"}, {"stars": 5196, "forks": 614, "issues": 773, "at": "2026-12-26T10:34:18Z"}, {"stars": 5196, "forks": 614, "issues": 773, "at": "2026-12-26T10:34:45Z"}, {"stars": 5204, "forks": 615, "issues": 776, "at": "2026-12-26T16:38:02Z"}, {"stars": 5204, "forks": 615, "issues": 776, "at": "2026-12-26T16:38:29Z"}, {"stars": 5204, "forks": 615, "issues": 776, "at": "2026-12-26T16:38:56Z"}, {"stars": 5204, "forks": 616, "issues": 777, "at": "2026-12-26T20:47:17Z"}, {"stars": 5204, "forks": 616, "issues": 777, "at": "2026-12-26T20:47:45Z"}, {"stars": 5204, "forks": 616, "issues": 777, "at": "2026-12-26T20:48:10Z"}, {"stars": 5203, "forks": 616, "issues": 778, "at": "2026-12-27T00:36:18Z"}, {"stars": 5203, "forks": 616, "issues": 778, "at": "2026-12-27T00:36:46Z"}, {"stars": 5203, "forks": 616, "issues": 778, "at": "2026-12-27T00:37:12Z"}, {"stars": 5204, "forks": 617, "issues": 778, "at": "2026-12-27T06:32:33Z"}, {"stars": 5204, "forks": 617, "issues": 778, "at": "2026-12-27T06:32:59Z"}, {"stars": 5204, "forks": 617, "issues": 778, "at": "2026-12-27T06:33:26Z"}, {"stars": 5207, "forks": 619, "issues": 779, "at": "2026-12-27T13:22:27Z"}, {"stars": 5207, "forks": 619, "issues": 779, "at": "2026-12-27T13:22:54Z"}, {"stars": 5207, "forks": 619, "issues": 779, "at": "2026-12-27T13:23:20Z"}, {"stars": 5207, "forks": 619, "issues": 779, "at": "2026-12-27T13:55:05Z"}, {"stars": 5207, "forks": 619, "issues": 779, "at": "2026-12-27T13:55:31Z"}, {"stars": 5207, "forks": 619, "issues": 779, "at": "2026-12-27T13:55:57Z"}, {"stars": 5210, "forks": 619, "issues": 779, "at": "2026-12-27T18:49:56Z"}, {"stars": 5210, "forks": 619, "issues": 779, "at": "2026-12-27T18:50:22Z"}, {"stars": 5210, "forks": 619, "issues": 779, "at": "2026-12-27T18:50:50Z"}, {"stars": 5210, "forks": 619, "issues": 779, "at": "2026-12-27T19:52:50Z"}, {"stars": 5210, "forks": 619, "issues": 779, "at": "2026-12-27T19:53:58Z"}, {"stars": 5210, "forks": 619, "issues": 779, "at": "2026-12-27T19:54:56Z"}, {"stars": 5210, "forks": 619, "issues": 779, "at": "2026-12-27T21:49:23Z"}, {"stars": 5210, "forks": 619, "issues": 779, "at": "2026-12-27T21:50:16Z"}, {"stars": 5210, "forks": 619, "issues": 779, "at": "2026-12-27T21:51:07Z"}, {"stars": 5211, "forks": 619, "issues": 779, "at": "2026-12-27T22:07:40Z"}, {"stars": 5211, "forks": 619, "issues": 779, "at": "2026-12-27T22:08:30Z"}, {"stars": 5211, "forks": 619, "issues": 779, "at": "2026-12-27T22:09:17Z"}, {"stars": 5211, "forks": 619, "issues": 779, "at": "2026-12-27T22:50:41Z"}, {"stars": 5211, "forks": 620, "issues": 777, "at": "2026-12-28T02:47:59Z"}, {"stars": 5217, "forks": 621, "issues": 779, "at": "2026-12-28T07:54:03Z"}, {"stars": 5217, "forks": 621, "issues": 779, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

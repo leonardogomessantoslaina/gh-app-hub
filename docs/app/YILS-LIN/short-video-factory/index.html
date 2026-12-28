@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>short-video-factory · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/62397373?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>short-video-factory</h1>
-        <div class="muted">YILS-LIN · YILS-LIN/short-video-factory</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/62397373?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>short-video-factory</h1>
+          <div class="muted">YILS-LIN · YILS-LIN/short-video-factory</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.5.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="YILS-LIN/short-video-factory" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://short-video-factory.yils.blog" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/YILS-LIN/short-video-factory" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="YILS-LIN/short-video-factory" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://short-video-factory.yils.blog" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/YILS-LIN/short-video-factory" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">一键生成产品营销与泛内容短视频，AI批量自动剪辑，高颜值跨平台桌面端工具 One click generation of product marketing and general content short videos, AI batch automatic cliping, beautiful cross platform desktop tool</p>
     <div class="metrics">
       <div class="metric"><b>★ 6.560</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 891</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>25/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>25/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=automatic">#automatic</a><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=clipping">#clipping</a><a class="tag" href="../../../index.html?q=cross-platform">#cross-platform</a><a class="tag" href="../../../index.html?q=desktop">#desktop</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=mac">#mac</a><a class="tag" href="../../../index.html?q=marketing">#marketing</a><a class="tag" href="../../../index.html?q=pc">#pc</a><a class="tag" href="../../../index.html?q=product">#product</a><a class="tag" href="../../../index.html?q=shortvideo">#shortvideo</a><a class="tag" href="../../../index.html?q=tiktok">#tiktok</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -141,6 +135,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/YILS-LIN/short-video-factory/releases/download/v1.5.0/short-video-factory-1.5.0-linux-x86_64.AppImage" download rel="noopener">⬇ short-video-factory-1.5.0-linux-x86_64.AppImage</a><span class="muted">147,9 MB</span></li><li class="asset-item"><a href="https://github.com/YILS-LIN/short-video-factory/releases/download/v1.5.0/short-video-factory-1.5.0-mac-universal-installer.dmg" download rel="noopener">⬇ short-video-factory-1.5.0-mac-universal-installer.dmg</a><span class="muted">267,4 MB</span></li><li class="asset-item"><a href="https://github.com/YILS-LIN/short-video-factory/releases/download/v1.5.0/short-video-factory-1.5.0-win-x64-setup.exe" download rel="noopener">⬇ short-video-factory-1.5.0-win-x64-setup.exe</a><span class="muted">106,8 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">一键生成产品营销与泛内容短视频，AI批量自动剪辑，高颜值跨平台桌面端工具 One click generation of product marketing and general content short videos, AI batch automatic cliping, beautiful cross platform desktop tool</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=automatic">#automatic</a><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=clipping">#clipping</a><a class="tag" href="../../../index.html?q=cross-platform">#cross-platform</a><a class="tag" href="../../../index.html?q=desktop">#desktop</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=mac">#mac</a><a class="tag" href="../../../index.html?q=marketing">#marketing</a><a class="tag" href="../../../index.html?q=pc">#pc</a><a class="tag" href="../../../index.html?q=product">#product</a><a class="tag" href="../../../index.html?q=shortvideo">#shortvideo</a><a class="tag" href="../../../index.html?q=tiktok">#tiktok</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 6.560 agora</span></div>
@@ -148,13 +156,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="YILS-LIN/short-video-factory" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://short-video-factory.yils.blog" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "YILS-LIN/short-video-factory", "name": "short-video-factory", "owner": "YILS-LIN", "description": "一键生成产品营销与泛内容短视频，AI批量自动剪辑，高颜值跨平台桌面端工具 One click generation of product marketing and general content short videos, AI batch automatic cliping, beautiful cross platform desktop tool", "html_url": "https://github.com/YILS-LIN/short-video-factory", "homepage": "https://short-video-factory.yils.blog", "stars": 6560, "forks": 891, "language": "TypeScript", "topics": ["ai", "automatic", "automation", "clipping", "cross-platform", "desktop", "linux", "mac", "marketing", "pc", "product", "shortvideo", "tiktok", "windows"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/62397373?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:36Z", "last_synced": "2026-12-28T07:55:50Z", "last_pushed": "2026-12-25T08:24:35Z", "created_at": "2025-07-09T05:55:44Z", "updated_at": "2026-12-28T03:48:36Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:54:34Z", "release_tag": "v1.5.0", "release_name": "v1.5.0", "release_body": "## [v1.5.0] - 2026-12-12\r\n\r\n<\!-- i18n:en:start -->\r\n\r\n### Video Cover Editor\r\n\r\n- Create a cover from the first frame or drag the timeline to pick a shot and fine-tune it with the arrow keys\r\n- Add multiple text layers and adjust the font size, color, outline and position of each layer\r\n- Export a cover image on its own or also save a new MP4 that shows the cover for about 0.1 seconds at the start. Both files go beside the original video, which stays intact\r\n\r\n### AI Models\r\n\r\n- Search 30+ provider presets, including DeepSeek, Qwen, Doubao, GLM, Kimi, OpenAI and Gemini, with shortcuts to sign up, get API keys and check model documentation\r\n- Generate scripts with locally hosted models using the Ollama and LM Studio presets\r\n- Fetch available models directly from supported providers or enter a model ID manually\r\n- Save multiple configurations, add custom endpoints, drag providers to reorder them and switch models without re-entering credentials\r\n- Test multiple provider connections in parallel and review each result separately\r\n\r\n### Network Proxy\r\n\r\n- Choose a direct connection, the system proxy or a custom proxy for AI requests, speech synthesis, update checks and announcements\r\n- Use username and password authentication and test the proxy before saving, with separate diagnostics for connection, authentication and certificate errors\r\n\r\n### Fixed & Optimized\r\n\r\n- Fix full-screen playback and unify video preview styling and control labels across languages\r\n- Prevent accidental dialog dismissal when clicking the backdrop\r\n- Improve the layout of the multilingual README files\r\n<\!-- i18n:en:end -->\r\n\r\n<\!-- i18n:zh-CN:start -->\r\n\r\n### 视频封面编辑器\r\n\r\n- 直接从视频中选取封面画面，可一键选取首帧，也可拖动时间轴选帧，再用方向键微调\r\n- 支持添加多层文字，分别调整字号、颜色、描边和位置\r\n- 可单独导出封面图片，也可同时另存一份在片头展示约 0.1 秒封面的 MP4 视频。图片和新视频都保存在原视频所在文件夹，原视频保持不变\r\n\r\n### AI 模型管理\r\n\r\n- 内置 30+ AI 供应商预设，支持搜索 DeepSeek、通义千问、豆包、智谱、Kimi、OpenAI、Gemini 等服务，并提供注册、获取 API Key 和查看模型说明的快捷入口\r\n- 新增 Ollama 和 LM Studio 预设，可使用本地部署的大模型生成文案\r\n- 支持从供应商接口获取可用模型列表，也可手动输入模型 ID\r\n- 支持保存多套配置、自定义接口地址和拖拽排序，切换模型时无需重复填写密钥\r\n- 支持同时测试多个供应商的连接，分别查看测试结果\r\n\r\n### 网络代理\r\n\r\n- 支持直连、系统代理和自定义代理三种模式，统一管理 AI 模型请求、语音合成、更新检查和公告的网络连接\r\n- 自定义代理支持用户名和密码认证，可在保存前测试连接，区分网络不通、认证失败和证书异常等问题\r\n\r\n### 修复与优化\r\n\r\n- 修复视频预览全屏播放问题，统一预览样式和播放控件的多语言文案\r\n- 避免误点背景关闭弹窗\r\n- 优化多语言 README 排版\r\n<\!-- i18n:zh-CN:end -->\r\n\r\n为方便大家下载，传了一份网盘，可以订阅链接，会同步更新：\r\n夸克网盘：https://pan.quark.cn/s/8f958543d20e?pwd=8qe3\r\n百度网盘：https://pan.baidu.com/s/1o-vGG_bli8NrhCbyT_8sGA?pwd=mi4c", "release_date": "2026-12-12T08:04:28Z", "release_url": "https://github.com/YILS-LIN/short-video-factory/releases/tag/v1.5.0", "release_prerelease": 0, "release_assets": [{"name": "short-video-factory-1.5.0-linux-x86_64.AppImage", "size": 155104250, "url": "https://github.com/YILS-LIN/short-video-factory/releases/download/v1.5.0/short-video-factory-1.5.0-linux-x86_64.AppImage"}, {"name": "short-video-factory-1.5.0-mac-universal-installer.dmg", "size": 280382899, "url": "https://github.com/YILS-LIN/short-video-factory/releases/download/v1.5.0/short-video-factory-1.5.0-mac-universal-installer.dmg"}, {"name": "short-video-factory-1.5.0-win-x64-setup.exe", "size": 112038501, "url": "https://github.com/YILS-LIN/short-video-factory/releases/download/v1.5.0/short-video-factory-1.5.0-win-x64-setup.exe"}], "android_stores": [], "snapshots": [{"stars": 6559, "forks": 889, "issues": 19, "at": "2026-12-27T22:52:19Z"}, {"stars": 6560, "forks": 891, "issues": 21, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

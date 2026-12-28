@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>Dooz · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/5001708?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>Dooz</h1>
-        <div class="muted">yamin8000 · yamin8000/Dooz</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/5001708?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Dooz</h1>
+          <div class="muted">yamin8000 · yamin8000/Dooz</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (1.0.24 · 1,8 MB)">⬇ APK</span><span class="release-tag">1.0.24</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/yamin8000/Dooz/releases/download/1.0.24/io.github.yamin8000.dooz-v24-n1.0.24-release.apk" download rel="noopener" title="Baixar o APK de Dooz (1.0.24 · 1,8 MB)">⬇ Baixar APK (1.0.24 · 1,8 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="yamin8000/Dooz" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/yamin8000/Dooz" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/yamin8000/Dooz/releases/download/1.0.24/io.github.yamin8000.dooz-v24-n1.0.24-release.apk" download rel="noopener" title="Baixar o APK de Dooz (1.0.24 · 1,8 MB)">⬇ Baixar APK (1.0.24 · 1,8 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="yamin8000/Dooz" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn" id="detail-gh-btn" href="https://github.com/yamin8000/Dooz" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Dooz or Tic-tac-toe is a simple pen-and-paper game. I created this implementation using Kotlin and Jetpack Compose for Android devices.</p>
     <div class="metrics">
       <div class="metric"><b>★ 107</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 14</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>16/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>16/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=compose">#compose</a><a class="tag" href="../../../index.html?q=dynamic-color">#dynamic-color</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=fdroid">#fdroid</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=free">#free</a><a class="tag" href="../../../index.html?q=game">#game</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=libre">#libre</a><a class="tag" href="../../../index.html?q=material-you">#material-you</a><a class="tag" href="../../../index.html?q=material-you-3">#material-you-3</a><a class="tag" href="../../../index.html?q=material3">#material3</a><a class="tag" href="../../../index.html?q=tic-tac-toe">#tic-tac-toe</a><a class="tag" href="../../../index.html?q=version-catalog">#version-catalog</a><a class="tag" href="../../../index.html?q=xo-game">#xo-game</a><a class="tag" href="../../../index.html?q=xogame">#xogame</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -81,6 +75,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/yamin8000/Dooz/releases/download/1.0.24/io.github.yamin8000.dooz-v24-n1.0.24-release.apk" download rel="noopener">⬇ io.github.yamin8000.dooz-v24-n1.0.24-release.apk</a><span class="muted">1,8 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Dooz or Tic-tac-toe is a simple pen-and-paper game. I created this implementation using Kotlin and Jetpack Compose for Android devices.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=compose">#compose</a><a class="tag" href="../../../index.html?q=dynamic-color">#dynamic-color</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=fdroid">#fdroid</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=free">#free</a><a class="tag" href="../../../index.html?q=game">#game</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=libre">#libre</a><a class="tag" href="../../../index.html?q=material-you">#material-you</a><a class="tag" href="../../../index.html?q=material-you-3">#material-you-3</a><a class="tag" href="../../../index.html?q=material3">#material3</a><a class="tag" href="../../../index.html?q=tic-tac-toe">#tic-tac-toe</a><a class="tag" href="../../../index.html?q=version-catalog">#version-catalog</a><a class="tag" href="../../../index.html?q=xo-game">#xo-game</a><a class="tag" href="../../../index.html?q=xogame">#xogame</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">12 leituras · 107 agora</span></div>
@@ -88,13 +96,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="yamin8000/Dooz" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/yamin8000/Dooz/releases/download/1.0.24/io.github.yamin8000.dooz-v24-n1.0.24-release.apk" download rel="noopener" title="Baixar o APK de Dooz (1.0.24 · 1,8 MB)">⬇ Baixar APK (1.0.24 · 1,8 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "yamin8000/Dooz", "name": "Dooz", "owner": "yamin8000", "description": " Dooz or Tic-tac-toe is a simple pen-and-paper game. I created this implementation using Kotlin and Jetpack Compose for Android devices.", "html_url": "https://github.com/yamin8000/Dooz", "homepage": "", "stars": 107, "forks": 14, "language": "Kotlin", "topics": ["android", "compose", "dynamic-color", "f-droid", "fdroid", "foss", "free", "game", "jetpack-compose", "kotlin", "libre", "material-you", "material-you-3", "material3", "tic-tac-toe", "version-catalog", "xo-game", "xogame"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/5001708?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:20Z", "last_synced": "2026-12-28T07:54:16Z", "last_pushed": "2026-12-16T23:45:47Z", "created_at": "2022-03-01T19:26:46Z", "updated_at": "2026-11-19T12:41:31Z", "apk_url": "https://github.com/yamin8000/Dooz/releases/download/1.0.24/io.github.yamin8000.dooz-v24-n1.0.24-release.apk", "apk_name": "io.github.yamin8000.dooz-v24-n1.0.24-release.apk", "apk_size": 1842488, "apk_version": "1.0.24", "apk_checked_at": "2026-12-27T21:51:39Z", "release_tag": "1.0.24", "release_name": "1.0.24", "release_body": "**Full Changelog**: https://github.com/yamin8000/Dooz/compare/1.0.23...1.0.24", "release_date": "2026-10-09T19:35:11Z", "release_url": "https://github.com/yamin8000/Dooz/releases/tag/1.0.24", "release_prerelease": 0, "release_assets": [{"name": "io.github.yamin8000.dooz-v24-n1.0.24-release.apk", "size": 1842488, "url": "https://github.com/yamin8000/Dooz/releases/download/1.0.24/io.github.yamin8000.dooz-v24-n1.0.24-release.apk"}], "android_stores": [], "snapshots": [{"stars": 107, "forks": 14, "issues": 17, "at": "2026-12-27T19:52:50Z"}, {"stars": 107, "forks": 14, "issues": 17, "at": "2026-12-27T19:53:58Z"}, {"stars": 107, "forks": 14, "issues": 17, "at": "2026-12-27T19:54:56Z"}, {"stars": 107, "forks": 14, "issues": 17, "at": "2026-12-27T21:49:23Z"}, {"stars": 107, "forks": 14, "issues": 17, "at": "2026-12-27T21:50:16Z"}, {"stars": 107, "forks": 14, "issues": 17, "at": "2026-12-27T21:51:07Z"}, {"stars": 107, "forks": 14, "issues": 17, "at": "2026-12-27T22:07:40Z"}, {"stars": 107, "forks": 14, "issues": 17, "at": "2026-12-27T22:08:30Z"}, {"stars": 107, "forks": 14, "issues": 17, "at": "2026-12-27T22:09:17Z"}, {"stars": 107, "forks": 14, "issues": 17, "at": "2026-12-27T22:51:33Z"}, {"stars": 107, "forks": 14, "issues": 17, "at": "2026-12-28T02:47:59Z"}, {"stars": 107, "forks": 14, "issues": 17, "at": "2026-12-28T07:54:03Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

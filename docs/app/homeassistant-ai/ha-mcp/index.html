@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>ha-mcp · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/232192432?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>ha-mcp</h1>
-        <div class="muted">homeassistant-ai · homeassistant-ai/ha-mcp</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/232192432?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>ha-mcp</h1>
+          <div class="muted">homeassistant-ai · homeassistant-ai/ha-mcp</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v10.0.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="homeassistant-ai/ha-mcp" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://homeassistant-ai.github.io/ha-mcp/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/homeassistant-ai/ha-mcp" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="homeassistant-ai/ha-mcp" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://homeassistant-ai.github.io/ha-mcp/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/homeassistant-ai/ha-mcp" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Configure and automate Home Assistant with Claude, ChatGPT, and other AI assistants.</p>
     <div class="metrics">
       <div class="metric"><b>★ 8.620</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 454</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=hacs">#hacs</a><a class="tag" href="../../../index.html?q=home-assistant">#home-assistant</a><a class="tag" href="../../../index.html?q=home-automation">#home-automation</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=model-context-protocol">#model-context-protocol</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -146,6 +140,20 @@ cd ha-mcp</code></pre></div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/homeassistant-ai/ha-mcp/releases/download/v10.0.0/ha_mcp_tools.zip" download rel="noopener">⬇ ha_mcp_tools.zip</a><span class="muted">36,3 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Configure and automate Home Assistant with Claude, ChatGPT, and other AI assistants.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=hacs">#hacs</a><a class="tag" href="../../../index.html?q=home-assistant">#home-assistant</a><a class="tag" href="../../../index.html?q=home-automation">#home-automation</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=model-context-protocol">#model-context-protocol</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 8.620 agora</span></div>
@@ -153,13 +161,22 @@ cd ha-mcp</code></pre></div></div>
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="homeassistant-ai/ha-mcp" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://homeassistant-ai.github.io/ha-mcp/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "homeassistant-ai/ha-mcp", "name": "ha-mcp", "owner": "homeassistant-ai", "description": "Configure and automate Home Assistant with Claude, ChatGPT, and other AI assistants.", "html_url": "https://github.com/homeassistant-ai/ha-mcp", "homepage": "https://homeassistant-ai.github.io/ha-mcp/", "stars": 8620, "forks": 454, "language": "Python", "topics": ["ai", "claude", "hacs", "home-assistant", "home-automation", "llm", "mcp", "model-context-protocol"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/232192432?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:51Z", "last_synced": "2026-12-27T22:51:51Z", "last_pushed": "2026-12-27T22:48:38Z", "created_at": "2025-09-14T13:23:45Z", "updated_at": "2026-12-27T21:45:10Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:25Z", "release_tag": "v10.0.0", "release_name": "v10.0.0", "release_body": "### Added\n\n- **settings**: Add a search to the Server Settings tab\n  ([#3512](https://github.com/homeassistant-ai/ha-mcp/pull/3512))\n- Add ha_call_assist for device control through Home Assistant's Assist tools\n  ([#3525](https://github.com/homeassistant-ai/ha-mcp/pull/3525))\n- Require the best-practices key on ha_call_service and ha_manage_pipeline\n  ([#3521](https://github.com/homeassistant-ai/ha-mcp/pull/3521))\n- Tools reach what Home Assistant offers and return its answers whole\n  ([#3510](https://github.com/homeassistant-ai/ha-mcp/pull/3510))\n- **redaction**: Let the redaction list name fields of any tool response\n  ([#3504](https://github.com/homeassistant-ai/ha-mcp/pull/3504))\n- Ha_manage_updates follows the Updates page and the update dialog\n  ([#3506](https://github.com/homeassistant-ai/ha-mcp/pull/3506))\n- Ha_call_service runs through Home Assistant's own call_action tool (#2632)\n  ([#3507](https://github.com/homeassistant-ai/ha-mcp/pull/3507))\n- Ha_search takes registry search, fields, scenes and ranking from Core (#2632)\n  ([#3451](https://github.com/homeassistant-ai/ha-mcp/pull/3451))\n- Ha_get_overview returns Home Assistant's own rows (#2632)\n  ([#3455](https://github.com/homeassistant-ai/ha-mcp/pull/3455))\n- List ha_config_list_helpers from Home Assistant's own answers (#2632)\n  ([#3462](https://github.com/homeassistant-ai/ha-mcp/pull/3462))\n- Call the tools of Home Assistant's LLM APIs through ha_manage_pipeline\n  ([#3457](https://github.com/homeassistant-ai/ha-mcp/pull/3457))\n- Approve or deny all pending approvals at once\n  ([#3456](https://github.com/homeassistant-ai/ha-mcp/pull/3456))\n- **i18n**: Add Arabic (ar) translations on all four surfaces\n  ([#3401](https://github.com/homeassistant-ai/ha-mcp/pull/3401))\n- **client**: Raise Core's WebSocket refusals with one code mapping (#3372, step 1)\n  ([#3376](https://github.com/homeassistant-ai/ha-mcp/pull/3376))\n- **component**: Give the File & YAML Tools device a version entity\n  ([#3434](https://github.com/homeassistant-ai/ha-mcp/pull/3434))\n- Give ha_get_integration Home Assistant's own answers and start no flow (#2632)\n  ([#3423](https://github.com/homeassistant-ai/ha-mcp/pull/3423))\n- Merge the developer tools and answer from the settings page (#2632)\n  ([#3424](https://github.com/homeassistant-ai/ha-mcp/pull/3424))\n- Ha_get_entity returns has_entity_name and takes areas from Core (#2632)\n  ([#3414](https://github.com/homeassistant-ai/ha-mcp/pull/3414))\n- Send ha_manage_pipeline's Assist commands through the integration bridge (#2632)\n  ([#3356](https://github.com/homeassistant-ai/ha-mcp/pull/3356))\n- List registered WebSocket commands and LLM API tools in ha_list_services (#2632)\n  ([#3378](https://github.com/homeassistant-ai/ha-mcp/pull/3378))\n- Fill ha_report_issue from Core in any component state (#2632)\n  ([#3355](https://github.com/homeassistant-ai/ha-mcp/pull/3355))\n- Keep saved custom tools across restarts on the in-process server\n  ([#3361](https://github.com/homeassistant-ai/ha-mcp/pull/3361))\n\n### Changed\n\n- **component**: Read the frontend's own pages instead of its code (#2632)\n  ([#3529](https://github.com/homeassistant-ai/ha-mcp/pull/3529))\n- **tools**: Answer writes with what Home Assistant says (#2632)\n  ([#3528](https://github.com/homeassistant-ai/ha-mcp/pull/3528))\n- **tools**: Answer reads with what Home Assistant says (#2632)\n  ([#3527](https://github.com/homeassistant-ai/ha-mcp/pull/3527))\n- **backup**: Keep every per-domain backup rule behind DomainHandler\n  ([#3509](https://github.com/homeassistant-ai/ha-mcp/pull/3509))\n- Tools read Home Assistant's own values where they kept handwritten copies\n  ([#3508](https://github.com/homeassistant-ai/ha-mcp/pull/3508))\n- **zones**: Write zones with Core's zone commands and drop two WebSocket-down fallbacks\n  ([#3489](https://github.com/homeassistant-ai/ha-mcp/pull/3489))\n- **component**: The component declares no capabilities\n  ([#3480](https://github.com/homeassistant-ai/ha-mcp/pull/3480))\n- ", "release_date": "2026-12-26T00:25:16Z", "release_url": "https://github.com/homeassistant-ai/ha-mcp/releases/tag/v10.0.0", "release_prerelease": 0, "release_assets": [{"name": "ha_mcp_tools.zip", "size": 38080420, "url": "https://github.com/homeassistant-ai/ha-mcp/releases/download/v10.0.0/ha_mcp_tools.zip"}], "android_stores": [], "snapshots": [{"stars": 8620, "forks": 454, "issues": 5, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

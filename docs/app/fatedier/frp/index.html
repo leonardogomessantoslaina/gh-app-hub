@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>frp · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/7346661?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>frp</h1>
-        <div class="muted">fatedier · fatedier/frp</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/7346661?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>frp</h1>
+          <div class="muted">fatedier · fatedier/frp</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.72.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="fatedier/frp" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/fatedier/frp" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="fatedier/frp" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/fatedier/frp" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A fast reverse proxy to help you expose a local server behind a NAT or firewall to the internet.</p>
     <div class="metrics">
       <div class="metric"><b>★ 111.324</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 15.391</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>28/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=expose">#expose</a><a class="tag" href="../../../index.html?q=firewall">#firewall</a><a class="tag" href="../../../index.html?q=frp">#frp</a><a class="tag" href="../../../index.html?q=go">#go</a><a class="tag" href="../../../index.html?q=http-proxy">#http-proxy</a><a class="tag" href="../../../index.html?q=nat">#nat</a><a class="tag" href="../../../index.html?q=p2p">#p2p</a><a class="tag" href="../../../index.html?q=proxy">#proxy</a><a class="tag" href="../../../index.html?q=reverse-proxy">#reverse-proxy</a><a class="tag" href="../../../index.html?q=tunnel">#tunnel</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -99,6 +93,20 @@ cd frp</code></pre></div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_android_arm64.tar.gz" download rel="noopener">⬇ frp_0.72.1_android_arm64.tar.gz</a><span class="muted">13,0 MB</span></li><li class="asset-item"><a href="https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_darwin_amd64.tar.gz" download rel="noopener">⬇ frp_0.72.1_darwin_amd64.tar.gz</a><span class="muted">13,9 MB</span></li><li class="asset-item"><a href="https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_darwin_arm64.tar.gz" download rel="noopener">⬇ frp_0.72.1_darwin_arm64.tar.gz</a><span class="muted">12,6 MB</span></li><li class="asset-item"><a href="https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_freebsd_amd64.tar.gz" download rel="noopener">⬇ frp_0.72.1_freebsd_amd64.tar.gz</a><span class="muted">13,5 MB</span></li><li class="asset-item"><a href="https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_amd64.tar.gz" download rel="noopener">⬇ frp_0.72.1_linux_amd64.tar.gz</a><span class="muted">13,9 MB</span></li><li class="asset-item"><a href="https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_arm.tar.gz" download rel="noopener">⬇ frp_0.72.1_linux_arm.tar.gz</a><span class="muted">12,9 MB</span></li><li class="asset-item"><a href="https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_arm64.tar.gz" download rel="noopener">⬇ frp_0.72.1_linux_arm64.tar.gz</a><span class="muted">12,3 MB</span></li><li class="asset-item"><a href="https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_arm_hf.tar.gz" download rel="noopener">⬇ frp_0.72.1_linux_arm_hf.tar.gz</a><span class="muted">12,9 MB</span></li><li class="asset-item"><a href="https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_loong64.tar.gz" download rel="noopener">⬇ frp_0.72.1_linux_loong64.tar.gz</a><span class="muted">12,9 MB</span></li><li class="asset-item"><a href="https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_mips.tar.gz" download rel="noopener">⬇ frp_0.72.1_linux_mips.tar.gz</a><span class="muted">12,6 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A fast reverse proxy to help you expose a local server behind a NAT or firewall to the internet.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=expose">#expose</a><a class="tag" href="../../../index.html?q=firewall">#firewall</a><a class="tag" href="../../../index.html?q=frp">#frp</a><a class="tag" href="../../../index.html?q=go">#go</a><a class="tag" href="../../../index.html?q=http-proxy">#http-proxy</a><a class="tag" href="../../../index.html?q=nat">#nat</a><a class="tag" href="../../../index.html?q=p2p">#p2p</a><a class="tag" href="../../../index.html?q=proxy">#proxy</a><a class="tag" href="../../../index.html?q=reverse-proxy">#reverse-proxy</a><a class="tag" href="../../../index.html?q=tunnel">#tunnel</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 111.324 agora</span></div>
@@ -106,13 +114,22 @@ cd frp</code></pre></div></div>
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="fatedier/frp" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/fatedier/frp" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "fatedier/frp", "name": "frp", "owner": "fatedier", "description": "A fast reverse proxy to help you expose a local server behind a NAT or firewall to the internet.", "html_url": "https://github.com/fatedier/frp", "homepage": "", "stars": 111324, "forks": 15391, "language": "Go", "topics": ["expose", "firewall", "frp", "go", "http-proxy", "nat", "p2p", "proxy", "reverse-proxy", "tunnel"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/7346661?v=4", "source": "auto", "first_seen": "2026-12-28T07:54:59Z", "last_synced": "2026-12-28T07:54:59Z", "last_pushed": "2026-12-28T07:51:30Z", "created_at": "2015-12-21T15:24:59Z", "updated_at": "2026-12-28T07:53:16Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:55:22Z", "release_tag": "v0.72.1", "release_name": "v0.72.1", "release_body": "## Improvements\n\n* Reduced CPU and memory overhead when forwarding UDP packets with the binary codec.\n\n## Fixes\n\n* Fixed a port allocation race in frps where two proxies could be assigned the same port when a proxy reused its reserved port.\n* frps now releases listeners that were already opened when service initialization fails.\n* Fixed tcpmux and HTTP virtual-host listeners not closing their underlying listener when the muxer failed to start, and made WebSocket listener shutdown release the underlying listener.\n* Fixed `pprof_enable` in the legacy server configuration being ignored unless dashboard TLS was enabled.\n* xtcp now only serves QUIC connections from the peer address obtained during NAT hole punching.\n* Fixed frps delaying new WebSocket and KCP client connections while it waited for the first byte of an idle connection.\n* Fixed HTTP vhost requests that match no route being forwarded to the reverse proxy; they now receive a 404 response directly.\n* frps now closes a multiplexed connection that opens more than two streams before login or that does not complete login within 30 seconds, and bounds the time it spends writing pre-login error replies.\n* Fixed tcpmux httpconnect proxies ignoring `httpPassword` when `httpUser` was empty, so no authentication was performed; either configured field now enables authentication.\n* Updated yamux to v0.3.1, which rejects window updates that would overflow a stream's send window.\n* Fixed xtcp visitor `allowUsers` not being enforced when the hole punching session was created directly.", "release_date": "2026-12-11T16:18:37Z", "release_url": "https://github.com/fatedier/frp/releases/tag/v0.72.1", "release_prerelease": 0, "release_assets": [{"name": "frp_0.72.1_android_arm64.tar.gz", "size": 13657152, "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_android_arm64.tar.gz"}, {"name": "frp_0.72.1_darwin_amd64.tar.gz", "size": 14567013, "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_darwin_amd64.tar.gz"}, {"name": "frp_0.72.1_darwin_arm64.tar.gz", "size": 13219871, "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_darwin_arm64.tar.gz"}, {"name": "frp_0.72.1_freebsd_amd64.tar.gz", "size": 14203465, "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_freebsd_amd64.tar.gz"}, {"name": "frp_0.72.1_linux_amd64.tar.gz", "size": 14564462, "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_amd64.tar.gz"}, {"name": "frp_0.72.1_linux_arm.tar.gz", "size": 13559961, "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_arm.tar.gz"}, {"name": "frp_0.72.1_linux_arm64.tar.gz", "size": 12931461, "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_arm64.tar.gz"}, {"name": "frp_0.72.1_linux_arm_hf.tar.gz", "size": 13523661, "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_arm_hf.tar.gz"}, {"name": "frp_0.72.1_linux_loong64.tar.gz", "size": 13568700, "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_loong64.tar.gz"}, {"name": "frp_0.72.1_linux_mips.tar.gz", "size": 13189782, "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_mips.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 111324, "forks": 15391, "issues": 45, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

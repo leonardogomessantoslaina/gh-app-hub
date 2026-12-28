@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>nekodrop · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/166991689?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>nekodrop</h1>
-        <div class="muted">zheznanohana · zheznanohana/nekodrop</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/166991689?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>nekodrop</h1>
+          <div class="muted">zheznanohana · zheznanohana/nekodrop</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v3.7.4</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="zheznanohana/nekodrop" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://nekodrop.studiozhe.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/zheznanohana/nekodrop" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="zheznanohana/nekodrop" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://nekodrop.studiozhe.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/zheznanohana/nekodrop" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">One radio, two worlds, never offline — native AirDrop on Windows over the Wi-Fi card already inside your laptop. ｜ 一块网卡，两个世界，永不掉线 — 用笔记本自带无线网卡在 Windows 上原生收发 AirDrop，Wi-Fi 照常上网，无需外接网卡、虚拟机或 Mac。</p>
     <div class="metrics">
       <div class="metric"><b>★ 5.841</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 397</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-2.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>28/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=airdrop">#airdrop</a><a class="tag" href="../../../index.html?q=awdl">#awdl</a><a class="tag" href="../../../index.html?q=cpp20">#cpp20</a><a class="tag" href="../../../index.html?q=file-sharing">#file-sharing</a><a class="tag" href="../../../index.html?q=gpui">#gpui</a><a class="tag" href="../../../index.html?q=iwlwifi">#iwlwifi</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=quick-share">#quick-share</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=wifi">#wifi</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -138,6 +132,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/zheznanohana/nekodrop/releases/download/v3.7.4/nekodrop-3.7.4-setup.exe" download rel="noopener">⬇ nekodrop-3.7.4-setup.exe</a><span class="muted">24,0 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">One radio, two worlds, never offline — native AirDrop on Windows over the Wi-Fi card already inside your laptop. ｜ 一块网卡，两个世界，永不掉线 — 用笔记本自带无线网卡在 Windows 上原生收发 AirDrop，Wi-Fi 照常上网，无需外接网卡、虚拟机或 Mac。</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=airdrop">#airdrop</a><a class="tag" href="../../../index.html?q=awdl">#awdl</a><a class="tag" href="../../../index.html?q=cpp20">#cpp20</a><a class="tag" href="../../../index.html?q=file-sharing">#file-sharing</a><a class="tag" href="../../../index.html?q=gpui">#gpui</a><a class="tag" href="../../../index.html?q=iwlwifi">#iwlwifi</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=quick-share">#quick-share</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=wifi">#wifi</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 5.841 agora</span></div>
@@ -145,13 +153,22 @@
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="zheznanohana/nekodrop" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://nekodrop.studiozhe.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "zheznanohana/nekodrop", "name": "nekodrop", "owner": "zheznanohana", "description": "One radio, two worlds, never offline — native AirDrop on Windows over the Wi-Fi card already inside your laptop. ｜ 一块网卡，两个世界，永不掉线 — 用笔记本自带无线网卡在 Windows 上原生收发 AirDrop，Wi-Fi 照常上网，无需外接网卡、虚拟机或 Mac。", "html_url": "https://github.com/zheznanohana/nekodrop", "homepage": "https://nekodrop.studiozhe.com", "stars": 5841, "forks": 397, "language": "Rust", "topics": ["airdrop", "awdl", "cpp20", "file-sharing", "gpui", "iwlwifi", "mcp", "quick-share", "rust", "wifi", "windows"], "license": "GPL-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/166991689?v=4", "source": "auto", "first_seen": "2026-12-28T07:54:59Z", "last_synced": "2026-12-28T07:54:59Z", "last_pushed": "2026-12-28T07:54:37Z", "created_at": "2026-11-17T00:12:03Z", "updated_at": "2026-12-28T07:53:32Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:55:35Z", "release_tag": "v3.7.4", "release_name": "nekodrop 3.7.4 (Stable)", "release_body": "### 中文\n\n**从 v3.6.5 升级**：包含 v3.6.6 到 v3.7.3 各预览版和本版的更新。\n\n#### 本版新增\n\n- **字标跟着主题变粗细**：默认外观线条细，标题栏的字标更细、更小、颜色更柔和；边框粗的主题（例如像素主题）用粗字标，中间的主题自动过渡。\n- **雷达上的传输速度不再被裁掉一截**：设备下方放不下时只显示进度，列表视图照常显示速度。\n- **归还网卡更稳妥**（#804、#806，感谢 @YoungSx）：原厂驱动已经装好、只是没启动成功时，直接重启设备，不再重复安装驱动。MT7921 / MT7922 在关闭时才报告「掉线」的，也会记下来并停止接管，提示断电后再开机，网卡恢复后自动继续。\n\n#### 界面与主题\n\n- 左上角的图标和文字换成会动的 nekodrop 字标，两个 o 是一双猫眼，会反映准备、就绪、收发、成功、失败和暂停。点一下打开菜单，原来的两个菜单合成一个。\n- 主题除了颜色，还能换形状、边框、阴影、图标、背景、雷达样式、字体和动画，也可以在「常规」页逐项换成自己的图片并导出分享。商店有了分类和第一批主题，AI 助手也能查看和应用主题。\n- 四种联网方式改用直白的名字并配图：「上网和 AirDrop 同时用」「传文件时才开 AirDrop」「只用 AirDrop」「关闭 AirDrop」（#749）。\n- 双击就能安装模块和主题；拖文件、右键菜单用同一个发送窗口；传输历史在主窗口里打开；触屏会弹出触摸键盘。感谢 @loikuan 的详细反馈（#771）。\n\n#### AirDrop 与网卡\n\n- AirDrop 启动完成后才显示就绪。苹果设备切换蓝牙地址时更少从列表里消失，发送重试和同步也有改进；蓝牙广播位不足的电脑也能被 iPhone 看到（#720、#725、#726、#730、#760，感谢 @yanritian）。\n- **Intel**：AC 9560（8086:A370）可以边连 Wi-Fi 边用 AirDrop，实验性（#799，感谢 @tfytdyit）；新增 AC 9260（8086:2526），传文件时才开 AirDrop（#777，感谢 @huangkezhe）；BE200 改进发送大文件时的掉速和网页变慢；BE201 默认启用聚合发送，减少空闲时的鼠标卡顿（#744、#751、#695、#709，感谢 @Zhanyuanium）。\n- **Realtek**：新增 USB 网卡 RTL8851BU，达到黄金级（#775、#779、#798，感谢 @WYCJames000）；修复 RTL8821CE / RTL8821CU 可能搜不到或传不了的问题（#694）。\n- **联发科**：修复部分网卡收包停滞和重复投递；附近有多台 Apple 设备时，一台省电不再影响另一台传输（#721–#723、#783，感谢 @Starship30）。\n- **高通**：WCN7850 新增 80001EAC 板卡，修复每次启用都会漏掉大量内存的问题（#743、#766，感谢 @linyusenzz）。\n- 高通和联发科网卡按所在国家或地区自动选择 AirDrop 起始信道（#758，感谢 @chn-mx）。\n\n#### 联网与归还\n\n- 异常关机后，开机时会检查并尝试归还网卡。静态 IP、DNS 和高级属性按网卡保存并恢复；插着网线时，传完文件也会连回之前的 Wi-Fi（#719、#718、#727、#779）。\n- 同时用模式沿用 Windows 的公用 / 专用网络设置，也可以自己选；Clash 联动进程退出后自动恢复（#757，感谢 @gavinzhangth）。Radmin VPN 不再被当成有线网络（#753，感谢 @Shigz007）。\n\n#### 安卓互传与文件\n\n- **小米互传**：同账号手机没出现时会通过蓝牙找到它；自动优先使用 Wi-Fi；「所有人」模式发送大文件不再中途断开（#800、#746、#761，感谢 @elysia703、@bighamx、@yanritian）。\n- **互传联盟 v1**：电脑发送时会创建真正的 Wi-Fi Direct 热点，手机没连上会自动重发连接信息，修复荣耀手机上的电脑名乱码（#735、#739、#750，感谢 @TongWei-TV）。\n- HEIC 转 JPG 保留拍摄时间、相机信息、地点和广色域颜色；新增「照片转 JPEG、视频保留原格式」（#790、#793、#724，感谢 @Everyone-Woohoo）。拍摄地点会一起写进 JPG，转发前请留意。\n- 安装时如果系统拒绝导入驱动证书，会自动换一种方式重试；固件下载失败时，日志写明地址和原因（#787、#762）。\n\n### English\n\n**Upgrading from v3.6.5** brings together the previews v3.6.6 to v3.7.3 and this release.\n\n#### New in this release\n\n- **The wordmark follows the weight of the theme**: the default look has thin lines, so the word in the title bar is thinner, smaller and softer. Themes with thick borders, such as the pixel ones, use the bold word, and the rest fall in between.\n- **The transfer speed on the radar is no longer cut off**: when there is no room under a device, only the progress is shown. The list view still shows the speed.\n- **A safer hand-back of the card** (#804, #806, thanks @YoungSx): when the original driver is in place but did not start, nekodrop restarts the device instead of installing the driver again. If an MT7921 or MT7922 reports only while stopping that it dropped off the bus, that is remembered too: nekodrop leaves the card alone, asks you to unplug the power, and carries on once the card is back.\n\n#### Interface and themes\n\n- The icon and name in the title bar are now one animated wordmark. Its two o's are cat eyes that show starting, ready, transfers, success, failure and pauses. Click it for a single menu that replaces the former two.\n- Themes can change shapes, outlines, shadows, icons, backgrounds, the radar, font and motion as well as colours. In Settings → General you can swap single items for your own pictures and export the result. The store has categories and its first themes, and AI assistants can list and apply themes.\n- The four networking modes have plain names and a picture each: Wi-Fi and AirDrop together, AirDrop only when sharing, AirDrop only, and AirDrop off (#749).\n- Double-click a module or theme to install it. Dropped files and the right-click menu share one send window, history opens in the main window, and touch screens bring up the touch keyboard. Thanks @loikuan for the detailed report (#771).\n\n#### AirDrop and Wi-Fi cards\n\n- nekodrop shows ready only once AirDrop has started. Apple devices disappear less often when their Blueto", "release_date": "2026-12-27T14:09:31Z", "release_url": "https://github.com/zheznanohana/nekodrop/releases/tag/v3.7.4", "release_prerelease": 0, "release_assets": [{"name": "nekodrop-3.7.4-setup.exe", "size": 25128216, "url": "https://github.com/zheznanohana/nekodrop/releases/download/v3.7.4/nekodrop-3.7.4-setup.exe"}], "android_stores": [], "snapshots": [{"stars": 5841, "forks": 397, "issues": 51, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

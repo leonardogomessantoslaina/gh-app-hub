@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>rave · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/5717075?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>rave</h1>
-        <div class="muted">henrikekblad · henrikekblad/rave</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/5717075?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>rave</h1>
+          <div class="muted">henrikekblad · henrikekblad/rave</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.28.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="henrikekblad/rave" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://rave.sensnology.se" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/henrikekblad/rave" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="henrikekblad/rave" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://rave.sensnology.se" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/henrikekblad/rave" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">All your email, chats, files and notes in one place, on your own server. Blazingly fast webmail with Gmail-like instant search and every account in one inbox, chat with WhatsApp, Signal, Slack and more via Matrix, calendar, contacts, task boards, files with office editors, notes, and MCP for AI agents. PWA and Android app. Docker or Proxmox.</p>
     <div class="metrics">
       <div class="metric"><b>★ 166</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 12</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=calendar">#calendar</a><a class="tag" href="../../../index.html?q=chat">#chat</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=email">#email</a><a class="tag" href="../../../index.html?q=email-client">#email-client</a><a class="tag" href="../../../index.html?q=full-text-search">#full-text-search</a><a class="tag" href="../../../index.html?q=gmail-alternative">#gmail-alternative</a><a class="tag" href="../../../index.html?q=imap">#imap</a><a class="tag" href="../../../index.html?q=kanban">#kanban</a><a class="tag" href="../../../index.html?q=matrix">#matrix</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=nextjs">#nextjs</a><a class="tag" href="../../../index.html?q=notes">#notes</a><a class="tag" href="../../../index.html?q=proxmox">#proxmox</a><a class="tag" href="../../../index.html?q=pwa">#pwa</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=web-push">#web-push</a><a class="tag" href="../../../index.html?q=webmail">#webmail</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -85,6 +79,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/henrikekblad/rave/releases/download/v0.28.0/rave_0.28.0_linux_amd64.tar.gz" download rel="noopener">⬇ rave_0.28.0_linux_amd64.tar.gz</a><span class="muted">118,4 MB</span></li><li class="asset-item"><a href="https://github.com/henrikekblad/rave/releases/download/v0.28.0/rave_0.28.0_linux_arm64.tar.gz" download rel="noopener">⬇ rave_0.28.0_linux_arm64.tar.gz</a><span class="muted">120,5 MB</span></li><li class="asset-item"><a href="https://github.com/henrikekblad/rave/releases/download/v0.28.0/SHA256SUMS" download rel="noopener">⬇ SHA256SUMS</a><span class="muted">194 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">All your email, chats, files and notes in one place, on your own server. Blazingly fast webmail with Gmail-like instant search and every account in one inbox, chat with WhatsApp, Signal, Slack and more via Matrix, calendar, contacts, task boards, files with office editors, notes, and MCP for AI agents. PWA and Android app. Docker or Proxmox.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=calendar">#calendar</a><a class="tag" href="../../../index.html?q=chat">#chat</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=email">#email</a><a class="tag" href="../../../index.html?q=email-client">#email-client</a><a class="tag" href="../../../index.html?q=full-text-search">#full-text-search</a><a class="tag" href="../../../index.html?q=gmail-alternative">#gmail-alternative</a><a class="tag" href="../../../index.html?q=imap">#imap</a><a class="tag" href="../../../index.html?q=kanban">#kanban</a><a class="tag" href="../../../index.html?q=matrix">#matrix</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=nextjs">#nextjs</a><a class="tag" href="../../../index.html?q=notes">#notes</a><a class="tag" href="../../../index.html?q=proxmox">#proxmox</a><a class="tag" href="../../../index.html?q=pwa">#pwa</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=web-push">#web-push</a><a class="tag" href="../../../index.html?q=webmail">#webmail</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 166 agora</span></div>
@@ -92,13 +100,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="henrikekblad/rave" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://rave.sensnology.se" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "henrikekblad/rave", "name": "rave", "owner": "henrikekblad", "description": "All your email, chats, files and notes in one place, on your own server. Blazingly fast webmail with Gmail-like instant search and every account in one inbox, chat with WhatsApp, Signal, Slack and more via Matrix, calendar, contacts, task boards, files with office editors, notes, and MCP for AI agents. PWA and Android app. Docker or Proxmox.", "html_url": "https://github.com/henrikekblad/rave", "homepage": "https://rave.sensnology.se", "stars": 166, "forks": 12, "language": "Rust", "topics": ["android", "calendar", "chat", "docker", "email", "email-client", "full-text-search", "gmail-alternative", "imap", "kanban", "matrix", "mcp", "nextjs", "notes", "proxmox", "pwa", "rust", "self-hosted", "web-push", "webmail"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/5717075?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:46Z", "last_synced": "2026-12-28T07:54:57Z", "last_pushed": "2026-12-28T07:39:33Z", "created_at": "2026-12-02T14:51:40Z", "updated_at": "2026-12-27T18:20:12Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:52:07Z", "release_tag": "v0.28.0", "release_name": "Rave v0.28.0", "release_body": "### Added\n\n- **All Sent, All Drafts and All Archive**. Right under the Inbox, the folder list now gathers each kind of folder from your own mailbox and every shared mailbox you are in, with the folders under them (`Sent/2019`, `Archive/2023`), in one list, newest first. Each row says whose mail it is: the shared mailbox's name, or in your own Sent the account whose address you sent it from. Everything works on the message where it is: a draft opens in the composer, and archive, delete and spam take each message to its own mailbox's folder, never from a shared mailbox into yours, and archiving leaves mail in a folder under an archive where it is. An entry shows only when it has more than one folder to gather, with its unread count (for drafts, the drafts waiting). Your other accounts' mail already comes into your one mailbox, so your own Sent holds what you sent from every address. They are the searches `in:all-sent`, `in:all-drafts` and `in:all-archive`, which you can narrow with the rest of the search syntax or save. See [Mail](docs/mail.md#all-sent-all-drafts-and-all-archive). (Board card #267)\n- **Warnings on risky attachments and on links that go somewhere else**. An attachment of a kind often used in attacks now has a warning sign with the reason: a program, installer or script (`.exe`, `.msix`, `.js`, `.ps1`, `.sh`, OneNote and compiled help files and the like), a disk image (`.iso`, `.img`, `.dmg`), a web page or SVG picture (`.html`, `.svg`, or data that is one whatever the name says: such pages copy sign-in pages), an Office file with macros (`.docm`, `.xlsm`..., and old `.doc` and `.xls` files found to carry them), a name that hides what it is (`invoice.pdf.exe`, or characters that make `invoice‮fdp.exe` read as `invoiceexe.pdf`), a file whose data is not what its name or type says (a \"photo\" that is a program, a \"PDF\" that is a web page), or a zip archive with such a file inside. Opening, downloading, dragging out or saving it to Files asks first, once, in the reading pane and in Files → Mail attachments alike; nothing is blocked. An archive Rave cannot look into (7z, RAR, tar) or a password-protected zip is marked as not checked, never as safe. Hovering a link, or a long press on a phone, shows where it really goes, also behind Rave's link proxy, with international domains that mix alphabets or imitate a brand (`pаypal.com` with a Cyrillic `а`) in punycode. A link whose text shows one domain but goes to another (\"shows example.com, goes to example.net\", also with invisible characters hidden in the text, and two sites on one shared host such as `github.io` count as two), or to such a look-alike, asks before it opens and names both; links are read as the browser reads them, so writing the address with HTML entities or percent signs does not get past the check, and an international domain Rave could not check asks too. AI agents see the attachment reasons in `get_message`. See [Risky attachments and links](docs/privacy-security.md#risky-attachments-and-links). (Board card #268)\n- **Drag events to move them, and their edges to change how long they are**. In the day and week views drag an event to another time or day, or its top or bottom edge to change when it starts or ends; it snaps to 15 minutes (5 with Alt or Option), an outline shows the new time while you drag, and Escape cancels. In the month view and the week's all-day row an event moves to another day keeping its time, and one over several days moves whole. On a touch screen press and hold first, so scrolling and swiping to the next week still work; without the mouse, *Move…* in the event's menu moves it with the arrow keys. A repeating event asks *This event*, *This and following* or *All events*, as the form does, and every move offers Undo. Events you cannot change (read-only and subscribed calendars, meetings someone else organizes, cancelled ones) stay put. Moving a meeting of your own calendars does not mail its guests at every step: the update waits a m", "release_date": "2026-12-27T10:46:55Z", "release_url": "https://github.com/henrikekblad/rave/releases/tag/v0.28.0", "release_prerelease": 0, "release_assets": [{"name": "rave_0.28.0_linux_amd64.tar.gz", "size": 124163541, "url": "https://github.com/henrikekblad/rave/releases/download/v0.28.0/rave_0.28.0_linux_amd64.tar.gz"}, {"name": "rave_0.28.0_linux_arm64.tar.gz", "size": 126314907, "url": "https://github.com/henrikekblad/rave/releases/download/v0.28.0/rave_0.28.0_linux_arm64.tar.gz"}, {"name": "SHA256SUMS", "size": 194, "url": "https://github.com/henrikekblad/rave/releases/download/v0.28.0/SHA256SUMS"}], "android_stores": [], "snapshots": [{"stars": 166, "forks": 12, "issues": 5, "at": "2026-12-27T22:51:33Z"}, {"stars": 166, "forks": 12, "issues": 7, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

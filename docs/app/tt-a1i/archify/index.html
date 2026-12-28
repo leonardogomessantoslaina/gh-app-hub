@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>archify · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/53142663?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>archify</h1>
-        <div class="muted">tt-a1i · tt-a1i/archify</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/53142663?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>archify</h1>
+          <div class="muted">tt-a1i · tt-a1i/archify</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v3.5.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="tt-a1i/archify" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://archify.si" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="tt-a1i/archify" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://archify.si" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.</p>
     <div class="metrics">
       <div class="metric"><b>★ 114.668</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 7.898</b><span>forks</span></div>
-      <div class="metric"><b>JavaScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>JavaScript</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent-skills">#agent-skills</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=architecture-diagram">#architecture-diagram</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=claude-skills">#claude-skills</a><a class="tag" href="../../../index.html?q=code-analysis">#code-analysis</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=coding-agents">#coding-agents</a><a class="tag" href="../../../index.html?q=deepseek-harness">#deepseek-harness</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=diagrams">#diagrams</a><a class="tag" href="../../../index.html?q=diagrams-as-code">#diagrams-as-code</a><a class="tag" href="../../../index.html?q=dsh-plugin">#dsh-plugin</a><a class="tag" href="../../../index.html?q=flowchart">#flowchart</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mermaid">#mermaid</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=software-architecture">#software-architecture</a><a class="tag" href="../../../index.html?q=system-design">#system-design</a><a class="tag" href="../../../index.html?q=visualization">#visualization</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -108,6 +102,20 @@ cd archify</code></pre></div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/tt-a1i/archify/releases/download/v3.5.0/archify.zip" download rel="noopener">⬇ archify.zip</a><span class="muted">6,4 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent-skills">#agent-skills</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=architecture-diagram">#architecture-diagram</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=claude-skills">#claude-skills</a><a class="tag" href="../../../index.html?q=code-analysis">#code-analysis</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=coding-agents">#coding-agents</a><a class="tag" href="../../../index.html?q=deepseek-harness">#deepseek-harness</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=diagrams">#diagrams</a><a class="tag" href="../../../index.html?q=diagrams-as-code">#diagrams-as-code</a><a class="tag" href="../../../index.html?q=dsh-plugin">#dsh-plugin</a><a class="tag" href="../../../index.html?q=flowchart">#flowchart</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mermaid">#mermaid</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=software-architecture">#software-architecture</a><a class="tag" href="../../../index.html?q=system-design">#system-design</a><a class="tag" href="../../../index.html?q=visualization">#visualization</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 114.668 agora</span></div>
@@ -115,13 +123,22 @@ cd archify</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="tt-a1i/archify" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://archify.si" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "tt-a1i/archify", "name": "archify", "owner": "tt-a1i", "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.", "html_url": "https://github.com/tt-a1i/archify", "homepage": "https://archify.si", "stars": 114668, "forks": 7898, "language": "JavaScript", "topics": ["agent-skills", "ai-agents", "architecture-diagram", "claude-code", "claude-skills", "code-analysis", "codex", "coding-agents", "deepseek-harness", "developer-tools", "diagrams", "diagrams-as-code", "dsh-plugin", "flowchart", "llm", "mermaid", "opencode", "software-architecture", "system-design", "visualization"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/53142663?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:52Z", "last_synced": "2026-12-27T22:50:55Z", "last_pushed": "2026-12-27T16:48:14Z", "created_at": "2026-04-15T05:27:37Z", "updated_at": "2026-12-27T22:29:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:51:26Z", "release_tag": "v3.5.0", "release_name": "v3.5.0", "release_body": "## What's Changed\n* release: publish v3.4.0 stable update manifest by @tt-a1i in https://github.com/tt-a1i/archify/pull/1967\n* chore: sync dev with main and start v3.4.1-dev.1 cycle by @tt-a1i in https://github.com/tt-a1i/archify/pull/1968\n* docs(site,geo,readme): sync v3.4.0 positioning hero, GEO fact spine, and compare pages to dev by @tt-a1i in https://github.com/tt-a1i/archify/pull/1972\n* docs(site,geo,readme): refresh v3.4.0 positioning hero, GEO fact spine, and compare pages by @tt-a1i in https://github.com/tt-a1i/archify/pull/1971\n* feat(website): add reproducible /benchmark and /zh/benchmark replay pages by @tt-a1i in https://github.com/tt-a1i/archify/pull/1978\n* feat(website): sync reproducible /benchmark and /zh/benchmark pages to dev by @tt-a1i in https://github.com/tt-a1i/archify/pull/1979\n* docs(delivery,pr): fix delivery guarantees, PR workflow contracts, and public case schemas by @tt-a1i in https://github.com/tt-a1i/archify/pull/1973\n* feat(skill): complete draft guide schema closure and make guide --draft primary by @tt-a1i in https://github.com/tt-a1i/archify/pull/1974\n* docs: synchronize capability matrix, public docs, and remove obsolete cookbooks by @tt-a1i in https://github.com/tt-a1i/archify/pull/1975\n* chore(docs): remove obsolete archival docs, tighten public site allowlist, and close CI-scope gaps by @tt-a1i in https://github.com/tt-a1i/archify/pull/1976\n* docs(changelog): record v3.4.1-dev.1 unreleased changes and community credits by @tt-a1i in https://github.com/tt-a1i/archify/pull/1984\n* refactor(viewer): remove retired guided-views.js, single-source excalidrawScene, and prune dead code by @tt-a1i in https://github.com/tt-a1i/archify/pull/1987\n* chore(website,docs): retire legacy static HTML site, tighten public asset allowlist, and close CI-scope gaps by @tt-a1i in https://github.com/tt-a1i/archify/pull/1989\n* fix(skill,i18n,ci): fix packaged Code Analysis docs, 10-locale Story/Explainer i18n, governance rules, and DSH CI dedup by @tt-a1i in https://github.com/tt-a1i/archify/pull/1990\n* fix(skill,gallery): align layout-repair, gallery motion, draft examples, doctor checks, and shared registries by @tt-a1i in https://github.com/tt-a1i/archify/pull/1988\n* refactor(skill): replace 160-line cap with UTF-8 budget, slim delivery/brand references, and single-source PR guide by @tt-a1i in https://github.com/tt-a1i/archify/pull/1993\n* chore(ci,docs): narrow governance CI scope, restore WebM Chrome sandbox, deduplicate golden version checks, and trim ROADMAP by @tt-a1i in https://github.com/tt-a1i/archify/pull/1992\n* chore(website,tools): drop unused React/Tailwind, collapse head templates, and remove dead contributor-cards v1 assets by @tt-a1i in https://github.com/tt-a1i/archify/pull/1995\n* fix(security,ci,packaging): close PR story symlink escape, isolate WebM tests, fix i18n duplicates, tighten clean staging, and clean verified dead code by @tt-a1i in https://github.com/tt-a1i/archify/pull/1996\n* feat(website): add bilingual Mermaid alternative & Claude Code/Codex/Cursor playbooks by @tt-a1i in https://github.com/tt-a1i/archify/pull/1997\n* feat(website): sync bilingual Mermaid alternative & Claude Code/Codex/Cursor playbooks to dev (#1997) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1998\n* feat(website): add Wave 9 bilingual constraint pages and Q19 Claude Code tool comparison by @tt-a1i in https://github.com/tt-a1i/archify/pull/1999\n* feat(website): sync Wave 9 bilingual constraint pages and Q19 Claude Code tool comparison to dev (#1999) by @tt-a1i in https://github.com/tt-a1i/archify/pull/2000\n* chore(ci,tests,docs): skip Chrome/CJK on website checks shard, fix 4 flaky tests, map all affected-test owners, and align KO/JA README parity by @tt-a1i in https://github.com/tt-a1i/archify/pull/2003\n* fix(story,viewer,schema,checker): fix PR Story/Direct Edit/Export/Stage bugs, share story primitives, complete Thai i18n, expand drilldown schema, restore checker spatial index, and guard finalize evic", "release_date": "2026-12-27T16:30:05Z", "release_url": "https://github.com/tt-a1i/archify/releases/tag/v3.5.0", "release_prerelease": 0, "release_assets": [{"name": "archify.zip", "size": 6665606, "url": "https://github.com/tt-a1i/archify/releases/download/v3.5.0/archify.zip"}], "android_stores": [], "snapshots": [{"stars": 113882, "forks": 7818, "issues": 409, "at": "2026-12-24T19:46:37Z"}, {"stars": 113882, "forks": 7818, "issues": 409, "at": "2026-12-24T19:47:03Z"}, {"stars": 113882, "forks": 7818, "issues": 409, "at": "2026-12-24T19:47:28Z"}, {"stars": 113903, "forks": 7820, "issues": 410, "at": "2026-12-25T00:05:29Z"}, {"stars": 113903, "forks": 7820, "issues": 410, "at": "2026-12-25T00:05:53Z"}, {"stars": 113903, "forks": 7820, "issues": 410, "at": "2026-12-25T00:06:18Z"}, {"stars": 113953, "forks": 7827, "issues": 406, "at": "2026-12-25T05:50:47Z"}, {"stars": 113953, "forks": 7827, "issues": 406, "at": "2026-12-25T05:51:11Z"}, {"stars": 113953, "forks": 7827, "issues": 406, "at": "2026-12-25T05:51:35Z"}, {"stars": 114017, "forks": 7829, "issues": 406, "at": "2026-12-25T13:33:23Z"}, {"stars": 114017, "forks": 7829, "issues": 406, "at": "2026-12-25T13:33:48Z"}, {"stars": 114018, "forks": 7829, "issues": 406, "at": "2026-12-25T13:34:13Z"}, {"stars": 114067, "forks": 7832, "issues": 406, "at": "2026-12-25T19:26:51Z"}, {"stars": 114067, "forks": 7832, "issues": 406, "at": "2026-12-25T19:27:15Z"}, {"stars": 114067, "forks": 7832, "issues": 406, "at": "2026-12-25T19:27:38Z"}, {"stars": 114070, "forks": 7832, "issues": 406, "at": "2026-12-25T19:36:22Z"}, {"stars": 114070, "forks": 7832, "issues": 406, "at": "2026-12-25T19:36:49Z"}, {"stars": 114070, "forks": 7832, "issues": 406, "at": "2026-12-25T19:37:15Z"}, {"stars": 114094, "forks": 7835, "issues": 410, "at": "2026-12-25T23:32:59Z"}, {"stars": 114094, "forks": 7835, "issues": 410, "at": "2026-12-25T23:33:25Z"}, {"stars": 114094, "forks": 7835, "issues": 410, "at": "2026-12-25T23:33:50Z"}, {"stars": 114127, "forks": 7835, "issues": 396, "at": "2026-12-26T03:20:08Z"}, {"stars": 114127, "forks": 7835, "issues": 396, "at": "2026-12-26T03:20:34Z"}, {"stars": 114127, "forks": 7835, "issues": 396, "at": "2026-12-26T03:20:59Z"}, {"stars": 114215, "forks": 7839, "issues": 399, "at": "2026-12-26T10:33:50Z"}, {"stars": 114215, "forks": 7839, "issues": 399, "at": "2026-12-26T10:34:18Z"}, {"stars": 114215, "forks": 7839, "issues": 399, "at": "2026-12-26T10:34:45Z"}, {"stars": 114330, "forks": 7859, "issues": 401, "at": "2026-12-26T16:38:02Z"}, {"stars": 114331, "forks": 7859, "issues": 401, "at": "2026-12-26T16:38:29Z"}, {"stars": 114332, "forks": 7860, "issues": 401, "at": "2026-12-26T16:38:56Z"}, {"stars": 114375, "forks": 7865, "issues": 403, "at": "2026-12-26T20:47:17Z"}, {"stars": 114375, "forks": 7865, "issues": 403, "at": "2026-12-26T20:47:45Z"}, {"stars": 114375, "forks": 7865, "issues": 403, "at": "2026-12-26T20:48:10Z"}, {"stars": 114412, "forks": 7868, "issues": 404, "at": "2026-12-27T00:36:18Z"}, {"stars": 114412, "forks": 7868, "issues": 404, "at": "2026-12-27T00:36:46Z"}, {"stars": 114412, "forks": 7868, "issues": 404, "at": "2026-12-27T00:37:12Z"}, {"stars": 114456, "forks": 7875, "issues": 406, "at": "2026-12-27T06:32:33Z"}, {"stars": 114456, "forks": 7875, "issues": 406, "at": "2026-12-27T06:32:59Z"}, {"stars": 114456, "forks": 7875, "issues": 406, "at": "2026-12-27T06:33:26Z"}, {"stars": 114538, "forks": 7884, "issues": 408, "at": "2026-12-27T13:22:27Z"}, {"stars": 114538, "forks": 7884, "issues": 408, "at": "2026-12-27T13:22:54Z"}, {"stars": 114538, "forks": 7884, "issues": 408, "at": "2026-12-27T13:23:20Z"}, {"stars": 114546, "forks": 7885, "issues": 408, "at": "2026-12-27T13:55:05Z"}, {"stars": 114547, "forks": 7885, "issues": 408, "at": "2026-12-27T13:55:31Z"}, {"stars": 114548, "forks": 7885, "issues": 408, "at": "2026-12-27T13:55:57Z"}, {"stars": 114614, "forks": 7891, "issues": 403, "at": "2026-12-27T18:49:56Z"}, {"stars": 114614, "forks": 7891, "issues": 403, "at": "2026-12-27T18:50:22Z"}, {"stars": 114614, "forks": 7891, "issues": 403, "at": "2026-12-27T18:50:50Z"}, {"stars": 114624, "forks": 7891, "issues": 403, "at": "2026-12-27T19:52:50Z"}, {"stars": 114624, "forks": 7891, "issues": 403, "at": "2026-12-27T19:53:58Z"}, {"stars": 114624, "forks": 7891, "issues": 403, "at": "2026-12-27T19:54:56Z"}, {"stars": 114655, "forks": 7896, "issues": 403, "at": "2026-12-27T21:49:23Z"}, {"stars": 114655, "forks": 7896, "issues": 403, "at": "2026-12-27T21:50:16Z"}, {"stars": 114655, "forks": 7896, "issues": 403, "at": "2026-12-27T21:51:07Z"}, {"stars": 114660, "forks": 7896, "issues": 403, "at": "2026-12-27T22:07:40Z"}, {"stars": 114662, "forks": 7896, "issues": 403, "at": "2026-12-27T22:08:30Z"}, {"stars": 114662, "forks": 7896, "issues": 403, "at": "2026-12-27T22:09:17Z"}, {"stars": 114668, "forks": 7898, "issues": 403, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

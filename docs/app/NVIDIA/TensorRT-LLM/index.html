@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>TensorRT-LLM · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/1728152?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>TensorRT-LLM</h1>
-        <div class="muted">NVIDIA · NVIDIA/TensorRT-LLM</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/1728152?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>TensorRT-LLM</h1>
+          <div class="muted">NVIDIA · NVIDIA/TensorRT-LLM</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.3.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="NVIDIA/TensorRT-LLM" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://nvidia.github.io/TensorRT-LLM" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/NVIDIA/TensorRT-LLM" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="NVIDIA/TensorRT-LLM" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://nvidia.github.io/TensorRT-LLM" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/NVIDIA/TensorRT-LLM" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">TensorRT LLM provides users with an easy-to-use Python API to define Large Language Models (LLMs) and supports state-of-the-art optimizations to perform inference efficiently on NVIDIA GPUs. TensorRT LLM also contains components to create Python and C++ runtimes that orchestrate the inference execution in a performant way.</p>
     <div class="metrics">
       <div class="metric"><b>★ 15.410</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 3.097</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>28/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=blackwell">#blackwell</a><a class="tag" href="../../../index.html?q=cuda">#cuda</a><a class="tag" href="../../../index.html?q=llm-serving">#llm-serving</a><a class="tag" href="../../../index.html?q=moe">#moe</a><a class="tag" href="../../../index.html?q=pytorch">#pytorch</a><a class="tag" href="../../../index.html?q=rubin">#rubin</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -136,6 +130,20 @@ cd TensorRT-LLM</code></pre></div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">TensorRT LLM provides users with an easy-to-use Python API to define Large Language Models (LLMs) and supports state-of-the-art optimizations to perform inference efficiently on NVIDIA GPUs. TensorRT LLM also contains components to create Python and C++ runtimes that orchestrate the inference execution in a performant way.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=blackwell">#blackwell</a><a class="tag" href="../../../index.html?q=cuda">#cuda</a><a class="tag" href="../../../index.html?q=llm-serving">#llm-serving</a><a class="tag" href="../../../index.html?q=moe">#moe</a><a class="tag" href="../../../index.html?q=pytorch">#pytorch</a><a class="tag" href="../../../index.html?q=rubin">#rubin</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 15.410 agora</span></div>
@@ -143,13 +151,22 @@ cd TensorRT-LLM</code></pre></div></div>
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="NVIDIA/TensorRT-LLM" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://nvidia.github.io/TensorRT-LLM" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "NVIDIA/TensorRT-LLM", "name": "TensorRT-LLM", "owner": "NVIDIA", "description": "TensorRT LLM provides users with an easy-to-use Python API to define Large Language Models (LLMs) and supports state-of-the-art optimizations to perform inference efficiently on NVIDIA GPUs. TensorRT LLM also contains components to create Python and C++ runtimes that orchestrate the inference execution in a performant way.", "html_url": "https://github.com/NVIDIA/TensorRT-LLM", "homepage": "https://nvidia.github.io/TensorRT-LLM", "stars": 15410, "forks": 3097, "language": "Python", "topics": ["blackwell", "cuda", "llm-serving", "moe", "pytorch", "rubin"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/1728152?v=4", "source": "auto", "first_seen": "2026-12-28T07:54:59Z", "last_synced": "2026-12-28T07:55:02Z", "last_pushed": "2026-12-28T07:51:38Z", "created_at": "2023-08-16T17:14:27Z", "updated_at": "2026-12-28T07:48:56Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:55:31Z", "release_tag": "v1.3.0", "release_name": "v1.3.0", "release_body": "### Key Features and Enhancements\r\n\r\n- **Rubin Support (Preview)**\r\n  - Added preview support for NVIDIA Rubin (SM107), validated on Vera Rubin.\r\n  - Added DeepSeek-V4 and Kimi K3 support on Vera Rubin.\r\n\r\n- **Model Support**\r\n  - Added DeepSeek-V4 support on Blackwell and Rubin (preview).\r\n  - Added Kimi K3 support on Blackwell and Rubin (preview), including multimodal and multi-node serving. Attention data parallelism (DEP16) requires GB300-class GPU memory.\r\n  - Added Qwen3.5 support on Hopper, Blackwell and Rubin (preview), including MTP and NVFP4 on Blackwell, and Qwen3.6 and Qwen3.8-Flash-Next support on Blackwell.\r\n  - Added MiniMax-M3 support on Blackwell and Rubin (preview).\r\n  - Added GLM-5, GLM-5.2, Kimi-K2.5 and Step-3.7-Flash support on Blackwell.\r\n  - Added Nemotron Nano Omni support on Hopper and Blackwell.\r\n  - Added Gemma 4 support on Blackwell, including multimodal.\r\n  - Added Laguna support on Hopper and Blackwell.\r\n  - Added prefix caching for Mamba hybrid models, such as Qwen3.5 and Nemotron Super V3.\r\n\r\n- **Features**\r\n  - **Performance:**\r\n    - Optimized DeepSeek-V4, DeepSeek-V3.2, Qwen3.5, Gemma 4, MiniMax-M3 and Kimi K3 with model-specific kernel fusions.\r\n    - Added locality domain (uGPU) localization for NVFP4 MoE on Rubin, which keeps memory traffic local to each GPU die. It is enabled by default; set `DISABLE_LOCALITY_DOMAINS=1` to disable it.\r\n    - Reduced host overhead with async preprocessing and sync-free beam search, and reduced startup time with checkpoint read-ahead.\r\n    - Added cascade attention and low-M BF16 GEMM dispatch for SM10x.\r\n  - **Disaggregated Serving:**\r\n    - Added gen-first scheduling, conversation affinity routing, beam search and hybrid model support.\r\n    - Added disaggregated serving for Qwen3.8-Flash-Next.\r\n  - **Speculative Decoding:**\r\n    - Added DSpark, DFlash, Suffix Automaton and PARD drafters.\r\n    - Added EAGLE3 dynamic trees, Eagle 3.1 draft models and speculative decoding with LoRA.\r\n    - Added rejection sampling for one-model paths and acceptance-rate-based auto-disable for dynamic speculation.\r\n    - Added loading MTP weights from standalone checkpoints.\r\n  - **Parallelism and MoE:**\r\n    - Added DWDP (Distributed Weight Data Parallelism), extended Helix context parallelism, and a KV cache-aware attention-DP router.\r\n    - Added the `DENSEGEMM`, `MEGAMOE_DEEPGEMM`, `MEGAMOE_CUTEDSL`, `CUTEDSL_FC12` (Rubin only) and `MARLIN` MoE backends.\r\n    - Added an NCCL-EP backend and support for up to 2048 experts.\r\n    - Added Router Replay (`return_routed_experts`) to return per-token MoE routing for RL training.\r\n  - **KV Cache:**\r\n    - KV Cache Manager V2 is selected per model and enabled by default for most model families.\r\n    - Added KV cache compression (TriAttention and NVFP4 cold-page compression), NVFP4 KV cache and disk cache.\r\n    - Added per-conversation block reuse and exact multimodal KV block hashing.\r\n    - Added FlexKV and LMCache connectors.\r\n  - **Quantization:**\r\n    - Added MXFP8 (W8A8) linear and MoE support, including MXFP8 checkpoints such as MiniMax-M3.\r\n    - Added W4A16 NVFP4 weight-only quantization through Marlin, so NVFP4 checkpoints run on Hopper and Ada Lovelace.\r\n    - Added tunable NVFP4 quantization.\r\n    - Added support for both legacy and ModelOpt 1.x quantization config formats.\r\n  - **Sparse Attention:** Added DSA FP4/FP8 decode kernels, GVR Top-K, Skip Softmax Attention (with optional 2:4 activation sparsity on Rubin) and MiniMax-M3 MSA.\r\n  - **Serving and APIs:**\r\n    - Added the Anthropic Messages API (`/v1/messages`) and extended the Responses API.\r\n    - Added a gRPC server and multi-process HTTP frontends.\r\n    - Added per-request `priority` and named-function `tool_choice` to the OpenAI-compatible APIs.\r\n    - Added `auto` tool and reasoning parser selection, and GLM-4.7, GLM-5 and Laguna tool parsers.\r\n    - Added Prometheus metrics and `/start_profile` and `/stop_profile` profiling endpoints.\r\n    - Added `trtllm-s", "release_date": "2026-11-20T02:45:00Z", "release_url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 15410, "forks": 3097, "issues": 2318, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>toml-bombadil · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/24563836?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>toml-bombadil</h1>
-        <div class="muted">oknozor · oknozor/toml-bombadil</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/24563836?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>toml-bombadil</h1>
+          <div class="muted">oknozor · oknozor/toml-bombadil</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">4.2.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="oknozor/toml-bombadil" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/oknozor/toml-bombadil" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="oknozor/toml-bombadil" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/oknozor/toml-bombadil" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A dotfile manager with templating</p>
     <div class="metrics">
       <div class="metric"><b>★ 344</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 30</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>05/01/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>05/01/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=cli-app">#cli-app</a><a class="tag" href="../../../index.html?q=dotfile">#dotfile</a><a class="tag" href="../../../index.html?q=dotfile-manager">#dotfile-manager</a><a class="tag" href="../../../index.html?q=dotfile-templates">#dotfile-templates</a><a class="tag" href="../../../index.html?q=dotfiles">#dotfiles</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=rice">#rice</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=rust-tools">#rust-tools</a><a class="tag" href="../../../index.html?q=symlink">#symlink</a><a class="tag" href="../../../index.html?q=toml-bombadil">#toml-bombadil</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -95,6 +89,20 @@ cargo build --release</code></pre></div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/oknozor/toml-bombadil/releases/download/4.2.0/bombadil-4.2.0-aarch64-apple-darwin.tar.gz" download rel="noopener">⬇ bombadil-4.2.0-aarch64-apple-darwin.tar.gz</a><span class="muted">4,3 MB</span></li><li class="asset-item"><a href="https://github.com/oknozor/toml-bombadil/releases/download/4.2.0/bombadil-4.2.0-armv7-unknown-linux-musleabihf.tar.gz" download rel="noopener">⬇ bombadil-4.2.0-armv7-unknown-linux-musleabihf.tar.gz</a><span class="muted">4,6 MB</span></li><li class="asset-item"><a href="https://github.com/oknozor/toml-bombadil/releases/download/4.2.0/bombadil-4.2.0-x86_64-apple-darwin.tar.gz" download rel="noopener">⬇ bombadil-4.2.0-x86_64-apple-darwin.tar.gz</a><span class="muted">4,3 MB</span></li><li class="asset-item"><a href="https://github.com/oknozor/toml-bombadil/releases/download/4.2.0/bombadil-4.2.0-x86_64-unknown-linux-musl.tar.gz" download rel="noopener">⬇ bombadil-4.2.0-x86_64-unknown-linux-musl.tar.gz</a><span class="muted">5,3 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A dotfile manager with templating</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=cli-app">#cli-app</a><a class="tag" href="../../../index.html?q=dotfile">#dotfile</a><a class="tag" href="../../../index.html?q=dotfile-manager">#dotfile-manager</a><a class="tag" href="../../../index.html?q=dotfile-templates">#dotfile-templates</a><a class="tag" href="../../../index.html?q=dotfiles">#dotfiles</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=rice">#rice</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=rust-tools">#rust-tools</a><a class="tag" href="../../../index.html?q=symlink">#symlink</a><a class="tag" href="../../../index.html?q=toml-bombadil">#toml-bombadil</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">59 leituras · 344 agora</span></div>
@@ -102,13 +110,22 @@ cargo build --release</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="oknozor/toml-bombadil" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/oknozor/toml-bombadil" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "oknozor/toml-bombadil", "name": "toml-bombadil", "owner": "oknozor", "description": "A dotfile manager with templating", "html_url": "https://github.com/oknozor/toml-bombadil", "homepage": "", "stars": 344, "forks": 30, "language": "Rust", "topics": ["cli", "cli-app", "dotfile", "dotfile-manager", "dotfile-templates", "dotfiles", "hacktoberfest", "rice", "rust", "rust-tools", "symlink", "toml-bombadil"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/24563836?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:47Z", "last_synced": "2026-12-28T02:47:28Z", "last_pushed": "2026-01-05T09:10:54Z", "created_at": "2020-07-26T12:00:36Z", "updated_at": "2026-12-24T14:26:41Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:09:45Z", "release_tag": "4.2.0", "release_name": "4.2.0", "release_body": "#### Bug Fixes\n- 1be8dfd38494ebfaaaffe733763e5d97f6e0e689 - **(link)** decrypt nested dot secrets - @oknozor\n- 4d72211c63d46e01c77135a85b73f297e4ce2613 - **(secrets)** do not require '--value' flag when using '-ask' - @oknozor\n#### Features\n- 2ece4e5b67026f89bde21339a1c122f8313149b3 - **(dots)** add 'direct' option to link without templating - @oknozor\n- d7186b864ae4958b72012bedb309ce8363b81b7b - add force arg to override/backup existing dotfiles - @oknozor\n\n#### Miscellaneous Chores\n- b5f5ffabf7d5f56ed75e7c5f9ea82b301b34a6ca - **(version)** 4.2.0 - github-actions\n- a73e752b01319ddba1869b3b0ab4b85c70dc766f - only publish binaries on new tag - @oknozor\n\n- 15cb320f968a1ea7618826e7aaf9958b6932f5ed - build binaries for latest version - @oknozor", "release_date": "2025-04-23T08:07:41Z", "release_url": "https://github.com/oknozor/toml-bombadil/releases/tag/4.2.0", "release_prerelease": 0, "release_assets": [{"name": "bombadil-4.2.0-aarch64-apple-darwin.tar.gz", "size": 4502262, "url": "https://github.com/oknozor/toml-bombadil/releases/download/4.2.0/bombadil-4.2.0-aarch64-apple-darwin.tar.gz"}, {"name": "bombadil-4.2.0-armv7-unknown-linux-musleabihf.tar.gz", "size": 4833187, "url": "https://github.com/oknozor/toml-bombadil/releases/download/4.2.0/bombadil-4.2.0-armv7-unknown-linux-musleabihf.tar.gz"}, {"name": "bombadil-4.2.0-x86_64-apple-darwin.tar.gz", "size": 4502207, "url": "https://github.com/oknozor/toml-bombadil/releases/download/4.2.0/bombadil-4.2.0-x86_64-apple-darwin.tar.gz"}, {"name": "bombadil-4.2.0-x86_64-unknown-linux-musl.tar.gz", "size": 5596200, "url": "https://github.com/oknozor/toml-bombadil/releases/download/4.2.0/bombadil-4.2.0-x86_64-unknown-linux-musl.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-24T19:46:37Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-24T19:47:03Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-24T19:47:28Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T00:05:29Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T00:05:53Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T00:06:18Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T05:50:47Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T05:51:11Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T05:51:35Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T13:33:23Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T13:33:48Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T13:34:13Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T19:26:51Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T19:27:15Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T19:27:38Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T19:36:22Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T19:36:49Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T19:37:15Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T23:32:59Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T23:33:25Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-25T23:33:50Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-26T03:20:08Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-26T03:20:34Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-26T03:20:59Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-26T10:33:50Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-26T10:34:18Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-26T10:34:45Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-26T16:38:02Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-26T16:38:29Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-26T16:38:56Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-26T20:47:17Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-26T20:47:45Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-26T20:48:10Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-27T00:36:18Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-27T00:36:46Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-27T00:37:12Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-27T06:32:33Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-27T06:32:59Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-27T06:33:26Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-27T13:22:27Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-27T13:22:54Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-27T13:23:20Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-27T13:55:05Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-27T13:55:31Z"}, {"stars": 344, "forks": 29, "issues": 30, "at": "2026-12-27T13:55:57Z"}, {"stars": 344, "forks": 30, "issues": 31, "at": "2026-12-27T18:49:56Z"}, {"stars": 344, "forks": 30, "issues": 31, "at": "2026-12-27T18:50:22Z"}, {"stars": 344, "forks": 30, "issues": 31, "at": "2026-12-27T18:50:50Z"}, {"stars": 344, "forks": 30, "issues": 31, "at": "2026-12-27T19:52:50Z"}, {"stars": 344, "forks": 30, "issues": 31, "at": "2026-12-27T19:53:58Z"}, {"stars": 344, "forks": 30, "issues": 31, "at": "2026-12-27T19:54:56Z"}, {"stars": 344, "forks": 30, "issues": 31, "at": "2026-12-27T21:49:23Z"}, {"stars": 344, "forks": 30, "issues": 31, "at": "2026-12-27T21:50:16Z"}, {"stars": 344, "forks": 30, "issues": 31, "at": "2026-12-27T21:51:07Z"}, {"stars": 344, "forks": 30, "issues": 31, "at": "2026-12-27T22:07:40Z"}, {"stars": 344, "forks": 30, "issues": 31, "at": "2026-12-27T22:08:30Z"}, {"stars": 344, "forks": 30, "issues": 31, "at": "2026-12-27T22:09:17Z"}, {"stars": 344, "forks": 30, "issues": 31, "at": "2026-12-27T22:50:41Z"}, {"stars": 344, "forks": 30, "issues": 31, "at": "2026-12-28T02:46:53Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

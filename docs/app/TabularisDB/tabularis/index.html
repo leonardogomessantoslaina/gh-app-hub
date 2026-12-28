@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>tabularis · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/277708346?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>tabularis</h1>
-        <div class="muted">TabularisDB · TabularisDB/tabularis</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/277708346?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>tabularis</h1>
+          <div class="muted">TabularisDB · TabularisDB/tabularis</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.38.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="TabularisDB/tabularis" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://tabularis.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/TabularisDB/tabularis" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="TabularisDB/tabularis" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://tabularis.dev" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/TabularisDB/tabularis" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Tabularis is an open-source SQL workspace for MySQL/MariaDB, SQLite and PostgreSQL, with 30+ additional drivers available through plugins. Its MCP server lets AI agents explore schemas and run queries, with approval required for writes by default.</p>
     <div class="metrics">
       <div class="metric"><b>★ 5.851</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 510</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=cross-platform">#cross-platform</a><a class="tag" href="../../../index.html?q=database-client">#database-client</a><a class="tag" href="../../../index.html?q=database-gui">#database-gui</a><a class="tag" href="../../../index.html?q=database-tool">#database-tool</a><a class="tag" href="../../../index.html?q=er-diagram">#er-diagram</a><a class="tag" href="../../../index.html?q=mariadb">#mariadb</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=mysql">#mysql</a><a class="tag" href="../../../index.html?q=postgresql">#postgresql</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=sql">#sql</a><a class="tag" href="../../../index.html?q=sql-editor">#sql-editor</a><a class="tag" href="../../../index.html?q=sql-notebook">#sql-notebook</a><a class="tag" href="../../../index.html?q=sqlite">#sqlite</a><a class="tag" href="../../../index.html?q=tauri">#tauri</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a><a class="tag" href="../../../index.html?q=visual-query-builder">#visual-query-builder</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -114,6 +108,20 @@ See the assets below to download this version and install.
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis_0.38.0_aarch64.dmg" download rel="noopener">⬇ tabularis_0.38.0_aarch64.dmg</a><span class="muted">29,0 MB</span></li><li class="asset-item"><a href="https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis_0.38.0_amd64.AppImage" download rel="noopener">⬇ tabularis_0.38.0_amd64.AppImage</a><span class="muted">103,9 MB</span></li><li class="asset-item"><a href="https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis_0.38.0_amd64.deb" download rel="noopener">⬇ tabularis_0.38.0_amd64.deb</a><span class="muted">31,8 MB</span></li><li class="asset-item"><a href="https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis_0.38.0_winget_x64-setup.exe" download rel="noopener">⬇ tabularis_0.38.0_winget_x64-setup.exe</a><span class="muted">22,5 MB</span></li><li class="asset-item"><a href="https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis_0.38.0_x64-setup.exe" download rel="noopener">⬇ tabularis_0.38.0_x64-setup.exe</a><span class="muted">22,5 MB</span></li><li class="asset-item"><a href="https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis_0.38.0_x64.dmg" download rel="noopener">⬇ tabularis_0.38.0_x64.dmg</a><span class="muted">30,4 MB</span></li><li class="asset-item"><a href="https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis_0.38.0_x64_en-US.msi" download rel="noopener">⬇ tabularis_0.38.0_x64_en-US.msi</a><span class="muted">29,8 MB</span></li><li class="asset-item"><a href="https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/latest.json" download rel="noopener">⬇ latest.json</a><span class="muted">7 KB</span></li><li class="asset-item"><a href="https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis-0.38.0-1.x86_64.rpm" download rel="noopener">⬇ tabularis-0.38.0-1.x86_64.rpm</a><span class="muted">31,9 MB</span></li><li class="asset-item"><a href="https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis-0.38.0-1.x86_64.rpm.sig" download rel="noopener">⬇ tabularis-0.38.0-1.x86_64.rpm.sig</a><span class="muted">420 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Tabularis is an open-source SQL workspace for MySQL/MariaDB, SQLite and PostgreSQL, with 30+ additional drivers available through plugins. Its MCP server lets AI agents explore schemas and run queries, with approval required for writes by default.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=cross-platform">#cross-platform</a><a class="tag" href="../../../index.html?q=database-client">#database-client</a><a class="tag" href="../../../index.html?q=database-gui">#database-gui</a><a class="tag" href="../../../index.html?q=database-tool">#database-tool</a><a class="tag" href="../../../index.html?q=er-diagram">#er-diagram</a><a class="tag" href="../../../index.html?q=mariadb">#mariadb</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=mysql">#mysql</a><a class="tag" href="../../../index.html?q=postgresql">#postgresql</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=sql">#sql</a><a class="tag" href="../../../index.html?q=sql-editor">#sql-editor</a><a class="tag" href="../../../index.html?q=sql-notebook">#sql-notebook</a><a class="tag" href="../../../index.html?q=sqlite">#sqlite</a><a class="tag" href="../../../index.html?q=tauri">#tauri</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a><a class="tag" href="../../../index.html?q=visual-query-builder">#visual-query-builder</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 5.851 agora</span></div>
@@ -121,13 +129,22 @@ See the assets below to download this version and install.
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="TabularisDB/tabularis" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://tabularis.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "TabularisDB/tabularis", "name": "tabularis", "owner": "TabularisDB", "description": "Tabularis is an open-source SQL workspace for MySQL/MariaDB, SQLite and PostgreSQL, with 30+ additional drivers available through plugins. Its MCP server lets AI agents explore schemas and run queries, with approval required for writes by default.", "html_url": "https://github.com/TabularisDB/tabularis", "homepage": "https://tabularis.dev", "stars": 5851, "forks": 510, "language": "TypeScript", "topics": ["ai-agent", "ai-assistant", "cross-platform", "database-client", "database-gui", "database-tool", "er-diagram", "mariadb", "mcp", "mcp-server", "mysql", "postgresql", "rust", "sql", "sql-editor", "sql-notebook", "sqlite", "tauri", "typescript", "visual-query-builder"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/277708346?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:21Z", "last_synced": "2026-12-28T02:49:03Z", "last_pushed": "2026-12-27T18:24:41Z", "created_at": "2026-01-26T21:48:07Z", "updated_at": "2026-12-28T02:43:16Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:54:44Z", "release_tag": "v0.38.0", "release_name": "v0.38.0", "release_body": "📖 **Read the announcement blog post:** https://tabularis.dev/blog/v0380-join-edits-manual-commit-offline-maps?utm_src=github-release\n\n🎄 **Make a Christmas donation to Tabularis:** https://tabularis.dev/xmas-2026\n\nSee the assets below to download this version and install.\n\n🐳 **Self-host in the browser:** `docker run -d -p 127.0.0.1:8080:8080 -v tabularis-data:/data ghcr.io/tabularisdb/tabularis:0.38.0` (see the [container guide](https://github.com/TabularisDB/tabularis/blob/main/docs/web/WEB_MODE_CONTAINERS.md)).\n\n## What's Changed\n* feat(result-chart): optional value labels on bar charts by @SantaiSampaiSelesai in https://github.com/TabularisDB/tabularis/pull/1926\n* fix(filters): quote picked number-like text outside string columns by @SantaiSampaiSelesai in https://github.com/TabularisDB/tabularis/pull/1924\n* fix(import): match key columns by their exact name by @SanderYaz in https://github.com/TabularisDB/tabularis/pull/1921\n* feat(notebook): run the cells above or below a chosen cell by @Detoy in https://github.com/TabularisDB/tabularis/pull/1914\n* feat(sessions): trace blocking chains in Server Sessions by @aaravmaloo in https://github.com/TabularisDB/tabularis/pull/1908\n* fix(import): exclude MySQL prefix unique indexes from match keys by @Aakash-Kumawat-621 in https://github.com/TabularisDB/tabularis/pull/1925\n* fix(mysql): run trigger and event DDL over the text protocol by @kubalunacek in https://github.com/TabularisDB/tabularis/pull/1931\n* feat(ai): add a thinking toggle to the Ollama assistant by @novandwiatmaja in https://github.com/TabularisDB/tabularis/pull/1934\n* fix(sql-splitter): keep MySQL routine, trigger and event bodies in one statement by @barust-a in https://github.com/TabularisDB/tabularis/pull/1938\n* feat(result-chart): histogram of a numeric result column by @SantaiSampaiSelesai in https://github.com/TabularisDB/tabularis/pull/1930\n* feat(notebook): check SQL cell results against an expected row count by @SantaiSampaiSelesai in https://github.com/TabularisDB/tabularis/pull/1940\n* feat(explain): find plan nodes by operator, relation or index by @VarionDev in https://github.com/TabularisDB/tabularis/pull/1933\n* feat(data-grid): find duplicate keys within the loaded rows by @SantaiSampaiSelesai in https://github.com/TabularisDB/tabularis/pull/1932\n* feat(connections): filter saved connections by exact database driver by @Aakash-Kumawat-621 in https://github.com/TabularisDB/tabularis/pull/1923\n* fix(data-grid): keep the duplicate key check right as rows are staged for deletion or inserted by @SantaiSampaiSelesai in https://github.com/TabularisDB/tabularis/pull/1950\n* feat(packaging): add install scripts for macOS, Linux and Windows by @barust-a in https://github.com/TabularisDB/tabularis/pull/1949\n* fix(plugins): roll back a plugin transaction when its import is cancelled by @SanderYaz in https://github.com/TabularisDB/tabularis/pull/1943\n* feat(web-ui): plot latitude and longitude columns on an offline map by @SantaiSampaiSelesai in https://github.com/TabularisDB/tabularis/pull/1944\n* fix(drivers): fetch the rows of INSERT/UPDATE/DELETE … RETURNING by @Xnadir in https://github.com/TabularisDB/tabularis/pull/1617\n* feat(editor): bookmark lines in a SQL tab and jump between them by @SantaiSampaiSelesai in https://github.com/TabularisDB/tabularis/pull/1952\n* feat(mcp): add per-connection opt-in and opt-out access controls (#1939) by @SpandanM110 in https://github.com/TabularisDB/tabularis/pull/1945\n* fix(themes): point theme schema $id at its current location by @alicodezx in https://github.com/TabularisDB/tabularis/pull/1955\n* fix(import): compare integer key values as numbers in the duplicate check by @GrowingRui in https://github.com/TabularisDB/tabularis/pull/1958\n* fix(data-grid): paste into the revealed cell, and keep the picked copy of a repeated map column by @SantaiSampaiSelesai in https://github.com/TabularisDB/tabularis/pull/1961\n* feat(editor): pin a read-only copy of a query tab's result by @San", "release_date": "2026-12-23T15:17:00Z", "release_url": "https://github.com/TabularisDB/tabularis/releases/tag/v0.38.0", "release_prerelease": 0, "release_assets": [{"name": "tabularis_0.38.0_aarch64.dmg", "size": 30451597, "url": "https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis_0.38.0_aarch64.dmg"}, {"name": "tabularis_0.38.0_amd64.AppImage", "size": 108935672, "url": "https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis_0.38.0_amd64.AppImage"}, {"name": "tabularis_0.38.0_amd64.deb", "size": 33360090, "url": "https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis_0.38.0_amd64.deb"}, {"name": "tabularis_0.38.0_winget_x64-setup.exe", "size": 23641416, "url": "https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis_0.38.0_winget_x64-setup.exe"}, {"name": "tabularis_0.38.0_x64-setup.exe", "size": 23643296, "url": "https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis_0.38.0_x64-setup.exe"}, {"name": "tabularis_0.38.0_x64.dmg", "size": 31855418, "url": "https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis_0.38.0_x64.dmg"}, {"name": "tabularis_0.38.0_x64_en-US.msi", "size": 31260672, "url": "https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis_0.38.0_x64_en-US.msi"}, {"name": "latest.json", "size": 6818, "url": "https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/latest.json"}, {"name": "tabularis-0.38.0-1.x86_64.rpm", "size": 33464980, "url": "https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis-0.38.0-1.x86_64.rpm"}, {"name": "tabularis-0.38.0-1.x86_64.rpm.sig", "size": 420, "url": "https://github.com/TabularisDB/tabularis/releases/download/v0.38.0/tabularis-0.38.0-1.x86_64.rpm.sig"}], "android_stores": [], "snapshots": [{"stars": 5851, "forks": 510, "issues": 139, "at": "2026-12-27T22:52:19Z"}, {"stars": 5851, "forks": 510, "issues": 139, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -162,18 +162,65 @@ def _apk_banner(root):
             f'</section>')
 
 
-def _base_html(root, title, body, extra_head="", extra_script="", page="catalog", banner=True):
+def _base_html(root, title, body, extra_head="", extra_script="", page="catalog", banner=True, is_home=False):
     site = "https://leonardogomessantoslaina.github.io/gh-app-hub/"
     abs_root = site + root[2:] if root.startswith("./") else site
+    if is_home:
+        nav_desktop = (
+            f'<button type="button" class="nav-tab active" data-tab="explore" aria-current="page">🧭 Explorar</button>'
+            f'<button type="button" class="nav-tab" data-tab="charts">🏆 Top Charts</button>'
+            f'<a href="{root}ia/index.html">✨ IA</a>'
+            f'<button type="button" class="nav-tab" data-tab="library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></button>'
+        )
+        nav_bottom = (
+            f'<button type="button" class="bnav-item active" data-tab="explore" aria-current="page">'
+            f'<span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></button>'
+            f'<button type="button" class="bnav-item" data-tab="charts">'
+            f'<span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></button>'
+            f'<a class="bnav-item" href="{root}ia/index.html">'
+            f'<span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a>'
+            f'<button type="button" class="bnav-item" data-tab="library">'
+            f'<span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span>'
+            f'<span class="bnav-badge" id="bnav-fav-badge" hidden></span></button>'
+        )
+    else:
+        ai_curr = ' class="active" aria-current="page"' if page == "ai" else ""
+        b_ai_curr = ' active" aria-current="page' if page == "ai" else ""
+        nav_desktop = (
+            f'<a href="{root}index.html">🧭 Explorar</a>'
+            f'<a href="{root}index.html?tab=charts">🏆 Top Charts</a>'
+            f'<a href="{root}ia/index.html"{ai_curr}>✨ IA</a>'
+            f'<a href="{root}index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>'
+        )
+        nav_bottom = (
+            f'<a class="bnav-item" href="{root}index.html">'
+            f'<span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a>'
+            f'<a class="bnav-item" href="{root}index.html?tab=charts">'
+            f'<span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a>'
+            f'<a class="bnav-item{b_ai_curr}" href="{root}ia/index.html">'
+            f'<span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a>'
+            f'<a class="bnav-item" href="{root}index.html?tab=library">'
+            f'<span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span>'
+            f'<span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>'
+        )
+
+    layout_btn = (
+        '<button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" '
+        'aria-label="Alternar visualização entre lista e grade">☰</button>'
+        if (is_home or page == "ai") else ""
+    )
+
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}}catch(e){{}}</script>
 <title>{esc(title)}</title>
 <link rel="stylesheet" href="{root}style.css" onerror="this.onerror=null;this.href='{abs_root}style.css'">
 <link rel="manifest" href="{root}manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="{root}icon-192.png">
@@ -182,15 +229,18 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="{root}index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="{root}index.html" class="{'active' if page == 'catalog' else ''}">Catálogo</a>
-    <a href="{root}ia/index.html" class="{'active' if page == 'ai' else ''}">Compilado de IA</a>
+  <a class="brand" href="{root}index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    {nav_desktop}
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="{root}downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    {layout_btn}
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="{root}downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -198,9 +248,12 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 {body}
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  {nav_bottom}
+</nav>
 <script>window.__ROOT__ = "{root}";window.LANG_COLORS = {json.dumps(LANG_COLORS, ensure_ascii=False)};</script>
 <script>{_SELF_HEAL_JS}</script>
 <script src="{root}static_site.js"></script>
@@ -213,20 +266,21 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 def _card(a):
     lang = (f'<span class="tag lang" style="--c:{LANG_COLORS.get(a.get("language"), "#888")}">'
             f'{esc(a.get("language"))}</span>') if a.get("language") else ""
-    topics = "".join(f'<span class="tag">#{esc(t)}</span>' for t in (a.get("topics") or [])[:3])
+    topics = "".join(f'<span class="tag">#{esc(t)}</span>' for t in (a.get("topics") or [])[:2])
     lic = f'<span class="muted">{esc(a.get("license"))}</span>' if a.get("license") else ""
     desc = a.get("description") or ""
     d = esc(desc[:160]) + ("…" if len(desc) > 160 else "")
-    avatar = (f'<img src="{esc(a["owner_avatar"])}" alt="" width="38" height="38" loading="lazy">'
-              if a.get("owner_avatar") else "")
     owner = a.get("owner") or ""
     name = a.get("name") or ""
     fn = a.get("full_name") or ""
+    initial = esc((name or fn or "A")[:1].upper())
+    avatar = (f'<img src="{esc(a["owner_avatar"])}" alt="" width="46" height="46" loading="lazy">'
+              if a.get("owner_avatar") else f'<span class="app-monogram" aria-hidden="true">{initial}</span>')
     detail_href = f"app/{esc(fn)}/index.html"
     return f"""<article class="card">
     <a class="card-top" href="{detail_href}" title="Abrir página de {esc(name)} (detalhes, último release e APK)">
       {avatar}
-      <div><h3>{esc(name)}</h3><div class="muted">{esc(owner)}/{esc(name)}</div></div>
+      <div><h3>{esc(name)}</h3><div class="muted">{esc(owner)}</div></div>
     </a>
     <p class="desc">{d}</p>
     <div class="tags">{install_mode_badge(a)}{lang}{topics}</div>
@@ -235,8 +289,8 @@ def _card(a):
       <span title="forks">⑂ {fmt(a.get("forks"))}</span>
       {lic}
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="{esc(fn)}" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="{detail_href}">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="{esc(fn)}" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="{detail_href}">Ver detalhes</a>
       <a class="btn tiny" href="{esc(a.get('html_url') or '#')}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article>"""
 
@@ -250,58 +304,72 @@ def build_index(out, stats, apps):
         f'data-lang="{esc(l["l"])}">{esc(l["l"])} <b>{l["c"]}</b></span>'
         for l in stats.get("langs", []))
     body = f"""
-<section class="hero">
-  <div>
-    <h1>Catálogo de aplicações open source no GitHub</h1>
-    <p>Um índice atualizado sozinho, com {fmt(stats.get("apps"))} projetos coletados direto da API do GitHub.
-       Filtre por linguagem, ordene por popularidade e abra o código-fonte de cada um.</p>
-  </div>
-  <div class="stats">
-    <div class="stat"><b id="st-apps">{fmt(stats.get("apps"))}</b><span>aplicações catalogadas</span></div>
-    <div class="stat"><b id="st-apk">{fmt(apk_count)}</b><span>com APK pronto</span></div>
-    <div class="stat"><b id="st-stars">{fmt(stats.get("stars"))}</b><span>estrelas somadas</span></div>
-    <div class="stat"><b>{len(stats.get("langs", []))}</b><span>linguagens mapeadas</span></div>
-  </div>
-</section>
-
-<section class="toolbar">
-  <div class="field">
-    <label for="q">Buscar no catálogo</label>
-    <input id="q" type="search" autocomplete="off" spellcheck="false"
-           placeholder="Nome, descrição, tópico ou dono do repositório…"
-           aria-label="Buscar no catálogo">
-  </div>
-  <div class="field">
-    <span class="field-label">Ordenar por</span>
-    <div class="seg" id="sort-seg" role="group" aria-label="Ordenar por">
-      <button type="button" data-sort="stars" class="active">Mais estrelas</button>
-      <button type="button" data-sort="updated">Atualizadas recentemente</button>
-      <button type="button" data-sort="new">Adicionadas recentemente</button>
-      <button type="button" data-sort="name">Nome (A–Z)</button>
+<section class="store-head">
+  <div class="store-head-top">
+    <div>
+      <h1 id="store-title">Explorar aplicativos</h1>
+      <p class="muted" id="store-subtitle" style="margin:0">Descubra, instale APKs e acompanhe releases open source direto do GitHub.</p>
+    </div>
+    <div class="store-kpis">
+      <span class="store-kpi"><b id="st-apps">{fmt(stats.get("apps"))}</b> apps</span>
+      <span class="store-kpi"><b id="st-apk">{fmt(apk_count)}</b> APKs</span>
+      <span class="store-kpi"><b id="st-stars">{fmt(stats.get("stars"))}</b> ★</span>
     </div>
   </div>
-</section>
-<section class="field-block">
-  <span class="field-label">Filtrar por linguagem</span>
-  <div class="tags" id="lang-filter" style="margin-bottom:12px">{langs}</div>
-  <div class="filter-row">
-    <div class="quick-filters" id="mode-filter" role="group" aria-label="Filtrar por tipo de instalação">
+
+  <div class="search-shell">
+    <span class="search-ico" aria-hidden="true">🔍</span>
+    <label for="q" class="sr-only">Buscar aplicativos no catálogo</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Buscar apps, jogos, ferramentas ou desenvolvedores…"
+           aria-label="Buscar no catálogo">
+    <button type="button" id="q-clear" class="search-clear" aria-label="Limpar busca" hidden>×</button>
+  </div>
+
+  <div class="cat-rail" id="cat-rail" role="group" aria-label="Categorias da loja">
+    <button type="button" class="cat-chip active" data-cat="">✨ Todos</button>
+    <button type="button" class="cat-chip" data-cat="android">📱 Android</button>
+    <button type="button" class="cat-chip" data-cat="ai">🤖 IA &amp; Agentes</button>
+    <button type="button" class="cat-chip" data-cat="tools">🛠️ Ferramentas</button>
+    <button type="button" class="cat-chip" data-cat="media">🎵 Mídia &amp; Leitura</button>
+    <button type="button" class="cat-chip" data-cat="privacy">🔒 Privacidade</button>
+    <button type="button" class="cat-chip" data-cat="web">🌐 Web &amp; Self-hosted</button>
+    <button type="button" class="cat-chip" data-cat="dev">💻 Dev</button>
+  </div>
+
+  <div class="store-controls">
+    <div class="quick-filters" id="mode-filter" role="group" aria-label="Filtrar por formato de uso">
       <button type="button" class="q-chip active" data-mode="">Todos</button>
       <button type="button" class="q-chip" data-mode="apk">⬇ Com APK <span class="n" id="mode-apk-count">{fmt(apk_count)}</span></button>
       <button type="button" class="q-chip" data-mode="web">🌐 Web (Navegador) <span class="n" id="mode-web-count">{fmt(web_count)}</span></button>
       <button type="button" class="q-chip" data-mode="termux">&gt;_ Linha de comando <span class="n" id="mode-cli-count">{fmt(cli_count)}</span></button>
-      <button type="button" class="q-chip" data-mode="fav">★ Favoritos <span class="n" id="fav-count">0</span></button>
+      <button type="button" class="q-chip" data-mode="fav">★ Biblioteca <span class="n" id="fav-count">0</span></button>
     </div>
+
+    <div class="seg" id="sort-seg" role="group" aria-label="Ordenar por">
+      <button type="button" data-sort="stars" class="active">Em alta</button>
+      <button type="button" data-sort="updated">Atualizados</button>
+      <button type="button" data-sort="new">Novos</button>
+      <button type="button" data-sort="name">A–Z</button>
+    </div>
+  </div>
+
+  <div class="result-bar">
+    <p class="muted" id="result-count" role="status" aria-live="polite"></p>
     <label class="apk-filter"><input type="checkbox" id="only-apk"> Só com APK (<span id="apk-count">{fmt(apk_count)}</span>)</label>
   </div>
+
+  <details class="lang-drawer">
+    <summary>Filtrar por linguagem</summary>
+    <div class="tags" id="lang-filter">{langs}</div>
+  </details>
 </section>
-<p class="muted" id="result-count" role="status" aria-live="polite"></p>
 <section id="grid" class="grid"><!--PRERENDER_GRID--></section>
 <div class="load-more-wrap">
-  <button type="button" class="btn" id="btn-more-home" hidden></button>
+  <button type="button" class="btn tonal" id="btn-more-home" hidden></button>
 </div>
 """
-    html = _base_html("./", "GitHub App Hub — catálogo de aplicações", body)
+    html = _base_html("./", "GitHub App Hub — loja de aplicações open source", body, is_home=True)
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
 
@@ -652,48 +720,51 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
         rel_meta = f'Versão {esc(a["apk_version"])}'
 
     fn = a.get("full_name") or ""
+    initial = esc(((a.get("name") or fn or "A")[:1]).upper())
+    avatar_html = (
+        f'<img src="{esc(a["owner_avatar"])}" alt="" width="68" height="68" class="avatar">'
+        if a.get("owner_avatar")
+        else f'<span class="app-monogram" style="width:68px;height:68px;border-radius:18px;font-size:26px" aria-hidden="true">{initial}</span>'
+    )
+    ver_pill = f'<span class="release-tag">{esc(a.get("release_tag") or a.get("apk_version"))}</span>' if (a.get("release_tag") or a.get("apk_version")) else ""
+    if a.get("apk_url"):
+        dock_cta = apk_button(a, cls="btn primary apk-btn dock-cta", elem_id="dock-apk-cta")
+    elif homepage:
+        dock_cta = f'<a class="btn primary dock-cta" id="dock-apk-cta" href="{esc(homepage)}" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>'
+    else:
+        dock_cta = f'<a class="btn tonal dock-cta" id="dock-apk-cta" href="{esc(html_url)}" target="_blank" rel="noopener">Ver no GitHub ↗</a>'
+
     app_json = json.dumps(a, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\!--")
     body = f"""
 <a class="back" href="{esc(back_href)}">{esc(back_label)}</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      {f'<img src="{esc(a["owner_avatar"])}" alt="" width="58" height="58" class="avatar">' if a.get("owner_avatar") else ""}
-      <div>
-        <h1>{esc(a.get("name"))}</h1>
-        <div class="muted">{esc(a.get("owner"))} · {esc(fn)}</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        {avatar_html}
+        <div>
+          <h1>{esc(a.get("name"))}</h1>
+          <div class="muted">{esc(a.get("owner"))} · {esc(fn)}</div>
+          <div class="detail-badges">{install_mode_badge(a)}{ver_pill}{cat_html}</div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        {apk_button(a, cls="btn primary apk-btn", elem_id="detail-apk-top")}
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="{esc(fn)}" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        {f'<a class="btn tonal" href="{esc(homepage)}" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>' if homepage else ""}
+        <a class="btn{"" if (a.get("apk_url") or homepage) else " primary"}" id="detail-gh-btn" href="{esc(html_url)}" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      {apk_button(a, cls="btn primary apk-btn", elem_id="detail-apk-top")}
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="{esc(fn)}" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      {f'<a class="btn" href="{esc(homepage)}" target="_blank" rel="noopener">Site oficial ↗</a>' if homepage else ""}
-      <a class="btn{"" if a.get("apk_url") else " primary"}" id="detail-gh-btn" href="{esc(html_url)}" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      {cat_html}
-    </div>
-    <p class="about-text">{esc(desc)}</p>
     <div class="metrics">
       <div class="metric"><b>★ {fmt(a.get("stars"))}</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ {fmt(a.get("forks"))}</b><span>forks</span></div>
-      <div class="metric"><b>{esc(a.get("language") or "—")}</b><span>linguagem principal</span></div>
+      <div class="metric"><b>{esc(a.get("language") or "—")}</b><span>linguagem</span></div>
       <div class="metric"><b>{esc(a.get("license") or "—")}</b><span>licença</span></div>
-      <div class="metric"><b>{esc(pushed)}</b><span>último commit</span></div>
-      <div class="metric"><b>{esc(first_seen)}</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>{esc(pushed)}</b><span>atualizado</span></div>
+      <div class="metric"><b>{esc(first_seen)}</b><span>no hub desde</span></div>
     </div>
-    {f'<div class="tags">{topics}</div>' if topics else ""}
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -706,9 +777,29 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
     {_release_assets_html(a)}
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      {cat_html}
+    </div>
+    <p class="about-text">{esc(desc)}</p>
+    {f'<div class="tags">{topics}</div>' if topics else ""}
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   {langbar}
   {chart}
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="{esc(back_href)}" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="{esc(fn)}" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  {dock_cta}
+</div>
 <script>window.__APP__ = {app_json};</script>
 """
     title = f"{a.get('name') or a.get('full_name')} · GitHub App Hub"
@@ -721,7 +812,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v10";
+const CACHE = "gh-hub-static-v11";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -842,56 +933,54 @@ def build_ai(out, apk_map=None):
     }
 
     body = f"""
-<section class="hero">
-  <div>
-    <h1>Compilado de IA: LLMs e modelos de inteligência artificial</h1>
-    <p>Modelos e ferramentas de IA coletados direto do GitHub, separados em dois grupos
-       — LLMs e demais modelos de IA — e filtrados por tipo de tarefa. O acervo é
-       reindexado a cada ciclo de coleta.</p>
-  </div>
-  <div class="stats">
-    <div class="stat"><b>{llm_n}</b><span>LLMs catalogados</span></div>
-    <div class="stat"><b>{model_n}</b><span>modelos de IA</span></div>
-    <div class="stat"><b>{len(CATEGORIES)}</b><span>tipos diferentes</span></div>
-  </div>
-</section>
-
-<div class="ai-tabs" role="tablist" aria-label="Grupos de modelos de IA">
-  <button type="button" id="tab-llm" class="ai-tab active" role="tab" aria-selected="true"></button>
-  <button type="button" id="tab-model" class="ai-tab" role="tab" aria-selected="false"></button>
-</div>
-
-<div class="field-block">
-  <span class="field-label">Filtrar por tipo de modelo</span>
-  <div class="ai-cats" id="ai-cats" role="group" aria-label="Filtrar por tipo de modelo"></div>
-  <p class="muted" id="ai-cat-desc" style="margin:8px 0 12px"></p>
-  <div class="filter-row">
-    <label class="apk-filter"><input type="checkbox" id="ai-only-apk"> Só com APK (<span id="ai-apk-count">{fmt(ai_apk_n)}</span>)</label>
-    <label class="apk-filter"><input type="checkbox" id="ai-only-fav"> ★ Só favoritos (<span id="ai-fav-count">0</span>)</label>
-  </div>
-</div>
-
-<section class="toolbar">
-  <div class="field">
-    <label for="ai-q">Buscar no compilado</label>
-    <input id="ai-q" type="search" autocomplete="off" spellcheck="false"
-           placeholder="Nome do modelo, descrição, tópico ou organização…"
-           aria-label="Buscar no compilado de IA">
-  </div>
-  <div class="field">
-    <span class="field-label">Ordenar por</span>
-    <div class="seg" id="ai-sort" role="group" aria-label="Ordenar por">
-      <button type="button" data-sort="stars" class="active">Mais estrelas</button>
-      <button type="button" data-sort="updated">Atualizados recentemente</button>
-      <button type="button" data-sort="new">Adicionados recentemente</button>
-      <button type="button" data-sort="name">Nome (A–Z)</button>
+<section class="store-head">
+  <div class="store-head-top">
+    <div>
+      <h1>Compilado de IA</h1>
+      <p class="muted" style="margin:0">LLMs e modelos open source de imagem, voz, vídeo, visão e código.</p>
+    </div>
+    <div class="store-kpis">
+      <span class="store-kpi"><b>{llm_n}</b> LLMs</span>
+      <span class="store-kpi"><b>{model_n}</b> modelos</span>
+      <span class="store-kpi"><b>{len(CATEGORIES)}</b> categorias</span>
     </div>
   </div>
+
+  <div class="search-shell">
+    <span class="search-ico" aria-hidden="true">🔍</span>
+    <label for="ai-q" class="sr-only">Buscar no compilado de IA</label>
+    <input id="ai-q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Buscar LLMs, modelos de imagem, voz, vídeo ou organização…"
+           aria-label="Buscar no compilado de IA">
+  </div>
+
+  <div class="ai-tabs" role="tablist" aria-label="Grupos de modelos de IA">
+    <button type="button" id="tab-llm" class="ai-tab active" role="tab" aria-selected="true"></button>
+    <button type="button" id="tab-model" class="ai-tab" role="tab" aria-selected="false"></button>
+  </div>
+
+  <div class="ai-cats" id="ai-cats" role="group" aria-label="Filtrar por tipo de modelo"></div>
+  <p class="muted" id="ai-cat-desc" style="margin:8px 0 12px"></p>
+
+  <div class="store-controls">
+    <div class="filter-row">
+      <label class="apk-filter"><input type="checkbox" id="ai-only-apk"> Só com APK (<span id="ai-apk-count">{fmt(ai_apk_n)}</span>)</label>
+      <label class="apk-filter"><input type="checkbox" id="ai-only-fav"> ★ Biblioteca (<span id="ai-fav-count">0</span>)</label>
+    </div>
+    <div class="seg" id="ai-sort" role="group" aria-label="Ordenar por">
+      <button type="button" data-sort="stars" class="active">Em alta</button>
+      <button type="button" data-sort="updated">Atualizados</button>
+      <button type="button" data-sort="new">Novos</button>
+      <button type="button" data-sort="name">A–Z</button>
+    </div>
+  </div>
+  <div class="result-bar">
+    <p class="muted" id="ai-count" role="status" aria-live="polite"></p>
+  </div>
 </section>
-<p class="muted" id="ai-count" role="status" aria-live="polite"></p>
 <section class="grid" id="ai-grid"><!--PRERENDER_AI--></section>
 <div class="load-more-wrap">
-  <button type="button" class="btn" id="btn-more" hidden></button>
+  <button type="button" class="btn tonal" id="btn-more" hidden></button>
 </div>
 """
     extra_css = """
@@ -1123,7 +1212,9 @@ def _ai_card(x, cats):
     topics = "".join(f'<span class="tag">#{esc(t)}</span>' for t in (x.get("topics") or [])[:3])
     desc = x.get("description") or ""
     dd = esc(desc[:170]) + ("…" if len(desc) > 170 else "")
-    av = (f'<img src="{esc(x["owner_avatar"])}" alt="" width="38" height="38" loading="lazy">' if x.get("owner_avatar") else "")
+    initial = esc(((x.get("name") or x.get("full_name") or "I")[:1]).upper())
+    av = (f'<img src="{esc(x["owner_avatar"])}" alt="" width="46" height="46" loading="lazy">'
+          if x.get("owner_avatar") else f'<span class="app-monogram" aria-hidden="true">{initial}</span>')
     fn = x.get("full_name") or ""
     detail_href = f'../ia/app/{esc(fn)}/index.html'
     return (f'<article class="card" data-fn="{esc(fn)}">'
@@ -1133,8 +1224,8 @@ def _ai_card(x, cats):
             f'{esc(lab)}</span>{install_mode_badge(x)}{lang}{topics}</div>'
             f'<div class="card-foot"><span title="estrelas">★ {fmt(x.get("stars"))}</span>'
             f'<span title="forks">⑂ {fmt(x.get("forks"))}</span><span class="spacer"></span>'
-            f'<button type="button" class="btn tiny fav-btn" data-fav="{esc(fn)}" aria-pressed="false" title="Salvar nos favoritos">☆</button>'
-            f'<a class="btn tiny" href="{detail_href}">Ver detalhes</a>'
+            f'<button type="button" class="btn tiny fav-btn" data-fav="{esc(fn)}" aria-pressed="false" title="Salvar na biblioteca">☆</button>'
+            f'<a class="btn tiny tonal" href="{detail_href}">Ver detalhes</a>'
             f'<a class="btn tiny" href="{esc(x.get("html_url"))}" target="_blank" rel="noopener">Ver no GitHub ↗</a>'
             f'</div></article>')
 

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>OPenWrt- · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/354333951?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>OPenWrt-</h1>
-        <div class="muted">mehedihasanrabbi4521-source · mehedihasanrabbi4521-source/OPenWrt-</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/354333951?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>OPenWrt-</h1>
+          <div class="muted">mehedihasanrabbi4521-source · mehedihasanrabbi4521-source/OPenWrt-</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v6.5.3 · 8,2 MB)">⬇ APK</span><span class="release-tag">v6.5.3</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/download/v6.5.3/OpenWrt-Control-Center-v6.5.3.apk" download rel="noopener" title="Baixar o APK de OPenWrt- (v6.5.3 · 8,2 MB)">⬇ Baixar APK (v6.5.3 · 8,2 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="mehedihasanrabbi4521-source/OPenWrt-" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/download/v6.5.3/OpenWrt-Control-Center-v6.5.3.apk" download rel="noopener" title="Baixar o APK de OPenWrt- (v6.5.3 · 8,2 MB)">⬇ Baixar APK (v6.5.3 · 8,2 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="mehedihasanrabbi4521-source/OPenWrt-" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A free and open-source Android app for managing OpenWrt routers, monitoring network status, managing Wi-Fi connections, and accessing essential router information.</p>
     <div class="metrics">
       <div class="metric"><b>★ 44</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 15</b><span>forks</span></div>
-      <div class="metric"><b>HTML</b><span>linguagem principal</span></div>
+      <div class="metric"><b>HTML</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-application">#android-application</a><a class="tag" href="../../../index.html?q=apkdownload">#apkdownload</a><a class="tag" href="../../../index.html?q=capacitor">#capacitor</a><a class="tag" href="../../../index.html?q=hotspot">#hotspot</a><a class="tag" href="../../../index.html?q=luci">#luci</a><a class="tag" href="../../../index.html?q=network-analysis">#network-analysis</a><a class="tag" href="../../../index.html?q=network-monitoring">#network-monitoring</a><a class="tag" href="../../../index.html?q=network-security">#network-security</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=openwrt">#openwrt</a><a class="tag" href="../../../index.html?q=openwrt-app">#openwrt-app</a><a class="tag" href="../../../index.html?q=openwrt-controller">#openwrt-controller</a><a class="tag" href="../../../index.html?q=router">#router</a><a class="tag" href="../../../index.html?q=router-management">#router-management</a><a class="tag" href="../../../index.html?q=router-monitor">#router-monitor</a><a class="tag" href="../../../index.html?q=wifi-management">#wifi-management</a><a class="tag" href="../../../index.html?q=wifi-monitor">#wifi-monitor</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -111,6 +105,20 @@ Keywords: OpenWrt Android app, OpenWrt router manager, low RAM OpenWrt, OpenWrt 
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/download/v6.5.3/OpenWrt-Control-Center-v6.5.3.apk" download rel="noopener">⬇ OpenWrt-Control-Center-v6.5.3.apk</a><span class="muted">8,2 MB</span></li><li class="asset-item"><a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/download/v6.5.3/SHA256SUMS.txt" download rel="noopener">⬇ SHA256SUMS.txt</a><span class="muted">102 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A free and open-source Android app for managing OpenWrt routers, monitoring network status, managing Wi-Fi connections, and accessing essential router information.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-application">#android-application</a><a class="tag" href="../../../index.html?q=apkdownload">#apkdownload</a><a class="tag" href="../../../index.html?q=capacitor">#capacitor</a><a class="tag" href="../../../index.html?q=hotspot">#hotspot</a><a class="tag" href="../../../index.html?q=luci">#luci</a><a class="tag" href="../../../index.html?q=network-analysis">#network-analysis</a><a class="tag" href="../../../index.html?q=network-monitoring">#network-monitoring</a><a class="tag" href="../../../index.html?q=network-security">#network-security</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=openwrt">#openwrt</a><a class="tag" href="../../../index.html?q=openwrt-app">#openwrt-app</a><a class="tag" href="../../../index.html?q=openwrt-controller">#openwrt-controller</a><a class="tag" href="../../../index.html?q=router">#router</a><a class="tag" href="../../../index.html?q=router-management">#router-management</a><a class="tag" href="../../../index.html?q=router-monitor">#router-monitor</a><a class="tag" href="../../../index.html?q=wifi-management">#wifi-management</a><a class="tag" href="../../../index.html?q=wifi-monitor">#wifi-monitor</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">5 leituras · 44 agora</span></div>
@@ -118,13 +126,22 @@ Keywords: OpenWrt Android app, OpenWrt router manager, low RAM OpenWrt, OpenWrt 
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="mehedihasanrabbi4521-source/OPenWrt-" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/download/v6.5.3/OpenWrt-Control-Center-v6.5.3.apk" download rel="noopener" title="Baixar o APK de OPenWrt- (v6.5.3 · 8,2 MB)">⬇ Baixar APK (v6.5.3 · 8,2 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "mehedihasanrabbi4521-source/OPenWrt-", "name": "OPenWrt-", "owner": "mehedihasanrabbi4521-source", "description": "A free and open-source Android app for managing OpenWrt routers, monitoring network status, managing Wi-Fi connections, and accessing essential router information.", "html_url": "https://github.com/mehedihasanrabbi4521-source/OPenWrt-", "homepage": "https://mehedihasanrabbi4521-source.github.io/OPenWrt-/", "stars": 44, "forks": 15, "language": "HTML", "topics": ["android", "android-app", "android-application", "apkdownload", "capacitor", "hotspot", "luci", "network-analysis", "network-monitoring", "network-security", "open-source", "openwrt", "openwrt-app", "openwrt-controller", "router", "router-management", "router-monitor", "wifi-management", "wifi-monitor"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/354333951?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-28T07:55:58Z", "last_pushed": "2026-12-27T11:55:19Z", "created_at": "2026-12-04T17:16:43Z", "updated_at": "2026-12-27T15:39:51Z", "apk_url": "https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/download/v6.5.3/OpenWrt-Control-Center-v6.5.3.apk", "apk_name": "OpenWrt-Control-Center-v6.5.3.apk", "apk_size": 8594712, "apk_version": "v6.5.3", "apk_checked_at": "2026-12-28T02:47:48Z", "release_tag": "v6.5.3", "release_name": "OpenWrt Control Center v6.5.3", "release_body": "OpenWrt Control Center v6.5.3: Low-RAM OpenWrt Hotspot and Router Performance Update\r\n\r\nOpenWrt Control Center is an Android app for managing OpenWrt routers. Version 6.5.3 makes OpenWrt hotspot setup easier on low-RAM routers, helps reduce router load and fixes the speed test.\r\n\r\n📶 Low-RAM OpenWrt Hotspot Setup\r\n\r\n• One-tap Low-RAM router setup for a nodogsplash captive portal and voucher hotspot\r\n• Checks free storage and frees RAM before installation\r\n• Limits logged-in clients to 30\r\n• Applies automatically on routers with 64 MB RAM or less\r\n\r\n🪶 Reduce OpenWrt Router Load\r\n\r\n• New Reduce load page under More\r\n• Clears memory cache and temporary files without removing packages\r\n• Turns on software flow offloading when no hotspot or SQM is installed\r\n\r\n🛠 Bug Fixes\r\n\r\n• OpenWrt speed test now works without the timeout command\r\n• Fixed vertical text in Assistant cards\r\n• Removed mixed English/Bangla labels\r\n• Hotspot setup turns off flow offloading so users can't bypass the login page\r\n\r\n📲 Download the OpenWrt Android APK\r\n\r\nGet the APK from GitHub Releases. If you have an older 6.5.3, install the new APK manually.\r\n\r\nResults depend on your router, firmware, free storage and internet connection.\r\n\r\nKeywords: OpenWrt Android app, OpenWrt router manager, low RAM OpenWrt, OpenWrt hotspot, captive portal, nodogsplash, voucher WiFi, OpenWrt speed test", "release_date": "2026-12-27T09:37:31Z", "release_url": "https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/tag/v6.5.3", "release_prerelease": 0, "release_assets": [{"name": "OpenWrt-Control-Center-v6.5.3.apk", "size": 8594712, "url": "https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/download/v6.5.3/OpenWrt-Control-Center-v6.5.3.apk"}, {"name": "SHA256SUMS.txt", "size": 102, "url": "https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/download/v6.5.3/SHA256SUMS.txt"}], "android_stores": [], "snapshots": [{"stars": 44, "forks": 15, "issues": 0, "at": "2026-12-27T22:51:33Z"}, {"stars": 44, "forks": 15, "issues": 0, "at": "2026-12-28T02:46:53Z"}, {"stars": 44, "forks": 15, "issues": 0, "at": "2026-12-28T02:48:50Z"}, {"stars": 44, "forks": 15, "issues": 0, "at": "2026-12-28T07:54:03Z"}, {"stars": 44, "forks": 15, "issues": 0, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>deskduet · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/165370?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>deskduet</h1>
-        <div class="muted">fcwu · fcwu/deskduet</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/165370?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>deskduet</h1>
+          <div class="muted">fcwu · fcwu/deskduet</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v9.0.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="fcwu/deskduet" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/fcwu/deskduet" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="fcwu/deskduet" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/fcwu/deskduet" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A desktop for humans and AI, in harmony. Open an Ubuntu or Debian desktop in your browser, with video and sound, and take over any time. Your AI agent works on the same screen through MCP.</p>
     <div class="metrics">
       <div class="metric"><b>★ 4.221</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.449</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>26/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>26/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=computer-use">#computer-use</a><a class="tag" href="../../../index.html?q=docker-image">#docker-image</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=ubuntu-desktop">#ubuntu-desktop</a><a class="tag" href="../../../index.html?q=vnc">#vnc</a><a class="tag" href="../../../index.html?q=webrtc">#webrtc</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -121,6 +115,20 @@ The design of this release borrows from two projects. [NVIDIA NOCA](https://gith
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A desktop for humans and AI, in harmony. Open an Ubuntu or Debian desktop in your browser, with video and sound, and take over any time. Your AI agent works on the same screen through MCP.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=computer-use">#computer-use</a><a class="tag" href="../../../index.html?q=docker-image">#docker-image</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=ubuntu-desktop">#ubuntu-desktop</a><a class="tag" href="../../../index.html?q=vnc">#vnc</a><a class="tag" href="../../../index.html?q=webrtc">#webrtc</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 4.221 agora</span></div>
@@ -128,13 +136,22 @@ The design of this release borrows from two projects. [NVIDIA NOCA](https://gith
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="fcwu/deskduet" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/fcwu/deskduet" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "fcwu/deskduet", "name": "deskduet", "owner": "fcwu", "description": "A desktop for humans and AI, in harmony. Open an Ubuntu or Debian desktop in your browser, with video and sound, and take over any time. Your AI agent works on the same screen through MCP.", "html_url": "https://github.com/fcwu/deskduet", "homepage": "", "stars": 4221, "forks": 1449, "language": "Rust", "topics": ["ai-agent", "computer-use", "docker-image", "mcp", "ubuntu-desktop", "vnc", "webrtc"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/165370?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:22Z", "last_synced": "2026-12-28T02:49:03Z", "last_pushed": "2026-12-26T07:42:00Z", "created_at": "2014-02-19T07:01:08Z", "updated_at": "2026-12-24T13:52:35Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:56:19Z", "release_tag": "v9.0.0", "release_name": "v9.0.0", "release_body": "v9.0.0 gives agents their own tokens, browser tasks and multi-step browser runs, and keeps you in the loop: a take over now stops every agent path, input aimed at a changed screen is refused, and steps you choose wait for your approval.\n\n```shell\ndocker run -p 6080:80 -e MODE=agent -e WEB_PASSWORD=secret -e USER=me -e PASSWORD=changeme -v /dev/shm:/dev/shm ghcr.io/fcwu/deskduet:9.0.0\n```\n\n| Base | Tags |\n|------|------|\n| Ubuntu 26.04 | `9.0.0-ubuntu-26.04-xfce4`, `9.0.0-ubuntu-26.04-gnome`, `9.0.0-ubuntu-26.04-labwc` |\n| Ubuntu 24.04 | `9.0.0-ubuntu-24.04-xfce4`, `9.0.0-ubuntu-24.04-gnome` |\n| Debian 13 | `9.0.0-debian-13-xfce4`, `9.0.0-debian-13-gnome` |\n\n`9.0.0` and `latest` are `9.0.0-ubuntu-26.04-xfce4`.\n\n## Upgrading\n\nBoth changes apply only with `MODE=agent`; the default, `MODE=person`, behaves as before.\n\n- **A take over stops the Browser API and running commands** (#377). While you are in control, `/api/browser`, `/json` and `/devtools` answer 423, open CDP connections are closed, and a command `exec` is running is killed with its process group. Start long jobs with `setsid` or `nohup` if they must outlive a take over.\n- **Input aimed at a changed screen is refused** (#378). `OBSERVATION_CHECK=implicit` is the default with `MODE=agent`: a click or key that refers to a screenshot taken before the active window changed gets \"Stale observation\" and the agent takes a new screenshot. Set `OBSERVATION_CHECK=off` for the old behavior, or `strict` to also refuse input before any screenshot.\n\n## New\n\n- **Agent tokens** (#380). Make `ddt_` tokens on the tokens page, each with the scopes it needs out of 11, and give one to each agent instead of the web password. A token only holds an agent back when the desktop runs as a user other than root and `PASSWORD` is changed: otherwise vncd warns in the log, the API and the page, and marks the scopes that can act as you.\n- **Approvals** (#381). `APPROVAL_REQUIRED=exec,write_file` makes every call of those tools wait for you; the agent can also ask with `request_approval`. A card on the page shows the exact call, and each approval runs that one call once.\n- **Action journal** (#379). Every action that changes the desktop is journaled. A retry with the same `idempotency_key` returns the first result instead of acting twice, and an action cut off by a restart or a take over is marked uncertain until the agent settles it with `resolve_action`.\n- **Browser snapshots** (#382). `browser_snapshot` reads a tab as text with refs, iframes and shadow DOM included and password values hidden; `browser_click_ref` and `browser_fill_ref` act on the refs with real input events.\n- **Browser runs** (#383). `browser_run` sends up to 50 steps at once: `goto`, `wait_for`, `click`, `fill`, `extract`, `assert`, `handoff`. Clicks and fills wait for their element, a step the agent marks `\"ask\": true` waits for your approval, and a sign-in page or captcha is handed to you with a card; a resumed run does not repeat steps that already acted.\n- **Browser tasks** (#384). `browser_task_start` gives an agent tabs of its own, in a fresh context without your sign-ins or in your profile. The dock lists open tasks, and you can take over, hand back or stop one while the others go on.\n- **Named browser profiles** (#385). `BROWSER_PROFILES=work,shop` gives agents browsers of their own that keep their sign-ins between tasks. Using one needs the `browser:profiles` scope.\n\n## Fixed\n\n- A drag on X11 no longer leaves the mouse button held (#376, #375).\n\n## Thanks\n\nThe design of this release borrows from two projects. [NVIDIA NOCA](https://github.com/NVIDIA/NOCA) shaped the controls: stopping every effect path on a take over, actions bound to what the agent saw, reconciling instead of replaying, exact-call approvals and separate authority for agents. [Ego Lite](https://github.com/citrolabs/ego-lite) shaped the browser work: task spaces, semantic snapshots with refs, batched runs, handing steps to a person and persistent profiles.", "release_date": "2026-12-22T06:05:16Z", "release_url": "https://github.com/fcwu/deskduet/releases/tag/v9.0.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 4221, "forks": 1449, "issues": 0, "at": "2026-12-27T22:52:19Z"}, {"stars": 4221, "forks": 1449, "issues": 0, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

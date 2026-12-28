@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>OLMo · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/5667695?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>OLMo</h1>
-        <div class="muted">allenai · allenai/OLMo</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/5667695?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>OLMo</h1>
+          <div class="muted">allenai · allenai/OLMo</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.6.0</span><span class="tag">Texto &amp; Chat</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="allenai/OLMo" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://allenai.org/olmo" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/allenai/OLMo" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="allenai/OLMo" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://allenai.org/olmo" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/allenai/OLMo" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Texto &amp; Chat</span>
-    </div>
-    <p class="about-text">Modeling, training, eval, and inference code for OLMo</p>
     <div class="metrics">
       <div class="metric"><b>★ 6.802</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 829</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>24/11/2025</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>24/11/2025</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -116,6 +110,20 @@ afd728f2 Merge pull request #738 from allenai/annealing_peteish_v2_neweval
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/allenai/OLMo/releases/download/v0.6.0/ai2_olmo-0.6.0-py3-none-any.whl" download rel="noopener">⬇ ai2_olmo-0.6.0-py3-none-any.whl</a><span class="muted">138,2 MB</span></li><li class="asset-item"><a href="https://github.com/allenai/OLMo/releases/download/v0.6.0/ai2_olmo-0.6.0.tar.gz" download rel="noopener">⬇ ai2_olmo-0.6.0.tar.gz</a><span class="muted">137,8 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Texto &amp; Chat</span>
+    </div>
+    <p class="about-text">Modeling, training, eval, and inference code for OLMo</p>
+    
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">11 leituras · 6.802 agora</span></div>
@@ -123,13 +131,22 @@ afd728f2 Merge pull request #738 from allenai/annealing_peteish_v2_neweval
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="allenai/OLMo" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://allenai.org/olmo" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "allenai/OLMo", "name": "OLMo", "owner": "allenai", "description": "Modeling, training, eval, and inference code for OLMo", "html_url": "https://github.com/allenai/OLMo", "homepage": "https://allenai.org/olmo", "owner_avatar": "https://avatars.githubusercontent.com/u/5667695?v=4", "language": "Python", "license": "Apache-2.0", "topics": [], "stars": 6802, "forks": 829, "open_issues": 92, "created_at": "2023-02-20T22:29:43Z", "pushed_at": "2025-11-24T19:13:15Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T21:53:01Z", "release_tag": "v0.6.0", "release_name": "v0.6.0", "release_body": "## What's new\n\n### Added 🎉\n\n- A bunch of annealing configs\n- `constant_with_warmup` learning rate schedule\n- `one_in_eight` configuration for activation checkpointing\n- New tokenizer in the source instead of from huggingface\n- Improved support for GCS\n- `torch.compile()` now only compiles each block, not the whole model.\n- Support for `torch.compile()` with `dynamic=True`\n- Resetting the `torch.compile()` after every evaluation, because evaluation messes with the compiled versions\n- Added more in-loop evaluation tasks to pick from, mostly for scaling law.\n\n## Commits\n\nb41634f4 One more hint for what's going on.\nd74e8351 A little more help for getting started\n24ce0cae Merge pull request #756 from allenai/MoreCheckpoints2\n69d1e4ef Note about and link to Huggingface\n3c6d5150 Merge pull request #754 from allenai/MoreCheckpoints\n645587e9 Merge branch 'main' of https://github.com/allenai/LLM\na3466749 Fix link\n4f0d7d1d We use safetensors now.\na6e6e2b6 Remove links that don't work\ne6f6b455 Remove obsolete docs\n0d141580 Merge pull request #745 from allenai/improve-documentation\n1048c16c Merge pull request #750 from allenai/dave/annealing_peteish_v2\n767047c3 Merge pull request #749 from allenai/mattj/legalwhammy2-augusta\n9c677c90 Merge pull request #748 from allenai/oeeval-ladder-testtrain\n7e81a6c1 Merge pull request #739 from allenai/peteish13-augusta\n31c385f3 Merge pull request #742 from allenai/GoogleStorage\nafd728f2 Merge pull request #738 from allenai/annealing_peteish_v2_neweval\n837a4ff8 Merge pull request #687 from allenai/kylel/config-diff", "release_date": "2024-12-19T17:03:31Z", "release_url": "https://github.com/allenai/OLMo/releases/tag/v0.6.0", "release_prerelease": false, "release_assets": [{"name": "ai2_olmo-0.6.0-py3-none-any.whl", "size": 144888987, "url": "https://github.com/allenai/OLMo/releases/download/v0.6.0/ai2_olmo-0.6.0-py3-none-any.whl"}, {"name": "ai2_olmo-0.6.0.tar.gz", "size": 144494416, "url": "https://github.com/allenai/OLMo/releases/download/v0.6.0/ai2_olmo-0.6.0.tar.gz"}], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-24T13:11:48Z", 6789], ["2026-12-24T15:18:44Z", 6790], ["2026-12-24T19:47:49Z", 6791], ["2026-12-25T05:51:55Z", 6793], ["2026-12-25T19:27:59Z", 6795], ["2026-12-26T20:48:32Z", 6797], ["2026-12-27T00:37:35Z", 6799], ["2026-12-27T13:23:43Z", 6800], ["2026-12-27T18:51:13Z", 6799], ["2026-12-28T02:49:39Z", 6800], ["2026-12-28T07:56:30Z", 6802]], "last_pushed": "2025-11-24T19:13:15Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 6789}, {"at": "2026-12-24T15:18:44Z", "stars": 6790}, {"at": "2026-12-24T19:47:49Z", "stars": 6791}, {"at": "2026-12-25T05:51:55Z", "stars": 6793}, {"at": "2026-12-25T19:27:59Z", "stars": 6795}, {"at": "2026-12-26T20:48:32Z", "stars": 6797}, {"at": "2026-12-27T00:37:35Z", "stars": 6799}, {"at": "2026-12-27T13:23:43Z", "stars": 6800}, {"at": "2026-12-27T18:51:13Z", "stars": 6799}, {"at": "2026-12-28T02:49:39Z", "stars": 6800}, {"at": "2026-12-28T07:56:30Z", "stars": 6802}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

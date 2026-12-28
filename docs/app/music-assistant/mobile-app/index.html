@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>mobile-app · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/71128003?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>mobile-app</h1>
-        <div class="muted">music-assistant · music-assistant/mobile-app</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/71128003?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>mobile-app</h1>
+          <div class="muted">music-assistant · music-assistant/mobile-app</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (android-v1.0.0 · 69,9 MB)">⬇ APK</span><span class="release-tag">ios-v1.0.0-build-58</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/music-assistant/mobile-app/releases/download/android-v1.0.0/music-assistant-1.0.0.apk" download rel="noopener" title="Baixar o APK de mobile-app (android-v1.0.0 · 69,9 MB)">⬇ Baixar APK (android-v1.0.0 · 69,9 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="music-assistant/mobile-app" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/music-assistant/mobile-app" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/music-assistant/mobile-app/releases/download/android-v1.0.0/music-assistant-1.0.0.apk" download rel="noopener" title="Baixar o APK de mobile-app (android-v1.0.0 · 69,9 MB)">⬇ Baixar APK (android-v1.0.0 · 69,9 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="music-assistant/mobile-app" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn" id="detail-gh-btn" href="https://github.com/music-assistant/mobile-app" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The (official) Music Assistant Mobile app is a cross-platform client application designed for Android and iOS. Developed using Kotlin Multiplatform (KMP) and Compose Multiplatform frameworks, this project aims to provide a unified codebase for seamless music management across multiple platforms.</p>
     <div class="metrics">
       <div class="metric"><b>★ 827</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 109</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=home-assistant">#home-assistant</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=ios-app">#ios-app</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=kotlin-multiplatform">#kotlin-multiplatform</a><a class="tag" href="../../../index.html?q=media-player">#media-player</a><a class="tag" href="../../../index.html?q=mobile-app">#mobile-app</a><a class="tag" href="../../../index.html?q=music">#music</a><a class="tag" href="../../../index.html?q=music-assistant">#music-assistant</a><a class="tag" href="../../../index.html?q=music-player">#music-player</a><a class="tag" href="../../../index.html?q=official">#official</a><a class="tag" href="../../../index.html?q=official-app">#official-app</a><a class="tag" href="../../../index.html?q=selfhosted">#selfhosted</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -116,6 +110,20 @@
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The (official) Music Assistant Mobile app is a cross-platform client application designed for Android and iOS. Developed using Kotlin Multiplatform (KMP) and Compose Multiplatform frameworks, this project aims to provide a unified codebase for seamless music management across multiple platforms.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=home-assistant">#home-assistant</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=ios-app">#ios-app</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=kotlin-multiplatform">#kotlin-multiplatform</a><a class="tag" href="../../../index.html?q=media-player">#media-player</a><a class="tag" href="../../../index.html?q=mobile-app">#mobile-app</a><a class="tag" href="../../../index.html?q=music">#music</a><a class="tag" href="../../../index.html?q=music-assistant">#music-assistant</a><a class="tag" href="../../../index.html?q=music-player">#music-player</a><a class="tag" href="../../../index.html?q=official">#official</a><a class="tag" href="../../../index.html?q=official-app">#official-app</a><a class="tag" href="../../../index.html?q=selfhosted">#selfhosted</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">6 leituras · 827 agora</span></div>
@@ -123,13 +131,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="music-assistant/mobile-app" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/music-assistant/mobile-app/releases/download/android-v1.0.0/music-assistant-1.0.0.apk" download rel="noopener" title="Baixar o APK de mobile-app (android-v1.0.0 · 69,9 MB)">⬇ Baixar APK (android-v1.0.0 · 69,9 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "music-assistant/mobile-app", "name": "mobile-app", "owner": "music-assistant", "description": "The (official) Music Assistant Mobile app is a cross-platform client application designed for Android and iOS. Developed using Kotlin Multiplatform (KMP) and Compose Multiplatform frameworks, this project aims to provide a unified codebase for seamless music management across multiple platforms.", "html_url": "https://github.com/music-assistant/mobile-app", "homepage": "", "stars": 827, "forks": 109, "language": "Kotlin", "topics": ["android", "android-app", "home-assistant", "ios", "ios-app", "kotlin", "kotlin-multiplatform", "media-player", "mobile-app", "music", "music-assistant", "music-player", "official", "official-app", "selfhosted"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/71128003?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:38Z", "last_synced": "2026-12-28T07:56:00Z", "last_pushed": "2026-12-28T06:01:17Z", "created_at": "2025-03-18T18:35:26Z", "updated_at": "2026-12-28T02:12:27Z", "apk_url": "https://github.com/music-assistant/mobile-app/releases/download/android-v1.0.0/music-assistant-1.0.0.apk", "apk_name": "music-assistant-1.0.0.apk", "apk_size": 73311088, "apk_version": "android-v1.0.0", "apk_checked_at": "2026-12-27T22:52:49Z", "release_tag": "ios-v1.0.0-build-58", "release_name": "iOS 1.0.0 (58)", "release_body": "<\!-- Release notes generated using configuration in .github/release.yml at ios-v1.0.0-build-58 -->\n\n## What's Changed\n* Keep the release AAB as a workflow artifact by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1437\n* Bump iOS bundle version by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1439\n* Report a silent device audio share as signal absent so the server autostops it by @JavanPoirier in https://github.com/music-assistant/mobile-app/pull/1417\n* Read device audio on a dedicated audio thread and bound the source send queue by @JavanPoirier in https://github.com/music-assistant/mobile-app/pull/1418\n* Stamp the Sendspin clock receive time at the transport by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1442\n* Add connection screen by @seadowg in https://github.com/music-assistant/mobile-app/pull/1405\n* Fill the sendspin-kmp 0.2.0 CHANGELOG by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1443\n* Share media through Music Assistant Share Links by @jetersen in https://github.com/music-assistant/mobile-app/pull/1241\n* Restructure settings screen state by @seadowg in https://github.com/music-assistant/mobile-app/pull/1452\n* chore: update translations from Lokalise by @github-actions[bot] in https://github.com/music-assistant/mobile-app/pull/1457\n* Keep one audio focus client across AudioTrack rebuilds by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1456\n* Choose the provider of a new playlist by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1455\n* Improve the announcement dialog by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1461\n* Book progress refinements by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1462\n* Restore a local toggle that the server refuses by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1468\n* Add disc subtitle support by @tgorochowik in https://github.com/music-assistant/mobile-app/pull/1467\n* Keep the lyrics sheet open with a pin by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1470\n* Add audiophile mode for the local player by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1475\n* Sort album and playlist tracks on server 2.11 by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1476\n* Rework settings into multiple screeens by @seadowg in https://github.com/music-assistant/mobile-app/pull/1466\n* Update the queue items of every player that shares the queue by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1477\n* Load the players when one entry does not decode by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1479\n* Show every genre overview row on the genre page by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1484\n* Remove the theme setting by @seadowg in https://github.com/music-assistant/mobile-app/pull/1487\n* Update 'About description' to align with new settings sections by @remon1496 in https://github.com/music-assistant/mobile-app/pull/1489\n* chore: update translations from Lokalise by @github-actions[bot] in https://github.com/music-assistant/mobile-app/pull/1494\n* Optimize settings for larger screens by @seadowg in https://github.com/music-assistant/mobile-app/pull/1490\n* Prepare smartphone app for watch connection by @MrSnowflake in https://github.com/music-assistant/mobile-app/pull/1458\n* Prepare the 1.0.0 release by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1495\n* Choose per user what a tap does, the same in every app by @marcelveldt in https://github.com/music-assistant/mobile-app/pull/1488\n* Log the iOS cause of WebRTC drops and stop on a failed audio start by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1500\n* Walk the items of a queue one request at a time by @formatBCE in https://github.com/music-assistant/mobile-app/pull/1506\n* Resume after an interruption only when iOS al", "release_date": "2026-12-09T16:21:52Z", "release_url": "https://github.com/music-assistant/mobile-app/releases/tag/ios-v1.0.0-build-58", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 826, "forks": 109, "issues": 69, "at": "2026-12-27T22:52:19Z"}, {"stars": 827, "forks": 109, "issues": 69, "at": "2026-12-28T02:46:53Z"}, {"stars": 827, "forks": 109, "issues": 69, "at": "2026-12-28T02:47:59Z"}, {"stars": 827, "forks": 109, "issues": 69, "at": "2026-12-28T02:48:50Z"}, {"stars": 827, "forks": 109, "issues": 70, "at": "2026-12-28T07:54:03Z"}, {"stars": 827, "forks": 109, "issues": 70, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

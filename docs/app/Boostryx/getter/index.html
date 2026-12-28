@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>getter · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/216017165?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>getter</h1>
-        <div class="muted">Boostryx · Boostryx/getter</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/216017165?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>getter</h1>
+          <div class="muted">Boostryx · Boostryx/getter</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.0.3 · 61,6 MB)">⬇ APK</span><span class="release-tag">v1.0.3</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de getter (v1.0.3 · 61,6 MB)">⬇ Baixar APK (v1.0.3 · 61,6 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Boostryx/getter" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Boostryx/getter" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de getter (v1.0.3 · 61,6 MB)">⬇ Baixar APK (v1.0.3 · 61,6 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Boostryx/getter" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn" id="detail-gh-btn" href="https://github.com/Boostryx/getter" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">⚡ One fast Android app for every download. Up to 32 connections per file · Torrents you can watch while they download · Video downloader for 1800+ sites · Browser that blocks ads and popups · Material 3 with 13 themes, or your own colours. Free, open source, no ads, no tracking.</p>
     <div class="metrics">
       <div class="metric"><b>★ 33</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 0</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ad-blocker">#ad-blocker</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=download-manager">#download-manager</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=instagram-downloader">#instagram-downloader</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=magnet-link">#magnet-link</a><a class="tag" href="../../../index.html?q=material-design">#material-design</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=torrent">#torrent</a><a class="tag" href="../../../index.html?q=torrent-client">#torrent-client</a><a class="tag" href="../../../index.html?q=video-downloader">#video-downloader</a><a class="tag" href="../../../index.html?q=youtube-downloader">#youtube-downloader</a><a class="tag" href="../../../index.html?q=yt-dlp">#yt-dlp</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -116,6 +110,20 @@ EAB24AAEE68E3CA9EEA25AE757ECA64DB1A4F658386DE6C8FE1C7077361865CB  Getter-v1.0.3-
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3-arm64-v8a.apk" download rel="noopener">⬇ Getter-v1.0.3-arm64-v8a.apk</a><span class="muted">61,6 MB</span></li><li class="asset-item"><a href="https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3.apk" download rel="noopener">⬇ Getter-v1.0.3.apk</a><span class="muted">164,7 MB</span></li><li class="asset-item"><a href="https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3-armeabi-v7a.apk" download rel="noopener">⬇ Getter-v1.0.3-armeabi-v7a.apk</a><span class="muted">54,5 MB</span></li><li class="asset-item"><a href="https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3-x86_64.apk" download rel="noopener">⬇ Getter-v1.0.3-x86_64.apk</a><span class="muted">64,3 MB</span></li><li class="asset-item"><a href="https://github.com/Boostryx/getter/releases/download/v1.0.3/SHA256SUMS.txt" download rel="noopener">⬇ SHA256SUMS.txt</a><span class="muted">365 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">⚡ One fast Android app for every download. Up to 32 connections per file · Torrents you can watch while they download · Video downloader for 1800+ sites · Browser that blocks ads and popups · Material 3 with 13 themes, or your own colours. Free, open source, no ads, no tracking.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ad-blocker">#ad-blocker</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=download-manager">#download-manager</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=instagram-downloader">#instagram-downloader</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=magnet-link">#magnet-link</a><a class="tag" href="../../../index.html?q=material-design">#material-design</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=torrent">#torrent</a><a class="tag" href="../../../index.html?q=torrent-client">#torrent-client</a><a class="tag" href="../../../index.html?q=video-downloader">#video-downloader</a><a class="tag" href="../../../index.html?q=youtube-downloader">#youtube-downloader</a><a class="tag" href="../../../index.html?q=yt-dlp">#yt-dlp</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">5 leituras · 33 agora</span></div>
@@ -123,13 +131,22 @@ EAB24AAEE68E3CA9EEA25AE757ECA64DB1A4F658386DE6C8FE1C7077361865CB  Getter-v1.0.3-
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Boostryx/getter" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de getter (v1.0.3 · 61,6 MB)">⬇ Baixar APK (v1.0.3 · 61,6 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "Boostryx/getter", "name": "getter", "owner": "Boostryx", "description": "⚡ One fast Android app for every download. Up to 32 connections per file · Torrents you can watch while they download · Video downloader for 1800+ sites · Browser that blocks ads and popups · Material 3 with 13 themes, or your own colours. Free, open source, no ads, no tracking.", "html_url": "https://github.com/Boostryx/getter", "homepage": "", "stars": 33, "forks": 0, "language": "Kotlin", "topics": ["ad-blocker", "android", "android-app", "download-manager", "foss", "instagram-downloader", "jetpack-compose", "kotlin", "magnet-link", "material-design", "open-source", "torrent", "torrent-client", "video-downloader", "youtube-downloader", "yt-dlp"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/216017165?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-28T07:55:58Z", "last_pushed": "2026-12-28T07:37:02Z", "created_at": "2026-12-24T04:45:41Z", "updated_at": "2026-12-28T07:15:57Z", "apk_url": "https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3-arm64-v8a.apk", "apk_name": "Getter-v1.0.3-arm64-v8a.apk", "apk_size": 64637351, "apk_version": "v1.0.3", "apk_checked_at": "2026-12-28T02:47:53Z", "release_tag": "v1.0.3", "release_name": "Getter 1.0.3", "release_body": "## What's new\n\nChanged\n- Country flags for torrent peers are now off by default, because finding them sends the peers' IP addresses to ip-api.com. You can turn them on in Settings > Torrents.\n\nFixed\n- Country flags for torrent peers never showed up, even though the addresses were sent.\n\n## Download\n\n**Not sure which file? Download [`Getter-v1.0.3.apk`](https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3.apk)** (164.7 MB). It works on every Android 8.0+ device.\n\n<details>\n<summary>Smaller download for your device's CPU (optional)<\/summary>\n\n| File | For | Size |\n|---|---|---|\n| [`Getter-v1.0.3-arm64-v8a.apk`](https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3-arm64-v8a.apk) | Almost all phones and tablets (64-bit ARM) | 61.6 MB |\n| [`Getter-v1.0.3-armeabi-v7a.apk`](https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3-armeabi-v7a.apk) | Older or budget phones running 32-bit Android | 54.5 MB |\n| [`Getter-v1.0.3-x86_64.apk`](https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3-x86_64.apk) | Emulators, Chromebooks and x86 tablets | 64.3 MB |\n\nIf a file won't install, use the universal APK above. Every APK is signed with the same key, and in-app updates download the smaller APK for your device automatically.\n\n<\/details>\n\n<details>\n<summary>SHA-256 checksums<\/summary>\n\n```\n3FDADB21E3E3DD27EA9971123CFA695FDBACDD679AB24507689278F996E1B266  Getter-v1.0.3-arm64-v8a.apk\n3BE25DC472307E449BFBCC370B2B154D95DF290935A1E3CBE5C9EE5D75D5D289  Getter-v1.0.3-armeabi-v7a.apk\nEAB24AAEE68E3CA9EEA25AE757ECA64DB1A4F658386DE6C8FE1C7077361865CB  Getter-v1.0.3-x86_64.apk\n0977DF6A91D5D3D084EE7F204B853CABCE842C8398C08B4537B7CD90043BE4DF  Getter-v1.0.3.apk\n```\n\n<\/details>", "release_date": "2026-12-25T04:45:42Z", "release_url": "https://github.com/Boostryx/getter/releases/tag/v1.0.3", "release_prerelease": 0, "release_assets": [{"name": "Getter-v1.0.3-arm64-v8a.apk", "size": 64637351, "url": "https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3-arm64-v8a.apk"}, {"name": "Getter-v1.0.3.apk", "size": 172732045, "url": "https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3.apk"}, {"name": "Getter-v1.0.3-armeabi-v7a.apk", "size": 57197058, "url": "https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3-armeabi-v7a.apk"}, {"name": "Getter-v1.0.3-x86_64.apk", "size": 67444357, "url": "https://github.com/Boostryx/getter/releases/download/v1.0.3/Getter-v1.0.3-x86_64.apk"}, {"name": "SHA256SUMS.txt", "size": 365, "url": "https://github.com/Boostryx/getter/releases/download/v1.0.3/SHA256SUMS.txt"}], "android_stores": [], "snapshots": [{"stars": 20, "forks": 0, "issues": 0, "at": "2026-12-27T22:51:33Z"}, {"stars": 27, "forks": 0, "issues": 0, "at": "2026-12-28T02:46:53Z"}, {"stars": 27, "forks": 0, "issues": 0, "at": "2026-12-28T02:48:50Z"}, {"stars": 33, "forks": 0, "issues": 0, "at": "2026-12-28T07:54:03Z"}, {"stars": 33, "forks": 0, "issues": 0, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

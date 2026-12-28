@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>edgepad · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/164723482?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>edgepad</h1>
-        <div class="muted">akshit-bansal11 · akshit-bansal11/edgepad</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/164723482?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>edgepad</h1>
+          <div class="muted">akshit-bansal11 · akshit-bansal11/edgepad</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v5.6.0 · 5,4 MB)">⬇ APK</span><span class="release-tag">v5.6.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0-store.apk" download rel="noopener" title="Baixar o APK de edgepad (v5.6.0 · 5,4 MB)">⬇ Baixar APK (v5.6.0 · 5,4 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="akshit-bansal11/edgepad" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://getedgepad.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/akshit-bansal11/edgepad" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0-store.apk" download rel="noopener" title="Baixar o APK de edgepad (v5.6.0 · 5,4 MB)">⬇ Baixar APK (v5.6.0 · 5,4 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="akshit-bansal11/edgepad" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://getedgepad.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/akshit-bansal11/edgepad" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Turn an Android phone into a trackpad, remote and control deck for a Windows, Mac or Linux laptop. Corner dials, keyboard, gamepad, presenter, file transfer, clipboard and stats. No account, no server, no cloud.</p>
     <div class="metrics">
       <div class="metric"><b>★ 131</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 14</b><span>forks</span></div>
-      <div class="metric"><b>C#</b><span>linguagem principal</span></div>
+      <div class="metric"><b>C#</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=bluetooth">#bluetooth</a><a class="tag" href="../../../index.html?q=bluetooth-classic">#bluetooth-classic</a><a class="tag" href="../../../index.html?q=csharp">#csharp</a><a class="tag" href="../../../index.html?q=dotnet">#dotnet</a><a class="tag" href="../../../index.html?q=file-transfer">#file-transfer</a><a class="tag" href="../../../index.html?q=gamepad">#gamepad</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=media-controls">#media-controls</a><a class="tag" href="../../../index.html?q=remote-control">#remote-control</a><a class="tag" href="../../../index.html?q=rfcomm">#rfcomm</a><a class="tag" href="../../../index.html?q=touchpad">#touchpad</a><a class="tag" href="../../../index.html?q=trackpad">#trackpad</a><a class="tag" href="../../../index.html?q=virtual-keyboard">#virtual-keyboard</a><a class="tag" href="../../../index.html?q=windows">#windows</a><a class="tag" href="../../../index.html?q=winforms">#winforms</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -120,6 +114,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0-store.apk" download rel="noopener">⬇ Edgepad-5.6.0-store.apk</a><span class="muted">5,4 MB</span></li><li class="asset-item"><a href="https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0.apk" download rel="noopener">⬇ Edgepad-5.6.0.apk</a><span class="muted">5,4 MB</span></li><li class="asset-item"><a href="https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0.exe" download rel="noopener">⬇ Edgepad-5.6.0.exe</a><span class="muted">57,0 MB</span></li><li class="asset-item"><a href="https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0-linux-arm64.tar.gz" download rel="noopener">⬇ Edgepad-5.6.0-linux-arm64.tar.gz</a><span class="muted">40,0 MB</span></li><li class="asset-item"><a href="https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0-linux-x64.tar.gz" download rel="noopener">⬇ Edgepad-5.6.0-linux-x64.tar.gz</a><span class="muted">42,0 MB</span></li><li class="asset-item"><a href="https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0-mac.zip" download rel="noopener">⬇ Edgepad-5.6.0-mac.zip</a><span class="muted">4,6 MB</span></li><li class="asset-item"><a href="https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/SHA256SUMS.txt" download rel="noopener">⬇ SHA256SUMS.txt</a><span class="muted">542 B</span></li><li class="asset-item"><a href="https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/SHA256SUMS.txt.sig" download rel="noopener">⬇ SHA256SUMS.txt.sig</a><span class="muted">72 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Turn an Android phone into a trackpad, remote and control deck for a Windows, Mac or Linux laptop. Corner dials, keyboard, gamepad, presenter, file transfer, clipboard and stats. No account, no server, no cloud.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=bluetooth">#bluetooth</a><a class="tag" href="../../../index.html?q=bluetooth-classic">#bluetooth-classic</a><a class="tag" href="../../../index.html?q=csharp">#csharp</a><a class="tag" href="../../../index.html?q=dotnet">#dotnet</a><a class="tag" href="../../../index.html?q=file-transfer">#file-transfer</a><a class="tag" href="../../../index.html?q=gamepad">#gamepad</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=media-controls">#media-controls</a><a class="tag" href="../../../index.html?q=remote-control">#remote-control</a><a class="tag" href="../../../index.html?q=rfcomm">#rfcomm</a><a class="tag" href="../../../index.html?q=touchpad">#touchpad</a><a class="tag" href="../../../index.html?q=trackpad">#trackpad</a><a class="tag" href="../../../index.html?q=virtual-keyboard">#virtual-keyboard</a><a class="tag" href="../../../index.html?q=windows">#windows</a><a class="tag" href="../../../index.html?q=winforms">#winforms</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 131 agora</span></div>
@@ -127,13 +135,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="akshit-bansal11/edgepad" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0-store.apk" download rel="noopener" title="Baixar o APK de edgepad (v5.6.0 · 5,4 MB)">⬇ Baixar APK (v5.6.0 · 5,4 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "akshit-bansal11/edgepad", "name": "edgepad", "owner": "akshit-bansal11", "description": "Turn an Android phone into a trackpad, remote and control deck for a Windows, Mac or Linux laptop. Corner dials, keyboard, gamepad, presenter, file transfer, clipboard and stats. No account, no server, no cloud.", "html_url": "https://github.com/akshit-bansal11/edgepad", "homepage": "https://getedgepad.com", "stars": 131, "forks": 14, "language": "C#", "topics": ["android", "android-app", "bluetooth", "bluetooth-classic", "csharp", "dotnet", "file-transfer", "gamepad", "kotlin", "linux", "macos", "media-controls", "remote-control", "rfcomm", "touchpad", "trackpad", "virtual-keyboard", "windows", "winforms"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/164723482?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:36Z", "last_synced": "2026-12-28T02:48:13Z", "last_pushed": "2026-12-27T13:27:29Z", "created_at": "2026-09-11T08:37:10Z", "updated_at": "2026-12-25T16:08:56Z", "apk_url": "https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0-store.apk", "apk_name": "Edgepad-5.6.0-store.apk", "apk_size": 5676954, "apk_version": "v5.6.0", "apk_checked_at": "2026-12-27T22:52:10Z", "release_tag": "v5.6.0", "release_name": "Edgepad v5.6.0", "release_body": "### Changed\n\n- **Stay connected in the background is on by default for new installs.** Existing choices are kept.\n- **Macro search is now a button beside the folder chips.** The search bar grows out of it, and the macros get the row back.\n- **Holding a scene's chip offers Show macros** in place of Edit.\n\n### Added\n\n- **A note in Settings when Stay connected is off:** file transfers may fail when you leave the app.\n- **Mac: a media card for Instagram reels and Facebook reels and Watch** in the browser in front, with play and pause.\n- **Scene icons.** Hold a scene's chip and choose **Change icon** to tell your scenes apart.\n\n### Fixed\n\n- **The scene menu on the phone is no longer as narrow as the chip you held.**\n- **Windows and Linux: apps with a space in their program name, such as Premiere Pro, now get app profiles.**\n- **A laptop with every integration on no longer cuts the end off the feature list it sends the phone.**\n- **Windows: the macro editor no longer says up to 15 macros**; it says 1000.\n- **Android's notification question waits** until you answer the first-connection one.\n- **Windows: the transfer card no longer disappears after a transfer ends**, taking **Open folder** and **Try again** with it.\n- **Clipboard sharing no longer turns itself on for a new install** that was closed between the guide and its first connection.\n- **Long text typed over Bluetooth keyboard mode is no longer scrambled.**\n- **Bluetooth keyboard mode keeps your text when the computer has dropped**, and says so.\n- **A big file is no longer reported failed while the other side is still saving it.**\n- **Sending more than 100 items, or a folder over 20,000 files, now says so** instead of \"empty or missing\".\n- **Windows: Macros… and Security… bring the open window to the front** instead of opening a second one or doing nothing.\n- **Try again works after a lost connection**, once the same laptop is back over the same kind of link (network or Bluetooth), and is not offered when it cannot work.\n- **A failed transfer says why** and stays on screen until you close it; a receive is worded as a receive.\n- **Losing one laptop no longer marks a transfer to another as cancelled**, and a lost connection is no longer shown as a cancel.\n- **Files, the clipboard and notifications work again when the link comes back** while Android has closed the app's screen.\n- **Stop now works on a send stuck because the laptop went to sleep.**\n- **A long pause no longer drops the transfer's second connection**, and resending a very large file after the laptop app was closed no longer drops the link.\n- **Empty files in a folder are counted once**, a short gap between received files no longer splits the batch, and two laptops sending the same file no longer mix it up.\n- **Dictated words are kept in the Type text box** when the screen was rebuilt while you spoke.\n- **The phone says it is reading a large folder**, and why files of a folder were left out.\n- **The first-connection sharing question is no longer put off** when you connect from Settings.\n- **Windows: after Restart as administrator, Send to says why it cannot send** instead of asking you to start Edgepad. Send files from the tray menu, or restart Edgepad normally. The drop circle is off then, because Windows does not allow the drop.\n- **Windows: files arriving while the transfer card is busy are told in one notice**, failures included.\n- **Auto-lock no longer locks the laptop because the phone lay idle with its screen off.** When the phone only goes quiet, the laptop locks 2 minutes after it was last heard; a broken connection locks after 30 seconds, as before.\n- **Auto-lock no longer leaves the laptop unlocked** when it sleeps during the wait or the countdown, when the phone comes back and drops again, or when a second phone connects during them. A connection lost just after a sleep or wake, also when the laptop's own network drops with it, now waits 60 seconds and then counts down, except on Linux under Wayland, wher", "release_date": "2026-12-24T07:43:57Z", "release_url": "https://github.com/akshit-bansal11/edgepad/releases/tag/v5.6.0", "release_prerelease": 0, "release_assets": [{"name": "Edgepad-5.6.0-store.apk", "size": 5676954, "url": "https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0-store.apk"}, {"name": "Edgepad-5.6.0.apk", "size": 5676954, "url": "https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0.apk"}, {"name": "Edgepad-5.6.0.exe", "size": 59716664, "url": "https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0.exe"}, {"name": "Edgepad-5.6.0-linux-arm64.tar.gz", "size": 41917895, "url": "https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0-linux-arm64.tar.gz"}, {"name": "Edgepad-5.6.0-linux-x64.tar.gz", "size": 44046038, "url": "https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0-linux-x64.tar.gz"}, {"name": "Edgepad-5.6.0-mac.zip", "size": 4872371, "url": "https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/Edgepad-5.6.0-mac.zip"}, {"name": "SHA256SUMS.txt", "size": 542, "url": "https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/SHA256SUMS.txt"}, {"name": "SHA256SUMS.txt.sig", "size": 72, "url": "https://github.com/akshit-bansal11/edgepad/releases/download/v5.6.0/SHA256SUMS.txt.sig"}], "android_stores": [], "snapshots": [{"stars": 131, "forks": 14, "issues": 2, "at": "2026-12-27T22:51:33Z"}, {"stars": 131, "forks": 14, "issues": 2, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>RD-Agent · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/6154722?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>RD-Agent</h1>
-        <div class="muted">microsoft · microsoft/RD-Agent</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/6154722?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>RD-Agent</h1>
+          <div class="muted">microsoft · microsoft/RD-Agent</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.0.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="microsoft/RD-Agent" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://rdagent.azurewebsites.net/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/microsoft/RD-Agent" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="microsoft/RD-Agent" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://rdagent.azurewebsites.net/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/microsoft/RD-Agent" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Research and development (R&amp;D) is crucial for the enhancement of industrial productivity, especially in the AI era, where the core aspects of R&amp;D are mainly focused on data and models. We are committed to automating these high-value generic R&amp;D processes through R&amp;D-Agent, which lets AI drive data-driven AI. 🔗https://aka.ms/RD-Agent-Tech-Report</p>
     <div class="metrics">
       <div class="metric"><b>★ 15.966</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 2.181</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>10/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>10/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent">#agent</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=data-mining">#data-mining</a><a class="tag" href="../../../index.html?q=data-science">#data-science</a><a class="tag" href="../../../index.html?q=development">#development</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=research">#research</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -113,6 +107,20 @@ cd RD-Agent</code></pre></div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Research and development (R&amp;D) is crucial for the enhancement of industrial productivity, especially in the AI era, where the core aspects of R&amp;D are mainly focused on data and models. We are committed to automating these high-value generic R&amp;D processes through R&amp;D-Agent, which lets AI drive data-driven AI. 🔗https://aka.ms/RD-Agent-Tech-Report</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent">#agent</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=data-mining">#data-mining</a><a class="tag" href="../../../index.html?q=data-science">#data-science</a><a class="tag" href="../../../index.html?q=development">#development</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=research">#research</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">59 leituras · 15.966 agora</span></div>
@@ -120,13 +128,22 @@ cd RD-Agent</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="microsoft/RD-Agent" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://rdagent.azurewebsites.net/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "microsoft/RD-Agent", "name": "RD-Agent", "owner": "microsoft", "description": "Research and development (R&D) is crucial for the enhancement of industrial productivity, especially in the AI era, where the core aspects of R&D are mainly focused on data and models. We are committed to automating these high-value generic R&D processes through R&D-Agent, which lets AI drive data-driven AI. 🔗https://aka.ms/RD-Agent-Tech-Report", "html_url": "https://github.com/microsoft/RD-Agent", "homepage": "https://rdagent.azurewebsites.net/", "stars": 15966, "forks": 2181, "language": "Python", "topics": ["agent", "ai", "automation", "data-mining", "data-science", "development", "llm", "research"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/6154722?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:59Z", "last_synced": "2026-12-28T07:54:11Z", "last_pushed": "2026-12-10T16:02:43Z", "created_at": "2024-04-03T03:39:33Z", "updated_at": "2026-12-28T06:47:21Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T19:53:55Z", "release_tag": "v1.0.0", "release_name": "v1.0.0", "release_body": "## [1.0.0](https://github.com/microsoft/RD-Agent/compare/v0.8.0...v1.0.0) (2026-09-23)\n\n\n### ⚠ BREAKING CHANGES\n\n* UI_SERVER_AUTH_TOKEN is required for localhost deployments. General Model uploads require an actual report file; URL and server-path inputs are no longer supported.\n\n### Features\n\n* [AutoRL-Bench] Update DeepSearchQA split and translate task instructions to English ([#1368](https://github.com/microsoft/RD-Agent/issues/1368)) ([471eb30](https://github.com/microsoft/RD-Agent/commit/471eb30d1ec03f35631c532c58a52ce75d684037))\n* add a web UI server ([#1345](https://github.com/microsoft/RD-Agent/issues/1345)) ([be47e5b](https://github.com/microsoft/RD-Agent/commit/be47e5bd6cd316254073927dd6c2d047f9593b4f))\n* add LLM-finetune scenario ([#1314](https://github.com/microsoft/RD-Agent/issues/1314)) ([1824e1c](https://github.com/microsoft/RD-Agent/commit/1824e1c35c0e806d489dfed4d706c99a1c3d06ca))\n* **rl:** add AutoRL-Bench framework and benchmark integrations ([#1348](https://github.com/microsoft/RD-Agent/issues/1348)) ([3f24925](https://github.com/microsoft/RD-Agent/commit/3f2492556cb36c43a61d7552e605827b37eaea8c))\n* sync server UI history traces from backend ([#1386](https://github.com/microsoft/RD-Agent/issues/1386)) ([706e907](https://github.com/microsoft/RD-Agent/commit/706e907727d3f0721f6707675722155615294195))\n\n\n### Bug Fixes\n\n* (to main) litellm's Timeout error is not picklable ([#1294](https://github.com/microsoft/RD-Agent/issues/1294)) ([23ca7db](https://github.com/microsoft/RD-Agent/commit/23ca7db2eb324238bfaa338cfcb748cf435ff66a))\n* avoid triggering errors like \"RuntimeError: dictionary changed s… ([#1285](https://github.com/microsoft/RD-Agent/issues/1285)) ([277c72a](https://github.com/microsoft/RD-Agent/commit/277c72a12dc08f9d6bc8520ea272a3dda3f4d0f7))\n* **ci:** remove env-print step to avoid leaking sensitive environment variables ([#1299](https://github.com/microsoft/RD-Agent/issues/1299)) ([25aac39](https://github.com/microsoft/RD-Agent/commit/25aac39d71f25a5d26222791827aaf08e58b6bd6))\n* **ci:** upgrade Node.js to 22 for commitlint compatibility ([#1444](https://github.com/microsoft/RD-Agent/issues/1444)) ([1deb2e0](https://github.com/microsoft/RD-Agent/commit/1deb2e070d9db386aaadf625a7ed9f6129e260fd))\n* **collect_info:** parse package names safely from requirements constraints ([#1313](https://github.com/microsoft/RD-Agent/issues/1313)) ([ce8d6a7](https://github.com/microsoft/RD-Agent/commit/ce8d6a75720006d558461a981d71b9b268f5b202))\n* harden AutoRL-Bench RL evaluators ([#1402](https://github.com/microsoft/RD-Agent/issues/1402)) ([0ca1609](https://github.com/microsoft/RD-Agent/commit/0ca16096dd6da76c8da4fcdb4d27e3bf36f82d25))\n* harden execution and archive handling ([#1469](https://github.com/microsoft/RD-Agent/issues/1469)) ([6926315](https://github.com/microsoft/RD-Agent/commit/69263153ed9a8c91652650154472e81ef76a3d62))\n* harden log server web boundaries ([#1468](https://github.com/microsoft/RD-Agent/issues/1468)) ([6cfa296](https://github.com/microsoft/RD-Agent/commit/6cfa296f586e8d0f15070251c7c659f55147c0db))\n* import pickle and re where they are used ([#1496](https://github.com/microsoft/RD-Agent/issues/1496)) ([cb8e4b8](https://github.com/microsoft/RD-Agent/commit/cb8e4b81115b4939991d5dac7b6b4b00b65f2ff3))\n* **log:** bind DataScienceRDLoop where first_li_si_after_one_time uses it ([#1495](https://github.com/microsoft/RD-Agent/issues/1495)) ([5534e64](https://github.com/microsoft/RD-Agent/commit/5534e64756c4d1cc0857104639b60cc21c3b4f73))\n* preserve null end_time when rendering dataset segments template ([#1326](https://github.com/microsoft/RD-Agent/issues/1326)) ([26560b3](https://github.com/microsoft/RD-Agent/commit/26560b3d7485f30246af3ddb2d6185fbe05fb4fd))\n* prevent calendar index overflow when signal data ends early ([#1324](https://github.com/microsoft/RD-Agent/issues/1324)) ([f8aeea0](https://github.com/microsoft/RD-Agent/commit/f8aeea0a6927d6366bf9a9a9ad084502fc0d33dc))\n* require authentication a", "release_date": "2026-09-23T11:05:33Z", "release_url": "https://github.com/microsoft/RD-Agent/releases/tag/v1.0.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 15912, "forks": 2167, "issues": 339, "at": "2026-12-24T19:46:37Z"}, {"stars": 15912, "forks": 2167, "issues": 339, "at": "2026-12-24T19:47:03Z"}, {"stars": 15912, "forks": 2167, "issues": 339, "at": "2026-12-24T19:47:28Z"}, {"stars": 15915, "forks": 2167, "issues": 340, "at": "2026-12-25T00:05:29Z"}, {"stars": 15915, "forks": 2167, "issues": 340, "at": "2026-12-25T00:05:53Z"}, {"stars": 15915, "forks": 2167, "issues": 340, "at": "2026-12-25T00:06:18Z"}, {"stars": 15919, "forks": 2166, "issues": 340, "at": "2026-12-25T05:50:47Z"}, {"stars": 15919, "forks": 2166, "issues": 340, "at": "2026-12-25T05:51:11Z"}, {"stars": 15919, "forks": 2166, "issues": 340, "at": "2026-12-25T05:51:35Z"}, {"stars": 15921, "forks": 2167, "issues": 340, "at": "2026-12-25T13:33:23Z"}, {"stars": 15921, "forks": 2167, "issues": 340, "at": "2026-12-25T13:33:48Z"}, {"stars": 15921, "forks": 2167, "issues": 340, "at": "2026-12-25T13:34:13Z"}, {"stars": 15923, "forks": 2168, "issues": 340, "at": "2026-12-25T19:26:51Z"}, {"stars": 15923, "forks": 2168, "issues": 340, "at": "2026-12-25T19:27:15Z"}, {"stars": 15923, "forks": 2168, "issues": 340, "at": "2026-12-25T19:27:38Z"}, {"stars": 15923, "forks": 2168, "issues": 340, "at": "2026-12-25T19:36:22Z"}, {"stars": 15923, "forks": 2168, "issues": 340, "at": "2026-12-25T19:36:49Z"}, {"stars": 15923, "forks": 2168, "issues": 340, "at": "2026-12-25T19:37:15Z"}, {"stars": 15925, "forks": 2168, "issues": 340, "at": "2026-12-25T23:32:59Z"}, {"stars": 15925, "forks": 2168, "issues": 340, "at": "2026-12-25T23:33:25Z"}, {"stars": 15925, "forks": 2168, "issues": 340, "at": "2026-12-25T23:33:50Z"}, {"stars": 15925, "forks": 2168, "issues": 340, "at": "2026-12-26T03:20:08Z"}, {"stars": 15925, "forks": 2168, "issues": 340, "at": "2026-12-26T03:20:34Z"}, {"stars": 15925, "forks": 2168, "issues": 340, "at": "2026-12-26T03:20:59Z"}, {"stars": 15932, "forks": 2171, "issues": 340, "at": "2026-12-26T10:33:50Z"}, {"stars": 15932, "forks": 2171, "issues": 340, "at": "2026-12-26T10:34:18Z"}, {"stars": 15932, "forks": 2171, "issues": 340, "at": "2026-12-26T10:34:45Z"}, {"stars": 15934, "forks": 2171, "issues": 340, "at": "2026-12-26T16:38:02Z"}, {"stars": 15934, "forks": 2171, "issues": 340, "at": "2026-12-26T16:38:29Z"}, {"stars": 15934, "forks": 2171, "issues": 340, "at": "2026-12-26T16:38:56Z"}, {"stars": 15936, "forks": 2172, "issues": 340, "at": "2026-12-26T20:47:17Z"}, {"stars": 15936, "forks": 2172, "issues": 340, "at": "2026-12-26T20:47:45Z"}, {"stars": 15936, "forks": 2172, "issues": 340, "at": "2026-12-26T20:48:10Z"}, {"stars": 15941, "forks": 2172, "issues": 340, "at": "2026-12-27T00:36:18Z"}, {"stars": 15941, "forks": 2172, "issues": 340, "at": "2026-12-27T00:36:46Z"}, {"stars": 15941, "forks": 2172, "issues": 340, "at": "2026-12-27T00:37:12Z"}, {"stars": 15947, "forks": 2171, "issues": 340, "at": "2026-12-27T06:32:33Z"}, {"stars": 15947, "forks": 2171, "issues": 340, "at": "2026-12-27T06:32:59Z"}, {"stars": 15947, "forks": 2171, "issues": 340, "at": "2026-12-27T06:33:26Z"}, {"stars": 15954, "forks": 2177, "issues": 340, "at": "2026-12-27T13:22:27Z"}, {"stars": 15954, "forks": 2177, "issues": 340, "at": "2026-12-27T13:22:54Z"}, {"stars": 15954, "forks": 2177, "issues": 340, "at": "2026-12-27T13:23:20Z"}, {"stars": 15954, "forks": 2179, "issues": 340, "at": "2026-12-27T13:55:05Z"}, {"stars": 15954, "forks": 2179, "issues": 340, "at": "2026-12-27T13:55:31Z"}, {"stars": 15954, "forks": 2179, "issues": 340, "at": "2026-12-27T13:55:57Z"}, {"stars": 15955, "forks": 2180, "issues": 342, "at": "2026-12-27T18:49:56Z"}, {"stars": 15955, "forks": 2180, "issues": 342, "at": "2026-12-27T18:50:22Z"}, {"stars": 15955, "forks": 2180, "issues": 342, "at": "2026-12-27T18:50:50Z"}, {"stars": 15955, "forks": 2180, "issues": 342, "at": "2026-12-27T19:52:50Z"}, {"stars": 15955, "forks": 2180, "issues": 342, "at": "2026-12-27T19:53:58Z"}, {"stars": 15955, "forks": 2180, "issues": 342, "at": "2026-12-27T19:54:56Z"}, {"stars": 15957, "forks": 2180, "issues": 342, "at": "2026-12-27T21:49:23Z"}, {"stars": 15957, "forks": 2180, "issues": 342, "at": "2026-12-27T21:50:16Z"}, {"stars": 15957, "forks": 2180, "issues": 342, "at": "2026-12-27T21:51:07Z"}, {"stars": 15958, "forks": 2180, "issues": 342, "at": "2026-12-27T22:07:40Z"}, {"stars": 15958, "forks": 2180, "issues": 342, "at": "2026-12-27T22:08:30Z"}, {"stars": 15958, "forks": 2180, "issues": 342, "at": "2026-12-27T22:09:17Z"}, {"stars": 15959, "forks": 2180, "issues": 342, "at": "2026-12-27T22:50:41Z"}, {"stars": 15966, "forks": 2181, "issues": 344, "at": "2026-12-28T07:54:03Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

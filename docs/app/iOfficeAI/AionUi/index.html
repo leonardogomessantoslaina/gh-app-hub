@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>AionUi · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/145246968?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>AionUi</h1>
-        <div class="muted">iOfficeAI · iOfficeAI/AionUi</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/145246968?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>AionUi</h1>
+          <div class="muted">iOfficeAI · iOfficeAI/AionUi</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2.2.2</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="iOfficeAI/AionUi" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://www.aionui.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/iOfficeAI/AionUi" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="iOfficeAI/AionUi" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://www.aionui.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/iOfficeAI/AionUi" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Open-source 24/7 Cowork app for OpenClaw, Hermes, Claude Code, Codex, OpenCode and 20+ more CLI Agent | Customize your assistants | Team them up｜Star if you like it!</p>
     <div class="metrics">
       <div class="metric"><b>★ 35.058</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 3.677</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>05/11/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>05/11/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=acp">#acp</a><a class="tag" href="../../../index.html?q=agent-team">#agent-team</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=chat">#chat</a><a class="tag" href="../../../index.html?q=chatbot">#chatbot</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=clawdbot">#clawdbot</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=cowork">#cowork</a><a class="tag" href="../../../index.html?q=gemini">#gemini</a><a class="tag" href="../../../index.html?q=gemini-cli">#gemini-cli</a><a class="tag" href="../../../index.html?q=hermes">#hermes</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=nano-banana">#nano-banana</a><a class="tag" href="../../../index.html?q=office">#office</a><a class="tag" href="../../../index.html?q=openclaw">#openclaw</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=skills">#skills</a><a class="tag" href="../../../index.html?q=webui">#webui</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -108,6 +102,20 @@ Installers are no longer published on GitHub. Download the latest build from the
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Open-source 24/7 Cowork app for OpenClaw, Hermes, Claude Code, Codex, OpenCode and 20+ more CLI Agent | Customize your assistants | Team them up｜Star if you like it!</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=acp">#acp</a><a class="tag" href="../../../index.html?q=agent-team">#agent-team</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=chat">#chat</a><a class="tag" href="../../../index.html?q=chatbot">#chatbot</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=clawdbot">#clawdbot</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=cowork">#cowork</a><a class="tag" href="../../../index.html?q=gemini">#gemini</a><a class="tag" href="../../../index.html?q=gemini-cli">#gemini-cli</a><a class="tag" href="../../../index.html?q=hermes">#hermes</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=nano-banana">#nano-banana</a><a class="tag" href="../../../index.html?q=office">#office</a><a class="tag" href="../../../index.html?q=openclaw">#openclaw</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=skills">#skills</a><a class="tag" href="../../../index.html?q=webui">#webui</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">60 leituras · 35.058 agora</span></div>
@@ -115,13 +123,22 @@ Installers are no longer published on GitHub. Download the latest build from the
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="iOfficeAI/AionUi" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.aionui.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "iOfficeAI/AionUi", "name": "AionUi", "owner": "iOfficeAI", "description": "Open-source 24/7 Cowork app for OpenClaw, Hermes, Claude Code, Codex, OpenCode and 20+ more CLI Agent | Customize your assistants | Team them up｜Star if you like it!", "html_url": "https://github.com/iOfficeAI/AionUi", "homepage": "https://www.aionui.com", "stars": 35058, "forks": 3677, "language": "TypeScript", "topics": ["acp", "agent-team", "ai", "ai-agent", "chat", "chatbot", "claude-code", "clawdbot", "codex", "cowork", "gemini", "gemini-cli", "hermes", "llm", "nano-banana", "office", "openclaw", "opencode", "skills", "webui"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/145246968?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:44Z", "last_synced": "2026-12-28T07:54:08Z", "last_pushed": "2026-11-05T05:31:20Z", "created_at": "2025-08-07T10:29:51Z", "updated_at": "2026-12-28T07:40:37Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T13:23:17Z", "release_tag": "v2.2.2", "release_name": "v2.2.2", "release_body": "## Highlights\n\n### Explorer: tab-scoped refresh and Collapse All\n- The Files and Changes panel now has a single top-bar Refresh button that does the right thing per tab: on Files it re-mounts every root and revalidates project detail; on Changes it re-discovers repositories and re-pulls their status.\n- A git worktree created inside an already-open project now shows up on the Changes tab after a single refresh — no more switching projects away and back to make it appear.\n- The Refresh button tracks real in-flight state (busy/spinner) and ignores repeated clicks until the refresh completes.\n- New Collapse All action (Files tab) collapses the whole file tree in one click.\n- The toolbar was regrouped to match VS Code: project actions (add folder, open workspace) first, view actions (refresh, collapse-all) at the far right, and tooltips on the right-docked panel are anchored so short labels no longer wrap. The scattered right-click \"Refresh\" and Changes-header refresh entries were consolidated into this single control.\n\n### Engine updates (AionCore v0.2.1 → v0.2.2)\n- Added agent-driven conversation creation, letting an agent start new conversations programmatically — supporting the cross-conversation (@@) messaging capabilities introduced in earlier releases.\n\n## What's Changed\n* feat(explorer): tab-scoped refresh with repo re-discovery and Collapse All by @piorpua in https://github.com/iOfficeAI/AionUi/pull/4202\n* chore(docs): update WeChat group QR code to wx-23 by @IceyLiu in https://github.com/iOfficeAI/AionUi/pull/4229\n* chore(docs): remove orphaned WeChat QR image wx-16.png by @IceyLiu in https://github.com/iOfficeAI/AionUi/pull/4230\n* chore: bump version to 2.2.2 by @piorpua in https://github.com/iOfficeAI/AionUi/pull/4236\n\n\n**Full Changelog**: https://github.com/iOfficeAI/AionUi/compare/v2.2.1...v2.2.2\n\n---\n\n## 📦 Download\n\nInstallers are no longer published on GitHub. Download the latest build from the official website — **https://www.aionui.com/**", "release_date": "2026-09-09T11:29:49Z", "release_url": "https://github.com/iOfficeAI/AionUi/releases/tag/v2.2.2", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 35011, "forks": 3680, "issues": 925, "at": "2026-12-24T19:46:37Z"}, {"stars": 35011, "forks": 3680, "issues": 925, "at": "2026-12-24T19:47:03Z"}, {"stars": 35011, "forks": 3680, "issues": 925, "at": "2026-12-24T19:47:28Z"}, {"stars": 35015, "forks": 3681, "issues": 925, "at": "2026-12-25T00:05:29Z"}, {"stars": 35015, "forks": 3681, "issues": 925, "at": "2026-12-25T00:05:53Z"}, {"stars": 35015, "forks": 3681, "issues": 925, "at": "2026-12-25T00:06:18Z"}, {"stars": 35021, "forks": 3680, "issues": 926, "at": "2026-12-25T05:50:47Z"}, {"stars": 35021, "forks": 3680, "issues": 926, "at": "2026-12-25T05:51:11Z"}, {"stars": 35021, "forks": 3680, "issues": 926, "at": "2026-12-25T05:51:35Z"}, {"stars": 35027, "forks": 3680, "issues": 926, "at": "2026-12-25T13:33:23Z"}, {"stars": 35027, "forks": 3680, "issues": 926, "at": "2026-12-25T13:33:48Z"}, {"stars": 35027, "forks": 3680, "issues": 926, "at": "2026-12-25T13:34:13Z"}, {"stars": 35025, "forks": 3681, "issues": 926, "at": "2026-12-25T19:26:51Z"}, {"stars": 35025, "forks": 3681, "issues": 926, "at": "2026-12-25T19:27:15Z"}, {"stars": 35025, "forks": 3681, "issues": 926, "at": "2026-12-25T19:27:38Z"}, {"stars": 35025, "forks": 3681, "issues": 926, "at": "2026-12-25T19:36:22Z"}, {"stars": 35025, "forks": 3681, "issues": 926, "at": "2026-12-25T19:36:49Z"}, {"stars": 35025, "forks": 3681, "issues": 926, "at": "2026-12-25T19:37:15Z"}, {"stars": 35028, "forks": 3680, "issues": 926, "at": "2026-12-25T23:32:59Z"}, {"stars": 35028, "forks": 3680, "issues": 926, "at": "2026-12-25T23:33:25Z"}, {"stars": 35028, "forks": 3680, "issues": 926, "at": "2026-12-25T23:33:50Z"}, {"stars": 35030, "forks": 3680, "issues": 926, "at": "2026-12-26T03:20:08Z"}, {"stars": 35030, "forks": 3680, "issues": 926, "at": "2026-12-26T03:20:34Z"}, {"stars": 35030, "forks": 3680, "issues": 926, "at": "2026-12-26T03:20:59Z"}, {"stars": 35032, "forks": 3680, "issues": 926, "at": "2026-12-26T10:33:50Z"}, {"stars": 35032, "forks": 3680, "issues": 926, "at": "2026-12-26T10:34:18Z"}, {"stars": 35032, "forks": 3680, "issues": 926, "at": "2026-12-26T10:34:45Z"}, {"stars": 35033, "forks": 3680, "issues": 926, "at": "2026-12-26T16:38:02Z"}, {"stars": 35033, "forks": 3680, "issues": 926, "at": "2026-12-26T16:38:29Z"}, {"stars": 35033, "forks": 3680, "issues": 926, "at": "2026-12-26T16:38:56Z"}, {"stars": 35035, "forks": 3680, "issues": 926, "at": "2026-12-26T20:47:17Z"}, {"stars": 35035, "forks": 3680, "issues": 926, "at": "2026-12-26T20:47:45Z"}, {"stars": 35035, "forks": 3680, "issues": 926, "at": "2026-12-26T20:48:10Z"}, {"stars": 35035, "forks": 3679, "issues": 926, "at": "2026-12-27T00:36:18Z"}, {"stars": 35035, "forks": 3679, "issues": 926, "at": "2026-12-27T00:36:46Z"}, {"stars": 35035, "forks": 3679, "issues": 926, "at": "2026-12-27T00:37:12Z"}, {"stars": 35040, "forks": 3679, "issues": 926, "at": "2026-12-27T06:32:33Z"}, {"stars": 35040, "forks": 3679, "issues": 926, "at": "2026-12-27T06:32:59Z"}, {"stars": 35040, "forks": 3679, "issues": 926, "at": "2026-12-27T06:33:26Z"}, {"stars": 35043, "forks": 3678, "issues": 926, "at": "2026-12-27T13:22:27Z"}, {"stars": 35043, "forks": 3678, "issues": 926, "at": "2026-12-27T13:22:54Z"}, {"stars": 35043, "forks": 3678, "issues": 926, "at": "2026-12-27T13:23:20Z"}, {"stars": 35043, "forks": 3678, "issues": 926, "at": "2026-12-27T13:55:05Z"}, {"stars": 35043, "forks": 3678, "issues": 926, "at": "2026-12-27T13:55:31Z"}, {"stars": 35043, "forks": 3678, "issues": 926, "at": "2026-12-27T13:55:57Z"}, {"stars": 35044, "forks": 3677, "issues": 926, "at": "2026-12-27T18:49:56Z"}, {"stars": 35044, "forks": 3677, "issues": 926, "at": "2026-12-27T18:50:22Z"}, {"stars": 35044, "forks": 3677, "issues": 926, "at": "2026-12-27T18:50:50Z"}, {"stars": 35046, "forks": 3678, "issues": 926, "at": "2026-12-27T19:52:50Z"}, {"stars": 35046, "forks": 3678, "issues": 926, "at": "2026-12-27T19:53:58Z"}, {"stars": 35046, "forks": 3678, "issues": 926, "at": "2026-12-27T19:54:56Z"}, {"stars": 35048, "forks": 3678, "issues": 926, "at": "2026-12-27T21:49:23Z"}, {"stars": 35048, "forks": 3678, "issues": 926, "at": "2026-12-27T21:50:16Z"}, {"stars": 35048, "forks": 3678, "issues": 926, "at": "2026-12-27T21:51:07Z"}, {"stars": 35048, "forks": 3678, "issues": 926, "at": "2026-12-27T22:07:40Z"}, {"stars": 35048, "forks": 3678, "issues": 926, "at": "2026-12-27T22:08:30Z"}, {"stars": 35048, "forks": 3678, "issues": 926, "at": "2026-12-27T22:09:17Z"}, {"stars": 35048, "forks": 3677, "issues": 926, "at": "2026-12-27T22:50:41Z"}, {"stars": 35053, "forks": 3678, "issues": 926, "at": "2026-12-28T02:46:53Z"}, {"stars": 35058, "forks": 3677, "issues": 926, "at": "2026-12-28T07:54:03Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

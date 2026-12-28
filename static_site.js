@@ -55,14 +55,20 @@ function syncFavButtons(favs = loadFavs()) {
     btn.classList.toggle("active", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     if (btn.id === "detail-fav-btn") {
-      btn.textContent = on ? "★ Favoritado" : "☆ Favoritar";
+      btn.textContent = on ? "★ Salvo" : "☆ Salvar";
     } else {
       btn.textContent = on ? "★" : "☆";
-      btn.title = on ? "Remover dos favoritos" : "Salvar nos favoritos";
+      btn.title = on ? "Remover da biblioteca" : "Salvar na biblioteca";
     }
   });
   const fc = $("#fav-count");
   if (fc) fc.textContent = fmt(favs.size);
+  for (const id of ["#nav-fav-badge", "#bnav-fav-badge"]) {
+    const badge = $(id);
+    if (!badge) continue;
+    badge.hidden = favs.size === 0;
+    badge.textContent = favs.size > 0 ? (favs.size > 99 ? "99+" : String(favs.size)) : "";
+  }
 }
 window.__HUB_FAVS__ = { load: loadFavs, toggle: toggleFav, sync: syncFavButtons };
 
@@ -299,16 +305,67 @@ function renderSafeMarkdown(container, rawText) {
   flushPara();
 }
 
-/* ---------------- home ---------------- */
+/* ---------------- home (Komi Store experience) ---------------- */
 let ALL = [];
 const WEB_TOPICS = new Set(["webapp", "web-app", "pwa", "self-hosted", "selfhosted", "dashboard", "web", "website", "frontend", "nextjs", "react", "vue", "svelte"]);
 const PAGE_SIZE = 60;
-let state = { sort: "stars", q: "", lang: "", onlyApk: false, mode: "", limit: PAGE_SIZE };
+const CAT_RULES = {
+  android: {
+    topics: ["android", "android-app", "f-droid", "fdroid", "foss-android", "apk", "flutter", "react-native", "jetpack-compose", "kotlin-android"],
+    langs: ["Kotlin", "Dart"],
+    rx: /\b(android|apk|f-droid|fdroid)\b/i,
+  },
+  ai: {
+    topics: ["ai", "ai-agent", "llm", "llms", "chatbot", "gpt", "mcp", "rag", "ollama", "machine-learning", "deep-learning", "agent", "openai", "claude", "gemini"],
+    langs: [],
+    rx: /\b(llm|ai agent|chatbot|machine learning|neural|gpt|copilot|ollama|rag|mcp)\b/i,
+  },
+  tools: {
+    topics: ["cli", "cli-app", "terminal", "automation", "utility", "utilities", "tools", "productivity", "notes", "markdown", "file-manager", "launcher"],
+    langs: [],
+    rx: /\b(cli|terminal|automation|utility|tool|productivity|note-taking|notes|launcher|manager)\b/i,
+  },
+  media: {
+    topics: ["music", "video", "audio", "media", "player", "youtube", "spotify", "manga", "reader", "rss", "podcast", "gallery", "photo", "streaming", "anime", "ebook", "epub"],
+    langs: [],
+    rx: /\b(music|video|audio|player|youtube|spotify|manga|comic|reader|rss|podcast|stream|anime|photo|gallery)\b/i,
+  },
+  privacy: {
+    topics: ["privacy", "security", "vpn", "password", "password-manager", "encryption", "foss", "adblock", "firewall", "proxy", "2fa", "authenticator", "tor"],
+    langs: [],
+    rx: /\b(privacy|security|vpn|password|encrypt|adblock|firewall|authenticator|2fa|vault|foss)\b/i,
+  },
+  web: {
+    topics: ["self-hosted", "selfhosted", "webapp", "web-app", "pwa", "dashboard", "docker", "homelab", "cms", "wiki"],
+    langs: [],
+    rx: /\b(self-hosted|selfhosted|web app|webapp|pwa|dashboard|homelab)\b/i,
+  },
+  dev: {
+    topics: ["developer-tools", "devtools", "git", "editor", "ide", "sdk", "compiler", "database", "api", "debugging", "testing", "devops"],
+    langs: [],
+    rx: /\b(developer|devtools|ide|code editor|git |compiler|sdk|api client|devops|database)\b/i,
+  },
+};
+
+let state = { tab: "explore", cat: "", sort: "stars", q: "", lang: "", onlyApk: false, mode: "", limit: PAGE_SIZE };
 
 function isWebApp(a) {
   const hp = (a.homepage || "").trim().toLowerCase();
   if (hp.startsWith("http") && !(hp.includes("github.com/") && !hp.includes("github.io"))) return true;
   return (a.topics || []).some((t) => WEB_TOPICS.has(String(t).toLowerCase()));
+}
+
+function matchesCategory(a, cat) {
+  if (!cat) return true;
+  const rule = CAT_RULES[cat];
+  if (!rule) return true;
+  if (cat === "android" && a.apk_url) return true;
+  if (cat === "web" && !a.apk_url && isWebApp(a)) return true;
+  const topics = (a.topics || []).map((t) => String(t).toLowerCase());
+  if (rule.topics.some((k) => topics.includes(k))) return true;
+  if (rule.langs.length && rule.langs.includes(a.language)) return true;
+  const text = `${a.name || ""} ${a.description || ""}`;
+  return rule.rx.test(text);
 }
 
 function installModeBadge(a) {
@@ -323,19 +380,25 @@ function installModeBadge(a) {
   return `<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span>`;
 }
 
-function cardHTML(a, favs) {
+function cardHTML(a, favs, rank) {
   const lang = a.language
     ? `<span class="tag lang" style="--c:${(window.LANG_COLORS || {})[a.language] || "#888"}">${esc(a.language)}</span>` : "";
   const license = a.license ? `<span class="muted">${esc(a.license)}</span>` : "";
-  const topics = (a.topics || []).slice(0, 3).map((t) => `<span class="tag">#${esc(t)}</span>`).join("");
+  const topics = (a.topics || []).slice(0, 2).map((t) => `<span class="tag">#${esc(t)}</span>`).join("");
   const rawDesc = a.description || "";
   const desc = esc(rawDesc.slice(0, 160)) + (rawDesc.length > 160 ? "…" : "");
   const detailHref = `${ROOT}app/${esc(a.full_name)}/index.html`;
   const on = favs.has(a.full_name);
+  const initial = esc((a.name || a.full_name || "A").slice(0, 1).toUpperCase());
+  const avatar = a.owner_avatar
+    ? `<img src="${esc(a.owner_avatar)}" alt="" width="46" height="46" loading="lazy">`
+    : `<span class="app-monogram" aria-hidden="true">${initial}</span>`;
+  const rankBadge = rank
+    ? `<span class="chart-rank${rank <= 3 ? ` r${rank}` : ""}" aria-label="Posição ${rank}">#${rank}</span>` : "";
   return `<article class="card">
     <a class="card-top" href="${detailHref}" title="Abrir página de ${esc(a.name)} (detalhes, último release e APK)">
-      ${a.owner_avatar ? `<img src="${esc(a.owner_avatar)}" alt="" width="38" height="38" loading="lazy">` : ""}
-      <div><h3>${esc(a.name)}</h3><div class="muted">${esc(a.owner)}/${esc(a.name)}</div></div>
+      ${rankBadge}${avatar}
+      <div><h3>${esc(a.name)}</h3><div class="muted">${esc(a.owner)}</div></div>
     </a>
     <p class="desc">${desc}</p>
     <div class="tags">${installModeBadge(a)}${lang}${topics}</div>
@@ -344,10 +407,40 @@ function cardHTML(a, favs) {
       <span title="forks">⑂ ${fmt(a.forks)}</span>
       ${license}
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn${on ? " active" : ""}" data-fav="${esc(a.full_name)}" aria-pressed="${on ? "true" : "false"}" title="${on ? "Remover dos favoritos" : "Salvar nos favoritos"}">${on ? "★" : "☆"}</button>
-      <a class="btn tiny" href="${detailHref}">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn${on ? " active" : ""}" data-fav="${esc(a.full_name)}" aria-pressed="${on ? "true" : "false"}" title="${on ? "Remover da biblioteca" : "Salvar na biblioteca"}">${on ? "★" : "☆"}</button>
+      <a class="btn tiny tonal" href="${detailHref}">Ver detalhes</a>
       <a class="btn tiny" href="${esc(a.html_url || "#")}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article>`;
+}
+
+function syncStoreHeaderUI() {
+  const titles = {
+    explore: ["Explorar aplicativos", "Descubra, instale APKs e acompanhe releases open source direto do GitHub."],
+    charts: ["Top Charts", "Os projetos mais populares e em destaque no momento, classificados por estrelas."],
+    library: ["Minha Biblioteca", "Seus aplicativos salvos para acompanhar releases e instalar quando quiser."],
+  };
+  const pair = titles[state.tab] || titles.explore;
+  const h1 = $("#store-title");
+  if (h1) h1.textContent = pair[0];
+  const sub = $("#store-subtitle");
+  if (sub) sub.textContent = pair[1];
+
+  $$("[data-tab]").forEach((el) => {
+    const active = el.dataset.tab === state.tab;
+    el.classList.toggle("active", active);
+    if (active) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  });
+  $$("#cat-rail .cat-chip").forEach((b) => {
+    b.classList.toggle("active", (b.dataset.cat || "") === state.cat);
+  });
+  $$("#sort-seg button").forEach((b) => {
+    b.classList.toggle("active", b.dataset.sort === state.sort);
+  });
+  const catRail = $("#cat-rail");
+  if (catRail) catRail.hidden = state.tab === "library";
+  const clr = $("#q-clear");
+  if (clr) clr.hidden = !state.q;
 }
 
 function syncModeUI() {
@@ -357,6 +450,7 @@ function syncModeUI() {
   });
   const apkEl = $("#only-apk");
   if (apkEl) apkEl.checked = state.onlyApk;
+  syncStoreHeaderUI();
 }
 
 function render() {
@@ -364,12 +458,14 @@ function render() {
   if (!grid) return;
   const favs = loadFavs();
   const q = state.q.trim().toLowerCase();
+  const inLibrary = state.tab === "library" || state.mode === "fav";
   const list = ALL.filter((a) => {
+    if (inLibrary && !favs.has(a.full_name)) return false;
     if (state.onlyApk && !a.apk_url) return false;
     if (state.mode === "apk" && !a.apk_url) return false;
     if (state.mode === "web" && (a.apk_url || !isWebApp(a))) return false;
     if (state.mode === "termux" && (a.apk_url || isWebApp(a))) return false;
-    if (state.mode === "fav" && !favs.has(a.full_name)) return false;
+    if (!inLibrary && state.cat && !matchesCategory(a, state.cat)) return false;
     if (state.lang && a.language !== state.lang) return false;
     if (!q) return true;
     const hay = `${a.name} ${a.full_name} ${a.description || ""} ${(a.topics || []).join(" ")}`.toLowerCase();
@@ -383,21 +479,22 @@ function render() {
   };
   list.sort(sorters[state.sort] || sorters.stars);
   const shown = list.slice(0, state.limit);
+  const isCharts = state.tab === "charts";
   grid.innerHTML = shown.length
-    ? shown.map((a) => cardHTML(a, favs)).join("")
-    : `<p class="empty">${state.mode === "fav"
-      ? "Você ainda não favoritou nenhum aplicativo. Toque em ☆ em qualquer card ou página para salvar aqui."
-      : "Nenhuma aplicação encontrada com esse filtro. Tente outro termo, linguagem ou categoria."}</p>`;
+    ? shown.map((a, idx) => cardHTML(a, favs, isCharts ? idx + 1 : 0)).join("")
+    : `<p class="empty">${inLibrary
+      ? "Sua Biblioteca ainda está vazia. Toque em ☆ em qualquer aplicativo para salvá-lo aqui."
+      : "Nenhum aplicativo encontrado com esse filtro. Tente outro termo, categoria ou formato."}</p>`;
 
   const rc = $("#result-count");
   if (rc) {
-    const modeNames = { apk: "com APK", web: "Web (Navegador)", termux: "Linha de comando", fav: "favoritos" };
+    const modeNames = { apk: "com APK", web: "Web (Navegador)", termux: "Linha de comando", fav: "Biblioteca" };
     const filtro = (state.lang ? ` em ${state.lang}` : "")
       + (state.mode ? ` · ${modeNames[state.mode] || state.mode}` : (state.onlyApk ? " · só com APK" : ""));
     const extra = list.length > shown.length ? ` — exibindo ${fmt(shown.length)}` : "";
     rc.textContent = list.length === ALL.length
-      ? `${fmt(ALL.length)} aplicações no catálogo${filtro}${extra}`
-      : `${fmt(list.length)} de ${fmt(ALL.length)} aplicações${filtro}${extra}`;
+      ? `${fmt(ALL.length)} aplicativos no catálogo${filtro}${extra}`
+      : `${fmt(list.length)} de ${fmt(ALL.length)} aplicativos${filtro}${extra}`;
   }
 
   const more = $("#btn-more-home");
@@ -407,9 +504,22 @@ function render() {
     if (rem > 0) more.textContent = `Mostrar mais (${fmt(Math.min(rem, PAGE_SIZE))} de ${fmt(rem)} restantes)`;
   }
 
-  const fc = $("#fav-count");
-  if (fc) fc.textContent = fmt(favs.size);
+  syncFavButtons(favs);
   syncModeUI();
+}
+
+function setStoreTab(tab) {
+  state.tab = ["explore", "charts", "library"].includes(tab) ? tab : "explore";
+  state.limit = PAGE_SIZE;
+  if (state.tab === "library") {
+    state.mode = "fav";
+    state.onlyApk = false;
+  } else {
+    if (state.mode === "fav") state.mode = "";
+    if (state.tab === "charts") state.sort = "stars";
+  }
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 async function setupHome() {
@@ -436,31 +546,70 @@ async function setupHome() {
   const cc = $("#mode-cli-count");
   if (cc) cc.textContent = fmt(cliCount);
 
+  // Atualiza contadores das categorias da loja
+  $$("#cat-rail .cat-chip[data-cat]").forEach((chip) => {
+    const cat = chip.dataset.cat || "";
+    if (!cat) return;
+    const count = ALL.filter((a) => matchesCategory(a, cat)).length;
+    const span = document.createElement("span");
+    span.className = "n";
+    span.textContent = fmt(count);
+    chip.append(" ", span);
+  });
+
   const params = new URLSearchParams(location.search);
   state.q = params.get("q") || "";
+  const initTab = params.get("tab") || "";
+  if (["explore", "charts", "library"].includes(initTab)) {
+    state.tab = initTab;
+    if (initTab === "library") state.mode = "fav";
+  }
+  if (params.get("cat") && CAT_RULES[params.get("cat")]) {
+    state.cat = params.get("cat");
+  }
   if (params.get("apk") === "1") {
     state.onlyApk = true;
     state.mode = "apk";
   } else if (["apk", "web", "termux", "fav"].includes(params.get("modo") || "")) {
     state.mode = params.get("modo");
     state.onlyApk = state.mode === "apk";
+    if (state.mode === "fav") state.tab = "library";
   }
 
   const qEl = $("#q");
+  const qClear = $("#q-clear");
   if (qEl) {
     qEl.value = state.q;
     let qTimer = null;
     qEl.addEventListener("input", (e) => {
       state.q = e.target.value;
       state.limit = PAGE_SIZE;
+      if (qClear) qClear.hidden = !state.q;
       clearTimeout(qTimer);
       qTimer = setTimeout(render, 150);
     });
   }
+  if (qClear && qEl) {
+    qClear.addEventListener("click", () => {
+      state.q = "";
+      qEl.value = "";
+      qClear.hidden = true;
+      state.limit = PAGE_SIZE;
+      render();
+      qEl.focus();
+    });
+  }
+
+  $$("[data-tab]").forEach((btn) => btn.addEventListener("click", () => setStoreTab(btn.dataset.tab)));
+
+  $$("#cat-rail .cat-chip").forEach((chip) => chip.addEventListener("click", () => {
+    const c = chip.dataset.cat || "";
+    state.cat = state.cat === c ? "" : c;
+    state.limit = PAGE_SIZE;
+    render();
+  }));
 
   $$("#sort-seg button").forEach((b) => b.addEventListener("click", () => {
-    $$("#sort-seg button").forEach((x) => x.classList.remove("active"));
-    b.classList.add("active");
     state.sort = b.dataset.sort;
     state.limit = PAGE_SIZE;
     render();
@@ -477,6 +626,8 @@ async function setupHome() {
   $$("#mode-filter .q-chip").forEach((b) => b.addEventListener("click", () => {
     state.mode = b.dataset.mode || "";
     state.onlyApk = state.mode === "apk";
+    if (state.mode === "fav") state.tab = "library";
+    else if (state.tab === "library") state.tab = "explore";
     state.limit = PAGE_SIZE;
     render();
   }));
@@ -487,6 +638,7 @@ async function setupHome() {
     apkEl.addEventListener("change", (e) => {
       state.onlyApk = e.target.checked;
       state.mode = state.onlyApk ? "apk" : (state.mode === "apk" ? "" : state.mode);
+      if (state.tab === "library" && state.onlyApk) state.tab = "explore";
       state.limit = PAGE_SIZE;
       render();
     });
@@ -711,6 +863,15 @@ function renderApkDownloadBox(app, apk, releasesUrl) {
       const ghBtn = $("#detail-gh-btn");
       if (ghBtn) ghBtn.classList.remove("primary");
     }
+    const dockCta = $("#dock-apk-cta");
+    if (dockCta) {
+      dockCta.className = "btn primary apk-btn dock-cta";
+      dockCta.href = apk.apk_url;
+      dockCta.setAttribute("download", "");
+      dockCta.removeAttribute("target");
+      dockCta.rel = "noopener";
+      dockCta.textContent = `⬇ Baixar APK${apk.apk_version ? ` (${apk.apk_version})` : ""}`;
+    }
   } else {
     box.className = "apk-unavailable";
     const msg = document.createElement("span");
@@ -880,9 +1041,9 @@ async function hydrateDetail(app) {
 }
 
 function setupShareButton(app) {
-  const btn = $("#btn-share");
-  if (!btn || !app) return;
-  btn.addEventListener("click", async () => {
+  const btns = $$("#btn-share, [data-share='1']");
+  if (!btns.length || !app) return;
+  const doShare = async (btn) => {
     const title = `${app.name || app.full_name} · GitHub App Hub`;
     const text = app.description || `Confira ${app.full_name} no GitHub App Hub`;
     const url = location.href;
@@ -901,10 +1062,14 @@ function setupShareButton(app) {
       }
     }
     const ok = await writeClipboard(url);
-    const prev = btn.textContent;
-    btn.textContent = ok ? "Link copiado!" : "Falha ao copiar";
-    setTimeout(() => { btn.textContent = prev; }, 2000);
-  });
+    showHubToast(ok ? "Link copiado para a área de transferência!" : "Não foi possível copiar o link.");
+    if (btn.id === "btn-share") {
+      const prev = btn.textContent;
+      btn.textContent = ok ? "Link copiado!" : "Falha ao copiar";
+      setTimeout(() => { btn.textContent = prev; }, 2000);
+    }
+  };
+  btns.forEach((btn) => btn.addEventListener("click", () => doShare(btn)));
 }
 
 /* ---------------- detail ---------------- */
@@ -941,17 +1106,17 @@ function drawStarsChart(app) {
   ctx.beginPath();
   pts.forEach((v, i) => i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v)));
   ctx.lineTo(x(pts.length - 1), h - pad); ctx.lineTo(x(0), h - pad); ctx.closePath();
-  ctx.fillStyle = "rgba(47,129,247,.15)"; ctx.fill();
+  ctx.fillStyle = "rgba(56,189,248,.16)"; ctx.fill();
   ctx.beginPath();
   pts.forEach((v, i) => i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v)));
-  ctx.strokeStyle = "#2f81f7"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.stroke();
 
-  ctx.fillStyle = "#2f81f7";
+  ctx.fillStyle = "#38bdf8";
   pts.forEach((v, i) => { ctx.beginPath(); ctx.arc(x(i), y(v), 3, 0, Math.PI * 2); ctx.fill(); });
   ctx.fillStyle = "#8b949e"; ctx.textAlign = "left"; ctx.font = "11px sans-serif";
   ctx.fillText(full(pts[0]), x(0) + 9, Math.max(12, y(pts[0]) - 10));
   const li = pts.length - 1;
-  ctx.fillStyle = "#e6edf3"; ctx.textAlign = "right"; ctx.font = "bold 12px sans-serif";
+  ctx.fillStyle = "#94a3b8"; ctx.textAlign = "right"; ctx.font = "bold 12px sans-serif";
   ctx.fillText(full(pts[li]), w - pad, Math.max(14, y(pts[li]) - 10));
   ctx.fillStyle = "#8b949e"; ctx.textAlign = "center"; ctx.font = "10px sans-serif";
   const stamp = (t) => {
@@ -1040,6 +1205,74 @@ function setupApkClickHandler() {
   });
 }
 
+/* ---------------- Theme Toggle (Modern Web Guidance: color-scheme) ---------------- */
+function setupThemeToggle() {
+  const meta = $('meta[name="color-scheme"]');
+  const themeMeta = $('meta[name="theme-color"]');
+  const btn = $("#btn-theme");
+  const getSystem = () => (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const applyScheme = (val) => {
+    const content = (val === "light" || val === "dark") ? val : "light dark";
+    if (meta) meta.setAttribute("content", content);
+    const effective = (val === "light" || val === "dark") ? val : getSystem();
+    if (themeMeta) themeMeta.setAttribute("content", effective === "dark" ? "#0c0f14" : "#f5f7fb");
+  };
+  let stored = null;
+  try { stored = localStorage.getItem("color-scheme"); } catch (e) { /* ignore */ }
+  applyScheme(stored);
+
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const sys = getSystem();
+      let cur = null;
+      try { cur = localStorage.getItem("color-scheme"); } catch (e) { /* ignore */ }
+      const rendered = (cur === "light" || cur === "dark") ? cur : sys;
+      const target = rendered === "dark" ? "light" : "dark";
+      if (target === sys) {
+        try { localStorage.removeItem("color-scheme"); } catch (e) { /* ignore */ }
+        applyScheme(null);
+      } else {
+        try { localStorage.setItem("color-scheme", target); } catch (e) { /* ignore */ }
+        applyScheme(target);
+      }
+    });
+  }
+  window.addEventListener("storage", (e) => {
+    if (e.key === "color-scheme") applyScheme(e.newValue);
+  });
+}
+
+/* ---------------- List / Grid Layout Switcher (Komi Store style) ---------------- */
+function setupLayoutToggle() {
+  const btn = $("#btn-layout");
+  const targetGrid = $("#grid") || $("#ai-grid");
+  if (!targetGrid) return;
+  const KEY = "gh_hub_layout_v1";
+  let saved = "";
+  try { saved = localStorage.getItem(KEY) || ""; } catch (e) { /* ignore */ }
+  let mode = (saved === "list" || saved === "grid")
+    ? saved
+    : (window.innerWidth < 680 ? "list" : "grid");
+
+  const apply = () => {
+    const isList = mode === "list";
+    targetGrid.classList.toggle("list-view", isList);
+    if (btn) {
+      btn.textContent = isList ? "▦" : "☰";
+      btn.title = isList ? "Mudar para visualização em Grade" : "Mudar para visualização em Lista";
+      btn.setAttribute("aria-pressed", isList ? "true" : "false");
+    }
+  };
+  apply();
+  if (btn) {
+    btn.addEventListener("click", () => {
+      mode = mode === "list" ? "grid" : "list";
+      try { localStorage.setItem(KEY, mode); } catch (e) { /* ignore */ }
+      apply();
+    });
+  }
+}
+
 /* ---------------- PWA ---------------- */
 let deferredInstall = null;
 function setupPWA() {
@@ -1078,14 +1311,17 @@ document.addEventListener("DOMContentLoaded", () => {
   if (window.AndroidHub) {
     document.documentElement.classList.add("in-android-app");
   }
+  setupThemeToggle();
+  setupLayoutToggle();
   setupCopyButtons();
   setupApkClickHandler();
+  syncFavButtons();
   document.addEventListener("click", (e) => {
     const fb = e.target.closest(".fav-btn[data-fav]");
     if (!fb) return;
     e.preventDefault();
     toggleFav(fb.dataset.fav);
-    if ($("#grid") && state.mode === "fav") render();
+    if ($("#grid") && (state.mode === "fav" || state.tab === "library")) render();
   });
   setupHome(); setupDetail(); setupPWA();
   const g = $("#gen-at");

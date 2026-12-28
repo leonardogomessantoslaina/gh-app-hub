@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>sellbird · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/249879463?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>sellbird</h1>
-        <div class="muted">ethanplusai · ethanplusai/sellbird</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/249879463?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>sellbird</h1>
+          <div class="muted">ethanplusai · ethanplusai/sellbird</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.5.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ethanplusai/sellbird" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://sellbird.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/ethanplusai/sellbird" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ethanplusai/sellbird" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://sellbird.ai" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/ethanplusai/sellbird" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Sellbird (formerly Harvey): the open-source outreach platform that runs on your Claude or ChatGPT plan. Finds companies and decision makers, verifies emails, writes personal cold email, sends it and handles the replies.</p>
     <div class="metrics">
       <div class="metric"><b>★ 12.964</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 2.558</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=autonomous-agent">#autonomous-agent</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=cold-email">#cold-email</a><a class="tag" href="../../../index.html?q=email-verification">#email-verification</a><a class="tag" href="../../../index.html?q=grok">#grok</a><a class="tag" href="../../../index.html?q=grok-bot">#grok-bot</a><a class="tag" href="../../../index.html?q=harvey">#harvey</a><a class="tag" href="../../../index.html?q=lead-generation">#lead-generation</a><a class="tag" href="../../../index.html?q=outreach">#outreach</a><a class="tag" href="../../../index.html?q=prospecting">#prospecting</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=sales-agent">#sales-agent</a><a class="tag" href="../../../index.html?q=sales-automation">#sales-automation</a><a class="tag" href="../../../index.html?q=sellbird">#sellbird</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -122,6 +116,20 @@ To everyone who contributed to this release: @mattia33011, @HookTXT, @gabrielaoi
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Sellbird (formerly Harvey): the open-source outreach platform that runs on your Claude or ChatGPT plan. Finds companies and decision makers, verifies emails, writes personal cold email, sends it and handles the replies.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=autonomous-agent">#autonomous-agent</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=cold-email">#cold-email</a><a class="tag" href="../../../index.html?q=email-verification">#email-verification</a><a class="tag" href="../../../index.html?q=grok">#grok</a><a class="tag" href="../../../index.html?q=grok-bot">#grok-bot</a><a class="tag" href="../../../index.html?q=harvey">#harvey</a><a class="tag" href="../../../index.html?q=lead-generation">#lead-generation</a><a class="tag" href="../../../index.html?q=outreach">#outreach</a><a class="tag" href="../../../index.html?q=prospecting">#prospecting</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=sales-agent">#sales-agent</a><a class="tag" href="../../../index.html?q=sales-automation">#sales-automation</a><a class="tag" href="../../../index.html?q=sellbird">#sellbird</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">59 leituras · 12.964 agora</span></div>
@@ -129,13 +137,22 @@ To everyone who contributed to this release: @mattia33011, @HookTXT, @gabrielaoi
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="ethanplusai/sellbird" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://sellbird.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "ethanplusai/sellbird", "name": "sellbird", "owner": "ethanplusai", "description": "Sellbird (formerly Harvey): the open-source outreach platform that runs on your Claude or ChatGPT plan. Finds companies and decision makers, verifies emails, writes personal cold email, sends it and handles the replies.", "html_url": "https://github.com/ethanplusai/sellbird", "homepage": "https://sellbird.ai", "stars": 12964, "forks": 2558, "language": "Python", "topics": ["ai-agent", "autonomous-agent", "claude", "claude-code", "codex", "cold-email", "email-verification", "grok", "grok-bot", "harvey", "lead-generation", "outreach", "prospecting", "python", "sales-agent", "sales-automation", "sellbird"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/249879463?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:44Z", "last_synced": "2026-12-28T02:47:24Z", "last_pushed": "2026-12-27T16:37:03Z", "created_at": "2026-03-12T01:24:50Z", "updated_at": "2026-12-28T02:43:43Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T19:54:44Z", "release_tag": "v0.5.0", "release_name": "0.5.0: your sales team, inside your agent", "release_body": "Sellbird finds the businesses worth talking to, writes the first email and every follow-up, and books the meeting. With 0.5 it lives where you already work: in Claude Code, Claude desktop and Codex.\n\n- **Connect in one click.** Run `sellbird connect`, or press Connect next to Claude Code, Claude desktop or Codex in the dashboard. No config files to edit, no keys pasted anywhere. Your agent gets its own key with limited reach.\n- **Ask your agent \"What needs me?\"** It answers with a card in the chat: what Sellbird did overnight, what's waiting for your OK, how each campaign is doing. One click opens the full app right next to the chat, already signed in.\n- **A new app, built around your agent.** A dock with six places: Today, Outbound, Inbound, People, Calendar and Numbers, plus Set up. Pages open with one sentence on where things stand. Today shows what your agent did and what only you can decide. Drafts show why each person was picked.\n- **Everything in one place.** Outbound, inbound leads from your site's forms, texts to people who said yes, brand mentions, social playbooks, people with stages and deals, a real calendar with week and month views, and numbers with charts over time and a found-to-meeting funnel.\n- **You stay in charge.** Your agent can read, draft, plan and explain. Approving, sending, buying and resuming are always your clicks.\n\nAlso in this release: sequences of any length, signed webhook events for every reply, lead, booking and stage change, `sellbird import` for your own list, email records and opt-outs in the dashboard, one recommended service per job (`sellbird recommended`), and many fixes. The full list is in the [changelog](https://github.com/ethanplusai/sellbird/blob/main/CHANGELOG.md).\n\nFree and open source, on your own computer. Coming soon: a hosted version of Sellbird, at sellbird.ai.\n\n## Get started\n\n```bash\ngit clone https://github.com/ethanplusai/sellbird.git\ncd sellbird\nclaude\n```\n\nThen say \"set up Sellbird for me\". Or follow the [quick start](https://github.com/ethanplusai/sellbird#quick-start).\n\n## Upgrading from 0.3 and 0.4\n\n```bash\ngit pull\npip install -e .\nsellbird connect        # once, to add Sellbird to your agents\nsellbird dashboard\n```\n\n- **Your data and settings are kept.** The database gains its new tables and columns on first start, and each person you already have gets a stage from their status. Nothing is deleted. Your config files, `.env`, prompts, skills and dashboard sign-in are left as they are.\n- **No config change is required.** Everything new is off or waits for you until you turn it on.\n- **Reconnect your agents.** If you added Sellbird to an agent by hand before, `sellbird connect` shows the change, replaces the old entry on your yes and keeps a copy of each settings file. Start a new Claude Code or Codex session; quit Claude desktop completely and open it again. Then ask \"Open Sellbird\".\n- **Using the Precleared check?** 0.5 sends the company's name with every check, so UK companies on the Companies House register are recognised and fewer emails wait as `consent_needed`.\n- **Coming from Harvey?** Your files are renamed on first run: see [Upgrading from Harvey](https://github.com/ethanplusai/sellbird#upgrading-from-harvey).\n\nIf something goes wrong, `git checkout v0.4.0` takes you back; your data stays readable by 0.4.\n\n## Thank you\n\nTo everyone who contributed to this release: @mattia33011, @HookTXT, @gabrielaoimevbore-beep, @yugpatel1012, @dexhunter, @bousesquid, @techity-mushtaque, @solvejet and @Mohsintl.", "release_date": "2026-11-25T08:37:30Z", "release_url": "https://github.com/ethanplusai/sellbird/releases/tag/v0.5.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 12574, "forks": 2472, "issues": 202, "at": "2026-12-24T19:46:37Z"}, {"stars": 12574, "forks": 2472, "issues": 202, "at": "2026-12-24T19:47:03Z"}, {"stars": 12574, "forks": 2472, "issues": 202, "at": "2026-12-24T19:47:28Z"}, {"stars": 12597, "forks": 2474, "issues": 202, "at": "2026-12-25T00:05:29Z"}, {"stars": 12597, "forks": 2474, "issues": 202, "at": "2026-12-25T00:05:53Z"}, {"stars": 12597, "forks": 2474, "issues": 202, "at": "2026-12-25T00:06:18Z"}, {"stars": 12627, "forks": 2484, "issues": 202, "at": "2026-12-25T05:50:47Z"}, {"stars": 12627, "forks": 2484, "issues": 202, "at": "2026-12-25T05:51:11Z"}, {"stars": 12627, "forks": 2484, "issues": 202, "at": "2026-12-25T05:51:35Z"}, {"stars": 12657, "forks": 2493, "issues": 202, "at": "2026-12-25T13:33:23Z"}, {"stars": 12657, "forks": 2493, "issues": 202, "at": "2026-12-25T13:33:48Z"}, {"stars": 12657, "forks": 2493, "issues": 202, "at": "2026-12-25T13:34:13Z"}, {"stars": 12686, "forks": 2500, "issues": 203, "at": "2026-12-25T19:26:51Z"}, {"stars": 12686, "forks": 2500, "issues": 203, "at": "2026-12-25T19:27:15Z"}, {"stars": 12686, "forks": 2500, "issues": 203, "at": "2026-12-25T19:27:38Z"}, {"stars": 12688, "forks": 2500, "issues": 203, "at": "2026-12-25T19:36:22Z"}, {"stars": 12688, "forks": 2500, "issues": 203, "at": "2026-12-25T19:36:49Z"}, {"stars": 12688, "forks": 2500, "issues": 203, "at": "2026-12-25T19:37:15Z"}, {"stars": 12709, "forks": 2502, "issues": 203, "at": "2026-12-25T23:32:59Z"}, {"stars": 12709, "forks": 2502, "issues": 203, "at": "2026-12-25T23:33:25Z"}, {"stars": 12709, "forks": 2502, "issues": 203, "at": "2026-12-25T23:33:50Z"}, {"stars": 12731, "forks": 2507, "issues": 203, "at": "2026-12-26T03:20:08Z"}, {"stars": 12731, "forks": 2507, "issues": 203, "at": "2026-12-26T03:20:34Z"}, {"stars": 12731, "forks": 2507, "issues": 203, "at": "2026-12-26T03:20:59Z"}, {"stars": 12764, "forks": 2515, "issues": 203, "at": "2026-12-26T10:33:50Z"}, {"stars": 12764, "forks": 2515, "issues": 203, "at": "2026-12-26T10:34:18Z"}, {"stars": 12764, "forks": 2515, "issues": 203, "at": "2026-12-26T10:34:45Z"}, {"stars": 12790, "forks": 2520, "issues": 203, "at": "2026-12-26T16:38:02Z"}, {"stars": 12790, "forks": 2520, "issues": 203, "at": "2026-12-26T16:38:29Z"}, {"stars": 12790, "forks": 2520, "issues": 203, "at": "2026-12-26T16:38:56Z"}, {"stars": 12809, "forks": 2531, "issues": 205, "at": "2026-12-26T20:47:17Z"}, {"stars": 12809, "forks": 2531, "issues": 205, "at": "2026-12-26T20:47:45Z"}, {"stars": 12810, "forks": 2531, "issues": 205, "at": "2026-12-26T20:48:10Z"}, {"stars": 12825, "forks": 2536, "issues": 205, "at": "2026-12-27T00:36:18Z"}, {"stars": 12825, "forks": 2536, "issues": 205, "at": "2026-12-27T00:36:46Z"}, {"stars": 12825, "forks": 2536, "issues": 205, "at": "2026-12-27T00:37:12Z"}, {"stars": 12842, "forks": 2540, "issues": 205, "at": "2026-12-27T06:32:33Z"}, {"stars": 12842, "forks": 2540, "issues": 205, "at": "2026-12-27T06:32:59Z"}, {"stars": 12842, "forks": 2540, "issues": 205, "at": "2026-12-27T06:33:26Z"}, {"stars": 12877, "forks": 2546, "issues": 205, "at": "2026-12-27T13:22:27Z"}, {"stars": 12877, "forks": 2546, "issues": 205, "at": "2026-12-27T13:22:54Z"}, {"stars": 12877, "forks": 2546, "issues": 205, "at": "2026-12-27T13:23:20Z"}, {"stars": 12887, "forks": 2546, "issues": 205, "at": "2026-12-27T13:55:05Z"}, {"stars": 12887, "forks": 2546, "issues": 205, "at": "2026-12-27T13:55:31Z"}, {"stars": 12887, "forks": 2546, "issues": 205, "at": "2026-12-27T13:55:57Z"}, {"stars": 12920, "forks": 2551, "issues": 206, "at": "2026-12-27T18:49:56Z"}, {"stars": 12920, "forks": 2551, "issues": 206, "at": "2026-12-27T18:50:22Z"}, {"stars": 12920, "forks": 2551, "issues": 206, "at": "2026-12-27T18:50:50Z"}, {"stars": 12929, "forks": 2551, "issues": 206, "at": "2026-12-27T19:52:50Z"}, {"stars": 12929, "forks": 2551, "issues": 206, "at": "2026-12-27T19:53:58Z"}, {"stars": 12929, "forks": 2551, "issues": 206, "at": "2026-12-27T19:54:56Z"}, {"stars": 12942, "forks": 2553, "issues": 206, "at": "2026-12-27T21:49:23Z"}, {"stars": 12943, "forks": 2553, "issues": 206, "at": "2026-12-27T21:50:16Z"}, {"stars": 12943, "forks": 2553, "issues": 206, "at": "2026-12-27T21:51:07Z"}, {"stars": 12944, "forks": 2553, "issues": 206, "at": "2026-12-27T22:07:40Z"}, {"stars": 12944, "forks": 2553, "issues": 206, "at": "2026-12-27T22:08:30Z"}, {"stars": 12944, "forks": 2553, "issues": 206, "at": "2026-12-27T22:09:17Z"}, {"stars": 12947, "forks": 2556, "issues": 206, "at": "2026-12-27T22:50:41Z"}, {"stars": 12964, "forks": 2558, "issues": 206, "at": "2026-12-28T02:46:53Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

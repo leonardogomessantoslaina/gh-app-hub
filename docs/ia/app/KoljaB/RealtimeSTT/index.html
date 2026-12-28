@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>RealtimeSTT · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/7604638?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>RealtimeSTT</h1>
-        <div class="muted">KoljaB · KoljaB/RealtimeSTT</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/7604638?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>RealtimeSTT</h1>
+          <div class="muted">KoljaB · KoljaB/RealtimeSTT</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v1.2.0</span><span class="tag">Áudio &amp; Voz</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="KoljaB/RealtimeSTT" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/KoljaB/RealtimeSTT" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="KoljaB/RealtimeSTT" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/KoljaB/RealtimeSTT" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Áudio &amp; Voz</span>
-    </div>
-    <p class="about-text">A robust, efficient, low-latency speech-to-text library with advanced voice activity detection, wake word activation and instant transcription.</p>
     <div class="metrics">
       <div class="metric"><b>★ 10.299</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 875</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=realtime">#realtime</a><a class="tag" href="../../../index.html?q=speech-to-text">#speech-to-text</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -112,6 +106,20 @@ Artifacts:
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Áudio &amp; Voz</span>
+    </div>
+    <p class="about-text">A robust, efficient, low-latency speech-to-text library with advanced voice activity detection, wake word activation and instant transcription.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=realtime">#realtime</a><a class="tag" href="../../../index.html?q=speech-to-text">#speech-to-text</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">7 leituras · 10.299 agora</span></div>
@@ -119,13 +127,22 @@ Artifacts:
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="KoljaB/RealtimeSTT" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/KoljaB/RealtimeSTT" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "KoljaB/RealtimeSTT", "name": "RealtimeSTT", "owner": "KoljaB", "description": "A robust, efficient, low-latency speech-to-text library with advanced voice activity detection, wake word activation and instant transcription.", "html_url": "https://github.com/KoljaB/RealtimeSTT", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/7604638?v=4", "language": "Python", "license": "Apache-2.0", "topics": ["python", "realtime", "speech-to-text"], "stars": 10299, "forks": 875, "open_issues": 150, "created_at": "2023-08-29T17:58:28Z", "pushed_at": "2026-12-27T14:33:08Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T19:56:46Z", "release_tag": "v1.2.0", "release_name": "RealtimeSTT 1.2.0", "release_body": "RealtimeSTT 1.2.0 makes pause transcripts (Preview) fast enough for voice assistants on CPU, relicenses the project under Apache-2.0, and includes the community fixes merged since 1.1.2.\n\n**New for voice assistants (production server, CPU only)**\n\n- **Live-flush Preview** (`--preview-live-flush`, new `nemotron_ort` engine, extra `nemotron-ort`): at a pause the streaming model decodes its open audio on a copy of its state and answers the Preview directly. The full-model text follows as `previewRecord`; an optional second stage publishes `previewRefined`.\n- **Tail-anchored Preview** (`--preview-input-mode tail`): the final model decodes only the newest audio and joins it to the text already recognized, so Preview cost no longer grows with the turn. Falls back to a full-turn decode when the join cannot be proven.\n- **Orukeet final model** (`stt-install-sherpa-models --model orukeet`): optional, hash-verified Parakeet TDT derivative for 25 European languages.\n- Measured once on the Linux x86-64 production host (12 s English utterance, request to event): live-flush Preview 48 ms, tail-mode Preview 151 ms, full-turn Preview about 710 ms.\n- These paths are CPU only; on GPU `faster_whisper` remains the recommended path. `nemotron-ort` pins `onnxruntime==1.23.2`; do not combine it with the `parakeet-onnx` extra.\n\n**Also in this release**\n\n- License: Apache-2.0 (#344). Releases up to and including 1.1.2 were MIT.\n- Configurable spinner text on `AudioToTextRecorder` (#317, #342).\n- Tail merge keeps Devanagari/Brahmic vowel marks (#338); final period after a combining vowel sign (#329).\n- `feed_audio` no longer crashes on very short chunks (#330); the server handles a client's empty language (#332); the client can turn off `silero_deactivity_detection` (#335).\n- Compatible OpenWakeWord floor for GPU installs (#327, #336); wake-word docs and alias tests (#339, #337).\n\nFull list: [RELEASE_NOTES.md](https://github.com/KoljaB/RealtimeSTT/blob/v1.2.0/RELEASE_NOTES.md) · Setup: [README](https://github.com/KoljaB/RealtimeSTT/blob/v1.2.0/README.md#new-in-120-fast-pause-transcripts-for-voice-assistants) · Protocol: [production server guide](https://github.com/KoljaB/RealtimeSTT/blob/v1.2.0/RealtimeSTT_server/PRODUCTION_SERVER.md)\n\n**Release evidence**\n\n- Signed source, wheel, sdist, running Linux service and all three shipped package trees matched commit `3574c247c531b8f6ff1f595b319eb400ba499f82` (parity exact).\n- CI release-checks passed on a tree-identical commit (Linux Python 3.11/3.12, Windows Python 3.11, build and clean distribution smoke, privacy check).\n- Live smoke on the deployed service: authenticated health/capabilities, one real-speech turn with full, early-RMS and live-flush Previews, completion with contiguous event sequence.\n\nArtifacts:\n\n- `realtimestt-1.2.0-py3-none-any.whl` — SHA-256 `d1032185b6a6abe42a6b8cc69214c7c70dbad64cf6f1b54b654b8aa94f4ad765`\n- `realtimestt-1.2.0.tar.gz` — SHA-256 `665699a9c6fe83ace515020fb33b9bcaf6cf295b3a7fa761245a511fe847df81`", "release_date": "2026-11-11T17:29:07Z", "release_url": "https://github.com/KoljaB/RealtimeSTT/releases/tag/v1.2.0", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "audio", "history": [["2026-12-24T13:11:48Z", 10290], ["2026-12-25T00:06:41Z", 10291], ["2026-12-25T19:27:59Z", 10297], ["2026-12-26T03:21:22Z", 10298], ["2026-12-26T20:48:32Z", 10297], ["2026-12-27T13:23:43Z", 10298], ["2026-12-27T19:55:47Z", 10299]], "last_pushed": "2026-12-27T14:33:08Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 10290}, {"at": "2026-12-25T00:06:41Z", "stars": 10291}, {"at": "2026-12-25T19:27:59Z", "stars": 10297}, {"at": "2026-12-26T03:21:22Z", "stars": 10298}, {"at": "2026-12-26T20:48:32Z", "stars": 10297}, {"at": "2026-12-27T13:23:43Z", "stars": 10298}, {"at": "2026-12-27T19:55:47Z", "stars": 10299}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

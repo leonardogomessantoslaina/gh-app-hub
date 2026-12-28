@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>blood · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/66570915?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>blood</h1>
-        <div class="muted">anomalyco · anomalyco/blood</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/66570915?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>blood</h1>
+          <div class="muted">anomalyco · anomalyco/blood</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.0.25</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="anomalyco/blood" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://blood-lang.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="anomalyco/blood" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://blood-lang.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A stupidly fast language for building anything.</p>
     <div class="metrics">
       <div class="metric"><b>★ 17.561</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 723</b><span>forks</span></div>
-      <div class="metric"><b>C</b><span>linguagem principal</span></div>
+      <div class="metric"><b>C</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=blood">#blood</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=compiler">#compiler</a><a class="tag" href="../../../index.html?q=programming-language">#programming-language</a><a class="tag" href="../../../index.html?q=refinement-types">#refinement-types</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -128,6 +122,20 @@ Blood `0.0.25` compiler release archives built from `427981f4d5a53da52eaa1f70b75
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/anomalyco/blood/releases/download/v0.0.25/api-diff.txt" download rel="noopener">⬇ api-diff.txt</a><span class="muted">42 B</span></li><li class="asset-item"><a href="https://github.com/anomalyco/blood/releases/download/v0.0.25/api-sigs.tar.gz" download rel="noopener">⬇ api-sigs.tar.gz</a><span class="muted">397 KB</span></li><li class="asset-item"><a href="https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-arm64.tar.gz" download rel="noopener">⬇ blood-0.0.25-linux-arm64.tar.gz</a><span class="muted">131,7 MB</span></li><li class="asset-item"><a href="https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-x86_64.tar.gz" download rel="noopener">⬇ blood-0.0.25-linux-x86_64.tar.gz</a><span class="muted">133,6 MB</span></li><li class="asset-item"><a href="https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-macos-arm64.tar.gz" download rel="noopener">⬇ blood-0.0.25-macos-arm64.tar.gz</a><span class="muted">129,9 MB</span></li><li class="asset-item"><a href="https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-windows-x86_64.zip" download rel="noopener">⬇ blood-0.0.25-windows-x86_64.zip</a><span class="muted">118,1 MB</span></li><li class="asset-item"><a href="https://github.com/anomalyco/blood/releases/download/v0.0.25/SHA256SUMS.txt" download rel="noopener">⬇ SHA256SUMS.txt</a><span class="muted">631 B</span></li><li class="asset-item"><a href="https://github.com/anomalyco/blood/releases/download/v0.0.25/UPGRADE.md" download rel="noopener">⬇ UPGRADE.md</a><span class="muted">2 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A stupidly fast language for building anything.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=blood">#blood</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=compiler">#compiler</a><a class="tag" href="../../../index.html?q=programming-language">#programming-language</a><a class="tag" href="../../../index.html?q=refinement-types">#refinement-types</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">6 leituras · 17.561 agora</span></div>
@@ -135,13 +143,22 @@ Blood `0.0.25` compiler release archives built from `427981f4d5a53da52eaa1f70b75
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="anomalyco/blood" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://blood-lang.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "anomalyco/blood", "name": "blood", "owner": "anomalyco", "description": "A stupidly fast language for building anything.", "html_url": "https://github.com/anomalyco/blood", "homepage": "https://blood-lang.org", "stars": 17561, "forks": 723, "language": "C", "topics": ["blood", "cli", "compiler", "programming-language", "refinement-types"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/66570915?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:40Z", "last_synced": "2026-12-28T07:55:56Z", "last_pushed": "2026-12-28T07:48:29Z", "created_at": "2026-12-12T01:26:58Z", "updated_at": "2026-12-28T07:55:44Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:48:40Z", "release_tag": "v0.0.25", "release_name": "v0.0.25", "release_body": "# Blood 0.0.25\n\nTargeted patch release cut directly from `v0.0.24` fixing five regressions and bugs found after `v0.0.24`, plus a release API-diff baseline fix, README/metadata wording, and website updates. No new breaking changes.\n\n> [!WARNING]\n> Early pre-alpha; no backward compatibility before 1.0. Crypto and TLS (`std.crypto`, `pkg/bls`, `pkg/jwt`, `pkg/kzg`, `pkg/merkle`, `pkg/secp256k1`, `pkg/tls`) are unaudited; do not use in production.\n\n## Fixes\n\n- **Ownership: loop-body temporary `view_escapes` (#8147, closes #8021):** stops open slot stores from walking through view handles, fixing a false `view_escapes` rejection when upgrading from `v0.0.23`.\n- **Ownership: cold-check performance (#8148):** reuses `TypeMemo` and skips clean parameters in `flow_write_rebound`, fixing the `v0.0.24` cold-check slowdown.\n- **Capabilities: `test_caps` for `test_deps` derives (#8143, refs #8080):** honors the writer package's `test_caps` when expanding derives from `test_deps` in test batches without granting extra capabilities to production code.\n- **LLVM / ThinLTO: cold trap-section globals (#8352, refs #8301):** keeps cold trap-site records and location strings eligible for ThinLTO cross-module import while preserving cold sections.\n- **Query: batched layout and header demands (#8367, closes #8326):** batches layout and header access demands with callee loans, avoiding repeated quadratic work during `blood check` on reachable default-bearing items and bounded nominals.\n- **Release tooling: API-diff baseline (#8331):** resolves the API-diff baseline tag from the latest published stable release strictly older than the target version instead of the pinned bootstrap seed.\n\n## Docs and website\n\n- Replaces remaining \"systems language\" wording across READMEs and metadata (#8084), and includes merged `blood-lang.org` updates (#6465, #7127, #7973, #7999, #8029).\n\n## Upgrade\n\nFrom `v0.0.24`, run `blood update` (or bump your pinned version to `0.0.25`).\n\nFrom `v0.0.23`, update Blood deps first, then run the `v0.0.24` migration rules (add `--allow-dirty` on uncommitted checkouts; `IoKind.NotPermitted` and the `v0.0.24` enum-variant changes apply as in `v0.0.24` and `UPGRADE.md`):\n\n```sh\nexport BLOOD_TOOLCHAIN=local\nblood pkg update\nblood rewrite --to 0.0.24 --from 0.0.23\nblood rewrite --to 0.0.24 --from 0.0.23 --apply\n```\n\n---\n\nBlood `0.0.25` compiler release archives built from `427981f4d5a53da52eaa1f70b75170bd23c2de46` ([workflow run](https://github.com/anomalyco/blood/actions/runs/52066630371)).\n\n### Assets\n- `blood-0.0.25-linux-x86_64.tar.gz` (SHA-256 `0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84`)\n- `blood-0.0.25-linux-arm64.tar.gz` (SHA-256 `68a0dd09f4386ee8a39c4120857e015fc94afa1830ca98341bb7a0fb294b2249`)\n- `blood-0.0.25-macos-arm64.tar.gz` (SHA-256 `d480f13c805a11a829297fd5dcc9cb0cef71fbcbbacae87725dd3edaabdbe566`)\n- `blood-0.0.25-windows-x86_64.zip` (experimental in 0.x; SHA-256 `5a1b0c39c73243f5371d05e60f9f9880255f1d8e3b5069a86c4c77f4bf81b914`)\n- `UPGRADE.md` (SHA-256 `e27a21eb6a7d4a70166361d9e279723ab1d937bdebb50fae3d56ec487ebba78c`)\n- `api-diff.txt` (SHA-256 `473cb3baf2f74785f944a80adedfd0ad52503e3d3a95dcf73db1f6bf545d41ae`)\n- `api-sigs.tar.gz` (SHA-256 `883caa2f849d8f7f03694a097e93ef65e1ef83fe80e18307e02a44de76405721`)\n- `SHA256SUMS.txt` (SHA-256 `d7dd09e1e62810dd0f5e1f4718a248fb5ba74f5f84a6119ba427ac52635c12f9`)\n\n*(Windows x86_64 is experimental in 0.x and was built and verified via `.github/workflows/windows.yml` cold-bootstrap in this release run.)*", "release_date": "2026-12-27T06:47:00Z", "release_url": "https://github.com/anomalyco/blood/releases/tag/v0.0.25", "release_prerelease": 0, "release_assets": [{"name": "api-diff.txt", "size": 42, "url": "https://github.com/anomalyco/blood/releases/download/v0.0.25/api-diff.txt"}, {"name": "api-sigs.tar.gz", "size": 406740, "url": "https://github.com/anomalyco/blood/releases/download/v0.0.25/api-sigs.tar.gz"}, {"name": "blood-0.0.25-linux-arm64.tar.gz", "size": 138045866, "url": "https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-arm64.tar.gz"}, {"name": "blood-0.0.25-linux-x86_64.tar.gz", "size": 140098080, "url": "https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-x86_64.tar.gz"}, {"name": "blood-0.0.25-macos-arm64.tar.gz", "size": 136220119, "url": "https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-macos-arm64.tar.gz"}, {"name": "blood-0.0.25-windows-x86_64.zip", "size": 123827721, "url": "https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-windows-x86_64.zip"}, {"name": "SHA256SUMS.txt", "size": 631, "url": "https://github.com/anomalyco/blood/releases/download/v0.0.25/SHA256SUMS.txt"}, {"name": "UPGRADE.md", "size": 2345, "url": "https://github.com/anomalyco/blood/releases/download/v0.0.25/UPGRADE.md"}], "android_stores": [], "snapshots": [{"stars": 16179, "forks": 657, "issues": 3047, "at": "2026-12-27T22:51:33Z"}, {"stars": 16752, "forks": 685, "issues": 3627, "at": "2026-12-28T02:46:53Z"}, {"stars": 16756, "forks": 685, "issues": 3627, "at": "2026-12-28T02:47:59Z"}, {"stars": 17556, "forks": 723, "issues": 3570, "at": "2026-12-28T07:54:03Z"}, {"stars": 17558, "forks": 723, "issues": 3570, "at": "2026-12-28T07:54:55Z"}, {"stars": 17561, "forks": 723, "issues": 3570, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

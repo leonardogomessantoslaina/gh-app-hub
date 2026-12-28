@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>testcontainers-go · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/13393021?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>testcontainers-go</h1>
-        <div class="muted">testcontainers · testcontainers/testcontainers-go</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/13393021?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>testcontainers-go</h1>
+          <div class="muted">testcontainers · testcontainers/testcontainers-go</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.45.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="testcontainers/testcontainers-go" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://golang.testcontainers.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/testcontainers/testcontainers-go" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="testcontainers/testcontainers-go" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://golang.testcontainers.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/testcontainers/testcontainers-go" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Testcontainers for Go is a Go package that makes it simple to create and clean up container-based dependencies for automated integration/smoke tests. The clean, easy-to-use API enables developers to programmatically define containers that should be run as part of a test and clean up those resources when the test is done.</p>
     <div class="metrics">
       <div class="metric"><b>★ 5.076</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 685</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=go">#go</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=testcontainers">#testcontainers</a><a class="tag" href="../../../index.html?q=testcontainers-go">#testcontainers-go</a><a class="tag" href="../../../index.html?q=testing">#testing</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -140,6 +134,20 @@
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Testcontainers for Go is a Go package that makes it simple to create and clean up container-based dependencies for automated integration/smoke tests. The clean, easy-to-use API enables developers to programmatically define containers that should be run as part of a test and clean up those resources when the test is done.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=go">#go</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=testcontainers">#testcontainers</a><a class="tag" href="../../../index.html?q=testcontainers-go">#testcontainers-go</a><a class="tag" href="../../../index.html?q=testing">#testing</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 5.076 agora</span></div>
@@ -147,13 +155,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="testcontainers/testcontainers-go" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://golang.testcontainers.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "testcontainers/testcontainers-go", "name": "testcontainers-go", "owner": "testcontainers", "description": "Testcontainers for Go is a Go package that makes it simple to create and clean up container-based dependencies for automated integration/smoke tests. The clean, easy-to-use API enables developers to programmatically define containers that should be run as part of a test and clean up those resources when the test is done.", "html_url": "https://github.com/testcontainers/testcontainers-go", "homepage": "https://golang.testcontainers.org", "stars": 5076, "forks": 685, "language": "Go", "topics": ["automation", "docker", "go", "golang", "hacktoberfest", "testcontainers", "testcontainers-go", "testing"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/13393021?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:36Z", "last_synced": "2026-12-28T07:55:50Z", "last_pushed": "2026-12-28T03:03:00Z", "created_at": "2018-07-18T15:04:31Z", "updated_at": "2026-12-26T08:33:42Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:55:43Z", "release_tag": "v0.45.0", "release_name": "v0.45.0", "release_body": "# What's Changed\r\n\r\n\r\n## ⚠️ Breaking Changes\r\n\r\n- chore(modules)!: extract CockroachDB and Dex client adapters (#4087) @mdelapenya\r\n\r\n> Client SDK dependencies have moved into separate examples modules. For CockroachDB, `ConnectionConfig` is now available through `cockroachdbexamples.NewContainer(c)` in `modules/cockroachdb/examples`. The parent’s `ConnectionString` and `MustConnectionString` now return PostgreSQL URLs instead of registered pgx handles, and importing the parent no longer registers the pgx SQL driver. Use the examples adapter to retain the previous SDK behavior, or configure the driver yourself.\r\n>\r\n> For Dex, `AddClient`, `RemoveClient`, `AddUser`, and `RemoveUser` have moved from `*dex.Container` to `dexexamples.NewAdminClient(c)` in `modules/dex/examples`. Static configuration through `WithClient` and `WithUser` is unchanged.\r\n\r\n- chore(modules)!: isolate client examples across ten modules (#4081) @mdelapenya\r\n\r\n> For Cosmos DB, `ContainerPolicy` and `NewContainerPolicy` have moved from `modules/azure/cosmosdb` to `modules/azure/examples/cosmosdb`. Update the adapter import; its constructor still accepts the parent container. `Run`, `Container`, and `ConnectionString` remain unchanged in the parent module.\r\n\r\n## 🔒 Security\r\n\r\n* security(deps): upgrade otel log sdk to v0.21.0 (#4047) @mdelapenya\r\n\r\n## 🚀 Features\r\n\r\n* feat(sbx): configure sandbox startup with Go options (#4057) @mdelapenya\r\n* feat: add Docker Sandboxes runtime provider (#3987) @mdelapenya\r\n* feat(garage): add single-node S3-compatible storage module (#3950) @kanjih\r\n* feat: register runtime providers and introduce the Podman module (#3946) @mdelapenya\r\n* feat: add the ability to configure the provider type in the properties file or as an env var (#3494) @mkeeler\r\n* feat(kafka): add TLS support (#3917) @RuslanKarabalin\r\n\r\n## 🐛 Bug Fixes\r\n\r\n* fix(wait): fail fast when logs are unavailable on a stopped container (#3898) @skartikey\r\n* fix(wait): retry HostPortStrategy external check on connect timeout (#4055) @pujitha24\r\n* fix: handle OCI registry manifests and isolate k3s platform test (#4059) @mdelapenya\r\n* fix: setup ExposeHostPorts forward on container start hook (#3200) @mdelapenya\r\n* fix(wait): support non-pointer strategies in ForAny/ForAll nil checks (#4052) @mdelapenya\r\n* fix(rabbitmq): pass the node config from memory instead of a shared temp file (#3881) @manduinca\r\n* fix: dial the sshd container on the Docker daemon host (#3877) @timofurrer\r\n* fix: validate the configured session ID (#3849) @mdelapenya\r\n\r\n## 📖 Documentation\r\n\r\n* docs: show cumulative clones and unique cloners (#4082) @mdelapenya\r\n* chore(metrics): update github clones for 2026-10 (#4079) @[github-actions[bot]](https://github.com/apps/github-actions)\r\n* chore: update usage metrics (2026-11) (#4077) @[github-actions[bot]](https://github.com/apps/github-actions)\r\n* docs: fix dead links in module docs and comments (#4071) @sarankumar1325\r\n* chore(docs): move Python tooling out of the Go module (#3942) @mikey923\r\n* docs: update Podman guide for the provider module (#4038) @mdelapenya\r\n\r\n## 🧹 Housekeeping\r\n\r\n* chore(modules): finish test client isolation and document examples modules (#4089) @mdelapenya\r\n* chore(modules): isolate eight remaining compatible client SDKs (#4086) @mdelapenya\r\n* chore(modules)!: extract CockroachDB and Dex client adapters (#4087) @mdelapenya\r\n* chore(modules): isolate client examples across eleven more modules (#4084) @mdelapenya\r\n* fix(ci): initialize sbx network policy before tests (#4085) @mdelapenya\r\n* chore(modules): isolate client examples across eleven modules (#4083) @mdelapenya\r\n* chore: update modules usage metrics (2026-11) (#4078) @[github-actions[bot]](https://github.com/apps/github-actions)\r\n* chore(modules): remove client-only dependencies from nine modules (#4073) @mdelapenya\r\n* chore(modules): isolate client examples for five modules (#4070) @mdelapenya\r\n* chore(redis): isolate client examples in a separate module (#4063) @mdelap", "release_date": "2026-11-05T17:33:26Z", "release_url": "https://github.com/testcontainers/testcontainers-go/releases/tag/v0.45.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 5076, "forks": 684, "issues": 257, "at": "2026-12-27T22:52:19Z"}, {"stars": 5076, "forks": 685, "issues": 258, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

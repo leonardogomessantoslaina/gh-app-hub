@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>tutti · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/286539603?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>tutti</h1>
-        <div class="muted">tutti-os · tutti-os/tutti</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/286539603?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>tutti</h1>
+          <div class="muted">tutti-os · tutti-os/tutti</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.2.33</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="tutti-os/tutti" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://tutti.sh/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/tutti-os/tutti" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="tutti-os/tutti" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://tutti.sh/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/tutti-os/tutti" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Where people and agents build in tune.</p>
     <div class="metrics">
       <div class="metric"><b>★ 4.010</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 379</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>24/11/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>24/11/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent-collaboration">#agent-collaboration</a><a class="tag" href="../../../index.html?q=agent-orchestration">#agent-orchestration</a><a class="tag" href="../../../index.html?q=agent-workspace">#agent-workspace</a><a class="tag" href="../../../index.html?q=agentic-ai">#agentic-ai</a><a class="tag" href="../../../index.html?q=agentic-workflow">#agentic-workflow</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-tools">#ai-tools</a><a class="tag" href="../../../index.html?q=ai-workspace">#ai-workspace</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=coding-agent">#coding-agent</a><a class="tag" href="../../../index.html?q=desktop-app">#desktop-app</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=hermes-agent">#hermes-agent</a><a class="tag" href="../../../index.html?q=local-first">#local-first</a><a class="tag" href="../../../index.html?q=macos-app">#macos-app</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=multi-agent">#multi-agent</a><a class="tag" href="../../../index.html?q=shared-context">#shared-context</a><a class="tag" href="../../../index.html?q=vibe-coding">#vibe-coding</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -118,6 +112,20 @@ v0.2.33 Stable Release
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/tutti-os/tutti/releases/download/v0.2.33/Tutti-0.2.33-mac-arm64.dmg" download rel="noopener">⬇ Tutti-0.2.33-mac-arm64.dmg</a><span class="muted">247,0 MB</span></li><li class="asset-item"><a href="https://github.com/tutti-os/tutti/releases/download/v0.2.33/Tutti-0.2.33-mac-universal.dmg" download rel="noopener">⬇ Tutti-0.2.33-mac-universal.dmg</a><span class="muted">340,9 MB</span></li><li class="asset-item"><a href="https://github.com/tutti-os/tutti/releases/download/v0.2.33/Tutti-0.2.33-mac-x64.dmg" download rel="noopener">⬇ Tutti-0.2.33-mac-x64.dmg</a><span class="muted">250,4 MB</span></li><li class="asset-item"><a href="https://github.com/tutti-os/tutti/releases/download/v0.2.33/Tutti-0.2.33-win-x64.exe" download rel="noopener">⬇ Tutti-0.2.33-win-x64.exe</a><span class="muted">201,5 MB</span></li><li class="asset-item"><a href="https://github.com/tutti-os/tutti/releases/download/v0.2.33/alpha.yml" download rel="noopener">⬇ alpha.yml</a><span class="muted">346 B</span></li><li class="asset-item"><a href="https://github.com/tutti-os/tutti/releases/download/v0.2.33/beta.yml" download rel="noopener">⬇ beta.yml</a><span class="muted">346 B</span></li><li class="asset-item"><a href="https://github.com/tutti-os/tutti/releases/download/v0.2.33/builder-debug.yml" download rel="noopener">⬇ builder-debug.yml</a><span class="muted">7 KB</span></li><li class="asset-item"><a href="https://github.com/tutti-os/tutti/releases/download/v0.2.33/latest-mac.yml" download rel="noopener">⬇ latest-mac.yml</a><span class="muted">682 B</span></li><li class="asset-item"><a href="https://github.com/tutti-os/tutti/releases/download/v0.2.33/latest.yml" download rel="noopener">⬇ latest.yml</a><span class="muted">346 B</span></li><li class="asset-item"><a href="https://github.com/tutti-os/tutti/releases/download/v0.2.33/release-summary.json" download rel="noopener">⬇ release-summary.json</a><span class="muted">1 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Where people and agents build in tune.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent-collaboration">#agent-collaboration</a><a class="tag" href="../../../index.html?q=agent-orchestration">#agent-orchestration</a><a class="tag" href="../../../index.html?q=agent-workspace">#agent-workspace</a><a class="tag" href="../../../index.html?q=agentic-ai">#agentic-ai</a><a class="tag" href="../../../index.html?q=agentic-workflow">#agentic-workflow</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-tools">#ai-tools</a><a class="tag" href="../../../index.html?q=ai-workspace">#ai-workspace</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=coding-agent">#coding-agent</a><a class="tag" href="../../../index.html?q=desktop-app">#desktop-app</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=hermes-agent">#hermes-agent</a><a class="tag" href="../../../index.html?q=local-first">#local-first</a><a class="tag" href="../../../index.html?q=macos-app">#macos-app</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=multi-agent">#multi-agent</a><a class="tag" href="../../../index.html?q=shared-context">#shared-context</a><a class="tag" href="../../../index.html?q=vibe-coding">#vibe-coding</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 4.010 agora</span></div>
@@ -125,13 +133,22 @@ v0.2.33 Stable Release
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="tutti-os/tutti" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://tutti.sh/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "tutti-os/tutti", "name": "tutti", "owner": "tutti-os", "description": "Where people and agents build in tune.", "html_url": "https://github.com/tutti-os/tutti", "homepage": "https://tutti.sh/", "stars": 4010, "forks": 379, "language": "TypeScript", "topics": ["agent-collaboration", "agent-orchestration", "agent-workspace", "agentic-ai", "agentic-workflow", "ai-agents", "ai-tools", "ai-workspace", "claude-code", "codex", "coding-agent", "desktop-app", "developer-tools", "hermes-agent", "local-first", "macos-app", "mcp", "multi-agent", "shared-context", "vibe-coding"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/286539603?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:28Z", "last_synced": "2026-12-28T02:49:10Z", "last_pushed": "2026-11-24T09:44:00Z", "created_at": "2026-06-12T12:29:05Z", "updated_at": "2026-12-28T00:47:57Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:56:29Z", "release_tag": "v0.2.33", "release_name": "v0.2.33", "release_body": "<\!-- tutti-desktop-release-review:start -->\n## Release Notes\n\n### 中文\n\nv0.2.33 稳定版发布\n\n#### 问题修复\n- 修复了 Agent 与 Codex CLI 版本不兼容的问题，确保使用当前支持的 Codex CLI 版本\n\n#### 发布与更新\n- 改进了 macOS 打包流程，将构建环境固定到稳定 runner，提升打包可靠性\n\n### English\n\nv0.2.33 Stable Release\n\n#### Bug Fixes\n- Fixed Agent compatibility with Codex CLI by requiring the current supported Codex CLI version\n\n#### Release and Updates\n- Improved macOS packaging by pinning the build environment to a stable runner for more reliable builds\n\n<\!-- tutti-desktop-release-review:end -->\n## What's Changed\n* fix(agent): backport current Codex CLI requirement to release/0818 by @jomeswang in https://github.com/tutti-os/tutti/pull/2644\n* fix(release): pin macOS packaging to stable runner by @jomeswang in https://github.com/tutti-os/tutti/pull/2645\n\n\n**Full Changelog**: https://github.com/tutti-os/tutti/compare/v0.2.32...candidate-v0.2.33\n\n<\!-- tutti-desktop-download-links:start -->\n### Direct Downloads\n- [macOS Apple Silicon (arm64)](https://d1x7gb6wqsqmnm.cloudfront.net/tutti-desktop-release-assets/v0.2.33/Tutti-0.2.33-mac-arm64.dmg)\n- [macOS Intel (x64)](https://d1x7gb6wqsqmnm.cloudfront.net/tutti-desktop-release-assets/v0.2.33/Tutti-0.2.33-mac-x64.dmg)\n- [macOS Universal](https://d1x7gb6wqsqmnm.cloudfront.net/tutti-desktop-release-assets/v0.2.33/Tutti-0.2.33-mac-universal.dmg)\n- [Windows (x64, unsigned)](https://d1x7gb6wqsqmnm.cloudfront.net/tutti-desktop-release-assets/v0.2.33/Tutti-0.2.33-win-x64.exe)\n<\!-- tutti-desktop-download-links:end -->", "release_date": "2026-09-05T07:16:43Z", "release_url": "https://github.com/tutti-os/tutti/releases/tag/v0.2.33", "release_prerelease": 0, "release_assets": [{"name": "Tutti-0.2.33-mac-arm64.dmg", "size": 258977572, "url": "https://github.com/tutti-os/tutti/releases/download/v0.2.33/Tutti-0.2.33-mac-arm64.dmg"}, {"name": "Tutti-0.2.33-mac-universal.dmg", "size": 357436897, "url": "https://github.com/tutti-os/tutti/releases/download/v0.2.33/Tutti-0.2.33-mac-universal.dmg"}, {"name": "Tutti-0.2.33-mac-x64.dmg", "size": 262538207, "url": "https://github.com/tutti-os/tutti/releases/download/v0.2.33/Tutti-0.2.33-mac-x64.dmg"}, {"name": "Tutti-0.2.33-win-x64.exe", "size": 211299286, "url": "https://github.com/tutti-os/tutti/releases/download/v0.2.33/Tutti-0.2.33-win-x64.exe"}, {"name": "alpha.yml", "size": 346, "url": "https://github.com/tutti-os/tutti/releases/download/v0.2.33/alpha.yml"}, {"name": "beta.yml", "size": 346, "url": "https://github.com/tutti-os/tutti/releases/download/v0.2.33/beta.yml"}, {"name": "builder-debug.yml", "size": 7599, "url": "https://github.com/tutti-os/tutti/releases/download/v0.2.33/builder-debug.yml"}, {"name": "latest-mac.yml", "size": 682, "url": "https://github.com/tutti-os/tutti/releases/download/v0.2.33/latest-mac.yml"}, {"name": "latest.yml", "size": 346, "url": "https://github.com/tutti-os/tutti/releases/download/v0.2.33/latest.yml"}, {"name": "release-summary.json", "size": 1414, "url": "https://github.com/tutti-os/tutti/releases/download/v0.2.33/release-summary.json"}], "android_stores": [], "snapshots": [{"stars": 4009, "forks": 379, "issues": 197, "at": "2026-12-27T22:52:19Z"}, {"stars": 4010, "forks": 379, "issues": 196, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

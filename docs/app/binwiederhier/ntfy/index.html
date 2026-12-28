@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>ntfy · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/664597?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>ntfy</h1>
-        <div class="muted">binwiederhier · binwiederhier/ntfy</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/664597?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>ntfy</h1>
+          <div class="muted">binwiederhier · binwiederhier/ntfy</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2.39.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="binwiederhier/ntfy" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://ntfy.sh" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/binwiederhier/ntfy" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="binwiederhier/ntfy" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://ntfy.sh" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/binwiederhier/ntfy" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Send push notifications to your phone or desktop using PUT/POST</p>
     <div class="metrics">
       <div class="metric"><b>★ 36.375</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.840</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=curl">#curl</a><a class="tag" href="../../../index.html?q=notifications">#notifications</a><a class="tag" href="../../../index.html?q=ntfy">#ntfy</a><a class="tag" href="../../../index.html?q=ntfysh">#ntfysh</a><a class="tag" href="../../../index.html?q=pubsub">#pubsub</a><a class="tag" href="../../../index.html?q=push-notifications">#push-notifications</a><a class="tag" href="../../../index.html?q=rest-api">#rest-api</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -101,6 +95,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_amd64.deb" download rel="noopener">⬇ ntfy_2.39.0_linux_amd64.deb</a><span class="muted">31,8 MB</span></li><li class="asset-item"><a href="https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_arm64.deb" download rel="noopener">⬇ ntfy_2.39.0_linux_arm64.deb</a><span class="muted">30,4 MB</span></li><li class="asset-item"><a href="https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_armv6.deb" download rel="noopener">⬇ ntfy_2.39.0_linux_armv6.deb</a><span class="muted">30,8 MB</span></li><li class="asset-item"><a href="https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_armv7.deb" download rel="noopener">⬇ ntfy_2.39.0_linux_armv7.deb</a><span class="muted">30,8 MB</span></li><li class="asset-item"><a href="https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/checksums.txt" download rel="noopener">⬇ checksums.txt</a><span class="muted">1 KB</span></li><li class="asset-item"><a href="https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_darwin_all.tar.gz" download rel="noopener">⬇ ntfy_2.39.0_darwin_all.tar.gz</a><span class="muted">15,8 MB</span></li><li class="asset-item"><a href="https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_amd64.rpm" download rel="noopener">⬇ ntfy_2.39.0_linux_amd64.rpm</a><span class="muted">32,8 MB</span></li><li class="asset-item"><a href="https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_amd64.tar.gz" download rel="noopener">⬇ ntfy_2.39.0_linux_amd64.tar.gz</a><span class="muted">31,8 MB</span></li><li class="asset-item"><a href="https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_arm64.rpm" download rel="noopener">⬇ ntfy_2.39.0_linux_arm64.rpm</a><span class="muted">31,3 MB</span></li><li class="asset-item"><a href="https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_arm64.tar.gz" download rel="noopener">⬇ ntfy_2.39.0_linux_arm64.tar.gz</a><span class="muted">30,4 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Send push notifications to your phone or desktop using PUT/POST</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=curl">#curl</a><a class="tag" href="../../../index.html?q=notifications">#notifications</a><a class="tag" href="../../../index.html?q=ntfy">#ntfy</a><a class="tag" href="../../../index.html?q=ntfysh">#ntfysh</a><a class="tag" href="../../../index.html?q=pubsub">#pubsub</a><a class="tag" href="../../../index.html?q=push-notifications">#push-notifications</a><a class="tag" href="../../../index.html?q=rest-api">#rest-api</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 36.375 agora</span></div>
@@ -108,13 +116,22 @@
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="binwiederhier/ntfy" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://ntfy.sh" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "binwiederhier/ntfy", "name": "ntfy", "owner": "binwiederhier", "description": "Send push notifications to your phone or desktop using PUT/POST", "html_url": "https://github.com/binwiederhier/ntfy", "homepage": "https://ntfy.sh", "stars": 36375, "forks": 1840, "language": "Go", "topics": ["curl", "notifications", "ntfy", "ntfysh", "pubsub", "push-notifications", "rest-api"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/664597?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:49Z", "last_synced": "2026-12-27T22:51:49Z", "last_pushed": "2026-12-27T22:44:45Z", "created_at": "2021-10-23T19:25:32Z", "updated_at": "2026-12-27T22:45:54Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:48:34Z", "release_tag": "v2.39.0", "release_name": "v2.39.0", "release_body": "This release makes clustering generally available and adds options for terms of service, privacy policy and legal notice links. It is also a security release: it fixes a template that could crash the server and requires the current password to change the account e-mail address. Upgrading is recommended.\r\n\r\n**Security:**\r\n\r\n* Require the current password to add, remove, or set the primary account e-mail address, so an access token alone can no longer swap the recovery address and take over an account via password reset ([GHSA-p5hf-29w6-882v](https://github.com/binwiederhier/ntfy/security/advisories/GHSA-p5hf-29w6-882v), thanks to @Yanchon918s for reporting)\r\n* Fix a server crash caused by comparing a self-referencing value with `eq` or `ne` in a message template ([GHSA-c2h8-3v6x-r22r](https://github.com/binwiederhier/ntfy/security/advisories/GHSA-c2h8-3v6x-r22r), thanks to Dickson Wu of SEAL & CertiK for reporting)\r\n* Build with Go 1.27.5, which fixes several vulnerabilities in `net/http`, `encoding/json` and `mime/multipart`\r\n\r\n**Features:**\r\n\r\n* [Clustering](https://docs.ntfy.sh/config/#clustering) is no longer experimental: the cluster options lost their `experimental-` prefix, e.g. `cluster-listen` instead of `experimental-cluster-listen` (and `NTFY_CLUSTER_LISTEN`); the old names are [deprecated](https://docs.ntfy.sh/deprecations/) but still work ([#2170](https://github.com/binwiederhier/ntfy/pull/2170))\r\n* Web app: show the message's icon (`X-Icon`) in browser notifications instead of the ntfy logo ([#1436](https://github.com/binwiederhier/ntfy/issues/1436), [#2311](https://github.com/binwiederhier/ntfy/pull/2311), thanks to @lingo for reporting, and @jsrkamal2002 for the contribution)\r\n* Add `terms-url` option: when set, signing up requires accepting the terms of service at that URL, and the time of acceptance is stored with the new account. Unset by default, so nothing changes for existing servers. See [terms of service](https://docs.ntfy.sh/config/#terms-of-service) ([#2338](https://github.com/binwiederhier/ntfy/pull/2338), thanks to @costowell for the contribution)\r\n* If `terms-url` is set and payments are enabled, Stripe Checkout also requires accepting the terms of service. The terms URL must be set in the Stripe dashboard, too ([#2339](https://github.com/binwiederhier/ntfy/pull/2339), thanks to @costowell for the contribution)\r\n* Add `privacy-url` and `legal-notice-url` options, and show links to the terms of service, privacy policy and legal notice in the web app ([#1606](https://github.com/binwiederhier/ntfy/issues/1606), [#1735](https://github.com/binwiederhier/ntfy/issues/1735), [#2069](https://github.com/binwiederhier/ntfy/pull/2069), thanks to @michaelschefczyk and @reapply4648 for reporting, and @Deathspeaks for the first implementation)\r\n* Per-device Firebase delivery: apps can register their device (`POST /v1/devices`), and the server can then send messages to the device's Firebase installation ID instead of an FCM topic, including the full content of protected topics. The new `experimental-firebase-default-delivery` option (`topic` or `device`) decides which one newly registered apps are asked to use. It defaults to `topic`, so nothing changes by default. Only relevant if `firebase-key-file` is set. See [Firebase (FCM)](https://docs.ntfy.sh/config/#firebase-fcm) ([#2251](https://github.com/binwiederhier/ntfy/issues/2251), [#2297](https://github.com/binwiederhier/ntfy/pull/2297), [#2322](https://github.com/binwiederhier/ntfy/pull/2322), [#2325](https://github.com/binwiederhier/ntfy/pull/2325), [#2315](https://github.com/binwiederhier/ntfy/pull/2315))\r\n* Add admin API endpoint `POST /v1/users/email/primary` to set a user's primary email address ([#2364](https://github.com/binwiederhier/ntfy/pull/2364))\r\n\r\n**Bug fixes + maintenance:**\r\n\r\n* Web app: fix topics not loading and new messages not showing up in Firefox 163 and newer, by ignoring the `Priority: i` HTTP header (RFC 9218) it now sends ([#2282](https:", "release_date": "2026-12-22T22:01:27Z", "release_url": "https://github.com/binwiederhier/ntfy/releases/tag/v2.39.0", "release_prerelease": 0, "release_assets": [{"name": "ntfy_2.39.0_linux_amd64.deb", "size": 33372846, "url": "https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_amd64.deb"}, {"name": "ntfy_2.39.0_linux_arm64.deb", "size": 31886602, "url": "https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_arm64.deb"}, {"name": "ntfy_2.39.0_linux_armv6.deb", "size": 32323926, "url": "https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_armv6.deb"}, {"name": "ntfy_2.39.0_linux_armv7.deb", "size": 32304952, "url": "https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_armv7.deb"}, {"name": "checksums.txt", "size": 1332, "url": "https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/checksums.txt"}, {"name": "ntfy_2.39.0_darwin_all.tar.gz", "size": 16611577, "url": "https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_darwin_all.tar.gz"}, {"name": "ntfy_2.39.0_linux_amd64.rpm", "size": 34392441, "url": "https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_amd64.rpm"}, {"name": "ntfy_2.39.0_linux_amd64.tar.gz", "size": 33371512, "url": "https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_amd64.tar.gz"}, {"name": "ntfy_2.39.0_linux_arm64.rpm", "size": 32799019, "url": "https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_arm64.rpm"}, {"name": "ntfy_2.39.0_linux_arm64.tar.gz", "size": 31894389, "url": "https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_linux_arm64.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 36375, "forks": 1840, "issues": 411, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

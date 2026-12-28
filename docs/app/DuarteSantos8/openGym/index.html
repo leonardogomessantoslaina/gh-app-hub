@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>openGym · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/171949022?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>openGym</h1>
-        <div class="muted">DuarteSantos8 · DuarteSantos8/openGym</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/171949022?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>openGym</h1>
+          <div class="muted">DuarteSantos8 · DuarteSantos8/openGym</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.4.7 · 732,3 MB)">⬇ APK</span><span class="release-tag">v1.4.7</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/DuarteSantos8/openGym/releases/download/v1.4.7/openGym-HD-1.4.7.apk" download rel="noopener" title="Baixar o APK de openGym (v1.4.7 · 732,3 MB)">⬇ Baixar APK (v1.4.7 · 732,3 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="DuarteSantos8/openGym" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://opengym.ch" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/DuarteSantos8/openGym" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/DuarteSantos8/openGym/releases/download/v1.4.7/openGym-HD-1.4.7.apk" download rel="noopener" title="Baixar o APK de openGym (v1.4.7 · 732,3 MB)">⬇ Baixar APK (v1.4.7 · 732,3 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="DuarteSantos8/openGym" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://opengym.ch" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/DuarteSantos8/openGym" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Open-source gym &amp; body-weight tracker, now in the App Store (iPhone + Apple Watch) and as an Android APK. Plan routines, log workouts, see which muscles are trained, import from Strong/Hevy/FitNotes. Self-host it or use it on the phone alone.</p>
     <div class="metrics">
       <div class="metric"><b>★ 27.953</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 3.849</b><span>forks</span></div>
-      <div class="metric"><b>JavaScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>JavaScript</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=apple-watch">#apple-watch</a><a class="tag" href="../../../index.html?q=bodyweight">#bodyweight</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=fitness">#fitness</a><a class="tag" href="../../../index.html?q=fitness-tracker">#fitness-tracker</a><a class="tag" href="../../../index.html?q=gym">#gym</a><a class="tag" href="../../../index.html?q=health">#health</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=nodejs">#nodejs</a><a class="tag" href="../../../index.html?q=passkeys">#passkeys</a><a class="tag" href="../../../index.html?q=progressive-web-applications">#progressive-web-applications</a><a class="tag" href="../../../index.html?q=pwa">#pwa</a><a class="tag" href="../../../index.html?q=react">#react</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=self-hosting">#self-hosting</a><a class="tag" href="../../../index.html?q=vite">#vite</a><a class="tag" href="../../../index.html?q=webauthn">#webauthn</a><a class="tag" href="../../../index.html?q=weightlifting">#weightlifting</a><a class="tag" href="../../../index.html?q=workout-tracker">#workout-tracker</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -126,6 +120,20 @@ Attached to this release:
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Open-source gym &amp; body-weight tracker, now in the App Store (iPhone + Apple Watch) and as an Android APK. Plan routines, log workouts, see which muscles are trained, import from Strong/Hevy/FitNotes. Self-host it or use it on the phone alone.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=apple-watch">#apple-watch</a><a class="tag" href="../../../index.html?q=bodyweight">#bodyweight</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=fitness">#fitness</a><a class="tag" href="../../../index.html?q=fitness-tracker">#fitness-tracker</a><a class="tag" href="../../../index.html?q=gym">#gym</a><a class="tag" href="../../../index.html?q=health">#health</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=nodejs">#nodejs</a><a class="tag" href="../../../index.html?q=passkeys">#passkeys</a><a class="tag" href="../../../index.html?q=progressive-web-applications">#progressive-web-applications</a><a class="tag" href="../../../index.html?q=pwa">#pwa</a><a class="tag" href="../../../index.html?q=react">#react</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=self-hosting">#self-hosting</a><a class="tag" href="../../../index.html?q=vite">#vite</a><a class="tag" href="../../../index.html?q=webauthn">#webauthn</a><a class="tag" href="../../../index.html?q=weightlifting">#weightlifting</a><a class="tag" href="../../../index.html?q=workout-tracker">#workout-tracker</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">59 leituras · 27.953 agora</span></div>
@@ -133,13 +141,22 @@ Attached to this release:
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="DuarteSantos8/openGym" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/DuarteSantos8/openGym/releases/download/v1.4.7/openGym-HD-1.4.7.apk" download rel="noopener" title="Baixar o APK de openGym (v1.4.7 · 732,3 MB)">⬇ Baixar APK (v1.4.7 · 732,3 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "DuarteSantos8/openGym", "name": "openGym", "owner": "DuarteSantos8", "description": "Open-source gym & body-weight tracker, now in the App Store (iPhone + Apple Watch) and as an Android APK. Plan routines, log workouts, see which muscles are trained, import from Strong/Hevy/FitNotes. Self-host it or use it on the phone alone.", "html_url": "https://github.com/DuarteSantos8/openGym", "homepage": "https://opengym.ch", "stars": 27953, "forks": 3849, "language": "JavaScript", "topics": ["apple-watch", "bodyweight", "docker", "fitness", "fitness-tracker", "gym", "health", "ios", "mcp", "nodejs", "passkeys", "progressive-web-applications", "pwa", "react", "self-hosted", "self-hosting", "vite", "webauthn", "weightlifting", "workout-tracker"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/171949022?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:49Z", "last_synced": "2026-12-28T07:55:10Z", "last_pushed": "2026-12-28T07:36:13Z", "created_at": "2026-07-18T20:41:24Z", "updated_at": "2026-12-28T07:41:04Z", "apk_url": "https://github.com/DuarteSantos8/openGym/releases/download/v1.4.7/openGym-HD-1.4.7.apk", "apk_name": "openGym-HD-1.4.7.apk", "apk_size": 767841716, "apk_version": "v1.4.7", "apk_checked_at": "2026-12-27T18:50:18Z", "release_tag": "v1.4.7", "release_name": "v1.4.7", "release_body": "# openGym 1.4.7\n\nThe programmes one. openGym now runs training max plans like 5/3/1 for you, lets your routine catch up with what you actually did, and puts a whole workout on one share picture. Plus three new languages and a long list of fixes for the watches, sync and self-hosting.\n\n## Highlights\n\n- **Training max plans.** 5/3/1 and accumulation / intensification per exercise: a top set, % back-off sets and sets to failure, worked out from your last session so nothing drifts. Your 1RM estimate now shows its range too (ported from @giulioleuci's engine work, thanks!).\n- **Update the routine after a workout.** Went off script? The finish summary lists what changed, you tick what to keep (#1705, thanks @cdkooistra, @schklom and @Alex-Keyes).\n- **Several routines on one date.** Legs in the morning, a run at night, both on the plan.\n- **\"All sets\" share picture.** One long image with every set you did.\n- **Log a forgotten workout** on any past day, **routine notes**, **key lifts** pinned in Stats and Stats sections in your own order, and a breather between superset exercises.\n- **Hold each rep** for rehab and control work (\"3 × 10 · hold 5 s\") with a guide that counts it, and rest-pause sets that read right in records and history.\n- **MCP filled in:** favourites, weigh-ins, custom exercises, notes, heart rate and much more for your assistant.\n- **New languages:** Hebrew (right to left), Finnish and Catalan, plus Japanese exercise descriptions. 29 languages now.\n- **Watches:** a big round of Apple Watch, Wear OS, Garmin and Zepp OS fixes.\n\n## Before you update (self-hosting)\n\n- Nothing to change. New optional `REAL_IP_FROM` lets nginx trust X-Forwarded-For from a proxy on the same host (Caddy, Traefik, Tailscale Funnel).\n- `docker stop` now stops the api cleanly at once (exit 0) instead of being killed after 10 seconds.\n- `GET /mcp/health` is reachable through nginx, and `BASE_PATH` reaches the calendar feed, Strava callback and invite links.\n\n## Android: installed the watch APK on your phone by mistake?\n\nUntil 1.4.6 the Wear OS APK could replace the phone app. Install this 1.4.7 phone APK over it and you get the phone app back with your data. From now on a phone simply refuses the watch APK (#1687).\n\n## Thank you\n\n1.4.7 is built on your ideas, reports, translations and pull requests. Everyone is named in the changelog next to what they did:\n\n@00ReI0, @Abdaishere, @Alex-Keyes, @bash-hike, @Be-Woodw, @Borgna02, @casungo, @cdkooistra, @cestivan, @crazyserver, @Creatgame, @cubetes, @cyphx13, @dagov42, @Dhruvone8, @diegobnx, @duketopceo, @ege-arhan, @elmakus, @elmerpc, @enriqueqs, @esantos01-lang, @faizan200991, @fraatti, @giulioleuci, @i-yevtushenko, @iamteedoh, @javiclaude25-ai, @jayhemnani9910, @jiekun, @jokinzengotita, @kewinn132, @KristapsBerzins, @KrisWragg, @KuanKan410, @kurktchiev, @lodepav, @loewe312, @mark-major, @nathanredblur, @octo-patch, @oudommeng, @pvnpll, @qrkks, @rafatio, @RClaudiuM, @schklom, @seals187, @sharishtht, @shillbom, @skrillmurray, @sreich, @Th0masL, @TheBlackSide243, @THEclaudi1, @thimothe-das, @toaksoy, @tonihoohoo, @triplebrocode, @umi008, @viswavishu, @VRamses, @yosef-chai, @zy19940510 and on Discord captainkeyes, .cognative, hatsflyingcel, reeverm, starraider and tatito786891.\n\nAnd thanks to [ElfHosted](https://store.elfhosted.com/product/opengym/?utm_source=opengym&utm_medium=github&utm_campaign=opengym-sponsor) for sponsoring openGym. They host it for you if you'd rather not run a server.\n\n## Downloads\n\nAttached to this release:\n\n| File | What it is |\n|---|---|\n| `openGym-1.4.7.apk` | Standard: 180 px exercise animations, right for most phones |\n| `openGym-Plus-1.4.7.apk` | Plus: 240 px, crisper, still pocket-sized |\n| `openGym-HD-1.4.7.apk` | HD: 360 px, bring storage |\n| `openGym-Offline-1.4.7.apk` | openGym Offline: no internet permission at all, its own package, sits next to the normal app |\n| `openGym-WearOS-watch-only-1.4.7.apk` | the Wear OS watch app, for the watch only (not the phone) |\n| `", "release_date": "2026-12-13T21:27:01Z", "release_url": "https://github.com/DuarteSantos8/openGym/releases/tag/v1.4.7", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 27597, "forks": 3792, "issues": 572, "at": "2026-12-24T19:46:37Z"}, {"stars": 27597, "forks": 3792, "issues": 572, "at": "2026-12-24T19:47:03Z"}, {"stars": 27597, "forks": 3792, "issues": 572, "at": "2026-12-24T19:47:28Z"}, {"stars": 27615, "forks": 3795, "issues": 571, "at": "2026-12-25T00:05:29Z"}, {"stars": 27615, "forks": 3795, "issues": 571, "at": "2026-12-25T00:05:53Z"}, {"stars": 27615, "forks": 3795, "issues": 571, "at": "2026-12-25T00:06:18Z"}, {"stars": 27640, "forks": 3796, "issues": 566, "at": "2026-12-25T05:50:47Z"}, {"stars": 27640, "forks": 3796, "issues": 566, "at": "2026-12-25T05:51:11Z"}, {"stars": 27640, "forks": 3796, "issues": 566, "at": "2026-12-25T05:51:35Z"}, {"stars": 27660, "forks": 3799, "issues": 570, "at": "2026-12-25T13:33:23Z"}, {"stars": 27660, "forks": 3799, "issues": 570, "at": "2026-12-25T13:33:48Z"}, {"stars": 27660, "forks": 3799, "issues": 570, "at": "2026-12-25T13:34:13Z"}, {"stars": 27680, "forks": 3805, "issues": 572, "at": "2026-12-25T19:26:51Z"}, {"stars": 27680, "forks": 3805, "issues": 572, "at": "2026-12-25T19:27:15Z"}, {"stars": 27680, "forks": 3805, "issues": 572, "at": "2026-12-25T19:27:38Z"}, {"stars": 27680, "forks": 3805, "issues": 572, "at": "2026-12-25T19:36:22Z"}, {"stars": 27680, "forks": 3805, "issues": 572, "at": "2026-12-25T19:36:49Z"}, {"stars": 27680, "forks": 3805, "issues": 572, "at": "2026-12-25T19:37:15Z"}, {"stars": 27698, "forks": 3806, "issues": 572, "at": "2026-12-25T23:32:59Z"}, {"stars": 27698, "forks": 3806, "issues": 572, "at": "2026-12-25T23:33:25Z"}, {"stars": 27698, "forks": 3806, "issues": 572, "at": "2026-12-25T23:33:50Z"}, {"stars": 27710, "forks": 3808, "issues": 572, "at": "2026-12-26T03:20:08Z"}, {"stars": 27710, "forks": 3808, "issues": 572, "at": "2026-12-26T03:20:34Z"}, {"stars": 27710, "forks": 3808, "issues": 572, "at": "2026-12-26T03:20:59Z"}, {"stars": 27739, "forks": 3812, "issues": 574, "at": "2026-12-26T10:33:50Z"}, {"stars": 27739, "forks": 3812, "issues": 574, "at": "2026-12-26T10:34:18Z"}, {"stars": 27739, "forks": 3812, "issues": 574, "at": "2026-12-26T10:34:45Z"}, {"stars": 27769, "forks": 3815, "issues": 577, "at": "2026-12-26T16:38:02Z"}, {"stars": 27769, "forks": 3815, "issues": 577, "at": "2026-12-26T16:38:29Z"}, {"stars": 27769, "forks": 3815, "issues": 577, "at": "2026-12-26T16:38:56Z"}, {"stars": 27787, "forks": 3818, "issues": 579, "at": "2026-12-26T20:47:17Z"}, {"stars": 27787, "forks": 3818, "issues": 579, "at": "2026-12-26T20:47:45Z"}, {"stars": 27788, "forks": 3818, "issues": 579, "at": "2026-12-26T20:48:10Z"}, {"stars": 27810, "forks": 3826, "issues": 584, "at": "2026-12-27T00:36:18Z"}, {"stars": 27810, "forks": 3826, "issues": 584, "at": "2026-12-27T00:36:46Z"}, {"stars": 27810, "forks": 3826, "issues": 584, "at": "2026-12-27T00:37:12Z"}, {"stars": 27828, "forks": 3829, "issues": 591, "at": "2026-12-27T06:32:33Z"}, {"stars": 27828, "forks": 3829, "issues": 591, "at": "2026-12-27T06:32:59Z"}, {"stars": 27828, "forks": 3829, "issues": 591, "at": "2026-12-27T06:33:26Z"}, {"stars": 27851, "forks": 3831, "issues": 595, "at": "2026-12-27T13:22:27Z"}, {"stars": 27851, "forks": 3831, "issues": 595, "at": "2026-12-27T13:22:54Z"}, {"stars": 27851, "forks": 3831, "issues": 595, "at": "2026-12-27T13:23:20Z"}, {"stars": 27853, "forks": 3831, "issues": 595, "at": "2026-12-27T13:55:05Z"}, {"stars": 27853, "forks": 3831, "issues": 595, "at": "2026-12-27T13:55:31Z"}, {"stars": 27853, "forks": 3831, "issues": 595, "at": "2026-12-27T13:55:57Z"}, {"stars": 27880, "forks": 3840, "issues": 597, "at": "2026-12-27T18:49:56Z"}, {"stars": 27880, "forks": 3840, "issues": 597, "at": "2026-12-27T18:50:22Z"}, {"stars": 27880, "forks": 3840, "issues": 597, "at": "2026-12-27T18:50:50Z"}, {"stars": 27886, "forks": 3838, "issues": 598, "at": "2026-12-27T19:52:50Z"}, {"stars": 27886, "forks": 3838, "issues": 598, "at": "2026-12-27T19:53:58Z"}, {"stars": 27886, "forks": 3838, "issues": 598, "at": "2026-12-27T19:54:56Z"}, {"stars": 27894, "forks": 3841, "issues": 599, "at": "2026-12-27T21:49:23Z"}, {"stars": 27894, "forks": 3841, "issues": 599, "at": "2026-12-27T21:50:16Z"}, {"stars": 27894, "forks": 3841, "issues": 599, "at": "2026-12-27T21:51:07Z"}, {"stars": 27897, "forks": 3841, "issues": 599, "at": "2026-12-27T22:07:40Z"}, {"stars": 27897, "forks": 3841, "issues": 599, "at": "2026-12-27T22:08:30Z"}, {"stars": 27897, "forks": 3841, "issues": 599, "at": "2026-12-27T22:09:17Z"}, {"stars": 27900, "forks": 3841, "issues": 599, "at": "2026-12-27T22:50:41Z"}, {"stars": 27953, "forks": 3849, "issues": 606, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

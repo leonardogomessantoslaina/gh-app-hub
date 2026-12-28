@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>SoduWork · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/342439292?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>SoduWork</h1>
-        <div class="muted">mdiri-ai · mdiri-ai/SoduWork</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/342439292?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>SoduWork</h1>
+          <div class="muted">mdiri-ai · mdiri-ai/SoduWork</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.15.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="mdiri-ai/SoduWork" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://www.soduwork.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/mdiri-ai/SoduWork" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="mdiri-ai/SoduWork" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://www.soduwork.ai" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/mdiri-ai/SoduWork" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The AI-native engine for teams and their agents. Multi-harness, multi-agent, self-hosted.</p>
     <div class="metrics">
       <div class="metric"><b>★ 10.359</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.052</b><span>forks</span></div>
-      <div class="metric"><b>JavaScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>JavaScript</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent-harness">#agent-harness</a><a class="tag" href="../../../index.html?q=agent-orchestration">#agent-orchestration</a><a class="tag" href="../../../index.html?q=agent-workflows">#agent-workflows</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-workflows">#ai-workflows</a><a class="tag" href="../../../index.html?q=anti-slop">#anti-slop</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=deepseek">#deepseek</a><a class="tag" href="../../../index.html?q=electron">#electron</a><a class="tag" href="../../../index.html?q=fastapi">#fastapi</a><a class="tag" href="../../../index.html?q=harness">#harness</a><a class="tag" href="../../../index.html?q=human-in-the-loop">#human-in-the-loop</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=multi-agent">#multi-agent</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=plugin-system">#plugin-system</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=team-collaboration">#team-collaboration</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -100,6 +94,20 @@ See release-manifest.json for checksums and acceptance scope.</div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/SoduWork-1.15.0-linux.deb" download rel="noopener">⬇ SoduWork-1.15.0-linux.deb</a><span class="muted">248,0 MB</span></li><li class="asset-item"><a href="https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/SoduWork-1.15.0-mac-arm64.dmg" download rel="noopener">⬇ SoduWork-1.15.0-mac-arm64.dmg</a><span class="muted">308,6 MB</span></li><li class="asset-item"><a href="https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/SoduWork-1.15.0-mac-x64.dmg" download rel="noopener">⬇ SoduWork-1.15.0-mac-x64.dmg</a><span class="muted">313,5 MB</span></li><li class="asset-item"><a href="https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/SoduWork-1.15.0-Setup.exe" download rel="noopener">⬇ SoduWork-1.15.0-Setup.exe</a><span class="muted">429,5 MB</span></li><li class="asset-item"><a href="https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/hub-receipt.json" download rel="noopener">⬇ hub-receipt.json</a><span class="muted">1 KB</span></li><li class="asset-item"><a href="https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/linux-receipt.json" download rel="noopener">⬇ linux-receipt.json</a><span class="muted">5 KB</span></li><li class="asset-item"><a href="https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/macos-arm64-receipt.json" download rel="noopener">⬇ macos-arm64-receipt.json</a><span class="muted">1 KB</span></li><li class="asset-item"><a href="https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/macos-x64-receipt.json" download rel="noopener">⬇ macos-x64-receipt.json</a><span class="muted">1 KB</span></li><li class="asset-item"><a href="https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/release-manifest.json" download rel="noopener">⬇ release-manifest.json</a><span class="muted">15 KB</span></li><li class="asset-item"><a href="https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/release-notes.json" download rel="noopener">⬇ release-notes.json</a><span class="muted">288 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The AI-native engine for teams and their agents. Multi-harness, multi-agent, self-hosted.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent-harness">#agent-harness</a><a class="tag" href="../../../index.html?q=agent-orchestration">#agent-orchestration</a><a class="tag" href="../../../index.html?q=agent-workflows">#agent-workflows</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-workflows">#ai-workflows</a><a class="tag" href="../../../index.html?q=anti-slop">#anti-slop</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=deepseek">#deepseek</a><a class="tag" href="../../../index.html?q=electron">#electron</a><a class="tag" href="../../../index.html?q=fastapi">#fastapi</a><a class="tag" href="../../../index.html?q=harness">#harness</a><a class="tag" href="../../../index.html?q=human-in-the-loop">#human-in-the-loop</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=multi-agent">#multi-agent</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=plugin-system">#plugin-system</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=team-collaboration">#team-collaboration</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 10.359 agora</span></div>
@@ -107,13 +115,22 @@ See release-manifest.json for checksums and acceptance scope.</div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="mdiri-ai/SoduWork" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.soduwork.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "mdiri-ai/SoduWork", "name": "SoduWork", "owner": "mdiri-ai", "description": "The AI-native engine for teams and their agents. Multi-harness, multi-agent, self-hosted.", "html_url": "https://github.com/mdiri-ai/SoduWork", "homepage": "https://www.soduwork.ai", "stars": 10359, "forks": 1052, "language": "JavaScript", "topics": ["agent-harness", "agent-orchestration", "agent-workflows", "ai-agents", "ai-workflows", "anti-slop", "claude-code", "codex", "deepseek", "electron", "fastapi", "harness", "human-in-the-loop", "llm", "mcp", "multi-agent", "opencode", "plugin-system", "self-hosted", "team-collaboration"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/342439292?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T02:49:07Z", "last_pushed": "2026-12-28T02:24:56Z", "created_at": "2026-10-29T02:43:14Z", "updated_at": "2026-12-27T22:34:34Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:16Z", "release_tag": "v1.15.0", "release_name": "SoduWork Client + Hub 1.15.0", "release_body": "Enter plugin details in chat, scroll back to older conversations, and follow task progress with your desktop companion.\n\n### New features\n\n- When you select a personal plugin that needs input, answer its questions above the message box. Press Esc to cancel without losing your draft.\n- Older conversations load automatically as you scroll toward the bottom of the sidebar.\n- Choose a 3D or pixel companion in Settings. Animated companions get to work when a task starts and briefly celebrate when it succeeds.\n\n### Fixes\n\n- Reopening a local chat loads available tool records and attachments automatically. If a read fails, the app keeps messages on screen while it retries in the background. Fixed an issue that could show two cards for the same file after switching chats or restarting the app.\n- When you switch conversations, the app shows the saved model and permissions for that conversation during verification. It still checks your current account permissions before you take action.\n\n---\n\nCandidate: mdiri-ai/SoduWork / run 51932463875 / 866315b380c34a71586eddb236b7598643b2f625\n\nSee release-manifest.json for checksums and acceptance scope.", "release_date": "2026-12-27T15:27:16Z", "release_url": "https://github.com/mdiri-ai/SoduWork/releases/tag/v1.15.0", "release_prerelease": 0, "release_assets": [{"name": "SoduWork-1.15.0-linux.deb", "size": 260096320, "url": "https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/SoduWork-1.15.0-linux.deb"}, {"name": "SoduWork-1.15.0-mac-arm64.dmg", "size": 323591926, "url": "https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/SoduWork-1.15.0-mac-arm64.dmg"}, {"name": "SoduWork-1.15.0-mac-x64.dmg", "size": 328756919, "url": "https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/SoduWork-1.15.0-mac-x64.dmg"}, {"name": "SoduWork-1.15.0-Setup.exe", "size": 450376872, "url": "https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/SoduWork-1.15.0-Setup.exe"}, {"name": "hub-receipt.json", "size": 1229, "url": "https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/hub-receipt.json"}, {"name": "linux-receipt.json", "size": 5228, "url": "https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/linux-receipt.json"}, {"name": "macos-arm64-receipt.json", "size": 1504, "url": "https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/macos-arm64-receipt.json"}, {"name": "macos-x64-receipt.json", "size": 1494, "url": "https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/macos-x64-receipt.json"}, {"name": "release-manifest.json", "size": 15525, "url": "https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/release-manifest.json"}, {"name": "release-notes.json", "size": 294847, "url": "https://github.com/mdiri-ai/SoduWork/releases/download/v1.15.0/release-notes.json"}], "android_stores": [], "snapshots": [{"stars": 10359, "forks": 1052, "issues": 92, "at": "2026-12-27T22:52:19Z"}, {"stars": 10359, "forks": 1052, "issues": 91, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

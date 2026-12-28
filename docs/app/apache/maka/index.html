@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>maka · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/47359?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>maka</h1>
-        <div class="muted">apache · apache/maka</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/47359?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>maka</h1>
+          <div class="muted">apache · apache/maka</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (nightly-previous · 66,3 MB)">⬇ APK</span><span class="release-tag">v0.3.0-incubating</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/apache/maka/releases/download/nightly-previous/Maka-nightly-android-arm64-unsigned.apk" download rel="noopener" title="Baixar o APK de maka (nightly-previous · 66,3 MB)">⬇ Baixar APK (nightly-previous · 66,3 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="apache/maka" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://maka.apache.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/apache/maka" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/apache/maka/releases/download/nightly-previous/Maka-nightly-android-arm64-unsigned.apk" download rel="noopener" title="Baixar o APK de maka (nightly-previous · 66,3 MB)">⬇ Baixar APK (nightly-previous · 66,3 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="apache/maka" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://maka.apache.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/apache/maka" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Apache Maka (Incubating) is a high-performance agent workspace that keeps a complete record of everything it did.</p>
     <div class="metrics">
       <div class="metric"><b>★ 6.163</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 616</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent-runtime">#agent-runtime</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=apache">#apache</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=desktop">#desktop</a><a class="tag" href="../../../index.html?q=event-sourcing">#event-sourcing</a><a class="tag" href="../../../index.html?q=incubator">#incubator</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=local-first">#local-first</a><a class="tag" href="../../../index.html?q=maka">#maka</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=tool-use">#tool-use</a><a class="tag" href="../../../index.html?q=tui">#tui</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -122,6 +116,20 @@ does indicate that the project has yet to be fully endorsed by the ASF.</div></d
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-macos-arm64.dmg" download rel="noopener">⬇ Maka-0.3.0-macos-arm64.dmg</a><span class="muted">158,2 MB</span></li><li class="asset-item"><a href="https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-windows-x64-setup.exe" download rel="noopener">⬇ Maka-0.3.0-windows-x64-setup.exe</a><span class="muted">117,3 MB</span></li><li class="asset-item"><a href="https://github.com/apache/maka/releases/download/v0.3.0-incubating/DISCLAIMER" download rel="noopener">⬇ DISCLAIMER</a><span class="muted">535 B</span></li><li class="asset-item"><a href="https://github.com/apache/maka/releases/download/v0.3.0-incubating/install.sh" download rel="noopener">⬇ install.sh</a><span class="muted">4 KB</span></li><li class="asset-item"><a href="https://github.com/apache/maka/releases/download/v0.3.0-incubating/latest.json" download rel="noopener">⬇ latest.json</a><span class="muted">872 B</span></li><li class="asset-item"><a href="https://github.com/apache/maka/releases/download/v0.3.0-incubating/latest.json.sig" download rel="noopener">⬇ latest.json.sig</a><span class="muted">89 B</span></li><li class="asset-item"><a href="https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-linux-arm64.tar.gz" download rel="noopener">⬇ Maka-0.3.0-linux-arm64.tar.gz</a><span class="muted">155,9 MB</span></li><li class="asset-item"><a href="https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-linux-x64.tar.gz" download rel="noopener">⬇ Maka-0.3.0-linux-x64.tar.gz</a><span class="muted">165,2 MB</span></li><li class="asset-item"><a href="https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-macos-arm64.tar.gz" download rel="noopener">⬇ Maka-0.3.0-macos-arm64.tar.gz</a><span class="muted">145,1 MB</span></li><li class="asset-item"><a href="https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-windows-x64.zip" download rel="noopener">⬇ Maka-0.3.0-windows-x64.zip</a><span class="muted">168,2 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Apache Maka (Incubating) is a high-performance agent workspace that keeps a complete record of everything it did.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent-runtime">#agent-runtime</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=apache">#apache</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=desktop">#desktop</a><a class="tag" href="../../../index.html?q=event-sourcing">#event-sourcing</a><a class="tag" href="../../../index.html?q=incubator">#incubator</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=local-first">#local-first</a><a class="tag" href="../../../index.html?q=maka">#maka</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=tool-use">#tool-use</a><a class="tag" href="../../../index.html?q=tui">#tui</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 6.163 agora</span></div>
@@ -129,13 +137,22 @@ does indicate that the project has yet to be fully endorsed by the ASF.</div></d
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="apache/maka" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/apache/maka/releases/download/nightly-previous/Maka-nightly-android-arm64-unsigned.apk" download rel="noopener" title="Baixar o APK de maka (nightly-previous · 66,3 MB)">⬇ Baixar APK (nightly-previous · 66,3 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "apache/maka", "name": "maka", "owner": "apache", "description": "Apache Maka (Incubating) is a high-performance agent workspace that keeps a complete record of everything it did.", "html_url": "https://github.com/apache/maka", "homepage": "https://maka.apache.org", "stars": 6163, "forks": 616, "language": "Rust", "topics": ["agent-runtime", "ai", "ai-agent", "apache", "cli", "desktop", "event-sourcing", "incubator", "llm", "local-first", "maka", "rust", "tool-use", "tui"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/47359?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:21Z", "last_synced": "2026-12-28T07:55:05Z", "last_pushed": "2026-12-28T07:50:00Z", "created_at": "2026-05-27T15:46:05Z", "updated_at": "2026-12-28T07:26:54Z", "apk_url": "https://github.com/apache/maka/releases/download/nightly-previous/Maka-nightly-android-arm64-unsigned.apk", "apk_name": "Maka-nightly-android-arm64-unsigned.apk", "apk_size": 69531889, "apk_version": "nightly-previous", "apk_checked_at": "2026-12-28T07:54:41Z", "release_tag": "v0.3.0-incubating", "release_name": "Apache Maka 0.3.0 (incubating)", "release_body": "Convenience binaries built from the approved Apache Maka `0.3.0` (incubating) release commit. The official Apache Software Foundation release is the signed source archive at [maka.apache.org/en/downloads](https://maka.apache.org/en/downloads/).\n\n## Release Info\n\n- **Version**: `0.3.0`\n- **Tag**: `v0.3.0-incubating`\n- **Commit**: [05a8f90f7b4e](https://github.com/apache/maka/commit/05a8f90f7b4ef5467d8dae87cc686f56edb04856)\n- **Built (UTC)**: 2026-12-12T12:53:39Z\n- **Update Channel**: `release` (auto-updates only follow stable releases, never nightly builds)\n\n## Downloads\n\n| Platform | Installer / Package | Notes |\n| --- | --- | --- |\n| macOS (Apple Silicon) | [Maka-0.3.0-macos-arm64.dmg](https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-macos-arm64.dmg) | Drag `Maka.app` to Applications (self-contained desktop + CLI; adds `maka` to PATH on launch) |\n| Windows (x64) | [Maka-0.3.0-windows-x64-setup.exe](https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-windows-x64-setup.exe) | Per-user installer (no admin required, adds `maka` to user PATH) |\n| Linux (x64) | [Maka-0.3.0-linux-x64.tar.gz](https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-linux-x64.tar.gz) | glibc 2.28+ archive; run `./maka/install.sh` after extracting |\n| Linux (arm64) | [Maka-0.3.0-linux-arm64.tar.gz](https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-linux-arm64.tar.gz) | glibc 2.28+ archive; run `./maka/install.sh` after extracting |\n\nOne-line install on Linux / macOS:\n\n```sh\ncurl -fsSL https://github.com/apache/maka/releases/download/v0.3.0-incubating/install.sh | sh\n```\n\nInstall via npm (`@latest`):\n\n```sh\nnpm install --global @maka-agent/cli@0.3.0\n# or using the alias package:\nnpm install --global maka-agent@0.3.0\n```\n\n## Apache Incubator Disclaimer\n\nApache Maka is an effort undergoing incubation at The Apache Software Foundation\n(ASF), sponsored by the Apache Incubator PMC. Incubation is required of all\nnewly accepted projects until a further review indicates that the\ninfrastructure, communications, and decision-making process have stabilized in a\nmanner consistent with other successful ASF projects. While incubation status is\nnot necessarily a reflection of the completeness or stability of the code, it\ndoes indicate that the project has yet to be fully endorsed by the ASF.", "release_date": "2026-12-13T09:53:18Z", "release_url": "https://github.com/apache/maka/releases/tag/v0.3.0-incubating", "release_prerelease": 0, "release_assets": [{"name": "Maka-0.3.0-macos-arm64.dmg", "size": 165847676, "url": "https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-macos-arm64.dmg"}, {"name": "Maka-0.3.0-windows-x64-setup.exe", "size": 123013789, "url": "https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-windows-x64-setup.exe"}, {"name": "DISCLAIMER", "size": 535, "url": "https://github.com/apache/maka/releases/download/v0.3.0-incubating/DISCLAIMER"}, {"name": "install.sh", "size": 3831, "url": "https://github.com/apache/maka/releases/download/v0.3.0-incubating/install.sh"}, {"name": "latest.json", "size": 872, "url": "https://github.com/apache/maka/releases/download/v0.3.0-incubating/latest.json"}, {"name": "latest.json.sig", "size": 89, "url": "https://github.com/apache/maka/releases/download/v0.3.0-incubating/latest.json.sig"}, {"name": "Maka-0.3.0-linux-arm64.tar.gz", "size": 163486869, "url": "https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-linux-arm64.tar.gz"}, {"name": "Maka-0.3.0-linux-x64.tar.gz", "size": 173207987, "url": "https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-linux-x64.tar.gz"}, {"name": "Maka-0.3.0-macos-arm64.tar.gz", "size": 152150623, "url": "https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-macos-arm64.tar.gz"}, {"name": "Maka-0.3.0-windows-x64.zip", "size": 176331538, "url": "https://github.com/apache/maka/releases/download/v0.3.0-incubating/Maka-0.3.0-windows-x64.zip"}], "android_stores": [], "snapshots": [{"stars": 6147, "forks": 615, "issues": 247, "at": "2026-12-27T22:52:19Z"}, {"stars": 6156, "forks": 615, "issues": 242, "at": "2026-12-28T02:48:50Z"}, {"stars": 6163, "forks": 616, "issues": 235, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

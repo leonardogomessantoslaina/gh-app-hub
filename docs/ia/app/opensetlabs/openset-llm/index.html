@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>openset-llm · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/355911895?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>openset-llm</h1>
-        <div class="muted">opensetlabs · opensetlabs/openset-llm</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/355911895?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>openset-llm</h1>
+          <div class="muted">opensetlabs · opensetlabs/openset-llm</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.3.8</span><span class="tag">Texto &amp; Chat</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="opensetlabs/openset-llm" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/opensetlabs/openset-llm" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="opensetlabs/openset-llm" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/opensetlabs/openset-llm" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Texto &amp; Chat</span>
-    </div>
-    <p class="about-text">Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.</p>
     <div class="metrics">
       <div class="metric"><b>★ 2.020</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 318</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>09/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>09/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=avx512">#avx512</a><a class="tag" href="../../../index.html?q=cpu-inference">#cpu-inference</a><a class="tag" href="../../../index.html?q=edge-ai">#edge-ai</a><a class="tag" href="../../../index.html?q=gguf">#gguf</a><a class="tag" href="../../../index.html?q=inference-engine">#inference-engine</a><a class="tag" href="../../../index.html?q=llama-cpp">#llama-cpp</a><a class="tag" href="../../../index.html?q=llm">#llm</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -121,6 +115,20 @@ Full list: [CHANGELOG.md](https://github.com/opensetlabs/openset-llm/blob/main/C
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/opensetlabs/openset-llm/releases/download/v0.3.8/openset-llm-linux-x86_64.tar.gz" download rel="noopener">⬇ openset-llm-linux-x86_64.tar.gz</a><span class="muted">18,2 MB</span></li><li class="asset-item"><a href="https://github.com/opensetlabs/openset-llm/releases/download/v0.3.8/SHA256SUMS" download rel="noopener">⬇ SHA256SUMS</a><span class="muted">98 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Texto &amp; Chat</span>
+    </div>
+    <p class="about-text">Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=avx512">#avx512</a><a class="tag" href="../../../index.html?q=cpu-inference">#cpu-inference</a><a class="tag" href="../../../index.html?q=edge-ai">#edge-ai</a><a class="tag" href="../../../index.html?q=gguf">#gguf</a><a class="tag" href="../../../index.html?q=inference-engine">#inference-engine</a><a class="tag" href="../../../index.html?q=llama-cpp">#llama-cpp</a><a class="tag" href="../../../index.html?q=llm">#llm</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 2.020 agora</span></div>
@@ -128,13 +136,22 @@ Full list: [CHANGELOG.md](https://github.com/opensetlabs/openset-llm/blob/main/C
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="opensetlabs/openset-llm" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/opensetlabs/openset-llm" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "opensetlabs/openset-llm", "name": "openset-llm", "owner": "opensetlabs", "description": "Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.", "html_url": "https://github.com/opensetlabs/openset-llm", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/355911895?v=4", "language": "Python", "license": "MIT", "topics": ["ai", "avx512", "cpu-inference", "edge-ai", "gguf", "inference-engine", "llama-cpp", "llm"], "stars": 2020, "forks": 318, "open_issues": 38, "created_at": "2026-11-13T12:45:59Z", "pushed_at": "2026-12-09T17:09:14Z", "first_seen": "2026-12-27T22:53:03Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:50:48Z", "release_tag": "v0.3.8", "release_name": "v0.3.8: five models, 9B at 41–44 tok/s on CPU", "release_body": "More models. Four more of PrismML's ternary Bonsai models install with one flag, next to the default 27B: a 9B at 41–44 tokens per second on 8 cores, a 4B, a 2B, and Bonsai 2.5 27B. The engine is unchanged, and the default model's replies and speed are unchanged.\r\n\r\n## Added\r\n\r\n- **`--model`:** `./install.sh --model 9b` in a clone, `curl -fsSL https://raw.githubusercontent.com/opensetlabs/openset-llm/main/get.sh | OPENSET_LLM_MODEL=9b bash` for a new one-line install, or `openset-llm install --model 9b` to add it to the install you have. The ids are `27b` (still the default), `27b-2.5`, `9b`, `4b` and `2b`.\r\n- **Each model has its own folder.** Installing one never removes another, `./serve --model ID` picks one for a run, and a download that fails leaves the model you were using in place. The new models are fetched from a pinned Hugging Face revision and checked against a SHA-256.\r\n- **Long context on small machines:** on 8 GB the 9B and 4B models keep speculative decoding on up to 32k tokens of context, where a 27B model switches to plain decoding above 4k.\r\n- **New README and docs:** a model table, quick starts per model, and snippets for the OpenAI SDK, curl, aider and Open WebUI that were run against this release. The long sections moved to `docs/` unchanged.\r\n\r\n## Measured\r\n\r\nOne user, 8 vCPU / 8 GB cloud machines, CPU only, 24 prompts × 256 tokens.\r\n\r\n| `--model` | tokens per second | server memory | coding pass@1 (160) | GSM8K-40 |\r\n|---|---|---|---|---|\r\n| `27b` (default) | 17–20 | 7.2 GiB | 83.1 % | 39 / 40 |\r\n| `9b` | 41–44 | 2.5 GiB | 72.5 % | 36 / 40 |\r\n| `4b` | 56–65 | 1.7 GiB | 63.8 % | 37 / 40 |\r\n| `2b` (plain decoding: it has no draft head) | 74–106 | 0.6 GiB | 42.5 % | 31 / 40 |\r\n| `27b-2.5` | level with `27b` | 6.9 GiB | 84.4 % | 38 / 40 |\r\n\r\nThe 9B is 3.1× ik_llama.cpp on the same model file, and 3.1–3.3× mainline llama.cpp v1.1.0 running the stock 4-bit build of the same base model with its own speculative decoding (5.2–5.3× without it), each on the same box. A smaller model gives weaker answers, and that is measured too: on the 160 coding problems the 9B solves 116 where the 27B solves 133 (p = 0.005). Every row, the method and what was not measured: [docs/models.md](https://github.com/opensetlabs/openset-llm/blob/main/docs/models.md).\r\n\r\n## Good to know\r\n\r\n- The default has not changed: without `--model` you get the 27B, at the same path, with the same replies.\r\n- `./serve --multi` streams are byte-identical to the same request alone with the default model. With `27b-2.5`, `4b` and `2b` one or two streams in eight differed in our check.\r\n- `27b-2.5` is level with the default on both task sets and in speed, and installs from one file. It is not the default because its WikiText-2 perplexity is clearly worse (9.64 against 7.57) for a reason we have not found.\r\n- The memory floors below 8 GB (4 GB for `9b` and `4b`, 2 GB for `2b`) were checked with a memory limit on an 8 GB machine, not on a small machine. If you run one on a 4 GB machine, tell us how it went.\r\n\r\n## Upgrade\r\n\r\nRun `openset-llm update`, or `git pull && ./install.sh` in your clone. In a clone the installer changed, so the engine is rebuilt once. Your model is not downloaded again. Then, if you want another model: `openset-llm install --model 9b` or `./install.sh --model 9b`.\r\n\r\n## Thanks\r\n\r\nThank you to @Adamtech2024, who proposed the 9B model as an install option and found the files it is built from (#174, #175), and to @kamikazem for asking for Bonsai 2.5 (#187).\r\n\r\nFull list: [CHANGELOG.md](https://github.com/opensetlabs/openset-llm/blob/main/CHANGELOG.md)", "release_date": "2026-12-09T17:09:15Z", "release_url": "https://github.com/opensetlabs/openset-llm/releases/tag/v0.3.8", "release_prerelease": false, "release_assets": [{"name": "openset-llm-linux-x86_64.tar.gz", "size": 19077169, "url": "https://github.com/opensetlabs/openset-llm/releases/download/v0.3.8/openset-llm-linux-x86_64.tar.gz"}, {"name": "SHA256SUMS", "size": 98, "url": "https://github.com/opensetlabs/openset-llm/releases/download/v0.3.8/SHA256SUMS"}], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-27T22:53:03Z", 2020]], "last_pushed": "2026-12-09T17:09:14Z", "snapshots": [{"at": "2026-12-27T22:53:03Z", "stars": 2020}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

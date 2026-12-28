@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>pley · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/348594028?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>pley</h1>
-        <div class="muted">pley-media-server · pley-media-server/pley</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/348594028?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>pley</h1>
+          <div class="muted">pley-media-server · pley-media-server/pley</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (release-2026-12-23 · 7,6 MB)">⬇ APK</span><span class="release-tag">release-2026-12-23</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-android-0.1.33.apk" download rel="noopener" title="Baixar o APK de pley (release-2026-12-23 · 7,6 MB)">⬇ Baixar APK (release-2026-12-23 · 7,6 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="pley-media-server/pley" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://pley.media" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/pley-media-server/pley" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-android-0.1.33.apk" download rel="noopener" title="Baixar o APK de pley (release-2026-12-23 · 7,6 MB)">⬇ Baixar APK (release-2026-12-23 · 7,6 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="pley-media-server/pley" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://pley.media" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/pley-media-server/pley" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">a modern, ⚡fast media server</p>
     <div class="metrics">
       <div class="metric"><b>★ 247</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 20</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>28/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android-tv">#android-tv</a><a class="tag" href="../../../index.html?q=iptv">#iptv</a><a class="tag" href="../../../index.html?q=kodi">#kodi</a><a class="tag" href="../../../index.html?q=live-tv">#live-tv</a><a class="tag" href="../../../index.html?q=media-server">#media-server</a><a class="tag" href="../../../index.html?q=roku">#roku</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=streaming">#streaming</a><a class="tag" href="../../../index.html?q=transcoding">#transcoding</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -181,6 +175,20 @@ On phones and tablets:
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-android-0.1.33.apk" download rel="noopener">⬇ pley-android-0.1.33.apk</a><span class="muted">7,6 MB</span></li><li class="asset-item"><a href="https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-android-0.1.33-play.aab" download rel="noopener">⬇ pley-android-0.1.33-play.aab</a><span class="muted">15,0 MB</span></li><li class="asset-item"><a href="https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-server-0.1.34-macos-arm64.dmg" download rel="noopener">⬇ pley-server-0.1.34-macos-arm64.dmg</a><span class="muted">124,4 MB</span></li><li class="asset-item"><a href="https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-server-0.1.34-windows-x86_64-setup.exe" download rel="noopener">⬇ pley-server-0.1.34-windows-x86_64-setup.exe</a><span class="muted">97,2 MB</span></li><li class="asset-item"><a href="https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-lg-0.1.28.ipk" download rel="noopener">⬇ pley-lg-0.1.28.ipk</a><span class="muted">5,9 MB</span></li><li class="asset-item"><a href="https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-roku-0.1.26.zip" download rel="noopener">⬇ pley-roku-0.1.26.zip</a><span class="muted">3,7 MB</span></li><li class="asset-item"><a href="https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-samsung-native-0.1.26.tpk" download rel="noopener">⬇ pley-samsung-native-0.1.26.tpk</a><span class="muted">2,0 MB</span></li><li class="asset-item"><a href="https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-samsung-web-0.1.28.wgt" download rel="noopener">⬇ pley-samsung-web-0.1.28.wgt</a><span class="muted">527 KB</span></li><li class="asset-item"><a href="https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-server-0.1.34-linux-arm64.tar.gz" download rel="noopener">⬇ pley-server-0.1.34-linux-arm64.tar.gz</a><span class="muted">21,9 MB</span></li><li class="asset-item"><a href="https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-server-0.1.34-linux-x86_64-static.tar.gz" download rel="noopener">⬇ pley-server-0.1.34-linux-x86_64-static.tar.gz</a><span class="muted">23,3 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">a modern, ⚡fast media server</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android-tv">#android-tv</a><a class="tag" href="../../../index.html?q=iptv">#iptv</a><a class="tag" href="../../../index.html?q=kodi">#kodi</a><a class="tag" href="../../../index.html?q=live-tv">#live-tv</a><a class="tag" href="../../../index.html?q=media-server">#media-server</a><a class="tag" href="../../../index.html?q=roku">#roku</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=streaming">#streaming</a><a class="tag" href="../../../index.html?q=transcoding">#transcoding</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 247 agora</span></div>
@@ -188,13 +196,22 @@ On phones and tablets:
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="pley-media-server/pley" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-android-0.1.33.apk" download rel="noopener" title="Baixar o APK de pley (release-2026-12-23 · 7,6 MB)">⬇ Baixar APK (release-2026-12-23 · 7,6 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "pley-media-server/pley", "name": "pley", "owner": "pley-media-server", "description": "a modern, ⚡fast media server ", "html_url": "https://github.com/pley-media-server/pley", "homepage": "https://pley.media", "stars": 247, "forks": 20, "language": "Rust", "topics": ["android-tv", "iptv", "kodi", "live-tv", "media-server", "roku", "rust", "self-hosted", "streaming", "transcoding"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/348594028?v=4", "source": "auto", "first_seen": "2026-12-28T07:55:10Z", "last_synced": "2026-12-28T07:55:10Z", "last_pushed": "2026-12-28T07:31:24Z", "created_at": "2026-10-30T20:08:04Z", "updated_at": "2026-12-27T01:08:58Z", "apk_url": "https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-android-0.1.33.apk", "apk_name": "pley-android-0.1.33.apk", "apk_size": 8018457, "apk_version": "release-2026-12-23", "apk_checked_at": "2026-12-28T07:55:20Z", "release_tag": "release-2026-12-23", "release_name": "Pley 2026-12-23: Media Server, Android, Samsung (web), Samsung, LG, Kodi, Roku", "release_body": "<details>\n<summary><strong>Pley Media Server 0.1.34<\/strong><\/summary>\n\n### Added\n\n- Live TV records, as a beta you turn on in Settings > Live TV > Recording: a\n  program from the guide, or every new episode of a series. Recordings stay\n  under Live TV, in Pley's data folder or a folder you choose (Settings\n  checks Pley can write there), and play from Live TV's Recordings tab,\n  never in your libraries. Settings also say who may record (administrators\n  by default), who sees others' recordings, the extra time recorded before\n  and after, the free space to keep and the most space recordings take\n  (both Automatic unless you choose a size), how many days they're kept,\n  and whether watched and old ones are deleted to make room. Anyone who\n  records keeps the recordings they want and deletes their own, and a\n  series can keep only its latest few.\n\n### Fixed\n\n- A library added just as the server starts is scanned once, not twice.\n- A title copied into a library in a folder of its own appears minutes\n  later, without waiting for others still being copied.\n- A movie or show with no age rating of your country shows the US one, and\n  profiles with an age limit see it by that. Those already in a library get\n  it when their metadata is refreshed.\n- A Live TV channel whose stream stands still is connected to again, or says\n  it can't play, instead of staying frozen.\n- Players paused on a Live TV channel no longer keep the server from\n  answering anyone else.\n- Channels stay in favorites, hidden or renamed when a Live TV source's\n  address or password changes.\n- Taking Live TV away from an account, or signing a device out, stops what\n  it's watching.\n- Live TV no longer goes over the limit on hardware sessions: more channels\n  are transcoded on the processor.\n- Failed sign-ins over IPv6 count by network, so changing address within one\n  gives no more tries, and no made-up username can use up another account's.\n- When a drive mounted in a library folder is disconnected, its titles stay\n  in the library. Settings > Troubleshooting can remove them if it won't\n  come back.\n- A library asked to be scanned again during a scan shows as scanning until\n  the second scan is done.\n- A `.ts`, `.m2ts` or `.mpg` file played in a browser without converting its\n  video starts at the right picture after a seek or a resume, not a few\n  seconds later.\n- When a disk or share drops out while a file's seek previews are being\n  made, they are made again later.\n\n<\/details>\n\n<details>\n<summary><strong>Pley for Android 0.1.33<\/strong><\/summary>\n\n### Added\n\n- Live TV has Recordings, beside Guide and Channels, once something is\n  recorded: shows and films play from there, resuming where you stopped.\n\n### Fixed\n\n- Lists no longer stay out of date when several things change at once, such\n  as recordings deleted together.\n\nOn Android TV:\n- Focus stays in sight when the title it is on moves along its row.\n- A profile with a PIN asks for it when you come back to a video or a\n  channel after the system closed the app.\n- A video left open plays on from where it was after the system closed the\n  app.\n- A video left paused is still paused when you come back to it.\n\nOn phones and tablets:\n- A video no longer starts playing when you turn the screen off as it opens.\n- Playing something while another video is in picture in picture opens the new\n  one, instead of the old one's last picture.\n\n<\/details>\n\n<details>\n<summary><strong>Pley for Samsung TV 0.1.28<\/strong><\/summary>\n\n### Added\n\n- Live TV has Recordings, beside Guide and Channels, while there are some:\n  recorded shows and films play from there, resuming where you stopped.\n\n### Fixed\n\n- In Live TV's Channels, typing a channel's number selects that channel, so\n  OK plays it.\n- After the first sign-in on a TV, the app follows what changes on the server\n  at once, not only once it's opened again.\n\n<\/details>\n\n<details>\n<summary><strong>Pley for Samsung TV (native) 0.1.26<\/strong><\/summary>\n\n### Added\n\n- Live TV has Recordin", "release_date": "2026-12-24T00:24:43Z", "release_url": "https://github.com/pley-media-server/pley/releases/tag/release-2026-12-23", "release_prerelease": 0, "release_assets": [{"name": "pley-android-0.1.33.apk", "size": 8018457, "url": "https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-android-0.1.33.apk"}, {"name": "pley-android-0.1.33-play.aab", "size": 15733896, "url": "https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-android-0.1.33-play.aab"}, {"name": "pley-server-0.1.34-macos-arm64.dmg", "size": 130445624, "url": "https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-server-0.1.34-macos-arm64.dmg"}, {"name": "pley-server-0.1.34-windows-x86_64-setup.exe", "size": 101872940, "url": "https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-server-0.1.34-windows-x86_64-setup.exe"}, {"name": "pley-lg-0.1.28.ipk", "size": 6176800, "url": "https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-lg-0.1.28.ipk"}, {"name": "pley-roku-0.1.26.zip", "size": 3914039, "url": "https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-roku-0.1.26.zip"}, {"name": "pley-samsung-native-0.1.26.tpk", "size": 2109510, "url": "https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-samsung-native-0.1.26.tpk"}, {"name": "pley-samsung-web-0.1.28.wgt", "size": 539390, "url": "https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-samsung-web-0.1.28.wgt"}, {"name": "pley-server-0.1.34-linux-arm64.tar.gz", "size": 22940964, "url": "https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-server-0.1.34-linux-arm64.tar.gz"}, {"name": "pley-server-0.1.34-linux-x86_64-static.tar.gz", "size": 24434954, "url": "https://github.com/pley-media-server/pley/releases/download/release-2026-12-23/pley-server-0.1.34-linux-x86_64-static.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 247, "forks": 20, "issues": 45, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>velvet · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/365281970?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>velvet</h1>
-        <div class="muted">getvelvet · getvelvet/velvet</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/365281970?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>velvet</h1>
+          <div class="muted">getvelvet · getvelvet/velvet</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v0.5.0 · 7,9 MB)">⬇ APK</span><span class="release-tag">v0.5.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-tv.apk" download rel="noopener" title="Baixar o APK de velvet (v0.5.0 · 7,9 MB)">⬇ Baixar APK (v0.5.0 · 7,9 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="getvelvet/velvet" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://getvelvet.tv" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/getvelvet/velvet" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-tv.apk" download rel="noopener" title="Baixar o APK de velvet (v0.5.0 · 7,9 MB)">⬇ Baixar APK (v0.5.0 · 7,9 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="getvelvet/velvet" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://getvelvet.tv" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/getvelvet/velvet" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Free, self-hosted 4K HDR home cinema for all your screens — Android TV, Google TV, Fire TV, LG webOS (preview), and any phone or laptop browser.</p>
     <div class="metrics">
       <div class="metric"><b>★ 128</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 8</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=4k">#4k</a><a class="tag" href="../../../index.html?q=android-tv">#android-tv</a><a class="tag" href="../../../index.html?q=debrid">#debrid</a><a class="tag" href="../../../index.html?q=dolby-vision">#dolby-vision</a><a class="tag" href="../../../index.html?q=fire-tv">#fire-tv</a><a class="tag" href="../../../index.html?q=google-tv">#google-tv</a><a class="tag" href="../../../index.html?q=hdr">#hdr</a><a class="tag" href="../../../index.html?q=home-cinema">#home-cinema</a><a class="tag" href="../../../index.html?q=home-theater">#home-theater</a><a class="tag" href="../../../index.html?q=jellyfin">#jellyfin</a><a class="tag" href="../../../index.html?q=media-server">#media-server</a><a class="tag" href="../../../index.html?q=plex">#plex</a><a class="tag" href="../../../index.html?q=pwa">#pwa</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=streaming">#streaming</a><a class="tag" href="../../../index.html?q=stremio">#stremio</a><a class="tag" href="../../../index.html?q=webassembly">#webassembly</a><a class="tag" href="../../../index.html?q=webos">#webos</a><a class="tag" href="../../../index.html?q=zig">#zig</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -109,6 +103,20 @@ Then: `velvet-brain init --json` → `velvet-brain doctor --json --probe` → op
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-tv.apk" download rel="noopener">⬇ velvet-tv.apk</a><span class="muted">7,9 MB</span></li><li class="asset-item"><a href="https://github.com/getvelvet/velvet/releases/download/v0.5.0/SHA256SUMS.txt" download rel="noopener">⬇ SHA256SUMS.txt</a><span class="muted">882 B</span></li><li class="asset-item"><a href="https://github.com/getvelvet/velvet/releases/download/v0.5.0/THIRD_PARTY_NOTICES.md" download rel="noopener">⬇ THIRD_PARTY_NOTICES.md</a><span class="muted">98 KB</span></li><li class="asset-item"><a href="https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-brain-aarch64-apple-darwin.tar.gz" download rel="noopener">⬇ velvet-brain-aarch64-apple-darwin.tar.gz</a><span class="muted">23,7 MB</span></li><li class="asset-item"><a href="https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-brain-aarch64-unknown-linux-gnu.tar.gz" download rel="noopener">⬇ velvet-brain-aarch64-unknown-linux-gnu.tar.gz</a><span class="muted">24,1 MB</span></li><li class="asset-item"><a href="https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-brain-x86_64-apple-darwin.tar.gz" download rel="noopener">⬇ velvet-brain-x86_64-apple-darwin.tar.gz</a><span class="muted">26,4 MB</span></li><li class="asset-item"><a href="https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-brain-x86_64-pc-windows-msvc.zip" download rel="noopener">⬇ velvet-brain-x86_64-pc-windows-msvc.zip</a><span class="muted">55,8 MB</span></li><li class="asset-item"><a href="https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-brain-x86_64-unknown-linux-gnu.tar.gz" download rel="noopener">⬇ velvet-brain-x86_64-unknown-linux-gnu.tar.gz</a><span class="muted">26,5 MB</span></li><li class="asset-item"><a href="https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-plugins.tar.gz" download rel="noopener">⬇ velvet-plugins.tar.gz</a><span class="muted">252 KB</span></li><li class="asset-item"><a href="https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-webos.ipk" download rel="noopener">⬇ velvet-webos.ipk</a><span class="muted">924 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Free, self-hosted 4K HDR home cinema for all your screens — Android TV, Google TV, Fire TV, LG webOS (preview), and any phone or laptop browser.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=4k">#4k</a><a class="tag" href="../../../index.html?q=android-tv">#android-tv</a><a class="tag" href="../../../index.html?q=debrid">#debrid</a><a class="tag" href="../../../index.html?q=dolby-vision">#dolby-vision</a><a class="tag" href="../../../index.html?q=fire-tv">#fire-tv</a><a class="tag" href="../../../index.html?q=google-tv">#google-tv</a><a class="tag" href="../../../index.html?q=hdr">#hdr</a><a class="tag" href="../../../index.html?q=home-cinema">#home-cinema</a><a class="tag" href="../../../index.html?q=home-theater">#home-theater</a><a class="tag" href="../../../index.html?q=jellyfin">#jellyfin</a><a class="tag" href="../../../index.html?q=media-server">#media-server</a><a class="tag" href="../../../index.html?q=plex">#plex</a><a class="tag" href="../../../index.html?q=pwa">#pwa</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=streaming">#streaming</a><a class="tag" href="../../../index.html?q=stremio">#stremio</a><a class="tag" href="../../../index.html?q=webassembly">#webassembly</a><a class="tag" href="../../../index.html?q=webos">#webos</a><a class="tag" href="../../../index.html?q=zig">#zig</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 128 agora</span></div>
@@ -116,13 +124,22 @@ Then: `velvet-brain init --json` → `velvet-brain doctor --json --probe` → op
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="getvelvet/velvet" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-tv.apk" download rel="noopener" title="Baixar o APK de velvet (v0.5.0 · 7,9 MB)">⬇ Baixar APK (v0.5.0 · 7,9 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "getvelvet/velvet", "name": "velvet", "owner": "getvelvet", "description": "Free, self-hosted 4K HDR home cinema for all your screens — Android TV, Google TV, Fire TV, LG webOS (preview), and any phone or laptop browser.", "html_url": "https://github.com/getvelvet/velvet", "homepage": "https://getvelvet.tv", "stars": 128, "forks": 8, "language": "Rust", "topics": ["4k", "android-tv", "debrid", "dolby-vision", "fire-tv", "google-tv", "hdr", "home-cinema", "home-theater", "jellyfin", "media-server", "plex", "pwa", "rust", "self-hosted", "streaming", "stremio", "webassembly", "webos", "zig"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/365281970?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:46Z", "last_synced": "2026-12-28T07:54:57Z", "last_pushed": "2026-12-28T05:24:46Z", "created_at": "2026-12-08T20:47:12Z", "updated_at": "2026-12-28T07:49:39Z", "apk_url": "https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-tv.apk", "apk_name": "velvet-tv.apk", "apk_size": 8249858, "apk_version": "v0.5.0", "apk_checked_at": "2026-12-27T22:52:16Z", "release_tag": "v0.5.0", "release_name": "Velvet v0.5.0", "release_body": "## Install\n\n**Let an AI agent do it:** in Claude Code, Codex, Gemini CLI, OpenCode, or Cursor, say\n> Set up Velvet for me by following https://github.com/getvelvet/velvet/blob/v0.5.0/skills/velvet-setup/SKILL.md\n\n**Or by hand:**\n- **Docker:** `docker pull ghcr.io/getvelvet/velvet-brain:0.5.0` (linux/amd64 + linux/arm64), or `docker compose up -d` from the repo.\n- **Linux x86_64 (glibc ≥ 2.28):** [velvet-brain-x86_64-unknown-linux-gnu.tar.gz](https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-brain-x86_64-unknown-linux-gnu.tar.gz)\n- **Linux arm64 (Pi 4/5, ARM servers, glibc ≥ 2.28):** [velvet-brain-aarch64-unknown-linux-gnu.tar.gz](https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-brain-aarch64-unknown-linux-gnu.tar.gz)\n- **macOS Apple silicon:** [velvet-brain-aarch64-apple-darwin.tar.gz](https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-brain-aarch64-apple-darwin.tar.gz)\n- **macOS Intel:** [velvet-brain-x86_64-apple-darwin.tar.gz](https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-brain-x86_64-apple-darwin.tar.gz)\n  Ad-hoc signed, not notarized (`signing=ad-hoc`). If macOS blocks a browser download, use `install.sh` or `xattr -d com.apple.quarantine velvet-brain`.\n- **Windows 10/11 x64:** [velvet-brain-x86_64-pc-windows-msvc.zip](https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-brain-x86_64-pc-windows-msvc.zip) (or PowerShell: `irm https://getvelvet.tv/install.ps1 | iex`). Not code-signed (`signing=unsigned`); Windows SmartScreen may warn on first launch.\n- **Android TV / Fire TV:** [velvet-tv.apk](https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-tv.apk) (armeabi-v7a + arm64-v8a). Signed with the project release key; installs over earlier releases.\n  On Fire TV, enter Downloader code `354 5682` or fetch `https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-tv.apk` directly.\n- **LG webOS (Preview):** [velvet-webos.ipk](https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-webos.ipk) (webOS 6+, Wasm32 Path A2). Install over Developer Mode or rooted SSH with `scripts/sideload-webos.sh`.\n\nCore packages ship TMDb, Trakt, and AniList. For scraper and debrid plugins, install the [companion provider pack](https://github.com/getvelvet/provider-pack): `velvet-brain plugin install https://github.com/getvelvet/provider-pack/releases/latest/download/velvet-provider-pack.tar.gz`.\n\nEach tarball holds `velvet-brain` (+ `velvet` symlink), `plugins/*.component.wasm`, `velvet.example.toml`, and its own `SHA256SUMS.txt`. Verify downloads with `sha256sum -c --ignore-missing SHA256SUMS.txt`. Velvet is licensed under AGPL-3.0-only, with the `velvet-proto` wire protocol and `wit/` plugin ABI under MIT ([License & brand](https://github.com/getvelvet/velvet/blob/v0.5.0/README.md#license--brand)). Third-party attributions and licenses are in [THIRD_PARTY_NOTICES.md](https://github.com/getvelvet/velvet/releases/download/v0.5.0/THIRD_PARTY_NOTICES.md) (also bundled inside `velvet-tv.apk` under `assets/licenses/` and inside `velvet-webos.ipk`).\n\nThen: `velvet-brain init --json` → `velvet-brain doctor --json --probe` → open the link from `velvet-brain setup-url` to add provider keys in your browser. Full guide: [docs/AGENT-SETUP.md](https://github.com/getvelvet/velvet/blob/v0.5.0/docs/AGENT-SETUP.md).\n\n\n## What's Changed\n* fix(service): keep the Brain running after logout and reboot on headless Linux by @0xBreadguy in https://github.com/getvelvet/velvet/pull/96\n\n\n**Full Changelog**: https://github.com/getvelvet/velvet/compare/v0.4.4...v0.5.0", "release_date": "2026-12-26T15:37:11Z", "release_url": "https://github.com/getvelvet/velvet/releases/tag/v0.5.0", "release_prerelease": 0, "release_assets": [{"name": "velvet-tv.apk", "size": 8249858, "url": "https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-tv.apk"}, {"name": "SHA256SUMS.txt", "size": 882, "url": "https://github.com/getvelvet/velvet/releases/download/v0.5.0/SHA256SUMS.txt"}, {"name": "THIRD_PARTY_NOTICES.md", "size": 99918, "url": "https://github.com/getvelvet/velvet/releases/download/v0.5.0/THIRD_PARTY_NOTICES.md"}, {"name": "velvet-brain-aarch64-apple-darwin.tar.gz", "size": 24815956, "url": "https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-brain-aarch64-apple-darwin.tar.gz"}, {"name": "velvet-brain-aarch64-unknown-linux-gnu.tar.gz", "size": 25263741, "url": "https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-brain-aarch64-unknown-linux-gnu.tar.gz"}, {"name": "velvet-brain-x86_64-apple-darwin.tar.gz", "size": 27718124, "url": "https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-brain-x86_64-apple-darwin.tar.gz"}, {"name": "velvet-brain-x86_64-pc-windows-msvc.zip", "size": 58512448, "url": "https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-brain-x86_64-pc-windows-msvc.zip"}, {"name": "velvet-brain-x86_64-unknown-linux-gnu.tar.gz", "size": 27739089, "url": "https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-brain-x86_64-unknown-linux-gnu.tar.gz"}, {"name": "velvet-plugins.tar.gz", "size": 258503, "url": "https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-plugins.tar.gz"}, {"name": "velvet-webos.ipk", "size": 946418, "url": "https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-webos.ipk"}], "android_stores": [], "snapshots": [{"stars": 83, "forks": 6, "issues": 14, "at": "2026-12-27T22:51:33Z"}, {"stars": 107, "forks": 7, "issues": 18, "at": "2026-12-28T02:47:59Z"}, {"stars": 128, "forks": 8, "issues": 14, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

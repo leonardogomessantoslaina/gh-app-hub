@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>karakeep · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/202258986?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>karakeep</h1>
-        <div class="muted">karakeep-app · karakeep-app/karakeep</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/202258986?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>karakeep</h1>
+          <div class="muted">karakeep-app · karakeep-app/karakeep</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.36.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="karakeep-app/karakeep" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://karakeep.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/karakeep-app/karakeep" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="karakeep-app/karakeep" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://karakeep.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/karakeep-app/karakeep" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search</p>
     <div class="metrics">
       <div class="metric"><b>★ 31.539</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.773</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=bookmark-manager">#bookmark-manager</a><a class="tag" href="../../../index.html?q=bookmarks">#bookmarks</a><a class="tag" href="../../../index.html?q=bookmarks-manager">#bookmarks-manager</a><a class="tag" href="../../../index.html?q=nextjs">#nextjs</a><a class="tag" href="../../../index.html?q=react-native">#react-native</a><a class="tag" href="../../../index.html?q=read-it-later">#read-it-later</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -112,6 +106,20 @@ Thanks to everyone who contributed to this release: @SnigdhaDatta, @lelanophilus
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=bookmark-manager">#bookmark-manager</a><a class="tag" href="../../../index.html?q=bookmarks">#bookmarks</a><a class="tag" href="../../../index.html?q=bookmarks-manager">#bookmarks-manager</a><a class="tag" href="../../../index.html?q=nextjs">#nextjs</a><a class="tag" href="../../../index.html?q=react-native">#react-native</a><a class="tag" href="../../../index.html?q=read-it-later">#read-it-later</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 31.539 agora</span></div>
@@ -119,13 +127,22 @@ Thanks to everyone who contributed to this release: @SnigdhaDatta, @lelanophilus
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="karakeep-app/karakeep" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://karakeep.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "karakeep-app/karakeep", "name": "karakeep", "owner": "karakeep-app", "description": "A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search", "html_url": "https://github.com/karakeep-app/karakeep", "homepage": "https://karakeep.com", "stars": 31539, "forks": 1773, "language": "TypeScript", "topics": ["bookmark-manager", "bookmarks", "bookmarks-manager", "nextjs", "react-native", "read-it-later", "self-hosted"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/202258986?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:49Z", "last_synced": "2026-12-27T22:50:53Z", "last_pushed": "2026-12-27T08:23:18Z", "created_at": "2024-02-06T12:28:31Z", "updated_at": "2026-12-27T22:43:51Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T13:55:52Z", "release_tag": "v0.36.0", "release_name": "0.36.0", "release_body": "# 0.36.0\r\n\r\nWelcome to the `0.36.0` release of Karakeep!\r\n\r\nThis is a quick one, three weeks after 0.35. The year recap is back with a new design, and the mobile app now keeps saving links and notes while your server is unreachable. Most of the remaining work went into the crawler and into performance. Parsing is faster, metadata is cleaner, pages in charsets other than UTF-8 no longer come out garbled, and the web app and workers use less memory and ship less JavaScript.\r\n\r\nWith this release, I'm also **refreshing the contribution guidelines** ([CONTRIBUTING.md](https://github.com/karakeep-app/karakeep/blob/main/CONTRIBUTING.md)). The number of PRs, especially low-effort ones, has grown beyond what I can handle. With LLMs, code is cheap to write, and reviewing it has become my bottleneck, so many of these PRs add more burden than value. The new guidelines steer contributors towards detailed bug reports instead: once I can reproduce a bug, fixing it is usually the easy part. If you run Karakeep and hit a bug you care about, you can still open a PR to fix it. Unfortunately, I won't accept PRs from people who don't use Karakeep and are contributing just for the sake of it. I'm also adopting a [vouch](https://github.com/mitchellh/vouch)-based system: contributors who build a track record of good PRs get vouched for and can take on larger changes, including features.\r\n\r\nThanks to everyone who contributed to this release: @SnigdhaDatta, @lelanophilus, @TommyDoesEverything, @sweepies, @anupamck, @rosalll, @rioncm, @Abdelrahman776, @kayaal34, @Maurokrekels, @Juupeee, @deepcfr, the security researchers credited below, and everyone who triaged bugs or shared feedback.\r\n\r\n*Note: the changes mentioned here for the extension and mobile releases will need to go through the different store (apple, google, mozilla) reviews. So it might take a couple of days until all of them are released.*\r\n\r\n> If you enjoy using Karakeep, consider supporting the project [here ☕️](https://buymeacoffee.com/mbassem) or via GitHub [here](https://github.com/sponsors/MohamedBassem). Also share Karakeep's managed offering (☁️ [link](https://cloud.karakeep.com)) with your friends who're not into selfhosting.\r\n\r\n<a href=\"https://www.buymeacoffee.com/mbassem\" target=\"_blank\"><img src=\"https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png\" alt=\"Buy Me A Coffee\" width=\"auto\" height=\"50\" ><\/a>\r\n\r\n# New Features 🚀\r\n\r\n- **2026 Wrapped** (#3480): the year recap is back, now as a full-screen story of cards about your year in Karakeep. It shows up in the sidebar and under Settings → Stats once you've saved at least 20 bookmarks this year.\r\n- **Move to list** (#3444): bookmarks in a manual list get a \"Move to list\" option in their menu. Pick a list and the bookmark moves there.\r\n- **Offline saving on mobile** (#3445, #3478): links and notes saved while the server can't be reached stay on the device and get sent once it's back. Tap the offline banner to see what's waiting, and remove anything you no longer want.\r\n- **AI settings on mobile** (#3439): auto-tagging, auto-summarization, inference language, tag style, curated tags and tagging rules can now be changed from the app under Settings → Preferences.\r\n- **More bookmark actions on mobile** (#3435): Recrawl, Saved Copies (save a copy, a PDF or the video) and Remove from List, matching the web app.\r\n- Semantic search and client-side crawling in the browser extension are no longer marked as experimental (#3440).\r\n\r\n# UX Improvements ✨\r\n\r\n- The web app now remembers the sort order you picked for bookmarks, by @SnigdhaDatta (#3256).\r\n- Lists you unfold in the sidebar now stay unfolded after a refresh or a browser restart, by @deepcfr (#3191).\r\n- `#tag` and `tag:` searches (and smart lists) now ignore case, so `#ai` finds bookmarks tagged `AI` (#3436).\r\n- Mobile: the sidebar on iPads and other wide iOS windows can now be hidden with a button next to the logo, bringing back the tab bar (#3488).\r\n- The mobile app now explains ", "release_date": "2026-12-06T03:06:52Z", "release_url": "https://github.com/karakeep-app/karakeep/releases/tag/v0.36.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 31460, "forks": 1767, "issues": 761, "at": "2026-12-24T19:46:37Z"}, {"stars": 31460, "forks": 1767, "issues": 761, "at": "2026-12-24T19:47:03Z"}, {"stars": 31460, "forks": 1767, "issues": 761, "at": "2026-12-24T19:47:28Z"}, {"stars": 31467, "forks": 1768, "issues": 761, "at": "2026-12-25T00:05:29Z"}, {"stars": 31467, "forks": 1768, "issues": 761, "at": "2026-12-25T00:05:53Z"}, {"stars": 31467, "forks": 1768, "issues": 761, "at": "2026-12-25T00:06:18Z"}, {"stars": 31481, "forks": 1768, "issues": 762, "at": "2026-12-25T05:50:47Z"}, {"stars": 31481, "forks": 1768, "issues": 762, "at": "2026-12-25T05:51:11Z"}, {"stars": 31481, "forks": 1768, "issues": 762, "at": "2026-12-25T05:51:35Z"}, {"stars": 31494, "forks": 1770, "issues": 764, "at": "2026-12-25T13:33:23Z"}, {"stars": 31494, "forks": 1770, "issues": 764, "at": "2026-12-25T13:33:48Z"}, {"stars": 31494, "forks": 1770, "issues": 764, "at": "2026-12-25T13:34:13Z"}, {"stars": 31500, "forks": 1769, "issues": 766, "at": "2026-12-25T19:26:51Z"}, {"stars": 31500, "forks": 1769, "issues": 766, "at": "2026-12-25T19:27:15Z"}, {"stars": 31500, "forks": 1769, "issues": 766, "at": "2026-12-25T19:27:38Z"}, {"stars": 31500, "forks": 1769, "issues": 766, "at": "2026-12-25T19:36:22Z"}, {"stars": 31500, "forks": 1769, "issues": 766, "at": "2026-12-25T19:36:49Z"}, {"stars": 31500, "forks": 1769, "issues": 766, "at": "2026-12-25T19:37:15Z"}, {"stars": 31503, "forks": 1769, "issues": 766, "at": "2026-12-25T23:32:59Z"}, {"stars": 31503, "forks": 1769, "issues": 766, "at": "2026-12-25T23:33:25Z"}, {"stars": 31503, "forks": 1769, "issues": 766, "at": "2026-12-25T23:33:50Z"}, {"stars": 31508, "forks": 1769, "issues": 766, "at": "2026-12-26T03:20:08Z"}, {"stars": 31508, "forks": 1769, "issues": 766, "at": "2026-12-26T03:20:34Z"}, {"stars": 31508, "forks": 1769, "issues": 766, "at": "2026-12-26T03:20:59Z"}, {"stars": 31509, "forks": 1769, "issues": 765, "at": "2026-12-26T10:33:50Z"}, {"stars": 31509, "forks": 1769, "issues": 761, "at": "2026-12-26T10:34:18Z"}, {"stars": 31509, "forks": 1769, "issues": 761, "at": "2026-12-26T10:34:45Z"}, {"stars": 31516, "forks": 1769, "issues": 757, "at": "2026-12-26T16:38:02Z"}, {"stars": 31516, "forks": 1769, "issues": 757, "at": "2026-12-26T16:38:29Z"}, {"stars": 31517, "forks": 1769, "issues": 757, "at": "2026-12-26T16:38:56Z"}, {"stars": 31519, "forks": 1769, "issues": 759, "at": "2026-12-26T20:47:17Z"}, {"stars": 31519, "forks": 1769, "issues": 760, "at": "2026-12-26T20:47:45Z"}, {"stars": 31519, "forks": 1769, "issues": 760, "at": "2026-12-26T20:48:10Z"}, {"stars": 31519, "forks": 1769, "issues": 761, "at": "2026-12-27T00:36:18Z"}, {"stars": 31519, "forks": 1769, "issues": 761, "at": "2026-12-27T00:36:46Z"}, {"stars": 31519, "forks": 1769, "issues": 761, "at": "2026-12-27T00:37:12Z"}, {"stars": 31527, "forks": 1770, "issues": 761, "at": "2026-12-27T06:32:33Z"}, {"stars": 31527, "forks": 1770, "issues": 761, "at": "2026-12-27T06:32:59Z"}, {"stars": 31527, "forks": 1770, "issues": 761, "at": "2026-12-27T06:33:26Z"}, {"stars": 31530, "forks": 1771, "issues": 762, "at": "2026-12-27T13:22:27Z"}, {"stars": 31530, "forks": 1771, "issues": 762, "at": "2026-12-27T13:22:54Z"}, {"stars": 31530, "forks": 1771, "issues": 762, "at": "2026-12-27T13:23:20Z"}, {"stars": 31530, "forks": 1771, "issues": 762, "at": "2026-12-27T13:55:05Z"}, {"stars": 31530, "forks": 1771, "issues": 762, "at": "2026-12-27T13:55:31Z"}, {"stars": 31530, "forks": 1771, "issues": 762, "at": "2026-12-27T13:55:57Z"}, {"stars": 31534, "forks": 1772, "issues": 766, "at": "2026-12-27T18:49:56Z"}, {"stars": 31534, "forks": 1772, "issues": 766, "at": "2026-12-27T18:50:22Z"}, {"stars": 31534, "forks": 1772, "issues": 766, "at": "2026-12-27T18:50:50Z"}, {"stars": 31534, "forks": 1772, "issues": 766, "at": "2026-12-27T19:52:50Z"}, {"stars": 31534, "forks": 1772, "issues": 766, "at": "2026-12-27T19:53:58Z"}, {"stars": 31534, "forks": 1772, "issues": 766, "at": "2026-12-27T19:54:56Z"}, {"stars": 31536, "forks": 1773, "issues": 766, "at": "2026-12-27T21:49:23Z"}, {"stars": 31536, "forks": 1773, "issues": 766, "at": "2026-12-27T21:50:16Z"}, {"stars": 31536, "forks": 1773, "issues": 766, "at": "2026-12-27T21:51:07Z"}, {"stars": 31536, "forks": 1773, "issues": 766, "at": "2026-12-27T22:07:40Z"}, {"stars": 31536, "forks": 1773, "issues": 766, "at": "2026-12-27T22:08:30Z"}, {"stars": 31536, "forks": 1773, "issues": 766, "at": "2026-12-27T22:09:17Z"}, {"stars": 31539, "forks": 1773, "issues": 766, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

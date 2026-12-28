@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>Unlatch · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/371369073?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>Unlatch</h1>
-        <div class="muted">leonmarcel-dev · leonmarcel-dev/Unlatch</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/371369073?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Unlatch</h1>
+          <div class="muted">leonmarcel-dev · leonmarcel-dev/Unlatch</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.0.30 · 26,1 MB)">⬇ APK</span><span class="release-tag">v1.0.30</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-universal-release.apk" download rel="noopener" title="Baixar o APK de Unlatch (v1.0.30 · 26,1 MB)">⬇ Baixar APK (v1.0.30 · 26,1 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="leonmarcel-dev/Unlatch" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/leonmarcel-dev/Unlatch" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-universal-release.apk" download rel="noopener" title="Baixar o APK de Unlatch (v1.0.30 · 26,1 MB)">⬇ Baixar APK (v1.0.30 · 26,1 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="leonmarcel-dev/Unlatch" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn" id="detail-gh-btn" href="https://github.com/leonmarcel-dev/Unlatch" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Open-source Android app that unlocks Xiaomi, Redmi and POCO bootloaders without a PC. Runs the official server-authorized Mi Unlock flow over USB OTG fastboot — no root, Termux or Windows needed.</p>
     <div class="metrics">
       <div class="metric"><b>★ 20</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 0</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>23/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>23/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=bootloader">#bootloader</a><a class="tag" href="../../../index.html?q=bootloader-unlock">#bootloader-unlock</a><a class="tag" href="../../../index.html?q=fastboot">#fastboot</a><a class="tag" href="../../../index.html?q=hyperos">#hyperos</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=mi-unlock">#mi-unlock</a><a class="tag" href="../../../index.html?q=miui">#miui</a><a class="tag" href="../../../index.html?q=no-root">#no-root</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=poco">#poco</a><a class="tag" href="../../../index.html?q=redmi">#redmi</a><a class="tag" href="../../../index.html?q=usb-host">#usb-host</a><a class="tag" href="../../../index.html?q=usb-otg">#usb-otg</a><a class="tag" href="../../../index.html?q=xiaomi">#xiaomi</a><a class="tag" href="../../../index.html?q=xiaomi-tools">#xiaomi-tools</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -101,6 +95,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-universal-release.apk" download rel="noopener">⬇ app-universal-release.apk</a><span class="muted">26,1 MB</span></li><li class="asset-item"><a href="https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-arm64-v8a-release.apk" download rel="noopener">⬇ app-arm64-v8a-release.apk</a><span class="muted">26,0 MB</span></li><li class="asset-item"><a href="https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-armeabi-v7a-release.apk" download rel="noopener">⬇ app-armeabi-v7a-release.apk</a><span class="muted">26,0 MB</span></li><li class="asset-item"><a href="https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-x86_64-release.apk" download rel="noopener">⬇ app-x86_64-release.apk</a><span class="muted">26,0 MB</span></li><li class="asset-item"><a href="https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-x86-release.apk" download rel="noopener">⬇ app-x86-release.apk</a><span class="muted">26,0 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Open-source Android app that unlocks Xiaomi, Redmi and POCO bootloaders without a PC. Runs the official server-authorized Mi Unlock flow over USB OTG fastboot — no root, Termux or Windows needed.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=bootloader">#bootloader</a><a class="tag" href="../../../index.html?q=bootloader-unlock">#bootloader-unlock</a><a class="tag" href="../../../index.html?q=fastboot">#fastboot</a><a class="tag" href="../../../index.html?q=hyperos">#hyperos</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=mi-unlock">#mi-unlock</a><a class="tag" href="../../../index.html?q=miui">#miui</a><a class="tag" href="../../../index.html?q=no-root">#no-root</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=poco">#poco</a><a class="tag" href="../../../index.html?q=redmi">#redmi</a><a class="tag" href="../../../index.html?q=usb-host">#usb-host</a><a class="tag" href="../../../index.html?q=usb-otg">#usb-otg</a><a class="tag" href="../../../index.html?q=xiaomi">#xiaomi</a><a class="tag" href="../../../index.html?q=xiaomi-tools">#xiaomi-tools</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">5 leituras · 20 agora</span></div>
@@ -108,13 +116,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="leonmarcel-dev/Unlatch" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-universal-release.apk" download rel="noopener" title="Baixar o APK de Unlatch (v1.0.30 · 26,1 MB)">⬇ Baixar APK (v1.0.30 · 26,1 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "leonmarcel-dev/Unlatch", "name": "Unlatch", "owner": "leonmarcel-dev", "description": "Open-source Android app that unlocks Xiaomi, Redmi and POCO bootloaders without a PC. Runs the official server-authorized Mi Unlock flow over USB OTG fastboot — no root, Termux or Windows needed.", "html_url": "https://github.com/leonmarcel-dev/Unlatch", "homepage": "", "stars": 20, "forks": 0, "language": "Kotlin", "topics": ["android", "android-app", "bootloader", "bootloader-unlock", "fastboot", "hyperos", "jetpack-compose", "kotlin", "mi-unlock", "miui", "no-root", "open-source", "poco", "redmi", "usb-host", "usb-otg", "xiaomi", "xiaomi-tools"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/371369073?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-28T07:55:58Z", "last_pushed": "2026-12-23T06:17:34Z", "created_at": "2026-11-19T09:03:50Z", "updated_at": "2026-12-26T06:32:48Z", "apk_url": "https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-universal-release.apk", "apk_name": "app-universal-release.apk", "apk_size": 27363919, "apk_version": "v1.0.30", "apk_checked_at": "2026-12-28T02:48:26Z", "release_tag": "v1.0.30", "release_name": "v1.0.30", "release_body": "Bootloader Studio **1.0.30** is a bug-fix release for the unlock approval stage.\n\n### Fixed\n\n- **`10005 Invalid nonce param`:** Xiaomi made `/api/v2/nonce` single-use. The app previously reused the nonce consumed by `/api/v2/unlock/device/clear` for `/api/v3/ahaUnlock`, so the server rejected the unlock request.\n- **Fresh nonce for every unlock attempt:** a new nonce is requested immediately before each `ahaUnlock` call instead of reusing the preflight nonce.\n- **Nonce retry:** a `10004`/`10005` rejection now retries once with a fresh nonce and does not repeat `clearDevice`, because that would consume the new nonce before it can be used.\n- **Eligibility cache:** the `clearDevice` result (`notice`, `cleanOrNot`) is still reused briefly for the same device, but its nonce is never reused.\n- **Authentication retry:** when unlock returns `10001`, the account is refreshed and the next attempt receives its own fresh nonce.\n\n### Verification\n\n- 115 unit tests pass, including a simulated `10005` rejection and retry.\n- Version: `1.0.30` (`versionCode 31`).\n\n### Notes\n\n- No re-login is required. Existing Xiaomi sessions remain valid.\n- Use the universal APK if you are unsure which ABI your device needs.\n\n**Full Changelog**: https://github.com/nexarioneo/BootloaderS/compare/v1.0.29...v1.0.30", "release_date": "2026-11-25T04:14:41Z", "release_url": "https://github.com/leonmarcel-dev/Unlatch/releases/tag/v1.0.30", "release_prerelease": 0, "release_assets": [{"name": "app-universal-release.apk", "size": 27363919, "url": "https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-universal-release.apk"}, {"name": "app-arm64-v8a-release.apk", "size": 27313846, "url": "https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-arm64-v8a-release.apk"}, {"name": "app-armeabi-v7a-release.apk", "size": 27311004, "url": "https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-armeabi-v7a-release.apk"}, {"name": "app-x86_64-release.apk", "size": 27314507, "url": "https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-x86_64-release.apk"}, {"name": "app-x86-release.apk", "size": 27313028, "url": "https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-x86-release.apk"}], "android_stores": [], "snapshots": [{"stars": 20, "forks": 0, "issues": 0, "at": "2026-12-27T22:51:33Z"}, {"stars": 20, "forks": 0, "issues": 0, "at": "2026-12-28T02:46:53Z"}, {"stars": 20, "forks": 0, "issues": 0, "at": "2026-12-28T02:48:50Z"}, {"stars": 20, "forks": 0, "issues": 0, "at": "2026-12-28T07:54:03Z"}, {"stars": 20, "forks": 0, "issues": 0, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -409,6 +409,11 @@ class AndroidInstallGuide(unittest.TestCase):
             with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
                 html = f.read()
             self.assertIn('viewport-fit=cover', html)
+            self.assertIn('name="color-scheme" content="light dark"', html)
+            self.assertIn('id="cat-rail"', html)
+            self.assertIn('class="bottom-nav"', html)
+            self.assertIn('id="btn-theme"', html)
+            self.assertIn('id="btn-layout"', html)
             self.assertIn('id="mode-filter"', html)
             self.assertIn('id="mode-apk-count">1<', html)
             self.assertIn('id="mode-web-count">1<', html)

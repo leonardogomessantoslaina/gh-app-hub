@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>Parfait · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/70460628?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>Parfait</h1>
-        <div class="muted">Lopution · Lopution/Parfait</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/70460628?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Parfait</h1>
+          <div class="muted">Lopution · Lopution/Parfait</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.2.1 · 15,2 MB)">⬇ APK</span><span class="release-tag">v1.2.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/Lopution/Parfait/releases/download/v1.2.1/parfait-v1.2.1-github-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de Parfait (v1.2.1 · 15,2 MB)">⬇ Baixar APK (v1.2.1 · 15,2 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Lopution/Parfait" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Lopution/Parfait" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/Lopution/Parfait/releases/download/v1.2.1/parfait-v1.2.1-github-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de Parfait (v1.2.1 · 15,2 MB)">⬇ Baixar APK (v1.2.1 · 15,2 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Lopution/Parfait" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn" id="detail-gh-btn" href="https://github.com/Lopution/Parfait" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Parfait：开源无广的第三方 pixiv Android 客户端，免代理直连、离线小说与批量下载。An open-source, ad-free pixiv client for Android built with Flutter &amp; Rust.</p>
     <div class="metrics">
       <div class="metric"><b>★ 79</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1</b><span>forks</span></div>
-      <div class="metric"><b>Dart</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Dart</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=dart">#dart</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=illustration">#illustration</a><a class="tag" href="../../../index.html?q=manga">#manga</a><a class="tag" href="../../../index.html?q=material-design">#material-design</a><a class="tag" href="../../../index.html?q=novel">#novel</a><a class="tag" href="../../../index.html?q=novel-reader">#novel-reader</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=pixiv">#pixiv</a><a class="tag" href="../../../index.html?q=pixiv-client">#pixiv-client</a><a class="tag" href="../../../index.html?q=pixiv-downloader">#pixiv-downloader</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=ugoira">#ugoira</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -153,6 +147,20 @@ Parfait 1.2.1 brings a neutral gallery visual redesign with continuous superelli
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Lopution/Parfait/releases/download/v1.2.1/parfait-v1.2.1-github-arm64-v8a.apk" download rel="noopener">⬇ parfait-v1.2.1-github-arm64-v8a.apk</a><span class="muted">15,2 MB</span></li><li class="asset-item"><a href="https://github.com/Lopution/Parfait/releases/download/v1.2.1/parfait-v1.2.1-github-armeabi-v7a.apk" download rel="noopener">⬇ parfait-v1.2.1-github-armeabi-v7a.apk</a><span class="muted">14,6 MB</span></li><li class="asset-item"><a href="https://github.com/Lopution/Parfait/releases/download/v1.2.1/parfait-v1.2.1-symbols.zip" download rel="noopener">⬇ parfait-v1.2.1-symbols.zip</a><span class="muted">4,7 MB</span></li><li class="asset-item"><a href="https://github.com/Lopution/Parfait/releases/download/v1.2.1/update-manifest.json" download rel="noopener">⬇ update-manifest.json</a><span class="muted">736 B</span></li><li class="asset-item"><a href="https://github.com/Lopution/Parfait/releases/download/v1.2.1/update-manifest.sig" download rel="noopener">⬇ update-manifest.sig</a><span class="muted">97 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Parfait：开源无广的第三方 pixiv Android 客户端，免代理直连、离线小说与批量下载。An open-source, ad-free pixiv client for Android built with Flutter &amp; Rust.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=dart">#dart</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=illustration">#illustration</a><a class="tag" href="../../../index.html?q=manga">#manga</a><a class="tag" href="../../../index.html?q=material-design">#material-design</a><a class="tag" href="../../../index.html?q=novel">#novel</a><a class="tag" href="../../../index.html?q=novel-reader">#novel-reader</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=pixiv">#pixiv</a><a class="tag" href="../../../index.html?q=pixiv-client">#pixiv-client</a><a class="tag" href="../../../index.html?q=pixiv-downloader">#pixiv-downloader</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=ugoira">#ugoira</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 79 agora</span></div>
@@ -160,13 +168,22 @@ Parfait 1.2.1 brings a neutral gallery visual redesign with continuous superelli
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Lopution/Parfait" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/Lopution/Parfait/releases/download/v1.2.1/parfait-v1.2.1-github-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de Parfait (v1.2.1 · 15,2 MB)">⬇ Baixar APK (v1.2.1 · 15,2 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "Lopution/Parfait", "name": "Parfait", "owner": "Lopution", "description": "Parfait：开源无广的第三方 pixiv Android 客户端，免代理直连、离线小说与批量下载。An open-source, ad-free pixiv client for Android built with Flutter & Rust.", "html_url": "https://github.com/Lopution/Parfait", "homepage": "", "stars": 79, "forks": 1, "language": "Dart", "topics": ["android", "android-app", "dart", "flutter", "foss", "illustration", "manga", "material-design", "novel", "novel-reader", "open-source", "pixiv", "pixiv-client", "pixiv-downloader", "rust", "ugoira"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/70460628?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:36Z", "last_synced": "2026-12-28T02:48:13Z", "last_pushed": "2026-12-27T16:41:46Z", "created_at": "2026-10-02T09:31:45Z", "updated_at": "2026-12-27T06:33:37Z", "apk_url": "https://github.com/Lopution/Parfait/releases/download/v1.2.1/parfait-v1.2.1-github-arm64-v8a.apk", "apk_name": "parfait-v1.2.1-github-arm64-v8a.apk", "apk_size": 15899384, "apk_version": "v1.2.1", "apk_checked_at": "2026-12-28T02:47:34Z", "release_tag": "v1.2.1", "release_name": "v1.2.1", "release_body": "Parfait 1.2.1：全面升级纯中性画廊视觉、超椭圆圆角、OLED 纯黑主题与弹性光学透镜悬浮底栏；标签与作者屏蔽改为全本地持久化（支持离线与无上限），新增小说 TXT 导出独立目录与应用内 GitHub 更新加速源/测速，并修复首次点击更新必败及多项桌面/移动端稳定性问题。\n\n> 本项目是非官方客户端，与 pixiv Inc. 无关。\n\n## 本版亮点\n\n- **全平台中性画廊与视觉细节统一**：升级为纯中性画廊画布、白色设置卡片与连续超椭圆圆角，新增 OLED 纯黑模式、三卡片主题实时预览与单帧主题切换，移除缩略图边框线，并配备移动端弹性光学透镜悬浮底栏、弹性开关与锚点弹簧弹层。\n- **应用内更新加速源与首次更新修复**：「关于」页新增「更新源」设置与一键测速，默认「自动」优先直连 GitHub、不可达时自动切换内置加速源（支持自定义 HTTPS 加速前缀），同时修复首次点击「下载并安装」必败的问题并自动清理旧安装包。\n- **本地持久化屏蔽与小说 TXT 独立目录**：标签与作者屏蔽改为全本地持久化（离线可用且不再受 1 条上限限制，升级自动一次性迁移存量屏蔽），下载设置新增小说 TXT 导出独立目录。\n- **多端稳定性修复**：修复悬浮底栏偶发无法呼出、浏览历史漏记、桌面副标签页崩溃与快捷键误关隐藏弹层、Linux 无 NetworkManager 启动异常，以及小说冷重启错抓和 iOS 相册简介导出中断下载等问题。\n\n<details>\n<summary>完整更新列表<\/summary>\n\n### 新增\n\n- **应用内更新源与一键测速：** 「关于」页更新卡片新增「更新源」设置，默认「自动」模式优先直连 GitHub，不可达时自动切换内置加速源，并支持自定义 HTTPS 加速前缀与一键并行测速；所有清单与安装包仍经离线签名、大小、SHA-256、包名与签名证书校验。\n- **OLED 纯黑与主题实时预览：** 主题设置新增纯黑深色模式与浅色 / 深色 / 跟随系统三卡片实时预览，并采用单帧快照切换主题。\n- **小说 TXT 导出独立目录：** 下载设置中可单独指定小说 TXT 导出目录，未设置时沿用默认下载目录。\n\n### 变更\n\n- **全平台中性画廊视觉与细节统一：** 全平台界面升级为纯中性画廊画布、白色设置卡片与连续超椭圆圆角，移除缩略图边框线，统一全应用表面层级、边距、安全区、骨架屏与触控/无障碍细节；移动端配备弹性光学透镜悬浮底栏、弹性开关、断点轨道滑块与锚点弹簧弹层，桌面端优化原生侧边栏与主从导航体验。\n- **标签与作者屏蔽改为全本地持久化：** 标签与作者屏蔽不再受免费账号 1 条上限或离线限制，升级后自动从 Pixiv 服务端一次性迁移存量屏蔽（不再因重启丢失），备份覆盖导入同步替换全部本地屏蔽。\n\n### 修复\n\n- 修复应用内更新在升级过一次后，下次首次点击「下载并安装」必败的问题，并在检查更新时自动清理已安装过的旧安装包。\n- 修复悬浮胶囊底栏在回弹顶部下拉、短列表、近顶小幅上滑、标签/榜单切换或弹窗关闭后偶发无法呼出的问题。\n- 修复作品详情页与小说页浏览历史在切页或页面释放时偶发漏记的问题。\n- 修复桌面端打开副标签页崩溃与快捷键误关隐藏弹层的问题，以及无 NetworkManager 环境下 Linux 启动未捕获异常的问题。\n- 修复小说系列与本地小说冷重启重试拉错正文、小说搜索筛选参数丢失，以及 iOS 相册开启简介导出导致下载中断的问题。\n\n<\/details>\n\n## 下载哪个文件\n\n| 文件 | 适用设备 |\n|---|---|\n| `parfait-v1.2.1-github-arm64-v8a.apk` | 绝大多数手机，不确定就选它 |\n| `parfait-v1.2.1-github-armeabi-v7a.apk` | 较旧的 32 位设备 |\n\n需要 Android 10 或更高版本。`update-manifest.json` 和 `update-manifest.sig` 供应用内更新使用，`parfait-v1.2.1-symbols.zip` 是解析崩溃日志用的符号文件，都不用下载。已装 1.2.0 的直接覆盖安装即可，登录和数据都会保留。\n\n签名证书 SHA-256（与 1.2.0 相同，核对方式见 [README 常见问题](https://github.com/Lopution/Parfait/blob/main/README.md#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)）：\n\n```text\nD0:B4:1A:FC:87:B7:D2:07:51:1A:52:BD:8C:CC:A6:56:3C:67:3C:2D:F1:0A:67:71:D1:C3:38:4A:B6:5C:B1:12\n```\n\n## 反馈\n\n- [Issues](https://github.com/Lopution/Parfait/issues)：反馈时附上「我的 → 关于 → 导出日志」导出的日志会更好定位（提交前请确认没有不想公开的内容）\n- QQ 交流群：167853962\n- 邮箱：fuyian533@gmail.com\n\n---\n\n<details>\n<summary>English<\/summary>\n\nParfait 1.2.1 brings a neutral gallery visual redesign with continuous superellipse surfaces, OLED pure-black mode, live theme previews, and an elastic optical-lens floating dock; moves tag and author mutes to local per-account storage; adds a dedicated novel TXT export folder and in-app GitHub update mirrors with one-tap latency probing; and fixes first-tap update failures alongside desktop, mobile, and download stability bugs. Parfait is an unofficial pixiv client and is not affiliated with pixiv Inc.\n\n### Added\n\n- **In-app update mirrors & latency probe:** Added an Update Source picker to the About update card. Automatic mode (default) tries GitHub directly first and falls back to built-in mirrors when unreachable, with support for custom HTTPS mirror prefixes and one-tap parallel latency probing; all manifests and APKs still pass offline signature, size, SHA-256, package, and signer checks.\n- **OLED pure black & live theme previews:** Added OLED pure-black dark mode, 3-card live theme previews, and single-frame theme crossfade transitions.\n- **Dedicated novel TXT export folder:** Download settings can now specify a separate folder for novel TXT exports (falling back to the main download destination when unset).\n\n### Changed\n\n- **Neutral gallery redesign & visual consistency polish:** Upgraded all platforms to a pure neutral gallery canvas, white settings cards, and continuous superellipse surfaces; removed thumbnail hairlines and aligned surface tiers, spacing, safe areas, skeletons, and touch/accessibility details across the app; introduced the elastic optical-lens floating bottom dock, tactile switches, gapped-track sliders, anchor spring overlays, and refined desktop shell/master-detail navigation.\n- **Local per-accou", "release_date": "2026-12-03T07:48:35Z", "release_url": "https://github.com/Lopution/Parfait/releases/tag/v1.2.1", "release_prerelease": 0, "release_assets": [{"name": "parfait-v1.2.1-github-arm64-v8a.apk", "size": 15899384, "url": "https://github.com/Lopution/Parfait/releases/download/v1.2.1/parfait-v1.2.1-github-arm64-v8a.apk"}, {"name": "parfait-v1.2.1-github-armeabi-v7a.apk", "size": 15293910, "url": "https://github.com/Lopution/Parfait/releases/download/v1.2.1/parfait-v1.2.1-github-armeabi-v7a.apk"}, {"name": "parfait-v1.2.1-symbols.zip", "size": 4977610, "url": "https://github.com/Lopution/Parfait/releases/download/v1.2.1/parfait-v1.2.1-symbols.zip"}, {"name": "update-manifest.json", "size": 736, "url": "https://github.com/Lopution/Parfait/releases/download/v1.2.1/update-manifest.json"}, {"name": "update-manifest.sig", "size": 97, "url": "https://github.com/Lopution/Parfait/releases/download/v1.2.1/update-manifest.sig"}], "android_stores": [], "snapshots": [{"stars": 79, "forks": 1, "issues": 1, "at": "2026-12-27T22:51:33Z"}, {"stars": 79, "forks": 1, "issues": 1, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

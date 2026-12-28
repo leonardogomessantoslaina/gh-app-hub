@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>obsidian-smart-connections · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/1886014?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>obsidian-smart-connections</h1>
-        <div class="muted">brianpetro · brianpetro/obsidian-smart-connections</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/1886014?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>obsidian-smart-connections</h1>
+          <div class="muted">brianpetro · brianpetro/obsidian-smart-connections</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">4.7.2</span><span class="tag">Embeddings</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="brianpetro/obsidian-smart-connections" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://smartconnections.app" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/brianpetro/obsidian-smart-connections" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="brianpetro/obsidian-smart-connections" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://smartconnections.app" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/brianpetro/obsidian-smart-connections" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Embeddings</span>
-    </div>
-    <p class="about-text">Find related notes and excerpts while writing. Your link building copilot displays relevant content in graph + list view. A local embedding model powers semantic search. Zero setup. No API key.</p>
     <div class="metrics">
       <div class="metric"><b>★ 5.635</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 352</b><span>forks</span></div>
-      <div class="metric"><b>JavaScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>JavaScript</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=chatgpt">#chatgpt</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=embeddings">#embeddings</a><a class="tag" href="../../../index.html?q=gemini">#gemini</a><a class="tag" href="../../../index.html?q=obsidian">#obsidian</a><a class="tag" href="../../../index.html?q=obsidian-md">#obsidian-md</a><a class="tag" href="../../../index.html?q=obsidian-plugin">#obsidian-plugin</a><a class="tag" href="../../../index.html?q=related-items">#related-items</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -146,6 +140,20 @@ Footer Connections now uses a configurable display component instead of a single
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/brianpetro/obsidian-smart-connections/releases/download/4.7.2/main.js" download rel="noopener">⬇ main.js</a><span class="muted">1,5 MB</span></li><li class="asset-item"><a href="https://github.com/brianpetro/obsidian-smart-connections/releases/download/4.7.2/manifest.json" download rel="noopener">⬇ manifest.json</a><span class="muted">409 B</span></li><li class="asset-item"><a href="https://github.com/brianpetro/obsidian-smart-connections/releases/download/4.7.2/styles.css" download rel="noopener">⬇ styles.css</a><span class="muted">111 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Embeddings</span>
+    </div>
+    <p class="about-text">Find related notes and excerpts while writing. Your link building copilot displays relevant content in graph + list view. A local embedding model powers semantic search. Zero setup. No API key.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=chatgpt">#chatgpt</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=embeddings">#embeddings</a><a class="tag" href="../../../index.html?q=gemini">#gemini</a><a class="tag" href="../../../index.html?q=obsidian">#obsidian</a><a class="tag" href="../../../index.html?q=obsidian-md">#obsidian-md</a><a class="tag" href="../../../index.html?q=obsidian-plugin">#obsidian-plugin</a><a class="tag" href="../../../index.html?q=related-items">#related-items</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">7 leituras · 5.635 agora</span></div>
@@ -153,13 +161,22 @@ Footer Connections now uses a configurable display component instead of a single
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="brianpetro/obsidian-smart-connections" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://smartconnections.app" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "brianpetro/obsidian-smart-connections", "name": "obsidian-smart-connections", "owner": "brianpetro", "description": "Find related notes and excerpts while writing. Your link building copilot displays relevant content in graph + list view. A local embedding model powers semantic search. Zero setup. No API key.", "html_url": "https://github.com/brianpetro/obsidian-smart-connections", "homepage": "https://smartconnections.app", "owner_avatar": "https://avatars.githubusercontent.com/u/1886014?v=4", "language": "JavaScript", "license": null, "topics": ["chatgpt", "claude", "embeddings", "gemini", "obsidian", "obsidian-md", "obsidian-plugin", "related-items"], "stars": 5635, "forks": 352, "open_issues": 500, "created_at": "2022-12-26T20:21:13Z", "pushed_at": "2026-12-27T21:46:29Z", "first_seen": "2026-12-24T13:14:30Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T21:53:08Z", "release_tag": "4.7.2", "release_name": "4.7.2", "release_body": "# Smart Connections Core v4.7\n\n> [!NOTE] What's new in `v4.7.2`\n> Updated: Smart Environment\n> Updated: minimum Obsidian app version to 1.8.7\n> Added: Connections list display configuration\n\n## Related notes show up sooner. Change the anchor in place.\n\nSmart Connections still starts from the note in front of you. v4.7 removes the detour when another source should take over: choose a recent note, focus on one block, or drop a vault file onto Connections and let the list update in place.\n\nThe larger upgrade is underneath the list. Smart Environment v3 gets Connections ready sooner, adds more built-in local embedding models, and lets you switch models without restarting Obsidian or deleting the embeddings you may want to return to.\n\n![](https://smartconnections.app/assets/connections-target-menu-history-populated-core-crop-desktop-2026-07-30.png)\n\n> Update all installed Smart Plugins together, then restart Obsidian. Smart Connections Core v4.7 requires Smart Environment v3.\n\n## A stronger semantic engine before the first result\n\nConnections depends on the embedding model that turns your notes into semantic signals. v3 makes that choice less permanent and more useful:\n\n- Start using Connections sooner after opening Obsidian.\n- Choose from a broader built-in catalog, including more lightweight and multilingual local models.\n- Change the active model without deleting another model's stored embeddings.\n- Use the improved Environment Stats and source inspector when a note appears stale, skipped, or unexpectedly absent from results.\n\n![](https://smartconnections.app/assets/environment-settings-model-and-embedding-controls-embedding-chat-models-focused-crop-publication-srgb-2982b4f688a4-2026-07-29.png)\n\nLearn more about the release of [Smart Environment v3](https://smartconnections.app/smart-environment/releases/3-0/?utm_source=smart-connections-release).\n\n## Change the target without changing your workspace\n\nThe active note remains the calm default. When it is not the source you want, the target menu now gives you three direct alternatives:\n\n- Pick a recent Connections target.\n- Focus on a specific block inside the current note.\n- Drop another vault file onto the Connections view.\n\nThe related-note list updates around that source without making you navigate away first.\n\n![](https://smartconnections.app/assets/connections-target-menu-blocks-populated-core-crop-desktop-2026-07-27.png)\n\n## Keep a useful result set moving\n\nThe list menu now follows the same shared action system used across Smart Environment v3. Pause or refresh discovery, open a random connection, copy the list, or continue with the reviewed sources in Context or Graph without rebuilding the set by hand.\n\nSource menus elsewhere in the suite can also open Connections for the item you are already looking at. The workflow begins from the source, not from hunting down the right plugin command.\n\n![](https://smartconnections.app/assets/connections-list-menu-core-crop-desktop-2026-07-27.png)\n\n## Put Connections where it helps\n\nFooter Connections now uses a configurable display component instead of a single graph on/off switch. Choose the supported presentation that fits the note surface and screen size. Scores also follow the final displayed ranking score when another ranking step provides one, so the number beside a result better matches the order you see.\n\n![](https://smartconnections.app/assets/connections-settings-display-controls-display-components-focused-crop-publication-srgb-78a34afa1fca-2026-07-29.png)\n\n\n## Before / After\n\n| Before | With Smart Connections Core v4.7 |\n| --- | --- |\n| Connections could take longer to become ready after startup. | Smart Environment v3 reduces blocking and repeated startup work. |\n| Trying another embedding model felt like committing to a rebuild. | Switch models without deleting the previous model's stored embeddings. |\n| Retargeting often meant navigating to another note first. | Choose a recent note, a current-note block, or drop a file ", "release_date": "2026-08-06T12:06:31Z", "release_url": "https://github.com/brianpetro/obsidian-smart-connections/releases/tag/4.7.2", "release_prerelease": false, "release_assets": [{"name": "main.js", "size": 1526647, "url": "https://github.com/brianpetro/obsidian-smart-connections/releases/download/4.7.2/main.js"}, {"name": "manifest.json", "size": 409, "url": "https://github.com/brianpetro/obsidian-smart-connections/releases/download/4.7.2/manifest.json"}, {"name": "styles.css", "size": 113322, "url": "https://github.com/brianpetro/obsidian-smart-connections/releases/download/4.7.2/styles.css"}], "android_stores": [], "group": "model", "category": "embeddings", "history": [["2026-12-24T13:14:30Z", 5625], ["2026-12-25T19:27:59Z", 5627], ["2026-12-26T03:21:22Z", 5629], ["2026-12-26T20:48:32Z", 5633], ["2026-12-27T13:23:43Z", 5632], ["2026-12-27T19:55:47Z", 5633], ["2026-12-27T22:53:03Z", 5635]], "last_pushed": "2026-12-27T21:46:29Z", "snapshots": [{"at": "2026-12-24T13:14:30Z", "stars": 5625}, {"at": "2026-12-25T19:27:59Z", "stars": 5627}, {"at": "2026-12-26T03:21:22Z", "stars": 5629}, {"at": "2026-12-26T20:48:32Z", "stars": 5633}, {"at": "2026-12-27T13:23:43Z", "stars": 5632}, {"at": "2026-12-27T19:55:47Z", "stars": 5633}, {"at": "2026-12-27T22:53:03Z", "stars": 5635}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

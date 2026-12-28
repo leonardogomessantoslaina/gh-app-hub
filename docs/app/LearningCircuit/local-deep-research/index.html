@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>local-deep-research · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/185559241?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>local-deep-research</h1>
-        <div class="muted">LearningCircuit · LearningCircuit/local-deep-research</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/185559241?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>local-deep-research</h1>
+          <div class="muted">LearningCircuit · LearningCircuit/local-deep-research</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2.1.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="LearningCircuit/local-deep-research" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/LearningCircuit/local-deep-research" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="LearningCircuit/local-deep-research" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/LearningCircuit/local-deep-research" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local &amp; Encrypted.</p>
     <div class="metrics">
       <div class="metric"><b>★ 9.905</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.128</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=academia">#academia</a><a class="tag" href="../../../index.html?q=anthropic">#anthropic</a><a class="tag" href="../../../index.html?q=arxiv">#arxiv</a><a class="tag" href="../../../index.html?q=brave">#brave</a><a class="tag" href="../../../index.html?q=deep-research">#deep-research</a><a class="tag" href="../../../index.html?q=encryption">#encryption</a><a class="tag" href="../../../index.html?q=home-automation">#home-automation</a><a class="tag" href="../../../index.html?q=homeserver">#homeserver</a><a class="tag" href="../../../index.html?q=local">#local</a><a class="tag" href="../../../index.html?q=local-deep-research">#local-deep-research</a><a class="tag" href="../../../index.html?q=local-llm">#local-llm</a><a class="tag" href="../../../index.html?q=mistral">#mistral</a><a class="tag" href="../../../index.html?q=ollama">#ollama</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=pubmed">#pubmed</a><a class="tag" href="../../../index.html?q=research">#research</a><a class="tag" href="../../../index.html?q=research-tool">#research-tool</a><a class="tag" href="../../../index.html?q=retrieval-augmented-generation">#retrieval-augmented-generation</a><a class="tag" href="../../../index.html?q=searxng">#searxng</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -107,6 +101,20 @@ The PDF-only button on New Research is now a unified **Attach files** workflow f
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/LearningCircuit/local-deep-research/releases/download/v2.1.1/provenance.intoto.jsonl" download rel="noopener">⬇ provenance.intoto.jsonl</a><span class="muted">22 KB</span></li><li class="asset-item"><a href="https://github.com/LearningCircuit/local-deep-research/releases/download/v2.1.1/sbom-container-amd64.spdx.json" download rel="noopener">⬇ sbom-container-amd64.spdx.json</a><span class="muted">5,5 MB</span></li><li class="asset-item"><a href="https://github.com/LearningCircuit/local-deep-research/releases/download/v2.1.1/sbom-container-arm64.spdx.json" download rel="noopener">⬇ sbom-container-arm64.spdx.json</a><span class="muted">5,5 MB</span></li><li class="asset-item"><a href="https://github.com/LearningCircuit/local-deep-research/releases/download/v2.1.1/sbom-cyclonedx.json" download rel="noopener">⬇ sbom-cyclonedx.json</a><span class="muted">563 KB</span></li><li class="asset-item"><a href="https://github.com/LearningCircuit/local-deep-research/releases/download/v2.1.1/sbom-cyclonedx.json.bundle" download rel="noopener">⬇ sbom-cyclonedx.json.bundle</a><span class="muted">9 KB</span></li><li class="asset-item"><a href="https://github.com/LearningCircuit/local-deep-research/releases/download/v2.1.1/sbom-spdx.json" download rel="noopener">⬇ sbom-spdx.json</a><span class="muted">1,1 MB</span></li><li class="asset-item"><a href="https://github.com/LearningCircuit/local-deep-research/releases/download/v2.1.1/sbom-spdx.json.bundle" download rel="noopener">⬇ sbom-spdx.json.bundle</a><span class="muted">9 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local &amp; Encrypted.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=academia">#academia</a><a class="tag" href="../../../index.html?q=anthropic">#anthropic</a><a class="tag" href="../../../index.html?q=arxiv">#arxiv</a><a class="tag" href="../../../index.html?q=brave">#brave</a><a class="tag" href="../../../index.html?q=deep-research">#deep-research</a><a class="tag" href="../../../index.html?q=encryption">#encryption</a><a class="tag" href="../../../index.html?q=home-automation">#home-automation</a><a class="tag" href="../../../index.html?q=homeserver">#homeserver</a><a class="tag" href="../../../index.html?q=local">#local</a><a class="tag" href="../../../index.html?q=local-deep-research">#local-deep-research</a><a class="tag" href="../../../index.html?q=local-llm">#local-llm</a><a class="tag" href="../../../index.html?q=mistral">#mistral</a><a class="tag" href="../../../index.html?q=ollama">#ollama</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=pubmed">#pubmed</a><a class="tag" href="../../../index.html?q=research">#research</a><a class="tag" href="../../../index.html?q=research-tool">#research-tool</a><a class="tag" href="../../../index.html?q=retrieval-augmented-generation">#retrieval-augmented-generation</a><a class="tag" href="../../../index.html?q=searxng">#searxng</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">5 leituras · 9.905 agora</span></div>
@@ -114,13 +122,22 @@ The PDF-only button on New Research is now a unified **Attach files** workflow f
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="LearningCircuit/local-deep-research" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/LearningCircuit/local-deep-research" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "LearningCircuit/local-deep-research", "name": "local-deep-research", "owner": "LearningCircuit", "description": " ~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local & Encrypted.", "html_url": "https://github.com/LearningCircuit/local-deep-research", "homepage": "", "stars": 9905, "forks": 1128, "language": "Python", "topics": ["academia", "anthropic", "arxiv", "brave", "deep-research", "encryption", "home-automation", "homeserver", "local", "local-deep-research", "local-llm", "mistral", "ollama", "openai", "pubmed", "research", "research-tool", "retrieval-augmented-generation", "searxng", "self-hosted"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/185559241?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:49Z", "last_synced": "2026-12-28T07:55:10Z", "last_pushed": "2026-12-28T07:48:28Z", "created_at": "2025-02-09T15:41:32Z", "updated_at": "2026-12-28T07:29:55Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:18Z", "release_tag": "v2.1.1", "release_name": "Release 2.1.1", "release_body": "## Citation excerpt cards, unified file & image attachments, and hybrid collection search\n\nReports now let you inspect the exact passage behind every numbered citation without leaving the page, the New Research composer accepts both documents and images together, and document collection searches now combine exact keyword lookup with semantic retrieval. Alongside these additions, academic search engines preserve full abstracts, Auto Research links plan questions directly to the live draft, and background backups and large history databases are gentler on disk and load times.\n\n### Notable changes before upgrading\n\n- **New Library and Auto Research downloads default to Text Only** (#11532, #11502): New Libraries, batches without an explicit download mode, and Auto Research runs now keep extracted text and source metadata without saving original PDFs. Existing preferences and stored files are unchanged.\n  - *What to do:* To keep original PDFs for Library downloads, select **Library → PDF Storage → Database (Encrypted)**. To keep them for Auto Research, enable **Keep source PDFs** in Auto Research settings.\n- **Automated benchmarks require an explicit grader model** (#11452, #11556): New profiles no longer fall back to a hard-coded grader; existing saved choices are unaffected.\n  - *What to do:* Pick a grader in **Evaluation Model Settings**, or update CLI scripts to set `LDR_BENCHMARK_EVALUATION_MODEL` or pass `--eval-model` and `--eval-provider` to `simpleqa`, `browsecomp`, or `compare`.\n- **Restricted parser worker environment and bounded image OCR** (#6545, #11566): Document parser subprocesses now receive a limited set of environment variables, and image OCR runs inside the bounded parser.\n  - *What to do:* Check custom parser installations against `docs/library-and-rag.md`, and upload multi-page image scans one page at a time.\n\n### Interactive citation cards and relabelling\n\nHovering over, focusing, or tapping a numbered citation in a report now opens a card displaying the saved search snippet or fetched page passage, academic metadata (authors, venue, year, citation count), source domain and type, and journal-quality tier (#5903). Cards include quick actions to save or open the source in your Library, add the passage to notes, copy a citation, step through repeated citations of the same source, or jump to its Sources entry.\n\n- **In-card highlighting and provenance:** Cards automatically highlight exact quoted passages (#11370), search-matched terms (#11468, #9392), or a closely related sentence in the saved text—all in the browser with no extra model call—and clearly label AI-generated fetch summaries so they are not treated as verbatim quotes (#5903). New `langgraph-agent` reports also retain fetched page reads for viewing inside the card.\n- **Optional citation relabelling** (#11048): A new **Citation Excerpts** setting (`report.citation_excerpts`) lets you keep original numbers (default), condense multiple passages from the same source under one number, or assign sub-indices such as `[7a]` and `[7b]`. In Sub-indices mode, Markdown, PDF, ODT, LaTeX, and Quarto exports list each labelled passage beneath its source.\n\n### Unified document and image attachments\n\nThe PDF-only button on New Research is now a unified **Attach files** workflow for documents and images (#11441, #11445). You can pick, paste, or drop documents and images together, preview and edit extracted document text before submitting, and place file or image references at the cursor or leave them after your question for text or vision-capable models to read.\n\n### Collection search, Library reading, and academic abstracts\n\n- **Hybrid and indexed keyword collection search** (#9716, #9800): Collection searches and AI Hybrid now prioritize exact wording alongside semantic matches, while supporting strict `keyword:` phrase and term lookup. Research agents can page through indexed collection matches, group results to one passage per document, and inspect neighboring pa", "release_date": "2026-12-24T18:20:43Z", "release_url": "https://github.com/LearningCircuit/local-deep-research/releases/tag/v2.1.1", "release_prerelease": 0, "release_assets": [{"name": "provenance.intoto.jsonl", "size": 22940, "url": "https://github.com/LearningCircuit/local-deep-research/releases/download/v2.1.1/provenance.intoto.jsonl"}, {"name": "sbom-container-amd64.spdx.json", "size": 5804479, "url": "https://github.com/LearningCircuit/local-deep-research/releases/download/v2.1.1/sbom-container-amd64.spdx.json"}, {"name": "sbom-container-arm64.spdx.json", "size": 5796550, "url": "https://github.com/LearningCircuit/local-deep-research/releases/download/v2.1.1/sbom-container-arm64.spdx.json"}, {"name": "sbom-cyclonedx.json", "size": 576373, "url": "https://github.com/LearningCircuit/local-deep-research/releases/download/v2.1.1/sbom-cyclonedx.json"}, {"name": "sbom-cyclonedx.json.bundle", "size": 9013, "url": "https://github.com/LearningCircuit/local-deep-research/releases/download/v2.1.1/sbom-cyclonedx.json.bundle"}, {"name": "sbom-spdx.json", "size": 1184656, "url": "https://github.com/LearningCircuit/local-deep-research/releases/download/v2.1.1/sbom-spdx.json"}, {"name": "sbom-spdx.json.bundle", "size": 9021, "url": "https://github.com/LearningCircuit/local-deep-research/releases/download/v2.1.1/sbom-spdx.json.bundle"}], "android_stores": [], "snapshots": [{"stars": 9903, "forks": 1124, "issues": 2810, "at": "2026-12-27T22:51:33Z"}, {"stars": 9903, "forks": 1124, "issues": 2810, "at": "2026-12-27T22:52:19Z"}, {"stars": 9904, "forks": 1125, "issues": 2821, "at": "2026-12-28T02:47:59Z"}, {"stars": 9904, "forks": 1125, "issues": 2821, "at": "2026-12-28T02:48:50Z"}, {"stars": 9905, "forks": 1128, "issues": 2817, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

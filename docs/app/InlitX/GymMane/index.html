@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>GymMane · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/193412982?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>GymMane</h1>
-        <div class="muted">InlitX · InlitX/GymMane</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/193412982?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>GymMane</h1>
+          <div class="muted">InlitX · InlitX/GymMane</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v2.10.0 · 66,0 MB)">⬇ APK</span><span class="release-tag">v2.10.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/InlitX/GymMane/releases/download/v2.10.0/GymMane-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de GymMane (v2.10.0 · 66,0 MB)">⬇ Baixar APK (v2.10.0 · 66,0 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="InlitX/GymMane" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://inlitx.github.io/GymMane/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/InlitX/GymMane" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/InlitX/GymMane/releases/download/v2.10.0/GymMane-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de GymMane (v2.10.0 · 66,0 MB)">⬇ Baixar APK (v2.10.0 · 66,0 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="InlitX/GymMane" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://inlitx.github.io/GymMane/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/InlitX/GymMane" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Offline gym log for Android. No account, no ads, no internet.</p>
     <div class="metrics">
       <div class="metric"><b>★ 2.707</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 323</b><span>forks</span></div>
-      <div class="metric"><b>Dart</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Dart</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=bodybuilding">#bodybuilding</a><a class="tag" href="../../../index.html?q=dart">#dart</a><a class="tag" href="../../../index.html?q=exercises">#exercises</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=fitness">#fitness</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=gym">#gym</a><a class="tag" href="../../../index.html?q=gym-app">#gym-app</a><a class="tag" href="../../../index.html?q=health">#health</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=workout">#workout</a><a class="tag" href="../../../index.html?q=workout-app">#workout-app</a><a class="tag" href="../../../index.html?q=workout-tracker">#workout-tracker</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -167,6 +161,20 @@ helps more people find it.
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/InlitX/GymMane/releases/download/v2.10.0/GymMane-arm64-v8a.apk" download rel="noopener">⬇ GymMane-arm64-v8a.apk</a><span class="muted">66,0 MB</span></li><li class="asset-item"><a href="https://github.com/InlitX/GymMane/releases/download/v2.10.0/GymMane-WearOS.apk" download rel="noopener">⬇ GymMane-WearOS.apk</a><span class="muted">96,0 MB</span></li><li class="asset-item"><a href="https://github.com/InlitX/GymMane/releases/download/v2.10.0/GymMane-armeabi-v7a.apk" download rel="noopener">⬇ GymMane-armeabi-v7a.apk</a><span class="muted">65,6 MB</span></li><li class="asset-item"><a href="https://github.com/InlitX/GymMane/releases/download/v2.10.0/GymMane-x86_64.apk" download rel="noopener">⬇ GymMane-x86_64.apk</a><span class="muted">67,4 MB</span></li><li class="asset-item"><a href="https://github.com/InlitX/GymMane/releases/download/v2.10.0/gymmane-selfhost-linux-arm64.tar.gz" download rel="noopener">⬇ gymmane-selfhost-linux-arm64.tar.gz</a><span class="muted">53,8 MB</span></li><li class="asset-item"><a href="https://github.com/InlitX/GymMane/releases/download/v2.10.0/gymmane-selfhost-linux-x64.tar.gz" download rel="noopener">⬇ gymmane-selfhost-linux-x64.tar.gz</a><span class="muted">54,0 MB</span></li><li class="asset-item"><a href="https://github.com/InlitX/GymMane/releases/download/v2.10.0/gymmane-selfhost-macos-arm64.tar.gz" download rel="noopener">⬇ gymmane-selfhost-macos-arm64.tar.gz</a><span class="muted">53,6 MB</span></li><li class="asset-item"><a href="https://github.com/InlitX/GymMane/releases/download/v2.10.0/gymmane-selfhost-windows-x64.zip" download rel="noopener">⬇ gymmane-selfhost-windows-x64.zip</a><span class="muted">54,7 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Offline gym log for Android. No account, no ads, no internet.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=bodybuilding">#bodybuilding</a><a class="tag" href="../../../index.html?q=dart">#dart</a><a class="tag" href="../../../index.html?q=exercises">#exercises</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=fitness">#fitness</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=gym">#gym</a><a class="tag" href="../../../index.html?q=gym-app">#gym-app</a><a class="tag" href="../../../index.html?q=health">#health</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=workout">#workout</a><a class="tag" href="../../../index.html?q=workout-app">#workout-app</a><a class="tag" href="../../../index.html?q=workout-tracker">#workout-tracker</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">12 leituras · 2.707 agora</span></div>
@@ -174,13 +182,22 @@ helps more people find it.
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="InlitX/GymMane" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/InlitX/GymMane/releases/download/v2.10.0/GymMane-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de GymMane (v2.10.0 · 66,0 MB)">⬇ Baixar APK (v2.10.0 · 66,0 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "InlitX/GymMane", "name": "GymMane", "owner": "InlitX", "description": " Offline gym log for Android. No account, no ads, no internet.", "html_url": "https://github.com/InlitX/GymMane", "homepage": "https://inlitx.github.io/GymMane/", "stars": 2707, "forks": 323, "language": "Dart", "topics": ["android", "bodybuilding", "dart", "exercises", "f-droid", "fitness", "flutter", "gym", "gym-app", "health", "privacy", "self-hosted", "workout", "workout-app", "workout-tracker"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/193412982?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:19Z", "last_synced": "2026-12-28T07:54:16Z", "last_pushed": "2026-12-27T00:01:20Z", "created_at": "2026-08-05T12:02:49Z", "updated_at": "2026-12-28T07:42:19Z", "apk_url": "https://github.com/InlitX/GymMane/releases/download/v2.10.0/GymMane-arm64-v8a.apk", "apk_name": "GymMane-arm64-v8a.apk", "apk_size": 69160506, "apk_version": "v2.10.0", "apk_checked_at": "2026-12-27T21:50:02Z", "release_tag": "v2.10.0", "release_name": "GymMane v2.10.0", "release_body": "# GymMane 2.10.0\r\n\r\nA **month widget**, **past weeks on Home**, **measurements over time**,\r\n**your own ingredients** in a dish, and a long list of fixes, most of them\r\nreported by you.\r\n\r\nThe app is still free, with no account, no ads, no subscription and **no\r\n`INTERNET` permission**.\r\n\r\n> [!NOTE]\r\n> **Which file do I download?** Almost every phone takes `arm64-v8a`. If it\r\n> refuses to install, try `armeabi-v7a`. `x86_64` is for emulators.\r\n> `GymMane-WearOS.apk` installs on any watch, see\r\n> [WEAR.md](https://github.com/InlitX/GymMane/blob/main/WEAR.md).\r\n\r\n> [!IMPORTANT]\r\n> **Do you self-host on Windows?** Please update. In 2.9.0 someone on your\r\n> network could read files from the server without the password.\r\n\r\n## ✨ New\r\n\r\n### 📅 Month widget\r\nThe days you trained this month, on your home screen (#682)\r\n\r\n### 🏠 Past weeks on Home\r\nSwipe the week back, see what you did, and fill in a day you missed (#674)\r\n\r\n### 📏 Measurements over time\r\nSee the change over 30 days, 90 days, a year or everything, open the full\r\nhistory, and log in steps of 0.1 (#609, #622)\r\n\r\n### 🥣 Your own ingredients\r\nType in an ingredient while you build a dish, just for that dish or saved to\r\nyour foods too (#631)\r\n\r\n### 🏋️ In the workout\r\n- The **rep range** shows on exercises done one side at a time, with bigger\r\n  boxes (#665)\r\n- **Hold the number of a set** and drag it to move it (#623)\r\n- Exercises in a **superset** are grouped in the bar at the top (#664)\r\n- **Bigger reps and weight** (#557)\r\n- Tap a number on the **ruler** to go to it (#624)\r\n\r\n### 💪 Strength and Wilks\r\nFill them in with your best lifts from your workouts (#610)\r\n\r\n## 🌍 Languages\r\n- **Russian**, by @alexmikheen, and **Arabic**, by @y4hya3, brought up to date\r\n- **Indonesian** steps for all 515 exercises, by @rfbnr (#626)\r\n\r\n## 🛠️ Improvements\r\n- The sauna and cold plunge note comes **after** the session (@jbinder, #573)\r\n- A warmer light theme\r\n- Nutrition, routines, progress and settings polished\r\n\r\n## 🐞 Fixes\r\n- **Widgets on One UI**: previews in the picker, the 1x1 \"done or not\" is\r\n  back, and water, protein and calories should blur like the rest (#642, #516)\r\n- \"**Vs last time**\" compares each exercise with the last time you did it (#659)\r\n- Changing your plan no longer unticks days you already did (#672)\r\n- Skipping the last exercise ends the workout, and the voice says the right\r\n  one (#620, #621)\r\n- Editing a recovery session keeps its exact time (@jbinder, #607)\r\n- The weight box lines up with the reps (#668)\r\n- The recap counts your records from the first year, and its calendar has\r\n  seven days a week (#628, #618)\r\n- The food weight is always in grams (#648)\r\n- Each notch of the watch crown moves the weight by one (#649)\r\n- Photos keep the date they were taken (#650)\r\n- The self-hosted web no longer opens to a black screen (#611)\r\n- Two exercises show the right drawing (@LeBohdan)\r\n\r\n---\r\n\r\nSome new texts are only in English and Spanish for now. Want GymMane in your\r\nlanguage? See\r\n[TRANSLATING.md](https://github.com/InlitX/GymMane/blob/main/TRANSLATING.md).\r\n\r\nThanks to everyone who opened issues, and to @jbinder, @rfbnr, @alexmikheen,\r\n@y4hya3 and @LeBohdan for their pull requests.\r\n\r\nFree and open source under **GPL-3.0**. If it's useful to you, a ⭐ on the repo\r\nhelps more people find it.\r\n\r\n> [!TIP]\r\n> **More apps by me** at **[inlitxapps.github.io](https://inlitxapps.github.io/)**:\r\n> free, open source and no account, like GymMane.", "release_date": "2026-12-27T00:01:20Z", "release_url": "https://github.com/InlitX/GymMane/releases/tag/v2.10.0", "release_prerelease": 0, "release_assets": [{"name": "GymMane-arm64-v8a.apk", "size": 69160506, "url": "https://github.com/InlitX/GymMane/releases/download/v2.10.0/GymMane-arm64-v8a.apk"}, {"name": "GymMane-WearOS.apk", "size": 100611696, "url": "https://github.com/InlitX/GymMane/releases/download/v2.10.0/GymMane-WearOS.apk"}, {"name": "GymMane-armeabi-v7a.apk", "size": 68806166, "url": "https://github.com/InlitX/GymMane/releases/download/v2.10.0/GymMane-armeabi-v7a.apk"}, {"name": "GymMane-x86_64.apk", "size": 70653534, "url": "https://github.com/InlitX/GymMane/releases/download/v2.10.0/GymMane-x86_64.apk"}, {"name": "gymmane-selfhost-linux-arm64.tar.gz", "size": 56398222, "url": "https://github.com/InlitX/GymMane/releases/download/v2.10.0/gymmane-selfhost-linux-arm64.tar.gz"}, {"name": "gymmane-selfhost-linux-x64.tar.gz", "size": 56590322, "url": "https://github.com/InlitX/GymMane/releases/download/v2.10.0/gymmane-selfhost-linux-x64.tar.gz"}, {"name": "gymmane-selfhost-macos-arm64.tar.gz", "size": 56165777, "url": "https://github.com/InlitX/GymMane/releases/download/v2.10.0/gymmane-selfhost-macos-arm64.tar.gz"}, {"name": "gymmane-selfhost-windows-x64.zip", "size": 57407404, "url": "https://github.com/InlitX/GymMane/releases/download/v2.10.0/gymmane-selfhost-windows-x64.zip"}], "android_stores": [], "snapshots": [{"stars": 2697, "forks": 323, "issues": 39, "at": "2026-12-27T19:52:50Z"}, {"stars": 2697, "forks": 323, "issues": 39, "at": "2026-12-27T19:53:58Z"}, {"stars": 2697, "forks": 323, "issues": 39, "at": "2026-12-27T19:54:56Z"}, {"stars": 2699, "forks": 323, "issues": 38, "at": "2026-12-27T21:49:23Z"}, {"stars": 2699, "forks": 323, "issues": 38, "at": "2026-12-27T21:50:16Z"}, {"stars": 2699, "forks": 323, "issues": 38, "at": "2026-12-27T21:51:07Z"}, {"stars": 2699, "forks": 323, "issues": 38, "at": "2026-12-27T22:07:40Z"}, {"stars": 2699, "forks": 323, "issues": 38, "at": "2026-12-27T22:08:30Z"}, {"stars": 2699, "forks": 323, "issues": 38, "at": "2026-12-27T22:09:17Z"}, {"stars": 2700, "forks": 323, "issues": 38, "at": "2026-12-27T22:51:33Z"}, {"stars": 2702, "forks": 323, "issues": 39, "at": "2026-12-28T02:47:59Z"}, {"stars": 2707, "forks": 323, "issues": 39, "at": "2026-12-28T07:54:03Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>cleanyourtv · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/94786511?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>cleanyourtv</h1>
-        <div class="muted">Gathin23 · Gathin23/cleanyourtv</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/94786511?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>cleanyourtv</h1>
+          <div class="muted">Gathin23 · Gathin23/cleanyourtv</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v3.8.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Gathin23/cleanyourtv" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://cleanyour.tv" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Gathin23/cleanyourtv" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Gathin23/cleanyourtv" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://cleanyour.tv" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/Gathin23/cleanyourtv" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.</p>
     <div class="metrics">
       <div class="metric"><b>★ 67.119</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 8.990</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=adb">#adb</a><a class="tag" href="../../../index.html?q=adblock">#adblock</a><a class="tag" href="../../../index.html?q=android-tv">#android-tv</a><a class="tag" href="../../../index.html?q=android-tv-launcher">#android-tv-launcher</a><a class="tag" href="../../../index.html?q=apple-tv">#apple-tv</a><a class="tag" href="../../../index.html?q=bloatware-removal">#bloatware-removal</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=debloat">#debloat</a><a class="tag" href="../../../index.html?q=fire-tv">#fire-tv</a><a class="tag" href="../../../index.html?q=google-tv">#google-tv</a><a class="tag" href="../../../index.html?q=launcher">#launcher</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=smart-tv">#smart-tv</a><a class="tag" href="../../../index.html?q=sony-bravia">#sony-bravia</a><a class="tag" href="../../../index.html?q=tcl">#tcl</a><a class="tag" href="../../../index.html?q=vibe-coding">#vibe-coding</a><a class="tag" href="../../../index.html?q=xiaomi">#xiaomi</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -125,6 +119,20 @@ Small fixes and opt-in switches. Nothing changes unless your TV needed the fix o
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=adb">#adb</a><a class="tag" href="../../../index.html?q=adblock">#adblock</a><a class="tag" href="../../../index.html?q=android-tv">#android-tv</a><a class="tag" href="../../../index.html?q=android-tv-launcher">#android-tv-launcher</a><a class="tag" href="../../../index.html?q=apple-tv">#apple-tv</a><a class="tag" href="../../../index.html?q=bloatware-removal">#bloatware-removal</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=debloat">#debloat</a><a class="tag" href="../../../index.html?q=fire-tv">#fire-tv</a><a class="tag" href="../../../index.html?q=google-tv">#google-tv</a><a class="tag" href="../../../index.html?q=launcher">#launcher</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=smart-tv">#smart-tv</a><a class="tag" href="../../../index.html?q=sony-bravia">#sony-bravia</a><a class="tag" href="../../../index.html?q=tcl">#tcl</a><a class="tag" href="../../../index.html?q=vibe-coding">#vibe-coding</a><a class="tag" href="../../../index.html?q=xiaomi">#xiaomi</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">60 leituras · 67.119 agora</span></div>
@@ -132,13 +140,22 @@ Small fixes and opt-in switches. Nothing changes unless your TV needed the fix o
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Gathin23/cleanyourtv" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://cleanyour.tv" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "Gathin23/cleanyourtv", "name": "cleanyourtv", "owner": "Gathin23", "description": "Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.", "html_url": "https://github.com/Gathin23/cleanyourtv", "homepage": "https://cleanyour.tv", "stars": 67119, "forks": 8990, "language": "Python", "topics": ["adb", "adblock", "android-tv", "android-tv-launcher", "apple-tv", "bloatware-removal", "claude-code", "debloat", "fire-tv", "google-tv", "launcher", "privacy", "smart-tv", "sony-bravia", "tcl", "vibe-coding", "xiaomi"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/94786511?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:42Z", "last_synced": "2026-12-28T02:49:00Z", "last_pushed": "2026-12-27T17:05:07Z", "created_at": "2026-10-17T08:12:35Z", "updated_at": "2026-12-28T02:43:10Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:51:06Z", "release_tag": "v3.8.0", "release_name": "CleanYourTV 3.8: the holiday edition", "release_body": "Thirteen days, **117 pull requests from 56 people**. CleanYourTV 3.8 is the **holiday edition**: the Christmas and New Year themes now bring a festive skin with them, fairy lights that light with your Wi-Fi signal, a tree or a star for Settings, and snow or confetti over the first Home of the day.\n\nSince v3.7.0: **552 TV models** (from 542), **150 brands** (from 148), **43 add-ons** (from 41), **310 projects in the showcase** (from 301), the README in **20 languages** (from 17), **117 pull requests from 56 people**. No binaries, as always: build the launcher with `launcher/build-and-install.sh`.\n\n## Highlights\n- **The winter skins**: apply `themes/christmas` or `themes/new-year` and Home dresses up for the holidays, then switches itself off (7 January for Christmas, so Orthodox Christmas is covered, and 3 January for New Year)\n- **Two new add-ons**: **Overhead**, a screensaver of the aircraft above a place you choose (#4881), and **Jain Panchang**, an offline Jain calendar (#5038)\n- **The README in Hungarian, Bengali and Persian** (#4947, #4940, #4960)\n- **Launcher fixes** for Xiaomi standby, Hisense's Launch Management and the Input key (below)\n- **310 projects in the showcase**, from a doorbell camera card over what's playing to a zero-UI key remapper\n\n## The winter skins\nCode-drawn, like the Diwali diya, so the whole skin adds under 8 KB to the launcher.\n- **Fairy lights on the network pill**: five bulbs on a wire that light from the left with the signal and go dark offline. Red, gold, green and blue for Christmas, gold and silver for New Year. They twinkle gently on Wi-Fi and burn steady on Ethernet\n- **A Christmas tree on Settings** that sways when you focus it; for New Year, a gold star that turns and sparkles\n- **The bell on Inputs**, swinging when focused\n- **Snow over the first Home of the day** for Christmas, a burst of confetti for New Year\n- **\"Merry Christmas\" and \"Happy New Year\"** in all 36 launcher languages\n- **Reduced motion is respected**: no twinkle, no sway, no snow\n- Any theme can turn them on with `\"seasonal_skin\": \"christmas\"` or `\"new-year\"` and an end date in `festival_until`. Launchers before 3.8 ignore the key and keep the photos\n\nThank you to @giorgiabosello, whose Christmas skin in #2801 first put a tree and snow on this Home screen.\n\nTry it: `tools/theme.sh themes/christmas` (or `theme.ps1` on Windows), no rebuild needed once you're on 3.8.\n\n## Launcher 3.8\nSmall fixes and opt-in switches. Nothing changes unless your TV needed the fix or your config turns a switch on.\n- **Xiaomi standby**: building with `-PlauncherProcessName=:home` keeps the launcher alive across STR standby on MFTP0 sets (#4994)\n- **Hisense Launch Management** can list the launcher, through `BOOT_LISTING` (#4877)\n- **The Input key** opens the stock switcher when the vendor panel does not start (#4884)\n- **`home_long_press_home`**: a held Home can open the system's notification panel (#4918)\n- **`power_menu_via_settings`**: the power entry opens the About page instead of a power dialog, for sets that block it (#4984)\n- **`game_day`** shows when each game starts (#4908)\n- **The clock screensaver** follows `wallpaper_true_color` (#4934)\n- **Cold start** no longer waits on a read-only USB drive (#4909)\n- **Fixes**: a double hold when DOWN shares the previous UP's event time (#4969), the CPU figure across a Home resume (#4966), Google TV voice search results stay on screen with `stock_home_redirect` (#4259)\n\n## Add-ons\n- **Overhead** (#4881) and **Jain Panchang** (#5038), new\n- **Photo screensaver**: Bing's photo of the day, opt-in and credited (#4901), sharp pictures at a 4K panel's own resolution (#4325), a typed town for the weather (#4324) and shuffle (#4323)\n- **Hindi Panchang**: polar sun handling and TV polish (#4924), short winter days (#4805), Baisakhi every year (#4803)\n- **Releases** follows the clock and the queue (#4809, #4892); **Frigate Glance** ignores a key held before a card appears (#5025)\n\n## Tools and safety\n- *", "release_date": "2026-12-21T14:39:35Z", "release_url": "https://github.com/Gathin23/cleanyourtv/releases/tag/v3.8.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 66461, "forks": 8877, "issues": 228, "at": "2026-12-24T19:46:37Z"}, {"stars": 66461, "forks": 8877, "issues": 228, "at": "2026-12-24T19:47:03Z"}, {"stars": 66461, "forks": 8877, "issues": 228, "at": "2026-12-24T19:47:28Z"}, {"stars": 66490, "forks": 8880, "issues": 229, "at": "2026-12-25T00:05:29Z"}, {"stars": 66490, "forks": 8880, "issues": 229, "at": "2026-12-25T00:05:53Z"}, {"stars": 66490, "forks": 8880, "issues": 229, "at": "2026-12-25T00:06:18Z"}, {"stars": 66517, "forks": 8882, "issues": 229, "at": "2026-12-25T05:50:47Z"}, {"stars": 66517, "forks": 8882, "issues": 229, "at": "2026-12-25T05:51:11Z"}, {"stars": 66517, "forks": 8882, "issues": 229, "at": "2026-12-25T05:51:35Z"}, {"stars": 66574, "forks": 8883, "issues": 136, "at": "2026-12-25T13:33:23Z"}, {"stars": 66574, "forks": 8883, "issues": 136, "at": "2026-12-25T13:33:48Z"}, {"stars": 66574, "forks": 8883, "issues": 136, "at": "2026-12-25T13:34:13Z"}, {"stars": 66626, "forks": 8894, "issues": 148, "at": "2026-12-25T19:26:51Z"}, {"stars": 66626, "forks": 8894, "issues": 148, "at": "2026-12-25T19:27:15Z"}, {"stars": 66626, "forks": 8894, "issues": 149, "at": "2026-12-25T19:27:38Z"}, {"stars": 66626, "forks": 8894, "issues": 149, "at": "2026-12-25T19:36:22Z"}, {"stars": 66626, "forks": 8894, "issues": 149, "at": "2026-12-25T19:36:49Z"}, {"stars": 66626, "forks": 8894, "issues": 149, "at": "2026-12-25T19:37:15Z"}, {"stars": 66656, "forks": 8900, "issues": 155, "at": "2026-12-25T23:32:59Z"}, {"stars": 66656, "forks": 8900, "issues": 155, "at": "2026-12-25T23:33:25Z"}, {"stars": 66656, "forks": 8900, "issues": 155, "at": "2026-12-25T23:33:50Z"}, {"stars": 66683, "forks": 8903, "issues": 158, "at": "2026-12-26T03:20:08Z"}, {"stars": 66683, "forks": 8903, "issues": 158, "at": "2026-12-26T03:20:34Z"}, {"stars": 66683, "forks": 8903, "issues": 158, "at": "2026-12-26T03:20:59Z"}, {"stars": 66748, "forks": 8920, "issues": 155, "at": "2026-12-26T10:33:50Z"}, {"stars": 66748, "forks": 8920, "issues": 155, "at": "2026-12-26T10:34:18Z"}, {"stars": 66748, "forks": 8920, "issues": 155, "at": "2026-12-26T10:34:45Z"}, {"stars": 66808, "forks": 8932, "issues": 167, "at": "2026-12-26T16:38:02Z"}, {"stars": 66808, "forks": 8932, "issues": 167, "at": "2026-12-26T16:38:29Z"}, {"stars": 66808, "forks": 8932, "issues": 167, "at": "2026-12-26T16:38:56Z"}, {"stars": 66847, "forks": 8936, "issues": 171, "at": "2026-12-26T20:47:17Z"}, {"stars": 66847, "forks": 8936, "issues": 171, "at": "2026-12-26T20:47:45Z"}, {"stars": 66847, "forks": 8936, "issues": 171, "at": "2026-12-26T20:48:10Z"}, {"stars": 66875, "forks": 8942, "issues": 177, "at": "2026-12-27T00:36:18Z"}, {"stars": 66876, "forks": 8942, "issues": 177, "at": "2026-12-27T00:36:46Z"}, {"stars": 66876, "forks": 8942, "issues": 177, "at": "2026-12-27T00:37:12Z"}, {"stars": 66916, "forks": 8949, "issues": 181, "at": "2026-12-27T06:32:33Z"}, {"stars": 66916, "forks": 8949, "issues": 181, "at": "2026-12-27T06:32:59Z"}, {"stars": 66916, "forks": 8949, "issues": 181, "at": "2026-12-27T06:33:26Z"}, {"stars": 66984, "forks": 8959, "issues": 182, "at": "2026-12-27T13:22:27Z"}, {"stars": 66984, "forks": 8959, "issues": 182, "at": "2026-12-27T13:22:54Z"}, {"stars": 66984, "forks": 8960, "issues": 182, "at": "2026-12-27T13:23:20Z"}, {"stars": 66992, "forks": 8958, "issues": 183, "at": "2026-12-27T13:55:05Z"}, {"stars": 66992, "forks": 8958, "issues": 183, "at": "2026-12-27T13:55:31Z"}, {"stars": 66992, "forks": 8958, "issues": 183, "at": "2026-12-27T13:55:57Z"}, {"stars": 67044, "forks": 8973, "issues": 133, "at": "2026-12-27T18:49:56Z"}, {"stars": 67044, "forks": 8973, "issues": 133, "at": "2026-12-27T18:50:22Z"}, {"stars": 67044, "forks": 8973, "issues": 133, "at": "2026-12-27T18:50:50Z"}, {"stars": 67052, "forks": 8973, "issues": 136, "at": "2026-12-27T19:52:50Z"}, {"stars": 67052, "forks": 8973, "issues": 136, "at": "2026-12-27T19:53:58Z"}, {"stars": 67052, "forks": 8973, "issues": 136, "at": "2026-12-27T19:54:56Z"}, {"stars": 67070, "forks": 8978, "issues": 139, "at": "2026-12-27T21:49:23Z"}, {"stars": 67070, "forks": 8978, "issues": 139, "at": "2026-12-27T21:50:16Z"}, {"stars": 67070, "forks": 8978, "issues": 139, "at": "2026-12-27T21:51:07Z"}, {"stars": 67073, "forks": 8978, "issues": 139, "at": "2026-12-27T22:07:40Z"}, {"stars": 67073, "forks": 8979, "issues": 139, "at": "2026-12-27T22:08:30Z"}, {"stars": 67073, "forks": 8979, "issues": 139, "at": "2026-12-27T22:09:17Z"}, {"stars": 67086, "forks": 8982, "issues": 141, "at": "2026-12-27T22:50:41Z"}, {"stars": 67119, "forks": 8990, "issues": 148, "at": "2026-12-28T02:46:53Z"}, {"stars": 67119, "forks": 8990, "issues": 148, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

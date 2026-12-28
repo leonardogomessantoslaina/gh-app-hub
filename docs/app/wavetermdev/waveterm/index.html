@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>waveterm · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/120279640?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>waveterm</h1>
-        <div class="muted">wavetermdev · wavetermdev/waveterm</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/120279640?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>waveterm</h1>
+          <div class="muted">wavetermdev · wavetermdev/waveterm</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.14.5</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="wavetermdev/waveterm" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://www.waveterm.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/wavetermdev/waveterm" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="wavetermdev/waveterm" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://www.waveterm.dev" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/wavetermdev/waveterm" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">An open-source, AI-integrated, cross-platform terminal for seamless workflows</p>
     <div class="metrics">
       <div class="metric"><b>★ 22.884</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.211</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>23/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>23/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=command-line">#command-line</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=productivity">#productivity</a><a class="tag" href="../../../index.html?q=terminal">#terminal</a><a class="tag" href="../../../index.html?q=terminal-emulators">#terminal-emulators</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -119,6 +113,20 @@
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">An open-source, AI-integrated, cross-platform terminal for seamless workflows</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=command-line">#command-line</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=productivity">#productivity</a><a class="tag" href="../../../index.html?q=terminal">#terminal</a><a class="tag" href="../../../index.html?q=terminal-emulators">#terminal-emulators</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 22.884 agora</span></div>
@@ -126,13 +134,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="wavetermdev/waveterm" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.waveterm.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "wavetermdev/waveterm", "name": "waveterm", "owner": "wavetermdev", "description": "An open-source, AI-integrated, cross-platform terminal for seamless workflows", "html_url": "https://github.com/wavetermdev/waveterm", "homepage": "https://www.waveterm.dev", "stars": 22884, "forks": 1211, "language": "Go", "topics": ["command-line", "developer-tools", "linux", "macos", "productivity", "terminal", "terminal-emulators", "windows"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/120279640?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:52Z", "last_synced": "2026-12-27T22:50:55Z", "last_pushed": "2026-12-23T21:16:15Z", "created_at": "2022-06-08T00:26:00Z", "updated_at": "2026-12-27T22:25:12Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T19:53:23Z", "release_tag": "v0.14.5", "release_name": "Wave Terminal v0.14.5 Release", "release_body": "Wave v0.14.5 introduces a new Process Viewer widget, Quake Mode for global hotkey, and several quality-of-life improvements.\r\n\r\n- **Process Viewer** - New widget that displays running processes on local and remote machines, with CPU and memory usage, sortable columns, and the ability to send signals to processes\r\n- **Quake Mode** - The global hotkey (`app:globalhotkey`) now toggles a Wave window visible and invisible\r\n- **[bugfix] Settings Widget** - Fixed a bug where config files that didn't exist yet couldn't be created or edited from the Settings widget UI\r\n- **Drag & Drop Files into Terminal** - Drag files from Finder (macOS) or your file manager into a terminal block to paste their quoted path ([#746](https://github.com/wavetermdev/waveterm/issues/746))\r\n- New opt-in `app:showsplitbuttons` setting adds horizontal/vertical split buttons to block headers\r\n- Toggle the widgets sidebar from the View menu; visibility persists per workspace\r\n- F2 to rename the active tab\r\n- Mouse button 3/4 (back/forward) now navigate in web widgets\r\n- Terminal sessions now set `COLORTERM=truecolor` for better color support in CLI tools\r\n- [bugfix] Trim trailing whitespace from terminal clipboard copies\r\n- Package updates and dependency upgrades\r\n\r\n## PRs\r\n* First Cut at a new ProcessViewer Widget by @sawka in https://github.com/wavetermdev/waveterm/pull/3137\r\n* updates to make processviewer more robust by @sawka in https://github.com/wavetermdev/waveterm/pull/3144\r\n* feat: drag and drop file paths into terminal by @JustHereToHelp in https://github.com/wavetermdev/waveterm/pull/2857\r\n* new keybindng F2 to edit the active tab name, also fix refocus after name editing by @sawka in https://github.com/wavetermdev/waveterm/pull/3158\r\n* fix: Mouse Back/Forward support in webviews + few bugfixes by @mswiszcz in https://github.com/wavetermdev/waveterm/pull/3141\r\n* feat: add widgets sidebar toggle button to view menu by @mswiszcz in https://github.com/wavetermdev/waveterm/pull/3140\r\n* docs: add Traditional Chinese (zh-TW) README translation by @JaiJun in https://github.com/wavetermdev/waveterm/pull/3157\r\n* Bump brace-expansion from 1.1.12 to 1.1.13 by @dependabot[bot] in https://github.com/wavetermdev/waveterm/pull/3139\r\n* Bump google.golang.org/api from 0.271.0 to 0.273.0 by @dependabot[bot] in https://github.com/wavetermdev/waveterm/pull/3132\r\n* Bump electron from 41.0.2 to 41.1.0 by @dependabot[bot] in https://github.com/wavetermdev/waveterm/pull/3133\r\n* Turns app:globalhotkey into a dedicated quake mode by @Midnight145 in https://github.com/wavetermdev/waveterm/pull/3151\r\n* feat: add opt-in split buttons to block headers by @lucyfarnik in https://github.com/wavetermdev/waveterm/pull/3159\r\n* Bump actions/deploy-pages from 4 to 5 in /.github/workflows by @dependabot[bot] in https://github.com/wavetermdev/waveterm/pull/3131\r\n* Bump github.com/mattn/go-sqlite3 from 1.14.37 to 1.14.40 by @dependabot[bot] in https://github.com/wavetermdev/waveterm/pull/3176\r\n* Bump github.com/shirou/gopsutil/v4 from 4.26.2 to 4.26.3 by @dependabot[bot] in https://github.com/wavetermdev/waveterm/pull/3177\r\n* remove unused deps from package.json by @sawka in https://github.com/wavetermdev/waveterm/pull/3179\r\n* Bump google.golang.org/api from 0.273.0 to 0.274.0 by @dependabot[bot] in https://github.com/wavetermdev/waveterm/pull/3175\r\n* Bump vite from 6.4.1 to 6.4.2 by @dependabot[bot] in https://github.com/wavetermdev/waveterm/pull/3190\r\n* remove electron deps from about.tsx by @sawka in https://github.com/wavetermdev/waveterm/pull/3194\r\n* Bump golang.org/x/sys from 0.42.0 to 0.43.0 by @dependabot[bot] in https://github.com/wavetermdev/waveterm/pull/3208\r\n* remove old waveai backend code by @sawka in https://github.com/wavetermdev/waveterm/pull/3195\r\n* fix notfound error in settings by @sawka in https://github.com/wavetermdev/waveterm/pull/3212\r\n* Bump google.golang.org/api from 0.274.0 to 0.275.0 by @dependabot[bot] in https://github.com/wavetermdev/waveterm/pull/3209\r\n* fi", "release_date": "2026-04-16T16:01:54Z", "release_url": "https://github.com/wavetermdev/waveterm/releases/tag/v0.14.5", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 22871, "forks": 1210, "issues": 613, "at": "2026-12-24T19:46:37Z"}, {"stars": 22871, "forks": 1210, "issues": 613, "at": "2026-12-24T19:47:03Z"}, {"stars": 22871, "forks": 1210, "issues": 613, "at": "2026-12-24T19:47:28Z"}, {"stars": 22871, "forks": 1210, "issues": 613, "at": "2026-12-25T00:05:29Z"}, {"stars": 22871, "forks": 1210, "issues": 613, "at": "2026-12-25T00:05:53Z"}, {"stars": 22871, "forks": 1210, "issues": 613, "at": "2026-12-25T00:06:18Z"}, {"stars": 22871, "forks": 1210, "issues": 613, "at": "2026-12-25T05:50:47Z"}, {"stars": 22871, "forks": 1210, "issues": 613, "at": "2026-12-25T05:51:11Z"}, {"stars": 22871, "forks": 1210, "issues": 613, "at": "2026-12-25T05:51:35Z"}, {"stars": 22872, "forks": 1210, "issues": 613, "at": "2026-12-25T13:33:23Z"}, {"stars": 22872, "forks": 1210, "issues": 613, "at": "2026-12-25T13:33:48Z"}, {"stars": 22872, "forks": 1210, "issues": 613, "at": "2026-12-25T13:34:13Z"}, {"stars": 22873, "forks": 1210, "issues": 613, "at": "2026-12-25T19:26:51Z"}, {"stars": 22873, "forks": 1210, "issues": 613, "at": "2026-12-25T19:27:15Z"}, {"stars": 22873, "forks": 1210, "issues": 613, "at": "2026-12-25T19:27:38Z"}, {"stars": 22873, "forks": 1210, "issues": 613, "at": "2026-12-25T19:36:22Z"}, {"stars": 22873, "forks": 1210, "issues": 613, "at": "2026-12-25T19:36:49Z"}, {"stars": 22873, "forks": 1210, "issues": 613, "at": "2026-12-25T19:37:15Z"}, {"stars": 22874, "forks": 1210, "issues": 613, "at": "2026-12-25T23:32:59Z"}, {"stars": 22874, "forks": 1210, "issues": 613, "at": "2026-12-25T23:33:25Z"}, {"stars": 22874, "forks": 1210, "issues": 613, "at": "2026-12-25T23:33:50Z"}, {"stars": 22874, "forks": 1210, "issues": 613, "at": "2026-12-26T03:20:08Z"}, {"stars": 22874, "forks": 1210, "issues": 613, "at": "2026-12-26T03:20:34Z"}, {"stars": 22874, "forks": 1210, "issues": 613, "at": "2026-12-26T03:20:59Z"}, {"stars": 22874, "forks": 1211, "issues": 614, "at": "2026-12-26T10:33:50Z"}, {"stars": 22874, "forks": 1211, "issues": 614, "at": "2026-12-26T10:34:18Z"}, {"stars": 22874, "forks": 1211, "issues": 614, "at": "2026-12-26T10:34:45Z"}, {"stars": 22875, "forks": 1211, "issues": 614, "at": "2026-12-26T16:38:02Z"}, {"stars": 22875, "forks": 1211, "issues": 614, "at": "2026-12-26T16:38:29Z"}, {"stars": 22875, "forks": 1211, "issues": 614, "at": "2026-12-26T16:38:56Z"}, {"stars": 22876, "forks": 1211, "issues": 614, "at": "2026-12-26T20:47:17Z"}, {"stars": 22876, "forks": 1211, "issues": 614, "at": "2026-12-26T20:47:45Z"}, {"stars": 22876, "forks": 1211, "issues": 614, "at": "2026-12-26T20:48:10Z"}, {"stars": 22876, "forks": 1211, "issues": 614, "at": "2026-12-27T00:36:18Z"}, {"stars": 22876, "forks": 1211, "issues": 614, "at": "2026-12-27T00:36:46Z"}, {"stars": 22876, "forks": 1211, "issues": 614, "at": "2026-12-27T00:37:12Z"}, {"stars": 22878, "forks": 1211, "issues": 614, "at": "2026-12-27T06:32:33Z"}, {"stars": 22878, "forks": 1211, "issues": 614, "at": "2026-12-27T06:32:59Z"}, {"stars": 22878, "forks": 1211, "issues": 614, "at": "2026-12-27T06:33:26Z"}, {"stars": 22881, "forks": 1211, "issues": 614, "at": "2026-12-27T13:22:27Z"}, {"stars": 22881, "forks": 1211, "issues": 614, "at": "2026-12-27T13:22:54Z"}, {"stars": 22881, "forks": 1211, "issues": 614, "at": "2026-12-27T13:23:20Z"}, {"stars": 22880, "forks": 1211, "issues": 614, "at": "2026-12-27T13:55:05Z"}, {"stars": 22880, "forks": 1211, "issues": 614, "at": "2026-12-27T13:55:31Z"}, {"stars": 22880, "forks": 1211, "issues": 614, "at": "2026-12-27T13:55:57Z"}, {"stars": 22883, "forks": 1211, "issues": 614, "at": "2026-12-27T18:49:56Z"}, {"stars": 22883, "forks": 1211, "issues": 614, "at": "2026-12-27T18:50:22Z"}, {"stars": 22883, "forks": 1211, "issues": 614, "at": "2026-12-27T18:50:50Z"}, {"stars": 22883, "forks": 1211, "issues": 614, "at": "2026-12-27T19:52:50Z"}, {"stars": 22883, "forks": 1211, "issues": 614, "at": "2026-12-27T19:53:58Z"}, {"stars": 22883, "forks": 1211, "issues": 614, "at": "2026-12-27T19:54:56Z"}, {"stars": 22883, "forks": 1211, "issues": 614, "at": "2026-12-27T21:49:23Z"}, {"stars": 22883, "forks": 1211, "issues": 614, "at": "2026-12-27T21:50:16Z"}, {"stars": 22883, "forks": 1211, "issues": 614, "at": "2026-12-27T21:51:07Z"}, {"stars": 22883, "forks": 1211, "issues": 614, "at": "2026-12-27T22:07:40Z"}, {"stars": 22883, "forks": 1211, "issues": 614, "at": "2026-12-27T22:08:30Z"}, {"stars": 22883, "forks": 1211, "issues": 614, "at": "2026-12-27T22:09:17Z"}, {"stars": 22884, "forks": 1211, "issues": 614, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

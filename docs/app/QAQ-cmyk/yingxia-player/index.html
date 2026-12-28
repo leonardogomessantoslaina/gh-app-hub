@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>yingxia-player · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/177540014?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>yingxia-player</h1>
-        <div class="muted">QAQ-cmyk · QAQ-cmyk/yingxia-player</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/177540014?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>yingxia-player</h1>
+          <div class="muted">QAQ-cmyk · QAQ-cmyk/yingxia-player</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v2.1.0 · 4,3 MB)">⬇ APK</span><span class="release-tag">v2.1.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0-sync.apk" download rel="noopener" title="Baixar o APK de yingxia-player (v2.1.0 · 4,3 MB)">⬇ Baixar APK (v2.1.0 · 4,3 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="QAQ-cmyk/yingxia-player" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://qaq-cmyk.github.io/yingxia-player/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/QAQ-cmyk/yingxia-player" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0-sync.apk" download rel="noopener" title="Baixar o APK de yingxia-player (v2.1.0 · 4,3 MB)">⬇ Baixar APK (v2.1.0 · 4,3 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="QAQ-cmyk/yingxia-player" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://qaq-cmyk.github.io/yingxia-player/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/QAQ-cmyk/yingxia-player" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Offline Android local video player with zero internet permission &amp; AES-256-GCM streaming encrypted vault (Kotlin / Jetpack Compose / Media3) · 映匣本地播放器</p>
     <div class="metrics">
       <div class="metric"><b>★ 20</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 0</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=encryption">#encryption</a><a class="tag" href="../../../index.html?q=exoplayer">#exoplayer</a><a class="tag" href="../../../index.html?q=fdroid">#fdroid</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=material3">#material3</a><a class="tag" href="../../../index.html?q=media3">#media3</a><a class="tag" href="../../../index.html?q=offline-first">#offline-first</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=tink">#tink</a><a class="tag" href="../../../index.html?q=vault">#vault</a><a class="tag" href="../../../index.html?q=video-player">#video-player</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -129,6 +123,20 @@ Requires Android 8.0 or later. Offline Core has no internet permission. The opti
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0-sync.apk" download rel="noopener">⬇ YingXia-2.1.0-sync.apk</a><span class="muted">4,3 MB</span></li><li class="asset-item"><a href="https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0.apk" download rel="noopener">⬇ YingXia-2.1.0.apk</a><span class="muted">4,2 MB</span></li><li class="asset-item"><a href="https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/SHA256SUMS-2.1.0.txt" download rel="noopener">⬇ SHA256SUMS-2.1.0.txt</a><span class="muted">267 B</span></li><li class="asset-item"><a href="https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0-source.zip" download rel="noopener">⬇ YingXia-2.1.0-source.zip</a><span class="muted">25,4 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Offline Android local video player with zero internet permission &amp; AES-256-GCM streaming encrypted vault (Kotlin / Jetpack Compose / Media3) · 映匣本地播放器</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=encryption">#encryption</a><a class="tag" href="../../../index.html?q=exoplayer">#exoplayer</a><a class="tag" href="../../../index.html?q=fdroid">#fdroid</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=material3">#material3</a><a class="tag" href="../../../index.html?q=media3">#media3</a><a class="tag" href="../../../index.html?q=offline-first">#offline-first</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=tink">#tink</a><a class="tag" href="../../../index.html?q=vault">#vault</a><a class="tag" href="../../../index.html?q=video-player">#video-player</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">5 leituras · 20 agora</span></div>
@@ -136,13 +144,22 @@ Requires Android 8.0 or later. Offline Core has no internet permission. The opti
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="QAQ-cmyk/yingxia-player" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0-sync.apk" download rel="noopener" title="Baixar o APK de yingxia-player (v2.1.0 · 4,3 MB)">⬇ Baixar APK (v2.1.0 · 4,3 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "QAQ-cmyk/yingxia-player", "name": "yingxia-player", "owner": "QAQ-cmyk", "description": "Offline Android local video player with zero internet permission & AES-256-GCM streaming encrypted vault (Kotlin / Jetpack Compose / Media3) · 映匣本地播放器", "html_url": "https://github.com/QAQ-cmyk/yingxia-player", "homepage": "https://qaq-cmyk.github.io/yingxia-player/", "stars": 20, "forks": 0, "language": "Kotlin", "topics": ["android", "android-app", "encryption", "exoplayer", "fdroid", "foss", "jetpack-compose", "kotlin", "material3", "media3", "offline-first", "privacy", "tink", "vault", "video-player"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/177540014?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-28T07:55:58Z", "last_pushed": "2026-12-27T09:50:21Z", "created_at": "2026-11-13T04:01:40Z", "updated_at": "2026-12-27T19:42:33Z", "apk_url": "https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0-sync.apk", "apk_name": "YingXia-2.1.0-sync.apk", "apk_size": 4472502, "apk_version": "v2.1.0", "apk_checked_at": "2026-12-28T02:48:26Z", "release_tag": "v2.1.0", "release_name": "映匣 v2.1.0 · 竖屏全屏与拖动预览 / Portrait fullscreen & live scrubbing", "release_body": "## 映匣 v2.1.0 · 竖屏全屏与拖动预览\n\n在画面上左右拖动时，底部进度条和时间现在会一起跟着手指移动。即使控制栏已经收起，也能看到自己拖到了哪里。松手才跳转，取消就回到实际进度。暂停时拖动，松手后仍然暂停。普通播放和保险柜都支持。\n\n### 看片更顺手\n\n- **横竖屏全屏**　点右下角全屏键，竖视频竖着看，横视频横着看。点顶部的方向键可以切换横竖屏，保留当前进度。\n- **上下滑动换片**　队列里有多个视频时，进入竖屏全屏，在画面中间上滑看下一条，下滑看上一条。两侧仍可调亮度和音量。锁定操作或放大画面时会停用换片手势。\n- **从文件管理器打开**　选中本地视频，点「打开方式 → 映匣」，从头播放且不记历史。系统提供「始终」时可以设为默认。部分手机的相册只用内置播放器，可改用文件管理器或「分享」。\n- **按时间跳转**　点播放进度旁的已播时间，输入想看的时间点。\n\n### 媒体库与隐私\n\n- 搜索和导入放在同一行，支持按文件夹拼音首字母搜索，新增「未看过」筛选。窄屏配合大字号时，列表自动切换为单列。\n- 修复锁箱或暂停后，先前发出的请求仍可能恢复播放的问题。收回视频访问权限后，及时清除对应的缩略图。\n\n### 下载与升级\n\n[零联网核心版 APK（推荐）](https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0.apk) · [自托管同步版 APK](https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0-sync.apk) · [完整源码 ZIP](https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0-source.zip) · [SHA-256 校验文件](https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/SHA256SUMS-2.1.0.txt)\n\n支持 Android 8.0 及以上。核心版没有联网权限。同步版使用独立包名，需要联网权限，适合已自行部署同步服务的用户。\n\n**老用户请下载与当前安装相同的版本类型，直接覆盖安装。不要先卸载或清除应用数据，以免丢失本机保险柜及播放记录。** 预览版和两个正式版各自独立，数据不会自动互通。\n\n---\n\n## YingXia v2.1.0 · Portrait fullscreen and live scrubbing\n\nDrag across a video and the seek bar now follows your finger along with the time preview, even when the controls are hidden. Release to seek once or cancel to return to the actual playback position. Paused videos stay paused. This works in both the library and the vault.\n\n### Playback\n\n- **Portrait and landscape fullscreen** — The fullscreen button follows the video's aspect ratio. Use the orientation button at the top to switch without losing your place.\n- **Swipe through the queue** — In portrait fullscreen with multiple videos, swipe up in the center for the next clip or down for the previous one. The edges still adjust brightness and volume. Locking the controls or zooming in disables clip switching.\n- **Open from a file manager** — Choose **Open with → YingXia** to play a local video from the beginning without saving history. Select **Always** if Android offers it. If your gallery uses its own player, try the file manager or the Share menu.\n- **Jump to a time** — Tap the elapsed time next to the seek bar and enter a timestamp.\n\n### Library and privacy\n\n- Search and import share one row. Find folders by pinyin initials or use the new **Unwatched** filter. Narrow screens switch to one column when text is large.\n- Fixed a race that could let a pending request resume playback after pausing or locking the vault. Cached thumbnails are cleared when access is revoked.\n\n### Download and upgrade\n\n[Offline Core APK (recommended)](https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0.apk) · [Self-Hosted Sync APK](https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0-sync.apk) · [Source ZIP](https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0-source.zip) · [SHA-256 checksums](https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/SHA256SUMS-2.1.0.txt)\n\nRequires Android 8.0 or later. Offline Core has no internet permission. The optional Sync edition has a separate package ID and uses network access to connect to your own server.\n\n**Install the same edition over your existing app. Do not uninstall or clear app data first, as this can erase your local vault and playback history.** The preview build and the two release editions keep separate data.", "release_date": "2026-12-27T09:51:10Z", "release_url": "https://github.com/QAQ-cmyk/yingxia-player/releases/tag/v2.1.0", "release_prerelease": 0, "release_assets": [{"name": "YingXia-2.1.0-sync.apk", "size": 4472502, "url": "https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0-sync.apk"}, {"name": "YingXia-2.1.0.apk", "size": 4382334, "url": "https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0.apk"}, {"name": "SHA256SUMS-2.1.0.txt", "size": 267, "url": "https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/SHA256SUMS-2.1.0.txt"}, {"name": "YingXia-2.1.0-source.zip", "size": 26593579, "url": "https://github.com/QAQ-cmyk/yingxia-player/releases/download/v2.1.0/YingXia-2.1.0-source.zip"}], "android_stores": [], "snapshots": [{"stars": 20, "forks": 0, "issues": 0, "at": "2026-12-27T22:51:33Z"}, {"stars": 20, "forks": 0, "issues": 0, "at": "2026-12-28T02:46:53Z"}, {"stars": 20, "forks": 0, "issues": 0, "at": "2026-12-28T02:48:50Z"}, {"stars": 20, "forks": 0, "issues": 0, "at": "2026-12-28T07:54:03Z"}, {"stars": 20, "forks": 0, "issues": 0, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

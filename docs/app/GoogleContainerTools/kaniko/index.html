@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>kaniko · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/38444003?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>kaniko</h1>
-        <div class="muted">GoogleContainerTools · GoogleContainerTools/kaniko</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/38444003?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>kaniko</h1>
+          <div class="muted">GoogleContainerTools · GoogleContainerTools/kaniko</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v1.24.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="GoogleContainerTools/kaniko" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/GoogleContainerTools/kaniko" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="GoogleContainerTools/kaniko" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/GoogleContainerTools/kaniko" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Build Container Images In Kubernetes</p>
     <div class="metrics">
       <div class="metric"><b>★ 15.739</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.520</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>03/06/2025</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>03/06/2025</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=containers">#containers</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=kubernetes">#kubernetes</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -129,6 +123,20 @@ Huge thank you for this release towards our contribu</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Build Container Images In Kubernetes</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=containers">#containers</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=kubernetes">#kubernetes</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 15.739 agora</span></div>
@@ -136,13 +144,22 @@ Huge thank you for this release towards our contribu</div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="GoogleContainerTools/kaniko" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/GoogleContainerTools/kaniko" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "GoogleContainerTools/kaniko", "name": "kaniko", "owner": "GoogleContainerTools", "description": "Build Container Images In Kubernetes", "html_url": "https://github.com/GoogleContainerTools/kaniko", "homepage": "", "stars": 15739, "forks": 1520, "language": "Go", "topics": ["containers", "developer-tools", "docker", "kubernetes"], "license": "Apache-2.0", "archived": 1, "owner_avatar": "https://avatars.githubusercontent.com/u/38444003?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:52Z", "last_synced": "2026-12-27T22:50:55Z", "last_pushed": "2025-06-03T14:36:10Z", "created_at": "2018-01-29T17:53:54Z", "updated_at": "2026-12-26T23:38:43Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T19:54:32Z", "release_tag": "v1.24.0", "release_name": "v1.24.0", "release_body": "# v1.24.0 Release 2025-05-21\r\nThe executor images in this release are:\r\n```\r\ngcr.io/kaniko-project/executor:v1.24.0\r\ngcr.io/kaniko-project/executor:latest\r\n```\r\n\r\nThe debug images are available at:\r\n```\r\ngcr.io/kaniko-project/executor:debug\r\ngcr.io/kaniko-project/executor:v1.24.0-debug\r\n```\r\n\r\nThe slim executor images which don't contain any authentication binaries are available at:\r\n```\r\ngcr.io/kaniko-project/executor:slim\r\ngcr.io/kaniko-project/executor:v1.24.0-slim\r\n```\r\n\r\n\r\nDependency Updates:\r\n* chore(deps): bump google.golang.org/grpc from 1.64.0 to 1.64.1 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3244\r\n* Prevent panic when image name and stage alias are the same by @mickvangelderen in https://github.com/GoogleContainerTools/kaniko/pull/3245\r\n* chore(deps): bump golang.org/x/net from 0.26.0 to 0.27.0 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3253\r\n* chore(deps): bump github.com/minio/highwayhash from 1.0.2 to 1.0.3 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3252\r\n* chore(deps): bump github.com/containerd/containerd from 1.7.18 to 1.7.19 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3251\r\n* chore(deps): bump github.com/aws/aws-sdk-go-v2/feature/s3/manager from 1.17.5 to 1.17.7 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3250\r\n* chore(deps): bump AdityaGarg8/remove-unwanted-software from 3 to 4 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3248\r\n* chore(deps): bump actions/setup-go from 5.0.1 to 5.0.2 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3247\r\n* chore(deps): bump google.golang.org/api from 0.187.0 to 0.188.0 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3255\r\n* chore(deps): bump github.com/moby/sys/signal from 0.7.0 to 0.7.1 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3256\r\n* chore(deps): bump github.com/containerd/containerd from 1.7.19 to 1.7.20 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3257\r\n* chore(deps): bump github.com/aws/aws-sdk-go-v2/feature/s3/manager from 1.17.7 to 1.17.8 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3258\r\n* chore: remove aaron-prindle@ from maintainers by @aaron-prindle in https://github.com/GoogleContainerTools/kaniko/pull/3290\r\n* chore(deps): This PR adresses CVE-2025-21613 by upgrading go-git to v5.13.1 by @aswinayyolath in https://github.com/GoogleContainerTools/kaniko/pull/3380\r\n* fix: address outdated dependencies for go-git CVE upgrade by @JeromeJu in https://github.com/GoogleContainerTools/kaniko/pull/3440\r\n* chore(deps): bump google-github-actions/auth from 2.1.3 to 2.1.10 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3463\r\n* chore(deps): bump sigstore/cosign-installer from 3.5.0 to 3.8.2 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3462\r\n* chore(deps): bump docker/build-push-action from 6.3.0 to 6.16.0 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3464\r\n* fix: upgrade the ca-certificates source to Debian Bookworm by @tlk in https://github.com/GoogleContainerTools/kaniko/pull/3450\r\n* chore(deps): bump github.com/aws/aws-sdk-go-v2/feature/s3/manager from 1.17.8 to 1.17.73 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3459\r\n* chore(deps): bump github.com/containerd/containerd from 1.7.20 to 1.7.27 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3447\r\n* chore(deps): bump github.com/golang-jwt/jwt/v4 from 4.5.0 to 4.5.2 by @dependabot in https://github.com/GoogleContainerTools/kaniko/pull/3446\r\n* chore: upgrade all the dependencies to their latest versions by @plumpy in https://github.com/GoogleContainerTools/kaniko/pull/3454\r\n* chore(release): release v1.24.0 by @JeromeJu in https://github.com/GoogleContainerTools/kaniko/pull/3487\r\n\r\nHuge thank you for this release towards our contribu", "release_date": "2025-05-23T16:04:33Z", "release_url": "https://github.com/GoogleContainerTools/kaniko/releases/tag/v1.24.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 15740, "forks": 1521, "issues": 758, "at": "2026-12-24T19:46:37Z"}, {"stars": 15740, "forks": 1521, "issues": 758, "at": "2026-12-24T19:47:03Z"}, {"stars": 15740, "forks": 1521, "issues": 758, "at": "2026-12-24T19:47:28Z"}, {"stars": 15741, "forks": 1522, "issues": 758, "at": "2026-12-25T00:05:29Z"}, {"stars": 15741, "forks": 1522, "issues": 758, "at": "2026-12-25T00:05:53Z"}, {"stars": 15741, "forks": 1522, "issues": 758, "at": "2026-12-25T00:06:18Z"}, {"stars": 15741, "forks": 1522, "issues": 758, "at": "2026-12-25T05:50:47Z"}, {"stars": 15741, "forks": 1522, "issues": 758, "at": "2026-12-25T05:51:11Z"}, {"stars": 15741, "forks": 1522, "issues": 758, "at": "2026-12-25T05:51:35Z"}, {"stars": 15741, "forks": 1522, "issues": 758, "at": "2026-12-25T13:33:23Z"}, {"stars": 15741, "forks": 1522, "issues": 758, "at": "2026-12-25T13:33:48Z"}, {"stars": 15741, "forks": 1522, "issues": 758, "at": "2026-12-25T13:34:13Z"}, {"stars": 15741, "forks": 1521, "issues": 758, "at": "2026-12-25T19:26:51Z"}, {"stars": 15741, "forks": 1521, "issues": 758, "at": "2026-12-25T19:27:15Z"}, {"stars": 15741, "forks": 1521, "issues": 758, "at": "2026-12-25T19:27:38Z"}, {"stars": 15741, "forks": 1521, "issues": 758, "at": "2026-12-25T19:36:22Z"}, {"stars": 15741, "forks": 1521, "issues": 758, "at": "2026-12-25T19:36:49Z"}, {"stars": 15741, "forks": 1521, "issues": 758, "at": "2026-12-25T19:37:15Z"}, {"stars": 15741, "forks": 1521, "issues": 758, "at": "2026-12-25T23:32:59Z"}, {"stars": 15741, "forks": 1521, "issues": 758, "at": "2026-12-25T23:33:25Z"}, {"stars": 15741, "forks": 1521, "issues": 758, "at": "2026-12-25T23:33:50Z"}, {"stars": 15741, "forks": 1521, "issues": 758, "at": "2026-12-26T03:20:08Z"}, {"stars": 15741, "forks": 1521, "issues": 758, "at": "2026-12-26T03:20:34Z"}, {"stars": 15741, "forks": 1521, "issues": 758, "at": "2026-12-26T03:20:59Z"}, {"stars": 15740, "forks": 1521, "issues": 758, "at": "2026-12-26T10:33:50Z"}, {"stars": 15740, "forks": 1521, "issues": 758, "at": "2026-12-26T10:34:18Z"}, {"stars": 15740, "forks": 1521, "issues": 758, "at": "2026-12-26T10:34:45Z"}, {"stars": 15740, "forks": 1520, "issues": 758, "at": "2026-12-26T16:38:02Z"}, {"stars": 15740, "forks": 1520, "issues": 758, "at": "2026-12-26T16:38:29Z"}, {"stars": 15740, "forks": 1520, "issues": 758, "at": "2026-12-26T16:38:56Z"}, {"stars": 15740, "forks": 1520, "issues": 758, "at": "2026-12-26T20:47:17Z"}, {"stars": 15740, "forks": 1520, "issues": 758, "at": "2026-12-26T20:47:45Z"}, {"stars": 15740, "forks": 1520, "issues": 758, "at": "2026-12-26T20:48:10Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T00:36:18Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T00:36:46Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T00:37:12Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T06:32:33Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T06:32:59Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T06:33:26Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T13:22:27Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T13:22:54Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T13:23:20Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T13:55:05Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T13:55:31Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T13:55:57Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T18:49:56Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T18:50:22Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T18:50:50Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T19:52:50Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T19:53:58Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T19:54:56Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T21:49:23Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T21:50:16Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T21:51:07Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T22:07:40Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T22:08:30Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T22:09:17Z"}, {"stars": 15739, "forks": 1520, "issues": 758, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

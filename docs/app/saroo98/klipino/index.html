@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>klipino · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/52630822?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>klipino</h1>
-        <div class="muted">saroo98 · saroo98/klipino</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/52630822?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>klipino</h1>
+          <div class="muted">saroo98 · saroo98/klipino</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v2.0.1 · 3,5 MB)">⬇ APK</span><span class="release-tag">v2.0.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino.apk" download rel="noopener" title="Baixar o APK de klipino (v2.0.1 · 3,5 MB)">⬇ Baixar APK (v2.0.1 · 3,5 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="saroo98/klipino" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://saroo98.github.io/klipino/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/saroo98/klipino" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino.apk" download rel="noopener" title="Baixar o APK de klipino (v2.0.1 · 3,5 MB)">⬇ Baixar APK (v2.0.1 · 3,5 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="saroo98/klipino" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://saroo98.github.io/klipino/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/saroo98/klipino" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The most powerful offline clipboard manager for Android, customisable down to the smallest detail. Save text and pictures, instantly search your history and paste with any keyboard. 100% free forever. No ads, no telemetry, no internet permission.</p>
     <div class="metrics">
       <div class="metric"><b>★ 51</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 7</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-clipboard">#android-clipboard</a><a class="tag" href="../../../index.html?q=android-widget">#android-widget</a><a class="tag" href="../../../index.html?q=clipboard">#clipboard</a><a class="tag" href="../../../index.html?q=clipboard-history">#clipboard-history</a><a class="tag" href="../../../index.html?q=clipboard-history-manager">#clipboard-history-manager</a><a class="tag" href="../../../index.html?q=clipboard-manager">#clipboard-manager</a><a class="tag" href="../../../index.html?q=clipboard-manager-android">#clipboard-manager-android</a><a class="tag" href="../../../index.html?q=copy-paste">#copy-paste</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=offline-first">#offline-first</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=quick-settings-tile">#quick-settings-tile</a><a class="tag" href="../../../index.html?q=shizuku">#shizuku</a><a class="tag" href="../../../index.html?q=shizuku-api">#shizuku-api</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -89,6 +83,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino.apk" download rel="noopener">⬇ Klipino.apk</a><span class="muted">3,5 MB</span></li><li class="asset-item"><a href="https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino-2.0.1-source.zip" download rel="noopener">⬇ Klipino-2.0.1-source.zip</a><span class="muted">18,7 MB</span></li><li class="asset-item"><a href="https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino-2.0.1-source.zip.sha256" download rel="noopener">⬇ Klipino-2.0.1-source.zip.sha256</a><span class="muted">91 B</span></li><li class="asset-item"><a href="https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino.apk.sha256" download rel="noopener">⬇ Klipino.apk.sha256</a><span class="muted">78 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The most powerful offline clipboard manager for Android, customisable down to the smallest detail. Save text and pictures, instantly search your history and paste with any keyboard. 100% free forever. No ads, no telemetry, no internet permission.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-clipboard">#android-clipboard</a><a class="tag" href="../../../index.html?q=android-widget">#android-widget</a><a class="tag" href="../../../index.html?q=clipboard">#clipboard</a><a class="tag" href="../../../index.html?q=clipboard-history">#clipboard-history</a><a class="tag" href="../../../index.html?q=clipboard-history-manager">#clipboard-history-manager</a><a class="tag" href="../../../index.html?q=clipboard-manager">#clipboard-manager</a><a class="tag" href="../../../index.html?q=clipboard-manager-android">#clipboard-manager-android</a><a class="tag" href="../../../index.html?q=copy-paste">#copy-paste</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=offline-first">#offline-first</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=quick-settings-tile">#quick-settings-tile</a><a class="tag" href="../../../index.html?q=shizuku">#shizuku</a><a class="tag" href="../../../index.html?q=shizuku-api">#shizuku-api</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 51 agora</span></div>
@@ -96,13 +104,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="saroo98/klipino" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino.apk" download rel="noopener" title="Baixar o APK de klipino (v2.0.1 · 3,5 MB)">⬇ Baixar APK (v2.0.1 · 3,5 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "saroo98/klipino", "name": "klipino", "owner": "saroo98", "description": "The most powerful offline clipboard manager for Android, customisable down to the smallest detail. Save text and pictures, instantly search your history and paste with any keyboard. 100% free forever. No ads, no telemetry, no internet permission.", "html_url": "https://github.com/saroo98/klipino", "homepage": "https://saroo98.github.io/klipino/", "stars": 51, "forks": 7, "language": "Kotlin", "topics": ["android", "android-app", "android-clipboard", "android-widget", "clipboard", "clipboard-history", "clipboard-history-manager", "clipboard-manager", "clipboard-manager-android", "copy-paste", "foss", "kotlin", "offline-first", "open-source", "privacy", "quick-settings-tile", "shizuku", "shizuku-api"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/52630822?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:36Z", "last_synced": "2026-12-28T02:48:13Z", "last_pushed": "2026-12-27T15:41:28Z", "created_at": "2026-09-30T06:06:38Z", "updated_at": "2026-12-27T17:05:16Z", "apk_url": "https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino.apk", "apk_name": "Klipino.apk", "apk_size": 3715749, "apk_version": "v2.0.1", "apk_checked_at": "2026-12-28T02:47:46Z", "release_tag": "v2.0.1", "release_name": "Klipino 2.0.1", "release_body": "The Quick Settings tile is now called **Klipino**. If you already have the tile, it stays in place.\n\n- If you decline access once in Shizuku or Shizuku-Next, tap **Allow access** in Klipino to ask again.\n- The setup guide explains what to check when a Xiaomi, Redmi or POCO phone reports limited ADB access.\n- If you force stop Klipino before finishing setup, the app still shows how to install or start the helper.\n\n**Updating from 2.0.0?** Download [Klipino.apk](https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino.apk) and install it over your current version. Your history and settings stay in place.\n\n[Setup guide](https://github.com/saroo98/klipino#set-up) · [Verify the APK](https://github.com/saroo98/klipino/blob/v2.0.1/VERIFICATION.md) · [Release checks](https://github.com/saroo98/klipino/blob/v2.0.1/docs/release-2.0.1/RELEASE.md)", "release_date": "2026-12-23T13:36:37Z", "release_url": "https://github.com/saroo98/klipino/releases/tag/v2.0.1", "release_prerelease": 0, "release_assets": [{"name": "Klipino.apk", "size": 3715749, "url": "https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino.apk"}, {"name": "Klipino-2.0.1-source.zip", "size": 19576343, "url": "https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino-2.0.1-source.zip"}, {"name": "Klipino-2.0.1-source.zip.sha256", "size": 91, "url": "https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino-2.0.1-source.zip.sha256"}, {"name": "Klipino.apk.sha256", "size": 78, "url": "https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino.apk.sha256"}], "android_stores": [], "snapshots": [{"stars": 51, "forks": 7, "issues": 6, "at": "2026-12-27T22:51:33Z"}, {"stars": 51, "forks": 7, "issues": 6, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

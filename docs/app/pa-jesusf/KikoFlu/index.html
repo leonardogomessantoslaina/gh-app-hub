@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>KikoFlu · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/203992009?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>KikoFlu</h1>
-        <div class="muted">pa-jesusf · pa-jesusf/KikoFlu</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/203992009?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>KikoFlu</h1>
+          <div class="muted">pa-jesusf · pa-jesusf/KikoFlu</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v3.8.2 · 34,8 MB)">⬇ APK</span><span class="release-tag">v3.8.2</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-android-arm64-v8a_382.apk" download rel="noopener" title="Baixar o APK de KikoFlu (v3.8.2 · 34,8 MB)">⬇ Baixar APK (v3.8.2 · 34,8 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="pa-jesusf/KikoFlu" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/pa-jesusf/KikoFlu" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-android-arm64-v8a_382.apk" download rel="noopener" title="Baixar o APK de KikoFlu (v3.8.2 · 34,8 MB)">⬇ Baixar APK (v3.8.2 · 34,8 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="pa-jesusf/KikoFlu" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn" id="detail-gh-btn" href="https://github.com/pa-jesusf/KikoFlu" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Kikoeru Flutter ASMR player app, 跨平台同人音声客户端</p>
     <div class="metrics">
       <div class="metric"><b>★ 884</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 48</b><span>forks</span></div>
-      <div class="metric"><b>Dart</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Dart</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>14/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>14/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=asmr">#asmr</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=ios-app">#ios-app</a><a class="tag" href="../../../index.html?q=kikoeru">#kikoeru</a><a class="tag" href="../../../index.html?q=linux-app">#linux-app</a><a class="tag" href="../../../index.html?q=macos-app">#macos-app</a><a class="tag" href="../../../index.html?q=windows-app">#windows-app</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -117,6 +111,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-android-arm64-v8a_382.apk" download rel="noopener">⬇ KikoFlu-android-arm64-v8a_382.apk</a><span class="muted">34,8 MB</span></li><li class="asset-item"><a href="https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-android-universe_382.apk" download rel="noopener">⬇ KikoFlu-android-universe_382.apk</a><span class="muted">96,8 MB</span></li><li class="asset-item"><a href="https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-macos_382.dmg" download rel="noopener">⬇ KikoFlu-macos_382.dmg</a><span class="muted">29,7 MB</span></li><li class="asset-item"><a href="https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-windows-setup_382.exe" download rel="noopener">⬇ KikoFlu-windows-setup_382.exe</a><span class="muted">19,2 MB</span></li><li class="asset-item"><a href="https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-ios-unsigned_382.ipa" download rel="noopener">⬇ KikoFlu-ios-unsigned_382.ipa</a><span class="muted">12,8 MB</span></li><li class="asset-item"><a href="https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-linux-arm64_382.tar.gz" download rel="noopener">⬇ KikoFlu-linux-arm64_382.tar.gz</a><span class="muted">14,2 MB</span></li><li class="asset-item"><a href="https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-linux-x64_382.tar.gz" download rel="noopener">⬇ KikoFlu-linux-x64_382.tar.gz</a><span class="muted">14,5 MB</span></li><li class="asset-item"><a href="https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-windows_382.zip" download rel="noopener">⬇ KikoFlu-windows_382.zip</a><span class="muted">23,2 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Kikoeru Flutter ASMR player app, 跨平台同人音声客户端</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=asmr">#asmr</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=ios-app">#ios-app</a><a class="tag" href="../../../index.html?q=kikoeru">#kikoeru</a><a class="tag" href="../../../index.html?q=linux-app">#linux-app</a><a class="tag" href="../../../index.html?q=macos-app">#macos-app</a><a class="tag" href="../../../index.html?q=windows-app">#windows-app</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 884 agora</span></div>
@@ -124,13 +132,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="pa-jesusf/KikoFlu" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-android-arm64-v8a_382.apk" download rel="noopener" title="Baixar o APK de KikoFlu (v3.8.2 · 34,8 MB)">⬇ Baixar APK (v3.8.2 · 34,8 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "pa-jesusf/KikoFlu", "name": "KikoFlu", "owner": "pa-jesusf", "description": "Kikoeru Flutter ASMR player app, 跨平台同人音声客户端", "html_url": "https://github.com/pa-jesusf/KikoFlu", "homepage": "", "stars": 884, "forks": 48, "language": "Dart", "topics": ["android-app", "asmr", "flutter", "ios-app", "kikoeru", "linux-app", "macos-app", "windows-app"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/203992009?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:38Z", "last_synced": "2026-12-28T07:55:53Z", "last_pushed": "2026-12-14T16:43:58Z", "created_at": "2025-11-06T18:45:04Z", "updated_at": "2026-12-27T15:45:14Z", "apk_url": "https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-android-arm64-v8a_382.apk", "apk_name": "KikoFlu-android-arm64-v8a_382.apk", "apk_size": 36448199, "apk_version": "v3.8.2", "apk_checked_at": "2026-12-27T22:52:48Z", "release_tag": "v3.8.2", "release_name": "v3.8.2", "release_body": "**新增：**\n1. Linux 平台现已支持悬浮字幕，包括透明悬浮窗、受支持桌面环境下的窗口置顶以及点击穿透模式。\n2. 桌面平台悬浮字幕新增点击穿透模式。\n3. 代理设置新增直连、系统代理和手动代理三种模式。系统代理现为默认选项，默认设置不再需求TUN模式才能进行代理。\n4. 字幕文本预览新增全文搜索。\n5. 播放列表新增单音频追加模式。\n6. 重新设计排序和设置弹窗，统一交互与视觉样式。\n7. 大量UI优化\n\n**修复：**\n1. 修复 Windows 恢复上次播放会话时，音源加载失败可能导致初始化一直等待的问题。\n2. 修复 macOS 重新启动应用后 Mini Player 和播放会话无法恢复的问题。\n3. 修复部分情况下 Android 从最近任务中移除应用后，音频和媒体服务仍会继续运行的问题。\n4. 修复部分 LRC 字幕因使用毫秒、逗号分隔符、单数字段或省略小数部分而被识别为不支持格式的问题。\n5. 增强音频缓存和预加载的可靠性；不完整或无法读取的缓存文件会被自动丢弃，并回退到远程音频源继续播放。\n6. 改进 iOS 和 macOS 缓存音频与 AVFoundation 的兼容性，为缓存文件保留可识别的音频扩展名。\n7. 减少信息流和悬浮工具栏的不必要重建，改善 iOS 平台的滚动性能。\n8. 修复液态玻璃模式下，搜索历史底部内容被导航区域遮挡的问题。\n\n**New:**\n1. Added floating lyrics on Linux, including transparent windows, always-on-top behavior in supported desktop environments, and click-through mode.\n2. Added click-through mode for floating lyrics on desktop platforms.\n3. Added Direct, System Proxy, and Manual Proxy modes. System Proxy is now the default, so the default configuration no longer requires TUN mode to use a proxy.\n4. Added full-text search to subtitle text previews.\n5. Added Single-Audio Append Mode to playlists.\n6. Redesigned sorting and settings popups for a more consistent visual style and interaction experience.\n7. Various UI improvements.\n\n**Fixes:**\n1. Fixed an issue where a failed audio source could leave playback-session restoration waiting indefinitely on Windows.\n2. Fixed Mini Player and playback-session restoration failing after relaunching the app on macOS.\n3. Fixed an issue where Android audio playback and the media service could continue running after the app was removed from Recents.\n4. Fixed some LRC subtitles being reported as unsupported when timestamps use milliseconds, comma separators, single-digit fields, or omit the fractional part.\n5. Improved audio cache and preload reliability. Incomplete or unreadable cache files are now discarded automatically, allowing playback to fall back to the remote audio source.\n6. Improved cached-audio compatibility with AVFoundation on iOS and macOS by preserving recognizable audio file extensions.\n7. Reduced unnecessary feed and floating-toolbar rebuilds to improve scrolling performance on iOS.\n8. Fixed search-history content near the bottom of the page being obscured in Liquid Glass mode.", "release_date": "2026-08-30T08:44:31Z", "release_url": "https://github.com/pa-jesusf/KikoFlu/releases/tag/v3.8.2", "release_prerelease": 0, "release_assets": [{"name": "KikoFlu-android-arm64-v8a_382.apk", "size": 36448199, "url": "https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-android-arm64-v8a_382.apk"}, {"name": "KikoFlu-android-universe_382.apk", "size": 101491167, "url": "https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-android-universe_382.apk"}, {"name": "KikoFlu-macos_382.dmg", "size": 31168115, "url": "https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-macos_382.dmg"}, {"name": "KikoFlu-windows-setup_382.exe", "size": 20086633, "url": "https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-windows-setup_382.exe"}, {"name": "KikoFlu-ios-unsigned_382.ipa", "size": 13375072, "url": "https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-ios-unsigned_382.ipa"}, {"name": "KikoFlu-linux-arm64_382.tar.gz", "size": 14841394, "url": "https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-linux-arm64_382.tar.gz"}, {"name": "KikoFlu-linux-x64_382.tar.gz", "size": 15235744, "url": "https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-linux-x64_382.tar.gz"}, {"name": "KikoFlu-windows_382.zip", "size": 24282993, "url": "https://github.com/pa-jesusf/KikoFlu/releases/download/v3.8.2/KikoFlu-windows_382.zip"}], "android_stores": [], "snapshots": [{"stars": 884, "forks": 48, "issues": 46, "at": "2026-12-27T22:52:19Z"}, {"stars": 884, "forks": 48, "issues": 46, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

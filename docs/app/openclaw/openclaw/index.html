@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>openclaw · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/252820863?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>openclaw</h1>
-        <div class="muted">openclaw · openclaw/openclaw</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/252820863?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>openclaw</h1>
+          <div class="muted">openclaw · openclaw/openclaw</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2026.12.21</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="openclaw/openclaw" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://openclaw.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="openclaw/openclaw" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://openclaw.ai" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The AI that really does things. Any OS. Any Platform. The lobster way. 🦞</p>
     <div class="metrics">
       <div class="metric"><b>★ 396.946</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 83.314</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=assistant">#assistant</a><a class="tag" href="../../../index.html?q=crustacean">#crustacean</a><a class="tag" href="../../../index.html?q=molty">#molty</a><a class="tag" href="../../../index.html?q=openclaw">#openclaw</a><a class="tag" href="../../../index.html?q=own-your-data">#own-your-data</a><a class="tag" href="../../../index.html?q=personal">#personal</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -96,6 +90,20 @@ The release notes and changelog contain the same content, presented in two forma
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21-amd64.AppImage" download rel="noopener">⬇ OpenClaw-2026.12.21-amd64.AppImage</a><span class="muted">479,1 MB</span></li><li class="asset-item"><a href="https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21-amd64.deb" download rel="noopener">⬇ OpenClaw-2026.12.21-amd64.deb</a><span class="muted">403,9 MB</span></li><li class="asset-item"><a href="https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21-arm64.dmg" download rel="noopener">⬇ OpenClaw-2026.12.21-arm64.dmg</a><span class="muted">225,2 MB</span></li><li class="asset-item"><a href="https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21-x86_64.dmg" download rel="noopener">⬇ OpenClaw-2026.12.21-x86_64.dmg</a><span class="muted">245,5 MB</span></li><li class="asset-item"><a href="https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21.dmg" download rel="noopener">⬇ OpenClaw-2026.12.21.dmg</a><span class="muted">353,4 MB</span></li><li class="asset-item"><a href="https://github.com/openclaw/openclaw/releases/download/v2026.12.21/latest.json" download rel="noopener">⬇ latest.json</a><span class="muted">4 KB</span></li><li class="asset-item"><a href="https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21-arm64.dSYM.zip" download rel="noopener">⬇ OpenClaw-2026.12.21-arm64.dSYM.zip</a><span class="muted">48,4 MB</span></li><li class="asset-item"><a href="https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21-arm64.zip" download rel="noopener">⬇ OpenClaw-2026.12.21-arm64.zip</a><span class="muted">302,5 MB</span></li><li class="asset-item"><a href="https://github.com/openclaw/openclaw/releases/download/v2026.12.21/openclaw-2026.12.21-dependency-evidence.zip" download rel="noopener">⬇ openclaw-2026.12.21-dependency-evidence.zip</a><span class="muted">322 KB</span></li><li class="asset-item"><a href="https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21-linux.json" download rel="noopener">⬇ OpenClaw-2026.12.21-linux.json</a><span class="muted">4 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The AI that really does things. Any OS. Any Platform. The lobster way. 🦞</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=assistant">#assistant</a><a class="tag" href="../../../index.html?q=crustacean">#crustacean</a><a class="tag" href="../../../index.html?q=molty">#molty</a><a class="tag" href="../../../index.html?q=openclaw">#openclaw</a><a class="tag" href="../../../index.html?q=own-your-data">#own-your-data</a><a class="tag" href="../../../index.html?q=personal">#personal</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   <section class="panel">
     <div class="panel-head"><h2>Composição por linguagem</h2></div>
     <div class="langbar"><div style="width:88.8%;background:#3178c6" title="TypeScript"></div><div style="width:5.2%;background:#F05138" title="Swift"></div><div style="width:2.1%;background:#f1e05a" title="JavaScript"></div><div style="width:2.0%;background:#A97BFF" title="Kotlin"></div><div style="width:0.6%;background:#89e051" title="Shell"></div><div style="width:0.5%;background:#563d7c" title="CSS"></div><div style="width:0.4%;background:#dea584" title="Rust"></div><div style="width:0.2%;background:#3572A5" title="Python"></div><div style="width:0.1%;background:#00ADD8" title="Go"></div><div style="width:0.0%;background:#701516" title="Ruby"></div><div style="width:0.0%;background:#012456" title="PowerShell"></div><div style="width:0.0%;background:#e34c26" title="HTML"></div><div style="width:0.0%;background:#555555" title="C"></div><div style="width:0.0%;background:#8b949e" title="PLpgSQL"></div><div style="width:0.0%;background:#384d54" title="Dockerfile"></div><div style="width:0.0%;background:#8b949e" title="QML"></div><div style="width:0.0%;background:#438eff" title="Objective-C"></div><div style="width:0.0%;background:#8b949e" title="AppleScript"></div></div>
@@ -107,13 +115,22 @@ The release notes and changelog contain the same content, presented in two forma
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="openclaw/openclaw" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://openclaw.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "openclaw/openclaw", "name": "openclaw", "owner": "openclaw", "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ", "html_url": "https://github.com/openclaw/openclaw", "homepage": "https://openclaw.ai", "stars": 396946, "forks": 83314, "language": "TypeScript", "topics": ["ai", "assistant", "crustacean", "molty", "openclaw", "own-your-data", "personal"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/252820863?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:40Z", "last_synced": "2026-12-28T07:56:04Z", "last_pushed": "2026-12-28T07:54:59Z", "created_at": "2025-11-24T10:16:47Z", "updated_at": "2026-12-28T07:47:33Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:51:12Z", "release_tag": "v2026.12.21", "release_name": "openclaw 2026.12.21", "release_body": "<\!-- openclaw-release-publication:docs-v1 -->\n\n## OpenClaw v2026.12.21\n\n3,361 commits · 1,894 pull requests · 157 contributors\n\n### Changes included in this release\n\nThe release notes and changelog contain the same content, presented in two formats:\n\n- [Release notes](https://docs.openclaw.ai/releases/2026.12.21) — formatted for people.\n- [Changelog](https://raw.githubusercontent.com/openclaw/openclaw/main/CHANGELOG/2026.12.21.md) — plain Markdown for AI agents and tools.\n\n### Thanks\n\n[@1052326311](https://github.com/1052326311) [@609NFT](https://github.com/609NFT) [@a9ia](https://github.com/a9ia) [@abacha](https://github.com/abacha) [@adapepper](https://github.com/adapepper) [@AdsigneaOY](https://github.com/AdsigneaOY) [@alexeysophia](https://github.com/alexeysophia) [@alexph-dev](https://github.com/alexph-dev) [@Alix-007](https://github.com/Alix-007) [@alkor2000](https://github.com/alkor2000) [@angristan](https://github.com/angristan) [@anmol0b](https://github.com/anmol0b) [@art22s](https://github.com/art22s) [@arturict](https://github.com/arturict) [@azuretek](https://github.com/azuretek) [@Baumus](https://github.com/Baumus) [@beckmoyon](https://github.com/beckmoyon) [@bg4drl](https://github.com/bg4drl) [@Borewit](https://github.com/Borewit) [@bounce12340](https://github.com/bounce12340) [@brandon-julio-t](https://github.com/brandon-julio-t) [@brightbrothers](https://github.com/brightbrothers) [@Caphk852](https://github.com/Caphk852) [@christian-lallo](https://github.com/christian-lallo) [@clawria](https://github.com/clawria) [@damianFelixPago](https://github.com/damianFelixPago) [@damzaru](https://github.com/damzaru) [@daniel-lxs](https://github.com/daniel-lxs) [@dankarization](https://github.com/dankarization) [@DaryleMinor](https://github.com/DaryleMinor) [@DonnieFi](https://github.com/DonnieFi) [@ductiletoaster](https://github.com/ductiletoaster) [@eleqtrizit](https://github.com/eleqtrizit) [@EmilienM](https://github.com/EmilienM) [@EnesKartal](https://github.com/EnesKartal) [@ericcurtin](https://github.com/ericcurtin) [@erywim](https://github.com/erywim) [@etzelm](https://github.com/etzelm) [@exGeni](https://github.com/exGeni) [@Farzy](https://github.com/Farzy) [@fuller-stack-dev](https://github.com/fuller-stack-dev) [@g8nphvmmtj-ai](https://github.com/g8nphvmmtj-ai) [@GenorTG](https://github.com/GenorTG) [@ggettert](https://github.com/ggettert) [@Glob111](https://github.com/Glob111) [@greemat](https://github.com/greemat) [@guiji232](https://github.com/guiji232) [@hank-schrader](https://github.com/hank-schrader) [@hannesrudolph](https://github.com/hannesrudolph) [@harjothkhara](https://github.com/harjothkhara) [@hasnainvirk](https://github.com/hasnainvirk) [@hawkit](https://github.com/hawkit) [@hcwcai](https://github.com/hcwcai) [@HeatonZ](https://github.com/HeatonZ) [@Hekzory](https://github.com/Hekzory) [@HermanZeng](https://github.com/HermanZeng) [@hoangphuctran1805](https://github.com/hoangphuctran1805) [@hundredhandsio](https://github.com/hundredhandsio) [@iamyusufgoktas](https://github.com/iamyusufgoktas) [@ianalloway](https://github.com/ianalloway) [@IsaiahStapleton](https://github.com/IsaiahStapleton) [@IWhatsskill](https://github.com/IWhatsskill) [@Jackten](https://github.com/Jackten) [@jalehman](https://github.com/jalehman) [@jarvis-modern-mail](https://github.com/jarvis-modern-mail) [@jason-allen-oneal](https://github.com/jason-allen-oneal) [@jjjhenriksen](https://github.com/jjjhenriksen) [@jkrudolph](https://github.com/jkrudolph) [@joelagnel](https://github.com/joelagnel) [@JoernHoppe](https://github.com/JoernHoppe) [@jogunox](https://github.com/jogunox) [@joshavant](https://github.com/joshavant) [@juwuan](https://github.com/juwuan) [@Kambrian](https://github.com/Kambrian) [@KevinAndrewDong](https://github.com/KevinAndrewDong) [@kitiyeung](https://github.com/kitiyeung) [@knight-666](https://github.com/knight-666) [@lakemike](https://github.com/lakemike) [@lara-konnected](https://github.com/lara-konnected) [", "release_date": "2026-12-25T23:17:27Z", "release_url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21", "release_prerelease": 0, "release_assets": [{"name": "OpenClaw-2026.12.21-amd64.AppImage", "size": 502409720, "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21-amd64.AppImage"}, {"name": "OpenClaw-2026.12.21-amd64.deb", "size": 423551014, "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21-amd64.deb"}, {"name": "OpenClaw-2026.12.21-arm64.dmg", "size": 236111096, "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21-arm64.dmg"}, {"name": "OpenClaw-2026.12.21-x86_64.dmg", "size": 257459480, "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21-x86_64.dmg"}, {"name": "OpenClaw-2026.12.21.dmg", "size": 370589277, "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21.dmg"}, {"name": "latest.json", "size": 3703, "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.21/latest.json"}, {"name": "OpenClaw-2026.12.21-arm64.dSYM.zip", "size": 50759207, "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21-arm64.dSYM.zip"}, {"name": "OpenClaw-2026.12.21-arm64.zip", "size": 317216636, "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21-arm64.zip"}, {"name": "openclaw-2026.12.21-dependency-evidence.zip", "size": 329990, "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.21/openclaw-2026.12.21-dependency-evidence.zip"}, {"name": "OpenClaw-2026.12.21-linux.json", "size": 3703, "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.21/OpenClaw-2026.12.21-linux.json"}], "android_stores": [], "snapshots": [{"stars": 396743, "forks": 83283, "issues": 10004, "at": "2026-12-24T19:46:37Z"}, {"stars": 396743, "forks": 83283, "issues": 10004, "at": "2026-12-24T19:47:03Z"}, {"stars": 396744, "forks": 83283, "issues": 10005, "at": "2026-12-24T19:47:28Z"}, {"stars": 396748, "forks": 83290, "issues": 10046, "at": "2026-12-25T00:05:29Z"}, {"stars": 396748, "forks": 83290, "issues": 10046, "at": "2026-12-25T00:05:53Z"}, {"stars": 396748, "forks": 83290, "issues": 10047, "at": "2026-12-25T00:06:18Z"}, {"stars": 396761, "forks": 83292, "issues": 10091, "at": "2026-12-25T05:50:47Z"}, {"stars": 396762, "forks": 83292, "issues": 10092, "at": "2026-12-25T05:51:11Z"}, {"stars": 396762, "forks": 83292, "issues": 10092, "at": "2026-12-25T05:51:35Z"}, {"stars": 396786, "forks": 83290, "issues": 10154, "at": "2026-12-25T13:33:23Z"}, {"stars": 396786, "forks": 83290, "issues": 10154, "at": "2026-12-25T13:33:48Z"}, {"stars": 396786, "forks": 83290, "issues": 10154, "at": "2026-12-25T13:34:13Z"}, {"stars": 396799, "forks": 83289, "issues": 10188, "at": "2026-12-25T19:26:51Z"}, {"stars": 396799, "forks": 83289, "issues": 10188, "at": "2026-12-25T19:27:15Z"}, {"stars": 396799, "forks": 83289, "issues": 10188, "at": "2026-12-25T19:27:38Z"}, {"stars": 396799, "forks": 83289, "issues": 10197, "at": "2026-12-25T19:36:22Z"}, {"stars": 396799, "forks": 83289, "issues": 10195, "at": "2026-12-25T19:36:49Z"}, {"stars": 396799, "forks": 83289, "issues": 10196, "at": "2026-12-25T19:37:15Z"}, {"stars": 396809, "forks": 83293, "issues": 10212, "at": "2026-12-25T23:32:59Z"}, {"stars": 396809, "forks": 83293, "issues": 10213, "at": "2026-12-25T23:33:25Z"}, {"stars": 396809, "forks": 83293, "issues": 10213, "at": "2026-12-25T23:33:50Z"}, {"stars": 396813, "forks": 83298, "issues": 10235, "at": "2026-12-26T03:20:08Z"}, {"stars": 396813, "forks": 83298, "issues": 10235, "at": "2026-12-26T03:20:34Z"}, {"stars": 396813, "forks": 83298, "issues": 10235, "at": "2026-12-26T03:20:59Z"}, {"stars": 396825, "forks": 83304, "issues": 10296, "at": "2026-12-26T10:33:50Z"}, {"stars": 396825, "forks": 83304, "issues": 10296, "at": "2026-12-26T10:34:18Z"}, {"stars": 396825, "forks": 83304, "issues": 10298, "at": "2026-12-26T10:34:45Z"}, {"stars": 396853, "forks": 83311, "issues": 10323, "at": "2026-12-26T16:38:02Z"}, {"stars": 396853, "forks": 83311, "issues": 10323, "at": "2026-12-26T16:38:29Z"}, {"stars": 396853, "forks": 83311, "issues": 10323, "at": "2026-12-26T16:38:56Z"}, {"stars": 396867, "forks": 83311, "issues": 10311, "at": "2026-12-26T20:47:17Z"}, {"stars": 396867, "forks": 83311, "issues": 10311, "at": "2026-12-26T20:47:45Z"}, {"stars": 396867, "forks": 83311, "issues": 10311, "at": "2026-12-26T20:48:10Z"}, {"stars": 396874, "forks": 83308, "issues": 10297, "at": "2026-12-27T00:36:18Z"}, {"stars": 396874, "forks": 83308, "issues": 10297, "at": "2026-12-27T00:36:46Z"}, {"stars": 396874, "forks": 83308, "issues": 10297, "at": "2026-12-27T00:37:12Z"}, {"stars": 396891, "forks": 83308, "issues": 10293, "at": "2026-12-27T06:32:33Z"}, {"stars": 396891, "forks": 83308, "issues": 10294, "at": "2026-12-27T06:32:59Z"}, {"stars": 396891, "forks": 83308, "issues": 10294, "at": "2026-12-27T06:33:26Z"}, {"stars": 396911, "forks": 83311, "issues": 10307, "at": "2026-12-27T13:22:27Z"}, {"stars": 396910, "forks": 83311, "issues": 10307, "at": "2026-12-27T13:22:54Z"}, {"stars": 396910, "forks": 83311, "issues": 10307, "at": "2026-12-27T13:23:20Z"}, {"stars": 396911, "forks": 83312, "issues": 10304, "at": "2026-12-27T13:55:05Z"}, {"stars": 396911, "forks": 83312, "issues": 10304, "at": "2026-12-27T13:55:31Z"}, {"stars": 396911, "forks": 83312, "issues": 10304, "at": "2026-12-27T13:55:57Z"}, {"stars": 396925, "forks": 83311, "issues": 10311, "at": "2026-12-27T18:49:56Z"}, {"stars": 396925, "forks": 83311, "issues": 10311, "at": "2026-12-27T18:50:22Z"}, {"stars": 396925, "forks": 83311, "issues": 10310, "at": "2026-12-27T18:50:50Z"}, {"stars": 396924, "forks": 83312, "issues": 10320, "at": "2026-12-27T19:52:50Z"}, {"stars": 396924, "forks": 83312, "issues": 10319, "at": "2026-12-27T19:53:58Z"}, {"stars": 396924, "forks": 83312, "issues": 10319, "at": "2026-12-27T19:54:56Z"}, {"stars": 396925, "forks": 83314, "issues": 10273, "at": "2026-12-27T21:49:23Z"}, {"stars": 396925, "forks": 83314, "issues": 10275, "at": "2026-12-27T21:50:16Z"}, {"stars": 396925, "forks": 83314, "issues": 10275, "at": "2026-12-27T21:51:07Z"}, {"stars": 396926, "forks": 83315, "issues": 10279, "at": "2026-12-27T22:07:40Z"}, {"stars": 396926, "forks": 83315, "issues": 10279, "at": "2026-12-27T22:08:30Z"}, {"stars": 396926, "forks": 83315, "issues": 10275, "at": "2026-12-27T22:09:17Z"}, {"stars": 396926, "forks": 83313, "issues": 10283, "at": "2026-12-27T22:50:41Z"}, {"stars": 396926, "forks": 83313, "issues": 10285, "at": "2026-12-27T22:51:33Z"}, {"stars": 396938, "forks": 83316, "issues": 10326, "at": "2026-12-28T02:46:53Z"}, {"stars": 396938, "forks": 83316, "issues": 10328, "at": "2026-12-28T02:48:50Z"}, {"stars": 396946, "forks": 83314, "issues": 10282, "at": "2026-12-28T07:54:55Z"}, {"stars": 396946, "forks": 83314, "issues": 10283, "at": "2026-12-28T07:55:48Z"}], "langs": [{"lang": "TypeScript", "bytes": 504885389}, {"lang": "Swift", "bytes": 29305207}, {"lang": "JavaScript", "bytes": 12019978}, {"lang": "Kotlin", "bytes": 11646353}, {"lang": "Shell", "bytes": 3164733}, {"lang": "CSS", "bytes": 2650632}, {"lang": "Rust", "bytes": 2335003}, {"lang": "Python", "bytes": 1360337}, {"lang": "Go", "bytes": 296461}, {"lang": "Ruby", "bytes": 148816}, {"lang": "PowerShell", "bytes": 127647}, {"lang": "HTML", "bytes": 102245}, {"lang": "C", "bytes": 65469}, {"lang": "PLpgSQL", "bytes": 50300}, {"lang": "Dockerfile", "bytes": 49351}, {"lang": "QML", "bytes": 24912}, {"lang": "Objective-C", "bytes": 16250}, {"lang": "AppleScript", "bytes": 2650}]};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

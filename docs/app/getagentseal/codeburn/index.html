@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>codeburn · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/277308000?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>codeburn</h1>
-        <div class="muted">getagentseal · getagentseal/codeburn</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/277308000?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>codeburn</h1>
+          <div class="muted">getagentseal · getagentseal/codeburn</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.10.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="getagentseal/codeburn" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://codeburn.app/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/getagentseal/codeburn" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="getagentseal/codeburn" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://codeburn.app/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/getagentseal/codeburn" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Free, local tool to track AI coding token usage and cost across 37 tools and agents (Claude Code, Cursor, Codex, Gemini and more), by model, project, and task. npx codeburn</p>
     <div class="metrics">
       <div class="metric"><b>★ 12.202</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 954</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-coding">#ai-coding</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=cost-tracking">#cost-tracking</a><a class="tag" href="../../../index.html?q=cursor-ide">#cursor-ide</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=menubar">#menubar</a><a class="tag" href="../../../index.html?q=observability">#observability</a><a class="tag" href="../../../index.html?q=terminal-ui">#terminal-ui</a><a class="tag" href="../../../index.html?q=token-usage">#token-usage</a><a class="tag" href="../../../index.html?q=web-dashboard">#web-dashboard</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -91,6 +85,20 @@ Upgrade note: the first start after updating reads your session history once mor
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Free, local tool to track AI coding token usage and cost across 37 tools and agents (Claude Code, Cursor, Codex, Gemini and more), by model, project, and task. npx codeburn</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-coding">#ai-coding</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=cost-tracking">#cost-tracking</a><a class="tag" href="../../../index.html?q=cursor-ide">#cursor-ide</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=menubar">#menubar</a><a class="tag" href="../../../index.html?q=observability">#observability</a><a class="tag" href="../../../index.html?q=terminal-ui">#terminal-ui</a><a class="tag" href="../../../index.html?q=token-usage">#token-usage</a><a class="tag" href="../../../index.html?q=web-dashboard">#web-dashboard</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 12.202 agora</span></div>
@@ -98,13 +106,22 @@ Upgrade note: the first start after updating reads your session history once mor
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="getagentseal/codeburn" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://codeburn.app/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "getagentseal/codeburn", "name": "codeburn", "owner": "getagentseal", "description": "Free, local tool to track AI coding token usage and cost across 37 tools and agents (Claude Code, Cursor, Codex, Gemini and more), by model, project, and task. npx codeburn", "html_url": "https://github.com/getagentseal/codeburn", "homepage": "https://codeburn.app/", "stars": 12202, "forks": 954, "language": "TypeScript", "topics": ["ai-coding", "claude-code", "cli", "codex", "cost-tracking", "cursor-ide", "developer-tools", "menubar", "observability", "terminal-ui", "token-usage", "web-dashboard"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/277308000?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:52Z", "last_synced": "2026-12-27T22:50:55Z", "last_pushed": "2026-12-27T21:17:43Z", "created_at": "2026-04-13T22:11:53Z", "updated_at": "2026-12-27T22:16:05Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T19:54:47Z", "release_tag": "v0.10.0", "release_name": "v0.10.0", "release_body": "## 0.10.0 - 2026-12-27\n\nUpgrade note: the first start after updating reads your session history once more, because the new screens need more from it and several tools are now counted better. You see how far it is. In the terminal the last 30 days open first and the rest follows; with one history of 41 GB that took about 35 s and 50 s. Later starts take a few seconds. Past days can change: the price list was refreshed, and usage that was missing before now counts, such as Claude Code's background calls and Codex web searches (see Added and Fixed). Days whose session files are gone keep the figures saved for them. Cursor, Cursor Agent and Grok Build are now one tool, so JSON output and exports say `grok` where they said `cursor` or `cursor-agent`. The previous terminal dashboard opens with `codeburn --classic`.\n\n### Added\n- **The terminal dashboard is new.** `codeburn` opens on what you spent today, with Live, Sessions, Breakdown, Plans, Optimize and Compare one key or click away. Everything can be clicked, any session opens to show what it cost and why, `/` finds pages, projects, models and sessions, and the layout follows the size of the window. Sessions have the name their tool gave them, and a run that a session started from its shell, such as `codex exec`, is listed as its sub session. The first start shows how far it has read, opens the last 30 days as soon as they are ready and goes on with the rest. Later starts show today first. `codeburn --classic` opens the previous dashboard. See [docs/cli.md](https://github.com/getagentseal/codeburn/blob/v0.10.0/docs/cli.md#in-the-terminal).\n- **The desktop app is new.** Today, Overview, Breakdown, Sessions, Pull requests, Optimize, Compare, Results and Plans each say in a sentence what the numbers mean before they show them. A session opens step by step with the reasons for its cost, Plans shows when each limit resets or runs out, and Results shows what came of the work. It works in light and dark and in all six languages, and keeps your settings, plans, budgets, prices and filters. The usage streak, the efficiency grade and the audit table of the models are gone; `codeburn audit` still prints the last one. The VS Code extension shows the same pages.\n- **The menu bar and Windows tray window is new.** It is small: your tools, the total and the period, and a grid of icons that each open one section. Drag the icons, hide them, or pin sections that should always be open, and pick a color. Limits, Savings and Pull requests are sections of their own. A refresh no longer moves the window, and when a read fails it keeps the figures, says how old they are and offers Retry. On Windows the tray icon keeps the colors of the logo, and a small dot shows a close limit or a passed daily budget. Streaks are gone.\n- **`codeburn status --format menubar-json --overview` adds cost over time split by model, project, tool, kind of work and branch**, the same against the time before, cost by hour and the costliest sessions. The answer without the option has a few fields more, such as `listedSessions`.\n- **`codeburn recap`: your year with AI as a card, a film and a post.** It opens a page in your browser at once, shows how far the reading is, and then has seven films, three sizes and ready texts for X, Instagram, LinkedIn and Reddit. It tells what fits you: your days and longest run, how much more you do than in your first month, your main tool month by month, helpers, merged pull requests, edits that were right the first time, and which model leads. Copy the image, or save it or the video. The page, the pictures, the films and the texts speak English, German, Spanish, French, Russian, Japanese, Korean and Chinese (Simplified and Traditional): the language of your browser, or the one you choose. It covers this year, or the last 30 days for a short history or with `-p 30days`. Nothing is uploaded: the page holds totals only, and a model that only your setup knows is counted as \"Others\".\n- **The desktop app ", "release_date": "2026-12-27T17:23:46Z", "release_url": "https://github.com/getagentseal/codeburn/releases/tag/v0.10.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 12179, "forks": 943, "issues": 67, "at": "2026-12-24T19:46:37Z"}, {"stars": 12179, "forks": 943, "issues": 67, "at": "2026-12-24T19:47:03Z"}, {"stars": 12179, "forks": 943, "issues": 67, "at": "2026-12-24T19:47:28Z"}, {"stars": 12183, "forks": 945, "issues": 68, "at": "2026-12-25T00:05:29Z"}, {"stars": 12183, "forks": 945, "issues": 68, "at": "2026-12-25T00:05:53Z"}, {"stars": 12183, "forks": 945, "issues": 68, "at": "2026-12-25T00:06:18Z"}, {"stars": 12185, "forks": 945, "issues": 68, "at": "2026-12-25T05:50:47Z"}, {"stars": 12185, "forks": 945, "issues": 68, "at": "2026-12-25T05:51:11Z"}, {"stars": 12185, "forks": 945, "issues": 68, "at": "2026-12-25T05:51:35Z"}, {"stars": 12185, "forks": 947, "issues": 71, "at": "2026-12-25T13:33:23Z"}, {"stars": 12185, "forks": 947, "issues": 71, "at": "2026-12-25T13:33:48Z"}, {"stars": 12185, "forks": 947, "issues": 71, "at": "2026-12-25T13:34:13Z"}, {"stars": 12187, "forks": 946, "issues": 72, "at": "2026-12-25T19:26:51Z"}, {"stars": 12187, "forks": 946, "issues": 72, "at": "2026-12-25T19:27:15Z"}, {"stars": 12187, "forks": 946, "issues": 72, "at": "2026-12-25T19:27:38Z"}, {"stars": 12187, "forks": 946, "issues": 72, "at": "2026-12-25T19:36:22Z"}, {"stars": 12187, "forks": 946, "issues": 72, "at": "2026-12-25T19:36:49Z"}, {"stars": 12187, "forks": 946, "issues": 72, "at": "2026-12-25T19:37:15Z"}, {"stars": 12188, "forks": 946, "issues": 72, "at": "2026-12-25T23:32:59Z"}, {"stars": 12188, "forks": 946, "issues": 72, "at": "2026-12-25T23:33:25Z"}, {"stars": 12188, "forks": 946, "issues": 72, "at": "2026-12-25T23:33:50Z"}, {"stars": 12189, "forks": 946, "issues": 73, "at": "2026-12-26T03:20:08Z"}, {"stars": 12189, "forks": 946, "issues": 73, "at": "2026-12-26T03:20:34Z"}, {"stars": 12189, "forks": 946, "issues": 73, "at": "2026-12-26T03:20:59Z"}, {"stars": 12191, "forks": 950, "issues": 77, "at": "2026-12-26T10:33:50Z"}, {"stars": 12191, "forks": 950, "issues": 77, "at": "2026-12-26T10:34:18Z"}, {"stars": 12191, "forks": 950, "issues": 77, "at": "2026-12-26T10:34:45Z"}, {"stars": 12191, "forks": 950, "issues": 78, "at": "2026-12-26T16:38:02Z"}, {"stars": 12191, "forks": 950, "issues": 78, "at": "2026-12-26T16:38:29Z"}, {"stars": 12191, "forks": 950, "issues": 78, "at": "2026-12-26T16:38:56Z"}, {"stars": 12193, "forks": 953, "issues": 81, "at": "2026-12-26T20:47:17Z"}, {"stars": 12193, "forks": 953, "issues": 81, "at": "2026-12-26T20:47:45Z"}, {"stars": 12193, "forks": 953, "issues": 81, "at": "2026-12-26T20:48:10Z"}, {"stars": 12194, "forks": 953, "issues": 78, "at": "2026-12-27T00:36:18Z"}, {"stars": 12194, "forks": 953, "issues": 78, "at": "2026-12-27T00:36:46Z"}, {"stars": 12194, "forks": 953, "issues": 78, "at": "2026-12-27T00:37:12Z"}, {"stars": 12195, "forks": 953, "issues": 60, "at": "2026-12-27T06:32:33Z"}, {"stars": 12195, "forks": 953, "issues": 60, "at": "2026-12-27T06:32:59Z"}, {"stars": 12195, "forks": 953, "issues": 60, "at": "2026-12-27T06:33:26Z"}, {"stars": 12198, "forks": 953, "issues": 61, "at": "2026-12-27T13:22:27Z"}, {"stars": 12198, "forks": 953, "issues": 61, "at": "2026-12-27T13:22:54Z"}, {"stars": 12198, "forks": 953, "issues": 61, "at": "2026-12-27T13:23:20Z"}, {"stars": 12198, "forks": 953, "issues": 61, "at": "2026-12-27T13:55:05Z"}, {"stars": 12198, "forks": 953, "issues": 61, "at": "2026-12-27T13:55:31Z"}, {"stars": 12198, "forks": 953, "issues": 61, "at": "2026-12-27T13:55:57Z"}, {"stars": 12201, "forks": 954, "issues": 64, "at": "2026-12-27T18:49:56Z"}, {"stars": 12201, "forks": 954, "issues": 64, "at": "2026-12-27T18:50:22Z"}, {"stars": 12201, "forks": 954, "issues": 64, "at": "2026-12-27T18:50:50Z"}, {"stars": 12201, "forks": 954, "issues": 63, "at": "2026-12-27T19:52:50Z"}, {"stars": 12201, "forks": 954, "issues": 63, "at": "2026-12-27T19:53:58Z"}, {"stars": 12201, "forks": 954, "issues": 63, "at": "2026-12-27T19:54:56Z"}, {"stars": 12201, "forks": 954, "issues": 63, "at": "2026-12-27T21:49:23Z"}, {"stars": 12201, "forks": 954, "issues": 63, "at": "2026-12-27T21:50:16Z"}, {"stars": 12201, "forks": 954, "issues": 63, "at": "2026-12-27T21:51:07Z"}, {"stars": 12201, "forks": 954, "issues": 63, "at": "2026-12-27T22:07:40Z"}, {"stars": 12201, "forks": 954, "issues": 63, "at": "2026-12-27T22:08:30Z"}, {"stars": 12201, "forks": 954, "issues": 63, "at": "2026-12-27T22:09:17Z"}, {"stars": 12202, "forks": 954, "issues": 64, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

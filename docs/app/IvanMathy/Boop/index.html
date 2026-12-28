@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>Boop · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/646858?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>Boop</h1>
-        <div class="muted">IvanMathy · IvanMathy/Boop</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/646858?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Boop</h1>
+          <div class="muted">IvanMathy · IvanMathy/Boop</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">1.4.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="IvanMathy/Boop" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://boop.okat.best" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/IvanMathy/Boop" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="IvanMathy/Boop" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://boop.okat.best" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/IvanMathy/Boop" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A scriptable scratchpad for developers. In slow yet steady progress.</p>
     <div class="metrics">
       <div class="metric"><b>★ 4.224</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 400</b><span>forks</span></div>
-      <div class="metric"><b>JavaScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>JavaScript</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>30/06/2024</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>30/06/2024</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=application">#application</a><a class="tag" href="../../../index.html?q=boop">#boop</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=macos">#macos</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -157,6 +151,20 @@ __________
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/IvanMathy/Boop/releases/download/1.4.0/Boop.zip" download rel="noopener">⬇ Boop.zip</a><span class="muted">4,4 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A scriptable scratchpad for developers. In slow yet steady progress.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=application">#application</a><a class="tag" href="../../../index.html?q=boop">#boop</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=macos">#macos</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 4.224 agora</span></div>
@@ -164,13 +172,22 @@ __________
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="IvanMathy/Boop" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://boop.okat.best" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "IvanMathy/Boop", "name": "Boop", "owner": "IvanMathy", "description": "A scriptable scratchpad for developers. In slow yet steady progress.", "html_url": "https://github.com/IvanMathy/Boop", "homepage": "https://boop.okat.best", "stars": 4224, "forks": 400, "language": "JavaScript", "topics": ["application", "boop", "developer-tools", "hacktoberfest", "macos"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/646858?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:28Z", "last_synced": "2026-12-28T02:49:10Z", "last_pushed": "2024-06-30T22:16:41Z", "created_at": "2019-01-27T03:50:53Z", "updated_at": "2026-12-27T03:20:26Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:56:19Z", "release_tag": "1.4.0", "release_name": "Version 1.4.0", "release_body": "_If you got Boop on the Mac App Store, you can [update it there](https://apps.apple.com/us/app/boop/id1518425043?mt=12) as well._\r\n__________\r\n\r\nPeeps,\r\n\r\nFirst of all, how have you been? I myself have been alright. Time is weird, eh? One minute, it’s October. The next minute, it’s still October, but also a year later. And so here we are, much later than expected, reunited again to chat about a new Boop update. And what an update it is.\r\n\r\n<img width=\"1280\" alt=\"Boop's UI\" src=\"https://user-images.githubusercontent.com/646858/139464985-5efbc807-0ce7-4935-b41b-252848686c63.png\">\r\n\r\nThe kind folks over at Accidental Tech Podcast chatted about Boop, giving it a very nice review. One of their listeners said Boop is “like paper plates but for JSON” and I cannot overstate how much I love that. You can listen to it here: https://atp.fm/437 starting at 1:06:50\r\n\r\nNow, this new version finally brings some very much needed upgrades: First off, a new icon that won’t look totally wonky alongside other Big Sur icons. It is an iteration of a new icon designed by @mmshivesh, and it makes quite a bit of a difference in the ol’ dock.\r\n\r\n<p align=\"center\"><img width=\"495\" alt=\"The new Boop Icon\" src=\"https://user-images.githubusercontent.com/646858/139462904-71822441-2ae3-4d22-80b0-a74d687686ae.png\">\r\n<\/p>\r\n<p align=\"center\"><i>I bet what sticks out is my number of unread messages.<\/i><\/p>\r\n\r\nI’ve also spent some time refreshing the overall user interface, to make it more in line with other Big Sur/Monterey applications. The picker has a new look, the editor got a more refined color scheme, and it overall just feels a lot better. Plus, it's now a universal app. Yay!\r\n\r\n\r\n![Boop's new UI](https://user-images.githubusercontent.com/646858/139463587-fa421170-0e6d-4d58-802c-9934864f210c.gif)\r\n\r\nAnyway, here's what's new:\r\n\r\n- New icon inspired by mmshivesh\r\n- New design\r\n- Fixed an issue with the status bar\r\n- Fixed the CSV to JSON script\r\n- 13 new scripts\r\n- Added support for SF Symbols as script icons\r\n- Universal build for Apple Silicon support\r\n\r\nNew Scripts:\r\n\r\n\r\n- ASCII to Hex\r\n- Hex to ASCII\r\n- Binary to Decimal\r\n- Decimal to Binary\r\n- Decimal to Hex\r\n- Hex to Decimal\r\n- Fish Hex Path Converter\r\n- Lorem Ipsum\r\n- Sort JSON\r\n- URL Defang\r\n- URL Refang\r\n- URL Entities Decode\r\n- URL Entities Encode\r\n\r\n\r\nI wish you a lot of great spooks, stay safe and healthy out there!\r\n\r\nIvan_\r\n\r\n__________\r\n\r\n\r\n# Full Changelog\r\n\r\n## What's Changed\r\n* Updated Icon for Big Sur by @mmshivesh in https://github.com/IvanMathy/Boop/pull/168\r\n* clear statusView before script execution by @nhnicwaller in https://github.com/IvanMathy/Boop/pull/180\r\n* Added hex to ASCII conversion scripts by @aWZHY0yQH81uOYvH in https://github.com/IvanMathy/Boop/pull/185\r\n* feat: add \"Sort JSON\" script by @madnh in https://github.com/IvanMathy/Boop/pull/187\r\n* Promoted ascii script, added error by @IvanMathy in https://github.com/IvanMathy/Boop/pull/242\r\n* doubled spaces fix by @Akhrameev in https://github.com/IvanMathy/Boop/pull/191\r\n* full url encode/decode by @luisfontes19 in https://github.com/IvanMathy/Boop/pull/192\r\n* created lorem impsum script by @luisfontes19 in https://github.com/IvanMathy/Boop/pull/193\r\n* created script to convert rgb to hex by @luisfontes19 in https://github.com/IvanMathy/Boop/pull/195\r\n* created script to compare lines by @luisfontes19 in https://github.com/IvanMathy/Boop/pull/196\r\n* Js object to json by @luisfontes19 in https://github.com/IvanMathy/Boop/pull/197\r\n* Unicode scripts by @luisfontes19 in https://github.com/IvanMathy/Boop/pull/199\r\n* Fix typos in README by @reichert621 in https://github.com/IvanMathy/Boop/pull/198\r\n* Time to seconds script by @PeteChu in https://github.com/IvanMathy/Boop/pull/201\r\n* Add URL Defang and URL Refang scripts by @nzrb in https://github.com/IvanMathy/Boop/pull/211\r\n* Fix main() example param name by @KaraJovian in https://github.com/IvanMathy/Boop/pull/224\r\n* Added csv, tsv or markdown table to \"pretty markdown table\" ", "release_date": "2021-10-29T19:15:29Z", "release_url": "https://github.com/IvanMathy/Boop/releases/tag/1.4.0", "release_prerelease": 0, "release_assets": [{"name": "Boop.zip", "size": 4570479, "url": "https://github.com/IvanMathy/Boop/releases/download/1.4.0/Boop.zip"}], "android_stores": [], "snapshots": [{"stars": 4224, "forks": 400, "issues": 202, "at": "2026-12-27T22:52:19Z"}, {"stars": 4224, "forks": 400, "issues": 202, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

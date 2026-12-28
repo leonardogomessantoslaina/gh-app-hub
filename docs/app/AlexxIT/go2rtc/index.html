@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>go2rtc · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/511909?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>go2rtc</h1>
-        <div class="muted">AlexxIT · AlexxIT/go2rtc</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/511909?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>go2rtc</h1>
+          <div class="muted">AlexxIT · AlexxIT/go2rtc</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.11.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="AlexxIT/go2rtc" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://go2rtc.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/AlexxIT/go2rtc" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="AlexxIT/go2rtc" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://go2rtc.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/AlexxIT/go2rtc" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Ultimate camera streaming application and universal low-latency media gateway</p>
     <div class="metrics">
       <div class="metric"><b>★ 15.037</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.634</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=camera">#camera</a><a class="tag" href="../../../index.html?q=ffmpeg">#ffmpeg</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=hls">#hls</a><a class="tag" href="../../../index.html?q=home-assistant">#home-assistant</a><a class="tag" href="../../../index.html?q=homekit">#homekit</a><a class="tag" href="../../../index.html?q=ip-camera">#ip-camera</a><a class="tag" href="../../../index.html?q=low-latency">#low-latency</a><a class="tag" href="../../../index.html?q=media-server">#media-server</a><a class="tag" href="../../../index.html?q=mjpeg">#mjpeg</a><a class="tag" href="../../../index.html?q=mp4">#mp4</a><a class="tag" href="../../../index.html?q=onvif">#onvif</a><a class="tag" href="../../../index.html?q=rtmp">#rtmp</a><a class="tag" href="../../../index.html?q=rtp">#rtp</a><a class="tag" href="../../../index.html?q=rtsp">#rtsp</a><a class="tag" href="../../../index.html?q=rtsp-server">#rtsp-server</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=streaming">#streaming</a><a class="tag" href="../../../index.html?q=video-streaming">#video-streaming</a><a class="tag" href="../../../index.html?q=webrtc">#webrtc</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -160,6 +154,20 @@ The new `slim` Docker image does not include FFmpeg, Python or hardware drivers.
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Ultimate camera streaming application and universal low-latency media gateway</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=camera">#camera</a><a class="tag" href="../../../index.html?q=ffmpeg">#ffmpeg</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=hls">#hls</a><a class="tag" href="../../../index.html?q=home-assistant">#home-assistant</a><a class="tag" href="../../../index.html?q=homekit">#homekit</a><a class="tag" href="../../../index.html?q=ip-camera">#ip-camera</a><a class="tag" href="../../../index.html?q=low-latency">#low-latency</a><a class="tag" href="../../../index.html?q=media-server">#media-server</a><a class="tag" href="../../../index.html?q=mjpeg">#mjpeg</a><a class="tag" href="../../../index.html?q=mp4">#mp4</a><a class="tag" href="../../../index.html?q=onvif">#onvif</a><a class="tag" href="../../../index.html?q=rtmp">#rtmp</a><a class="tag" href="../../../index.html?q=rtp">#rtp</a><a class="tag" href="../../../index.html?q=rtsp">#rtsp</a><a class="tag" href="../../../index.html?q=rtsp-server">#rtsp-server</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=streaming">#streaming</a><a class="tag" href="../../../index.html?q=video-streaming">#video-streaming</a><a class="tag" href="../../../index.html?q=webrtc">#webrtc</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 15.037 agora</span></div>
@@ -167,13 +175,22 @@ The new `slim` Docker image does not include FFmpeg, Python or hardware drivers.
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="AlexxIT/go2rtc" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://go2rtc.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "AlexxIT/go2rtc", "name": "go2rtc", "owner": "AlexxIT", "description": "Ultimate camera streaming application and universal low-latency media gateway", "html_url": "https://github.com/AlexxIT/go2rtc", "homepage": "https://go2rtc.org", "stars": 15037, "forks": 1634, "language": "Go", "topics": ["camera", "ffmpeg", "golang", "hls", "home-assistant", "homekit", "ip-camera", "low-latency", "media-server", "mjpeg", "mp4", "onvif", "rtmp", "rtp", "rtsp", "rtsp-server", "self-hosted", "streaming", "video-streaming", "webrtc"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/511909?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:49Z", "last_synced": "2026-12-27T22:50:53Z", "last_pushed": "2026-12-27T05:02:40Z", "created_at": "2022-08-18T06:16:48Z", "updated_at": "2026-12-27T21:02:40Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T19:54:38Z", "release_tag": "v1.11.0", "release_name": "v1.11.0 - 2026-12-16", "release_body": "The release turned out to be so big that I had to write a detailed blog post about the new features: [v1.11.0 — A second wind](https://go2rtc.org/blog/2026/12/v1.11.0).\r\n\r\n---\r\n\r\nFFmpeg now uses NUT over pipes by default for both directions when transcoding named streams. Use `#input=rtsp` and/or `#output=rtsp` to select the previous RTSP transport.\r\n\r\nThe exec backchannel now defaults to NUT rather than raw PCM. Use `#format=pcm` for raw PCM or `#format=wav` for WAV. Use `#killtimeout=-1` instead of `#killtimeout=0` to disable forced termination. Console logs now go to stderr.\r\n\r\nThe new `slim` Docker image does not include FFmpeg, Python or hardware drivers.\r\n\r\n# Audio transcoding\r\n\r\n- Add native AAC-LC encoding and decoding in pure Go #2855 by @AlexxIT (818c5af)\r\n- Add native G.722 encoding and decoding in pure Go for WebRTC, MSE and RTSP backchannel #2850 by @AlexxIT (fc70741)\r\n- Refactor audio transcoding and add full stereo support #2852 by @AlexxIT (5fdaf6b)\r\n- Unify built-in audio transcoding and codec negotiation #2847 by @AlexxIT (related: #56 #105 #696 #2783 #2792) (eafa649)\r\n- Improve PCM transcoding and FLAC encoding #2797 by @AlexxIT (1f10f83)\r\n\r\n# FFmpeg and exec\r\n\r\n- Add NUT muxer and use NUT pipes for local FFmpeg transcoding #2856 by @AlexxIT (e35caf2)\r\n- Add NUT demuxer and use NUT as the default FFmpeg output format #2816 by @AlexxIT (0762f76)\r\n- Improve exec backchannel audio format negotiation #2862 by @AlexxIT (087acd1)\r\n- Refactor exec source and process management #2803 by @AlexxIT (1e3c5b5)\r\n- Decouple FFmpeg from RTSP using stream redirects (4346d01)\r\n- Refactor exec lifecycle and decouple RTSP (706a082)\r\n- Move exec stderr logging from debug to trace level (ff89e95)\r\n- Improve FFmpeg TTS argument validation (afe7638)\r\n- Add V4L2 support for riscv64 #1639 #1651 with @nakata5321 (e6361da)\r\n\r\n# Command-line interface\r\n\r\n- Add CLI media input and output support (NUT, MP4, WAV, MJPEG and two-way audio) #2865 by @AlexxIT (e851c91)\r\n- Rename `WaitForSignal` and redirect console output to stderr (b666044)\r\n- Fix inline config parsing for URLs with query parameters (f767e2a)\r\n\r\n# WebUI and MSE\r\n\r\n- Fix MSE buffer trimming in WebKit #2859 (b3dd0f1)\r\n- Fix WebUI fetch requests with Basic Auth credentials in URL #2815 (3ef07be)\r\n\r\n# WebRTC\r\n\r\n- Adapt ICE candidate priorities and tests to Pion ICE v4.4.10 (97b97a2)\r\n- Fix WebRTC SDP without media descriptions (c85d2ef)\r\n- Synchronize WHIP session registry (b693427)\r\n\r\n# RTSP\r\n\r\n- Improve RTSP backchannel lifecycle (transport reuse and unused session cleanup) #2831 #2505 #2565 #2630 #1381 #2817 by @AlexxIT with @SeoFood and @kri-hen (open follow-up #2849 by @felipecrs) (41e43dc)\r\n- Avoid backchannel setup during metadata probes #2505 #2630 with @kri-hen (3b3805b)\r\n- Fix RTSP UDP setup failures and missing server ports #2789 #2790 #1305 with @aloneangel45 (f857c5b)\r\n- Restrict RTSP credentials forwarding on redirects #2557 with @baconwasr1ght (21ea3a4)\r\n- Fix RTSP interleaved packet size handling (4779f14)\r\n- Fix RTSP ANNOUNCE with empty codec list (574bf91)\r\n- Improve parsing of RTSP messages (a1a9f40)\r\n\r\n# Xiaomi source\r\n\r\n- Add support for Xiaomi `chuangmi.camera.ipc019b` #2830 #2829 by @hexianyun (0384b0e)\r\n\r\n# Tapo source\r\n\r\n- Improve parsing of Tapo streams (7a077e5)\r\n\r\n# Codecs and containers\r\n\r\n- Improve FFprobe-compatible codec metadata #2857 by @AlexxIT (db7f64a)\r\n- Fix AAC RTP timestamps for low-delay profiles (e0a2f14)\r\n- Add AAC-ELD support to NUT (70a2c01)\r\n- Add support for additional H.265 SPS profiles (dd5aa0a)\r\n- Optimize bitstream reader and writer (2c7ce40)\r\n- Improve MJPEG RTP fragment validation (246dd8e)\r\n- Fix MJPEG RTP depacketizer when joining mid-frame (2e5b5b6)\r\n- Improve multipart reader (87e24cb)\r\n- Move multipart reader to xnet (4777067)\r\n- Remove ReadBuffer and simplify media probing #2823 by @AlexxIT (a0a299f)\r\n- Rename `mpegts` module to `mpeg` (325f65b)\r\n- Clarify MP4 and MPEG module responsibilities (7333fc8)\r\n- Rewrite media fo", "release_date": "2026-12-16T19:34:45Z", "release_url": "https://github.com/AlexxIT/go2rtc/releases/tag/v1.11.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 15006, "forks": 1618, "issues": 978, "at": "2026-12-24T19:46:37Z"}, {"stars": 15006, "forks": 1618, "issues": 978, "at": "2026-12-24T19:47:03Z"}, {"stars": 15006, "forks": 1618, "issues": 978, "at": "2026-12-24T19:47:28Z"}, {"stars": 15008, "forks": 1619, "issues": 978, "at": "2026-12-25T00:05:29Z"}, {"stars": 15008, "forks": 1619, "issues": 978, "at": "2026-12-25T00:05:53Z"}, {"stars": 15008, "forks": 1619, "issues": 978, "at": "2026-12-25T00:06:18Z"}, {"stars": 15008, "forks": 1621, "issues": 979, "at": "2026-12-25T05:50:47Z"}, {"stars": 15008, "forks": 1621, "issues": 979, "at": "2026-12-25T05:51:11Z"}, {"stars": 15008, "forks": 1621, "issues": 979, "at": "2026-12-25T05:51:35Z"}, {"stars": 15011, "forks": 1622, "issues": 982, "at": "2026-12-25T13:33:23Z"}, {"stars": 15011, "forks": 1622, "issues": 982, "at": "2026-12-25T13:33:48Z"}, {"stars": 15011, "forks": 1622, "issues": 982, "at": "2026-12-25T13:34:13Z"}, {"stars": 15018, "forks": 1624, "issues": 983, "at": "2026-12-25T19:26:51Z"}, {"stars": 15018, "forks": 1624, "issues": 983, "at": "2026-12-25T19:27:15Z"}, {"stars": 15018, "forks": 1624, "issues": 983, "at": "2026-12-25T19:27:38Z"}, {"stars": 15018, "forks": 1624, "issues": 983, "at": "2026-12-25T19:36:22Z"}, {"stars": 15018, "forks": 1624, "issues": 983, "at": "2026-12-25T19:36:49Z"}, {"stars": 15018, "forks": 1624, "issues": 983, "at": "2026-12-25T19:37:15Z"}, {"stars": 15019, "forks": 1625, "issues": 983, "at": "2026-12-25T23:32:59Z"}, {"stars": 15019, "forks": 1625, "issues": 983, "at": "2026-12-25T23:33:25Z"}, {"stars": 15019, "forks": 1625, "issues": 983, "at": "2026-12-25T23:33:50Z"}, {"stars": 15020, "forks": 1626, "issues": 984, "at": "2026-12-26T03:20:08Z"}, {"stars": 15020, "forks": 1626, "issues": 984, "at": "2026-12-26T03:20:34Z"}, {"stars": 15020, "forks": 1626, "issues": 984, "at": "2026-12-26T03:20:59Z"}, {"stars": 15021, "forks": 1626, "issues": 985, "at": "2026-12-26T10:33:50Z"}, {"stars": 15021, "forks": 1626, "issues": 985, "at": "2026-12-26T10:34:18Z"}, {"stars": 15021, "forks": 1626, "issues": 985, "at": "2026-12-26T10:34:45Z"}, {"stars": 15025, "forks": 1629, "issues": 988, "at": "2026-12-26T16:38:02Z"}, {"stars": 15025, "forks": 1629, "issues": 988, "at": "2026-12-26T16:38:29Z"}, {"stars": 15025, "forks": 1629, "issues": 988, "at": "2026-12-26T16:38:56Z"}, {"stars": 15027, "forks": 1629, "issues": 988, "at": "2026-12-26T20:47:17Z"}, {"stars": 15027, "forks": 1629, "issues": 988, "at": "2026-12-26T20:47:45Z"}, {"stars": 15027, "forks": 1629, "issues": 988, "at": "2026-12-26T20:48:10Z"}, {"stars": 15029, "forks": 1630, "issues": 989, "at": "2026-12-27T00:36:18Z"}, {"stars": 15029, "forks": 1630, "issues": 989, "at": "2026-12-27T00:36:46Z"}, {"stars": 15029, "forks": 1630, "issues": 989, "at": "2026-12-27T00:37:12Z"}, {"stars": 15032, "forks": 1631, "issues": 989, "at": "2026-12-27T06:32:33Z"}, {"stars": 15032, "forks": 1631, "issues": 989, "at": "2026-12-27T06:32:59Z"}, {"stars": 15032, "forks": 1631, "issues": 989, "at": "2026-12-27T06:33:26Z"}, {"stars": 15035, "forks": 1632, "issues": 992, "at": "2026-12-27T13:22:27Z"}, {"stars": 15035, "forks": 1632, "issues": 992, "at": "2026-12-27T13:22:54Z"}, {"stars": 15035, "forks": 1632, "issues": 992, "at": "2026-12-27T13:23:20Z"}, {"stars": 15035, "forks": 1632, "issues": 992, "at": "2026-12-27T13:55:05Z"}, {"stars": 15035, "forks": 1632, "issues": 992, "at": "2026-12-27T13:55:31Z"}, {"stars": 15035, "forks": 1632, "issues": 992, "at": "2026-12-27T13:55:57Z"}, {"stars": 15036, "forks": 1632, "issues": 993, "at": "2026-12-27T18:49:56Z"}, {"stars": 15036, "forks": 1632, "issues": 993, "at": "2026-12-27T18:50:22Z"}, {"stars": 15036, "forks": 1632, "issues": 993, "at": "2026-12-27T18:50:50Z"}, {"stars": 15036, "forks": 1632, "issues": 993, "at": "2026-12-27T19:52:50Z"}, {"stars": 15036, "forks": 1632, "issues": 993, "at": "2026-12-27T19:53:58Z"}, {"stars": 15036, "forks": 1632, "issues": 993, "at": "2026-12-27T19:54:56Z"}, {"stars": 15037, "forks": 1632, "issues": 993, "at": "2026-12-27T21:49:23Z"}, {"stars": 15037, "forks": 1632, "issues": 993, "at": "2026-12-27T21:50:16Z"}, {"stars": 15037, "forks": 1632, "issues": 993, "at": "2026-12-27T21:51:07Z"}, {"stars": 15037, "forks": 1633, "issues": 993, "at": "2026-12-27T22:07:40Z"}, {"stars": 15037, "forks": 1633, "issues": 993, "at": "2026-12-27T22:08:30Z"}, {"stars": 15037, "forks": 1633, "issues": 993, "at": "2026-12-27T22:09:17Z"}, {"stars": 15037, "forks": 1634, "issues": 993, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

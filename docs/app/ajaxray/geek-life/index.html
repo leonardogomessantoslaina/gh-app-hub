@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>geek-life · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/439612?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>geek-life</h1>
-        <div class="muted">ajaxray · ajaxray/geek-life</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/439612?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>geek-life</h1>
+          <div class="muted">ajaxray · ajaxray/geek-life</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.1.2</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ajaxray/geek-life" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/ajaxray/geek-life" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ajaxray/geek-life" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/ajaxray/geek-life" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The Todo List / Task Manager for Geeks in command line</p>
     <div class="metrics">
       <div class="metric"><b>★ 564</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 31</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/01/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/01/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=cli-app">#cli-app</a><a class="tag" href="../../../index.html?q=command-line">#command-line</a><a class="tag" href="../../../index.html?q=command-line-tool">#command-line-tool</a><a class="tag" href="../../../index.html?q=geeks">#geeks</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=task-manager">#task-manager</a><a class="tag" href="../../../index.html?q=terminal-ui">#terminal-ui</a><a class="tag" href="../../../index.html?q=todoapp">#todoapp</a><a class="tag" href="../../../index.html?q=todolist">#todolist</a><a class="tag" href="../../../index.html?q=tui">#tui</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -115,6 +109,20 @@ Please download the appropriate version for your OS -
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/ajaxray/geek-life/releases/download/v0.1.2/geek-life_darwin-amd64" download rel="noopener">⬇ geek-life_darwin-amd64</a><span class="muted">2,5 MB</span></li><li class="asset-item"><a href="https://github.com/ajaxray/geek-life/releases/download/v0.1.2/geek-life_linux-amd64" download rel="noopener">⬇ geek-life_linux-amd64</a><span class="muted">2,3 MB</span></li><li class="asset-item"><a href="https://github.com/ajaxray/geek-life/releases/download/v0.1.2/geek-life_linux-arm64" download rel="noopener">⬇ geek-life_linux-arm64</a><span class="muted">2,1 MB</span></li><li class="asset-item"><a href="https://github.com/ajaxray/geek-life/releases/download/v0.1.2/geek-life_windows-386" download rel="noopener">⬇ geek-life_windows-386</a><span class="muted">2,1 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The Todo List / Task Manager for Geeks in command line</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=cli-app">#cli-app</a><a class="tag" href="../../../index.html?q=command-line">#command-line</a><a class="tag" href="../../../index.html?q=command-line-tool">#command-line-tool</a><a class="tag" href="../../../index.html?q=geeks">#geeks</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=task-manager">#task-manager</a><a class="tag" href="../../../index.html?q=terminal-ui">#terminal-ui</a><a class="tag" href="../../../index.html?q=todoapp">#todoapp</a><a class="tag" href="../../../index.html?q=todolist">#todolist</a><a class="tag" href="../../../index.html?q=tui">#tui</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">59 leituras · 564 agora</span></div>
@@ -122,13 +130,22 @@ Please download the appropriate version for your OS -
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="ajaxray/geek-life" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/ajaxray/geek-life" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "ajaxray/geek-life", "name": "geek-life", "owner": "ajaxray", "description": "The Todo List / Task Manager for Geeks in command line", "html_url": "https://github.com/ajaxray/geek-life", "homepage": "", "stars": 564, "forks": 31, "language": "Go", "topics": ["cli-app", "command-line", "command-line-tool", "geeks", "golang", "task-manager", "terminal-ui", "todoapp", "todolist", "tui"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/439612?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:47Z", "last_synced": "2026-12-28T02:47:28Z", "last_pushed": "2026-01-28T15:59:04Z", "created_at": "2020-05-21T22:23:14Z", "updated_at": "2026-12-11T01:17:56Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:09:12Z", "release_tag": "v0.1.2", "release_name": "New Dynamic list (Unscheduled) and Task Export", "release_body": "## Bug Fixes and improvements\r\n\r\n- `0087d6e` Shortcuts added for project related actions (Delete, Clear Completed) - Closed #13 \r\n- `1cad2d0` New dynamic list - Unscheduled (Tasks without due date) - Closed #18 \r\n- `c3f1896` Fixed issue with sudden restore of status bar message\r\n- `ae2dc57` Added Task Export (to clipboard) feature.  Closed #17 \r\n-  `0208277` Added checksum from this release - Closed #14\r\n\r\n## General Instructions\r\n\r\nPlease download the appropriate version for your OS -\r\n\r\n- `geek-life_darwin-amd64` For MacOS users\r\n- `geek-life_linux-amd64` For most common desktop Linux OS (Ubuntu, Debian etc.)\r\n- `geek-life_linux-arm64` For Linux OS with ARM architecture\r\n- `geek-life_windows-386` For recent Windows versions.\r\n\r\n### MacOS Users\r\n- If you are on and getting a warning dialogue about \"unidentified developer\", follow [this procedure](https://support.apple.com/en-in/guide/mac-help/mh40616/mac) to allow it.\r\n\r\n### Windows Users\r\n- Rename the binary to geek-life.exe and run it from the command prompt. \r\n- This app may require permission to create files in user's home folder.\r\n- According to #19 , some windows users may face issue in startup. Use [different DB file location](https://github.com/ajaxray/geek-life#question-where-is-the-data-stored-can-i-change-the-location) if you face the same.\r\n\r\n### SHA256 Checksum to verify downloaded executable file\r\n| Binary Executable | SHA256 Checksum |\r\n|---|---|\r\n| geek-life_darwin-amd64 | 6f05c072f8601f7a8ffb08b8b6b4ec3255e20abb1c2c35ee4a6255e157fce3a1 |\r\n| geek-life_linux-amd64 | bf8ea9c7df37adb18db10a015cf485d63b06bab488a04a71f1ddd8732c3c3d70 |\r\n| geek-life_linux-arm64 | 5dde0fa9f635b830b16adc0faa1d85a613ff08e307cfecfd51b836f8c1e7d33a |\r\n| geek-life_windows-386 | 6672fbcc951219795e1ea5ab3c72974293bbb35deefdfc633eb82494d758e9bb |\r\n```", "release_date": "2021-03-15T11:47:23Z", "release_url": "https://github.com/ajaxray/geek-life/releases/tag/v0.1.2", "release_prerelease": 0, "release_assets": [{"name": "geek-life_darwin-amd64", "size": 2646032, "url": "https://github.com/ajaxray/geek-life/releases/download/v0.1.2/geek-life_darwin-amd64"}, {"name": "geek-life_linux-amd64", "size": 2437684, "url": "https://github.com/ajaxray/geek-life/releases/download/v0.1.2/geek-life_linux-amd64"}, {"name": "geek-life_linux-arm64", "size": 2229264, "url": "https://github.com/ajaxray/geek-life/releases/download/v0.1.2/geek-life_linux-arm64"}, {"name": "geek-life_windows-386", "size": 2188800, "url": "https://github.com/ajaxray/geek-life/releases/download/v0.1.2/geek-life_windows-386"}], "android_stores": [], "snapshots": [{"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-24T19:46:37Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-24T19:47:03Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-24T19:47:28Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T00:05:29Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T00:05:53Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T00:06:18Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T05:50:47Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T05:51:11Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T05:51:35Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T13:33:23Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T13:33:48Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T13:34:13Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T19:26:51Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T19:27:15Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T19:27:38Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T19:36:22Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T19:36:49Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T19:37:15Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T23:32:59Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T23:33:25Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-25T23:33:50Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-26T03:20:08Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-26T03:20:34Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-26T03:20:59Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-26T10:33:50Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-26T10:34:18Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-26T10:34:45Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-26T16:38:02Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-26T16:38:29Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-26T16:38:56Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-26T20:47:17Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-26T20:47:45Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-26T20:48:10Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T00:36:18Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T00:36:46Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T00:37:12Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T06:32:33Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T06:32:59Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T06:33:26Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T13:22:27Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T13:22:54Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T13:23:20Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T13:55:05Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T13:55:31Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T13:55:57Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T18:49:56Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T18:50:22Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T18:50:50Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T19:52:50Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T19:53:58Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T19:54:56Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T21:49:23Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T21:50:16Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T21:51:07Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T22:07:40Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T22:08:30Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T22:09:17Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-27T22:50:41Z"}, {"stars": 564, "forks": 31, "issues": 26, "at": "2026-12-28T02:46:53Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

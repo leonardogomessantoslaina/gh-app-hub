@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>Shizako · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/175641329?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>Shizako</h1>
-        <div class="muted">cr1437 · cr1437/Shizako</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/175641329?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Shizako</h1>
+          <div class="muted">cr1437 · cr1437/Shizako</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (zako4.50 · 7,4 MB)">⬇ APK</span><span class="release-tag">zako4.50</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/cr1437/Shizako/releases/download/zako4.50/shizako-zako4.50-release.apk" download rel="noopener" title="Baixar o APK de Shizako (zako4.50 · 7,4 MB)">⬇ Baixar APK (zako4.50 · 7,4 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="cr1437/Shizako" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://cr1437.github.io/Shizako/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/cr1437/Shizako" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/cr1437/Shizako/releases/download/zako4.50/shizako-zako4.50-release.apk" download rel="noopener" title="Baixar o APK de Shizako (zako4.50 · 7,4 MB)">⬇ Baixar APK (zako4.50 · 7,4 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="cr1437/Shizako" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://cr1437.github.io/Shizako/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/cr1437/Shizako" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连）| A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK connect unchanged. Apache-2.0</p>
     <div class="metrics">
       <div class="metric"><b>★ 386</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 14</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=adb">#adb</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-tools">#android-tools</a><a class="tag" href="../../../index.html?q=anime">#anime</a><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=catgirl">#catgirl</a><a class="tag" href="../../../index.html?q=device-owner">#device-owner</a><a class="tag" href="../../../index.html?q=dhizuku">#dhizuku</a><a class="tag" href="../../../index.html?q=java">#java</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=mascot">#mascot</a><a class="tag" href="../../../index.html?q=no-root">#no-root</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=root">#root</a><a class="tag" href="../../../index.html?q=rootless">#rootless</a><a class="tag" href="../../../index.html?q=shizuku">#shizuku</a><a class="tag" href="../../../index.html?q=shizuku-api">#shizuku-api</a><a class="tag" href="../../../index.html?q=tasker">#tasker</a><a class="tag" href="../../../index.html?q=wireless-debugging">#wireless-debugging</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -106,6 +100,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/cr1437/Shizako/releases/download/zako4.50/shizako-zako4.50-release.apk" download rel="noopener">⬇ shizako-zako4.50-release.apk</a><span class="muted">7,4 MB</span></li><li class="asset-item"><a href="https://github.com/cr1437/Shizako/releases/download/zako4.50/mapping-zako4.50.txt" download rel="noopener">⬇ mapping-zako4.50.txt</a><span class="muted">63,8 MB</span></li><li class="asset-item"><a href="https://github.com/cr1437/Shizako/releases/download/zako4.50/SHA256SUMS-GitHub.txt" download rel="noopener">⬇ SHA256SUMS-GitHub.txt</a><span class="muted">182 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连）| A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK connect unchanged. Apache-2.0</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=adb">#adb</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-tools">#android-tools</a><a class="tag" href="../../../index.html?q=anime">#anime</a><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=catgirl">#catgirl</a><a class="tag" href="../../../index.html?q=device-owner">#device-owner</a><a class="tag" href="../../../index.html?q=dhizuku">#dhizuku</a><a class="tag" href="../../../index.html?q=java">#java</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=mascot">#mascot</a><a class="tag" href="../../../index.html?q=no-root">#no-root</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=root">#root</a><a class="tag" href="../../../index.html?q=rootless">#rootless</a><a class="tag" href="../../../index.html?q=shizuku">#shizuku</a><a class="tag" href="../../../index.html?q=shizuku-api">#shizuku-api</a><a class="tag" href="../../../index.html?q=tasker">#tasker</a><a class="tag" href="../../../index.html?q=wireless-debugging">#wireless-debugging</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 386 agora</span></div>
@@ -113,13 +121,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="cr1437/Shizako" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/cr1437/Shizako/releases/download/zako4.50/shizako-zako4.50-release.apk" download rel="noopener" title="Baixar o APK de Shizako (zako4.50 · 7,4 MB)">⬇ Baixar APK (zako4.50 · 7,4 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "cr1437/Shizako", "name": "Shizako", "owner": "cr1437", "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连）| A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK connect unchanged. Apache-2.0", "html_url": "https://github.com/cr1437/Shizako", "homepage": "https://cr1437.github.io/Shizako/", "stars": 386, "forks": 14, "language": "Kotlin", "topics": ["adb", "android", "android-app", "android-tools", "anime", "automation", "catgirl", "device-owner", "dhizuku", "java", "kotlin", "mascot", "no-root", "open-source", "root", "rootless", "shizuku", "shizuku-api", "tasker", "wireless-debugging"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/175641329?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:35Z", "last_synced": "2026-12-28T02:48:13Z", "last_pushed": "2026-12-28T01:13:55Z", "created_at": "2026-08-16T02:12:37Z", "updated_at": "2026-12-27T20:15:39Z", "apk_url": "https://github.com/cr1437/Shizako/releases/download/zako4.50/shizako-zako4.50-release.apk", "apk_name": "shizako-zako4.50-release.apk", "apk_size": 7805206, "apk_version": "zako4.50", "apk_checked_at": "2026-12-27T22:52:00Z", "release_tag": "zako4.50", "release_name": "zako4.50", "release_body": "**这一版新增官方 Miuix 玻璃界面风格与底栏文字显示开关，并修复首次引导中途退出后进度丢失、Miuix 底栏透色异常与自定义背景图透出的问题。**\n\n### 新功能\n\n- 新增 Miuix（HyperOS 观感）玻璃界面风格：可在「调教设置 → 界面外观 → 界面风格」或首次引导的外观步骤中选择。采用官方 Miuix 玻璃组件与玻璃材质（悬浮玻璃底栏、玻璃分段选择器以及玻璃材质卡片、按钮、开关），支持背景模糊与折射、主题色玻璃着色，跟随主题色、系统动态取色、浅深色与纯黑夜间模式；Android 13 及以上呈现完整玻璃模糊与折射效果，更低版本系统自动回退为半透明或纯色材质以保证流畅运行。\n- 新增「底栏显示文字」开关：在「调教设置 → 界面外观」中（选择 Miuix 风格时显示），默认开启；关闭后 Miuix 底部导航栏切换为纯图标模式、隐藏图标下方文字，入口名称仍保留给无障碍朗读；开关状态自动保存并即时生效，无需重启应用。\n\n### 修复\n\n- 修复首次引导中途退出后进度丢失的问题：已到达的步骤与免责声明同意状态会实时保存；从最近任务划掉应用或强行停止后重新打开时，会继续停留在上次所在的引导步骤，不再退回欢迎页。\n- 修复 Miuix 模式下底部导航栏透色异常、随滚动或下方内容变灰、变黑或泛白的问题：玻璃底栏采样现在以真实窗口底色与自定义背景图打底，呈现与下方壁纸和背景一致的磨砂玻璃着色。\n- 修复 Miuix 模式下设置等玻璃页面的自定义背景图被浅色底盖住、卡片与开关“白茫茫一片”不透背景的问题：页面恢复显示真实窗口背景，玻璃卡片、按钮与开关改为对真实壁纸和底色进行模糊采样（Android 13 及以上完整模糊，更低版本回退为半透明材质透出背景）。\n\n### English\n\n**This release adds an official Miuix glass interface style and a bottom-bar label visibility switch, and fixes first-run setup progress loss, Miuix bottom-bar transparency artifacts, and custom background images not showing through Miuix glass surfaces.**\n\n- Added a Miuix (HyperOS-style) glass interface style, available under Tuning Settings → Appearance → Interface Style and in the appearance step of first-run setup. Built with official Miuix glass components and materials (floating GlassNavigationBar, GlassTabRow segmented tabs, and glass-material cards, buttons, and switches), with background blur and refraction, theme-tinted glass layers, and support for custom accent colors, dynamic color, light/dark themes, and pure-black night mode. Full blur and refraction run on Android 13 and above; older versions automatically fall back to translucent or solid surfaces for smooth performance.\n- Added a “Show bottom bar labels” toggle under Tuning Settings → Appearance (shown in Miuix style, enabled by default). Turning it off switches the Miuix bottom navigation bar to icons only while keeping accessibility labels and persisting the choice immediately without restarting the app.\n- Fixed first-run setup progress loss: the current step and disclaimer agreement are now saved immediately, so swiping the app away from Recents or force-stopping it resumes at the last reached step instead of resetting to Welcome.\n- Fixed Miuix bottom navigation bar transparency artifacts where the bar turned grey, black, or washed-out white depending on scrolling content: the bar now samples an opaque window background and the real wallpaper so it renders consistent frosted glass over what is underneath.\n- Fixed custom background images being hidden behind an opaque light overlay on Miuix glass pages with white, foggy-looking cards: Miuix glass pages now show the window background and sample the real wallpaper and base color for glass cards, buttons, and switches (full blur on Android 13+, translucent fallback on older versions).\n\n### 相关 issue / Related issues\n\n- #37 — 首次引导中途退出后进度丢失 / Setup wizard resets to Welcome on app restart", "release_date": "2026-12-27T08:53:38Z", "release_url": "https://github.com/cr1437/Shizako/releases/tag/zako4.50", "release_prerelease": 0, "release_assets": [{"name": "shizako-zako4.50-release.apk", "size": 7805206, "url": "https://github.com/cr1437/Shizako/releases/download/zako4.50/shizako-zako4.50-release.apk"}, {"name": "mapping-zako4.50.txt", "size": 66871190, "url": "https://github.com/cr1437/Shizako/releases/download/zako4.50/mapping-zako4.50.txt"}, {"name": "SHA256SUMS-GitHub.txt", "size": 182, "url": "https://github.com/cr1437/Shizako/releases/download/zako4.50/SHA256SUMS-GitHub.txt"}], "android_stores": [], "snapshots": [{"stars": 386, "forks": 14, "issues": 0, "at": "2026-12-27T22:51:33Z"}, {"stars": 386, "forks": 14, "issues": 0, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

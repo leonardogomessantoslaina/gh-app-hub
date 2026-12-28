@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>overlay-translator · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/18551476?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>overlay-translator</h1>
-        <div class="muted">ciddwd · ciddwd/overlay-translator</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/18551476?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>overlay-translator</h1>
+          <div class="muted">ciddwd · ciddwd/overlay-translator</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v0.4.8 · 56,5 MB)">⬇ APK</span><span class="release-tag">v0.4.8</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/ciddwd/overlay-translator/releases/download/v0.4.8/ScreenTranslator-0.4.8.apk" download rel="noopener" title="Baixar o APK de overlay-translator (v0.4.8 · 56,5 MB)">⬇ Baixar APK (v0.4.8 · 56,5 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ciddwd/overlay-translator" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/ciddwd/overlay-translator" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/ciddwd/overlay-translator/releases/download/v0.4.8/ScreenTranslator-0.4.8.apk" download rel="noopener" title="Baixar o APK de overlay-translator (v0.4.8 · 56,5 MB)">⬇ Baixar APK (v0.4.8 · 56,5 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ciddwd/overlay-translator" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn" id="detail-gh-btn" href="https://github.com/ciddwd/overlay-translator" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">无需 ROOT 的开源 Android 屏幕实时翻译工具，适合游戏、视觉小说和漫画。支持端侧与云端 OCR、离线 LLM、多种翻译服务和文字朗读（TTS），译文可直接显示在画面上。Open-source no-root Android real-time screen translator for games, visual novels, and manga. Supports on-device and cloud OCR, offline LLMs, multiple translation services, on-screen translations, and text-to-speech (TTS).</p>
     <div class="metrics">
       <div class="metric"><b>★ 1.696</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 101</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>30/11/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>30/11/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=game-translation">#game-translation</a><a class="tag" href="../../../index.html?q=gguf">#gguf</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=llama-cpp">#llama-cpp</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=manga">#manga</a><a class="tag" href="../../../index.html?q=manga-ocr">#manga-ocr</a><a class="tag" href="../../../index.html?q=mlkit">#mlkit</a><a class="tag" href="../../../index.html?q=no-root">#no-root</a><a class="tag" href="../../../index.html?q=ocr">#ocr</a><a class="tag" href="../../../index.html?q=offline-translation">#offline-translation</a><a class="tag" href="../../../index.html?q=paddleocr">#paddleocr</a><a class="tag" href="../../../index.html?q=screen-translation">#screen-translation</a><a class="tag" href="../../../index.html?q=shizuku">#shizuku</a><a class="tag" href="../../../index.html?q=text-to-speech">#text-to-speech</a><a class="tag" href="../../../index.html?q=translation">#translation</a><a class="tag" href="../../../index.html?q=tts">#tts</a><a class="tag" href="../../../index.html?q=visual-novel">#visual-novel</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -119,6 +113,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/ciddwd/overlay-translator/releases/download/v0.4.8/ScreenTranslator-0.4.8.apk" download rel="noopener">⬇ ScreenTranslator-0.4.8.apk</a><span class="muted">56,5 MB</span></li><li class="asset-item"><a href="https://github.com/ciddwd/overlay-translator/releases/download/v0.4.8/ScreenTranslator-0.4.8.apk.sha256" download rel="noopener">⬇ ScreenTranslator-0.4.8.apk.sha256</a><span class="muted">93 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">无需 ROOT 的开源 Android 屏幕实时翻译工具，适合游戏、视觉小说和漫画。支持端侧与云端 OCR、离线 LLM、多种翻译服务和文字朗读（TTS），译文可直接显示在画面上。Open-source no-root Android real-time screen translator for games, visual novels, and manga. Supports on-device and cloud OCR, offline LLMs, multiple translation services, on-screen translations, and text-to-speech (TTS).</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=game-translation">#game-translation</a><a class="tag" href="../../../index.html?q=gguf">#gguf</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=llama-cpp">#llama-cpp</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=manga">#manga</a><a class="tag" href="../../../index.html?q=manga-ocr">#manga-ocr</a><a class="tag" href="../../../index.html?q=mlkit">#mlkit</a><a class="tag" href="../../../index.html?q=no-root">#no-root</a><a class="tag" href="../../../index.html?q=ocr">#ocr</a><a class="tag" href="../../../index.html?q=offline-translation">#offline-translation</a><a class="tag" href="../../../index.html?q=paddleocr">#paddleocr</a><a class="tag" href="../../../index.html?q=screen-translation">#screen-translation</a><a class="tag" href="../../../index.html?q=shizuku">#shizuku</a><a class="tag" href="../../../index.html?q=text-to-speech">#text-to-speech</a><a class="tag" href="../../../index.html?q=translation">#translation</a><a class="tag" href="../../../index.html?q=tts">#tts</a><a class="tag" href="../../../index.html?q=visual-novel">#visual-novel</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">10 leituras · 1.696 agora</span></div>
@@ -126,13 +134,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="ciddwd/overlay-translator" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/ciddwd/overlay-translator/releases/download/v0.4.8/ScreenTranslator-0.4.8.apk" download rel="noopener" title="Baixar o APK de overlay-translator (v0.4.8 · 56,5 MB)">⬇ Baixar APK (v0.4.8 · 56,5 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "ciddwd/overlay-translator", "name": "overlay-translator", "owner": "ciddwd", "description": "无需 ROOT 的开源 Android 屏幕实时翻译工具，适合游戏、视觉小说和漫画。支持端侧与云端 OCR、离线 LLM、多种翻译服务和文字朗读（TTS），译文可直接显示在画面上。Open-source no-root Android real-time screen translator for games, visual novels, and manga. Supports on-device and cloud OCR, offline LLMs, multiple translation services, on-screen translations, and text-to-speech (TTS).", "html_url": "https://github.com/ciddwd/overlay-translator", "homepage": "", "stars": 1696, "forks": 101, "language": "Kotlin", "topics": ["android", "android-app", "game-translation", "gguf", "kotlin", "llama-cpp", "llm", "manga", "manga-ocr", "mlkit", "no-root", "ocr", "offline-translation", "paddleocr", "screen-translation", "shizuku", "text-to-speech", "translation", "tts", "visual-novel"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/18551476?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:17Z", "last_synced": "2026-12-28T07:54:13Z", "last_pushed": "2026-11-30T15:22:41Z", "created_at": "2026-06-22T10:58:05Z", "updated_at": "2026-12-28T07:34:26Z", "apk_url": "https://github.com/ciddwd/overlay-translator/releases/download/v0.4.8/ScreenTranslator-0.4.8.apk", "apk_name": "ScreenTranslator-0.4.8.apk", "apk_size": 59200228, "apk_version": "v0.4.8", "apk_checked_at": "2026-12-27T21:50:12Z", "release_tag": "v0.4.8", "release_name": "v0.4.8", "release_body": "# v0.4.8 主要更新\r\n\r\n新增：视频实时翻译，识别视频或游戏正在播放的对白，以双语对照悬浮字幕显示原文和译文，没有原字幕也能使用。支持本地模型或在线识别，需要 Android 10 及以上版本。\r\n\r\n新增：手势模式，支持八种手势分别绑定功能，并可通过点击主球、侧滑唤起、左右旋转或前后倾斜触发。\r\n\r\n新增：快捷面板，集中显示六种模式、语言方向和四个快捷操作，支持横竖屏布局。\r\n\r\n新增：本地模型管理，支持下载模型、导入 GGUF、独立保存模型参数，以及使用相同原文试译比较。\r\n\r\n新增：Index-Translate、Qwen3、LFM2.5、Gemma 和 TranslateGemma 等本地模型选择。\r\n\r\n新增：Root 和无障碍截屏，支持自动选择可用方式，也可手动切换截屏方式。\r\n\r\n新增：「B站翻译(免费)」，内置服务配置，选择后即可联网使用，感谢bilibili的免费翻译服务。\r\n\r\n新增：「PP-OCRv5 东斯拉夫语」模型，支持俄语、白俄罗斯语、乌克兰语和英语识别。\r\n\r\n新增：开发者选项支持隐藏 OCR 置信度不足或未识别到有效文字时的红色提示。\r\n\r\n新增：[Issue #31](https://github.com/ciddwd/overlay-translator/issues/31) 提出的阿拉伯语界面翻译，感谢 [Maxaseel](https://github.com/Maxaseel) 提供翻译。\r\n\r\n优化：日漫 OCR 加速，**已下载旧版日漫模型的用户，可点击「补充下载」，在保持识别精度的同时加快识别，无需删除重下。** 同时优化 PaddleOCR 识别，减少重复识别和图案误识别，改善漫画原文擦除、背景修复及译文排版，减少残字、越界和排版拥挤。\r\n\r\n优化：主页布局，更方便地查看预设、当前状态、截屏服务和批量翻译任务。\r\n\r\n优化：悬浮球设置分组，将贴边、菜单按钮、触发方式和手势绑定分别整理到独立页面，统一模式切换提示。\r\n\r\n优化：设置选择控件，统一选中块样式，增加滑动切换效果，并调整高度、边距与交互反馈。\r\n\r\n优化：自动识别设置，使用语言卡片管理识别方式、模型选择和下载状态。\r\n\r\n优化：初始化引导选择日文、韩文、俄语、白俄罗斯语、乌克兰语、中文或英文时会匹配对应 OCR；其它源语言默认推荐 PaddleOCR v5 mobile。\r\n\r\n优化：相册图片导入与系统分享流程，改善批量翻译任务的创建和处理体验。\r\n\r\n优化：模型下载进度、速度显示、失败恢复和就绪检查，整理语音模型下载状态展示；完善本地翻译模型的加载方式、旧配置迁移与资源释放。\r\n\r\n优化：设置保存、预设管理、首页提示与词典交互，改善识别、屏幕旋转和循环翻译时的显示，减少配置丢失及使用过程中的崩溃。", "release_date": "2026-10-24T16:33:17Z", "release_url": "https://github.com/ciddwd/overlay-translator/releases/tag/v0.4.8", "release_prerelease": 0, "release_assets": [{"name": "ScreenTranslator-0.4.8.apk", "size": 59200228, "url": "https://github.com/ciddwd/overlay-translator/releases/download/v0.4.8/ScreenTranslator-0.4.8.apk"}, {"name": "ScreenTranslator-0.4.8.apk.sha256", "size": 93, "url": "https://github.com/ciddwd/overlay-translator/releases/download/v0.4.8/ScreenTranslator-0.4.8.apk.sha256"}], "android_stores": [], "snapshots": [{"stars": 1690, "forks": 101, "issues": 5, "at": "2026-12-27T19:52:50Z"}, {"stars": 1690, "forks": 101, "issues": 5, "at": "2026-12-27T19:53:58Z"}, {"stars": 1690, "forks": 101, "issues": 5, "at": "2026-12-27T19:54:56Z"}, {"stars": 1691, "forks": 101, "issues": 5, "at": "2026-12-27T21:49:23Z"}, {"stars": 1691, "forks": 101, "issues": 5, "at": "2026-12-27T21:50:16Z"}, {"stars": 1691, "forks": 101, "issues": 5, "at": "2026-12-27T21:51:07Z"}, {"stars": 1691, "forks": 101, "issues": 5, "at": "2026-12-27T22:07:40Z"}, {"stars": 1691, "forks": 101, "issues": 5, "at": "2026-12-27T22:08:30Z"}, {"stars": 1691, "forks": 101, "issues": 5, "at": "2026-12-27T22:09:17Z"}, {"stars": 1696, "forks": 101, "issues": 5, "at": "2026-12-28T07:54:03Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

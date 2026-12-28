@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>Skymere · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/42498762?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>Skymere</h1>
-        <div class="muted">biplov13b · biplov13b/Skymere</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/42498762?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Skymere</h1>
+          <div class="muted">biplov13b · biplov13b/Skymere</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.1.0 · 2,8 MB)">⬇ APK</span><span class="release-tag">v1.1.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/biplov13b/Skymere/releases/download/v1.1.0/Skymere-1.1.0.apk" download rel="noopener" title="Baixar o APK de Skymere (v1.1.0 · 2,8 MB)">⬇ Baixar APK (v1.1.0 · 2,8 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="biplov13b/Skymere" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://github.com/biplov13b/Skymere/releases/latest" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/biplov13b/Skymere" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/biplov13b/Skymere/releases/download/v1.1.0/Skymere-1.1.0.apk" download rel="noopener" title="Baixar o APK de Skymere (v1.1.0 · 2,8 MB)">⬇ Baixar APK (v1.1.0 · 2,8 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="biplov13b/Skymere" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://github.com/biplov13b/Skymere/releases/latest" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/biplov13b/Skymere" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Android weather app with a pixel-art scene that changes with your city, the weather and the hour. Drag across the day to see it move. Live wallpaper, two home screen widgets, rain alerts, 7-day forecast, air quality, black and white mode. Free, no ads, no sign-ups, no tracking.</p>
     <div class="metrics">
       <div class="metric"><b>★ 50</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 4</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=air-quality">#air-quality</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-widget">#android-widget</a><a class="tag" href="../../../index.html?q=dithering">#dithering</a><a class="tag" href="../../../index.html?q=glsl">#glsl</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=live-wallpaper">#live-wallpaper</a><a class="tag" href="../../../index.html?q=no-ads">#no-ads</a><a class="tag" href="../../../index.html?q=open-meteo">#open-meteo</a><a class="tag" href="../../../index.html?q=opengl-es">#opengl-es</a><a class="tag" href="../../../index.html?q=pixel-art">#pixel-art</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=weather">#weather</a><a class="tag" href="../../../index.html?q=weather-app">#weather-app</a><a class="tag" href="../../../index.html?q=weather-forecast">#weather-forecast</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -107,6 +101,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/biplov13b/Skymere/releases/download/v1.1.0/Skymere-1.1.0.apk" download rel="noopener">⬇ Skymere-1.1.0.apk</a><span class="muted">2,8 MB</span></li><li class="asset-item"><a href="https://github.com/biplov13b/Skymere/releases/download/v1.1.0/Skymere-1.1.0.apk.sha256" download rel="noopener">⬇ Skymere-1.1.0.apk.sha256</a><span class="muted">84 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Android weather app with a pixel-art scene that changes with your city, the weather and the hour. Drag across the day to see it move. Live wallpaper, two home screen widgets, rain alerts, 7-day forecast, air quality, black and white mode. Free, no ads, no sign-ups, no tracking.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=air-quality">#air-quality</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-widget">#android-widget</a><a class="tag" href="../../../index.html?q=dithering">#dithering</a><a class="tag" href="../../../index.html?q=glsl">#glsl</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=live-wallpaper">#live-wallpaper</a><a class="tag" href="../../../index.html?q=no-ads">#no-ads</a><a class="tag" href="../../../index.html?q=open-meteo">#open-meteo</a><a class="tag" href="../../../index.html?q=opengl-es">#opengl-es</a><a class="tag" href="../../../index.html?q=pixel-art">#pixel-art</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=weather">#weather</a><a class="tag" href="../../../index.html?q=weather-app">#weather-app</a><a class="tag" href="../../../index.html?q=weather-forecast">#weather-forecast</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">5 leituras · 50 agora</span></div>
@@ -114,13 +122,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="biplov13b/Skymere" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/biplov13b/Skymere/releases/download/v1.1.0/Skymere-1.1.0.apk" download rel="noopener" title="Baixar o APK de Skymere (v1.1.0 · 2,8 MB)">⬇ Baixar APK (v1.1.0 · 2,8 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "biplov13b/Skymere", "name": "Skymere", "owner": "biplov13b", "description": "Android weather app with a pixel-art scene that changes with your city, the weather and the hour. Drag across the day to see it move. Live wallpaper, two home screen widgets, rain alerts, 7-day forecast, air quality, black and white mode. Free, no ads, no sign-ups, no tracking.", "html_url": "https://github.com/biplov13b/Skymere", "homepage": "https://github.com/biplov13b/Skymere/releases/latest", "stars": 50, "forks": 4, "language": "Kotlin", "topics": ["air-quality", "android", "android-app", "android-widget", "dithering", "glsl", "jetpack-compose", "kotlin", "live-wallpaper", "no-ads", "open-meteo", "opengl-es", "pixel-art", "privacy", "weather", "weather-app", "weather-forecast"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/42498762?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-28T07:55:58Z", "last_pushed": "2026-12-27T22:11:46Z", "created_at": "2026-12-24T14:14:33Z", "updated_at": "2026-12-28T05:35:43Z", "apk_url": "https://github.com/biplov13b/Skymere/releases/download/v1.1.0/Skymere-1.1.0.apk", "apk_name": "Skymere-1.1.0.apk", "apk_size": 2902140, "apk_version": "v1.1.0", "apk_checked_at": "2026-12-28T02:47:47Z", "release_tag": "v1.1.0", "release_name": "Skymere v1.1.0", "release_body": "- Live wallpaper: the moving scene on your home screen, and on the lock screen where your phone allows it. It follows the city you open in the app, or keeps one of its own, and has its own black and white switch.\n- Set it up from the settings, or from your phone's own list of live wallpapers. Any city can be added there.\n- Weather notification, if you allow notifications: the temperature, the sky and the next rain, in one quiet line that you can open. It makes no sound, is not on the lock screen, and comes back the next morning when you swipe it away. Its small drawing changes with the weather.\n- Precipitation alerts, if you switch them on in the settings: one notification about an hour before rain, snow or a thunderstorm is likely. None come at night, from 10 pm to 7 am.\n- Many more cities have artwork of their own, and towns around the world look more like the place they are in: their own landmarks, houses, roofs and boats. A city already in your list may look different now.\n- Some countries that are known by more than one name no longer get a plain scene.\n- Want your city to be next? Ask for it on GitHub, from \"What's new\" in the settings.\n- The welcome page shows the live wallpaper too, and has arrows to turn its pages.\n- A \"What's new\" page after an update. The settings show it again.\n- A new version now shows up as a card over the scene, once, with a button to download it.\n- If you allow it, a notification tells you about a new version while the app is closed.\n- The app says when it is checking for updates by itself.\n\n\n---\n\n**Application ID:** `com.biplov.skymere`\n**Version Name:** `1.1.0` (`versionCode = 3`)\n**Minimum Android Version:** Android 13 (API 33) or newer\n\n### Installation\n1. Expand **Assets** below and download **`Skymere-1.1.0.apk`**.\n2. *(Optional)* Verify integrity against **`Skymere-1.1.0.apk.sha256`**:\n   ```text\n   45ce4500f404ebfc865ec55691bccb59a59f4c2dccad6c5cf85cfb3b1ff7b9da  Skymere-1.1.0.apk\n   ```\n3. Open **`Skymere-1.1.0.apk`** on your Android device to install or update Skymere.", "release_date": "2026-12-27T05:07:58Z", "release_url": "https://github.com/biplov13b/Skymere/releases/tag/v1.1.0", "release_prerelease": 0, "release_assets": [{"name": "Skymere-1.1.0.apk", "size": 2902140, "url": "https://github.com/biplov13b/Skymere/releases/download/v1.1.0/Skymere-1.1.0.apk"}, {"name": "Skymere-1.1.0.apk.sha256", "size": 84, "url": "https://github.com/biplov13b/Skymere/releases/download/v1.1.0/Skymere-1.1.0.apk.sha256"}], "android_stores": [], "snapshots": [{"stars": 48, "forks": 1, "issues": 15, "at": "2026-12-27T22:51:33Z"}, {"stars": 48, "forks": 3, "issues": 15, "at": "2026-12-28T02:46:53Z"}, {"stars": 48, "forks": 3, "issues": 15, "at": "2026-12-28T02:48:50Z"}, {"stars": 50, "forks": 4, "issues": 16, "at": "2026-12-28T07:54:03Z"}, {"stars": 50, "forks": 4, "issues": 16, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

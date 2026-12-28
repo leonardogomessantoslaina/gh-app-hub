@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>rexpocket · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/2684384?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>rexpocket</h1>
-        <div class="muted">leizhiyuan · leizhiyuan/rexpocket</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/2684384?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>rexpocket</h1>
+          <div class="muted">leizhiyuan · leizhiyuan/rexpocket</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v0.3.12 · 47,4 MB)">⬇ APK</span><span class="release-tag">v0.3.12</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/leizhiyuan/rexpocket/releases/download/v0.3.12/RexPocket-0.3.12.apk" download rel="noopener" title="Baixar o APK de rexpocket (v0.3.12 · 47,4 MB)">⬇ Baixar APK (v0.3.12 · 47,4 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="leizhiyuan/rexpocket" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://github.com/leizhiyuan/rexpocket/releases/latest" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/leizhiyuan/rexpocket" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/leizhiyuan/rexpocket/releases/download/v0.3.12/RexPocket-0.3.12.apk" download rel="noopener" title="Baixar o APK de rexpocket (v0.3.12 · 47,4 MB)">⬇ Baixar APK (v0.3.12 · 47,4 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="leizhiyuan/rexpocket" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://github.com/leizhiyuan/rexpocket/releases/latest" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/leizhiyuan/rexpocket" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Android client for Rex, the terminal multiplexer: see every host, session and tab, and open any pane as a full-screen terminal (Ghostty emulator). Made for driving AI coding agents - pi, Claude Code, Codex, Gemini - from your phone, over LAN or a built-in Tailscale node.</p>
     <div class="metrics">
       <div class="metric"><b>★ 200</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 26</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>26/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>26/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=coding-agent">#coding-agent</a><a class="tag" href="../../../index.html?q=ghostty">#ghostty</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=mobile-terminal">#mobile-terminal</a><a class="tag" href="../../../index.html?q=pi-agent">#pi-agent</a><a class="tag" href="../../../index.html?q=remote-terminal">#remote-terminal</a><a class="tag" href="../../../index.html?q=rex">#rex</a><a class="tag" href="../../../index.html?q=tailnet">#tailnet</a><a class="tag" href="../../../index.html?q=tailscale">#tailscale</a><a class="tag" href="../../../index.html?q=terminal">#terminal</a><a class="tag" href="../../../index.html?q=terminal-emulator">#terminal-emulator</a><a class="tag" href="../../../index.html?q=terminal-multiplexer">#terminal-multiplexer</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -111,6 +105,20 @@ RexPocket 現已支援登入 shell 不接受 POSIX shell 包裝命令的 Windows
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/leizhiyuan/rexpocket/releases/download/v0.3.12/RexPocket-0.3.12.apk" download rel="noopener">⬇ RexPocket-0.3.12.apk</a><span class="muted">47,4 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Android client for Rex, the terminal multiplexer: see every host, session and tab, and open any pane as a full-screen terminal (Ghostty emulator). Made for driving AI coding agents - pi, Claude Code, Codex, Gemini - from your phone, over LAN or a built-in Tailscale node.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=coding-agent">#coding-agent</a><a class="tag" href="../../../index.html?q=ghostty">#ghostty</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=mobile-terminal">#mobile-terminal</a><a class="tag" href="../../../index.html?q=pi-agent">#pi-agent</a><a class="tag" href="../../../index.html?q=remote-terminal">#remote-terminal</a><a class="tag" href="../../../index.html?q=rex">#rex</a><a class="tag" href="../../../index.html?q=tailnet">#tailnet</a><a class="tag" href="../../../index.html?q=tailscale">#tailscale</a><a class="tag" href="../../../index.html?q=terminal">#terminal</a><a class="tag" href="../../../index.html?q=terminal-emulator">#terminal-emulator</a><a class="tag" href="../../../index.html?q=terminal-multiplexer">#terminal-multiplexer</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 200 agora</span></div>
@@ -118,13 +126,22 @@ RexPocket 現已支援登入 shell 不接受 POSIX shell 包裝命令的 Windows
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="leizhiyuan/rexpocket" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/leizhiyuan/rexpocket/releases/download/v0.3.12/RexPocket-0.3.12.apk" download rel="noopener" title="Baixar o APK de rexpocket (v0.3.12 · 47,4 MB)">⬇ Baixar APK (v0.3.12 · 47,4 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "leizhiyuan/rexpocket", "name": "rexpocket", "owner": "leizhiyuan", "description": "Android client for Rex, the terminal multiplexer: see every host, session and tab, and open any pane as a full-screen terminal (Ghostty emulator). Made for driving AI coding agents - pi, Claude Code, Codex, Gemini - from your phone, over LAN or a built-in Tailscale node.", "html_url": "https://github.com/leizhiyuan/rexpocket", "homepage": "https://github.com/leizhiyuan/rexpocket/releases/latest", "stars": 200, "forks": 26, "language": "Kotlin", "topics": ["ai-agents", "android", "android-app", "claude-code", "codex", "coding-agent", "ghostty", "jetpack-compose", "kotlin", "mobile-terminal", "pi-agent", "remote-terminal", "rex", "tailnet", "tailscale", "terminal", "terminal-emulator", "terminal-multiplexer"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/2684384?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-27T22:51:42Z", "last_pushed": "2026-12-26T00:22:24Z", "created_at": "2026-10-29T05:24:24Z", "updated_at": "2026-12-27T13:48:39Z", "apk_url": "https://github.com/leizhiyuan/rexpocket/releases/download/v0.3.12/RexPocket-0.3.12.apk", "apk_name": "RexPocket-0.3.12.apk", "apk_size": 49692177, "apk_version": "v0.3.12", "apk_checked_at": "2026-12-27T22:52:05Z", "release_tag": "v0.3.12", "release_name": "RexPocket 0.3.12", "release_body": "build: release 0.3.12\n\nRexPocket now connects to Windows SSH hosts whose login shell does not accept a POSIX shell wrapper, such as Windows OpenSSH with cmd.exe or PowerShell.\n\n- **Support Windows SSH hosts without a POSIX shell wrapper (#135, fixes #134).** The SSH tunnel detects Windows server banners and runs `rex __internal dial-stdio` directly without `/bin/sh`, quotes or `/dev/null` redirection. When a host rejects the POSIX wrapper before emitting any stdout, the tunnel falls back to direct execution and replays the first HTTP request; if a Windows host with a POSIX login shell cannot find `rex` in direct mode, it falls back once to the POSIX wrapper. Once a mode receives its first byte, the tunnel keeps it. stderr and exit-code detection now reports a missing `rex` on `cmd.exe` (exit code 9009), PowerShell, Git Bash and non-English Windows hosts, while keeping runtime errors from `rex` itself distinct.\n\nBuilt and checked. On this commit `:app:testDebugUnitTest` (189 tests), `:app:testReleaseUnitTest` (189 tests), `:core:test` (258 tests, 21 skipped), `:app:lintDebug`, and `tailnet` Go tests (5 top-level tests / 8 with subtests) pass.\n\nThis is 0.3.12, a finished release: versionCode 60.\n\nCo-authored-by: Lei Zhiyuan <leizhiyuan@gmail.com>\n\n---\n\nRexPocket 现已支持登录 shell 不接受 POSIX shell 包装命令的 Windows SSH 主机，例如使用 cmd.exe 或 PowerShell 的 Windows OpenSSH。\n\n- **支持没有 POSIX shell 包装的 Windows SSH 主机（#135，修复 #134）。** SSH 隧道会识别 Windows 服务端 banner，并直接执行 `rex __internal dial-stdio`，不使用 `/bin/sh`、引号或 `/dev/null` 重定向。当主机在输出任何 stdout 之前拒绝 POSIX 包装命令时，隧道会自动回退到直接执行模式并重放首包 HTTP 请求；如果使用 POSIX 登录 shell 的 Windows 主机在直接模式下找不到 `rex`，则会回退一次到 POSIX 包装模式。任一模式收到首字节后，隧道会保持该模式。stderr 与退出码识别现在可以在 `cmd.exe`（退出码 9009）、PowerShell、Git Bash 及非英文 Windows 主机上报告缺少 `rex`，同时仍区分 `rex` 自身的运行时错误。\n\n**构建与检查。** 这个提交上 `:app:testDebugUnitTest`（189 个测试）、`:app:testReleaseUnitTest`（189 个测试）、`:core:test`（258 个测试，跳过 21 个）、`:app:lintDebug` 和 `tailnet` Go 测试（5 个顶层测试 / 含子测试共 8 个）全通过。\n\n这是 0.3.12，正式版本：versionCode 60。\n\n---\n\nRexPocket 現已支援登入 shell 不接受 POSIX shell 包裝命令的 Windows SSH 主機，例如使用 cmd.exe 或 PowerShell 的 Windows OpenSSH。\n\n- **支援沒有 POSIX shell 包裝的 Windows SSH 主機（#135，修復 #134）。** SSH 通道會辨識 Windows 伺服器 banner，並直接執行 `rex __internal dial-stdio`，不使用 `/bin/sh`、引號或 `/dev/null` 重新導向。當主機在輸出任何 stdout 之前拒絕 POSIX 包裝命令時，通道會自動回退到直接執行模式並重播首包 HTTP 請求；如果使用 POSIX 登入 shell 的 Windows 主機在直接模式下找不到 `rex`，則會回退一次到 POSIX 包裝模式。任一模式收到首個位元組後，通道會保持該模式。stderr 與結束碼辨識現在可以在 `cmd.exe`（結束碼 9009）、PowerShell、Git Bash 及非英文 Windows 主機上回報缺少 `rex`，同時仍區分 `rex` 自身的執行階段錯誤。\n\n**建置與檢查。** 這個提交上 `:app:testDebugUnitTest`（189 個測試）、`:app:testReleaseUnitTest`（189 個測試）、`:core:test`（258 個測試，跳過 21 個）、`:app:lintDebug` 和 `tailnet` Go 測試（5 個頂層測試 / 含子測試共 8 個）全數通過。\n\n這是 0.3.12，正式版本：versionCode 60。", "release_date": "2026-12-26T00:37:43Z", "release_url": "https://github.com/leizhiyuan/rexpocket/releases/tag/v0.3.12", "release_prerelease": 0, "release_assets": [{"name": "RexPocket-0.3.12.apk", "size": 49692177, "url": "https://github.com/leizhiyuan/rexpocket/releases/download/v0.3.12/RexPocket-0.3.12.apk"}], "android_stores": [], "snapshots": [{"stars": 200, "forks": 26, "issues": 2, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

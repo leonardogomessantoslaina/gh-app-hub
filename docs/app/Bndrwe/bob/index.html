@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>bob · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/208378793?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>bob</h1>
-        <div class="muted">Bndrwe · Bndrwe/bob</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/208378793?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>bob</h1>
+          <div class="muted">Bndrwe · Bndrwe/bob</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v1.3.3</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Bndrwe/bob" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://github.com/bndrwe/bob/releases/latest" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Bndrwe/bob" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Bndrwe/bob" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://github.com/bndrwe/bob/releases/latest" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/Bndrwe/bob" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A 3D modeling, lighting and rendering engine for AI agents. One small file, no dependencies.</p>
     <div class="metrics">
       <div class="metric"><b>★ 4.451</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 409</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>28/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=3d">#3d</a><a class="tag" href="../../../index.html?q=agents">#agents</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=cad">#cad</a><a class="tag" href="../../../index.html?q=llm-tools">#llm-tools</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=path-tracing">#path-tracing</a><a class="tag" href="../../../index.html?q=rattle">#rattle</a><a class="tag" href="../../../index.html?q=render">#render</a><a class="tag" href="../../../index.html?q=rendering">#rendering</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -121,6 +115,20 @@ The proved program for 64-bit Linux is `bob-linux-x86_64` (1,249,792 bytes). Ins
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-fbx-windows-x86_64.exe" download rel="noopener">⬇ bob-fbx-windows-x86_64.exe</a><span class="muted">1,4 MB</span></li><li class="asset-item"><a href="https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-gpu-windows-x86_64.exe" download rel="noopener">⬇ bob-gpu-windows-x86_64.exe</a><span class="muted">5,9 MB</span></li><li class="asset-item"><a href="https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-windows-x86_64-noavx.exe" download rel="noopener">⬇ bob-windows-x86_64-noavx.exe</a><span class="muted">1,3 MB</span></li><li class="asset-item"><a href="https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-windows-x86_64.exe" download rel="noopener">⬇ bob-windows-x86_64.exe</a><span class="muted">1,2 MB</span></li><li class="asset-item"><a href="https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-fbx-linux-x86_64" download rel="noopener">⬇ bob-fbx-linux-x86_64</a><span class="muted">1,3 MB</span></li><li class="asset-item"><a href="https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-fbx-macos-arm64" download rel="noopener">⬇ bob-fbx-macos-arm64</a><span class="muted">1,3 MB</span></li><li class="asset-item"><a href="https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-fbx-macos-x86_64" download rel="noopener">⬇ bob-fbx-macos-x86_64</a><span class="muted">1,2 MB</span></li><li class="asset-item"><a href="https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-gpu-linux-x86_64" download rel="noopener">⬇ bob-gpu-linux-x86_64</a><span class="muted">5,8 MB</span></li><li class="asset-item"><a href="https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-linux-x86_64" download rel="noopener">⬇ bob-linux-x86_64</a><span class="muted">1,2 MB</span></li><li class="asset-item"><a href="https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-linux-x86_64-noavx" download rel="noopener">⬇ bob-linux-x86_64-noavx</a><span class="muted">1,3 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A 3D modeling, lighting and rendering engine for AI agents. One small file, no dependencies.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=3d">#3d</a><a class="tag" href="../../../index.html?q=agents">#agents</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=cad">#cad</a><a class="tag" href="../../../index.html?q=llm-tools">#llm-tools</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=path-tracing">#path-tracing</a><a class="tag" href="../../../index.html?q=rattle">#rattle</a><a class="tag" href="../../../index.html?q=render">#render</a><a class="tag" href="../../../index.html?q=rendering">#rendering</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">4 leituras · 4.451 agora</span></div>
@@ -128,13 +136,22 @@ The proved program for 64-bit Linux is `bob-linux-x86_64` (1,249,792 bytes). Ins
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Bndrwe/bob" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://github.com/bndrwe/bob/releases/latest" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "Bndrwe/bob", "name": "bob", "owner": "Bndrwe", "description": "A 3D modeling, lighting and rendering engine for AI agents. One small file, no dependencies.", "html_url": "https://github.com/Bndrwe/bob", "homepage": "https://github.com/bndrwe/bob/releases/latest", "stars": 4451, "forks": 409, "language": "Python", "topics": ["3d", "agents", "ai-agents", "cad", "llm-tools", "mcp", "path-tracing", "rattle", "render", "rendering"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/208378793?v=4", "source": "auto", "first_seen": "2026-12-28T02:46:57Z", "last_synced": "2026-12-28T07:55:56Z", "last_pushed": "2026-12-28T07:53:12Z", "created_at": "2026-12-18T20:56:48Z", "updated_at": "2026-12-28T07:55:41Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:56:14Z", "release_tag": "v1.3.3", "release_name": "Bob v1.3.3", "release_body": "Bob 1.3.3\n\n- **Smaller:** the Linux program is 1,249,792 bytes, with every feature still in it.\n- **Big textures load in half the time:** a scene with ten large PNG textures starts in 1.5 s instead of 3.2 s.\n- **Many colors, one mesh:** `bob eval --merge --out game.glb scene.pipe` writes one mesh with one material, ready for games. `tools/glb_atlas.py` does it for textured parts too, in a texture atlas.\n- **Painted models keep their colors:** vertex colors in GLB and glTF files now load.\n- **Fewer tokens:** 20 variants in one MCP batch take 66 tokens a model instead of 92. Renders and batches answer in short lines instead of JSON.\n- **Motion blur:** films render faster when only the camera moves.\n- **Fur in FBX files** follows the body, also when it changes shape.\n- **Live preview** watches every mesh and texture format that Bob loads.\n- **bob-gpu:** motion blur frames report their full samples and time. A user reports that its check passed on a Radeon RX 6900 XT on Windows 11. AMD stays experimental.\n- **Metal:** a fix for glass where it touches other parts.\n- Many small fixes in the file readers, the tools and the benchmark scripts.\n\nThanks to Adam Hamilton, KevinKE93, sangcodex, YichengQiao, AngelPila, mattiaburati, airworlds44, sep-zxy, Simon Driescher, sivasaiboggu and tryu-ai.\n\nThe proved program for 64-bit Linux is `bob-linux-x86_64` (1,249,792 bytes). Install: see the [README](https://github.com/bndrwe/bob#readme).\n\n## What's Changed\n* srgb_convert: count positional RGB channels separately from keywords by @sangcodex in https://github.com/Bndrwe/bob/pull/208\n* totex: use flat RGBE scanlines for textures narrower than eight pixels by @sangcodex in https://github.com/Bndrwe/bob/pull/209\n* read: load the vertex colours (COLOR_0) of a GLB or glTF by @AngelPila in https://github.com/Bndrwe/bob/pull/235\n* bench/check_glb: report bad counts and huge rotations instead of raising by @Sprayer115 in https://github.com/Bndrwe/bob/pull/242\n* FBX • Make exported fur follow blend shapes and sampled mesh deformation by @mattiaburati in https://github.com/Bndrwe/bob/pull/243\n* Avoid copying the rest of a scene for every colour token by @sivasaiboggu in https://github.com/Bndrwe/bob/pull/251\n* GPU: build the triangle tree without a second corner array and balance uneven splits by @KevinKE93 in https://github.com/Bndrwe/bob/pull/252\n* Skip corner correspondence for unchanged morph meshes by @airworlds44 in https://github.com/Bndrwe/bob/pull/253\n* Avoid rescanning shared vertices when matching GLB morph targets by @sep-zxy in https://github.com/Bndrwe/bob/pull/254\n* mesh, uv, step: speed up diagonal checks, png decoding and quote parsing by @A-Hamilton in https://github.com/Bndrwe/bob/pull/255\n* gpu, metal: fix spawn cleanup, wait errors and material underflow by @A-Hamilton in https://github.com/Bndrwe/bob/pull/258\n* live, compat, srgb: fix preview cleanup and speed up parsing by @A-Hamilton in https://github.com/Bndrwe/bob/pull/260\n* gpu, strip: keep earlier flakes and preserve stripped elf data by @A-Hamilton in https://github.com/Bndrwe/bob/pull/261\n* optix, gpu bench, decimate test: validate headers and stage scene updates by @A-Hamilton in https://github.com/Bndrwe/bob/pull/263\n* host, blender, live test: avoid glob backtracking, validate GLB headers, clean up handles by @A-Hamilton in https://github.com/Bndrwe/bob/pull/264\n* cli, bench, compare: tighten HDR decode and add file/exit checks by @A-Hamilton in https://github.com/Bndrwe/bob/pull/265\n* glb_merge, fbx, rig, tokens: keep normalized/sparse accessors, reuse loop buffers, guard short PNG by @A-Hamilton in https://github.com/Bndrwe/bob/pull/266\n* metal: prefer entering surfaces on contact rays by @sangcodex in https://github.com/Bndrwe/bob/pull/267\n* Check subprocess exit status and close files in bench scripts by @A-Hamilton in https://github.com/Bndrwe/bob/pull/269\n* GPU: record the Radeon RX 6900 XT check on native Windows 11 by @KevinKE93 in https://github.com/Bndrwe/bob/p", "release_date": "2026-12-28T07:39:56Z", "release_url": "https://github.com/Bndrwe/bob/releases/tag/v1.3.3", "release_prerelease": 0, "release_assets": [{"name": "bob-fbx-windows-x86_64.exe", "size": 1420288, "url": "https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-fbx-windows-x86_64.exe"}, {"name": "bob-gpu-windows-x86_64.exe", "size": 6218752, "url": "https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-gpu-windows-x86_64.exe"}, {"name": "bob-windows-x86_64-noavx.exe", "size": 1337856, "url": "https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-windows-x86_64-noavx.exe"}, {"name": "bob-windows-x86_64.exe", "size": 1297920, "url": "https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-windows-x86_64.exe"}, {"name": "bob-fbx-linux-x86_64", "size": 1365736, "url": "https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-fbx-linux-x86_64"}, {"name": "bob-fbx-macos-arm64", "size": 1334384, "url": "https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-fbx-macos-arm64"}, {"name": "bob-fbx-macos-x86_64", "size": 1271248, "url": "https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-fbx-macos-x86_64"}, {"name": "bob-gpu-linux-x86_64", "size": 6132152, "url": "https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-gpu-linux-x86_64"}, {"name": "bob-linux-x86_64", "size": 1249792, "url": "https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-linux-x86_64"}, {"name": "bob-linux-x86_64-noavx", "size": 1325328, "url": "https://github.com/Bndrwe/bob/releases/download/v1.3.3/bob-linux-x86_64-noavx"}], "android_stores": [], "snapshots": [{"stars": 4410, "forks": 404, "issues": 83, "at": "2026-12-28T02:46:53Z"}, {"stars": 4450, "forks": 409, "issues": 65, "at": "2026-12-28T07:54:03Z"}, {"stars": 4450, "forks": 409, "issues": 65, "at": "2026-12-28T07:54:55Z"}, {"stars": 4451, "forks": 409, "issues": 65, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>massCode · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/58937609?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>massCode</h1>
-        <div class="muted">massCodeIO · massCodeIO/massCode</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/58937609?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>massCode</h1>
+          <div class="muted">massCodeIO · massCodeIO/massCode</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v6.5.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="massCodeIO/massCode" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://masscode.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/massCodeIO/massCode" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="massCodeIO/massCode" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://masscode.io" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/massCodeIO/massCode" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Local-first Markdown developer workspace: code snippets, linked notes, HTTP/GraphQL/WS client, Excalidraw drawings, math notebook, dev tools, BYOK/local AI, and a local MCP server for Claude Code &amp; Cursor.</p>
     <div class="metrics">
       <div class="metric"><b>★ 7.143</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 295</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=api-client">#api-client</a><a class="tag" href="../../../index.html?q=bruno-alternative">#bruno-alternative</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=code-snippets">#code-snippets</a><a class="tag" href="../../../index.html?q=cursor">#cursor</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=developer-workspace">#developer-workspace</a><a class="tag" href="../../../index.html?q=excalidraw">#excalidraw</a><a class="tag" href="../../../index.html?q=graphql">#graphql</a><a class="tag" href="../../../index.html?q=http-client">#http-client</a><a class="tag" href="../../../index.html?q=knowledge-base">#knowledge-base</a><a class="tag" href="../../../index.html?q=local-first">#local-first</a><a class="tag" href="../../../index.html?q=markdown">#markdown</a><a class="tag" href="../../../index.html?q=math-notebook">#math-notebook</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=notes">#notes</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=postman-alternative">#postman-alternative</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -114,6 +108,20 @@ Not yet available in the EU App Store.
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1-arm64.dmg" download rel="noopener">⬇ massCode-6.5.1-arm64.dmg</a><span class="muted">266,8 MB</span></li><li class="asset-item"><a href="https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1-x64-portable.exe" download rel="noopener">⬇ massCode-6.5.1-x64-portable.exe</a><span class="muted">225,0 MB</span></li><li class="asset-item"><a href="https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1-x64.exe" download rel="noopener">⬇ massCode-6.5.1-x64.exe</a><span class="muted">225,2 MB</span></li><li class="asset-item"><a href="https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1.AppImage" download rel="noopener">⬇ massCode-6.5.1.AppImage</a><span class="muted">282,7 MB</span></li><li class="asset-item"><a href="https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1.dmg" download rel="noopener">⬇ massCode-6.5.1.dmg</a><span class="muted">273,0 MB</span></li><li class="asset-item"><a href="https://github.com/massCodeIO/massCode/releases/download/v6.5.1/latest-linux.yml" download rel="noopener">⬇ latest-linux.yml</a><span class="muted">368 B</span></li><li class="asset-item"><a href="https://github.com/massCodeIO/massCode/releases/download/v6.5.1/latest-mac.yml" download rel="noopener">⬇ latest-mac.yml</a><span class="muted">804 B</span></li><li class="asset-item"><a href="https://github.com/massCodeIO/massCode/releases/download/v6.5.1/latest.yml" download rel="noopener">⬇ latest.yml</a><span class="muted">341 B</span></li><li class="asset-item"><a href="https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1-arm64-mac.zip" download rel="noopener">⬇ massCode-6.5.1-arm64-mac.zip</a><span class="muted">257,7 MB</span></li><li class="asset-item"><a href="https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1-arm64-mac.zip.blockmap" download rel="noopener">⬇ massCode-6.5.1-arm64-mac.zip.blockmap</a><span class="muted">273 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Local-first Markdown developer workspace: code snippets, linked notes, HTTP/GraphQL/WS client, Excalidraw drawings, math notebook, dev tools, BYOK/local AI, and a local MCP server for Claude Code &amp; Cursor.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=api-client">#api-client</a><a class="tag" href="../../../index.html?q=bruno-alternative">#bruno-alternative</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=code-snippets">#code-snippets</a><a class="tag" href="../../../index.html?q=cursor">#cursor</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=developer-workspace">#developer-workspace</a><a class="tag" href="../../../index.html?q=excalidraw">#excalidraw</a><a class="tag" href="../../../index.html?q=graphql">#graphql</a><a class="tag" href="../../../index.html?q=http-client">#http-client</a><a class="tag" href="../../../index.html?q=knowledge-base">#knowledge-base</a><a class="tag" href="../../../index.html?q=local-first">#local-first</a><a class="tag" href="../../../index.html?q=markdown">#markdown</a><a class="tag" href="../../../index.html?q=math-notebook">#math-notebook</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=notes">#notes</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=postman-alternative">#postman-alternative</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 7.143 agora</span></div>
@@ -121,13 +129,22 @@ Not yet available in the EU App Store.
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="massCodeIO/massCode" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://masscode.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "massCodeIO/massCode", "name": "massCode", "owner": "massCodeIO", "description": "Local-first Markdown developer workspace: code snippets, linked notes, HTTP/GraphQL/WS client, Excalidraw drawings, math notebook, dev tools, BYOK/local AI, and a local MCP server for Claude Code & Cursor.", "html_url": "https://github.com/massCodeIO/massCode", "homepage": "https://masscode.io", "stars": 7143, "forks": 295, "language": "TypeScript", "topics": ["ai-assistant", "api-client", "bruno-alternative", "claude-code", "code-snippets", "cursor", "developer-tools", "developer-workspace", "excalidraw", "graphql", "http-client", "knowledge-base", "local-first", "markdown", "math-notebook", "mcp", "mcp-server", "notes", "open-source", "postman-alternative"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/58937609?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:28Z", "last_synced": "2026-12-28T07:55:12Z", "last_pushed": "2026-12-28T06:51:22Z", "created_at": "2022-03-29T07:54:21Z", "updated_at": "2026-12-28T07:21:38Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:54:26Z", "release_tag": "v6.5.1", "release_name": "v6.5.1", "release_body": "## massCode for iOS & iPadOS\r\n\r\nThe native [massCode for iOS & iPadOS](https://apps.apple.com/app/id6850101128) companion app is now available on the App Store. It opens your existing Markdown Vault over iCloud Drive or the Files app (such as Working Copy), so you can browse, search, and copy Code snippets, Notes, and Tasks on iPhone and iPad with no massCode servers or accounts. Reading, searching, and copying are free, with an optional one-time Pro unlock and no subscription. The desktop app remains free and open source.\r\n\r\n| Markdown Notes | Tasks | iCloud Sync |\r\n| :---: | :---: | :---: |\r\n| <img width=\"280\" alt=\"02-notes\" src=\"https://github.com/user-attachments/assets/67d4414b-cb9e-4b26-8e63-edcb79b5ede0\" /> | <img width=\"280\" alt=\"03-tasks\" src=\"https://github.com/user-attachments/assets/ce8f5668-1699-4dd3-a919-24634b9f94ea\" /> | <img width=\"280\" alt=\"04-conflict\" src=\"https://github.com/user-attachments/assets/32096718-8208-4c18-8c87-c0026412e3d6\" /> |\r\n\r\n\r\nOn macOS, **Preferences -> Storage** now includes a QR code link to the App Store and one-click **Move to iCloud for iOS** setup that detects whether your vault is already in the system iCloud container or in a separate manually created `iCloud Drive/massCode` folder. See the [iOS & iPadOS setup guide](https://masscode.io/documentation/ios) for details.\r\n\r\nNot yet available in the EU App Store.\r\n\r\n## Fixes\r\n\r\n- Stabilized editing in Code and Notes during iCloud Drive and other cloud sync activity by scoping sync refreshes to the changed space, ignoring OS and cloud stub noise files (`.DS_Store`, `Thumbs.db`, `*.icloud`, `*.tmp`), skipping no-op state writes, and preserving active editor focus and cursor position.\r\n- Flushed pending Code, Notes, Math Notebook, and Drawings writes before switching or moving a vault, cleared stale mutation queues when switching to a different vault, and blocked vault moves while cloud files are still offloaded online-only.\r\n- Persisted missing frontmatter `id` values cleanly during sync and kept directory placement authoritative for Notes metadata, reducing spurious metadata drift and sync conflicts.\r\n- Hardened application security across the renderer, IPC sender and channel validation, preload store guards, Markdown Vault symlink and path containment checks, YAML parsing, HTTP imports, encrypted cookie storage, MCP secret redaction, local API request guards, and HTML/SVG exports.\r\n- Synced syntax highlighting themes across the main window and Global Picker.\r\n- Improved state cache coherence across spaces, normalized CRLF comparisons during HTTP sync, wrote Drawings and HTTP history files atomically, and flushed pending vault state writes before system sleep or hiding the window on macOS.\r\n- Refreshed snippet counts in **Preferences -> Storage** automatically after background vault sync completes.\r\n\r\n## What's Changed\r\n* fix(global-picker): sync syntax highlight theme across windows by @antonreshetov in https://github.com/massCodeIO/massCode/pull/1049\r\n* fix(security): harden renderer, IPC, vault storage, and API by @antonreshetov in https://github.com/massCodeIO/massCode/pull/1051\r\n* fix(storage): stabilize editor during iCloud Drive sync by @antonreshetov in https://github.com/massCodeIO/massCode/pull/1052\r\n* fix(storage): persist frontmatter ids on sync and add iOS privacy policy page by @antonreshetov in https://github.com/massCodeIO/massCode/pull/1053\r\n* fix(docs): hide navbar and donate links on privacy policy page by @antonreshetov in https://github.com/massCodeIO/massCode/pull/1054\r\n* fix(storage): harden cloud sync, watcher, and editor stability by @antonreshetov in https://github.com/massCodeIO/massCode/pull/1055\r\n* feat(ios): add companion announcement, iCloud sync setup, and docs by @antonreshetov in https://github.com/massCodeIO/massCode/pull/1057\r\n\r\n\r\n**Full Changelog**: https://github.com/massCodeIO/massCode/compare/v6.5.0...v6.5.1", "release_date": "2026-12-23T06:35:24Z", "release_url": "https://github.com/massCodeIO/massCode/releases/tag/v6.5.1", "release_prerelease": 0, "release_assets": [{"name": "massCode-6.5.1-arm64.dmg", "size": 279725918, "url": "https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1-arm64.dmg"}, {"name": "massCode-6.5.1-x64-portable.exe", "size": 235914589, "url": "https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1-x64-portable.exe"}, {"name": "massCode-6.5.1-x64.exe", "size": 236132776, "url": "https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1-x64.exe"}, {"name": "massCode-6.5.1.AppImage", "size": 296449340, "url": "https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1.AppImage"}, {"name": "massCode-6.5.1.dmg", "size": 286289821, "url": "https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1.dmg"}, {"name": "latest-linux.yml", "size": 368, "url": "https://github.com/massCodeIO/massCode/releases/download/v6.5.1/latest-linux.yml"}, {"name": "latest-mac.yml", "size": 804, "url": "https://github.com/massCodeIO/massCode/releases/download/v6.5.1/latest-mac.yml"}, {"name": "latest.yml", "size": 341, "url": "https://github.com/massCodeIO/massCode/releases/download/v6.5.1/latest.yml"}, {"name": "massCode-6.5.1-arm64-mac.zip", "size": 270168395, "url": "https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1-arm64-mac.zip"}, {"name": "massCode-6.5.1-arm64-mac.zip.blockmap", "size": 279578, "url": "https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1-arm64-mac.zip.blockmap"}], "android_stores": [], "snapshots": [{"stars": 7141, "forks": 295, "issues": 3, "at": "2026-12-27T22:52:19Z"}, {"stars": 7143, "forks": 295, "issues": 3, "at": "2026-12-28T02:48:50Z"}, {"stars": 7143, "forks": 295, "issues": 3, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

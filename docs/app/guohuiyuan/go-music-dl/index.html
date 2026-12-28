@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>go-music-dl · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/54976075?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>go-music-dl</h1>
-        <div class="muted">guohuiyuan · guohuiyuan/go-music-dl</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/54976075?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>go-music-dl</h1>
+          <div class="muted">guohuiyuan · guohuiyuan/go-music-dl</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.1.13 · 45,6 MB)">⬇ APK</span><span class="release-tag">v1.1.13</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.13/music-dl_arm64-v8a.apk" download rel="noopener" title="Baixar o APK de go-music-dl (v1.1.13 · 45,6 MB)">⬇ Baixar APK (v1.1.13 · 45,6 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="guohuiyuan/go-music-dl" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://music.zkkp.nyc.mn" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/guohuiyuan/go-music-dl" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.13/music-dl_arm64-v8a.apk" download rel="noopener" title="Baixar o APK de go-music-dl (v1.1.13 · 45,6 MB)">⬇ Baixar APK (v1.1.13 · 45,6 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="guohuiyuan/go-music-dl" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://music.zkkp.nyc.mn" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/guohuiyuan/go-music-dl" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">一个基于 Go 语言的全网音乐搜索与下载工具。支持 CLI 命令行与 Web 服务双模式，内置网易云、QQ、酷狗、Bilibili、汽水音乐等 10+ 个主流平台，支持多源并发搜索与无损音质解析。music-dl交流群：1125708443</p>
     <div class="metrics">
       <div class="metric"><b>★ 7.839</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 741</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>26/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>26/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=apple-music">#apple-music</a><a class="tag" href="../../../index.html?q=bilibili">#bilibili</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=cross-platform">#cross-platform</a><a class="tag" href="../../../index.html?q=desktop-app">#desktop-app</a><a class="tag" href="../../../index.html?q=go">#go</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=kugou">#kugou</a><a class="tag" href="../../../index.html?q=kuwo">#kuwo</a><a class="tag" href="../../../index.html?q=migu">#migu</a><a class="tag" href="../../../index.html?q=music">#music</a><a class="tag" href="../../../index.html?q=music-downloader">#music-downloader</a><a class="tag" href="../../../index.html?q=music-player">#music-player</a><a class="tag" href="../../../index.html?q=music-search">#music-search</a><a class="tag" href="../../../index.html?q=netease-music">#netease-music</a><a class="tag" href="../../../index.html?q=qq-music">#qq-music</a><a class="tag" href="../../../index.html?q=spotify">#spotify</a><a class="tag" href="../../../index.html?q=tui">#tui</a><a class="tag" href="../../../index.html?q=web">#web</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -92,6 +86,20 @@
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">一个基于 Go 语言的全网音乐搜索与下载工具。支持 CLI 命令行与 Web 服务双模式，内置网易云、QQ、酷狗、Bilibili、汽水音乐等 10+ 个主流平台，支持多源并发搜索与无损音质解析。music-dl交流群：1125708443</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=apple-music">#apple-music</a><a class="tag" href="../../../index.html?q=bilibili">#bilibili</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=cross-platform">#cross-platform</a><a class="tag" href="../../../index.html?q=desktop-app">#desktop-app</a><a class="tag" href="../../../index.html?q=go">#go</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=kugou">#kugou</a><a class="tag" href="../../../index.html?q=kuwo">#kuwo</a><a class="tag" href="../../../index.html?q=migu">#migu</a><a class="tag" href="../../../index.html?q=music">#music</a><a class="tag" href="../../../index.html?q=music-downloader">#music-downloader</a><a class="tag" href="../../../index.html?q=music-player">#music-player</a><a class="tag" href="../../../index.html?q=music-search">#music-search</a><a class="tag" href="../../../index.html?q=netease-music">#netease-music</a><a class="tag" href="../../../index.html?q=qq-music">#qq-music</a><a class="tag" href="../../../index.html?q=spotify">#spotify</a><a class="tag" href="../../../index.html?q=tui">#tui</a><a class="tag" href="../../../index.html?q=web">#web</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">59 leituras · 7.839 agora</span></div>
@@ -99,13 +107,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="guohuiyuan/go-music-dl" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.13/music-dl_arm64-v8a.apk" download rel="noopener" title="Baixar o APK de go-music-dl (v1.1.13 · 45,6 MB)">⬇ Baixar APK (v1.1.13 · 45,6 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "guohuiyuan/go-music-dl", "name": "go-music-dl", "owner": "guohuiyuan", "description": "一个基于 Go 语言的全网音乐搜索与下载工具。支持 CLI 命令行与 Web 服务双模式，内置网易云、QQ、酷狗、Bilibili、汽水音乐等 10+ 个主流平台，支持多源并发搜索与无损音质解析。music-dl交流群：1125708443", "html_url": "https://github.com/guohuiyuan/go-music-dl", "homepage": "https://music.zkkp.nyc.mn", "stars": 7839, "forks": 741, "language": "Go", "topics": ["ai-agent", "apple-music", "bilibili", "cli", "cross-platform", "desktop-app", "go", "golang", "kugou", "kuwo", "migu", "music", "music-downloader", "music-player", "music-search", "netease-music", "qq-music", "spotify", "tui", "web"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/54976075?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:44Z", "last_synced": "2026-12-28T02:47:26Z", "last_pushed": "2026-12-26T07:51:49Z", "created_at": "2026-01-18T16:29:10Z", "updated_at": "2026-12-28T02:31:09Z", "apk_url": "https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.13/music-dl_arm64-v8a.apk", "apk_name": "music-dl_arm64-v8a.apk", "apk_size": 47806046, "apk_version": "v1.1.13", "apk_checked_at": "2026-12-27T19:55:45Z", "release_tag": "v1.1.13", "release_name": "v1.1.13", "release_body": "## Changelog\n* 369ea801b59fc86f5b6e7e0cdd569498b113b6a4 chore: update application version to 1.1.13\n* 4c9828b583ccb2403e7e487e3462363b3ceb603a feat(desktop): share interactive Windows lyrics across Go and Rust players\n* 690d6ca3691daa4b68c511cf30f5f439a7b92267 feat(desktop): show synced lyrics when the Windows player is minimized or in the tray\n* d1de2107d586ead54756789dc2c50f0b82fb63e9 fix(core): ignore removed tasks in Retry/Cancel and trim WebDAV sync warning separator (#323)\n* ad4383adb4e30f51dc921e72cd565c8914e64691 fix(core): skip removed downloads and WebDAV retries when claiming tasks\n* de9e8573113fad70eca07addee1e65604e09f51b fix(lyrics): export Enhanced LRC and read word timing in playback and video\n* 1a34de70565e329035383fe42afbcfc1eb411523 fix(search): bound provider waits and preserve partial results in web and CLI searches\n* 9c5227fa5a087599c1537749cbfbcddb96ced023 fix(web): avoid probing audio providers on saves with unchanged cookies (#322)\n* 7eb3d3c0a206e8321ddb628c707d30156a34dd9b fix(web): load settings before quality probes and refresh after partial cookie saves\n* 3d48d39948a26391840a5fab31032ffca0474902 fix(web): refresh playlist counts and clarify platform, download and login controls\n* 0ceb17c3833d027664973e4742a96853aba2b8c4 fix(web): show source-dependent artist separators when the setting is empty (#321)", "release_date": "2026-12-26T07:53:38Z", "release_url": "https://github.com/guohuiyuan/go-music-dl/releases/tag/v1.1.13", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 7764, "forks": 736, "issues": 39, "at": "2026-12-24T19:46:37Z"}, {"stars": 7764, "forks": 736, "issues": 39, "at": "2026-12-24T19:47:03Z"}, {"stars": 7764, "forks": 736, "issues": 39, "at": "2026-12-24T19:47:28Z"}, {"stars": 7765, "forks": 737, "issues": 39, "at": "2026-12-25T00:05:29Z"}, {"stars": 7765, "forks": 737, "issues": 39, "at": "2026-12-25T00:05:53Z"}, {"stars": 7765, "forks": 737, "issues": 39, "at": "2026-12-25T00:06:18Z"}, {"stars": 7771, "forks": 737, "issues": 40, "at": "2026-12-25T05:50:47Z"}, {"stars": 7771, "forks": 737, "issues": 40, "at": "2026-12-25T05:51:11Z"}, {"stars": 7771, "forks": 737, "issues": 40, "at": "2026-12-25T05:51:35Z"}, {"stars": 7780, "forks": 737, "issues": 41, "at": "2026-12-25T13:33:23Z"}, {"stars": 7780, "forks": 737, "issues": 41, "at": "2026-12-25T13:33:48Z"}, {"stars": 7780, "forks": 737, "issues": 41, "at": "2026-12-25T13:34:13Z"}, {"stars": 7787, "forks": 738, "issues": 38, "at": "2026-12-25T19:26:51Z"}, {"stars": 7787, "forks": 738, "issues": 38, "at": "2026-12-25T19:27:15Z"}, {"stars": 7787, "forks": 738, "issues": 38, "at": "2026-12-25T19:27:38Z"}, {"stars": 7787, "forks": 738, "issues": 38, "at": "2026-12-25T19:36:22Z"}, {"stars": 7787, "forks": 738, "issues": 38, "at": "2026-12-25T19:36:49Z"}, {"stars": 7787, "forks": 738, "issues": 38, "at": "2026-12-25T19:37:15Z"}, {"stars": 7789, "forks": 738, "issues": 38, "at": "2026-12-25T23:32:59Z"}, {"stars": 7789, "forks": 738, "issues": 38, "at": "2026-12-25T23:33:25Z"}, {"stars": 7789, "forks": 738, "issues": 38, "at": "2026-12-25T23:33:50Z"}, {"stars": 7792, "forks": 738, "issues": 38, "at": "2026-12-26T03:20:08Z"}, {"stars": 7792, "forks": 738, "issues": 38, "at": "2026-12-26T03:20:34Z"}, {"stars": 7792, "forks": 738, "issues": 38, "at": "2026-12-26T03:20:59Z"}, {"stars": 7801, "forks": 740, "issues": 39, "at": "2026-12-26T10:33:50Z"}, {"stars": 7801, "forks": 740, "issues": 39, "at": "2026-12-26T10:34:18Z"}, {"stars": 7801, "forks": 740, "issues": 39, "at": "2026-12-26T10:34:45Z"}, {"stars": 7810, "forks": 741, "issues": 42, "at": "2026-12-26T16:38:02Z"}, {"stars": 7811, "forks": 741, "issues": 42, "at": "2026-12-26T16:38:29Z"}, {"stars": 7811, "forks": 741, "issues": 42, "at": "2026-12-26T16:38:56Z"}, {"stars": 7810, "forks": 741, "issues": 43, "at": "2026-12-26T20:47:17Z"}, {"stars": 7810, "forks": 741, "issues": 43, "at": "2026-12-26T20:47:45Z"}, {"stars": 7810, "forks": 741, "issues": 43, "at": "2026-12-26T20:48:10Z"}, {"stars": 7810, "forks": 741, "issues": 43, "at": "2026-12-27T00:36:18Z"}, {"stars": 7810, "forks": 741, "issues": 43, "at": "2026-12-27T00:36:46Z"}, {"stars": 7810, "forks": 741, "issues": 43, "at": "2026-12-27T00:37:12Z"}, {"stars": 7817, "forks": 740, "issues": 43, "at": "2026-12-27T06:32:33Z"}, {"stars": 7817, "forks": 740, "issues": 43, "at": "2026-12-27T06:32:59Z"}, {"stars": 7817, "forks": 740, "issues": 43, "at": "2026-12-27T06:33:26Z"}, {"stars": 7826, "forks": 740, "issues": 45, "at": "2026-12-27T13:22:27Z"}, {"stars": 7826, "forks": 740, "issues": 45, "at": "2026-12-27T13:22:54Z"}, {"stars": 7826, "forks": 740, "issues": 45, "at": "2026-12-27T13:23:20Z"}, {"stars": 7830, "forks": 741, "issues": 45, "at": "2026-12-27T13:55:05Z"}, {"stars": 7830, "forks": 741, "issues": 45, "at": "2026-12-27T13:55:31Z"}, {"stars": 7830, "forks": 741, "issues": 45, "at": "2026-12-27T13:55:57Z"}, {"stars": 7836, "forks": 741, "issues": 45, "at": "2026-12-27T18:49:56Z"}, {"stars": 7836, "forks": 741, "issues": 45, "at": "2026-12-27T18:50:22Z"}, {"stars": 7836, "forks": 741, "issues": 45, "at": "2026-12-27T18:50:50Z"}, {"stars": 7836, "forks": 741, "issues": 45, "at": "2026-12-27T19:52:50Z"}, {"stars": 7836, "forks": 741, "issues": 45, "at": "2026-12-27T19:53:58Z"}, {"stars": 7836, "forks": 741, "issues": 45, "at": "2026-12-27T19:54:56Z"}, {"stars": 7836, "forks": 741, "issues": 45, "at": "2026-12-27T21:49:23Z"}, {"stars": 7836, "forks": 741, "issues": 45, "at": "2026-12-27T21:50:16Z"}, {"stars": 7836, "forks": 741, "issues": 45, "at": "2026-12-27T21:51:07Z"}, {"stars": 7836, "forks": 741, "issues": 45, "at": "2026-12-27T22:07:40Z"}, {"stars": 7836, "forks": 741, "issues": 45, "at": "2026-12-27T22:08:30Z"}, {"stars": 7836, "forks": 741, "issues": 45, "at": "2026-12-27T22:09:17Z"}, {"stars": 7836, "forks": 741, "issues": 45, "at": "2026-12-27T22:50:41Z"}, {"stars": 7839, "forks": 741, "issues": 45, "at": "2026-12-28T02:46:53Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

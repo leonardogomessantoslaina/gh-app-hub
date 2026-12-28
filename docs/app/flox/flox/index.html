@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>flox · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/72631827?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>flox</h1>
-        <div class="muted">flox · flox/flox</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/72631827?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>flox</h1>
+          <div class="muted">flox · flox/flox</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.21.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="flox/flox" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://flox.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/flox/flox" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="flox/flox" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://flox.dev" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/flox/flox" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The Deterministic Foundation for your SDLC</p>
     <div class="metrics">
       <div class="metric"><b>★ 4.237</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 149</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-2.0</b><span>licença</span></div>
-      <div class="metric"><b>23/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>23/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=development-environment">#development-environment</a><a class="tag" href="../../../index.html?q=nix">#nix</a><a class="tag" href="../../../index.html?q=package-manager">#package-manager</a><a class="tag" href="../../../index.html?q=production">#production</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=virtual-environments">#virtual-environments</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -113,6 +107,20 @@ This release fixes the credential exposure in [GHSA-6vf3-83vr-23p9](https://gith
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The Deterministic Foundation for your SDLC</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=development-environment">#development-environment</a><a class="tag" href="../../../index.html?q=nix">#nix</a><a class="tag" href="../../../index.html?q=package-manager">#package-manager</a><a class="tag" href="../../../index.html?q=production">#production</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=virtual-environments">#virtual-environments</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 4.237 agora</span></div>
@@ -120,13 +128,22 @@ This release fixes the credential exposure in [GHSA-6vf3-83vr-23p9](https://gith
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="flox/flox" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://flox.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "flox/flox", "name": "flox", "owner": "flox", "description": "The Deterministic Foundation for your SDLC", "html_url": "https://github.com/flox/flox", "homepage": "https://flox.dev", "stars": 4237, "forks": 149, "language": "Rust", "topics": ["developer-tools", "development-environment", "nix", "package-manager", "production", "rust", "virtual-environments"], "license": "GPL-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/72631827?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:28Z", "last_synced": "2026-12-28T02:49:10Z", "last_pushed": "2026-12-23T23:04:27Z", "created_at": "2022-12-22T15:52:43Z", "updated_at": "2026-12-27T10:40:53Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:56:18Z", "release_tag": "v1.21.1", "release_name": "v1.21.1", "release_body": "> [!IMPORTANT]\r\n> This release fixes [GHSA-6vf3-83vr-23p9](https://github.com/flox/flox/security/advisories/GHSA-6vf3-83vr-23p9)\r\n\r\nThis release fixes the credential exposure in [GHSA-6vf3-83vr-23p9](https://github.com/flox/flox/security/advisories/GHSA-6vf3-83vr-23p9). The exposure affects any user who routinely interacts with multiple FloxHub instances (which is primarily Flox employees), and can potentially be exploited by anyone who maintains for example a git repo containing a Flox environment used by others. It would then allow an attacker to access or modify environments and packages stored on FloxHub.\r\n\r\n## Features\r\n- Without a terminal, Flox now prints a line when it starts a slow operation, such as building a package from source, so that agents and CI logs can tell it from a hang.\r\n- `flox upgrade` now names the package that keeps a package group from upgrading, and how to isolate it.\r\n- `flox install` now lists other packages in the environment that changed because of the install, and marks those that moved to an older catalog revision.\r\n- `flox edit` now suggests alternative packages when a package is not found in the catalog, as `flox install` already does.\r\n- Set `nix.cache_home` in Flox configuration to choose where Nix processes started by Flox write their cache.\r\n\r\n## Changes\r\n- Flox no longer provides builds for Intel Macs (`x86_64-darwin`). v1.21.0 is the last release with an Intel build.\r\n- Flox no longer supports `x86_64-darwin` (Intel Macs).\r\n  - The default systems for an environment are now `aarch64-darwin`, `aarch64-linux` and `x86_64-linux` on every host.\r\n  - Manifests whose `options.systems` is the four-system list that `flox init` used to write are migrated automatically: the next command that locks the environment removes `options.systems` and prints a warning.\r\n  - Manifests that name `x86_64-darwin` any other way get an error saying where to remove it with `flox edit`.\r\n  - Environments with an up-to-date lockfile keep activating unchanged.\r\n  - `flox build` now keeps temporary files in directories private to the current user. The first build of each manifest package after upgrading produces a new store path. For pure manifest builds, moving the checkout or changing `$TMPDIR` no longer changes the store path. \r\n\r\n## Fixes\r\n- A failed background upgrade check now waits 24 hours before it runs again, instead of retrying on every activation. After a failed check, `flox list --all` shows \"Upgrades: not checked\".\r\n- `flox show` no longer flags a version as limited just because it has no `x86_64-darwin` build. When a version is missing one of the default systems, the annotation now lists every system that version is available on.\r\n- When a requested package version isn't available on any system, Flox now reports it once instead of once per system.\r\n- `flox edit` no longer applies changes to the manifest when the editor exits with an error.\r\n- `flox services start` and `stop` now report when a service is terminating. A repeated stop succeeds; a start advises trying again after the service exits. Status output and shutdown behavior are unchanged.\r\n- Fixed a Linux activation-monitoring bug that could cause high CPU usage and rapid log growth when a process with spaces in its name became a zombie.\r\n- Expression-only `flox build` and `flox publish` skip the manifest build support prefetch.\r\n- `man flox` now matches the command grouping in `flox --help` and lists `flox publish` under “Share with others.”\r\n- `flox activate allow`, `flox activate deny`, and the auto-activation prompt now refuse to save a decision when the directory path contains `*`, `?`, `[`, or `]`. A saved decision could also apply to other directories matching that pattern.\r\n- Auto-activation prompts, warnings, and errors now show control characters in directory names as visible escapes, so the terminal displays the path reliably.\r\n- `flox containerize` now stops if its default output path is a symbolic link. To write through the link in", "release_date": "2026-12-16T02:46:25Z", "release_url": "https://github.com/flox/flox/releases/tag/v1.21.1", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 4237, "forks": 149, "issues": 471, "at": "2026-12-27T22:52:19Z"}, {"stars": 4237, "forks": 149, "issues": 471, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

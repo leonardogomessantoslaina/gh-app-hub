@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>LangBot · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/189527454?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>LangBot</h1>
-        <div class="muted">langbot-app · langbot-app/LangBot</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/189527454?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>LangBot</h1>
+          <div class="muted">langbot-app · langbot-app/LangBot</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v4.12.4</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="langbot-app/LangBot" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://space.langbot.app/cloud" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="langbot-app/LangBot" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://space.langbot.app/cloud" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica</p>
     <div class="metrics">
       <div class="metric"><b>★ 27.558</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 2.598</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent">#agent</a><a class="tag" href="../../../index.html?q=coze">#coze</a><a class="tag" href="../../../index.html?q=deepseek">#deepseek</a><a class="tag" href="../../../index.html?q=dify">#dify</a><a class="tag" href="../../../index.html?q=dingtalk">#dingtalk</a><a class="tag" href="../../../index.html?q=discord">#discord</a><a class="tag" href="../../../index.html?q=feishu">#feishu</a><a class="tag" href="../../../index.html?q=kook">#kook</a><a class="tag" href="../../../index.html?q=langbot">#langbot</a><a class="tag" href="../../../index.html?q=lark">#lark</a><a class="tag" href="../../../index.html?q=line">#line</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=n8n">#n8n</a><a class="tag" href="../../../index.html?q=ollama">#ollama</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=plugins">#plugins</a><a class="tag" href="../../../index.html?q=qq">#qq</a><a class="tag" href="../../../index.html?q=rag">#rag</a><a class="tag" href="../../../index.html?q=telegram">#telegram</a><a class="tag" href="../../../index.html?q=wechat">#wechat</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -103,6 +97,20 @@ Knowledge bases are redesigned with versioned documents and work without an embe
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/langbot-app/LangBot/releases/download/v4.12.4/langbot-4.12.4-fnos-arm.fpk" download rel="noopener">⬇ langbot-4.12.4-fnos-arm.fpk</a><span class="muted">30,2 MB</span></li><li class="asset-item"><a href="https://github.com/langbot-app/LangBot/releases/download/v4.12.4/langbot-4.12.4-fnos-arm.fpk.sha256" download rel="noopener">⬇ langbot-4.12.4-fnos-arm.fpk.sha256</a><span class="muted">94 B</span></li><li class="asset-item"><a href="https://github.com/langbot-app/LangBot/releases/download/v4.12.4/langbot-4.12.4-fnos-x86.fpk" download rel="noopener">⬇ langbot-4.12.4-fnos-x86.fpk</a><span class="muted">29,5 MB</span></li><li class="asset-item"><a href="https://github.com/langbot-app/LangBot/releases/download/v4.12.4/langbot-4.12.4-fnos-x86.fpk.sha256" download rel="noopener">⬇ langbot-4.12.4-fnos-x86.fpk.sha256</a><span class="muted">94 B</span></li><li class="asset-item"><a href="https://github.com/langbot-app/LangBot/releases/download/v4.12.4/langbot-v4.12.4-all.zip" download rel="noopener">⬇ langbot-v4.12.4-all.zip</a><span class="muted">104,3 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent">#agent</a><a class="tag" href="../../../index.html?q=coze">#coze</a><a class="tag" href="../../../index.html?q=deepseek">#deepseek</a><a class="tag" href="../../../index.html?q=dify">#dify</a><a class="tag" href="../../../index.html?q=dingtalk">#dingtalk</a><a class="tag" href="../../../index.html?q=discord">#discord</a><a class="tag" href="../../../index.html?q=feishu">#feishu</a><a class="tag" href="../../../index.html?q=kook">#kook</a><a class="tag" href="../../../index.html?q=langbot">#langbot</a><a class="tag" href="../../../index.html?q=lark">#lark</a><a class="tag" href="../../../index.html?q=line">#line</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=n8n">#n8n</a><a class="tag" href="../../../index.html?q=ollama">#ollama</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=plugins">#plugins</a><a class="tag" href="../../../index.html?q=qq">#qq</a><a class="tag" href="../../../index.html?q=rag">#rag</a><a class="tag" href="../../../index.html?q=telegram">#telegram</a><a class="tag" href="../../../index.html?q=wechat">#wechat</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 27.558 agora</span></div>
@@ -110,13 +118,22 @@ Knowledge bases are redesigned with versioned documents and work without an embe
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="langbot-app/LangBot" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://space.langbot.app/cloud" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "langbot-app/LangBot", "name": "LangBot", "owner": "langbot-app", "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica", "html_url": "https://github.com/langbot-app/LangBot", "homepage": "https://space.langbot.app/cloud", "stars": 27558, "forks": 2598, "language": "Python", "topics": ["agent", "coze", "deepseek", "dify", "dingtalk", "discord", "feishu", "kook", "langbot", "lark", "line", "llm", "n8n", "ollama", "openai", "plugins", "qq", "rag", "telegram", "wechat"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/189527454?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:51Z", "last_synced": "2026-12-28T07:55:02Z", "last_pushed": "2026-12-28T07:36:03Z", "created_at": "2022-12-07T08:48:02Z", "updated_at": "2026-12-28T07:49:44Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:48:36Z", "release_tag": "v4.12.4", "release_name": "LangBot v4.12.4", "release_body": "LangBot 是一个开源的 AI 聊天机器人与智能体平台，支持多种即时通讯平台、大语言模型、知识库和插件，帮助你构建、部署和管理 AI 助手。\nLangBot is an open-source AI chatbot and agent platform that connects messaging platforms, large language models, knowledge bases, and plugins to help you build, deploy, and manage AI assistants.\n\n## LangBot v4.12.4\n\nKnowledge bases are redesigned with versioned documents and work without an embedding model, Agent Team lets one board direct several Agents and workflows, workflows can share one sandbox across steps, personal WeChat QR login accepts the phone's verification number, and a large round of stability fixes lands across schedules, plugins and the plugin runtime.\n\n知识库全面改版，支持文档版本，LangRAG 不配置嵌入模型也能索引和检索；Agent Team 用一块看板调度多个 Agent 和工作流；工作流的多个步骤可以共用同一个沙箱；个人微信扫码登录支持输入手机上显示的数字验证码；定时任务、插件和插件运行时也有大量稳定性修复。\n\n> **Upgrade note / 升级提示**：本版本包含新的数据库迁移（0074–0079：移除工作流开关、知识库全文检索、文件名、文档版本、向量索引和原始文件保留）。升级前请备份 `data/` 目录（使用 PostgreSQL 时同时备份数据库）；降级需要用这份备份恢复。This release adds database migrations 0074–0079 (workflow on/off flag removed; knowledge base full-text search, file names, document versions, vector indexes and original-file retention). Back up `data/` (and PostgreSQL, if used) before upgrading; rolling back needs that backup.\n\n### Highlights\n\n- **Knowledge bases / 知识库**：知识库页面重新设计：从已安装的引擎中选择创建；可以上传、阅读和编辑 Markdown 文档，查看版本历史并恢复旧版本；向量索引改为可选。LangRAG 默认使用全文检索，不配置嵌入模型也能索引和检索。Redesigned knowledge bases: create one from an installed engine; upload, read and edit Markdown documents, browse version history and restore earlier revisions; vector indexes are now optional. LangRAG defaults to full-text search and indexes and retrieves without an embedding model.\n- **Agent knowledge tools / Agent 知识库工具**：LocalAgent 可以在高级设置中开启只读的 `knowledge` 工具，列出、搜索并阅读知识库段落，自动检索照常保留；SDK 新增按命中位置读取上下文段落的接口。LocalAgent can enable a read-only `knowledge` tool in its advanced settings to list, search and read knowledge base passages, alongside automatic retrieval; the SDK adds an API for reading passages around a search hit.\n- **Agent Team**：支持在一块看板上调度已有的 Agent 和工作流：由负责人规划并分派任务、检查结果和要求修改，成员可以按名单转交任务，并共享项目记忆。需要安装 Agent Team 插件。Direct existing Agents and workflows from one board: a leader plans and dispatches tasks, reviews results and requests corrections, members can hand off within the approved roster, and the team shares project memory. Requires the Agent Team plugin.\n- **Shared sandboxes / 共享沙箱**：工作流设置新增「共享本次运行的沙箱」（默认关闭），同一次运行中的 Agent、Python 步骤、嵌套调用和转交共用一个沙箱；后台 Agent 定时任务可以通过同一分组复用沙箱。A new workflow setting \"Share this run's sandbox\" (off by default) lets Agents, Python steps, nested calls and handoffs in one run use the same sandbox; background Agent schedules can reuse a sandbox through a shared group.\n- **Workflows / 工作流**：工作流不再有开关，绑定到机器人、Webhook 或定时任务后就会运行（之前助手和模板创建的工作流默认是关闭的）；试运行会停在「提问」步骤，显示真实的按钮和表单；大型工作流画布更流畅。Workflows no longer have an on/off flag and run once bound to a bot, webhook or schedule (workflows created by the assistant or templates used to be saved turned off); test runs now wait at \"Ask a question\" steps with real buttons and forms; large workflow canvases are more responsive.\n- **Platforms and models / 平台与模型**：个人微信扫码登录时可以输入手机上显示的数字验证码；新增 OpenCode Go 订阅模型预设；新增 WeKnora 知识库连接插件；上游内容审核拒绝回复时，会显示可读提示，对话可以继续使用。Personal WeChat QR login accepts the verification number shown on the phone; a new OpenCode Go subscription preset; a new WeKnora knowledge base connector plugin; replies refused by an upstream content review now show a readable message and the conversation stays usable.\n- **Box / 沙箱**：工作区「执行环境」设置面板重新设计；修复 ACP Agent Runner 的文件回传和沙箱复用；暂停的 OpenSandbox 会话文件独立于空闲时长保留；大文件读回、附件编码和本地嵌入初始化不再阻塞主事件循环。A redesigned workspace \"Execution environment\" panel; ACP Agent Runner file return and sandbox reuse are fixed; files of paused OpenSandbox sessions are retained independently of the idle TTL; large artifact read-back, attachment encoding and local embedding initialization no longer block the main event loop.\n- **Fixes / 其他修复**：定时任务不再重复发送、Runner 取消后会丢弃待发回复，流式回答缺少完成事件时也能送达；多段语音按顺序逐条转写；插件权限错误会指", "release_date": "2026-12-23T07:25:46Z", "release_url": "https://github.com/langbot-app/LangBot/releases/tag/v4.12.4", "release_prerelease": 0, "release_assets": [{"name": "langbot-4.12.4-fnos-arm.fpk", "size": 31628519, "url": "https://github.com/langbot-app/LangBot/releases/download/v4.12.4/langbot-4.12.4-fnos-arm.fpk"}, {"name": "langbot-4.12.4-fnos-arm.fpk.sha256", "size": 94, "url": "https://github.com/langbot-app/LangBot/releases/download/v4.12.4/langbot-4.12.4-fnos-arm.fpk.sha256"}, {"name": "langbot-4.12.4-fnos-x86.fpk", "size": 30907026, "url": "https://github.com/langbot-app/LangBot/releases/download/v4.12.4/langbot-4.12.4-fnos-x86.fpk"}, {"name": "langbot-4.12.4-fnos-x86.fpk.sha256", "size": 94, "url": "https://github.com/langbot-app/LangBot/releases/download/v4.12.4/langbot-4.12.4-fnos-x86.fpk.sha256"}, {"name": "langbot-v4.12.4-all.zip", "size": 109409843, "url": "https://github.com/langbot-app/LangBot/releases/download/v4.12.4/langbot-v4.12.4-all.zip"}], "android_stores": [], "snapshots": [{"stars": 27443, "forks": 2588, "issues": 123, "at": "2026-12-27T22:51:33Z"}, {"stars": 27558, "forks": 2598, "issues": 146, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

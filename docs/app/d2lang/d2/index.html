@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>d2 · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/242104691?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>d2</h1>
-        <div class="muted">d2lang · d2lang/d2</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/242104691?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>d2</h1>
+          <div class="muted">d2lang · d2lang/d2</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.12.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="d2lang/d2" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://d2lang.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/d2lang/d2" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="d2lang/d2" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://d2lang.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/d2lang/d2" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">D2 is a modern diagram scripting language that turns text to diagrams.</p>
     <div class="metrics">
       <div class="metric"><b>★ 26.317</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 831</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>MPL-2.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=diagramming">#diagramming</a><a class="tag" href="../../../index.html?q=diagrams">#diagrams</a><a class="tag" href="../../../index.html?q=go">#go</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=software-architecture">#software-architecture</a><a class="tag" href="../../../index.html?q=text-to-diagram">#text-to-diagram</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -114,6 +108,20 @@ Export a looping animation with `d2 -l tala --pad 20 --animate-interval=650 flow
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">D2 is a modern diagram scripting language that turns text to diagrams.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=diagramming">#diagramming</a><a class="tag" href="../../../index.html?q=diagrams">#diagrams</a><a class="tag" href="../../../index.html?q=go">#go</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=software-architecture">#software-architecture</a><a class="tag" href="../../../index.html?q=text-to-diagram">#text-to-diagram</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 26.317 agora</span></div>
@@ -121,13 +129,22 @@ Export a looping animation with `d2 -l tala --pad 20 --animate-interval=650 flow
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="d2lang/d2" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://d2lang.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "d2lang/d2", "name": "d2", "owner": "d2lang", "description": "D2 is a modern diagram scripting language that turns text to diagrams.", "html_url": "https://github.com/d2lang/d2", "homepage": "https://d2lang.com", "stars": 26317, "forks": 831, "language": "Go", "topics": ["developer-tools", "diagramming", "diagrams", "go", "golang", "software-architecture", "text-to-diagram"], "license": "MPL-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/242104691?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:52Z", "last_synced": "2026-12-27T22:50:55Z", "last_pushed": "2026-12-27T22:17:04Z", "created_at": "2022-09-05T23:12:27Z", "updated_at": "2026-12-27T19:22:49Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T18:50:44Z", "release_tag": "v0.12.1", "release_name": "v0.12.1", "release_body": "Try D2 in your browser with a [release flowchart](https://d2lang.com/examples/release-flowchart/), a [checkout sequence](https://d2lang.com/examples/checkout-sequence/) or a [database schema](https://d2lang.com/examples/orders-erd/).\n\n#### Arrays\n\nIn `[Web; Mobile] -> API -> [Orders; Inventory]`, each client calls the API and the API calls both databases.\n\n[<img src=\"https://d2lang.com/img/releases/0.12.1/arrays.svg\" width=\"442\" alt=\"Web and Mobile connect to the API. The API connects to the Orders and Inventory databases.\" />](https://d2lang.com/img/releases/0.12.1/arrays.svg)\n\n[D2 source](https://d2lang.com/bespoke-d2/release-0.12.1-arrays.d2.txt) · [Open in Playground](https://play.d2lang.com/?script=bcgxCsJAEAXQfk7xL6AH2ICQMoVoZxFSmOzXHRh2ZbIoi3j3kN7qwYvqXKqWHOD6TFVkvHHucC6zGiccTuivw8548UhfOwz5zVyLt0n-XMBXgDXdXwxYmmmO9H1qMx4fahaQSmaL_MhPNg%3D%3D&layout=tala)\n\n#### Animated PNG\n\nExport a looping animation with `d2 -l tala --pad 20 --animate-interval=650 flow.d2 flow.apng`.\n\n[<img src=\"https://d2lang.com/img/releases/0.12.1/flow.apng\" width=\"412\" alt=\"Billing and Shipping turn green in sequence, followed by Receipt.\" />](https://d2lang.com/img/releases/0.12.1/flow.apng)\n\n[D2 source](https://d2lang.com/bespoke-d2/release-0.12.1-flow.d2.txt) · [Open in Playground](https://play.d2lang.com/?script=jY-xCsIwEIb3e4qjLjpYMmmpIKj0BexYOkh7pochCUkWkb67RFNdFDrez_fz_dezoy6w0SU6lkMAqINxhOs9NkdWirXcYT2wtaxlCz-yiJ6pI7YBwAeyvsQHIHbDxUnq3wdiKuY-3BXlV1aqxGxx2FbFqcpexPJjTuyqEW3ifXDmRrEhRFFtitgYAdHHFV_JNGqWZYJnaHqjaXKkX_8qRhjhCQ%3D%3D&layout=tala)\n\n#### Features 🚀\n\n- **JSON export.** Use `d2 input.d2 output.json` or `d2 input.d2 --stdout-format=json -` to read shape positions, styles and connection routes from another program. One document includes all boards unless you select a subset with `--target`.\n- **Array connections.** Write `Fruit -> [Apple; Pear]` to connect Fruit to both shapes. Arrays work on either side and in chains. `[A; B] -> [X; Y]` creates four connections. [#742](https://github.com/d2lang/d2/issues/742)\n- **Shape arrays.** Write `[Apple; Pear]: {style.fill: red}` to declare several shapes at once. Each shape gets its own copy of the label, style and contents. `[Apple; Pear].style.fill: red` sets one property and `[Apple; Pear]: null` removes both shapes. [#3533](https://github.com/d2lang/d2/issues/3533)\n- Export animations as APNG with `d2 input.d2 out.apng` or `--stdout-format=apng`. APNG plays 60fps motion with lossless full-color frames and loops like a GIF. It needs no FFmpeg and accepts `--video-duration` and `--video-size`. `d2 serve` also renders it at `/render/apng`. Each frame stores only the pixels that changed, so APNGs are often smaller than the equivalent GIF. [#3286](https://github.com/d2lang/d2/issues/3286)\n\n#### Improvements 🧹\n\n- **Inline SVGs.** Use a different `--salt` for each placement to keep IDs, styles, fonts and animations separate. Built-in styles no longer change unrelated page elements. D2 also shortens gradient IDs and reuses identical definitions across animation frames.\n\n- **SVG version marker.** Animated boards now use `data-d2-version` on the outer SVG, just like single boards. When reading older animations, also check `d2Version` in XML and `d2version` in HTML. Use `--omit-version` to omit it.\n- **PDF metadata.** PDFs now name D2 and its version as their creator and producer instead of the PDF library. [#1022](https://github.com/d2lang/d2/issues/1022)\n\n- **Tooltips on touch screens and keyboards.** A shape's tooltip icon can now be tapped or reached with Tab to show the tooltip, and it closes when you tap elsewhere or move focus away. Hovering still shows it as before. The box stays inside the diagram, and long lines wrap to fit. [#897](https://github.com/d2lang/d2/issues/897)\n- **Hollow arrowheads.** `circle`, `diamond`, `box`, unfilled `triangle`, `cf-one` and `cf-many` arrowheads are now see-through instead of painted with the diagram background, so they no longer leave a patch on a filled c", "release_date": "2026-12-26T10:42:09Z", "release_url": "https://github.com/d2lang/d2/releases/tag/v0.12.1", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 26306, "forks": 829, "issues": 261, "at": "2026-12-24T19:46:37Z"}, {"stars": 26306, "forks": 829, "issues": 261, "at": "2026-12-24T19:47:03Z"}, {"stars": 26306, "forks": 829, "issues": 261, "at": "2026-12-24T19:47:28Z"}, {"stars": 26306, "forks": 829, "issues": 261, "at": "2026-12-25T00:05:29Z"}, {"stars": 26306, "forks": 829, "issues": 261, "at": "2026-12-25T00:05:53Z"}, {"stars": 26306, "forks": 829, "issues": 261, "at": "2026-12-25T00:06:18Z"}, {"stars": 26306, "forks": 829, "issues": 261, "at": "2026-12-25T05:50:47Z"}, {"stars": 26306, "forks": 829, "issues": 261, "at": "2026-12-25T05:51:11Z"}, {"stars": 26306, "forks": 829, "issues": 261, "at": "2026-12-25T05:51:35Z"}, {"stars": 26307, "forks": 829, "issues": 261, "at": "2026-12-25T13:33:23Z"}, {"stars": 26307, "forks": 829, "issues": 261, "at": "2026-12-25T13:33:48Z"}, {"stars": 26307, "forks": 829, "issues": 261, "at": "2026-12-25T13:34:13Z"}, {"stars": 26307, "forks": 829, "issues": 262, "at": "2026-12-25T19:26:51Z"}, {"stars": 26307, "forks": 829, "issues": 262, "at": "2026-12-25T19:27:15Z"}, {"stars": 26307, "forks": 829, "issues": 262, "at": "2026-12-25T19:27:38Z"}, {"stars": 26307, "forks": 829, "issues": 261, "at": "2026-12-25T19:36:22Z"}, {"stars": 26307, "forks": 829, "issues": 261, "at": "2026-12-25T19:36:49Z"}, {"stars": 26307, "forks": 829, "issues": 261, "at": "2026-12-25T19:37:15Z"}, {"stars": 26308, "forks": 830, "issues": 260, "at": "2026-12-25T23:32:59Z"}, {"stars": 26308, "forks": 830, "issues": 260, "at": "2026-12-25T23:33:25Z"}, {"stars": 26308, "forks": 830, "issues": 260, "at": "2026-12-25T23:33:50Z"}, {"stars": 26309, "forks": 831, "issues": 261, "at": "2026-12-26T03:20:08Z"}, {"stars": 26309, "forks": 831, "issues": 261, "at": "2026-12-26T03:20:34Z"}, {"stars": 26309, "forks": 831, "issues": 261, "at": "2026-12-26T03:20:59Z"}, {"stars": 26312, "forks": 831, "issues": 245, "at": "2026-12-26T10:33:50Z"}, {"stars": 26312, "forks": 831, "issues": 245, "at": "2026-12-26T10:34:18Z"}, {"stars": 26312, "forks": 831, "issues": 245, "at": "2026-12-26T10:34:45Z"}, {"stars": 26313, "forks": 831, "issues": 238, "at": "2026-12-26T16:38:02Z"}, {"stars": 26313, "forks": 831, "issues": 238, "at": "2026-12-26T16:38:29Z"}, {"stars": 26313, "forks": 831, "issues": 238, "at": "2026-12-26T16:38:56Z"}, {"stars": 26313, "forks": 831, "issues": 241, "at": "2026-12-26T20:47:17Z"}, {"stars": 26313, "forks": 831, "issues": 241, "at": "2026-12-26T20:47:45Z"}, {"stars": 26313, "forks": 831, "issues": 241, "at": "2026-12-26T20:48:10Z"}, {"stars": 26314, "forks": 831, "issues": 241, "at": "2026-12-27T00:36:18Z"}, {"stars": 26314, "forks": 831, "issues": 241, "at": "2026-12-27T00:36:46Z"}, {"stars": 26314, "forks": 831, "issues": 241, "at": "2026-12-27T00:37:12Z"}, {"stars": 26314, "forks": 831, "issues": 237, "at": "2026-12-27T06:32:33Z"}, {"stars": 26314, "forks": 831, "issues": 237, "at": "2026-12-27T06:32:59Z"}, {"stars": 26314, "forks": 831, "issues": 237, "at": "2026-12-27T06:33:26Z"}, {"stars": 26314, "forks": 831, "issues": 237, "at": "2026-12-27T13:22:27Z"}, {"stars": 26314, "forks": 831, "issues": 237, "at": "2026-12-27T13:22:54Z"}, {"stars": 26314, "forks": 831, "issues": 237, "at": "2026-12-27T13:23:20Z"}, {"stars": 26315, "forks": 831, "issues": 237, "at": "2026-12-27T13:55:05Z"}, {"stars": 26315, "forks": 831, "issues": 237, "at": "2026-12-27T13:55:31Z"}, {"stars": 26315, "forks": 831, "issues": 237, "at": "2026-12-27T13:55:57Z"}, {"stars": 26316, "forks": 831, "issues": 237, "at": "2026-12-27T18:49:56Z"}, {"stars": 26316, "forks": 831, "issues": 237, "at": "2026-12-27T18:50:22Z"}, {"stars": 26316, "forks": 831, "issues": 237, "at": "2026-12-27T18:50:50Z"}, {"stars": 26317, "forks": 831, "issues": 237, "at": "2026-12-27T19:52:50Z"}, {"stars": 26317, "forks": 831, "issues": 237, "at": "2026-12-27T19:53:58Z"}, {"stars": 26317, "forks": 831, "issues": 237, "at": "2026-12-27T19:54:56Z"}, {"stars": 26317, "forks": 831, "issues": 237, "at": "2026-12-27T21:49:23Z"}, {"stars": 26317, "forks": 831, "issues": 237, "at": "2026-12-27T21:50:16Z"}, {"stars": 26317, "forks": 831, "issues": 237, "at": "2026-12-27T21:51:07Z"}, {"stars": 26317, "forks": 831, "issues": 238, "at": "2026-12-27T22:07:40Z"}, {"stars": 26317, "forks": 831, "issues": 238, "at": "2026-12-27T22:08:30Z"}, {"stars": 26317, "forks": 831, "issues": 238, "at": "2026-12-27T22:09:17Z"}, {"stars": 26317, "forks": 831, "issues": 237, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

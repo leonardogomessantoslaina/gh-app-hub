@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>cindy · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/306974279?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>cindy</h1>
-        <div class="muted">makecindy · makecindy/cindy</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/306974279?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>cindy</h1>
+          <div class="muted">makecindy · makecindy/cindy</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.1.206</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="makecindy/cindy" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://cindy.app" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/makecindy/cindy" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="makecindy/cindy" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://cindy.app" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/makecindy/cindy" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Consider it done. The open-source AI agent that works out of the box · 想到，就能做到。开源、开箱即用的 AI Agent。</p>
     <div class="metrics">
       <div class="metric"><b>★ 11.698</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.655</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent">#agent</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=electron">#electron</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=react-native">#react-native</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -113,6 +107,20 @@ IM 换模型时已有任务一起换，群聊与话题 @ 推荐优先当前话�
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-darwin-arm64-cn.dmg" download rel="noopener">⬇ cindy-0.1.206-darwin-arm64-cn.dmg</a><span class="muted">368,7 MB</span></li><li class="asset-item"><a href="https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-darwin-arm64-global.dmg" download rel="noopener">⬇ cindy-0.1.206-darwin-arm64-global.dmg</a><span class="muted">368,7 MB</span></li><li class="asset-item"><a href="https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-darwin-x64-cn.dmg" download rel="noopener">⬇ cindy-0.1.206-darwin-x64-cn.dmg</a><span class="muted">387,1 MB</span></li><li class="asset-item"><a href="https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-darwin-x64-global.dmg" download rel="noopener">⬇ cindy-0.1.206-darwin-x64-global.dmg</a><span class="muted">387,2 MB</span></li><li class="asset-item"><a href="https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-linux-arm64-cn.deb" download rel="noopener">⬇ cindy-0.1.206-linux-arm64-cn.deb</a><span class="muted">273,2 MB</span></li><li class="asset-item"><a href="https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-linux-arm64-global.deb" download rel="noopener">⬇ cindy-0.1.206-linux-arm64-global.deb</a><span class="muted">273,2 MB</span></li><li class="asset-item"><a href="https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-linux-x64-cn.deb" download rel="noopener">⬇ cindy-0.1.206-linux-x64-cn.deb</a><span class="muted">269,8 MB</span></li><li class="asset-item"><a href="https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-linux-x64-global.deb" download rel="noopener">⬇ cindy-0.1.206-linux-x64-global.deb</a><span class="muted">269,8 MB</span></li><li class="asset-item"><a href="https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-win32-x64-cn.exe" download rel="noopener">⬇ cindy-0.1.206-win32-x64-cn.exe</a><span class="muted">245,3 MB</span></li><li class="asset-item"><a href="https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-win32-x64-global.exe" download rel="noopener">⬇ cindy-0.1.206-win32-x64-global.exe</a><span class="muted">245,4 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Consider it done. The open-source AI agent that works out of the box · 想到，就能做到。开源、开箱即用的 AI Agent。</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent">#agent</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=electron">#electron</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=react-native">#react-native</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">60 leituras · 11.698 agora</span></div>
@@ -120,13 +128,22 @@ IM 换模型时已有任务一起换，群聊与话题 @ 推荐优先当前话�
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="makecindy/cindy" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://cindy.app" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "makecindy/cindy", "name": "cindy", "owner": "makecindy", "description": "Consider it done. The open-source AI agent that works out of the box · 想到，就能做到。开源、开箱即用的 AI Agent。", "html_url": "https://github.com/makecindy/cindy", "homepage": "https://cindy.app", "stars": 11698, "forks": 1655, "language": "TypeScript", "topics": ["agent", "ai-agent", "ai-assistant", "android", "claude-code", "codex", "electron", "ios", "llm", "macos", "react-native", "typescript", "windows"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/306974279?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:44Z", "last_synced": "2026-12-28T07:55:05Z", "last_pushed": "2026-12-28T07:52:17Z", "created_at": "2026-07-22T17:49:34Z", "updated_at": "2026-12-28T07:54:11Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:51:10Z", "release_tag": "v0.1.206", "release_name": "v0.1.206", "release_body": "Desktop release 0.1.206\n\n## 更新说明\n### 🎙️ 语音输入更连贯\n语音输入取消录音时长上限，手机端可预览全文、发送后直接显示气泡并点按或滑动收起；识别中断会保留已识别文字，桌面通话条显示实时模型，长静音会提示检查麦克风，也支持独立配置自定义转写密钥。 @dashhuang @kafeifei\n\n### 📱 灵动岛与 CarPlay 更好用\n灵动岛展示待查看与执行中两个数字，待确认时亮起小蓝点，窄屏两位数不再被裁，实时活动结束后可重新开启；CarPlay 可语音对话并收听任务结论，重启后未接上的任务合并发一条手机通知，未读任务不再漏算。 @FicoHub @fmfsaisai\n\n### 📲 手机端聊天与文件预览更顺手\n手机取消预览大小限制，大文件分段读取，分页文本显示真实行号、可跨页查找、仅复制当前页；群聊进群停在首条未读、话题返回回原位，工作卡片展开后跟随新消息，切回收件箱不丢任务，设备与项目列表可加载更早任务。 @Yuanxia-Qiuyiming @arbalest876 @dashhuang @kafeifei\n\n### 📱 手机端系统入口与稳定性修复\n修复 iPhone 从邮件或隔空投送打开无反应、返回跳回首页，Android 冷启动无法登录，以及大屏侧栏停顿跳动、新建任务页崩溃、选模型读取失败、已发送图片被误删、年度回顾导出失败和误弹群邀请。 @amanayayatu-tech @arbalest876 @armyja @dashhuang @kafeifei @qsoyq @xuzini-xzn\n\n### 🪟 桌面端侧栏、输入与任务更顺手\n侧栏可按工作树分组任务，切任务保留插件页位置；输入法组字回车不提交，可自定义快捷键显示主窗口。修复 Windows 只读文件删不掉、终端崩溃、失焦丢未读，设备与 MCP 读取失败可重试。 @A1aZ @Andrewyuan34 @amanayayatu-tech @dashhuang @kafeifei @qsoyq @xuzini-xzn\n\n### 🧩 插件、MCP 与工作树更可靠\n自定义 MCP 服务支持 OAuth 登录并提示初始化失败原因；远端插件引擎支持原生压缩，消息被拒给出原因。工作树检出前可查提交历史和分支，重复工具调用各保留结果，提交推送不再因钩子等到超时。 @Jchen-oss @Yunkou @amanayayatu-tech @dashhuang @kafeifei @qsoyq\n\n### 🤖 模型选择、额度与用量更准确\n切换模型前重查远程来源、标明额度用完账号；手动添加模型提示窗口未核实并可填上限。iOS 小组件与用量页分窗显示 Claude 余量，手机分电脑和币种显示 DeepSeek 余额。 @Yunkou @amanayayatu-tech @dashhuang @jk625x @kafeifei @zqchris\n\n### 👥 群聊、伙伴与 IM 渠道更好用\nIM 换模型时已有任务一起换，群聊与话题 @ 推荐优先当前话题与我的伙伴；群设置展示伙伴权限，同名任务按群区分。修复合并群回复预览丢失、飞书上下文串扰、BlueBubbles 格式和富回复表格列消失。 @Andrewyuan34 @arbalest876 @dashhuang @fmfsaisai @kafeifei @qsoyq @zqchris\n\n### 🔒 连接、共享与设备更稳定\n修复撤权后重复订阅、会话替换后推送丢失和共享不可用断连，重新授权恢复远程项目与文件监听；远程发送超大图片被拒时保留原因。迁移时按技能来源生成预览，旧 Host 回退正常安装技能，终端可用验证码登录。 @amanayayatu-tech @dashhuang @junjamrk @kafeifei\n\n\n## PRs\n[#12471](https://github.com/makecindy/cindy/pull/12471) [#12494](https://github.com/makecindy/cindy/pull/12494) [#12665](https://github.com/makecindy/cindy/pull/12665) [#12790](https://github.com/makecindy/cindy/pull/12790) [#12840](https://github.com/makecindy/cindy/pull/12840) [#13376](https://github.com/makecindy/cindy/pull/13376) [#13481](https://github.com/makecindy/cindy/pull/13481) [#16483](https://github.com/makecindy/cindy/pull/16483) [#18801](https://github.com/makecindy/cindy/pull/18801) [#19006](https://github.com/makecindy/cindy/pull/19006) [#19215](https://github.com/makecindy/cindy/pull/19215) [#19409](https://github.com/makecindy/cindy/pull/19409) [#19577](https://github.com/makecindy/cindy/pull/19577) [#19594](https://github.com/makecindy/cindy/pull/19594) [#19632](https://github.com/makecindy/cindy/pull/19632) [#19649](https://github.com/makecindy/cindy/pull/19649) [#19731](https://github.com/makecindy/cindy/pull/19731) [#19777](https://github.com/makecindy/cindy/pull/19777) [#19860](https://github.com/makecindy/cindy/pull/19860) [#20158](https://github.com/makecindy/cindy/pull/20158) [#20792](https://github.com/makecindy/cindy/pull/20792) [#21390](https://github.com/makecindy/cindy/pull/21390) [#22672](https://github.com/makecindy/cindy/pull/22672) [#22809](https://github.com/makecindy/cindy/pull/22809) [#22965](https://github.com/makecindy/cindy/pull/22965) [#23203](https://github.com/makecindy/cindy/pull/23203) [#23652](https://github.com/makecindy/cindy/pull/23652) [#23806](https://github.com/makecindy/cindy/pull/23806) [#23949](https://github.com/makecindy/cindy/pull/23949) [#23978](https://github.com/makecindy/cindy/pull/23978) [#24057](https://github.com/makecindy/cindy/pull/24057) [#24063](https://github.com/makecindy/cindy/pull/24063) [#24082](https://github.com/makecindy/cindy/pull/24082) [#24093](https://github.com/makecindy/cindy/pull/24093) [#24126](https://github.com/makecindy/cindy/pull/24126) [#24134](https://github.com/makecindy/cindy/pull/24134) [#24139](https://github.com/makecindy/cindy/pull/24139) [#24141](https://github.com/makecindy/cindy/pull/24141) [#24265](https://github.com/makecindy/cindy/pull/24265) [#24278](https://github.com/makecindy/cindy/pull/24278) [#24298](https://github.com/makecindy/cindy/pull/24298) [#24305](https://github.com/makecindy/cindy/pull/24305) [#24318](https://github.com/makecindy/c", "release_date": "2026-12-25T00:48:37Z", "release_url": "https://github.com/makecindy/cindy/releases/tag/v0.1.206", "release_prerelease": 0, "release_assets": [{"name": "cindy-0.1.206-darwin-arm64-cn.dmg", "size": 386608944, "url": "https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-darwin-arm64-cn.dmg"}, {"name": "cindy-0.1.206-darwin-arm64-global.dmg", "size": 386605870, "url": "https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-darwin-arm64-global.dmg"}, {"name": "cindy-0.1.206-darwin-x64-cn.dmg", "size": 405919094, "url": "https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-darwin-x64-cn.dmg"}, {"name": "cindy-0.1.206-darwin-x64-global.dmg", "size": 405965275, "url": "https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-darwin-x64-global.dmg"}, {"name": "cindy-0.1.206-linux-arm64-cn.deb", "size": 286497492, "url": "https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-linux-arm64-cn.deb"}, {"name": "cindy-0.1.206-linux-arm64-global.deb", "size": 286500028, "url": "https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-linux-arm64-global.deb"}, {"name": "cindy-0.1.206-linux-x64-cn.deb", "size": 282911456, "url": "https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-linux-x64-cn.deb"}, {"name": "cindy-0.1.206-linux-x64-global.deb", "size": 282909334, "url": "https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-linux-x64-global.deb"}, {"name": "cindy-0.1.206-win32-x64-cn.exe", "size": 257261104, "url": "https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-win32-x64-cn.exe"}, {"name": "cindy-0.1.206-win32-x64-global.exe", "size": 257290688, "url": "https://github.com/makecindy/cindy/releases/download/v0.1.206/cindy-0.1.206-win32-x64-global.exe"}], "android_stores": [], "snapshots": [{"stars": 11515, "forks": 1612, "issues": 3268, "at": "2026-12-24T19:46:37Z"}, {"stars": 11515, "forks": 1612, "issues": 3268, "at": "2026-12-24T19:47:03Z"}, {"stars": 11515, "forks": 1612, "issues": 3268, "at": "2026-12-24T19:47:28Z"}, {"stars": 11519, "forks": 1614, "issues": 3217, "at": "2026-12-25T00:05:29Z"}, {"stars": 11519, "forks": 1614, "issues": 3217, "at": "2026-12-25T00:05:53Z"}, {"stars": 11519, "forks": 1614, "issues": 3217, "at": "2026-12-25T00:06:18Z"}, {"stars": 11532, "forks": 1616, "issues": 3156, "at": "2026-12-25T05:50:47Z"}, {"stars": 11532, "forks": 1616, "issues": 3156, "at": "2026-12-25T05:51:11Z"}, {"stars": 11532, "forks": 1616, "issues": 3157, "at": "2026-12-25T05:51:35Z"}, {"stars": 11561, "forks": 1622, "issues": 3267, "at": "2026-12-25T13:33:23Z"}, {"stars": 11561, "forks": 1622, "issues": 3268, "at": "2026-12-25T13:33:48Z"}, {"stars": 11561, "forks": 1622, "issues": 3268, "at": "2026-12-25T13:34:13Z"}, {"stars": 11571, "forks": 1622, "issues": 3337, "at": "2026-12-25T19:26:51Z"}, {"stars": 11571, "forks": 1622, "issues": 3337, "at": "2026-12-25T19:27:15Z"}, {"stars": 11571, "forks": 1622, "issues": 3338, "at": "2026-12-25T19:27:38Z"}, {"stars": 11571, "forks": 1622, "issues": 3340, "at": "2026-12-25T19:36:22Z"}, {"stars": 11571, "forks": 1622, "issues": 3340, "at": "2026-12-25T19:36:49Z"}, {"stars": 11571, "forks": 1622, "issues": 3340, "at": "2026-12-25T19:37:15Z"}, {"stars": 11572, "forks": 1622, "issues": 3310, "at": "2026-12-25T23:32:59Z"}, {"stars": 11572, "forks": 1622, "issues": 3310, "at": "2026-12-25T23:33:25Z"}, {"stars": 11572, "forks": 1622, "issues": 3309, "at": "2026-12-25T23:33:50Z"}, {"stars": 11581, "forks": 1624, "issues": 3093, "at": "2026-12-26T03:20:08Z"}, {"stars": 11581, "forks": 1624, "issues": 3095, "at": "2026-12-26T03:20:34Z"}, {"stars": 11581, "forks": 1624, "issues": 3096, "at": "2026-12-26T03:20:59Z"}, {"stars": 11591, "forks": 1628, "issues": 3212, "at": "2026-12-26T10:33:50Z"}, {"stars": 11591, "forks": 1628, "issues": 3212, "at": "2026-12-26T10:34:18Z"}, {"stars": 11591, "forks": 1628, "issues": 3214, "at": "2026-12-26T10:34:45Z"}, {"stars": 11616, "forks": 1630, "issues": 3317, "at": "2026-12-26T16:38:02Z"}, {"stars": 11616, "forks": 1630, "issues": 3317, "at": "2026-12-26T16:38:29Z"}, {"stars": 11616, "forks": 1630, "issues": 3317, "at": "2026-12-26T16:38:56Z"}, {"stars": 11622, "forks": 1632, "issues": 3460, "at": "2026-12-26T20:47:17Z"}, {"stars": 11622, "forks": 1632, "issues": 3460, "at": "2026-12-26T20:47:45Z"}, {"stars": 11622, "forks": 1632, "issues": 3460, "at": "2026-12-26T20:48:10Z"}, {"stars": 11624, "forks": 1634, "issues": 3407, "at": "2026-12-27T00:36:18Z"}, {"stars": 11624, "forks": 1634, "issues": 3407, "at": "2026-12-27T00:36:46Z"}, {"stars": 11624, "forks": 1634, "issues": 3406, "at": "2026-12-27T00:37:12Z"}, {"stars": 11632, "forks": 1641, "issues": 3244, "at": "2026-12-27T06:32:33Z"}, {"stars": 11632, "forks": 1641, "issues": 3244, "at": "2026-12-27T06:32:59Z"}, {"stars": 11632, "forks": 1641, "issues": 3244, "at": "2026-12-27T06:33:26Z"}, {"stars": 11643, "forks": 1644, "issues": 3274, "at": "2026-12-27T13:22:27Z"}, {"stars": 11643, "forks": 1644, "issues": 3273, "at": "2026-12-27T13:22:54Z"}, {"stars": 11643, "forks": 1644, "issues": 3273, "at": "2026-12-27T13:23:20Z"}, {"stars": 11647, "forks": 1645, "issues": 3264, "at": "2026-12-27T13:55:05Z"}, {"stars": 11647, "forks": 1645, "issues": 3264, "at": "2026-12-27T13:55:31Z"}, {"stars": 11647, "forks": 1645, "issues": 3264, "at": "2026-12-27T13:55:57Z"}, {"stars": 11658, "forks": 1647, "issues": 3277, "at": "2026-12-27T18:49:56Z"}, {"stars": 11658, "forks": 1647, "issues": 3277, "at": "2026-12-27T18:50:22Z"}, {"stars": 11658, "forks": 1647, "issues": 3277, "at": "2026-12-27T18:50:50Z"}, {"stars": 11658, "forks": 1647, "issues": 3268, "at": "2026-12-27T19:52:50Z"}, {"stars": 11658, "forks": 1647, "issues": 3269, "at": "2026-12-27T19:53:58Z"}, {"stars": 11658, "forks": 1647, "issues": 3269, "at": "2026-12-27T19:54:56Z"}, {"stars": 11658, "forks": 1647, "issues": 3265, "at": "2026-12-27T21:49:23Z"}, {"stars": 11658, "forks": 1647, "issues": 3265, "at": "2026-12-27T21:50:16Z"}, {"stars": 11658, "forks": 1647, "issues": 3265, "at": "2026-12-27T21:51:07Z"}, {"stars": 11658, "forks": 1647, "issues": 3272, "at": "2026-12-27T22:07:40Z"}, {"stars": 11658, "forks": 1647, "issues": 3272, "at": "2026-12-27T22:08:30Z"}, {"stars": 11658, "forks": 1647, "issues": 3272, "at": "2026-12-27T22:09:17Z"}, {"stars": 11659, "forks": 1647, "issues": 3285, "at": "2026-12-27T22:50:41Z"}, {"stars": 11678, "forks": 1650, "issues": 3294, "at": "2026-12-28T02:46:53Z"}, {"stars": 11698, "forks": 1655, "issues": 3337, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

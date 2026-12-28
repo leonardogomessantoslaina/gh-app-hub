@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>mpv-android · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/18583292?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>mpv-android</h1>
-        <div class="muted">mpv-android · mpv-android/mpv-android</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/18583292?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>mpv-android</h1>
+          <div class="muted">mpv-android · mpv-android/mpv-android</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (2026-09-17 · 129,6 MB)">⬇ APK</span><span class="release-tag">2026-09-17</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-allstorage-universal-release.apk" download rel="noopener" title="Baixar o APK de mpv-android (2026-09-17 · 129,6 MB)">⬇ Baixar APK (2026-09-17 · 129,6 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="mpv-android/mpv-android" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/mpv-android/mpv-android" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-allstorage-universal-release.apk" download rel="noopener" title="Baixar o APK de mpv-android (2026-09-17 · 129,6 MB)">⬇ Baixar APK (2026-09-17 · 129,6 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="mpv-android/mpv-android" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn" id="detail-gh-btn" href="https://github.com/mpv-android/mpv-android" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Video player for Android based on libmpv ↦ #mpv-android @ irc.libera.chat</p>
     <div class="metrics">
       <div class="metric"><b>★ 3.811</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 604</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=audio">#audio</a><a class="tag" href="../../../index.html?q=mpv">#mpv</a><a class="tag" href="../../../index.html?q=multimedia">#multimedia</a><a class="tag" href="../../../index.html?q=video">#video</a><a class="tag" href="../../../index.html?q=video-player">#video-player</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -117,6 +111,20 @@ If you are unsure then the `universal` APK will work everywhere.
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-allstorage-universal-release.apk" download rel="noopener">⬇ app-allstorage-universal-release.apk</a><span class="muted">129,6 MB</span></li><li class="asset-item"><a href="https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-universal-release.apk" download rel="noopener">⬇ app-default-universal-release.apk</a><span class="muted">129,1 MB</span></li><li class="asset-item"><a href="https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-arm64-v8a-release.apk" download rel="noopener">⬇ app-default-arm64-v8a-release.apk</a><span class="muted">32,7 MB</span></li><li class="asset-item"><a href="https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-armeabi-v7a-release.apk" download rel="noopener">⬇ app-default-armeabi-v7a-release.apk</a><span class="muted">29,5 MB</span></li><li class="asset-item"><a href="https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-x86_64-release.apk" download rel="noopener">⬇ app-default-x86_64-release.apk</a><span class="muted">38,5 MB</span></li><li class="asset-item"><a href="https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-x86-release.apk" download rel="noopener">⬇ app-default-x86-release.apk</a><span class="muted">35,0 MB</span></li><li class="asset-item"><a href="https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-allstorage-universal-debug.apk" download rel="noopener">⬇ app-allstorage-universal-debug.apk</a><span class="muted">142,1 MB</span></li><li class="asset-item"><a href="https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-universal-debug.apk" download rel="noopener">⬇ app-default-universal-debug.apk</a><span class="muted">135,7 MB</span></li><li class="asset-item"><a href="https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/debug-objs.zip" download rel="noopener">⬇ debug-objs.zip</a><span class="muted">141,1 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Video player for Android based on libmpv ↦ #mpv-android @ irc.libera.chat</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=audio">#audio</a><a class="tag" href="../../../index.html?q=mpv">#mpv</a><a class="tag" href="../../../index.html?q=multimedia">#multimedia</a><a class="tag" href="../../../index.html?q=video">#video</a><a class="tag" href="../../../index.html?q=video-player">#video-player</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">15 leituras · 3.811 agora</span></div>
@@ -124,13 +132,22 @@ If you are unsure then the `universal` APK will work everywhere.
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="mpv-android/mpv-android" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-allstorage-universal-release.apk" download rel="noopener" title="Baixar o APK de mpv-android (2026-09-17 · 129,6 MB)">⬇ Baixar APK (2026-09-17 · 129,6 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "mpv-android/mpv-android", "name": "mpv-android", "owner": "mpv-android", "description": "Video player for Android based on libmpv ↦ #mpv-android @ irc.libera.chat", "html_url": "https://github.com/mpv-android/mpv-android", "homepage": "", "stars": 3811, "forks": 604, "language": "Kotlin", "topics": ["android-app", "audio", "mpv", "multimedia", "video", "video-player"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/18583292?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:17Z", "last_synced": "2026-12-28T07:56:00Z", "last_pushed": "2026-12-27T17:59:27Z", "created_at": "2016-04-20T21:29:44Z", "updated_at": "2026-12-27T20:14:10Z", "apk_url": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-allstorage-universal-release.apk", "apk_name": "app-allstorage-universal-release.apk", "apk_size": 135938493, "apk_version": "2026-09-17", "apk_checked_at": "2026-12-27T21:49:58Z", "release_tag": "2026-09-17", "release_name": "2026-09-17 Build", "release_body": "#### :information_source: New `allstorage` APK\r\n \r\nThe `api29` APK has been removed and replaced with `allstorage`, which uses the \"manage external storage\" permission to allow unrestricted file access without having to downgrade the API level.\r\nIt will stay separate and not be shipped to Google Play.\r\n\r\n## Change log\r\n\r\n- Fixes:\r\n  - Fixed freeze/long delay before first TLS connection (@obscenelyvague)\r\n  - hwdec-related bug fixes\r\n\r\n## Full set of build dependencies\r\n\r\n* Android NDK r30\r\n* mbedtls 3.6.7\r\n* dav1d videolan/dav1d@362bc1138228390a0a521ecf3af18b23c6afeb9e\r\n* ffmpeg ffmpeg/ffmpeg@094a2f8a2a5e7fa64736e067de224ce28fdf5979\r\n* libxml2 2.15.4\r\n* fontconfig 2.18.3\r\n* freetype 2.14.3\r\n* fribidi 1.0.16\r\n* harfbuzz 14.4.0\r\n* libunibreak 8.0\r\n* libass libass/libass@b2fe9d8770678a7b5271387d38c20657ebf3429a\r\n* lua 5.2.4\r\n* libplacebo haasn/libplacebo@3330a515d62139259c26239014f286e233bd3a5c\r\n* curl 8.21.0\r\n* libmpv mpv-player/mpv@0b7ed670f7c353dd3dd4f8ae0fc788a181a15aa6\r\n* mpv-android fdf74f6830c47dbaa8a22ac79726e8303f1db5af\r\n\r\n\r\n### :arrow_down_small: Which APK do I download? :arrow_down_small: \r\n\r\nYou generally want to get **`arm64-v8a`**. Try `armeabi-v7a` for old devices. Or `x86` otherwise.\r\nIf you are unsure then the `universal` APK will work everywhere.\r\n\r\n**Note**: Android TV is supported, but only available on F-Droid or by installing the APK manually using e.g. [Downloader](https://play.google.com/store/apps/details?id=com.esaba.downloader).", "release_date": "2026-09-17T15:33:45Z", "release_url": "https://github.com/mpv-android/mpv-android/releases/tag/2026-09-17", "release_prerelease": 0, "release_assets": [{"name": "app-allstorage-universal-release.apk", "size": 135938493, "url": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-allstorage-universal-release.apk"}, {"name": "app-default-universal-release.apk", "size": 135357179, "url": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-universal-release.apk"}, {"name": "app-default-arm64-v8a-release.apk", "size": 34290346, "url": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-arm64-v8a-release.apk"}, {"name": "app-default-armeabi-v7a-release.apk", "size": 30935742, "url": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-armeabi-v7a-release.apk"}, {"name": "app-default-x86_64-release.apk", "size": 40376972, "url": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-x86_64-release.apk"}, {"name": "app-default-x86-release.apk", "size": 36735598, "url": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-x86-release.apk"}, {"name": "app-allstorage-universal-debug.apk", "size": 149051649, "url": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-allstorage-universal-debug.apk"}, {"name": "app-default-universal-debug.apk", "size": 142298670, "url": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-universal-debug.apk"}, {"name": "debug-objs.zip", "size": 147957981, "url": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/debug-objs.zip"}], "android_stores": [{"key": "play", "label": "Google Play", "url": "https://play.google.com/store/apps/details?id=com.esaba.downloader"}], "snapshots": [{"stars": 3812, "forks": 603, "issues": 178, "at": "2026-12-27T19:52:50Z"}, {"stars": 3812, "forks": 603, "issues": 178, "at": "2026-12-27T19:53:58Z"}, {"stars": 3812, "forks": 603, "issues": 178, "at": "2026-12-27T19:54:56Z"}, {"stars": 3811, "forks": 604, "issues": 179, "at": "2026-12-27T21:49:23Z"}, {"stars": 3811, "forks": 604, "issues": 179, "at": "2026-12-27T21:50:16Z"}, {"stars": 3811, "forks": 604, "issues": 179, "at": "2026-12-27T21:51:07Z"}, {"stars": 3811, "forks": 604, "issues": 179, "at": "2026-12-27T22:07:40Z"}, {"stars": 3811, "forks": 604, "issues": 179, "at": "2026-12-27T22:08:30Z"}, {"stars": 3811, "forks": 604, "issues": 179, "at": "2026-12-27T22:09:17Z"}, {"stars": 3811, "forks": 604, "issues": 179, "at": "2026-12-27T22:51:33Z"}, {"stars": 3811, "forks": 604, "issues": 179, "at": "2026-12-28T02:46:53Z"}, {"stars": 3811, "forks": 604, "issues": 179, "at": "2026-12-28T02:47:59Z"}, {"stars": 3811, "forks": 604, "issues": 179, "at": "2026-12-28T02:48:50Z"}, {"stars": 3811, "forks": 604, "issues": 179, "at": "2026-12-28T07:54:03Z"}, {"stars": 3811, "forks": 604, "issues": 179, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

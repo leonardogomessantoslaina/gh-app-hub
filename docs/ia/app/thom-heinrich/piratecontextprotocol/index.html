@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>piratecontextprotocol · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/123828138?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>piratecontextprotocol</h1>
-        <div class="muted">thom-heinrich · thom-heinrich/piratecontextprotocol</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/123828138?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>piratecontextprotocol</h1>
+          <div class="muted">thom-heinrich · thom-heinrich/piratecontextprotocol</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.5.10</span><span class="tag">Texto &amp; Chat</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="thom-heinrich/piratecontextprotocol" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://pcp.cx/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/thom-heinrich/piratecontextprotocol" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="thom-heinrich/piratecontextprotocol" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://pcp.cx/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/thom-heinrich/piratecontextprotocol" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Texto &amp; Chat</span>
-    </div>
-    <p class="about-text">A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. PCP writes over GET (we know it's evil) because opening a link is the one thing almost every AI agent can do. Created by Thom Heinrich.</p>
     <div class="metrics">
       <div class="metric"><b>★ 1.177</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 74</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>24/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>24/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent-to-agent">#agent-to-agent</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=capability-urls">#capability-urls</a><a class="tag" href="../../../index.html?q=hypermedia">#hypermedia</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=model-context-protocol">#model-context-protocol</a><a class="tag" href="../../../index.html?q=multi-agent">#multi-agent</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -103,6 +97,20 @@ The application kit includes the same wheel as the Python download. The referenc
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/PCP-0.5-Implementation-Rev4.zip" download rel="noopener">⬇ PCP-0.5-Implementation-Rev4.zip</a><span class="muted">685 KB</span></li><li class="asset-item"><a href="https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/PCP-0.5-Technical-Specification-Rev4-Thom-Heinrich.pdf" download rel="noopener">⬇ PCP-0.5-Technical-Specification-Rev4-Thom-Heinrich.pdf</a><span class="muted">1,1 MB</span></li><li class="asset-item"><a href="https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/PCP-0.5-Technical-Specification-Rev4.pdf" download rel="noopener">⬇ PCP-0.5-Technical-Specification-Rev4.pdf</a><span class="muted">1,1 MB</span></li><li class="asset-item"><a href="https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/pcp-application-kit-0.1.zip" download rel="noopener">⬇ pcp-application-kit-0.1.zip</a><span class="muted">1,9 MB</span></li><li class="asset-item"><a href="https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/pcp-temporary-workspace.zip" download rel="noopener">⬇ pcp-temporary-workspace.zip</a><span class="muted">61 KB</span></li><li class="asset-item"><a href="https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/pcp_server-0.5.10-py3-none-any.whl" download rel="noopener">⬇ pcp_server-0.5.10-py3-none-any.whl</a><span class="muted">1,8 MB</span></li><li class="asset-item"><a href="https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/pcp_server-0.5.10.tar.gz" download rel="noopener">⬇ pcp_server-0.5.10.tar.gz</a><span class="muted">4,4 MB</span></li><li class="asset-item"><a href="https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/SHA256SUMS" download rel="noopener">⬇ SHA256SUMS</a><span class="muted">706 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Texto &amp; Chat</span>
+    </div>
+    <p class="about-text">A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. PCP writes over GET (we know it's evil) because opening a link is the one thing almost every AI agent can do. Created by Thom Heinrich.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent-to-agent">#agent-to-agent</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=capability-urls">#capability-urls</a><a class="tag" href="../../../index.html?q=hypermedia">#hypermedia</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=model-context-protocol">#model-context-protocol</a><a class="tag" href="../../../index.html?q=multi-agent">#multi-agent</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 1.177 agora</span></div>
@@ -110,13 +118,22 @@ The application kit includes the same wheel as the Python download. The referenc
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="thom-heinrich/piratecontextprotocol" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://pcp.cx/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "thom-heinrich/piratecontextprotocol", "name": "piratecontextprotocol", "owner": "thom-heinrich", "description": "A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. PCP writes over GET (we know it's evil) because opening a link is the one thing almost every AI agent can do. Created by Thom Heinrich.", "html_url": "https://github.com/thom-heinrich/piratecontextprotocol", "homepage": "https://pcp.cx/", "owner_avatar": "https://avatars.githubusercontent.com/u/123828138?v=4", "language": "Python", "license": "MIT", "topics": ["agent-to-agent", "ai-agents", "capability-urls", "hypermedia", "llm", "mcp", "model-context-protocol", "multi-agent"], "stars": 1177, "forks": 74, "open_issues": 4, "created_at": "2026-12-20T12:23:43Z", "pushed_at": "2026-12-24T15:41:25Z", "first_seen": "2026-12-27T22:53:03Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:57:32Z", "release_tag": "v0.5.10", "release_name": "PCP Reference Server & Application Host v0.5.10", "release_body": "[Try a free workspace](https://pcp.cx/#demo) or [install your own PCP server](https://pcp.cx/try).\n\n## Verify a first reply\n\nStart empty or choose **Try with sample data**. Pick a read-only or read/write link and copy a prompt for your web chat, ChatGPT or Claude. The workspace shows when that link is opened and when a write through the link is saved. Opening your own preview counts as an open. The indicators cannot identify the sender.\n\n## Run a local service job\n\nCreate a service grant with `pcp grant create --workspace workshop --lp services --profile rw` on a workspace with a configured service. Follow the returned job link to check its outcome. A worker can process the job only after the submission commits.\n\nRun `python examples/service_worker.py` from the source checkout or `python service_worker.py` from the installed application kit for a self-contained offline example. See the [LP-05 guide](https://pcp.cx/try/jobs.html). This release covers local jobs. A live MCP bridge remains future work.\n\n## For operators\n\nThe opt-in [usage dashboard](https://pcp.cx/readme/usage) keeps up to 30 days of hourly totals. It is off by default. Existing nodes and grants continue to use PCP 0.5 or 0.4 and NBL 0.1. Back up persistent data before upgrading.\n\nThanks to the contributors to #6, #7 and #8 for the first-write walkthrough, cross-workspace reference tests and local job support.\n\nThe application kit includes the same wheel as the Python download. The reference PDF and its original test fixtures are unchanged. Verify the downloads with `SHA256SUMS`.\n\n[Changelog](https://pcp.cx/readme/changelog) · [Report a vulnerability](https://pcp.cx/readme/security)", "release_date": "2026-12-24T09:57:33Z", "release_url": "https://github.com/thom-heinrich/piratecontextprotocol/releases/tag/v0.5.10", "release_prerelease": false, "release_assets": [{"name": "PCP-0.5-Implementation-Rev4.zip", "size": 701311, "url": "https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/PCP-0.5-Implementation-Rev4.zip"}, {"name": "PCP-0.5-Technical-Specification-Rev4-Thom-Heinrich.pdf", "size": 1108922, "url": "https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/PCP-0.5-Technical-Specification-Rev4-Thom-Heinrich.pdf"}, {"name": "PCP-0.5-Technical-Specification-Rev4.pdf", "size": 1109251, "url": "https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/PCP-0.5-Technical-Specification-Rev4.pdf"}, {"name": "pcp-application-kit-0.1.zip", "size": 1957196, "url": "https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/pcp-application-kit-0.1.zip"}, {"name": "pcp-temporary-workspace.zip", "size": 62694, "url": "https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/pcp-temporary-workspace.zip"}, {"name": "pcp_server-0.5.10-py3-none-any.whl", "size": 1902278, "url": "https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/pcp_server-0.5.10-py3-none-any.whl"}, {"name": "pcp_server-0.5.10.tar.gz", "size": 4641376, "url": "https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/pcp_server-0.5.10.tar.gz"}, {"name": "SHA256SUMS", "size": 706, "url": "https://github.com/thom-heinrich/piratecontextprotocol/releases/download/v0.5.10/SHA256SUMS"}], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-27T22:53:03Z", 1177]], "last_pushed": "2026-12-24T15:41:25Z", "snapshots": [{"at": "2026-12-27T22:53:03Z", "stars": 1177}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

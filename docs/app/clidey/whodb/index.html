@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>whodb · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/67058536?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>whodb</h1>
-        <div class="muted">clidey · clidey/whodb</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/67058536?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>whodb</h1>
+          <div class="muted">clidey · clidey/whodb</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">0.145.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="clidey/whodb" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://whodb.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/clidey/whodb" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="clidey/whodb" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://whodb.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/clidey/whodb" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Where data access meets operational intelligence</p>
     <div class="metrics">
       <div class="metric"><b>★ 5.088</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 249</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=data-catalog">#data-catalog</a><a class="tag" href="../../../index.html?q=data-governance">#data-governance</a><a class="tag" href="../../../index.html?q=data-integration">#data-integration</a><a class="tag" href="../../../index.html?q=data-lineage">#data-lineage</a><a class="tag" href="../../../index.html?q=data-pipeline">#data-pipeline</a><a class="tag" href="../../../index.html?q=data-platform">#data-platform</a><a class="tag" href="../../../index.html?q=database-management">#database-management</a><a class="tag" href="../../../index.html?q=er-diagram">#er-diagram</a><a class="tag" href="../../../index.html?q=internal-tools">#internal-tools</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=model-context-protocol">#model-context-protocol</a><a class="tag" href="../../../index.html?q=mysql">#mysql</a><a class="tag" href="../../../index.html?q=oracle">#oracle</a><a class="tag" href="../../../index.html?q=postgresql">#postgresql</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=sql-editor">#sql-editor</a><a class="tag" href="../../../index.html?q=sqlserver">#sqlserver</a><a class="tag" href="../../../index.html?q=text-to-sql">#text-to-sql</a><a class="tag" href="../../../index.html?q=visual-query-builder">#visual-query-builder</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -160,6 +154,20 @@ To upgrade from a previous version:
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/clidey/whodb/releases/download/0.145.0/whodb-cli-windows-amd64.exe" download rel="noopener">⬇ whodb-cli-windows-amd64.exe</a><span class="muted">157,7 MB</span></li><li class="asset-item"><a href="https://github.com/clidey/whodb/releases/download/0.145.0/whodb.dmg" download rel="noopener">⬇ whodb.dmg</a><span class="muted">142,4 MB</span></li><li class="asset-item"><a href="https://github.com/clidey/whodb/releases/download/0.145.0/whodb.exe" download rel="noopener">⬇ whodb.exe</a><span class="muted">142,5 MB</span></li><li class="asset-item"><a href="https://github.com/clidey/whodb/releases/download/0.145.0/whodb-0.145.0-linux-amd64" download rel="noopener">⬇ whodb-0.145.0-linux-amd64</a><span class="muted">155,5 MB</span></li><li class="asset-item"><a href="https://github.com/clidey/whodb/releases/download/0.145.0/whodb-0.145.0-linux-amd64.bundle" download rel="noopener">⬇ whodb-0.145.0-linux-amd64.bundle</a><span class="muted">10 KB</span></li><li class="asset-item"><a href="https://github.com/clidey/whodb/releases/download/0.145.0/whodb-0.145.0-linux-arm64" download rel="noopener">⬇ whodb-0.145.0-linux-arm64</a><span class="muted">145,6 MB</span></li><li class="asset-item"><a href="https://github.com/clidey/whodb/releases/download/0.145.0/whodb-0.145.0-linux-arm64.bundle" download rel="noopener">⬇ whodb-0.145.0-linux-arm64.bundle</a><span class="muted">10 KB</span></li><li class="asset-item"><a href="https://github.com/clidey/whodb/releases/download/0.145.0/whodb-0.145.0-linux-armv6" download rel="noopener">⬇ whodb-0.145.0-linux-armv6</a><span class="muted">76,3 MB</span></li><li class="asset-item"><a href="https://github.com/clidey/whodb/releases/download/0.145.0/whodb-0.145.0-linux-armv6.bundle" download rel="noopener">⬇ whodb-0.145.0-linux-armv6.bundle</a><span class="muted">10 KB</span></li><li class="asset-item"><a href="https://github.com/clidey/whodb/releases/download/0.145.0/whodb-0.145.0-linux-armv7" download rel="noopener">⬇ whodb-0.145.0-linux-armv7</a><span class="muted">76,2 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Where data access meets operational intelligence</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=data-catalog">#data-catalog</a><a class="tag" href="../../../index.html?q=data-governance">#data-governance</a><a class="tag" href="../../../index.html?q=data-integration">#data-integration</a><a class="tag" href="../../../index.html?q=data-lineage">#data-lineage</a><a class="tag" href="../../../index.html?q=data-pipeline">#data-pipeline</a><a class="tag" href="../../../index.html?q=data-platform">#data-platform</a><a class="tag" href="../../../index.html?q=database-management">#database-management</a><a class="tag" href="../../../index.html?q=er-diagram">#er-diagram</a><a class="tag" href="../../../index.html?q=internal-tools">#internal-tools</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=model-context-protocol">#model-context-protocol</a><a class="tag" href="../../../index.html?q=mysql">#mysql</a><a class="tag" href="../../../index.html?q=oracle">#oracle</a><a class="tag" href="../../../index.html?q=postgresql">#postgresql</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=sql-editor">#sql-editor</a><a class="tag" href="../../../index.html?q=sqlserver">#sqlserver</a><a class="tag" href="../../../index.html?q=text-to-sql">#text-to-sql</a><a class="tag" href="../../../index.html?q=visual-query-builder">#visual-query-builder</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 5.088 agora</span></div>
@@ -167,13 +175,22 @@ To upgrade from a previous version:
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="clidey/whodb" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://whodb.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "clidey/whodb", "name": "whodb", "owner": "clidey", "description": "Where data access meets operational intelligence", "html_url": "https://github.com/clidey/whodb", "homepage": "https://whodb.com", "stars": 5088, "forks": 249, "language": "Go", "topics": ["ai-agent", "data-catalog", "data-governance", "data-integration", "data-lineage", "data-pipeline", "data-platform", "database-management", "er-diagram", "internal-tools", "mcp-server", "model-context-protocol", "mysql", "oracle", "postgresql", "self-hosted", "sql-editor", "sqlserver", "text-to-sql", "visual-query-builder"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/67058536?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:22Z", "last_synced": "2026-12-28T02:49:03Z", "last_pushed": "2026-12-27T12:42:02Z", "created_at": "2024-06-11T10:10:59Z", "updated_at": "2026-12-27T20:48:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:55:42Z", "release_tag": "0.145.0", "release_name": "Release 0.145.0", "release_body": "- Security and fixes\n  - Isolate MCP workspace lookups per request\n  - Prevent duplicate execution of approved MCP actions\n  - Restrict MCP tool discovery by consent\n  - Retry failed CLI connections\n  - Improve audit write failure handling\n  - Fix duckdb security issue\n- Features and UI\n  - Consolidate hosted MCP tools\n  - Simplify MCP tool descriptions and inputs\n  - Add MCP approval links and execution receipts\n  - Clarify service account and edge operations\n- Tooling and maintenance\n  - Fix BAML downloads during CLI builds\n  - Harden custom lint tooling\n  - Update dependencies and CI workflows\n\n## Installation\n\n### Mac App Store\n\n[Download from the Apple Store](https://apps.apple.com/app/whodb/id6754566536)\n\n### Microsoft Store\n\n[Download from the Microsoft Store](https://apps.microsoft.com/detail/9pftx5bv4ds6)\n\n### Snap Store\n```bash\nsudo snap install whodb\n```\n[View on Snapcraft](https://snapcraft.io/whodb)\n\n### Docker\n```bash\ndocker pull clidey/whodb:0.145.0\ndocker pull clidey/whodb:latest\n```\n\n### Direct Downloads\nSee assets below for platform-specific packages (DMG, MSIX, etc.).\n\n## Documentation\n\n- [Documentation](https://docs.whodb.com/community)\n- [Report Issues](https://github.com/clidey/whodb/issues)\n\n## Upgrade Notes\n\nTo upgrade from a previous version:\n- **Docker**: Pull the latest image and restart your container\n- **Snap**: Run `sudo snap refresh whodb`\n- **Desktop Apps**: Download and install the new version\n\n---\n\n## What's Changed\n* fix(deps): update dependency motion to v15 by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1525\n* fix(deps): update whodb go modules by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1520\n* chore(deps): update dependency node to v26.15.0 by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1521\n* fix(deps): update npm non-major by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1519\n* chore(deps): update rust crate ureq to v3.6.0 by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1523\n* chore(deps): update docker non-major by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1522\n* chore(deps): update clickhouse/clickhouse-server docker tag to v26 by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1524\n* chore(deps): bump es-toolkit from 1.52.0 to 1.54.0 in /frontend by @dependabot[bot] in https://github.com/clidey/whodb/pull/1537\n* fix(deps): update npm non-major by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1532\n* chore(deps): update github/codeql-action action to v4.39.7 by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1530\n* fix(deps): update dependency ruff to v0.17.7 by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1531\n* chore(deps): update docker non-major by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1529\n* fix(deps): update maven non-major by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1533\n* fix(deps): update whodb go modules by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1534\n* fix(deps): update npm non-major by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1539\n* chore(deps): update actions/upload-pages-artifact action to v5.0.1 by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1541\n* chore(deps): update dependency node to v26.15.1 by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1542\n* fix(deps): update whodb go modules by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1540\n* chore(deps): bump hono from 4.13.16 to 4.13.28 in /docs in the npm_and_yarn group across 1 directory by @dependabot[bot] in https://github.com/clidey/whodb/pull/1538\n* fix(deps): update module github.com/aws/smithy-go to v1.31.2 by @clidey-renovate[bot] in https://github.com/clidey/whodb/pull/1543\n\n\n**Full Changelog**: https://github.com/clidey/whodb/compare/0.144.0...0.145.0", "release_date": "2026-12-25T00:10:10Z", "release_url": "https://github.com/clidey/whodb/releases/tag/0.145.0", "release_prerelease": 0, "release_assets": [{"name": "whodb-cli-windows-amd64.exe", "size": 165392384, "url": "https://github.com/clidey/whodb/releases/download/0.145.0/whodb-cli-windows-amd64.exe"}, {"name": "whodb.dmg", "size": 149339086, "url": "https://github.com/clidey/whodb/releases/download/0.145.0/whodb.dmg"}, {"name": "whodb.exe", "size": 149462016, "url": "https://github.com/clidey/whodb/releases/download/0.145.0/whodb.exe"}, {"name": "whodb-0.145.0-linux-amd64", "size": 163057168, "url": "https://github.com/clidey/whodb/releases/download/0.145.0/whodb-0.145.0-linux-amd64"}, {"name": "whodb-0.145.0-linux-amd64.bundle", "size": 10016, "url": "https://github.com/clidey/whodb/releases/download/0.145.0/whodb-0.145.0-linux-amd64.bundle"}, {"name": "whodb-0.145.0-linux-arm64", "size": 152624920, "url": "https://github.com/clidey/whodb/releases/download/0.145.0/whodb-0.145.0-linux-arm64"}, {"name": "whodb-0.145.0-linux-arm64.bundle", "size": 9876, "url": "https://github.com/clidey/whodb/releases/download/0.145.0/whodb-0.145.0-linux-arm64.bundle"}, {"name": "whodb-0.145.0-linux-armv6", "size": 79960488, "url": "https://github.com/clidey/whodb/releases/download/0.145.0/whodb-0.145.0-linux-armv6"}, {"name": "whodb-0.145.0-linux-armv6.bundle", "size": 9868, "url": "https://github.com/clidey/whodb/releases/download/0.145.0/whodb-0.145.0-linux-armv6.bundle"}, {"name": "whodb-0.145.0-linux-armv7", "size": 79911336, "url": "https://github.com/clidey/whodb/releases/download/0.145.0/whodb-0.145.0-linux-armv7"}], "android_stores": [], "snapshots": [{"stars": 5088, "forks": 249, "issues": 18, "at": "2026-12-27T22:52:19Z"}, {"stars": 5088, "forks": 249, "issues": 18, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

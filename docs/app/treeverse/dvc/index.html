@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>dvc · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/58909255?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>dvc</h1>
-        <div class="muted">treeverse · treeverse/dvc</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/58909255?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>dvc</h1>
+          <div class="muted">treeverse · treeverse/dvc</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">3.68.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="treeverse/dvc" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://dvc.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/treeverse/dvc" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="treeverse/dvc" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://dvc.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/treeverse/dvc" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">🦉 Data Versioning and ML Experiments</p>
     <div class="metrics">
       <div class="metric"><b>★ 16.066</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.372</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>25/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>25/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=data-science">#data-science</a><a class="tag" href="../../../index.html?q=data-version-control">#data-version-control</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=machine-learning">#machine-learning</a><a class="tag" href="../../../index.html?q=reproducibility">#reproducibility</a><a class="tag" href="../../../index.html?q=unstructured-data">#unstructured-data</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -100,6 +94,20 @@
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">🦉 Data Versioning and ML Experiments</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=data-science">#data-science</a><a class="tag" href="../../../index.html?q=data-version-control">#data-version-control</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=machine-learning">#machine-learning</a><a class="tag" href="../../../index.html?q=reproducibility">#reproducibility</a><a class="tag" href="../../../index.html?q=unstructured-data">#unstructured-data</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 16.066 agora</span></div>
@@ -107,13 +115,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="treeverse/dvc" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://dvc.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "treeverse/dvc", "name": "dvc", "owner": "treeverse", "description": "🦉 Data Versioning and ML Experiments", "html_url": "https://github.com/treeverse/dvc", "homepage": "https://dvc.org", "stars": 16066, "forks": 1372, "language": "Python", "topics": ["ai", "data-science", "data-version-control", "developer-tools", "machine-learning", "reproducibility", "unstructured-data"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/58909255?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:52Z", "last_synced": "2026-12-27T22:50:55Z", "last_pushed": "2026-12-25T11:39:03Z", "created_at": "2017-03-04T08:16:33Z", "updated_at": "2026-12-27T22:17:21Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T19:53:54Z", "release_tag": "3.68.0", "release_name": "3.68.0", "release_body": "<\!-- Release notes generated using configuration in .github/release.yml at 27b2d7fcd9c5b47ef2ff93abebb59ac81fb93f72 -->\r\n\r\n## What's Changed\r\n### Other Changes\r\n* deps: require dvc-data>=3.18.5, which rejects path traversal in directory entries and object ids, by @skshetry in https://github.com/treeverse/dvc/commit/27b2d7fcd9c5b47ef2ff93abebb59ac81fb93f72. Reported by [katsuiy](https://github.com/katsuiy).\r\n* docs: fix parameter name mismatches in docstrings by @eeshsaxena in https://github.com/treeverse/dvc/pull/11060\r\n* completion: pass shtab the preamble for the selected shell by @MrNK2107 in https://github.com/treeverse/dvc/pull/11129\r\n* add support for 3.15 by @skshetry in https://github.com/treeverse/dvc/pull/11135\r\n* fix: fall back to full index when pull/checkout targets mix .dvc files and paths by @adarshsm in https://github.com/treeverse/dvc/pull/11076\r\n* fix: keep params named size or nfiles in the stage hash by @adarshsm in https://github.com/treeverse/dvc/pull/11079\r\n* index: reuse one remote per name when building data index by @MrNK2107 in https://github.com/treeverse/dvc/pull/11124\r\n* deps: allow flufl.lock 10 by @itzzdev09 in https://github.com/treeverse/dvc/pull/11144\r\n\r\n## New Contributors\r\n* @eeshsaxena made their first contribution in https://github.com/treeverse/dvc/pull/11060\r\n* @MrNK2107 made their first contribution in https://github.com/treeverse/dvc/pull/11129\r\n* @adarshsm made their first contribution in https://github.com/treeverse/dvc/pull/11076\r\n* @itzzdev09 made their first contribution in https://github.com/treeverse/dvc/pull/11144\r\n\r\n**Full Changelog**: https://github.com/treeverse/dvc/compare/3.67.1...3.68.0", "release_date": "2026-12-25T11:39:04Z", "release_url": "https://github.com/treeverse/dvc/releases/tag/3.68.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 16065, "forks": 1366, "issues": 259, "at": "2026-12-24T19:46:37Z"}, {"stars": 16065, "forks": 1366, "issues": 259, "at": "2026-12-24T19:47:03Z"}, {"stars": 16065, "forks": 1366, "issues": 259, "at": "2026-12-24T19:47:28Z"}, {"stars": 16066, "forks": 1367, "issues": 260, "at": "2026-12-25T00:05:29Z"}, {"stars": 16066, "forks": 1367, "issues": 260, "at": "2026-12-25T00:05:53Z"}, {"stars": 16066, "forks": 1367, "issues": 260, "at": "2026-12-25T00:06:18Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-25T05:50:47Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-25T05:51:11Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-25T05:51:35Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-25T13:33:23Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-25T13:33:48Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-25T13:34:13Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-25T19:26:51Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-25T19:27:15Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-25T19:27:38Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-25T19:36:22Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-25T19:36:49Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-25T19:37:15Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-25T23:32:59Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-25T23:33:25Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-25T23:33:50Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-26T03:20:08Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-26T03:20:34Z"}, {"stars": 16066, "forks": 1367, "issues": 261, "at": "2026-12-26T03:20:59Z"}, {"stars": 16066, "forks": 1368, "issues": 263, "at": "2026-12-26T10:33:50Z"}, {"stars": 16066, "forks": 1368, "issues": 263, "at": "2026-12-26T10:34:18Z"}, {"stars": 16066, "forks": 1368, "issues": 263, "at": "2026-12-26T10:34:45Z"}, {"stars": 16066, "forks": 1369, "issues": 265, "at": "2026-12-26T16:38:02Z"}, {"stars": 16066, "forks": 1369, "issues": 265, "at": "2026-12-26T16:38:29Z"}, {"stars": 16066, "forks": 1369, "issues": 265, "at": "2026-12-26T16:38:56Z"}, {"stars": 16066, "forks": 1370, "issues": 266, "at": "2026-12-26T20:47:17Z"}, {"stars": 16066, "forks": 1370, "issues": 266, "at": "2026-12-26T20:47:45Z"}, {"stars": 16066, "forks": 1370, "issues": 266, "at": "2026-12-26T20:48:10Z"}, {"stars": 16066, "forks": 1370, "issues": 266, "at": "2026-12-27T00:36:18Z"}, {"stars": 16066, "forks": 1370, "issues": 266, "at": "2026-12-27T00:36:46Z"}, {"stars": 16066, "forks": 1370, "issues": 266, "at": "2026-12-27T00:37:12Z"}, {"stars": 16066, "forks": 1370, "issues": 266, "at": "2026-12-27T06:32:33Z"}, {"stars": 16066, "forks": 1370, "issues": 266, "at": "2026-12-27T06:32:59Z"}, {"stars": 16066, "forks": 1370, "issues": 266, "at": "2026-12-27T06:33:26Z"}, {"stars": 16065, "forks": 1370, "issues": 266, "at": "2026-12-27T13:22:27Z"}, {"stars": 16065, "forks": 1370, "issues": 266, "at": "2026-12-27T13:22:54Z"}, {"stars": 16065, "forks": 1370, "issues": 266, "at": "2026-12-27T13:23:20Z"}, {"stars": 16065, "forks": 1370, "issues": 266, "at": "2026-12-27T13:55:05Z"}, {"stars": 16065, "forks": 1370, "issues": 266, "at": "2026-12-27T13:55:31Z"}, {"stars": 16065, "forks": 1370, "issues": 266, "at": "2026-12-27T13:55:57Z"}, {"stars": 16065, "forks": 1371, "issues": 267, "at": "2026-12-27T18:49:56Z"}, {"stars": 16065, "forks": 1371, "issues": 267, "at": "2026-12-27T18:50:22Z"}, {"stars": 16065, "forks": 1371, "issues": 267, "at": "2026-12-27T18:50:50Z"}, {"stars": 16065, "forks": 1371, "issues": 267, "at": "2026-12-27T19:52:50Z"}, {"stars": 16065, "forks": 1371, "issues": 267, "at": "2026-12-27T19:53:58Z"}, {"stars": 16065, "forks": 1371, "issues": 267, "at": "2026-12-27T19:54:56Z"}, {"stars": 16065, "forks": 1372, "issues": 268, "at": "2026-12-27T21:49:23Z"}, {"stars": 16065, "forks": 1372, "issues": 268, "at": "2026-12-27T21:50:16Z"}, {"stars": 16065, "forks": 1372, "issues": 268, "at": "2026-12-27T21:51:07Z"}, {"stars": 16065, "forks": 1372, "issues": 268, "at": "2026-12-27T22:07:40Z"}, {"stars": 16065, "forks": 1372, "issues": 268, "at": "2026-12-27T22:08:30Z"}, {"stars": 16065, "forks": 1372, "issues": 268, "at": "2026-12-27T22:09:17Z"}, {"stars": 16066, "forks": 1372, "issues": 268, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

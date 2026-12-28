@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>ouroboros · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/31264094?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>ouroboros</h1>
-        <div class="muted">Q00 · Q00/ouroboros</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/31264094?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>ouroboros</h1>
+          <div class="muted">Q00 · Q00/ouroboros</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.65.11</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Q00/ouroboros" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://ouroboros.page/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Q00/ouroboros" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Q00/ouroboros" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://ouroboros.page/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/Q00/ouroboros" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Agent OS: the agent gets smarter on its own. We just hold the line: Interview-gated, staged evaluation, budgeted evolution loop. MCP server, 14 runtimes: Claude Code, Codex CLI, Gemini CLI, OpenCode, Copilot, Kiro and more.</p>
     <div class="metrics">
       <div class="metric"><b>★ 6.467</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 631</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent-os">#agent-os</a><a class="tag" href="../../../index.html?q=agentic-ai">#agentic-ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-coding-agent">#ai-coding-agent</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=coding-agent">#coding-agent</a><a class="tag" href="../../../index.html?q=deepseek">#deepseek</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=dsh">#dsh</a><a class="tag" href="../../../index.html?q=dsh-plugin">#dsh-plugin</a><a class="tag" href="../../../index.html?q=llm-evaluation">#llm-evaluation</a><a class="tag" href="../../../index.html?q=llm-orchestration">#llm-orchestration</a><a class="tag" href="../../../index.html?q=loop-engineering">#loop-engineering</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=skill">#skill</a><a class="tag" href="../../../index.html?q=skills">#skills</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -99,6 +93,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Q00/ouroboros/releases/download/v0.65.11/ouroboros-tui-x86_64-pc-windows-msvc.exe" download rel="noopener">⬇ ouroboros-tui-x86_64-pc-windows-msvc.exe</a><span class="muted">2,5 MB</span></li><li class="asset-item"><a href="https://github.com/Q00/ouroboros/releases/download/v0.65.11/default.gitignore" download rel="noopener">⬇ default.gitignore</a><span class="muted">1 B</span></li><li class="asset-item"><a href="https://github.com/Q00/ouroboros/releases/download/v0.65.11/ouroboros-tui-aarch64-apple-darwin" download rel="noopener">⬇ ouroboros-tui-aarch64-apple-darwin</a><span class="muted">3,0 MB</span></li><li class="asset-item"><a href="https://github.com/Q00/ouroboros/releases/download/v0.65.11/ouroboros-tui-x86_64-apple-darwin" download rel="noopener">⬇ ouroboros-tui-x86_64-apple-darwin</a><span class="muted">3,0 MB</span></li><li class="asset-item"><a href="https://github.com/Q00/ouroboros/releases/download/v0.65.11/ouroboros-tui-x86_64-unknown-linux-gnu" download rel="noopener">⬇ ouroboros-tui-x86_64-unknown-linux-gnu</a><span class="muted">3,6 MB</span></li><li class="asset-item"><a href="https://github.com/Q00/ouroboros/releases/download/v0.65.11/ouroboros_ai-0.65.11-py3-none-any.whl" download rel="noopener">⬇ ouroboros_ai-0.65.11-py3-none-any.whl</a><span class="muted">4,5 MB</span></li><li class="asset-item"><a href="https://github.com/Q00/ouroboros/releases/download/v0.65.11/ouroboros_ai-0.65.11.tar.gz" download rel="noopener">⬇ ouroboros_ai-0.65.11.tar.gz</a><span class="muted">8,5 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Agent OS: the agent gets smarter on its own. We just hold the line: Interview-gated, staged evaluation, budgeted evolution loop. MCP server, 14 runtimes: Claude Code, Codex CLI, Gemini CLI, OpenCode, Copilot, Kiro and more.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent-os">#agent-os</a><a class="tag" href="../../../index.html?q=agentic-ai">#agentic-ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-coding-agent">#ai-coding-agent</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=coding-agent">#coding-agent</a><a class="tag" href="../../../index.html?q=deepseek">#deepseek</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=dsh">#dsh</a><a class="tag" href="../../../index.html?q=dsh-plugin">#dsh-plugin</a><a class="tag" href="../../../index.html?q=llm-evaluation">#llm-evaluation</a><a class="tag" href="../../../index.html?q=llm-orchestration">#llm-orchestration</a><a class="tag" href="../../../index.html?q=loop-engineering">#loop-engineering</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=skill">#skill</a><a class="tag" href="../../../index.html?q=skills">#skills</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 6.467 agora</span></div>
@@ -106,13 +114,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Q00/ouroboros" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://ouroboros.page/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "Q00/ouroboros", "name": "ouroboros", "owner": "Q00", "description": "Agent OS: the agent gets smarter on its own. We just hold the line: Interview-gated, staged evaluation, budgeted evolution loop. MCP server, 14 runtimes: Claude Code, Codex CLI, Gemini CLI, OpenCode, Copilot, Kiro and more.", "html_url": "https://github.com/Q00/ouroboros", "homepage": "https://ouroboros.page/", "stars": 6467, "forks": 631, "language": "Python", "topics": ["agent-os", "agentic-ai", "ai-agent", "ai-coding-agent", "claude-code", "cli", "codex", "coding-agent", "deepseek", "developer-tools", "dsh", "dsh-plugin", "llm-evaluation", "llm-orchestration", "loop-engineering", "mcp", "opencode", "skill", "skills"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/31264094?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:21Z", "last_synced": "2026-12-28T02:49:10Z", "last_pushed": "2026-12-27T20:46:26Z", "created_at": "2026-01-14T01:14:04Z", "updated_at": "2026-12-28T02:26:37Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:54:37Z", "release_tag": "v0.65.11", "release_name": "v0.65.11", "release_body": "## Faster help, a calmer console, and clearer run failures\n\n- `ouroboros --help` and TAB completion are about 7x faster: around 1.45 s down to 0.19 s on the Mac we measured. Other commands, and the AI work itself, take the same time as before. [#3206](https://github.com/Q00/ouroboros/pull/3206)\n- The console overview answers its first request in about 0.04 s instead of 0.5 s or more. Its pages now share one request every 12 seconds. [#3206](https://github.com/Q00/ouroboros/pull/3206)\n- Home shows when it is still loading, and says so when it loses the console instead of keeping an old \"ready\" message. [#3206](https://github.com/Q00/ouroboros/pull/3206)\n- A generation stopped by a time limit now records that limit as the reason, not an MCP disconnect. [#3207](https://github.com/Q00/ouroboros/pull/3207)\n- Codex's \"model is at capacity\" error is treated as temporary and retried. [#3207](https://github.com/Q00/ouroboros/pull/3207)\n- Evaluation finds your check commands in task worktrees even when `.ouroboros/mechanical.toml` is git-ignored. The copy is readable only by you. [#3208](https://github.com/Q00/ouroboros/pull/3208)\n\n**Known limits.** On Windows the ignored `mechanical.toml` is not copied; a warning is logged instead. A Ralph loop still does not wait and start again when a whole run ends because the model is at capacity.\n\n## What's Changed\n* fix(evolution): record why a generation was cancelled and retry a model at capacity by @Q00 in https://github.com/Q00/ouroboros/pull/3207\n* fix(worktree): carry git-ignored mechanical.toml into task worktrees by @Q00 in https://github.com/Q00/ouroboros/pull/3208\n* perf(cli,gui): make root help, completion and the console overview cheap by @Q00 in https://github.com/Q00/ouroboros/pull/3206\n* chore(release): prepare v0.65.11 by @Q00 in https://github.com/Q00/ouroboros/pull/3211\n\n\n**Full Changelog**: https://github.com/Q00/ouroboros/compare/v0.65.10...v0.65.11", "release_date": "2026-12-27T20:47:01Z", "release_url": "https://github.com/Q00/ouroboros/releases/tag/v0.65.11", "release_prerelease": 0, "release_assets": [{"name": "ouroboros-tui-x86_64-pc-windows-msvc.exe", "size": 2620928, "url": "https://github.com/Q00/ouroboros/releases/download/v0.65.11/ouroboros-tui-x86_64-pc-windows-msvc.exe"}, {"name": "default.gitignore", "size": 1, "url": "https://github.com/Q00/ouroboros/releases/download/v0.65.11/default.gitignore"}, {"name": "ouroboros-tui-aarch64-apple-darwin", "size": 3103696, "url": "https://github.com/Q00/ouroboros/releases/download/v0.65.11/ouroboros-tui-aarch64-apple-darwin"}, {"name": "ouroboros-tui-x86_64-apple-darwin", "size": 3150112, "url": "https://github.com/Q00/ouroboros/releases/download/v0.65.11/ouroboros-tui-x86_64-apple-darwin"}, {"name": "ouroboros-tui-x86_64-unknown-linux-gnu", "size": 3734472, "url": "https://github.com/Q00/ouroboros/releases/download/v0.65.11/ouroboros-tui-x86_64-unknown-linux-gnu"}, {"name": "ouroboros_ai-0.65.11-py3-none-any.whl", "size": 4670740, "url": "https://github.com/Q00/ouroboros/releases/download/v0.65.11/ouroboros_ai-0.65.11-py3-none-any.whl"}, {"name": "ouroboros_ai-0.65.11.tar.gz", "size": 8877438, "url": "https://github.com/Q00/ouroboros/releases/download/v0.65.11/ouroboros_ai-0.65.11.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 6465, "forks": 631, "issues": 148, "at": "2026-12-27T22:52:19Z"}, {"stars": 6467, "forks": 631, "issues": 148, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

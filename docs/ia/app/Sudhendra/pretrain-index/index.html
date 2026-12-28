@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>pretrain-index · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/14111214?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>pretrain-index</h1>
-        <div class="muted">Sudhendra · Sudhendra/pretrain-index</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/14111214?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>pretrain-index</h1>
+          <div class="muted">Sudhendra · Sudhendra/pretrain-index</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.7.1</span><span class="tag">Texto &amp; Chat</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Sudhendra/pretrain-index" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://pretrainindex.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Sudhendra/pretrain-index" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Sudhendra/pretrain-index" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://pretrainindex.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/Sudhendra/pretrain-index" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Texto &amp; Chat</span>
-    </div>
-    <p class="about-text">Markdown-first pre-training knowledge base &amp; lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API &amp; MCP</p>
     <div class="metrics">
       <div class="metric"><b>★ 1.824</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 474</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=cloudflare-pages">#cloudflare-pages</a><a class="tag" href="../../../index.html?q=foundation-models">#foundation-models</a><a class="tag" href="../../../index.html?q=knowledge-base">#knowledge-base</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=machine-learning">#machine-learning</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -99,6 +93,20 @@ cd pretrain-index</code></pre></div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Sudhendra/pretrain-index/releases/download/v0.7.1/pretrain-index-v0.7.1-catalog.sqlite" download rel="noopener">⬇ pretrain-index-v0.7.1-catalog.sqlite</a><span class="muted">9,6 MB</span></li><li class="asset-item"><a href="https://github.com/Sudhendra/pretrain-index/releases/download/v0.7.1/pretrain-index-v0.7.1-corpus.tar.gz" download rel="noopener">⬇ pretrain-index-v0.7.1-corpus.tar.gz</a><span class="muted">2,0 MB</span></li><li class="asset-item"><a href="https://github.com/Sudhendra/pretrain-index/releases/download/v0.7.1/pretrain-index-v0.7.1.git.bundle" download rel="noopener">⬇ pretrain-index-v0.7.1.git.bundle</a><span class="muted">3,5 MB</span></li><li class="asset-item"><a href="https://github.com/Sudhendra/pretrain-index/releases/download/v0.7.1/SHA256SUMS.txt" download rel="noopener">⬇ SHA256SUMS.txt</a><span class="muted">304 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Texto &amp; Chat</span>
+    </div>
+    <p class="about-text">Markdown-first pre-training knowledge base &amp; lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API &amp; MCP</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=cloudflare-pages">#cloudflare-pages</a><a class="tag" href="../../../index.html?q=foundation-models">#foundation-models</a><a class="tag" href="../../../index.html?q=knowledge-base">#knowledge-base</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=machine-learning">#machine-learning</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 1.824 agora</span></div>
@@ -106,13 +114,22 @@ cd pretrain-index</code></pre></div></div>
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Sudhendra/pretrain-index" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://pretrainindex.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "Sudhendra/pretrain-index", "name": "pretrain-index", "owner": "Sudhendra", "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP", "html_url": "https://github.com/Sudhendra/pretrain-index", "homepage": "https://pretrainindex.org", "owner_avatar": "https://avatars.githubusercontent.com/u/14111214?v=4", "language": "TypeScript", "license": null, "topics": ["ai-agents", "cloudflare-pages", "foundation-models", "knowledge-base", "llm", "machine-learning", "mcp", "mcp-server"], "stars": 1824, "forks": 474, "open_issues": 1, "created_at": "2026-12-19T21:14:14Z", "pushed_at": "2026-12-27T22:32:51Z", "first_seen": "2026-12-27T22:53:03Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:50:50Z", "release_tag": "v0.7.1", "release_name": "v0.7.1 — Multi-Agent Exploration Controls, Observation Outcomes, Reverted WSD+Muon Log & CI Fix", "release_body": "## What's New in `v0.7.1`\n\n### 1. Multi-Agent Exploration Controls (`recommend_for_setup`, REST, CLI)\n- Added **`exclude_ids`** so parallel agents or iterative sessions can skip techniques already tried by themselves or sibling agents instead of converging on the same top schedule.\n- Added **`diverse_categories: true`** to sample across distinct primary categories on the first pass (optimizer, architecture, norm/init, schedule, objective) before filling remaining slots.\n- Normalized common wall-clock budget aliases (`fixed-wallclock`, `fixed_wall_clock`, `wallclock` -> `wall-clock`) with transparent `resolved_aliases` reporting.\n\n### 2. Negative/Mixed Observation Transparency & Live WSD+Muon Log\n- Surfaced **`observation_outcomes`** (non-zero `positive`/`negative`/`mixed`/`neutral` counts) on `TechniqueCard`, compact MCP responses, and `index.jsonl` so agents see mixed/negative ablations before trusting a `synergizes_with` edge.\n- Logged our verified 3-seed **WSD-on-Muon** comparison from the INTELLECT-4 paired study (`30005`, `40051`, `40052` — search win `2.528 -> 2.481` that reversed on both fresh seeds `2.578 vs 2.664` and `2.577 vs 2.689`) into `techniques/schedules-batching/wsd-schedule.md` (`{ positive: 2, mixed: 1 }`).\n- Added a direct reverted-run / negative-result PR callout to `README.md`.\n\n### 3. `check_stack` Ergonomics & CI Fix\n- Added optional `scale` (with scale-mismatch warnings), `compact`, `hardware`, and `technique` aliases to `check_stack` across MCP, REST, and CLI.\n- Fixed `.github/workflows/mirror-and-publish.yml` (`mirror-codeberg`) failing on detached-HEAD tag pushes by fetching and pushing `refs/remotes/origin/main:refs/heads/main --tags` with a concurrency guard.\n\n**Corpus:** 360 techniques · 765 observations · 1,480 edges · 25 frontier labs (+15 model sub-dossiers) · 1,121 verified primary sources · 15 MCP tools · 37/37 tests passing.", "release_date": "2026-12-23T23:25:05Z", "release_url": "https://github.com/Sudhendra/pretrain-index/releases/tag/v0.7.1", "release_prerelease": false, "release_assets": [{"name": "pretrain-index-v0.7.1-catalog.sqlite", "size": 10059776, "url": "https://github.com/Sudhendra/pretrain-index/releases/download/v0.7.1/pretrain-index-v0.7.1-catalog.sqlite"}, {"name": "pretrain-index-v0.7.1-corpus.tar.gz", "size": 2130170, "url": "https://github.com/Sudhendra/pretrain-index/releases/download/v0.7.1/pretrain-index-v0.7.1-corpus.tar.gz"}, {"name": "pretrain-index-v0.7.1.git.bundle", "size": 3656737, "url": "https://github.com/Sudhendra/pretrain-index/releases/download/v0.7.1/pretrain-index-v0.7.1.git.bundle"}, {"name": "SHA256SUMS.txt", "size": 304, "url": "https://github.com/Sudhendra/pretrain-index/releases/download/v0.7.1/SHA256SUMS.txt"}], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-27T22:53:03Z", 1824]], "last_pushed": "2026-12-27T22:32:51Z", "snapshots": [{"at": "2026-12-27T22:53:03Z", "stars": 1824}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

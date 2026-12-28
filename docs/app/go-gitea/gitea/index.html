@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>gitea · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/12724356?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>gitea</h1>
-        <div class="muted">go-gitea · go-gitea/gitea</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/12724356?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>gitea</h1>
+          <div class="muted">go-gitea · go-gitea/gitea</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="go-gitea/gitea" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://gitea.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/go-gitea/gitea" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="go-gitea/gitea" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://gitea.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/go-gitea/gitea" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Git with a cup of tea! Painless self-hosted all-in-one software development service, including Git hosting, code review, team collaboration, package registry and CI/CD</p>
     <div class="metrics">
       <div class="metric"><b>★ 59.886</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 7.592</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=bitbucket">#bitbucket</a><a class="tag" href="../../../index.html?q=cicd">#cicd</a><a class="tag" href="../../../index.html?q=devops">#devops</a><a class="tag" href="../../../index.html?q=docker-registry-v2">#docker-registry-v2</a><a class="tag" href="../../../index.html?q=git">#git</a><a class="tag" href="../../../index.html?q=git-gui">#git-gui</a><a class="tag" href="../../../index.html?q=git-lfs">#git-lfs</a><a class="tag" href="../../../index.html?q=git-server">#git-server</a><a class="tag" href="../../../index.html?q=gitea">#gitea</a><a class="tag" href="../../../index.html?q=github">#github</a><a class="tag" href="../../../index.html?q=github-actions">#github-actions</a><a class="tag" href="../../../index.html?q=gitlab">#gitlab</a><a class="tag" href="../../../index.html?q=go">#go</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=maven-server">#maven-server</a><a class="tag" href="../../../index.html?q=npm-registry">#npm-registry</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a><a class="tag" href="../../../index.html?q=vue">#vue</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -81,6 +75,20 @@
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Git with a cup of tea! Painless self-hosted all-in-one software development service, including Git hosting, code review, team collaboration, package registry and CI/CD</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=bitbucket">#bitbucket</a><a class="tag" href="../../../index.html?q=cicd">#cicd</a><a class="tag" href="../../../index.html?q=devops">#devops</a><a class="tag" href="../../../index.html?q=docker-registry-v2">#docker-registry-v2</a><a class="tag" href="../../../index.html?q=git">#git</a><a class="tag" href="../../../index.html?q=git-gui">#git-gui</a><a class="tag" href="../../../index.html?q=git-lfs">#git-lfs</a><a class="tag" href="../../../index.html?q=git-server">#git-server</a><a class="tag" href="../../../index.html?q=gitea">#gitea</a><a class="tag" href="../../../index.html?q=github">#github</a><a class="tag" href="../../../index.html?q=github-actions">#github-actions</a><a class="tag" href="../../../index.html?q=gitlab">#gitlab</a><a class="tag" href="../../../index.html?q=go">#go</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=maven-server">#maven-server</a><a class="tag" href="../../../index.html?q=npm-registry">#npm-registry</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a><a class="tag" href="../../../index.html?q=vue">#vue</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 59.886 agora</span></div>
@@ -88,13 +96,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="go-gitea/gitea" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://gitea.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "go-gitea/gitea", "name": "gitea", "owner": "go-gitea", "description": "Git with a cup of tea! Painless self-hosted all-in-one software development service, including Git hosting, code review, team collaboration, package registry and CI/CD", "html_url": "https://github.com/go-gitea/gitea", "homepage": "https://gitea.com", "stars": 59886, "forks": 7592, "language": "Go", "topics": ["bitbucket", "cicd", "devops", "docker-registry-v2", "git", "git-gui", "git-lfs", "git-server", "gitea", "github", "github-actions", "gitlab", "go", "golang", "hacktoberfest", "maven-server", "npm-registry", "self-hosted", "typescript", "vue"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/12724356?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:49Z", "last_synced": "2026-12-27T22:50:53Z", "last_pushed": "2026-12-27T21:24:53Z", "created_at": "2016-11-01T02:13:26Z", "updated_at": "2026-12-27T22:15:11Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T00:37:07Z", "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 59826, "forks": 7573, "issues": 2124, "at": "2026-12-24T19:46:37Z"}, {"stars": 59826, "forks": 7573, "issues": 2124, "at": "2026-12-24T19:47:03Z"}, {"stars": 59826, "forks": 7573, "issues": 2124, "at": "2026-12-24T19:47:28Z"}, {"stars": 59829, "forks": 7572, "issues": 2114, "at": "2026-12-25T00:05:29Z"}, {"stars": 59829, "forks": 7572, "issues": 2114, "at": "2026-12-25T00:05:53Z"}, {"stars": 59829, "forks": 7572, "issues": 2114, "at": "2026-12-25T00:06:18Z"}, {"stars": 59829, "forks": 7573, "issues": 2115, "at": "2026-12-25T05:50:47Z"}, {"stars": 59829, "forks": 7573, "issues": 2115, "at": "2026-12-25T05:51:11Z"}, {"stars": 59829, "forks": 7573, "issues": 2115, "at": "2026-12-25T05:51:35Z"}, {"stars": 59837, "forks": 7572, "issues": 2113, "at": "2026-12-25T13:33:23Z"}, {"stars": 59837, "forks": 7572, "issues": 2113, "at": "2026-12-25T13:33:48Z"}, {"stars": 59837, "forks": 7572, "issues": 2113, "at": "2026-12-25T13:34:13Z"}, {"stars": 59842, "forks": 7576, "issues": 2110, "at": "2026-12-25T19:26:51Z"}, {"stars": 59842, "forks": 7576, "issues": 2110, "at": "2026-12-25T19:27:15Z"}, {"stars": 59842, "forks": 7576, "issues": 2110, "at": "2026-12-25T19:27:38Z"}, {"stars": 59842, "forks": 7576, "issues": 2111, "at": "2026-12-25T19:36:22Z"}, {"stars": 59842, "forks": 7576, "issues": 2111, "at": "2026-12-25T19:36:49Z"}, {"stars": 59842, "forks": 7576, "issues": 2111, "at": "2026-12-25T19:37:15Z"}, {"stars": 59844, "forks": 7577, "issues": 2117, "at": "2026-12-25T23:32:59Z"}, {"stars": 59844, "forks": 7577, "issues": 2117, "at": "2026-12-25T23:33:25Z"}, {"stars": 59844, "forks": 7577, "issues": 2117, "at": "2026-12-25T23:33:50Z"}, {"stars": 59845, "forks": 7577, "issues": 2119, "at": "2026-12-26T03:20:08Z"}, {"stars": 59845, "forks": 7577, "issues": 2119, "at": "2026-12-26T03:20:34Z"}, {"stars": 59845, "forks": 7577, "issues": 2119, "at": "2026-12-26T03:20:59Z"}, {"stars": 59852, "forks": 7578, "issues": 2119, "at": "2026-12-26T10:33:50Z"}, {"stars": 59852, "forks": 7578, "issues": 2119, "at": "2026-12-26T10:34:18Z"}, {"stars": 59852, "forks": 7578, "issues": 2119, "at": "2026-12-26T10:34:45Z"}, {"stars": 59853, "forks": 7580, "issues": 2113, "at": "2026-12-26T16:38:02Z"}, {"stars": 59853, "forks": 7580, "issues": 2113, "at": "2026-12-26T16:38:29Z"}, {"stars": 59853, "forks": 7580, "issues": 2113, "at": "2026-12-26T16:38:56Z"}, {"stars": 59859, "forks": 7585, "issues": 2134, "at": "2026-12-26T20:47:17Z"}, {"stars": 59859, "forks": 7585, "issues": 2134, "at": "2026-12-26T20:47:45Z"}, {"stars": 59859, "forks": 7585, "issues": 2134, "at": "2026-12-26T20:48:10Z"}, {"stars": 59860, "forks": 7586, "issues": 2138, "at": "2026-12-27T00:36:18Z"}, {"stars": 59860, "forks": 7586, "issues": 2138, "at": "2026-12-27T00:36:46Z"}, {"stars": 59860, "forks": 7586, "issues": 2139, "at": "2026-12-27T00:37:12Z"}, {"stars": 59865, "forks": 7587, "issues": 2140, "at": "2026-12-27T06:32:33Z"}, {"stars": 59865, "forks": 7587, "issues": 2140, "at": "2026-12-27T06:32:59Z"}, {"stars": 59865, "forks": 7587, "issues": 2140, "at": "2026-12-27T06:33:26Z"}, {"stars": 59875, "forks": 7590, "issues": 2143, "at": "2026-12-27T13:22:27Z"}, {"stars": 59875, "forks": 7590, "issues": 2143, "at": "2026-12-27T13:22:54Z"}, {"stars": 59875, "forks": 7590, "issues": 2143, "at": "2026-12-27T13:23:20Z"}, {"stars": 59875, "forks": 7590, "issues": 2142, "at": "2026-12-27T13:55:05Z"}, {"stars": 59875, "forks": 7590, "issues": 2142, "at": "2026-12-27T13:55:31Z"}, {"stars": 59875, "forks": 7590, "issues": 2142, "at": "2026-12-27T13:55:57Z"}, {"stars": 59880, "forks": 7590, "issues": 2142, "at": "2026-12-27T18:49:56Z"}, {"stars": 59880, "forks": 7590, "issues": 2142, "at": "2026-12-27T18:50:22Z"}, {"stars": 59880, "forks": 7590, "issues": 2142, "at": "2026-12-27T18:50:50Z"}, {"stars": 59883, "forks": 7591, "issues": 2140, "at": "2026-12-27T19:52:50Z"}, {"stars": 59883, "forks": 7591, "issues": 2140, "at": "2026-12-27T19:53:58Z"}, {"stars": 59883, "forks": 7591, "issues": 2140, "at": "2026-12-27T19:54:56Z"}, {"stars": 59885, "forks": 7591, "issues": 2140, "at": "2026-12-27T21:49:23Z"}, {"stars": 59885, "forks": 7591, "issues": 2140, "at": "2026-12-27T21:50:16Z"}, {"stars": 59885, "forks": 7591, "issues": 2140, "at": "2026-12-27T21:51:07Z"}, {"stars": 59885, "forks": 7591, "issues": 2140, "at": "2026-12-27T22:07:40Z"}, {"stars": 59885, "forks": 7591, "issues": 2140, "at": "2026-12-27T22:08:30Z"}, {"stars": 59885, "forks": 7591, "issues": 2140, "at": "2026-12-27T22:09:17Z"}, {"stars": 59886, "forks": 7592, "issues": 2141, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

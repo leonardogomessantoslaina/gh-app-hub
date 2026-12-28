@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>Gymnasium · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/62961550?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>Gymnasium</h1>
-        <div class="muted">Farama-Foundation · Farama-Foundation/Gymnasium</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/62961550?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Gymnasium</h1>
+          <div class="muted">Farama-Foundation · Farama-Foundation/Gymnasium</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.4.0</span><span class="tag">Aprendizado por Reforço</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Farama-Foundation/Gymnasium" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://gymnasium.farama.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Farama-Foundation/Gymnasium" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Farama-Foundation/Gymnasium" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://gymnasium.farama.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/Farama-Foundation/Gymnasium" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Aprendizado por Reforço</span>
-    </div>
-    <p class="about-text">A standard API for single-agent reinforcement learning environments, with popular reference environments and related utilities (formerly Gym)</p>
     <div class="metrics">
       <div class="metric"><b>★ 12.960</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.596</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=api">#api</a><a class="tag" href="../../../index.html?q=box2d">#box2d</a><a class="tag" href="../../../index.html?q=classic-control">#classic-control</a><a class="tag" href="../../../index.html?q=farama-foundation">#farama-foundation</a><a class="tag" href="../../../index.html?q=gym">#gym</a><a class="tag" href="../../../index.html?q=gymnasium">#gymnasium</a><a class="tag" href="../../../index.html?q=mujoco">#mujoco</a><a class="tag" href="../../../index.html?q=openai-gym">#openai-gym</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -109,6 +103,20 @@ It seems that the agents have reached Gymnasium, so a large quantity of previous
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Aprendizado por Reforço</span>
+    </div>
+    <p class="about-text">A standard API for single-agent reinforcement learning environments, with popular reference environments and related utilities (formerly Gym)</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=api">#api</a><a class="tag" href="../../../index.html?q=box2d">#box2d</a><a class="tag" href="../../../index.html?q=classic-control">#classic-control</a><a class="tag" href="../../../index.html?q=farama-foundation">#farama-foundation</a><a class="tag" href="../../../index.html?q=gym">#gym</a><a class="tag" href="../../../index.html?q=gymnasium">#gymnasium</a><a class="tag" href="../../../index.html?q=mujoco">#mujoco</a><a class="tag" href="../../../index.html?q=openai-gym">#openai-gym</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">11 leituras · 12.960 agora</span></div>
@@ -116,13 +124,22 @@ It seems that the agents have reached Gymnasium, so a large quantity of previous
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Farama-Foundation/Gymnasium" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://gymnasium.farama.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "Farama-Foundation/Gymnasium", "name": "Gymnasium", "owner": "Farama-Foundation", "description": "A standard API for single-agent reinforcement learning environments, with popular reference environments and related utilities (formerly Gym)", "html_url": "https://github.com/Farama-Foundation/Gymnasium", "homepage": "https://gymnasium.farama.org", "owner_avatar": "https://avatars.githubusercontent.com/u/62961550?v=4", "language": "Python", "license": "MIT", "topics": ["api", "box2d", "classic-control", "farama-foundation", "gym", "gymnasium", "mujoco", "openai-gym"], "stars": 12960, "forks": 1596, "open_issues": 116, "created_at": "2022-09-08T01:58:05Z", "pushed_at": "2026-12-28T00:46:14Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T13:57:23Z", "release_tag": "v1.4.0", "release_name": "v1.4.0 ", "release_body": "# Gymnasium v1.4.0\r\n\r\nThis release adds `max_concurrency` to `AsyncVectorEnv`, support for arbitrary node and edge spaces in `Graph`, optional key sorting for `Dict`, generic typing for vector environments, and a large number of bug fixes across spaces, wrappers, vector environments and MuJoCo rendering.\r\n\r\n## New Features\r\n* Added `max_concurrency` to `AsyncVectorEnv` to cap how many sub-environments run `reset`/`step` at once, reducing CPU oversubscription when the number of environments exceeds the number of cores. Also usable via `gym.make_vec(..., vectorization_mode=\"async\", vector_kwargs={\"max_concurrency\": N})` by @lawliet206 (https://github.com/Farama-Foundation/Gymnasium/pull/1673)\r\n* `Graph` spaces now accept `Dict` and `Tuple` spaces for their node and edge spaces, enabling heterogeneous graphs and named node/edge features by @2ToTheNthPower (https://github.com/Farama-Foundation/Gymnasium/pull/1514)\r\n* Added a keyword-only `sort_keys` argument to `Dict` spaces. It defaults to `True` (existing behaviour), while `sort_keys=False` preserves the insertion order of the keys, including through wrappers such as `FrameStackObservation` by @quinnarnold (https://github.com/Farama-Foundation/Gymnasium/pull/1675)\r\n* `VectorEnv`, its subclasses and the vector wrappers are now generic types by @pseudo-rnd-thoughts (https://github.com/Farama-Foundation/Gymnasium/pull/1752)\r\n* The environment checkers (`check_env` and the passive checker run by `make`) now verify that `reset` and `step` return distinct observation and info objects each timestep, preventing buffers being silently overwritten in replay/rollout buffers. This found and fixed two `info` elements in `Humanoid` and `HumanoidStandup` that reused the same buffer between timesteps by @pseudo-rnd-thoughts (https://github.com/Farama-Foundation/Gymnasium/pull/1683)\r\n\r\n## Bug Fixes\r\nIt seems that the agents have reached Gymnasium, so a large quantity of previously unknown bugs have been reported and resolved.\r\n\r\n### Spaces\r\n* Fixed `Discrete.contains` and `Box.contains` raising `OverflowError` for integers outside the space's dtype range, they now return `False` by @nikolauspschuetz (https://github.com/Farama-Foundation/Gymnasium/pull/1648, https://github.com/Farama-Foundation/Gymnasium/pull/1663)\r\n* Fixed integer overflow in `MultiDiscrete.contains` for negative `start` values and small dtypes by @teddytennant (https://github.com/Farama-Foundation/Gymnasium/pull/1622)\r\n* Fixed `Box.sample` never returning values near the limits of signed integer dtypes by @shoutoutuoadi325 (https://github.com/Farama-Foundation/Gymnasium/pull/1666)\r\n* Fixed `Text` space charset ordering being non-deterministic under Python hash randomization, making seeded samples reproducible across processes by @teddytennant (https://github.com/Farama-Foundation/Gymnasium/pull/1626)\r\n* `Text` spaces now reject charset elements that are more than one character long by @adarshsm (https://github.com/Farama-Foundation/Gymnasium/pull/1653)\r\n* Fixed `flatten` and `flatten_space` disagreeing on the dtype of `OneOf` spaces, so `FlattenObservation` observations are contained in its observation space, and `OneOf` spaces containing `Text` can be flattened by @teddytennant (https://github.com/Farama-Foundation/Gymnasium/pull/1674)\r\n* `is_space_dtype_shape_equiv` now requires `Tuple` spaces to have equal lengths, previously a shorter `Tuple` could be accepted (or an `IndexError` raised) by @Doribelove (https://github.com/Farama-Foundation/Gymnasium/pull/1694)\r\n\r\n## Wrappers\r\n* Fixed several wrappers not recording all of their constructor arguments, meaning environments rebuilt with `gym.make(env.spec)` either raised a `TypeError` or silently used default arguments:\r\n  * `AddRenderObservation` recorded stale argument names from `PixelObservationWrapper` by @uttam12331 (https://github.com/Farama-Foundation/Gymnasium/pull/1658)\r\n  * `DiscretizeAction`, `DiscretizeObservation`, `RecordEpisodeStatistics`, `RecordVideo` and `Sti", "release_date": "2026-10-05T11:01:32Z", "release_url": "https://github.com/Farama-Foundation/Gymnasium/releases/tag/v1.4.0", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "rl", "history": [["2026-12-24T13:11:48Z", 12944], ["2026-12-24T19:47:49Z", 12945], ["2026-12-25T00:06:41Z", 12946], ["2026-12-25T13:34:33Z", 12950], ["2026-12-25T19:27:59Z", 12951], ["2026-12-25T23:34:15Z", 12952], ["2026-12-26T10:35:08Z", 12953], ["2026-12-27T06:33:49Z", 12954], ["2026-12-27T13:23:43Z", 12956], ["2026-12-27T18:51:13Z", 12957], ["2026-12-28T07:56:30Z", 12960]], "last_pushed": "2026-12-28T00:46:14Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 12944}, {"at": "2026-12-24T19:47:49Z", "stars": 12945}, {"at": "2026-12-25T00:06:41Z", "stars": 12946}, {"at": "2026-12-25T13:34:33Z", "stars": 12950}, {"at": "2026-12-25T19:27:59Z", "stars": 12951}, {"at": "2026-12-25T23:34:15Z", "stars": 12952}, {"at": "2026-12-26T10:35:08Z", "stars": 12953}, {"at": "2026-12-27T06:33:49Z", "stars": 12954}, {"at": "2026-12-27T13:23:43Z", "stars": 12956}, {"at": "2026-12-27T18:51:13Z", "stars": 12957}, {"at": "2026-12-28T07:56:30Z", "stars": 12960}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

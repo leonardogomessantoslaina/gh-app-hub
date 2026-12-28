@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>freefall · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/72222865?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>freefall</h1>
-        <div class="muted">walidboulanouar · walidboulanouar/freefall</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/72222865?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>freefall</h1>
+          <div class="muted">walidboulanouar · walidboulanouar/freefall</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.3.2</span><span class="tag">Texto &amp; Chat</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="walidboulanouar/freefall" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="walidboulanouar/freefall" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Texto &amp; Chat</span>
-    </div>
-    <p class="about-text">The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.</p>
     <div class="metrics">
       <div class="metric"><b>★ 45.364</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 7.470</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=computer-use">#computer-use</a><a class="tag" href="../../../index.html?q=desktop-agent">#desktop-agent</a><a class="tag" href="../../../index.html?q=gemini">#gemini</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=macos">#macos</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -141,6 +135,20 @@ On Windows, compare `Get-FileHash Freefall-windows-x64.msi -Algorithm SHA256` wi
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/walidboulanouar/freefall/releases/download/v0.3.2/Freefall-linux-x86_64.AppImage" download rel="noopener">⬇ Freefall-linux-x86_64.AppImage</a><span class="muted">74,1 MB</span></li><li class="asset-item"><a href="https://github.com/walidboulanouar/freefall/releases/download/v0.3.2/Freefall-macOS.dmg" download rel="noopener">⬇ Freefall-macOS.dmg</a><span class="muted">145,0 MB</span></li><li class="asset-item"><a href="https://github.com/walidboulanouar/freefall/releases/download/v0.3.2/Freefall-windows-x64.msi" download rel="noopener">⬇ Freefall-windows-x64.msi</a><span class="muted">29,6 MB</span></li><li class="asset-item"><a href="https://github.com/walidboulanouar/freefall/releases/download/v0.3.2/freefall-sbom.spdx.json" download rel="noopener">⬇ freefall-sbom.spdx.json</a><span class="muted">151 KB</span></li><li class="asset-item"><a href="https://github.com/walidboulanouar/freefall/releases/download/v0.3.2/freefall.rb" download rel="noopener">⬇ freefall.rb</a><span class="muted">1 KB</span></li><li class="asset-item"><a href="https://github.com/walidboulanouar/freefall/releases/download/v0.3.2/SHA256SUMS" download rel="noopener">⬇ SHA256SUMS</a><span class="muted">441 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Texto &amp; Chat</span>
+    </div>
+    <p class="about-text">The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=computer-use">#computer-use</a><a class="tag" href="../../../index.html?q=desktop-agent">#desktop-agent</a><a class="tag" href="../../../index.html?q=gemini">#gemini</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=macos">#macos</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 45.364 agora</span></div>
@@ -148,13 +156,22 @@ On Windows, compare `Get-FileHash Freefall-windows-x64.msi -Algorithm SHA256` wi
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="walidboulanouar/freefall" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "walidboulanouar/freefall", "name": "freefall", "owner": "walidboulanouar", "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.", "html_url": "https://github.com/walidboulanouar/freefall", "homepage": "freefall.run", "owner_avatar": "https://avatars.githubusercontent.com/u/72222865?v=4", "language": "Python", "license": "MIT", "topics": ["ai-agent", "claude", "computer-use", "desktop-agent", "gemini", "linux", "llm", "macos"], "stars": 45364, "forks": 7470, "open_issues": 2557, "created_at": "2026-12-15T00:03:35Z", "pushed_at": "2026-12-27T11:16:54Z", "first_seen": "2026-12-27T22:53:03Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:54:03Z", "release_tag": "v0.3.2", "release_name": "Freefall v0.3.2", "release_body": "Freefall 0.3.2 is a safety fix release for 0.3.1. A confirmation was missing on some actions and is now fixed, and Freefall now asks first in a few more places. Nothing else changes. Website: https://freefall.run\n\n## Download and install\n\n**macOS 14 or later (Apple silicon): `Freefall-macOS.dmg`.** One download with everything inside: the app and its brain, no Python or command line tools needed.\n\nFreefall is not signed with an Apple Developer ID yet, so macOS blocks the first open:\n\n1. Drag Freefall to Applications and open it once. macOS says it cannot check it.\n2. Open System Settings > Privacy & Security and click **Open Anyway** (on macOS 14 you can instead right-click the app and choose **Open**).\n\nOnce is enough.\n\n**One line in Terminal (macOS and Linux).** It checks the download against this release's `SHA256SUMS` before it installs anything, needs no sudo, and skips the first-open step above:\n\n```bash\ncurl -fsSL https://freefall.run/install.sh | sh\n```\n\n**Windows (preview): `Freefall-windows-x64.msi`.** The Windows client and its brain in one installer. It is not signed yet, so Windows SmartScreen may warn the first time. Installing over 0.3.1 upgrades it in place.\n\n**Linux x86_64 (preview): `Freefall-linux-x86_64.AppImage`.** Make it executable (`chmod +x Freefall-linux-x86_64.AppImage`) and run it.\n\n**Check a download.** The only official downloads are the files on this releases page and the one-line installer above. Every file in this release is listed in `SHA256SUMS`. In the folder where you downloaded them:\n\n```bash\nshasum -a 256 -c SHA256SUMS --ignore-missing     # macOS\nsha256sum -c SHA256SUMS --ignore-missing         # Linux\n```\n\nOn Windows, compare `Get-FileHash Freefall-windows-x64.msi -Algorithm SHA256` with the line for that file in `SHA256SUMS`.\n\n**Update from 0.3.1:** download the file for your system above, or run the one-line installer again; on Windows the MSI installs over 0.3.1.\n\n## What's new in 0.3.2\n\n### All platforms\n- A confirmation was missing on some actions and is now fixed.\n- Freefall now asks first in a few more places: system actions such as restart, shut down or log out; system permission prompts; and payment and password steps.\n\n### Mac\n- Typing checks the screen again before keys go out when something new comes to the front.\n\n## Known limits\n\n- The Mac app is not signed or notarized yet, so macOS asks you to approve the first open (see above). The one-line installer checks the download and skips that step.\n- Apple silicon only on macOS. Intel Macs are not supported.\n- Windows and Linux are previews. They are built and tested in CI, but still need more testing on real machines: expect rough edges, and please report what you find. Drawing on screen is macOS only for now.\n- Password manager windows are not covered on Linux Wayland, and browser extension popups and web vaults are not covered anywhere.\n- Live mode is a preview.\n- The built-in Mac update check stays off until a release signing key is published. Download new versions from the Releases page until then.\n\n## Links\n\n- Website: https://freefall.run\n- README and documentation: https://github.com/walidboulanouar/freefall#readme\n- Report a bug or ask for a feature: https://github.com/walidboulanouar/freefall/issues\n- Contribute: https://github.com/walidboulanouar/freefall/blob/main/CONTRIBUTING.md\n- Report a security issue privately: https://github.com/walidboulanouar/freefall/blob/main/SECURITY.md", "release_date": "2026-12-26T12:23:46Z", "release_url": "https://github.com/walidboulanouar/freefall/releases/tag/v0.3.2", "release_prerelease": false, "release_assets": [{"name": "Freefall-linux-x86_64.AppImage", "size": 77711864, "url": "https://github.com/walidboulanouar/freefall/releases/download/v0.3.2/Freefall-linux-x86_64.AppImage"}, {"name": "Freefall-macOS.dmg", "size": 152021639, "url": "https://github.com/walidboulanouar/freefall/releases/download/v0.3.2/Freefall-macOS.dmg"}, {"name": "Freefall-windows-x64.msi", "size": 31089347, "url": "https://github.com/walidboulanouar/freefall/releases/download/v0.3.2/Freefall-windows-x64.msi"}, {"name": "freefall-sbom.spdx.json", "size": 154929, "url": "https://github.com/walidboulanouar/freefall/releases/download/v0.3.2/freefall-sbom.spdx.json"}, {"name": "freefall.rb", "size": 1222, "url": "https://github.com/walidboulanouar/freefall/releases/download/v0.3.2/freefall.rb"}, {"name": "SHA256SUMS", "size": 441, "url": "https://github.com/walidboulanouar/freefall/releases/download/v0.3.2/SHA256SUMS"}], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-27T22:53:03Z", 45364]], "last_pushed": "2026-12-27T11:16:54Z", "snapshots": [{"at": "2026-12-27T22:53:03Z", "stars": 45364}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

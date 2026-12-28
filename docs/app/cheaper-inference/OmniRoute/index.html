@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>OmniRoute · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/320819803?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>OmniRoute</h1>
-        <div class="muted">cheaper-inference · cheaper-inference/OmniRoute</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/320819803?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>OmniRoute</h1>
+          <div class="muted">cheaper-inference · cheaper-inference/OmniRoute</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v3.8.56</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="cheaper-inference/OmniRoute" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://omniroute.online" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/cheaper-inference/OmniRoute" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="cheaper-inference/OmniRoute" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://omniroute.online" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/cheaper-inference/OmniRoute" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.</p>
     <div class="metrics">
       <div class="metric"><b>★ 97.105</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 15.576</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=a2a">#a2a</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-gateway">#ai-gateway</a><a class="tag" href="../../../index.html?q=anthropic">#anthropic</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=cline">#cline</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=copilot">#copilot</a><a class="tag" href="../../../index.html?q=cursor">#cursor</a><a class="tag" href="../../../index.html?q=deepseek">#deepseek</a><a class="tag" href="../../../index.html?q=free-ai">#free-ai</a><a class="tag" href="../../../index.html?q=gemini">#gemini</a><a class="tag" href="../../../index.html?q=kimi">#kimi</a><a class="tag" href="../../../index.html?q=llm-gateway">#llm-gateway</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=openai-proxy">#openai-proxy</a><a class="tag" href="../../../index.html?q=qwen">#qwen</a><a class="tag" href="../../../index.html?q=token-saver">#token-saver</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -92,6 +86,20 @@ _Full per-change ledger: [`CHANGELOG.md` → `[3.8.56]`](https://github.com/chea
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/OmniRoute-3.8.56-arm64.AppImage" download rel="noopener">⬇ OmniRoute-3.8.56-arm64.AppImage</a><span class="muted">434,5 MB</span></li><li class="asset-item"><a href="https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/OmniRoute-3.8.56-arm64.dmg" download rel="noopener">⬇ OmniRoute-3.8.56-arm64.dmg</a><span class="muted">416,9 MB</span></li><li class="asset-item"><a href="https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/OmniRoute-3.8.56.AppImage" download rel="noopener">⬇ OmniRoute-3.8.56.AppImage</a><span class="muted">433,4 MB</span></li><li class="asset-item"><a href="https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/OmniRoute-3.8.56.dmg" download rel="noopener">⬇ OmniRoute-3.8.56.dmg</a><span class="muted">422,4 MB</span></li><li class="asset-item"><a href="https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/omniroute-desktop_3.8.56_amd64.deb" download rel="noopener">⬇ omniroute-desktop_3.8.56_amd64.deb</a><span class="muted">316,9 MB</span></li><li class="asset-item"><a href="https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/omniroute-desktop_3.8.56_arm64.deb" download rel="noopener">⬇ omniroute-desktop_3.8.56_arm64.deb</a><span class="muted">312,5 MB</span></li><li class="asset-item"><a href="https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/OmniRoute.3.8.56.exe" download rel="noopener">⬇ OmniRoute.3.8.56.exe</a><span class="muted">246,7 MB</span></li><li class="asset-item"><a href="https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/OmniRoute.exe" download rel="noopener">⬇ OmniRoute.exe</a><span class="muted">246,7 MB</span></li><li class="asset-item"><a href="https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/OmniRoute.Setup.3.8.56.exe" download rel="noopener">⬇ OmniRoute.Setup.3.8.56.exe</a><span class="muted">369,4 MB</span></li><li class="asset-item"><a href="https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/CHANGELOG-v3.8.56.md" download rel="noopener">⬇ CHANGELOG-v3.8.56.md</a><span class="muted">479 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=a2a">#a2a</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-gateway">#ai-gateway</a><a class="tag" href="../../../index.html?q=anthropic">#anthropic</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=cline">#cline</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=copilot">#copilot</a><a class="tag" href="../../../index.html?q=cursor">#cursor</a><a class="tag" href="../../../index.html?q=deepseek">#deepseek</a><a class="tag" href="../../../index.html?q=free-ai">#free-ai</a><a class="tag" href="../../../index.html?q=gemini">#gemini</a><a class="tag" href="../../../index.html?q=kimi">#kimi</a><a class="tag" href="../../../index.html?q=llm-gateway">#llm-gateway</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=openai-proxy">#openai-proxy</a><a class="tag" href="../../../index.html?q=qwen">#qwen</a><a class="tag" href="../../../index.html?q=token-saver">#token-saver</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 97.105 agora</span></div>
@@ -99,13 +107,22 @@ _Full per-change ledger: [`CHANGELOG.md` → `[3.8.56]`](https://github.com/chea
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="cheaper-inference/OmniRoute" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://omniroute.online" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "cheaper-inference/OmniRoute", "name": "OmniRoute", "owner": "cheaper-inference", "description": "~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.", "html_url": "https://github.com/cheaper-inference/OmniRoute", "homepage": "https://omniroute.online", "stars": 97105, "forks": 15576, "language": "TypeScript", "topics": ["a2a", "ai-agents", "ai-gateway", "anthropic", "claude", "claude-code", "cline", "codex", "copilot", "cursor", "deepseek", "free-ai", "gemini", "kimi", "llm-gateway", "mcp", "openai", "openai-proxy", "qwen", "token-saver"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/320819803?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:49Z", "last_synced": "2026-12-28T07:54:59Z", "last_pushed": "2026-12-28T07:49:54Z", "created_at": "2026-02-13T12:38:31Z", "updated_at": "2026-12-28T07:52:11Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:48:30Z", "release_tag": "v3.8.56", "release_name": "v3.8.56", "release_body": "# OmniRoute v3.8.56\n\n_Full per-change ledger: [`CHANGELOG.md` → `[3.8.56]`](https://github.com/cheaper-inference/OmniRoute/blob/v3.8.56/CHANGELOG.md), also attached to this release as `CHANGELOG-v3.8.56.md`._\n\n## ⚠️ Before you upgrade\n\n- **API keys in groups with model rules:** the rules now also apply to combos, web search (`/v1/search`), web fetch (`/v1/web/fetch`) and the other `/v1` routes, such as embeddings, images, video, audio, moderation and rerank, not only to direct chat. A request for a model that the key's groups do not allow is refused. For web search, allow the model name `search`; for web fetch, allow `web-fetch`. If the request names a combo in `model`, allow the combo's targets instead, such as `tavily-search/web`. A combo uses only the models they allow; a pipeline combo needs all of its models allowed, and a fusion combo needs its judge model allowed. Before you upgrade, check that each group allows the models its keys use on these routes. A group with only deny rules allows no model until you add an allow rule. A disabled group that still has rules allows no model either: enable it, or move the key to an active group that allows the models it needs. Groups with no model rules do not change.\n- **Budgets on API keys:** every daily, weekly and monthly limit above 0 now blocks requests in its own period. Until now, only the limit picked in **Reset Interval** did. The Production and Dev templates save a daily and a monthly limit together, so a key that uses them can start to answer 429 at its daily limit. Check your keys in **Costs > Budget**, and set to 0 any limit that should not block. (#22168)\n- **Login off, used from another machine or in Docker:** the routes that start processes (such as the CLI tools pages, plugins, skill installs, tunnels, automatic updates, MITM, embedded services and ACP agents) now need a dashboard session or an API key with the `manage` scope. The MCP endpoint accepts these too, or a key with `mcp:connect` plus the scopes of the tools it calls. In Docker with a published port this applies even on the same computer, because the container sees an address of the Docker network. Without Docker, `http://localhost:20128` on the machine that runs OmniRoute keeps working without login. If you have a password, turn on **Require login** in **Settings > Security**. If you have none, set `INITIAL_PASSWORD` to a strong password and restart OmniRoute: it saves the password and turns login on. (#23026)\n- **IP access lists:** CIDR entries now follow standard prefix rules, so `0.0.0.0/0` matches every IPv4 address and IPv6 CIDR entries take effect. Before upgrading, review both lists for such entries: in the blocklist they can lock you out, and in the allowlist they can let in every address. After upgrading, check both lists again: entries added with the Block and Allow buttons in earlier versions may have been saved to the other list. (#19826, #23784)\n- **npm installs that use a browser provider** (Gemini Web, Z.ai Web, Muse Spark Web, Cloudflare Playground): download Chromium again after upgrading, because the new Playwright does not use the copy you have. Run `cd \"$(npm root -g)/omniroute\"`, then `npx playwright install chromium`, and restart OmniRoute. Until then, requests to these providers can fail with a 503. The Docker `-web` images already include it. (#22673)\n- **Kubernetes with the new manifests or chart:** uninstall your plugins first, apply the update, then install the plugins again; otherwise the old copies can no longer be removed or updated. The container file system is now read-only, so a pod that sets `OMNIROUTE_BASE_PATH` with the published image does not start: build the image with that path, or keep `readOnlyRootFilesystem: false`. The image is now pulled on every start, so pin the tag if a restart must not change the version. The [Kubernetes guide](https://github.com/cheaper-inference/OmniRoute/blob/v3.8.56/docs/ops/KUBERNETES_DEPLOYMENT_GUIDE.md#read-only-root-filesystem-when-", "release_date": "2026-12-24T11:56:13Z", "release_url": "https://github.com/cheaper-inference/OmniRoute/releases/tag/v3.8.56", "release_prerelease": 0, "release_assets": [{"name": "OmniRoute-3.8.56-arm64.AppImage", "size": 455563120, "url": "https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/OmniRoute-3.8.56-arm64.AppImage"}, {"name": "OmniRoute-3.8.56-arm64.dmg", "size": 437151588, "url": "https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/OmniRoute-3.8.56-arm64.dmg"}, {"name": "OmniRoute-3.8.56.AppImage", "size": 454438384, "url": "https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/OmniRoute-3.8.56.AppImage"}, {"name": "OmniRoute-3.8.56.dmg", "size": 442946783, "url": "https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/OmniRoute-3.8.56.dmg"}, {"name": "omniroute-desktop_3.8.56_amd64.deb", "size": 332245584, "url": "https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/omniroute-desktop_3.8.56_amd64.deb"}, {"name": "omniroute-desktop_3.8.56_arm64.deb", "size": 327677004, "url": "https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/omniroute-desktop_3.8.56_arm64.deb"}, {"name": "OmniRoute.3.8.56.exe", "size": 258661757, "url": "https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/OmniRoute.3.8.56.exe"}, {"name": "OmniRoute.exe", "size": 258661757, "url": "https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/OmniRoute.exe"}, {"name": "OmniRoute.Setup.3.8.56.exe", "size": 387297734, "url": "https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/OmniRoute.Setup.3.8.56.exe"}, {"name": "CHANGELOG-v3.8.56.md", "size": 490802, "url": "https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.56/CHANGELOG-v3.8.56.md"}], "android_stores": [], "snapshots": [{"stars": 97014, "forks": 15559, "issues": 547, "at": "2026-12-27T22:51:33Z"}, {"stars": 97105, "forks": 15576, "issues": 477, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

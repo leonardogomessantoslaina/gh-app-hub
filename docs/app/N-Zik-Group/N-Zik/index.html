@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>N-Zik · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/292738521?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>N-Zik</h1>
-        <div class="muted">N-Zik-Group · N-Zik-Group/N-Zik</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/292738521?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>N-Zik</h1>
+          <div class="muted">N-Zik-Group · N-Zik-Group/N-Zik</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v8.7.3 · 56,8 MB)">⬇ APK</span><span class="release-tag">v8.7.3</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/N-Zik-Group/N-Zik/releases/download/v8.7.3/N-Zik-foss.apk" download rel="noopener" title="Baixar o APK de N-Zik (v8.7.3 · 56,8 MB)">⬇ Baixar APK (v8.7.3 · 56,8 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="N-Zik-Group/N-Zik" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://n-zik.vercel.app" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/N-Zik-Group/N-Zik" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/N-Zik-Group/N-Zik/releases/download/v8.7.3/N-Zik-foss.apk" download rel="noopener" title="Baixar o APK de N-Zik (v8.7.3 · 56,8 MB)">⬇ Baixar APK (v8.7.3 · 56,8 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="N-Zik-Group/N-Zik" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://n-zik.vercel.app" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/N-Zik-Group/N-Zik" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A multilingual YouTube Music frontend for Android, focused on performance, UI/UX refinements, feature expansion, and long-term support.</p>
     <div class="metrics">
       <div class="metric"><b>★ 323</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 13</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-application">#android-application</a><a class="tag" href="../../../index.html?q=compose">#compose</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=kotlin-multiplatform">#kotlin-multiplatform</a><a class="tag" href="../../../index.html?q=multilingual">#multilingual</a><a class="tag" href="../../../index.html?q=music-player">#music-player</a><a class="tag" href="../../../index.html?q=n-zik">#n-zik</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=unofficial">#unofficial</a><a class="tag" href="../../../index.html?q=youtube">#youtube</a><a class="tag" href="../../../index.html?q=youtube-api">#youtube-api</a><a class="tag" href="../../../index.html?q=youtube-dl">#youtube-dl</a><a class="tag" href="../../../index.html?q=youtube-downloader">#youtube-downloader</a><a class="tag" href="../../../index.html?q=youtube-music">#youtube-music</a><a class="tag" href="../../../index.html?q=youtube-player">#youtube-player</a><a class="tag" href="../../../index.html?q=youtube-video">#youtube-video</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -153,6 +147,20 @@ This lets you decide whether to test new experimental updates or stick with the 
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/N-Zik-Group/N-Zik/releases/download/v8.7.3/N-Zik-foss.apk" download rel="noopener">⬇ N-Zik-foss.apk</a><span class="muted">56,8 MB</span></li><li class="asset-item"><a href="https://github.com/N-Zik-Group/N-Zik/releases/download/v8.7.3/N-Zik-minified32.apk" download rel="noopener">⬇ N-Zik-minified32.apk</a><span class="muted">24,7 MB</span></li><li class="asset-item"><a href="https://github.com/N-Zik-Group/N-Zik/releases/download/v8.7.3/N-Zik-minified64.apk" download rel="noopener">⬇ N-Zik-minified64.apk</a><span class="muted">24,7 MB</span></li><li class="asset-item"><a href="https://github.com/N-Zik-Group/N-Zik/releases/download/v8.7.3/N-Zik-release32.apk" download rel="noopener">⬇ N-Zik-release32.apk</a><span class="muted">54,3 MB</span></li><li class="asset-item"><a href="https://github.com/N-Zik-Group/N-Zik/releases/download/v8.7.3/N-Zik-release64.apk" download rel="noopener">⬇ N-Zik-release64.apk</a><span class="muted">54,4 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A multilingual YouTube Music frontend for Android, focused on performance, UI/UX refinements, feature expansion, and long-term support.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-application">#android-application</a><a class="tag" href="../../../index.html?q=compose">#compose</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=kotlin-multiplatform">#kotlin-multiplatform</a><a class="tag" href="../../../index.html?q=multilingual">#multilingual</a><a class="tag" href="../../../index.html?q=music-player">#music-player</a><a class="tag" href="../../../index.html?q=n-zik">#n-zik</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=unofficial">#unofficial</a><a class="tag" href="../../../index.html?q=youtube">#youtube</a><a class="tag" href="../../../index.html?q=youtube-api">#youtube-api</a><a class="tag" href="../../../index.html?q=youtube-dl">#youtube-dl</a><a class="tag" href="../../../index.html?q=youtube-downloader">#youtube-downloader</a><a class="tag" href="../../../index.html?q=youtube-music">#youtube-music</a><a class="tag" href="../../../index.html?q=youtube-player">#youtube-player</a><a class="tag" href="../../../index.html?q=youtube-video">#youtube-video</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 323 agora</span></div>
@@ -160,13 +168,22 @@ This lets you decide whether to test new experimental updates or stick with the 
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="N-Zik-Group/N-Zik" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/N-Zik-Group/N-Zik/releases/download/v8.7.3/N-Zik-foss.apk" download rel="noopener" title="Baixar o APK de N-Zik (v8.7.3 · 56,8 MB)">⬇ Baixar APK (v8.7.3 · 56,8 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "N-Zik-Group/N-Zik", "name": "N-Zik", "owner": "N-Zik-Group", "description": "A multilingual YouTube Music frontend for Android, focused on performance, UI/UX refinements, feature expansion, and long-term support.", "html_url": "https://github.com/N-Zik-Group/N-Zik", "homepage": "https://n-zik.vercel.app", "stars": 323, "forks": 13, "language": "Kotlin", "topics": ["android", "android-app", "android-application", "compose", "jetpack-compose", "kotlin", "kotlin-multiplatform", "multilingual", "music-player", "n-zik", "open-source", "self-hosted", "unofficial", "youtube", "youtube-api", "youtube-dl", "youtube-downloader", "youtube-music", "youtube-player", "youtube-video"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/292738521?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:35Z", "last_synced": "2026-12-28T02:48:13Z", "last_pushed": "2026-12-28T01:47:49Z", "created_at": "2025-05-17T15:48:29Z", "updated_at": "2026-12-27T22:57:32Z", "apk_url": "https://github.com/N-Zik-Group/N-Zik/releases/download/v8.7.3/N-Zik-foss.apk", "apk_name": "N-Zik-foss.apk", "apk_size": 59558327, "apk_version": "v8.7.3", "apk_checked_at": "2026-12-27T22:52:02Z", "release_tag": "v8.7.3", "release_name": "v8.7.3-20261118 | 🛡️ STABLE Build", "release_body": "## Maintenance mode\n\nN-Zik is in maintenance mode while I clean up and reorganize the codebase and work through bug fixes. Stable releases are paused during this work.\n\nIf you want the latest fixes and changes, try a [Dev build](https://github.com/N-Zik-Group/N-Zik/releases?q=DEV+Build&type=prerelease). Dev builds are for testing and use a separate package (`com.nevar.nzik.dev`), so you can install one alongside Stable.\n\n## ✨ What's New in v8.7.3\r\n---\r\n<div align=\"center\">\r\n  <img alt=\"N-Zik Logo\" src=\"https://github.com/N-Zik-Group/N-Zik/blob/main/assets/design/ic_banner2.png?raw=true\" width=\"1000\" />\r\n  <p><b>N-Zik<\/b> - by @NEVARLeVrai<\/p>\r\n<\/div>\r\n\r\n## 🔎 Verification\r\n\r\n> Always check for signature before installing any app you downloaded from GitHub or other APK distributors.\r\n\r\n### Public key hashes\r\n\r\n| Algorithm | Hash digest                                                        |\r\n|-----------|--------------------------------------------------------------------|\r\n| SHA-256   | 504cdeb65e52070f0515f9ad295a288a4894d0924e9ef5d6080fdea5bdf841d6 |\r\n| SHA-1     | 16e766c566e511c7d83f40e30850be27b7040a43                           |\r\n| MD5       | 16e2bdf083316967c6a2dd5a0391bb76                                   |\r\n\r\n### Certificate hashes\r\n\r\n| Algorithm | Hash digest                                                        |\r\n|-----------|--------------------------------------------------------------------|\r\n| SHA-256   | b473991ec08a17996a9ef2405934ce35d333ea38135ebfc1b6f4d2ab953132aa |\r\n| SHA-1     | ec57f7d61cf2382aecff7444e815e37a601cb1f1                           |\r\n| MD5       | 5ae0045983899ab7ca5db38ef785d6ab                                   |\r\n\r\n## 📲 Installation\r\n \r\n1. Download the build matching your device below: **Release64** for 64-bit devices (most devices), **Release32** for 32-bit devices.  \r\n2. Verify its signature using the hashes provided.  \r\n3. Install on your device (you may need to allow installation from unknown sources).  \r\n \r\n> The **Minified builds** (Minified64 / Minified32) are available for low-end devices. They are R8-shrunk but fully stable.\r\n \r\nPlease report any crashes, bugs, or unexpected behavior.\r\n \r\n## 📦 Available Builds\r\n \r\n- **Release64**: Complete build with all components, 64-bit devices only (arm64-v8a + x86_64, ≈ 57 MB).  \r\n- **Release32**: Complete build with all components, 32-bit devices only (armeabi-v7a + x86, ≈ 57 MB).  \r\n- **Minified64**: Lightweight R8-shrunk build, recommended for low-end devices, 64-bit devices only (≈ 28 MB).\r\n- **Minified32**: Lightweight R8-shrunk build, 32-bit devices only (≈ 28 MB).\r\n- **FOSS** (`com.nevar.nzik.foss`): Complete build without auto-updater (universal APK, runs on every architecture, ≈ 57 MB).\r\n\r\n## 🔄 Update Policy\r\n\r\n- 🟢 **Release64 & Release32 Builds (-r64 / -r32)** \r\n- **Default:** Update notifications for **Stable** are **enabled by default**.  \r\n  - **User options:** - You can **disable Stable updates** in **Settings > About > Auto update enabled**.  \r\n    - You can **enable Beta updates** in **Settings > About > Beta update enabled** to test Beta releases.  \r\n  - **Behavior:** - Without Beta enabled → receives **Stable** updates only.  \r\n    - With Beta enabled → receives both **Stable + Beta** updates.\r\n    \r\n- 🔵 **Minified64 & Minified32 Builds (-m64 / -m32)** \r\n- **Default:** Update notifications for **Stable** are **enabled by default**.  \r\n  - **User options:** - You can **disable Stable updates** in **Settings > About > Auto update enabled**.  \r\n    - Always updates to the corresponding **Release Stable Build**.  \r\n    - No Beta option available.\r\n\r\n- 🟣 **FOSS Build (`com.nevar.nzik.foss`)**\r\n- **Default:** Auto-update is **disabled** and cannot be enabled.\r\n  - Distributed through alternative stores (F-Droid, IzzyOnDroid, Accrescent, etc.), so updates are handled by the store itself, not the in-app updater.\r\n    \r\nThis lets you decide whether to test new experimental updates or stick with the stable ones.\r\n\r\n## 🔗 Changelog", "release_date": "2026-11-18T00:01:49Z", "release_url": "https://github.com/N-Zik-Group/N-Zik/releases/tag/v8.7.3", "release_prerelease": 0, "release_assets": [{"name": "N-Zik-foss.apk", "size": 59558327, "url": "https://github.com/N-Zik-Group/N-Zik/releases/download/v8.7.3/N-Zik-foss.apk"}, {"name": "N-Zik-minified32.apk", "size": 25868844, "url": "https://github.com/N-Zik-Group/N-Zik/releases/download/v8.7.3/N-Zik-minified32.apk"}, {"name": "N-Zik-minified64.apk", "size": 25950767, "url": "https://github.com/N-Zik-Group/N-Zik/releases/download/v8.7.3/N-Zik-minified64.apk"}, {"name": "N-Zik-release32.apk", "size": 56969180, "url": "https://github.com/N-Zik-Group/N-Zik/releases/download/v8.7.3/N-Zik-release32.apk"}, {"name": "N-Zik-release64.apk", "size": 57051103, "url": "https://github.com/N-Zik-Group/N-Zik/releases/download/v8.7.3/N-Zik-release64.apk"}], "android_stores": [], "snapshots": [{"stars": 324, "forks": 13, "issues": 33, "at": "2026-12-27T22:51:33Z"}, {"stars": 323, "forks": 13, "issues": 33, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

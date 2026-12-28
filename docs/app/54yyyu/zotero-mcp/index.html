@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>zotero-mcp · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/27888654?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>zotero-mcp</h1>
-        <div class="muted">54yyyu · 54yyyu/zotero-mcp</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/27888654?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>zotero-mcp</h1>
+          <div class="muted">54yyyu · 54yyyu/zotero-mcp</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.18.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="54yyyu/zotero-mcp" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://stevenyuyy.com/zotero-mcp/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/54yyyu/zotero-mcp" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="54yyyu/zotero-mcp" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://stevenyuyy.com/zotero-mcp/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/54yyyu/zotero-mcp" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Zotero MCP: Connects your Zotero research library with Claude and other AI assistants via the Model Context Protocol to discuss papers, get summaries, analyze citations, and more.</p>
     <div class="metrics">
       <div class="metric"><b>★ 6.693</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 551</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>22/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>22/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=chatgpt">#chatgpt</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=model-context-protocol">#model-context-protocol</a><a class="tag" href="../../../index.html?q=research-tools">#research-tools</a><a class="tag" href="../../../index.html?q=semantic-search">#semantic-search</a><a class="tag" href="../../../index.html?q=zotero">#zotero</a><a class="tag" href="../../../index.html?q=zotero-plugin">#zotero-plugin</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -114,6 +108,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/54yyyu/zotero-mcp/releases/download/v0.18.0/zotero-agent.xpi" download rel="noopener">⬇ zotero-agent.xpi</a><span class="muted">331 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Zotero MCP: Connects your Zotero research library with Claude and other AI assistants via the Model Context Protocol to discuss papers, get summaries, analyze citations, and more.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=chatgpt">#chatgpt</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=model-context-protocol">#model-context-protocol</a><a class="tag" href="../../../index.html?q=research-tools">#research-tools</a><a class="tag" href="../../../index.html?q=semantic-search">#semantic-search</a><a class="tag" href="../../../index.html?q=zotero">#zotero</a><a class="tag" href="../../../index.html?q=zotero-plugin">#zotero-plugin</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">59 leituras · 6.693 agora</span></div>
@@ -121,13 +129,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="54yyyu/zotero-mcp" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://stevenyuyy.com/zotero-mcp/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "54yyyu/zotero-mcp", "name": "zotero-mcp", "owner": "54yyyu", "description": "Zotero MCP: Connects your Zotero research library with Claude and other AI assistants via the Model Context Protocol to discuss papers, get summaries, analyze citations, and more.", "html_url": "https://github.com/54yyyu/zotero-mcp", "homepage": "https://stevenyuyy.com/zotero-mcp/", "stars": 6693, "forks": 551, "language": "Python", "topics": ["ai-agent", "chatgpt", "claude", "claude-code", "mcp", "mcp-server", "model-context-protocol", "research-tools", "semantic-search", "zotero", "zotero-plugin"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/27888654?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:44Z", "last_synced": "2026-12-28T02:47:26Z", "last_pushed": "2026-12-22T01:23:02Z", "created_at": "2025-03-22T14:47:42Z", "updated_at": "2026-12-28T00:15:41Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T21:51:46Z", "release_tag": "v0.18.0", "release_name": "v0.18.0", "release_body": "## What's Changed\n* chore(plugin): updates.json for 0.17.5 by @54yyyu in https://github.com/54yyyu/zotero-mcp/pull/912\n* Release 0.18.0 by @54yyyu in https://github.com/54yyyu/zotero-mcp/pull/945\n* fix(plugin): preserve non-ASCII Windows env values and use Subprocess.pathSearch by @FFXFF1 in https://github.com/54yyyu/zotero-mcp/pull/922\n* fix(cli): accept Zotero color names in `annotations update --color` by @mirinae3145 in https://github.com/54yyyu/zotero-mcp/pull/923\n* fix(notes): keep content after <embed> or <frame> in note HTML by @pinjun99 in https://github.com/54yyyu/zotero-mcp/pull/930\n* fix(annotations): next-page part of a page-break highlight starts at the quote, not in the header by @Vaikri-costume in https://github.com/54yyyu/zotero-mcp/pull/936\n* fix(plugin): navigate page citations in Reading Mode by @quantai1314 in https://github.com/54yyyu/zotero-mcp/pull/940\n* fix(read): find words after a bullet or dash, count repeated query words once, and cap --find snippets by @pinjun99 in https://github.com/54yyyu/zotero-mcp/pull/942\n* feat(semantic): resolve search hits in Zotero and filter on current data (#826, 1/9) by @mronkko in https://github.com/54yyyu/zotero-mcp/pull/838\n* feat(semantic): key every index record by its own Zotero item (#826, 2/9) by @mronkko in https://github.com/54yyyu/zotero-mcp/pull/839\n* feat(semantic): migrate-index re-keys old passages without embedding (#826, 3/9) by @mronkko in https://github.com/54yyyu/zotero-mcp/pull/840\n* feat(semantic): index every file of the chosen kind, and standalone attachments (#494, #826, 5/9) by @mronkko in https://github.com/54yyyu/zotero-mcp/pull/842\n* feat(semantic): embed identical files once (#495, #826, 6/9) by @mronkko in https://github.com/54yyyu/zotero-mcp/pull/843\n* feat(semantic)!: filters for 0.18: tags as membership, keys ANDed (#826, 7/9) by @mronkko in https://github.com/54yyyu/zotero-mcp/pull/844\n* feat(semantic): a .zotero-ft-cache is its own kind of text source (#826, 8/9) by @mronkko in https://github.com/54yyyu/zotero-mcp/pull/845\n* fix(semantic): purge stale note and annotation records; follow changed attachments (#604, #826, 9/9) by @mronkko in https://github.com/54yyyu/zotero-mcp/pull/846\n* Add MCP option to hide server-local paths by @laanwj in https://github.com/54yyyu/zotero-mcp/pull/865\n* docs(semantic): add Rapid-MLX local embeddings and re-ranking setup by @raullenchai in https://github.com/54yyyu/zotero-mcp/pull/879\n* docs: add Docker Desktop MCP Toolkit setup by @kskszq in https://github.com/54yyyu/zotero-mcp/pull/883\n* feat(libraries): copy collection entries across libraries by @kskszq in https://github.com/54yyyu/zotero-mcp/pull/906\n* fix(plugin): resume saved chats with a custom agent via session/load by @h4rm00n in https://github.com/54yyyu/zotero-mcp/pull/913\n* fix(read): text attachments: phrases across blocks, hit lines, and honest output by @rizakardas in https://github.com/54yyyu/zotero-mcp/pull/919\n* fix(cli): keep document text and read results intact; JSON argument errors under --json by @pinjun99 in https://github.com/54yyyu/zotero-mcp/pull/920\n* fix(plugin): use the native executable when the macOS npm Codex launcher fails by @archerrish in https://github.com/54yyyu/zotero-mcp/pull/924\n* fix(extract): read the PDF pages pdf-inspector leaves blank, and bump it to 1.27.1 by @josk0 in https://github.com/54yyyu/zotero-mcp/pull/926\n* fix(plugin): settle display-math sizing once per container width by @Lacus1025 in https://github.com/54yyyu/zotero-mcp/pull/939\n* feat(semantic): status, repair-db and db-inspect understand item-keyed records (#826, 4/9) by @mronkko in https://github.com/54yyyu/zotero-mcp/pull/841\n\n## New Contributors\n* @pinjun99 made their first contribution in https://github.com/54yyyu/zotero-mcp/pull/930\n* @Vaikri-costume made their first contribution in https://github.com/54yyyu/zotero-mcp/pull/936\n* @laanwj made their first contribution in https://github.com/54yyyu/zotero-mcp/pull/865\n* @raullenchai mad", "release_date": "2026-12-09T22:56:31Z", "release_url": "https://github.com/54yyyu/zotero-mcp/releases/tag/v0.18.0", "release_prerelease": 0, "release_assets": [{"name": "zotero-agent.xpi", "size": 338438, "url": "https://github.com/54yyyu/zotero-mcp/releases/download/v0.18.0/zotero-agent.xpi"}], "android_stores": [], "snapshots": [{"stars": 6564, "forks": 536, "issues": 105, "at": "2026-12-24T19:46:37Z"}, {"stars": 6564, "forks": 536, "issues": 105, "at": "2026-12-24T19:47:03Z"}, {"stars": 6564, "forks": 536, "issues": 105, "at": "2026-12-24T19:47:28Z"}, {"stars": 6566, "forks": 536, "issues": 105, "at": "2026-12-25T00:05:29Z"}, {"stars": 6566, "forks": 536, "issues": 105, "at": "2026-12-25T00:05:53Z"}, {"stars": 6566, "forks": 536, "issues": 105, "at": "2026-12-25T00:06:18Z"}, {"stars": 6569, "forks": 536, "issues": 105, "at": "2026-12-25T05:50:47Z"}, {"stars": 6569, "forks": 536, "issues": 105, "at": "2026-12-25T05:51:11Z"}, {"stars": 6569, "forks": 536, "issues": 105, "at": "2026-12-25T05:51:35Z"}, {"stars": 6574, "forks": 536, "issues": 105, "at": "2026-12-25T13:33:23Z"}, {"stars": 6574, "forks": 536, "issues": 105, "at": "2026-12-25T13:33:48Z"}, {"stars": 6574, "forks": 536, "issues": 105, "at": "2026-12-25T13:34:13Z"}, {"stars": 6575, "forks": 536, "issues": 104, "at": "2026-12-25T19:26:51Z"}, {"stars": 6575, "forks": 536, "issues": 104, "at": "2026-12-25T19:27:15Z"}, {"stars": 6575, "forks": 536, "issues": 104, "at": "2026-12-25T19:27:38Z"}, {"stars": 6575, "forks": 536, "issues": 104, "at": "2026-12-25T19:36:22Z"}, {"stars": 6575, "forks": 536, "issues": 104, "at": "2026-12-25T19:36:49Z"}, {"stars": 6575, "forks": 536, "issues": 104, "at": "2026-12-25T19:37:15Z"}, {"stars": 6575, "forks": 537, "issues": 105, "at": "2026-12-25T23:32:59Z"}, {"stars": 6575, "forks": 537, "issues": 105, "at": "2026-12-25T23:33:25Z"}, {"stars": 6575, "forks": 537, "issues": 105, "at": "2026-12-25T23:33:50Z"}, {"stars": 6576, "forks": 538, "issues": 105, "at": "2026-12-26T03:20:08Z"}, {"stars": 6576, "forks": 538, "issues": 105, "at": "2026-12-26T03:20:34Z"}, {"stars": 6576, "forks": 538, "issues": 105, "at": "2026-12-26T03:20:59Z"}, {"stars": 6584, "forks": 539, "issues": 113, "at": "2026-12-26T10:33:50Z"}, {"stars": 6584, "forks": 539, "issues": 113, "at": "2026-12-26T10:34:18Z"}, {"stars": 6584, "forks": 539, "issues": 113, "at": "2026-12-26T10:34:45Z"}, {"stars": 6589, "forks": 540, "issues": 113, "at": "2026-12-26T16:38:02Z"}, {"stars": 6589, "forks": 540, "issues": 113, "at": "2026-12-26T16:38:29Z"}, {"stars": 6589, "forks": 540, "issues": 113, "at": "2026-12-26T16:38:56Z"}, {"stars": 6595, "forks": 543, "issues": 113, "at": "2026-12-26T20:47:17Z"}, {"stars": 6595, "forks": 543, "issues": 113, "at": "2026-12-26T20:47:45Z"}, {"stars": 6595, "forks": 543, "issues": 113, "at": "2026-12-26T20:48:10Z"}, {"stars": 6600, "forks": 543, "issues": 113, "at": "2026-12-27T00:36:18Z"}, {"stars": 6600, "forks": 543, "issues": 113, "at": "2026-12-27T00:36:46Z"}, {"stars": 6600, "forks": 543, "issues": 113, "at": "2026-12-27T00:37:12Z"}, {"stars": 6620, "forks": 545, "issues": 113, "at": "2026-12-27T06:32:33Z"}, {"stars": 6620, "forks": 545, "issues": 113, "at": "2026-12-27T06:32:59Z"}, {"stars": 6620, "forks": 545, "issues": 113, "at": "2026-12-27T06:33:26Z"}, {"stars": 6657, "forks": 548, "issues": 118, "at": "2026-12-27T13:22:27Z"}, {"stars": 6657, "forks": 548, "issues": 118, "at": "2026-12-27T13:22:54Z"}, {"stars": 6657, "forks": 548, "issues": 118, "at": "2026-12-27T13:23:20Z"}, {"stars": 6660, "forks": 548, "issues": 118, "at": "2026-12-27T13:55:05Z"}, {"stars": 6660, "forks": 548, "issues": 118, "at": "2026-12-27T13:55:31Z"}, {"stars": 6660, "forks": 548, "issues": 118, "at": "2026-12-27T13:55:57Z"}, {"stars": 6676, "forks": 548, "issues": 118, "at": "2026-12-27T18:49:56Z"}, {"stars": 6676, "forks": 548, "issues": 118, "at": "2026-12-27T18:50:22Z"}, {"stars": 6676, "forks": 548, "issues": 118, "at": "2026-12-27T18:50:50Z"}, {"stars": 6680, "forks": 548, "issues": 118, "at": "2026-12-27T19:52:50Z"}, {"stars": 6680, "forks": 548, "issues": 118, "at": "2026-12-27T19:53:58Z"}, {"stars": 6680, "forks": 548, "issues": 118, "at": "2026-12-27T19:54:56Z"}, {"stars": 6688, "forks": 550, "issues": 119, "at": "2026-12-27T21:49:23Z"}, {"stars": 6688, "forks": 550, "issues": 119, "at": "2026-12-27T21:50:16Z"}, {"stars": 6688, "forks": 550, "issues": 119, "at": "2026-12-27T21:51:07Z"}, {"stars": 6688, "forks": 550, "issues": 119, "at": "2026-12-27T22:07:40Z"}, {"stars": 6688, "forks": 550, "issues": 119, "at": "2026-12-27T22:08:30Z"}, {"stars": 6688, "forks": 550, "issues": 119, "at": "2026-12-27T22:09:17Z"}, {"stars": 6691, "forks": 550, "issues": 119, "at": "2026-12-27T22:50:41Z"}, {"stars": 6693, "forks": 551, "issues": 121, "at": "2026-12-28T02:46:53Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

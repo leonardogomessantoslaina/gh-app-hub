@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>feishin · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/42182408?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>feishin</h1>
-        <div class="muted">jeffvli · jeffvli/feishin</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/42182408?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>feishin</h1>
+          <div class="muted">jeffvli · jeffvli/feishin</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.17.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="jeffvli/feishin" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://feishin.vercel.app" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/jeffvli/feishin" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="jeffvli/feishin" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://feishin.vercel.app" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/jeffvli/feishin" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A modern self-hosted music player.</p>
     <div class="metrics">
       <div class="metric"><b>★ 10.752</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 659</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=jellyfin">#jellyfin</a><a class="tag" href="../../../index.html?q=music-player">#music-player</a><a class="tag" href="../../../index.html?q=navidrome">#navidrome</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=subsonic">#subsonic</a><a class="tag" href="../../../index.html?q=subsonic-client">#subsonic-client</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -118,6 +112,20 @@ Thanks everyone for the quick bug reports and contributors who assisted in pushi
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-1.17.0-mac-arm64.dmg" download rel="noopener">⬇ Feishin-1.17.0-mac-arm64.dmg</a><span class="muted">204,5 MB</span></li><li class="asset-item"><a href="https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-1.17.0-mac-x64.dmg" download rel="noopener">⬇ Feishin-1.17.0-mac-x64.dmg</a><span class="muted">211,4 MB</span></li><li class="asset-item"><a href="https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-1.17.0-win-arm64.exe" download rel="noopener">⬇ Feishin-1.17.0-win-arm64.exe</a><span class="muted">173,4 MB</span></li><li class="asset-item"><a href="https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-1.17.0-win-x64.exe" download rel="noopener">⬇ Feishin-1.17.0-win-x64.exe</a><span class="muted">178,3 MB</span></li><li class="asset-item"><a href="https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-1.17.0-win.exe" download rel="noopener">⬇ Feishin-1.17.0-win.exe</a><span class="muted">350,8 MB</span></li><li class="asset-item"><a href="https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-linux-amd64.deb" download rel="noopener">⬇ Feishin-linux-amd64.deb</a><span class="muted">164,4 MB</span></li><li class="asset-item"><a href="https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-linux-arm64.AppImage" download rel="noopener">⬇ Feishin-linux-arm64.AppImage</a><span class="muted">201,4 MB</span></li><li class="asset-item"><a href="https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-linux-arm64.deb" download rel="noopener">⬇ Feishin-linux-arm64.deb</a><span class="muted">159,6 MB</span></li><li class="asset-item"><a href="https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-linux-x86_64.AppImage" download rel="noopener">⬇ Feishin-linux-x86_64.AppImage</a><span class="muted">201,3 MB</span></li><li class="asset-item"><a href="https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-1.17.0-mac-arm64.dmg.blockmap" download rel="noopener">⬇ Feishin-1.17.0-mac-arm64.dmg.blockmap</a><span class="muted">215 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A modern self-hosted music player.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=jellyfin">#jellyfin</a><a class="tag" href="../../../index.html?q=music-player">#music-player</a><a class="tag" href="../../../index.html?q=navidrome">#navidrome</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=subsonic">#subsonic</a><a class="tag" href="../../../index.html?q=subsonic-client">#subsonic-client</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 10.752 agora</span></div>
@@ -125,13 +133,22 @@ Thanks everyone for the quick bug reports and contributors who assisted in pushi
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="jeffvli/feishin" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://feishin.vercel.app" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "jeffvli/feishin", "name": "feishin", "owner": "jeffvli", "description": "A modern self-hosted music player.", "html_url": "https://github.com/jeffvli/feishin", "homepage": "https://feishin.vercel.app", "stars": 10752, "forks": 659, "language": "TypeScript", "topics": ["jellyfin", "music-player", "navidrome", "self-hosted", "subsonic", "subsonic-client"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/42182408?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T02:49:07Z", "last_pushed": "2026-12-27T15:52:13Z", "created_at": "2022-07-25T08:02:56Z", "updated_at": "2026-12-27T23:59:41Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:14Z", "release_tag": "v1.17.0", "release_name": "1.17.0", "release_body": "1.17.0 is here! This is a quick release due to a few breaking bugs introduced in 1.16.0.\r\n\r\nThanks everyone for the quick bug reports and contributors who assisted in pushing hotfixes.\r\n\r\n## Changed\r\n- Moved to a unified edit positioning between smart playlists and regular playlists (#2445) (Thanks @nova77)\r\n- When Player Repeat is set to \"off\", finishing the queue will now reset to the first song instead of staying at the end (#2453) (Thanks @msanlop)\r\n- Re-added Refresh button on the lyrics actions panel on the web client (Thanks @Allinen)\r\n\r\n## Fixed\r\n- Fixed web player crossfade stuck after song transition (#2466)\r\n- Fixed web player crossfade being bounded to a max of 10 seconds (#2466)\r\n- Fixed mpv player not correctly reinitializing on system wake (#2471)\r\n- Fixed broken header styling on the Settings page (Thanks @kgarner7)\r\n- Fixed metadata display on the \"Compact\" grid view cards\r\n- Fixed grid item height when all metadata rows are disabled (#2468) (Thanks @GerardGascon)\r\n- Fixed tray behavior on Linux (#2469) (Thanks @ilgabbo)\r\n- Fixed Minimize to Tray setting switch state (#2476) (Thanks @ilgabbo)\r\n- Fixed waveform seekbar erroring in certain cases (#2477) (Thanks @ilgabbo)\r\n- Fixed glassy dark theme inconsistent positioning of the playerbar and sidebar player\r\n- Fixed sidebar player showing up on the Now Playing route when no applicable panels are enabled (#2458)\r\n- Fixed item table from erroring when scrolling fast (#2474)\r\n- Fixed maximize button on the playerbar image to expand into the sidebar being hidden\r\n- Fixed incorrect border-radius rounding on images in some places\r\n\r\n## What's Changed\r\n* feat(player): add setting to restart queue on end by @msanlop in https://github.com/jeffvli/feishin/pull/2453\r\n* FIX: tray icon missing on Linux and app not exiting with \"Exit to tray\" by @ilgabbo in https://github.com/jeffvli/feishin/pull/2469\r\n* fix(library): keep grid item height when all rows are disabled by @GerardGascon in https://github.com/jeffvli/feishin/pull/2468\r\n* feat(library): unify smart playlist editing with the edit button by @nova77 in https://github.com/jeffvli/feishin/pull/2445\r\n* feat: refresh lyrics on web client by @Allinen in https://github.com/jeffvli/feishin/pull/2447\r\n* fix(ui): show correct state for minimize to tray switch by @ilgabbo in https://github.com/jeffvli/feishin/pull/2476\r\n* fix(player): guard waveform seek against infinite stream duration (#2… by @ilgabbo in https://github.com/jeffvli/feishin/pull/2477\r\n\r\n## New Contributors\r\n* @msanlop made their first contribution in https://github.com/jeffvli/feishin/pull/2453\r\n\r\n**Full Changelog**: https://github.com/jeffvli/feishin/compare/v1.16.0...v1.17.0", "release_date": "2026-09-15T08:42:26Z", "release_url": "https://github.com/jeffvli/feishin/releases/tag/v1.17.0", "release_prerelease": 0, "release_assets": [{"name": "Feishin-1.17.0-mac-arm64.dmg", "size": 214442295, "url": "https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-1.17.0-mac-arm64.dmg"}, {"name": "Feishin-1.17.0-mac-x64.dmg", "size": 221650796, "url": "https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-1.17.0-mac-x64.dmg"}, {"name": "Feishin-1.17.0-win-arm64.exe", "size": 181846214, "url": "https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-1.17.0-win-arm64.exe"}, {"name": "Feishin-1.17.0-win-x64.exe", "size": 187002825, "url": "https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-1.17.0-win-x64.exe"}, {"name": "Feishin-1.17.0-win.exe", "size": 367842088, "url": "https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-1.17.0-win.exe"}, {"name": "Feishin-linux-amd64.deb", "size": 172423996, "url": "https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-linux-amd64.deb"}, {"name": "Feishin-linux-arm64.AppImage", "size": 211197934, "url": "https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-linux-arm64.AppImage"}, {"name": "Feishin-linux-arm64.deb", "size": 167400156, "url": "https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-linux-arm64.deb"}, {"name": "Feishin-linux-x86_64.AppImage", "size": 211054541, "url": "https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-linux-x86_64.AppImage"}, {"name": "Feishin-1.17.0-mac-arm64.dmg.blockmap", "size": 219869, "url": "https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-1.17.0-mac-arm64.dmg.blockmap"}], "android_stores": [], "snapshots": [{"stars": 10750, "forks": 658, "issues": 406, "at": "2026-12-27T22:52:19Z"}, {"stars": 10752, "forks": 659, "issues": 407, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

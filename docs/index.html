@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GitHub App Hub — catálogo de aplicações</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>GitHub App Hub — loja de aplicações open source</title>
 <link rel="stylesheet" href="./style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -15,220 +17,237 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="./index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="./index.html" class="active">Catálogo</a>
-    <a href="./ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="./index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <button type="button" class="nav-tab active" data-tab="explore" aria-current="page">🧭 Explorar</button><button type="button" class="nav-tab" data-tab="charts">🏆 Top Charts</button><a href="./ia/index.html">✨ IA</a><button type="button" class="nav-tab" data-tab="library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></button>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="./downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="./downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
 <section class="apk-banner"><p><b>Instale o App Hub no Android</b> — o catálogo completo dentro de um aplicativo, com busca offline e atualização automática.</p><a class="btn primary" href="./downloads/app-hub.apk" download>⬇ App Hub (APK)</a></section>
 
-<section class="hero">
-  <div>
-    <h1>Catálogo de aplicações open source no GitHub</h1>
-    <p>Um índice atualizado sozinho, com 3.058 projetos coletados direto da API do GitHub.
-       Filtre por linguagem, ordene por popularidade e abra o código-fonte de cada um.</p>
-  </div>
-  <div class="stats">
-    <div class="stat"><b id="st-apps">3.058</b><span>aplicações catalogadas</span></div>
-    <div class="stat"><b id="st-apk">466</b><span>com APK pronto</span></div>
-    <div class="stat"><b id="st-stars">45.233.151</b><span>estrelas somadas</span></div>
-    <div class="stat"><b>12</b><span>linguagens mapeadas</span></div>
-  </div>
-</section>
-
-<section class="toolbar">
-  <div class="field">
-    <label for="q">Buscar no catálogo</label>
-    <input id="q" type="search" autocomplete="off" spellcheck="false"
-           placeholder="Nome, descrição, tópico ou dono do repositório…"
-           aria-label="Buscar no catálogo">
-  </div>
-  <div class="field">
-    <span class="field-label">Ordenar por</span>
-    <div class="seg" id="sort-seg" role="group" aria-label="Ordenar por">
-      <button type="button" data-sort="stars" class="active">Mais estrelas</button>
-      <button type="button" data-sort="updated">Atualizadas recentemente</button>
-      <button type="button" data-sort="new">Adicionadas recentemente</button>
-      <button type="button" data-sort="name">Nome (A–Z)</button>
+<section class="store-head">
+  <div class="store-head-top">
+    <div>
+      <h1 id="store-title">Explorar aplicativos</h1>
+      <p class="muted" id="store-subtitle" style="margin:0">Descubra, instale APKs e acompanhe releases open source direto do GitHub.</p>
+    </div>
+    <div class="store-kpis">
+      <span class="store-kpi"><b id="st-apps">3.058</b> apps</span>
+      <span class="store-kpi"><b id="st-apk">466</b> APKs</span>
+      <span class="store-kpi"><b id="st-stars">45.233.151</b> ★</span>
     </div>
   </div>
-</section>
-<section class="field-block">
-  <span class="field-label">Filtrar por linguagem</span>
-  <div class="tags" id="lang-filter" style="margin-bottom:12px"><span class="tag lang" style="--c:#3572A5" data-lang="Python">Python <b>753</b></span><span class="tag lang" style="--c:#3178c6" data-lang="TypeScript">TypeScript <b>541</b></span><span class="tag lang" style="--c:#dea584" data-lang="Rust">Rust <b>287</b></span><span class="tag lang" style="--c:#f1e05a" data-lang="JavaScript">JavaScript <b>261</b></span><span class="tag lang" style="--c:#A97BFF" data-lang="Kotlin">Kotlin <b>253</b></span><span class="tag lang" style="--c:#00ADD8" data-lang="Go">Go <b>242</b></span><span class="tag lang" style="--c:#b07219" data-lang="Java">Java <b>117</b></span><span class="tag lang" style="--c:#00B4AB" data-lang="Dart">Dart <b>64</b></span><span class="tag lang" style="--c:#e34c26" data-lang="HTML">HTML <b>62</b></span><span class="tag lang" style="--c:#f34b7d" data-lang="C++">C++ <b>45</b></span><span class="tag lang" style="--c:#F05138" data-lang="Swift">Swift <b>37</b></span><span class="tag lang" style="--c:#4F5D95" data-lang="PHP">PHP <b>37</b></span></div>
-  <div class="filter-row">
-    <div class="quick-filters" id="mode-filter" role="group" aria-label="Filtrar por tipo de instalação">
+
+  <div class="search-shell">
+    <span class="search-ico" aria-hidden="true">🔍</span>
+    <label for="q" class="sr-only">Buscar aplicativos no catálogo</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Buscar apps, jogos, ferramentas ou desenvolvedores…"
+           aria-label="Buscar no catálogo">
+    <button type="button" id="q-clear" class="search-clear" aria-label="Limpar busca" hidden>×</button>
+  </div>
+
+  <div class="cat-rail" id="cat-rail" role="group" aria-label="Categorias da loja">
+    <button type="button" class="cat-chip active" data-cat="">✨ Todos</button>
+    <button type="button" class="cat-chip" data-cat="android">📱 Android</button>
+    <button type="button" class="cat-chip" data-cat="ai">🤖 IA &amp; Agentes</button>
+    <button type="button" class="cat-chip" data-cat="tools">🛠️ Ferramentas</button>
+    <button type="button" class="cat-chip" data-cat="media">🎵 Mídia &amp; Leitura</button>
+    <button type="button" class="cat-chip" data-cat="privacy">🔒 Privacidade</button>
+    <button type="button" class="cat-chip" data-cat="web">🌐 Web &amp; Self-hosted</button>
+    <button type="button" class="cat-chip" data-cat="dev">💻 Dev</button>
+  </div>
+
+  <div class="store-controls">
+    <div class="quick-filters" id="mode-filter" role="group" aria-label="Filtrar por formato de uso">
       <button type="button" class="q-chip active" data-mode="">Todos</button>
       <button type="button" class="q-chip" data-mode="apk">⬇ Com APK <span class="n" id="mode-apk-count">466</span></button>
       <button type="button" class="q-chip" data-mode="web">🌐 Web (Navegador) <span class="n" id="mode-web-count">1.955</span></button>
       <button type="button" class="q-chip" data-mode="termux">&gt;_ Linha de comando <span class="n" id="mode-cli-count">637</span></button>
-      <button type="button" class="q-chip" data-mode="fav">★ Favoritos <span class="n" id="fav-count">0</span></button>
+      <button type="button" class="q-chip" data-mode="fav">★ Biblioteca <span class="n" id="fav-count">0</span></button>
     </div>
+
+    <div class="seg" id="sort-seg" role="group" aria-label="Ordenar por">
+      <button type="button" data-sort="stars" class="active">Em alta</button>
+      <button type="button" data-sort="updated">Atualizados</button>
+      <button type="button" data-sort="new">Novos</button>
+      <button type="button" data-sort="name">A–Z</button>
+    </div>
+  </div>
+
+  <div class="result-bar">
+    <p class="muted" id="result-count" role="status" aria-live="polite"></p>
     <label class="apk-filter"><input type="checkbox" id="only-apk"> Só com APK (<span id="apk-count">466</span>)</label>
   </div>
+
+  <details class="lang-drawer">
+    <summary>Filtrar por linguagem</summary>
+    <div class="tags" id="lang-filter"><span class="tag lang" style="--c:#3572A5" data-lang="Python">Python <b>753</b></span><span class="tag lang" style="--c:#3178c6" data-lang="TypeScript">TypeScript <b>541</b></span><span class="tag lang" style="--c:#dea584" data-lang="Rust">Rust <b>287</b></span><span class="tag lang" style="--c:#f1e05a" data-lang="JavaScript">JavaScript <b>261</b></span><span class="tag lang" style="--c:#A97BFF" data-lang="Kotlin">Kotlin <b>253</b></span><span class="tag lang" style="--c:#00ADD8" data-lang="Go">Go <b>242</b></span><span class="tag lang" style="--c:#b07219" data-lang="Java">Java <b>117</b></span><span class="tag lang" style="--c:#00B4AB" data-lang="Dart">Dart <b>64</b></span><span class="tag lang" style="--c:#e34c26" data-lang="HTML">HTML <b>62</b></span><span class="tag lang" style="--c:#f34b7d" data-lang="C++">C++ <b>45</b></span><span class="tag lang" style="--c:#F05138" data-lang="Swift">Swift <b>37</b></span><span class="tag lang" style="--c:#4F5D95" data-lang="PHP">PHP <b>37</b></span></div>
+  </details>
 </section>
-<p class="muted" id="result-count" role="status" aria-live="polite"></p>
 <section id="grid" class="grid"><article class="card">
     <a class="card-top" href="app/codecrafters-io/build-your-own-x/index.html" title="Abrir página de build-your-own-x (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/58904235?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>build-your-own-x</h3><div class="muted">codecrafters-io/build-your-own-x</div></div>
+      <img src="https://avatars.githubusercontent.com/u/58904235?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>build-your-own-x</h3><div class="muted">codecrafters-io</div></div>
     </a>
     <p class="desc">Master programming by recreating your favorite technologies from scratch.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#888">Markdown</span><span class="tag">#awesome-list</span><span class="tag">#free</span><span class="tag">#programming</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#888">Markdown</span><span class="tag">#awesome-list</span><span class="tag">#free</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 571.628</span>
       <span title="forks">⑂ 53.251</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="codecrafters-io/build-your-own-x" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/codecrafters-io/build-your-own-x/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="codecrafters-io/build-your-own-x" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/codecrafters-io/build-your-own-x/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/codecrafters-io/build-your-own-x" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/sindresorhus/awesome/index.html" title="Abrir página de awesome (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/170270?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>awesome</h3><div class="muted">sindresorhus/awesome</div></div>
+      <img src="https://avatars.githubusercontent.com/u/170270?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>awesome</h3><div class="muted">sindresorhus</div></div>
     </a>
     <p class="desc">😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]</p>
-    <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag">#awesome</span><span class="tag">#awesome-list</span><span class="tag">#lists</span></div>
+    <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag">#awesome</span><span class="tag">#awesome-list</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 559.726</span>
       <span title="forks">⑂ 39.348</span>
       <span class="muted">CC0-1.0</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="sindresorhus/awesome" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/sindresorhus/awesome/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="sindresorhus/awesome" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/sindresorhus/awesome/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/sindresorhus/awesome" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/morluto/rea/index.html" title="Abrir página de rea (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/76467478?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>rea</h3><div class="muted">morluto/rea</div></div>
+      <img src="https://avatars.githubusercontent.com/u/76467478?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>rea</h3><div class="muted">morluto</div></div>
     </a>
     <p class="desc">Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#agent-skills</span><span class="tag">#ai</span><span class="tag">#android</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#agent-skills</span><span class="tag">#ai</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 513.152</span>
       <span title="forks">⑂ 121.695</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="morluto/rea" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/morluto/rea/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="morluto/rea" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/morluto/rea/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/morluto/rea" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/public-apis/public-apis/index.html" title="Abrir página de public-apis (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/51121562?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>public-apis</h3><div class="muted">public-apis/public-apis</div></div>
+      <img src="https://avatars.githubusercontent.com/u/51121562?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>public-apis</h3><div class="muted">public-apis</div></div>
     </a>
     <p class="desc">A collective list of free APIs</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#api</span><span class="tag">#apis</span><span class="tag">#dataset</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#api</span><span class="tag">#apis</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 506.749</span>
       <span title="forks">⑂ 57.877</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="public-apis/public-apis" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/public-apis/public-apis/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="public-apis/public-apis" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/public-apis/public-apis/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/freeCodeCamp/freeCodeCamp/index.html" title="Abrir página de freeCodeCamp (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/9892522?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>freeCodeCamp</h3><div class="muted">freeCodeCamp/freeCodeCamp</div></div>
+      <img src="https://avatars.githubusercontent.com/u/9892522?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>freeCodeCamp</h3><div class="muted">freeCodeCamp</div></div>
     </a>
     <p class="desc">freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#careers</span><span class="tag">#certification</span><span class="tag">#community</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#careers</span><span class="tag">#certification</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 460.651</span>
       <span title="forks">⑂ 46.898</span>
       <span class="muted">BSD-3-Clause</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="freeCodeCamp/freeCodeCamp" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/freeCodeCamp/freeCodeCamp/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="freeCodeCamp/freeCodeCamp" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/freeCodeCamp/freeCodeCamp/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/freeCodeCamp/freeCodeCamp" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/EbookFoundation/free-programming-books/index.html" title="Abrir página de free-programming-books (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/14127308?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>free-programming-books</h3><div class="muted">EbookFoundation/free-programming-books</div></div>
+      <img src="https://avatars.githubusercontent.com/u/14127308?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>free-programming-books</h3><div class="muted">EbookFoundation</div></div>
     </a>
     <p class="desc">:books: Freely available programming books</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#books</span><span class="tag">#education</span><span class="tag">#hacktoberfest</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#books</span><span class="tag">#education</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 404.485</span>
       <span title="forks">⑂ 67.443</span>
       <span class="muted">CC-BY-4.0</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="EbookFoundation/free-programming-books" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/EbookFoundation/free-programming-books/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="EbookFoundation/free-programming-books" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/EbookFoundation/free-programming-books/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/EbookFoundation/free-programming-books" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/openclaw/openclaw/index.html" title="Abrir página de openclaw (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/252820863?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>openclaw</h3><div class="muted">openclaw/openclaw</div></div>
+      <img src="https://avatars.githubusercontent.com/u/252820863?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>openclaw</h3><div class="muted">openclaw</div></div>
     </a>
     <p class="desc">The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 </p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#ai</span><span class="tag">#assistant</span><span class="tag">#crustacean</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#ai</span><span class="tag">#assistant</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 396.946</span>
       <span title="forks">⑂ 83.314</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="openclaw/openclaw" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/openclaw/openclaw/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="openclaw/openclaw" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/openclaw/openclaw/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/donnemartin/system-design-primer/index.html" title="Abrir página de system-design-primer (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/5458997?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>system-design-primer</h3><div class="muted">donnemartin/system-design-primer</div></div>
+      <img src="https://avatars.githubusercontent.com/u/5458997?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>system-design-primer</h3><div class="muted">donnemartin</div></div>
     </a>
     <p class="desc">Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#design</span><span class="tag">#design-patterns</span><span class="tag">#design-system</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#design</span><span class="tag">#design-patterns</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 381.787</span>
       <span title="forks">⑂ 59.642</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="donnemartin/system-design-primer" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/donnemartin/system-design-primer/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="donnemartin/system-design-primer" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/donnemartin/system-design-primer/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/nilbuild/developer-roadmap/index.html" title="Abrir página de developer-roadmap (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/4921183?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>developer-roadmap</h3><div class="muted">nilbuild/developer-roadmap</div></div>
+      <img src="https://avatars.githubusercontent.com/u/4921183?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>developer-roadmap</h3><div class="muted">nilbuild</div></div>
     </a>
     <p class="desc">Interactive roadmaps, guides and other educational content to help developers grow in their careers.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#angular-roadmap</span><span class="tag">#backend-roadmap</span><span class="tag">#blockchain-roadmap</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#angular-roadmap</span><span class="tag">#backend-roadmap</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 374.693</span>
       <span title="forks">⑂ 45.562</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="nilbuild/developer-roadmap" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/nilbuild/developer-roadmap/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="nilbuild/developer-roadmap" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/nilbuild/developer-roadmap/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/nilbuild/developer-roadmap" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/jwasham/coding-interview-university/index.html" title="Abrir página de coding-interview-university (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/3771963?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>coding-interview-university</h3><div class="muted">jwasham/coding-interview-university</div></div>
+      <img src="https://avatars.githubusercontent.com/u/3771963?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>coding-interview-university</h3><div class="muted">jwasham</div></div>
     </a>
     <p class="desc">A complete computer science study plan to become a software engineer.</p>
-    <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag">#algorithm</span><span class="tag">#algorithms</span><span class="tag">#coding-interview</span></div>
+    <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag">#algorithm</span><span class="tag">#algorithms</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 366.200</span>
       <span title="forks">⑂ 85.225</span>
       <span class="muted">CC-BY-SA-4.0</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="jwasham/coding-interview-university" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/jwasham/coding-interview-university/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="jwasham/coding-interview-university" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/jwasham/coding-interview-university/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/jwasham/coding-interview-university" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/mattpocock/skills/index.html" title="Abrir página de skills (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/28293365?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>skills</h3><div class="muted">mattpocock/skills</div></div>
+      <img src="https://avatars.githubusercontent.com/u/28293365?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>skills</h3><div class="muted">mattpocock</div></div>
     </a>
     <p class="desc">Skills for Real Engineers. Straight from my .agents directory.</p>
     <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#89e051">Shell</span></div>
@@ -237,118 +256,118 @@
       <span title="forks">⑂ 30.370</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="mattpocock/skills" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/mattpocock/skills/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="mattpocock/skills" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/mattpocock/skills/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/awesome-selfhosted/awesome-selfhosted/index.html" title="Abrir página de awesome-selfhosted (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/24270415?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>awesome-selfhosted</h3><div class="muted">awesome-selfhosted/awesome-selfhosted</div></div>
+      <img src="https://avatars.githubusercontent.com/u/24270415?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>awesome-selfhosted</h3><div class="muted">awesome-selfhosted</div></div>
     </a>
     <p class="desc">A list of Free Software network services and web applications which can be hosted on your own servers</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag">#awesome</span><span class="tag">#awesome-list</span><span class="tag">#cloud</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag">#awesome</span><span class="tag">#awesome-list</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 350.659</span>
       <span title="forks">⑂ 16.291</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="awesome-selfhosted/awesome-selfhosted" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/awesome-selfhosted/awesome-selfhosted/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="awesome-selfhosted/awesome-selfhosted" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/awesome-selfhosted/awesome-selfhosted/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/awesome-selfhosted/awesome-selfhosted" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/obra/superpowers/index.html" title="Abrir página de superpowers (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/45416?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>superpowers</h3><div class="muted">obra/superpowers</div></div>
+      <img src="https://avatars.githubusercontent.com/u/45416?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>superpowers</h3><div class="muted">obra</div></div>
     </a>
     <p class="desc">An agentic skills framework &amp; software development methodology that works.</p>
-    <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag lang" style="--c:#89e051">Shell</span><span class="tag">#ai</span><span class="tag">#brainstorming</span><span class="tag">#coding</span></div>
+    <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag lang" style="--c:#89e051">Shell</span><span class="tag">#ai</span><span class="tag">#brainstorming</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 344.688</span>
       <span title="forks">⑂ 30.554</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="obra/superpowers" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/obra/superpowers/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="obra/superpowers" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/obra/superpowers/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/obra/superpowers" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/vinta/awesome-python/index.html" title="Abrir página de awesome-python (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/652070?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>awesome-python</h3><div class="muted">vinta/awesome-python</div></div>
+      <img src="https://avatars.githubusercontent.com/u/652070?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>awesome-python</h3><div class="muted">vinta</div></div>
     </a>
     <p class="desc">The definitive list that answers &quot;I want to do X in Python, which tool should I use?&quot;</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#awesome</span><span class="tag">#awesome-list</span><span class="tag">#python</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#awesome</span><span class="tag">#awesome-list</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 342.978</span>
       <span title="forks">⑂ 29.283</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="vinta/awesome-python" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/vinta/awesome-python/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="vinta/awesome-python" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/vinta/awesome-python/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/vinta/awesome-python" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/affaan-m/ECC/index.html" title="Abrir página de ECC (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/124439313?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>ECC</h3><div class="muted">affaan-m/ECC</div></div>
+      <img src="https://avatars.githubusercontent.com/u/124439313?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>ECC</h3><div class="muted">affaan-m</div></div>
     </a>
     <p class="desc">The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor …</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#f1e05a">JavaScript</span><span class="tag">#ai-agents</span><span class="tag">#anthropic</span><span class="tag">#claude</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#f1e05a">JavaScript</span><span class="tag">#ai-agents</span><span class="tag">#anthropic</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 330.608</span>
       <span title="forks">⑂ 48.144</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="affaan-m/ECC" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/affaan-m/ECC/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="affaan-m/ECC" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/affaan-m/ECC/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/deepseek-ai/deepseek-harness/index.html" title="Abrir página de deepseek-harness (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/148330874?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>deepseek-harness</h3><div class="muted">deepseek-ai/deepseek-harness</div></div>
+      <img src="https://avatars.githubusercontent.com/u/148330874?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>deepseek-harness</h3><div class="muted">deepseek-ai</div></div>
     </a>
     <p class="desc">DeepSeek Harness: Everything is a Plugin.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#ai-agents</span><span class="tag">#cordis</span><span class="tag">#dsh</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#ai-agents</span><span class="tag">#cordis</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 301.409</span>
       <span title="forks">⑂ 37.984</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="deepseek-ai/deepseek-harness" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/deepseek-ai/deepseek-harness/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="deepseek-ai/deepseek-harness" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/deepseek-ai/deepseek-harness/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/practical-tutorials/project-based-learning/index.html" title="Abrir página de project-based-learning (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/89421154?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>project-based-learning</h3><div class="muted">practical-tutorials/project-based-learning</div></div>
+      <img src="https://avatars.githubusercontent.com/u/89421154?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>project-based-learning</h3><div class="muted">practical-tutorials</div></div>
     </a>
     <p class="desc">Curated list of project-based tutorials</p>
-    <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#beginner-project</span><span class="tag">#cpp</span><span class="tag">#golang</span></div>
+    <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#beginner-project</span><span class="tag">#cpp</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 292.499</span>
       <span title="forks">⑂ 36.997</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="practical-tutorials/project-based-learning" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/practical-tutorials/project-based-learning/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="practical-tutorials/project-based-learning" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/practical-tutorials/project-based-learning/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/practical-tutorials/project-based-learning" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/NousResearch/hermes-agent/index.html" title="Abrir página de hermes-agent (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/134168893?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>hermes-agent</h3><div class="muted">NousResearch/hermes-agent</div></div>
+      <img src="https://avatars.githubusercontent.com/u/134168893?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>hermes-agent</h3><div class="muted">NousResearch</div></div>
     </a>
     <p class="desc">The agent that grows with you</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#ai</span><span class="tag">#ai-agent</span><span class="tag">#ai-agents</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#ai</span><span class="tag">#ai-agent</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 276.762</span>
       <span title="forks">⑂ 63.618</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="NousResearch/hermes-agent" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/NousResearch/hermes-agent/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="NousResearch/hermes-agent" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/NousResearch/hermes-agent/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/torvalds/linux/index.html" title="Abrir página de linux (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/1024025?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>linux</h3><div class="muted">torvalds/linux</div></div>
+      <img src="https://avatars.githubusercontent.com/u/1024025?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>linux</h3><div class="muted">torvalds</div></div>
     </a>
     <p class="desc">Linux kernel source tree</p>
     <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag lang" style="--c:#555555">C</span></div>
@@ -357,28 +376,28 @@
       <span title="forks">⑂ 66.905</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="torvalds/linux" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/torvalds/linux/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="torvalds/linux" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/torvalds/linux/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/torvalds/linux" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/react/react/index.html" title="Abrir página de react (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/102812?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>react</h3><div class="muted">react/react</div></div>
+      <img src="https://avatars.githubusercontent.com/u/102812?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>react</h3><div class="muted">react</div></div>
     </a>
     <p class="desc">The library for web and native user interfaces.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#f1e05a">JavaScript</span><span class="tag">#declarative</span><span class="tag">#frontend</span><span class="tag">#javascript</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#f1e05a">JavaScript</span><span class="tag">#declarative</span><span class="tag">#frontend</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 251.676</span>
       <span title="forks">⑂ 51.927</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="react/react" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/react/react/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="react/react" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/react/react/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/react/react" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/multica-ai/andrej-karpathy-skills/index.html" title="Abrir página de andrej-karpathy-skills (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/254743058?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>andrej-karpathy-skills</h3><div class="muted">multica-ai/andrej-karpathy-skills</div></div>
+      <img src="https://avatars.githubusercontent.com/u/254743058?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>andrej-karpathy-skills</h3><div class="muted">multica-ai</div></div>
     </a>
     <p class="desc">A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.</p>
     <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span></div>
@@ -387,13 +406,13 @@
       <span title="forks">⑂ 24.242</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="multica-ai/andrej-karpathy-skills" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/multica-ai/andrej-karpathy-skills/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="multica-ai/andrej-karpathy-skills" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/multica-ai/andrej-karpathy-skills/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/multica-ai/andrej-karpathy-skills" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/anomalyco/opencode/index.html" title="Abrir página de opencode (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/66570915?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>opencode</h3><div class="muted">anomalyco/opencode</div></div>
+      <img src="https://avatars.githubusercontent.com/u/66570915?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>opencode</h3><div class="muted">anomalyco</div></div>
     </a>
     <p class="desc">The open source coding agent.</p>
     <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#dea584">Rust</span></div>
@@ -402,118 +421,118 @@
       <span title="forks">⑂ 32.839</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="anomalyco/opencode" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/anomalyco/opencode/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="anomalyco/opencode" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/anomalyco/opencode/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/anomalyco/opencode" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/TheAlgorithms/Python/index.html" title="Abrir página de Python (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/20487725?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>Python</h3><div class="muted">TheAlgorithms/Python</div></div>
+      <img src="https://avatars.githubusercontent.com/u/20487725?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>Python</h3><div class="muted">TheAlgorithms</div></div>
     </a>
     <p class="desc">All Algorithms implemented in Python</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#algorithm</span><span class="tag">#algorithm-competitions</span><span class="tag">#algorithms-implemented</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#algorithm</span><span class="tag">#algorithm-competitions</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 227.048</span>
       <span title="forks">⑂ 51.419</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="TheAlgorithms/Python" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/TheAlgorithms/Python/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="TheAlgorithms/Python" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/TheAlgorithms/Python/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/TheAlgorithms/Python" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/firecrawl/firecrawl/index.html" title="Abrir página de firecrawl (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/135057108?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>firecrawl</h3><div class="muted">firecrawl/firecrawl</div></div>
+      <img src="https://avatars.githubusercontent.com/u/135057108?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>firecrawl</h3><div class="muted">firecrawl</div></div>
     </a>
     <p class="desc">Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#ai</span><span class="tag">#ai-agents</span><span class="tag">#ai-crawler</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#ai</span><span class="tag">#ai-agents</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 224.718</span>
       <span title="forks">⑂ 11.727</span>
       <span class="muted">AGPL-3.0</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="firecrawl/firecrawl" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/firecrawl/firecrawl/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="firecrawl/firecrawl" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/firecrawl/firecrawl/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/DietrichGebert/ponytail/index.html" title="Abrir página de ponytail (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/137048761?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>ponytail</h3><div class="muted">DietrichGebert/ponytail</div></div>
+      <img src="https://avatars.githubusercontent.com/u/137048761?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>ponytail</h3><div class="muted">DietrichGebert</div></div>
     </a>
     <p class="desc">Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#f1e05a">JavaScript</span><span class="tag">#agent-skills</span><span class="tag">#ai-agents</span><span class="tag">#claude</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#f1e05a">JavaScript</span><span class="tag">#agent-skills</span><span class="tag">#ai-agents</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 220.734</span>
       <span title="forks">⑂ 13.135</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="DietrichGebert/ponytail" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/DietrichGebert/ponytail/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="DietrichGebert/ponytail" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/DietrichGebert/ponytail/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/yt-dlp/yt-dlp/index.html" title="Abrir página de yt-dlp (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/79589310?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>yt-dlp</h3><div class="muted">yt-dlp/yt-dlp</div></div>
+      <img src="https://avatars.githubusercontent.com/u/79589310?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>yt-dlp</h3><div class="muted">yt-dlp</div></div>
     </a>
     <p class="desc">A feature-rich command-line audio/video downloader</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#cli</span><span class="tag">#downloader</span><span class="tag">#python</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#cli</span><span class="tag">#downloader</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 218.983</span>
       <span title="forks">⑂ 19.442</span>
       <span class="muted">Unlicense</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="yt-dlp/yt-dlp" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/yt-dlp/yt-dlp/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="yt-dlp/yt-dlp" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/yt-dlp/yt-dlp/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/stablyai/orca/index.html" title="Abrir página de orca (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/127256420?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>orca</h3><div class="muted">stablyai/orca</div></div>
+      <img src="https://avatars.githubusercontent.com/u/127256420?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>orca</h3><div class="muted">stablyai</div></div>
     </a>
     <p class="desc">Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.</p>
-    <div class="tags"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (android-v0.0.85 · 128,9 MB)">⬇ APK</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#ade</span><span class="tag">#agent-ide</span><span class="tag">#ai-agents</span></div>
+    <div class="tags"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (android-v0.0.85 · 128,9 MB)">⬇ APK</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#ade</span><span class="tag">#agent-ide</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 218.313</span>
       <span title="forks">⑂ 14.248</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="stablyai/orca" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/stablyai/orca/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="stablyai/orca" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/stablyai/orca/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/stablyai/orca" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/n8n-io/n8n/index.html" title="Abrir página de n8n (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/45487711?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>n8n</h3><div class="muted">n8n-io/n8n</div></div>
+      <img src="https://avatars.githubusercontent.com/u/45487711?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>n8n</h3><div class="muted">n8n-io</div></div>
     </a>
     <p class="desc">Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#ai</span><span class="tag">#apis</span><span class="tag">#automation</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#ai</span><span class="tag">#apis</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 215.790</span>
       <span title="forks">⑂ 62.018</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="n8n-io/n8n" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/n8n-io/n8n/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="n8n-io/n8n" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/n8n-io/n8n/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/ossu/computer-science/index.html" title="Abrir página de computer-science (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/14957346?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>computer-science</h3><div class="muted">ossu/computer-science</div></div>
+      <img src="https://avatars.githubusercontent.com/u/14957346?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>computer-science</h3><div class="muted">ossu</div></div>
     </a>
     <p class="desc">🎓 Path to a free self-taught education in Computer Science!</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#e34c26">HTML</span><span class="tag">#awesome-list</span><span class="tag">#computer-science</span><span class="tag">#courses</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#e34c26">HTML</span><span class="tag">#awesome-list</span><span class="tag">#computer-science</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 214.074</span>
       <span title="forks">⑂ 26.594</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="ossu/computer-science" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/ossu/computer-science/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="ossu/computer-science" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/ossu/computer-science/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/ossu/computer-science" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/anthropics/skills/index.html" title="Abrir página de skills (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/76263028?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>skills</h3><div class="muted">anthropics/skills</div></div>
+      <img src="https://avatars.githubusercontent.com/u/76263028?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>skills</h3><div class="muted">anthropics</div></div>
     </a>
     <p class="desc">Public repository for Agent Skills</p>
     <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#agent-skills</span></div>
@@ -522,133 +541,133 @@
       <span title="forks">⑂ 24.837</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="anthropics/skills" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/anthropics/skills/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="anthropics/skills" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/anthropics/skills/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/DigitalPlatDev/FreeDomain/index.html" title="Abrir página de FreeDomain (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/126394654?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>FreeDomain</h3><div class="muted">DigitalPlatDev/FreeDomain</div></div>
+      <img src="https://avatars.githubusercontent.com/u/126394654?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>FreeDomain</h3><div class="muted">DigitalPlatDev</div></div>
     </a>
     <p class="desc">Free domain registration and practical DNS learning resources for everyone.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#888">Markdown</span><span class="tag">#digitalplat</span><span class="tag">#dns</span><span class="tag">#dns-tutorial</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#888">Markdown</span><span class="tag">#digitalplat</span><span class="tag">#dns</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 212.644</span>
       <span title="forks">⑂ 4.758</span>
       <span class="muted">AGPL-3.0</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="DigitalPlatDev/FreeDomain" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/DigitalPlatDev/FreeDomain/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="DigitalPlatDev/FreeDomain" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/DigitalPlatDev/FreeDomain/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/DigitalPlatDev/FreeDomain" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/microsoft/markitdown/index.html" title="Abrir página de markitdown (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/6154722?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>markitdown</h3><div class="muted">microsoft/markitdown</div></div>
+      <img src="https://avatars.githubusercontent.com/u/6154722?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>markitdown</h3><div class="muted">microsoft</div></div>
     </a>
     <p class="desc">Python tool for converting files and office documents to Markdown.</p>
-    <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#autogen</span><span class="tag">#autogen-extension</span><span class="tag">#langchain</span></div>
+    <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#autogen</span><span class="tag">#autogen-extension</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 204.945</span>
       <span title="forks">⑂ 15.789</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="microsoft/markitdown" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/microsoft/markitdown/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="microsoft/markitdown" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/microsoft/markitdown/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/massgravel/Microsoft-Activation-Scripts/index.html" title="Abrir página de Microsoft-Activation-Scripts (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/59795046?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>Microsoft-Activation-Scripts</h3><div class="muted">massgravel/Microsoft-Activation-Scripts</div></div>
+      <img src="https://avatars.githubusercontent.com/u/59795046?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>Microsoft-Activation-Scripts</h3><div class="muted">massgravel</div></div>
     </a>
     <p class="desc">Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with advanced troubleshooting.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#888">Batchfile</span><span class="tag">#activator</span><span class="tag">#hwid</span><span class="tag">#kms</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#888">Batchfile</span><span class="tag">#activator</span><span class="tag">#hwid</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 204.795</span>
       <span title="forks">⑂ 19.136</span>
       <span class="muted">GPL-3.0</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="massgravel/Microsoft-Activation-Scripts" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/massgravel/Microsoft-Activation-Scripts/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="massgravel/Microsoft-Activation-Scripts" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/massgravel/Microsoft-Activation-Scripts/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/massgravel/Microsoft-Activation-Scripts" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/avelino/awesome-go/index.html" title="Abrir página de awesome-go (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/31996?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>awesome-go</h3><div class="muted">avelino/awesome-go</div></div>
+      <img src="https://avatars.githubusercontent.com/u/31996?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>awesome-go</h3><div class="muted">avelino</div></div>
     </a>
     <p class="desc">A curated list of awesome Go frameworks, libraries and software</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#00ADD8">Go</span><span class="tag">#awesome</span><span class="tag">#awesome-list</span><span class="tag">#go</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#00ADD8">Go</span><span class="tag">#awesome</span><span class="tag">#awesome-list</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 202.341</span>
       <span title="forks">⑂ 13.924</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="avelino/awesome-go" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/avelino/awesome-go/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="avelino/awesome-go" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/avelino/awesome-go/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/avelino/awesome-go" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/tensorflow/tensorflow/index.html" title="Abrir página de tensorflow (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/15658638?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>tensorflow</h3><div class="muted">tensorflow/tensorflow</div></div>
+      <img src="https://avatars.githubusercontent.com/u/15658638?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>tensorflow</h3><div class="muted">tensorflow</div></div>
     </a>
     <p class="desc">An Open Source Machine Learning Framework for Everyone</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#f34b7d">C++</span><span class="tag">#deep-learning</span><span class="tag">#deep-neural-networks</span><span class="tag">#distributed</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#f34b7d">C++</span><span class="tag">#deep-learning</span><span class="tag">#deep-neural-networks</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 200.384</span>
       <span title="forks">⑂ 76.817</span>
       <span class="muted">Apache-2.0</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="tensorflow/tensorflow" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/tensorflow/tensorflow/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="tensorflow/tensorflow" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/tensorflow/tensorflow/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/tensorflow/tensorflow" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/521xueweihan/HelloGitHub/index.html" title="Abrir página de HelloGitHub (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/8255800?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>HelloGitHub</h3><div class="muted">521xueweihan/HelloGitHub</div></div>
+      <img src="https://avatars.githubusercontent.com/u/8255800?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>HelloGitHub</h3><div class="muted">521xueweihan</div></div>
     </a>
     <p class="desc">:octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#awesome</span><span class="tag">#github</span><span class="tag">#hellogithub</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#awesome</span><span class="tag">#github</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 198.926</span>
       <span title="forks">⑂ 13.632</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="521xueweihan/HelloGitHub" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/521xueweihan/HelloGitHub/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="521xueweihan/HelloGitHub" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/521xueweihan/HelloGitHub/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/521xueweihan/HelloGitHub" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/trekhleb/javascript-algorithms/index.html" title="Abrir página de javascript-algorithms (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/3000285?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>javascript-algorithms</h3><div class="muted">trekhleb/javascript-algorithms</div></div>
+      <img src="https://avatars.githubusercontent.com/u/3000285?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>javascript-algorithms</h3><div class="muted">trekhleb</div></div>
     </a>
     <p class="desc">📝 Algorithms and data structures implemented in JavaScript with explanations and links to further readings</p>
-    <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag lang" style="--c:#f1e05a">JavaScript</span><span class="tag">#algorithm</span><span class="tag">#algorithms</span><span class="tag">#computer-science</span></div>
+    <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag lang" style="--c:#f1e05a">JavaScript</span><span class="tag">#algorithm</span><span class="tag">#algorithms</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 196.808</span>
       <span title="forks">⑂ 30.935</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="trekhleb/javascript-algorithms" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/trekhleb/javascript-algorithms/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="trekhleb/javascript-algorithms" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/trekhleb/javascript-algorithms/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/trekhleb/javascript-algorithms" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/microsoft/vscode/index.html" title="Abrir página de vscode (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/6154722?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>vscode</h3><div class="muted">microsoft/vscode</div></div>
+      <img src="https://avatars.githubusercontent.com/u/6154722?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>vscode</h3><div class="muted">microsoft</div></div>
     </a>
     <p class="desc">Visual Studio Code</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#editor</span><span class="tag">#electron</span><span class="tag">#microsoft</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span><span class="tag">#editor</span><span class="tag">#electron</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 194.787</span>
       <span title="forks">⑂ 43.532</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="microsoft/vscode" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/microsoft/vscode/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="microsoft/vscode" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/microsoft/vscode/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/microsoft/vscode" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/ultraworkers/claw-code/index.html" title="Abrir página de claw-code (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/272961631?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>claw-code</h3><div class="muted">ultraworkers/claw-code</div></div>
+      <img src="https://avatars.githubusercontent.com/u/272961631?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>claw-code</h3><div class="muted">ultraworkers</div></div>
     </a>
     <p class="desc">An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — developed and maintained with no human intervention.</p>
     <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag lang" style="--c:#dea584">Rust</span></div>
@@ -657,58 +676,58 @@
       <span title="forks">⑂ 106.364</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="ultraworkers/claw-code" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/ultraworkers/claw-code/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="ultraworkers/claw-code" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/ultraworkers/claw-code/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/ultraworkers/claw-code" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/ohmyzsh/ohmyzsh/index.html" title="Abrir página de ohmyzsh (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/22552083?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>ohmyzsh</h3><div class="muted">ohmyzsh/ohmyzsh</div></div>
+      <img src="https://avatars.githubusercontent.com/u/22552083?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>ohmyzsh</h3><div class="muted">ohmyzsh</div></div>
     </a>
     <p class="desc">🙃 A delightful, community-driven framework for managing your zsh configuration. Built by 2,600+ contributors, with hundreds of plugins (git, rails, laravel, nod…</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#89e051">Shell</span><span class="tag">#cli</span><span class="tag">#cli-app</span><span class="tag">#oh-my-zsh</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#89e051">Shell</span><span class="tag">#cli</span><span class="tag">#cli-app</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 191.749</span>
       <span title="forks">⑂ 26.465</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="ohmyzsh/ohmyzsh" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/ohmyzsh/ohmyzsh/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="ohmyzsh/ohmyzsh" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/ohmyzsh/ohmyzsh/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/ohmyzsh/ohmyzsh" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/ollama/ollama/index.html" title="Abrir página de ollama (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/151674099?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>ollama</h3><div class="muted">ollama/ollama</div></div>
+      <img src="https://avatars.githubusercontent.com/u/151674099?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>ollama</h3><div class="muted">ollama</div></div>
     </a>
     <p class="desc">Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#00ADD8">Go</span><span class="tag">#deepseek</span><span class="tag">#gemma</span><span class="tag">#glm</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#00ADD8">Go</span><span class="tag">#deepseek</span><span class="tag">#gemma</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 191.669</span>
       <span title="forks">⑂ 19.948</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="ollama/ollama" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/ollama/ollama/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="ollama/ollama" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/ollama/ollama/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/ollama/ollama" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/Significant-Gravitas/AutoGPT/index.html" title="Abrir página de AutoGPT (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/130738209?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>AutoGPT</h3><div class="muted">Significant-Gravitas/AutoGPT</div></div>
+      <img src="https://avatars.githubusercontent.com/u/130738209?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>AutoGPT</h3><div class="muted">Significant-Gravitas</div></div>
     </a>
     <p class="desc">AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and mode…</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#agentic-ai</span><span class="tag">#agentic-workflow</span><span class="tag">#agents</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#agentic-ai</span><span class="tag">#agentic-workflow</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 188.790</span>
       <span title="forks">⑂ 45.749</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="Significant-Gravitas/AutoGPT" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/Significant-Gravitas/AutoGPT/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="Significant-Gravitas/AutoGPT" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/Significant-Gravitas/AutoGPT/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/Significant-Gravitas/AutoGPT" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/jackfrued/Python-100-Days/index.html" title="Abrir página de Python-100-Days (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/7474657?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>Python-100-Days</h3><div class="muted">jackfrued/Python-100-Days</div></div>
+      <img src="https://avatars.githubusercontent.com/u/7474657?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>Python-100-Days</h3><div class="muted">jackfrued</div></div>
     </a>
     <p class="desc">Python - 100天从新手到大师</p>
     <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag lang" style="--c:#DA5B0B">Jupyter Notebook</span></div>
@@ -717,73 +736,73 @@
       <span title="forks">⑂ 55.534</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="jackfrued/Python-100-Days" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/jackfrued/Python-100-Days/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="jackfrued/Python-100-Days" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/jackfrued/Python-100-Days/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/jackfrued/Python-100-Days" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/CyC2018/CS-Notes/index.html" title="Abrir página de CS-Notes (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/36260787?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>CS-Notes</h3><div class="muted">CyC2018/CS-Notes</div></div>
+      <img src="https://avatars.githubusercontent.com/u/36260787?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>CS-Notes</h3><div class="muted">CyC2018</div></div>
     </a>
     <p class="desc">:books: 技术面试必备基础知识、Leetcode、计算机操作系统、计算机网络、系统设计</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#f1e05a">JavaScript</span><span class="tag">#algorithm</span><span class="tag">#computer-science</span><span class="tag">#cpp</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#f1e05a">JavaScript</span><span class="tag">#algorithm</span><span class="tag">#computer-science</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 186.747</span>
       <span title="forks">⑂ 50.472</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="CyC2018/CS-Notes" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/CyC2018/CS-Notes/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="CyC2018/CS-Notes" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/CyC2018/CS-Notes/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/CyC2018/CS-Notes" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/getify/You-Dont-Know-JS/index.html" title="Abrir página de You-Dont-Know-JS (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/150330?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>You-Dont-Know-JS</h3><div class="muted">getify/You-Dont-Know-JS</div></div>
+      <img src="https://avatars.githubusercontent.com/u/150330?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>You-Dont-Know-JS</h3><div class="muted">getify</div></div>
     </a>
     <p class="desc">A book series (2 published editions) on the JS language.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag">#async</span><span class="tag">#book</span><span class="tag">#book-series</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag">#async</span><span class="tag">#book</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 184.841</span>
       <span title="forks">⑂ 33.242</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="getify/You-Dont-Know-JS" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/getify/You-Dont-Know-JS/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="getify/You-Dont-Know-JS" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/getify/You-Dont-Know-JS/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/flutter/flutter/index.html" title="Abrir página de flutter (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/14101776?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>flutter</h3><div class="muted">flutter/flutter</div></div>
+      <img src="https://avatars.githubusercontent.com/u/14101776?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>flutter</h3><div class="muted">flutter</div></div>
     </a>
     <p class="desc">Flutter makes it easy and fast to build beautiful apps for mobile and beyond</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#00B4AB">Dart</span><span class="tag">#android</span><span class="tag">#app-framework</span><span class="tag">#cross-platform</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#00B4AB">Dart</span><span class="tag">#android</span><span class="tag">#app-framework</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 181.893</span>
       <span title="forks">⑂ 31.541</span>
       <span class="muted">BSD-3-Clause</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="flutter/flutter" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/flutter/flutter/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="flutter/flutter" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/flutter/flutter/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/flutter/flutter" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/f/prompts.chat/index.html" title="Abrir página de prompts.chat (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/196477?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>prompts.chat</h3><div class="muted">f/prompts.chat</div></div>
+      <img src="https://avatars.githubusercontent.com/u/196477?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>prompts.chat</h3><div class="muted">f</div></div>
     </a>
     <p class="desc">f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete pr…</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#888">MDX</span><span class="tag">#ai</span><span class="tag">#artificial-intelligence</span><span class="tag">#awesome-list</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#888">MDX</span><span class="tag">#ai</span><span class="tag">#artificial-intelligence</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 181.691</span>
       <span title="forks">⑂ 22.971</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="f/prompts.chat" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/f/prompts.chat/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="f/prompts.chat" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/f/prompts.chat/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/f/prompts.chat" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/msitarzewski/agency-agents/index.html" title="Abrir página de agency-agents (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/1972242?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>agency-agents</h3><div class="muted">msitarzewski/agency-agents</div></div>
+      <img src="https://avatars.githubusercontent.com/u/1972242?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>agency-agents</h3><div class="muted">msitarzewski</div></div>
     </a>
     <p class="desc">A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specializ…</p>
     <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag lang" style="--c:#89e051">Shell</span></div>
@@ -792,13 +811,13 @@
       <span title="forks">⑂ 29.197</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="msitarzewski/agency-agents" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/msitarzewski/agency-agents/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="msitarzewski/agency-agents" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/msitarzewski/agency-agents/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/msitarzewski/agency-agents" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/github/gitignore/index.html" title="Abrir página de gitignore (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/9919?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>gitignore</h3><div class="muted">github/gitignore</div></div>
+      <img src="https://avatars.githubusercontent.com/u/9919?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>gitignore</h3><div class="muted">github</div></div>
     </a>
     <p class="desc">A collection of useful .gitignore templates</p>
     <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag">#git</span><span class="tag">#gitignore</span></div>
@@ -807,148 +826,148 @@
       <span title="forks">⑂ 81.818</span>
       <span class="muted">CC0-1.0</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="github/gitignore" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/github/gitignore/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="github/gitignore" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/github/gitignore/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/github/gitignore" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/twbs/bootstrap/index.html" title="Abrir página de bootstrap (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/2918581?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>bootstrap</h3><div class="muted">twbs/bootstrap</div></div>
+      <img src="https://avatars.githubusercontent.com/u/2918581?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>bootstrap</h3><div class="muted">twbs</div></div>
     </a>
     <p class="desc">The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#f1e05a">JavaScript</span><span class="tag">#bootstrap</span><span class="tag">#css</span><span class="tag">#css-framework</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#f1e05a">JavaScript</span><span class="tag">#bootstrap</span><span class="tag">#css</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 175.690</span>
       <span title="forks">⑂ 78.570</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="twbs/bootstrap" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/twbs/bootstrap/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="twbs/bootstrap" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/twbs/bootstrap/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/twbs/bootstrap" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/nextlevelbuilder/ui-ux-pro-max-skill/index.html" title="Abrir página de ui-ux-pro-max-skill (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/246974152?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>ui-ux-pro-max-skill</h3><div class="muted">nextlevelbuilder/ui-ux-pro-max-skill</div></div>
+      <img src="https://avatars.githubusercontent.com/u/246974152?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>ui-ux-pro-max-skill</h3><div class="muted">nextlevelbuilder</div></div>
     </a>
     <p class="desc">An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#ai-skills</span><span class="tag">#antigravity</span><span class="tag">#claude</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#ai-skills</span><span class="tag">#antigravity</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 174.123</span>
       <span title="forks">⑂ 18.056</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="nextlevelbuilder/ui-ux-pro-max-skill" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/nextlevelbuilder/ui-ux-pro-max-skill/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="nextlevelbuilder/ui-ux-pro-max-skill" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/nextlevelbuilder/ui-ux-pro-max-skill/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/huggingface/transformers/index.html" title="Abrir página de transformers (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/25720743?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>transformers</h3><div class="muted">huggingface/transformers</div></div>
+      <img src="https://avatars.githubusercontent.com/u/25720743?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>transformers</h3><div class="muted">huggingface</div></div>
     </a>
     <p class="desc">🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference an…</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#audio</span><span class="tag">#deep-learning</span><span class="tag">#deepseek</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#audio</span><span class="tag">#deep-learning</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 170.440</span>
       <span title="forks">⑂ 35.639</span>
       <span class="muted">Apache-2.0</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="huggingface/transformers" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/huggingface/transformers/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="huggingface/transformers" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/huggingface/transformers/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/huggingface/transformers" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/clash-verge-rev/clash-verge-rev/index.html" title="Abrir página de clash-verge-rev (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/152534467?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>clash-verge-rev</h3><div class="muted">clash-verge-rev/clash-verge-rev</div></div>
+      <img src="https://avatars.githubusercontent.com/u/152534467?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>clash-verge-rev</h3><div class="muted">clash-verge-rev</div></div>
     </a>
     <p class="desc">A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#dea584">Rust</span><span class="tag">#clash</span><span class="tag">#clash-meta</span><span class="tag">#clash-verge</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#dea584">Rust</span><span class="tag">#clash</span><span class="tag">#clash-meta</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 168.204</span>
       <span title="forks">⑂ 11.994</span>
       <span class="muted">GPL-3.0</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="clash-verge-rev/clash-verge-rev" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/clash-verge-rev/clash-verge-rev/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="clash-verge-rev/clash-verge-rev" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/clash-verge-rev/clash-verge-rev/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/clash-verge-rev/clash-verge-rev" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/Graphify-Labs/graphify/index.html" title="Abrir página de graphify (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/297659074?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>graphify</h3><div class="muted">Graphify-Labs/graphify</div></div>
+      <img src="https://avatars.githubusercontent.com/u/297659074?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>graphify</h3><div class="muted">Graphify-Labs</div></div>
     </a>
     <p class="desc">Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini…</p>
-    <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#ai-agents</span><span class="tag">#antigravity</span><span class="tag">#ast</span></div>
+    <div class="tags"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#ai-agents</span><span class="tag">#antigravity</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 165.702</span>
       <span title="forks">⑂ 16.044</span>
       <span class="muted">Apache-2.0</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="Graphify-Labs/graphify" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/Graphify-Labs/graphify/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="Graphify-Labs/graphify" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/Graphify-Labs/graphify/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/AUTOMATIC1111/stable-diffusion-webui/index.html" title="Abrir página de stable-diffusion-webui (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/20920490?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>stable-diffusion-webui</h3><div class="muted">AUTOMATIC1111/stable-diffusion-webui</div></div>
+      <img src="https://avatars.githubusercontent.com/u/20920490?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>stable-diffusion-webui</h3><div class="muted">AUTOMATIC1111</div></div>
     </a>
     <p class="desc">Stable Diffusion web UI</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#ai</span><span class="tag">#ai-art</span><span class="tag">#deep-learning</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#ai</span><span class="tag">#ai-art</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 165.537</span>
       <span title="forks">⑂ 30.347</span>
       <span class="muted">AGPL-3.0</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="AUTOMATIC1111/stable-diffusion-webui" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/AUTOMATIC1111/stable-diffusion-webui/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="AUTOMATIC1111/stable-diffusion-webui" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/AUTOMATIC1111/stable-diffusion-webui/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/AUTOMATIC1111/stable-diffusion-webui" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/farion1231/cc-switch/index.html" title="Abrir página de cc-switch (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/44939412?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>cc-switch</h3><div class="muted">farion1231/cc-switch</div></div>
+      <img src="https://avatars.githubusercontent.com/u/44939412?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>cc-switch</h3><div class="muted">farion1231</div></div>
     </a>
     <p class="desc">A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#dea584">Rust</span><span class="tag">#ai-tools</span><span class="tag">#claude-code</span><span class="tag">#codex</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#dea584">Rust</span><span class="tag">#ai-tools</span><span class="tag">#claude-code</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 164.567</span>
       <span title="forks">⑂ 10.661</span>
       <span class="muted">MIT</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="farion1231/cc-switch" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/farion1231/cc-switch/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="farion1231/cc-switch" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/farion1231/cc-switch/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/farion1231/cc-switch" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/langgenius/dify/index.html" title="Abrir página de dify (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/127165244?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>dify</h3><div class="muted">langgenius/dify</div></div>
+      <img src="https://avatars.githubusercontent.com/u/127165244?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>dify</h3><div class="muted">langgenius</div></div>
     </a>
     <p class="desc">Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move …</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#agent</span><span class="tag">#agentic-ai</span><span class="tag">#agentic-framework</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3572A5">Python</span><span class="tag">#agent</span><span class="tag">#agentic-ai</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 163.851</span>
       <span title="forks">⑂ 26.020</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="langgenius/dify" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/langgenius/dify/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="langgenius/dify" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/langgenius/dify/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/langgenius/dify" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/open-webui/open-webui/index.html" title="Abrir página de open-webui (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/158137808?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>open-webui</h3><div class="muted">open-webui/open-webui</div></div>
+      <img src="https://avatars.githubusercontent.com/u/158137808?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>open-webui</h3><div class="muted">open-webui</div></div>
     </a>
     <p class="desc">User-friendly AI Interface (Supports Ollama, OpenAI API, ...)</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#888">Svelte</span><span class="tag">#ai</span><span class="tag">#llm</span><span class="tag">#llm-ui</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#888">Svelte</span><span class="tag">#ai</span><span class="tag">#llm</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 162.298</span>
       <span title="forks">⑂ 23.510</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="open-webui/open-webui" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/open-webui/open-webui/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="open-webui/open-webui" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/open-webui/open-webui/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/open-webui/open-webui" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/anthropics/claude-code/index.html" title="Abrir página de claude-code (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/76263028?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>claude-code</h3><div class="muted">anthropics/claude-code</div></div>
+      <img src="https://avatars.githubusercontent.com/u/76263028?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>claude-code</h3><div class="muted">anthropics</div></div>
     </a>
     <p class="desc">Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining c…</p>
     <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#3178c6">TypeScript</span></div>
@@ -957,34 +976,37 @@
       <span title="forks">⑂ 24.891</span>
       
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="anthropics/claude-code" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/anthropics/claude-code/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="anthropics/claude-code" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/anthropics/claude-code/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article><article class="card">
     <a class="card-top" href="app/Snailclimb/JavaGuide/index.html" title="Abrir página de JavaGuide (detalhes, último release e APK)">
-      <img src="https://avatars.githubusercontent.com/u/29880145?v=4" alt="" width="38" height="38" loading="lazy">
-      <div><h3>JavaGuide</h3><div class="muted">Snailclimb/JavaGuide</div></div>
+      <img src="https://avatars.githubusercontent.com/u/29880145?v=4" alt="" width="46" height="46" loading="lazy">
+      <div><h3>JavaGuide</h3><div class="muted">Snailclimb</div></div>
     </a>
     <p class="desc">从 Java 面试到后端 + AI 全栈开发，覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发、系统设计、AI 应用开发和 AI 编程。</p>
-    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#f1e05a">JavaScript</span><span class="tag">#agent</span><span class="tag">#ai</span><span class="tag">#context-engineering</span></div>
+    <div class="tags"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag lang" style="--c:#f1e05a">JavaScript</span><span class="tag">#agent</span><span class="tag">#ai</span></div>
     <div class="card-foot">
       <span title="estrelas">★ 160.002</span>
       <span title="forks">⑂ 46.029</span>
       <span class="muted">Apache-2.0</span>
       <span class="spacer"></span>
-      <button type="button" class="btn tiny fav-btn" data-fav="Snailclimb/JavaGuide" aria-pressed="false" title="Salvar nos favoritos">☆</button>
-      <a class="btn tiny" href="app/Snailclimb/JavaGuide/index.html">Ver detalhes</a>
+      <button type="button" class="btn tiny fav-btn" data-fav="Snailclimb/JavaGuide" aria-pressed="false" title="Salvar na biblioteca">☆</button>
+      <a class="btn tiny tonal" href="app/Snailclimb/JavaGuide/index.html">Ver detalhes</a>
       <a class="btn tiny" href="https://github.com/Snailclimb/JavaGuide" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     </div></article></section>
 <div class="load-more-wrap">
-  <button type="button" class="btn" id="btn-more-home" hidden></button>
+  <button type="button" class="btn tonal" id="btn-more-home" hidden></button>
 </div>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <button type="button" class="bnav-item active" data-tab="explore" aria-current="page"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></button><button type="button" class="bnav-item" data-tab="charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></button><a class="bnav-item" href="./ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><button type="button" class="bnav-item" data-tab="library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></button>
+</nav>
 <script>window.__ROOT__ = "./";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

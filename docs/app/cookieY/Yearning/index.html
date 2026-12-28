@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>Yearning · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/22343354?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>Yearning</h1>
-        <div class="muted">cookieY · cookieY/Yearning</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/22343354?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Yearning</h1>
+          <div class="muted">cookieY · cookieY/Yearning</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v4.0.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="cookieY/Yearning" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://v4.yearning.io/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/cookieY/Yearning" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="cookieY/Yearning" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://v4.yearning.io/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/cookieY/Yearning" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">🤖 AI Agentic SQL Review &amp; Database Change Governance Platform for MySQL, PostgreSQL, TiDB, OceanBase &amp; PolarDB</p>
     <div class="metrics">
       <div class="metric"><b>★ 8.998</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 2.030</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>26/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>26/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agentic-ai">#agentic-ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=database">#database</a><a class="tag" href="../../../index.html?q=database-governance">#database-governance</a><a class="tag" href="../../../index.html?q=dba">#dba</a><a class="tag" href="../../../index.html?q=devops">#devops</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=mysql">#mysql</a><a class="tag" href="../../../index.html?q=oceanbase">#oceanbase</a><a class="tag" href="../../../index.html?q=postgresql">#postgresql</a><a class="tag" href="../../../index.html?q=react">#react</a><a class="tag" href="../../../index.html?q=sql">#sql</a><a class="tag" href="../../../index.html?q=sql-audit">#sql-audit</a><a class="tag" href="../../../index.html?q=sql-review">#sql-review</a><a class="tag" href="../../../index.html?q=tidb">#tidb</a><a class="tag" href="../../../index.html?q=yearning">#yearning</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -115,6 +109,20 @@
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">🤖 AI Agentic SQL Review &amp; Database Change Governance Platform for MySQL, PostgreSQL, TiDB, OceanBase &amp; PolarDB</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agentic-ai">#agentic-ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=database">#database</a><a class="tag" href="../../../index.html?q=database-governance">#database-governance</a><a class="tag" href="../../../index.html?q=dba">#dba</a><a class="tag" href="../../../index.html?q=devops">#devops</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=mysql">#mysql</a><a class="tag" href="../../../index.html?q=oceanbase">#oceanbase</a><a class="tag" href="../../../index.html?q=postgresql">#postgresql</a><a class="tag" href="../../../index.html?q=react">#react</a><a class="tag" href="../../../index.html?q=sql">#sql</a><a class="tag" href="../../../index.html?q=sql-audit">#sql-audit</a><a class="tag" href="../../../index.html?q=sql-review">#sql-review</a><a class="tag" href="../../../index.html?q=tidb">#tidb</a><a class="tag" href="../../../index.html?q=yearning">#yearning</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">59 leituras · 8.998 agora</span></div>
@@ -122,13 +130,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="cookieY/Yearning" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://v4.yearning.io/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "cookieY/Yearning", "name": "Yearning", "owner": "cookieY", "description": "🤖 AI Agentic SQL Review & Database Change Governance Platform for MySQL, PostgreSQL, TiDB, OceanBase & PolarDB", "html_url": "https://github.com/cookieY/Yearning", "homepage": "https://v4.yearning.io/", "stars": 8998, "forks": 2030, "language": "Go", "topics": ["agentic-ai", "ai-agent", "database", "database-governance", "dba", "devops", "golang", "mysql", "oceanbase", "postgresql", "react", "sql", "sql-audit", "sql-review", "tidb", "yearning"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/22343354?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:44Z", "last_synced": "2026-12-28T02:47:26Z", "last_pushed": "2026-12-26T05:47:58Z", "created_at": "2017-10-18T14:08:50Z", "updated_at": "2026-12-28T02:43:08Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T19:55:38Z", "release_tag": "v4.0.0", "release_name": "Yearning v4.0.0", "release_body": "# Yearning v4.0.0\n\n**Yearning v4.0.0** is the first General Availability (GA) release of the ground-up rebuilt **AI Agentic SQL Review & Database Governance Platform**. Built as a single-binary **Go modular monolith** with an embedded **React 19 + TypeScript + shadcn/ui** web workspace and a **PostgreSQL** metadata plane, Yearning v4 retires all legacy RPC services and MySQL metadata storage.\n\n**Yearning v4.0.0** 是全新重构的 **AI Agentic 驱动 SQL 审核与数据库变更治理平台** 的首个正式版（GA）。基于单二进制 **Go 模块化单体**、内置 **React 19 + TypeScript + shadcn/ui** 前端工作台与 **PostgreSQL** 元数据库构建，彻底移除旧版 RPC 服务与 MySQL 元库依赖。\n\n---\n\n## Core v4.0.0 Capabilities / 核心平台能力\n\n- **AI Agentic SQL Review Engine & Submission Gate / AI Agentic 自主探测预审与提交门禁**\n  - Autonomously probes target database metadata (tables, columns, indexes, statistics, and safe `EXPLAIN`) during review, combining **50 built-in rules**, custom prompt tools, and team knowledge rules.\n  - Supports **up to 100,000 statements / 32 MiB** per change order via streaming batch precheck (`linux/amd64` native benchmark P95: `2.65 s`).\n  - Dual-track privacy architecture: cloud model anonymization in memory (literals, comments, and identifiers stripped before dispatch) plus dedicated self-hosted local model support via [**`Vigil-4B`**](https://huggingface.co/yearningLab/Vigil-4B).\n  - Deterministic Submission Gate: AI never approves orders, executes SQL, or bypasses High/Critical findings or incomplete reviews.\n- **Open-Source Private Audit Model: [`Vigil-4B`](https://huggingface.co/yearningLab/Vigil-4B) / 开源私有化预审专精模型**\n  - Fine-tuned from `Qwen/Qwen3.5-4B` (Apache 2.0) so SQL and schema stay completely inside your private network.\n  - Together with Yearning v4, **Vigil-4B (BF16, `8.41 GB`)** achieves **92.50%** end-to-end accuracy across the 400-case benchmark (**87.50%** on the 200-case generalization set), comparable to `DeepSeek-Flash (1214)`.\n  - Also ships a **`4.48 GB` `Q8_0` GGUF** build for lightweight offline deployment (`Q8_0` has not been separately re-evaluated on the 400-case benchmark).\n- **Scoped Database AI Assistant / 受控数据库 AI 助手**\n  - Strictly scoped to platform usage help, natural-language SQL generation + review handoff, and SQL performance diagnostics inside existing RBAC boundaries.\n- **Frozen Multi-Stage Approvals, Online DDL & Cross-Engine Rollback / 多阶段冻结审批、在线 DDL 与跨引擎回滚**\n  - Frozen workflow snapshots (`1..N` stages, `1..10` steps), in-process `gh-ost` online DDL for MySQL, and binlog-free AST/transaction pre-image rollback evidence (up to 100,000 rows in transaction).\n- **Governed Read-Only Query Workspace & Top-SQL Diagnostics / 受控只读查询与慢 SQL 诊断**\n  - Approval-gated or direct query sessions (controlled by `query_approval_enabled`), anti-bypass data masking, client-side streaming CSV/JSONL/XLSX export via Web Worker, and Top-SQL diagnostics.\n- **Enterprise Security & Multi-Architecture Deployment / 企业级安全与多架构部署**\n  - 6-purpose AEAD (AES-256-GCM with AAD binding) and HMAC keyring, 3-role PostgreSQL isolation, Argon2id password hashing with bounded concurrency, LDAPS/OIDC PKCE SSO, outbound SSRF host allowlist & egress hardening, append-only audit logs, and Distroless `linux/amd64` + `linux/arm64` containers.\n\n---\n\n## Highlights Since `v4.0.0-rc.7` / 相比 `v4.0.0-rc.7` 的主要更新\n\n- **Dialect AST Semantic Analysis & Anonymization / 官方方言 AST 语义分析与匿名化**：Retired the hand-written SQL walker in favor of official dialect AST parsing and path-safety checks.\n- **PostgreSQL Unanalyzed Table Handling / PostgreSQL 未 `ANALYZE` 表行数估算优化**：Eliminated false-positive `2007 coverage_incomplete` blocks on freshly created empty PostgreSQL tables, gated unknown row estimates strictly on row-count rules, and introduced the distinct `table_statistics_unknown` diagnostic message.\n- **`Vigil-4B` Dedicated Mode & Built-In Docs / `Vigil-4B` 专属模式与内置指南**：Updated the Provider prompt/privacy selector to **`Vigil-4B Dedicated Mode` / `Vigil-4B 专属模式`**, added direct download & Quick Start links on the Admin Providers page, and added the ", "release_date": "2026-12-22T08:10:23Z", "release_url": "https://github.com/cookieY/Yearning/releases/tag/v4.0.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 8996, "forks": 2030, "issues": 4, "at": "2026-12-24T19:46:37Z"}, {"stars": 8996, "forks": 2030, "issues": 4, "at": "2026-12-24T19:47:03Z"}, {"stars": 8996, "forks": 2030, "issues": 4, "at": "2026-12-24T19:47:28Z"}, {"stars": 8996, "forks": 2030, "issues": 4, "at": "2026-12-25T00:05:29Z"}, {"stars": 8996, "forks": 2030, "issues": 4, "at": "2026-12-25T00:05:53Z"}, {"stars": 8996, "forks": 2030, "issues": 4, "at": "2026-12-25T00:06:18Z"}, {"stars": 8996, "forks": 2030, "issues": 4, "at": "2026-12-25T05:50:47Z"}, {"stars": 8996, "forks": 2030, "issues": 4, "at": "2026-12-25T05:51:11Z"}, {"stars": 8996, "forks": 2030, "issues": 4, "at": "2026-12-25T05:51:35Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-25T13:33:23Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-25T13:33:48Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-25T13:34:13Z"}, {"stars": 8997, "forks": 2030, "issues": 4, "at": "2026-12-25T19:26:51Z"}, {"stars": 8997, "forks": 2030, "issues": 4, "at": "2026-12-25T19:27:15Z"}, {"stars": 8997, "forks": 2030, "issues": 4, "at": "2026-12-25T19:27:38Z"}, {"stars": 8997, "forks": 2030, "issues": 4, "at": "2026-12-25T19:36:22Z"}, {"stars": 8997, "forks": 2030, "issues": 4, "at": "2026-12-25T19:36:49Z"}, {"stars": 8997, "forks": 2030, "issues": 4, "at": "2026-12-25T19:37:15Z"}, {"stars": 8997, "forks": 2030, "issues": 5, "at": "2026-12-25T23:32:59Z"}, {"stars": 8997, "forks": 2030, "issues": 5, "at": "2026-12-25T23:33:25Z"}, {"stars": 8997, "forks": 2030, "issues": 5, "at": "2026-12-25T23:33:50Z"}, {"stars": 8997, "forks": 2030, "issues": 5, "at": "2026-12-26T03:20:08Z"}, {"stars": 8997, "forks": 2030, "issues": 5, "at": "2026-12-26T03:20:34Z"}, {"stars": 8997, "forks": 2030, "issues": 5, "at": "2026-12-26T03:20:59Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-26T10:33:50Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-26T10:34:18Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-26T10:34:45Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-26T16:38:02Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-26T16:38:29Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-26T16:38:56Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-26T20:47:17Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-26T20:47:45Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-26T20:48:10Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T00:36:18Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T00:36:46Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T00:37:12Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T06:32:33Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T06:32:59Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T06:33:26Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T13:22:27Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T13:22:54Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T13:23:20Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T13:55:05Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T13:55:31Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T13:55:57Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T18:49:56Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T18:50:22Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T18:50:50Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T19:52:50Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T19:53:58Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T19:54:56Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T21:49:23Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T21:50:16Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T21:51:07Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T22:07:40Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T22:08:30Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T22:09:17Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-27T22:50:41Z"}, {"stars": 8998, "forks": 2030, "issues": 4, "at": "2026-12-28T02:46:53Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

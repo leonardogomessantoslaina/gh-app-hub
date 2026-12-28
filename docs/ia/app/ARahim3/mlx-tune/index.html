@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>mlx-tune · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/41390319?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>mlx-tune</h1>
-        <div class="muted">ARahim3 · ARahim3/mlx-tune</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/41390319?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>mlx-tune</h1>
+          <div class="muted">ARahim3 · ARahim3/mlx-tune</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.6.0</span><span class="tag">Multimodal / VLM</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ARahim3/mlx-tune" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://arahim3.github.io/mlx-tune/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/ARahim3/mlx-tune" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ARahim3/mlx-tune" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://arahim3.github.io/mlx-tune/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/ARahim3/mlx-tune" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Multimodal / VLM</span>
-    </div>
-    <p class="about-text">Fine-tune LLMs on your Mac with Apple Silicon. SFT, DPO, GRPO, Vision, TTS, STT, Embedding, and OCR fine-tuning — natively on MLX. Unsloth-compatible API.</p>
     <div class="metrics">
       <div class="metric"><b>★ 1.505</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 102</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>23/06/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>23/06/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=apple-silicon">#apple-silicon</a><a class="tag" href="../../../index.html?q=deep-learning">#deep-learning</a><a class="tag" href="../../../index.html?q=huggingface">#huggingface</a><a class="tag" href="../../../index.html?q=large-language-models">#large-language-models</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=llm-finetuning">#llm-finetuning</a><a class="tag" href="../../../index.html?q=local-llm">#local-llm</a><a class="tag" href="../../../index.html?q=lora">#lora</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -121,6 +115,20 @@ For more details about JEPA in `mlx-tune`: [JEPA Docs](https://arahim3.github.io
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Multimodal / VLM</span>
+    </div>
+    <p class="about-text">Fine-tune LLMs on your Mac with Apple Silicon. SFT, DPO, GRPO, Vision, TTS, STT, Embedding, and OCR fine-tuning — natively on MLX. Unsloth-compatible API.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=apple-silicon">#apple-silicon</a><a class="tag" href="../../../index.html?q=deep-learning">#deep-learning</a><a class="tag" href="../../../index.html?q=huggingface">#huggingface</a><a class="tag" href="../../../index.html?q=large-language-models">#large-language-models</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=llm-finetuning">#llm-finetuning</a><a class="tag" href="../../../index.html?q=local-llm">#local-llm</a><a class="tag" href="../../../index.html?q=lora">#lora</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">5 leituras · 1.505 agora</span></div>
@@ -128,13 +136,22 @@ For more details about JEPA in `mlx-tune`: [JEPA Docs](https://arahim3.github.io
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="ARahim3/mlx-tune" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://arahim3.github.io/mlx-tune/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "ARahim3/mlx-tune", "name": "mlx-tune", "owner": "ARahim3", "description": "Fine-tune LLMs on your Mac with Apple Silicon. SFT, DPO, GRPO, Vision, TTS, STT, Embedding, and OCR fine-tuning — natively on MLX. Unsloth-compatible API.", "html_url": "https://github.com/ARahim3/mlx-tune", "homepage": "https://arahim3.github.io/mlx-tune/", "owner_avatar": "https://avatars.githubusercontent.com/u/41390319?v=4", "language": "Python", "license": "Apache-2.0", "topics": ["apple-silicon", "deep-learning", "huggingface", "large-language-models", "llm", "llm-finetuning", "local-llm", "lora"], "stars": 1505, "forks": 102, "open_issues": 14, "created_at": "2026-01-03T17:48:38Z", "pushed_at": "2026-06-23T12:24:30Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:50:54Z", "release_tag": "v0.6.0", "release_name": "v0.6.0 — JEPA comes to Apple Silicon", "release_body": "# v0.6.0 — JEPA comes to Apple Silicon\r\n\r\nA big feature release. **mlx-tune now supports the JEPA family** — Yann LeCun's Joint-Embedding Predictive Architecture — end to end on a Mac, across **vision, language, and world models**:\r\n\r\n- **Vision SSL** — train **LeJEPA** from scratch, or load Meta's pretrained **I-JEPA** (images) and **V-JEPA 2** (video) and fine-tune them with LoRA.\r\n- **LLM-JEPA** — bring the JEPA objective to **LLM fine-tuning** (the JEPA paper's own LLM follow-up).\r\n- **LeWM** — train a **latent world model from pixels** and plan with it (CEM/MPC).\r\n- **V-JEPA 2 world model surface** — Meta's masked-latent **predictor** is ported too: anticipate the rest of a clip in representation space and score how surprising the actual future was. Plus Meta's **fine-tuned SSv2 action classifiers** (174 classes) — zero training, just `.predict()`.\r\n\r\nAs far as I can tell, this is the first solid train-and-fine-tune JEPA stack on MLX — and the first time LLM-JEPA and LeWorldModel exist on MLX at all.\r\n\r\nBoth pretrained vision ports are converted HuggingFace→MLX and **numerically verified against the reference PyTorch models** (cosine similarity 1.000000), so the features you get out are the real thing.\r\n\r\n## Upgrade\r\n\r\n```bash\r\nuv pip install -U mlx-tune\r\n```\r\n\r\nPurely additive — no existing API changes. New entry points: `FastJEPAModel`, `FastVideoJEPAModel`, `LLMJEPATrainer`, `FastWorldModel` (+ `predict_latents` / `latent_energy` / `VJEPA2PretrainedVideoClassifier` on the **V-JEPA 2** track).\r\n\r\n## What is JEPA (and is it an LLM)?\r\n\r\nJEPA is a **predict-in-representation-space** paradigm. A model is trained to *predict one view's representation from another, in latent space* — capturing predictable structure (semantics, dynamics) instead of reconstructing pixels/tokens. The hard problem is representation collapse; each variant fights it differently. Most JEPA work is vision, but the same idea now extends to LLMs (LLM-JEPA) and to world models (LeWM).\r\n\r\nFor more details about JEPA in `mlx-tune`: [JEPA Docs](https://arahim3.github.io/mlx-tune/jepa.html)\r\n\r\n## New examples\r\n\r\n- `examples/58_lejepa_pretraining.py` — LeJEPA from-scratch + linear probe\r\n- `examples/59_ijepa_feature_extraction.py` — I-JEPA: probes + LoRA fine-tune + save/load/predict\r\n- `examples/60_vjepa2_video.py` — V-JEPA 2: video probe + LoRA fine-tune + save/load/predict\r\n- `examples/61_llm_jepa_finetuning.py` — LLM-JEPA: JEPA objective for LLM fine-tuning\r\n- `examples/62_lewm_world_model.py` — LeWM: train a latent world model + CEM/MPC planning\r\n- `examples/63_jepa_dense_regression.py` — counting / depth / segmentation heads\r\n- `examples/64_vjepa2_predictor_classifier.py` — V-JEPA 2 predictor (anticipation + surprise energy) + Meta's pretrained SSv2 classifier\r\n\r\n\r\n**Full Changelog**: https://github.com/arahim3/mlx-tune/compare/v0.5.1...v0.6.0", "release_date": "2026-06-23T12:24:30Z", "release_url": "https://github.com/ARahim3/mlx-tune/releases/tag/v0.6.0", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "vlm", "history": [["2026-12-24T13:11:48Z", 1501], ["2026-12-25T05:51:55Z", 1502], ["2026-12-25T19:37:37Z", 1503], ["2026-12-26T10:35:08Z", 1504], ["2026-12-27T13:56:21Z", 1505]], "last_pushed": "2026-06-23T12:24:30Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 1501}, {"at": "2026-12-25T05:51:55Z", "stars": 1502}, {"at": "2026-12-25T19:37:37Z", "stars": 1503}, {"at": "2026-12-26T10:35:08Z", "stars": 1504}, {"at": "2026-12-27T13:56:21Z", "stars": 1505}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

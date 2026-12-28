@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>mteb · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/103029531?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>mteb</h1>
-        <div class="muted">embeddings-benchmark · embeddings-benchmark/mteb</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/103029531?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>mteb</h1>
+          <div class="muted">embeddings-benchmark · embeddings-benchmark/mteb</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">2.28.19</span><span class="tag">Embeddings</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="embeddings-benchmark/mteb" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://docs.mteb.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/embeddings-benchmark/mteb" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="embeddings-benchmark/mteb" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://docs.mteb.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/embeddings-benchmark/mteb" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Embeddings</span>
-    </div>
-    <p class="about-text">MTEB: State-of-the-art evaluation of embeddings across languages and modalities</p>
     <div class="metrics">
       <div class="metric"><b>★ 3.562</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 937</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=benchmark">#benchmark</a><a class="tag" href="../../../index.html?q=bitext-mining">#bitext-mining</a><a class="tag" href="../../../index.html?q=clustering">#clustering</a><a class="tag" href="../../../index.html?q=embeddings">#embeddings</a><a class="tag" href="../../../index.html?q=evaluation">#evaluation</a><a class="tag" href="../../../index.html?q=information-retrieval">#information-retrieval</a><a class="tag" href="../../../index.html?q=low-resource-nlp">#low-resource-nlp</a><a class="tag" href="../../../index.html?q=mteb">#mteb</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -107,6 +101,20 @@ cd mteb</code></pre></div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/embeddings-benchmark/mteb/releases/download/2.28.19/mteb-2.28.19-py3-none-any.whl" download rel="noopener">⬇ mteb-2.28.19-py3-none-any.whl</a><span class="muted">7,0 MB</span></li><li class="asset-item"><a href="https://github.com/embeddings-benchmark/mteb/releases/download/2.28.19/mteb-2.28.19.tar.gz" download rel="noopener">⬇ mteb-2.28.19.tar.gz</a><span class="muted">4,5 MB</span></li><li class="asset-item"><a href="https://github.com/embeddings-benchmark/mteb/releases/download/2.28.19/mteb_core-2.28.19-py3-none-any.whl" download rel="noopener">⬇ mteb_core-2.28.19-py3-none-any.whl</a><span class="muted">7,0 MB</span></li><li class="asset-item"><a href="https://github.com/embeddings-benchmark/mteb/releases/download/2.28.19/mteb_core-2.28.19.tar.gz" download rel="noopener">⬇ mteb_core-2.28.19.tar.gz</a><span class="muted">4,5 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Embeddings</span>
+    </div>
+    <p class="about-text">MTEB: State-of-the-art evaluation of embeddings across languages and modalities</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=benchmark">#benchmark</a><a class="tag" href="../../../index.html?q=bitext-mining">#bitext-mining</a><a class="tag" href="../../../index.html?q=clustering">#clustering</a><a class="tag" href="../../../index.html?q=embeddings">#embeddings</a><a class="tag" href="../../../index.html?q=evaluation">#evaluation</a><a class="tag" href="../../../index.html?q=information-retrieval">#information-retrieval</a><a class="tag" href="../../../index.html?q=low-resource-nlp">#low-resource-nlp</a><a class="tag" href="../../../index.html?q=mteb">#mteb</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">8 leituras · 3.562 agora</span></div>
@@ -114,13 +122,22 @@ cd mteb</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="embeddings-benchmark/mteb" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://docs.mteb.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "embeddings-benchmark/mteb", "name": "mteb", "owner": "embeddings-benchmark", "description": "MTEB: State-of-the-art evaluation of embeddings across languages and modalities", "html_url": "https://github.com/embeddings-benchmark/mteb", "homepage": "https://docs.mteb.org", "owner_avatar": "https://avatars.githubusercontent.com/u/103029531?v=4", "language": "Python", "license": "Apache-2.0", "topics": ["benchmark", "bitext-mining", "clustering", "embeddings", "evaluation", "information-retrieval", "low-resource-nlp", "mteb"], "stars": 3562, "forks": 937, "open_issues": 383, "created_at": "2022-04-05T08:25:47Z", "pushed_at": "2026-12-28T04:24:53Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:54:05Z", "release_tag": "2.28.19", "release_name": "2.28.19", "release_body": "## What's Changed\n* fix(evaluate): load a ModelMeta once instead of once per task by @BigSmoKe07 in https://github.com/embeddings-benchmark/mteb/pull/6581\n* fix: reject NaN similarity scores before computing metrics by @Samoed in https://github.com/embeddings-benchmark/mteb/pull/6578\n* fix: correct the script labels of three Tatoeba subsets by @saumyakumarchauhan in https://github.com/embeddings-benchmark/mteb/pull/6593\n* fix: preserve CrossEncoder FP32 selections during evaluation by @YZYY95K in https://github.com/embeddings-benchmark/mteb/pull/6596\n* fix: remove ternary-weight-embedding by @XiaoyuanWang111 in https://github.com/embeddings-benchmark/mteb/pull/6524\n* fix: correct category of 23 text classification and clustering tasks by @KhomDev in https://github.com/embeddings-benchmark/mteb/pull/6586\n* fix: set adapted_from for 22 models by @jomylak in https://github.com/embeddings-benchmark/mteb/pull/6584\n* perf: reuse per-query confidence scores across retrieval metrics by @Yanyadua in https://github.com/embeddings-benchmark/mteb/pull/6594\n* fix: don't resample video frames for embeddinggemma-2 by @AdnanElAssadi in https://github.com/embeddings-benchmark/mteb/pull/6583\n* fix: load only the used columns of the DAPFAM corpus by @iliass-y in https://github.com/embeddings-benchmark/mteb/pull/6582\n* model: Add BILGEM-AI/Bilge-embedding-1B by @ipekbayrak in https://github.com/embeddings-benchmark/mteb/pull/6550\n* fix: correct the release year of seven models by @KhomDev in https://github.com/embeddings-benchmark/mteb/pull/6607\n* fix: correct embedding size and memory of seven models by @KhomDev in https://github.com/embeddings-benchmark/mteb/pull/6606\n* fix: keep NumpyCache usable after an interrupted run by @jomylak in https://github.com/embeddings-benchmark/mteb/pull/6588\n* fix metadata of models by @Samoed in https://github.com/embeddings-benchmark/mteb/pull/6608\n\n## New Contributors\n* @BigSmoKe07 made their first contribution in https://github.com/embeddings-benchmark/mteb/pull/6581\n* @saumyakumarchauhan made their first contribution in https://github.com/embeddings-benchmark/mteb/pull/6593\n* @YZYY95K made their first contribution in https://github.com/embeddings-benchmark/mteb/pull/6596\n* @Yanyadua made their first contribution in https://github.com/embeddings-benchmark/mteb/pull/6594\n* @ipekbayrak made their first contribution in https://github.com/embeddings-benchmark/mteb/pull/6550\n\n**Full Changelog**: https://github.com/embeddings-benchmark/mteb/compare/2.28.18...2.28.19", "release_date": "2026-12-27T03:59:22Z", "release_url": "https://github.com/embeddings-benchmark/mteb/releases/tag/2.28.19", "release_prerelease": false, "release_assets": [{"name": "mteb-2.28.19-py3-none-any.whl", "size": 7305735, "url": "https://github.com/embeddings-benchmark/mteb/releases/download/2.28.19/mteb-2.28.19-py3-none-any.whl"}, {"name": "mteb-2.28.19.tar.gz", "size": 4697398, "url": "https://github.com/embeddings-benchmark/mteb/releases/download/2.28.19/mteb-2.28.19.tar.gz"}, {"name": "mteb_core-2.28.19-py3-none-any.whl", "size": 7305792, "url": "https://github.com/embeddings-benchmark/mteb/releases/download/2.28.19/mteb_core-2.28.19-py3-none-any.whl"}, {"name": "mteb_core-2.28.19.tar.gz", "size": 4699990, "url": "https://github.com/embeddings-benchmark/mteb/releases/download/2.28.19/mteb_core-2.28.19.tar.gz"}], "android_stores": [], "group": "model", "category": "embeddings", "history": [["2026-12-24T13:11:48Z", 3555], ["2026-12-26T16:39:19Z", 3556], ["2026-12-27T06:33:49Z", 3557], ["2026-12-27T13:23:43Z", 3558], ["2026-12-27T18:51:13Z", 3559], ["2026-12-27T22:53:03Z", 3560], ["2026-12-28T02:49:39Z", 3561], ["2026-12-28T07:56:30Z", 3562]], "last_pushed": "2026-12-28T04:24:53Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 3555}, {"at": "2026-12-26T16:39:19Z", "stars": 3556}, {"at": "2026-12-27T06:33:49Z", "stars": 3557}, {"at": "2026-12-27T13:23:43Z", "stars": 3558}, {"at": "2026-12-27T18:51:13Z", "stars": 3559}, {"at": "2026-12-27T22:53:03Z", "stars": 3560}, {"at": "2026-12-28T02:49:39Z", "stars": 3561}, {"at": "2026-12-28T07:56:30Z", "stars": 3562}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

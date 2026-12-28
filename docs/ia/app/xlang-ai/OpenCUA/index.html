@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>OpenCUA · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/128829376?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>OpenCUA</h1>
-        <div class="muted">xlang-ai · xlang-ai/OpenCUA</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/128829376?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>OpenCUA</h1>
+          <div class="muted">xlang-ai · xlang-ai/OpenCUA</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.0.0</span><span class="tag">Multimodal / VLM</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="xlang-ai/OpenCUA" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://opencua.xlang.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/xlang-ai/OpenCUA" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="xlang-ai/OpenCUA" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://opencua.xlang.ai" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/xlang-ai/OpenCUA" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Multimodal / VLM</span>
-    </div>
-    <p class="about-text">[NeurIPS 2025 Spotlight] OpenCUA: Open Foundations for Computer-Use Agents</p>
     <div class="metrics">
       <div class="metric"><b>★ 896</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 113</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>25/05/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>25/05/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=benchmark">#benchmark</a><a class="tag" href="../../../index.html?q=computer-use-agent">#computer-use-agent</a><a class="tag" href="../../../index.html?q=dataset">#dataset</a><a class="tag" href="../../../index.html?q=foundation-models">#foundation-models</a><a class="tag" href="../../../index.html?q=gui">#gui</a><a class="tag" href="../../../index.html?q=vision-language-model">#vision-language-model</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -83,6 +77,20 @@ cd OpenCUA</code></pre></div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/xlang-ai/OpenCUA/releases/download/v1.0.0/agentnet-annotator-1.0.0-arm64.dmg" download rel="noopener">⬇ agentnet-annotator-1.0.0-arm64.dmg</a><span class="muted">216,6 MB</span></li><li class="asset-item"><a href="https://github.com/xlang-ai/OpenCUA/releases/download/v1.0.0/agentnet-annotator-win32-x64-0811.zip" download rel="noopener">⬇ agentnet-annotator-win32-x64-0811.zip</a><span class="muted">232,4 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Multimodal / VLM</span>
+    </div>
+    <p class="about-text">[NeurIPS 2025 Spotlight] OpenCUA: Open Foundations for Computer-Use Agents</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=benchmark">#benchmark</a><a class="tag" href="../../../index.html?q=computer-use-agent">#computer-use-agent</a><a class="tag" href="../../../index.html?q=dataset">#dataset</a><a class="tag" href="../../../index.html?q=foundation-models">#foundation-models</a><a class="tag" href="../../../index.html?q=gui">#gui</a><a class="tag" href="../../../index.html?q=vision-language-model">#vision-language-model</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 896 agora</span></div>
@@ -90,13 +98,22 @@ cd OpenCUA</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="xlang-ai/OpenCUA" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://opencua.xlang.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "xlang-ai/OpenCUA", "name": "OpenCUA", "owner": "xlang-ai", "description": "[NeurIPS 2025 Spotlight] OpenCUA: Open Foundations for Computer-Use Agents", "html_url": "https://github.com/xlang-ai/OpenCUA", "homepage": "https://opencua.xlang.ai", "owner_avatar": "https://avatars.githubusercontent.com/u/128829376?v=4", "language": "Python", "license": "MIT", "topics": ["benchmark", "computer-use-agent", "dataset", "foundation-models", "gui", "vision-language-model"], "stars": 896, "forks": 113, "open_issues": 16, "created_at": "2025-06-21T15:47:01Z", "pushed_at": "2026-05-25T01:46:42Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:57:37Z", "release_tag": "v1.0.0", "release_name": "AgentNet-Tool Release", "release_body": null, "release_date": "2025-08-11T16:21:27Z", "release_url": "https://github.com/xlang-ai/OpenCUA/releases/tag/v1.0.0", "release_prerelease": false, "release_assets": [{"name": "agentnet-annotator-1.0.0-arm64.dmg", "size": 227113681, "url": "https://github.com/xlang-ai/OpenCUA/releases/download/v1.0.0/agentnet-annotator-1.0.0-arm64.dmg"}, {"name": "agentnet-annotator-win32-x64-0811.zip", "size": 243648491, "url": "https://github.com/xlang-ai/OpenCUA/releases/download/v1.0.0/agentnet-annotator-win32-x64-0811.zip"}], "android_stores": [], "group": "llm", "category": "vlm", "history": [["2026-12-24T13:11:48Z", 894], ["2026-12-26T10:35:08Z", 895], ["2026-12-27T21:51:54Z", 896]], "last_pushed": "2026-05-25T01:46:42Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 894}, {"at": "2026-12-26T10:35:08Z", "stars": 895}, {"at": "2026-12-27T21:51:54Z", "stars": 896}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

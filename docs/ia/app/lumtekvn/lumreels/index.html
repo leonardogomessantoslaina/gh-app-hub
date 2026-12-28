@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>lumreels · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/129154525?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>lumreels</h1>
-        <div class="muted">lumtekvn · lumtekvn/lumreels</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/129154525?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>lumreels</h1>
+          <div class="muted">lumtekvn · lumtekvn/lumreels</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.7.0</span><span class="tag">Áudio &amp; Voz</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="lumtekvn/lumreels" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://reels.lumtek.net" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/lumtekvn/lumreels" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="lumtekvn/lumreels" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://reels.lumtek.net" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/lumtekvn/lumreels" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Áudio &amp; Voz</span>
-    </div>
-    <p class="about-text">Text to vertical video in 160+ styles: AI codes each scene (HTML/SVG/WebGL), renders a 9:16 MP4 with music and English/Vietnamese voice. Edit your own footage, auto b-roll, long video to reels. MCP, CLI and REST for AI agents.</p>
     <div class="metrics">
       <div class="metric"><b>★ 1.037</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 310</b><span>forks</span></div>
-      <div class="metric"><b>JavaScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>JavaScript</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>23/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>28/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>23/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-video">#ai-video</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=faceless-video">#faceless-video</a><a class="tag" href="../../../index.html?q=hyperframes">#hyperframes</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -135,6 +129,20 @@ SHA-256:
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/lumtekvn/lumreels/releases/download/v0.7.0/lumreels-mcp-0.7.0.mcpb" download rel="noopener">⬇ lumreels-mcp-0.7.0.mcpb</a><span class="muted">24 KB</span></li><li class="asset-item"><a href="https://github.com/lumtekvn/lumreels/releases/download/v0.7.0/LumReels-Setup.zip" download rel="noopener">⬇ LumReels-Setup.zip</a><span class="muted">8 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Áudio &amp; Voz</span>
+    </div>
+    <p class="about-text">Text to vertical video in 160+ styles: AI codes each scene (HTML/SVG/WebGL), renders a 9:16 MP4 with music and English/Vietnamese voice. Edit your own footage, auto b-roll, long video to reels. MCP, CLI and REST for AI agents.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-video">#ai-video</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=faceless-video">#faceless-video</a><a class="tag" href="../../../index.html?q=hyperframes">#hyperframes</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 1.037 agora</span></div>
@@ -142,13 +150,22 @@ SHA-256:
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="lumtekvn/lumreels" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://reels.lumtek.net" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "lumtekvn/lumreels", "name": "lumreels", "owner": "lumtekvn", "description": "Text to vertical video in 160+ styles: AI codes each scene (HTML/SVG/WebGL), renders a 9:16 MP4 with music and English/Vietnamese voice. Edit your own footage, auto b-roll, long video to reels. MCP, CLI and REST for AI agents.", "html_url": "https://github.com/lumtekvn/lumreels", "homepage": "https://reels.lumtek.net", "owner_avatar": "https://avatars.githubusercontent.com/u/129154525?v=4", "language": "JavaScript", "license": "MIT", "topics": ["ai-agents", "ai-video", "claude", "claude-code", "faceless-video", "hyperframes", "mcp", "mcp-server"], "stars": 1037, "forks": 310, "open_issues": 1, "created_at": "2026-11-27T17:34:40Z", "pushed_at": "2026-12-23T06:23:38Z", "first_seen": "2026-12-28T02:49:39Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:57:34Z", "release_tag": "v0.7.0", "release_name": "LumReels v0.7.0: video 0 đồng, video ra mắt từ repo, làm lại từ video mẫu", "release_body": "## Có gì mới\n\n- **Video 0 đồng, không cần AI.** Chọn 1 trong 3 cảnh dựng sẵn, ra video 10 giây. Màn chọn AI có thêm lựa chọn miễn phí (Ollama, OpenRouter free).\n- **Video ra mắt từ link repo.** Dán link GitHub, trang web hoặc README, LumReels làm video giới thiệu. Có mẫu GitHub Action để làm video mỗi lần ra bản, và tool MCP `make_launch_video`.\n- **Làm lại từ video mẫu.** Đưa 1 video bạn thích, LumReels đo nhịp cắt, màu và kiểu chữ (bằng ffmpeg, 0 đồng) rồi lưu thành mẫu của bạn.\n- **Video bán hàng từ ảnh sản phẩm.** Tab mới, soát những từ dễ bị sàn gỡ, gắn nhãn nội dung AI.\n- **Báo giá trước khi dựng.** Thấy trước chi phí và thời gian. Render hỏng thì làm tiếp từ cảnh hỏng, không làm lại từ đầu.\n- **Cảnh quay AI bằng khoá OpenRouter của bạn.** Báo giá, bạn xác nhận, có trần chi.\n- **Mã style và nút Remix** để dùng lại style của video khác. Dòng \"Made with LumReels\" mặc định tắt.\n- **Motion graphics tự chèn** vào clip tự quay (vẫn là beta). Edit nhận giọng tiếng Anh.\n- **Claude Code Wrapped 2026:** tổng kết năm từ log Claude Code trên máy bạn, tên dự án ẩn mặc định. Chỉ hiện từ 1/12 tới 15/1.\n- **Cài làm plugin** cho Claude Code (`/plugin marketplace add lumtekvn/lumreels`), Codex và Gemini CLI.\n- Giao diện tiếng Anh sửa nhiều chỗ: nhật ký job, lỗi, tên ô, hàng đợi. Thanh trên gọn hơn trên điện thoại.\n- Gói MCP lên 32 tool.\n\n## Cài đặt / cập nhật\n\n**Windows:** tải **LumReels-Setup.zip** ở Assets, giải nén, bấm đúp **LumReels-Setup.cmd**. Đã cài bản cũ thì chạy lại để lên bản mới.\n\n**macOS / Linux:** đã cài thì chạy `lumreels update`. Cài mới:\n```\ncurl -fsSL https://raw.githubusercontent.com/lumtekvn/lumreels/main/install/unix/install.sh | bash\n```\n\n---\n\n## What's new\n\n- **$0 videos, no AI needed.** Pick one of 3 ready-made scenes and get a 10-second video. The AI picker now offers free options (Ollama, OpenRouter free).\n- **Launch videos from a repo link.** Paste a GitHub link, a web page or a README and LumReels makes a launch video. Includes a GitHub Action template that makes a video on every release, and the `make_launch_video` MCP tool.\n- **Remake from a reference video.** Give it a video you like. LumReels measures the cut pace, colors and type (with ffmpeg, $0) and saves it as your own template.\n- **Product videos from photos.** A new tab for sellers, with a check for words marketplaces tend to take down and an AI-content label.\n- **Price before you render.** See the cost and time up front. A failed render picks up from the scene that failed instead of starting over.\n- **AI shots with your own OpenRouter key.** You see a quote, confirm it, and set a spending cap.\n- **Style codes and a Remix button** to reuse another video's style. The \"Made with LumReels\" line is off by default.\n- **Auto motion graphics** on clips you filmed (still beta). Edit now accepts English speech.\n- **Claude Code Wrapped 2026:** a year in review from the Claude Code logs on your computer, with project names hidden by default. Shown from Dec 1 to Jan 15.\n- **Install as a plugin** for Claude Code (`/plugin marketplace add lumtekvn/lumreels`), Codex and Gemini CLI.\n- Many fixes to the English UI: job log, errors, field labels, queue. A tidier top bar on phones.\n- The MCP package now has 32 tools.\n\n## Install / update\n\n**Windows:** download **LumReels-Setup.zip** from Assets, unzip it and double-click **LumReels-Setup.cmd**. Already installed? Run it again to update.\n\n**macOS / Linux:** already installed? Run `lumreels update`. New install:\n```\ncurl -fsSL https://raw.githubusercontent.com/lumtekvn/lumreels/main/install/unix/install.sh | bash\n```\n\nSHA-256:\n- LumReels-Setup.zip `8c1a22021b03703cf711e49b6b0bc3340f424987d614251bfad8d765bf7c21ff`\n- lumreels-mcp-0.7.0.mcpb `537d2bcd958f2138f2ec07685946ded275140a4503cac743b7e732de0b2aefe2`", "release_date": "2026-12-23T06:23:39Z", "release_url": "https://github.com/lumtekvn/lumreels/releases/tag/v0.7.0", "release_prerelease": false, "release_assets": [{"name": "lumreels-mcp-0.7.0.mcpb", "size": 24250, "url": "https://github.com/lumtekvn/lumreels/releases/download/v0.7.0/lumreels-mcp-0.7.0.mcpb"}, {"name": "LumReels-Setup.zip", "size": 8570, "url": "https://github.com/lumtekvn/lumreels/releases/download/v0.7.0/LumReels-Setup.zip"}], "android_stores": [], "group": "model", "category": "audio", "history": [["2026-12-28T02:49:39Z", 1037]], "last_pushed": "2026-12-23T06:23:38Z", "snapshots": [{"at": "2026-12-28T02:49:39Z", "stars": 1037}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

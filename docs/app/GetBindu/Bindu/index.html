@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>Bindu · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/234059020?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>Bindu</h1>
-        <div class="muted">GetBindu · GetBindu/Bindu</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/234059020?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Bindu</h1>
+          <div class="muted">GetBindu · GetBindu/Bindu</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">2026.48.4</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="GetBindu/Bindu" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://docs.getbindu.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/GetBindu/Bindu" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="GetBindu/Bindu" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://docs.getbindu.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/GetBindu/Bindu" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Bindu: The identity, communication, and payments layer for AI agents.</p>
     <div class="metrics">
       <div class="metric"><b>★ 9.890</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 654</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>20/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>20/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=a2a">#a2a</a><a class="tag" href="../../../index.html?q=agent-communication">#agent-communication</a><a class="tag" href="../../../index.html?q=agent-orchestration">#agent-orchestration</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=autonomous-agents">#autonomous-agents</a><a class="tag" href="../../../index.html?q=eu-ai-act">#eu-ai-act</a><a class="tag" href="../../../index.html?q=machine-learning">#machine-learning</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -180,6 +174,20 @@ LINKS
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Bindu: The identity, communication, and payments layer for AI agents.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=a2a">#a2a</a><a class="tag" href="../../../index.html?q=agent-communication">#agent-communication</a><a class="tag" href="../../../index.html?q=agent-orchestration">#agent-orchestration</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=autonomous-agents">#autonomous-agents</a><a class="tag" href="../../../index.html?q=eu-ai-act">#eu-ai-act</a><a class="tag" href="../../../index.html?q=machine-learning">#machine-learning</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">59 leituras · 9.890 agora</span></div>
@@ -187,13 +195,22 @@ LINKS
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="GetBindu/Bindu" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://docs.getbindu.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "GetBindu/Bindu", "name": "Bindu", "owner": "GetBindu", "description": "Bindu: The identity, communication, and payments layer for AI agents.", "html_url": "https://github.com/GetBindu/Bindu", "homepage": "https://docs.getbindu.com", "stars": 9890, "forks": 654, "language": "Python", "topics": ["a2a", "agent-communication", "agent-orchestration", "ai-agent", "autonomous-agents", "eu-ai-act", "machine-learning"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/234059020?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:44Z", "last_synced": "2026-12-28T02:47:25Z", "last_pushed": "2026-12-20T00:07:30Z", "created_at": "2025-03-16T22:37:03Z", "updated_at": "2026-12-27T16:10:07Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T19:55:33Z", "release_tag": "2026.48.4", "release_name": "2026.48.4: your stream client now gets the reply", "release_body": "Release: your stream client now gets the reply\n====================================================\n\nVersion: 2026.48.4\nDate: November 25, 2026\nAuthor: Raahul Dutta\n\nOVERVIEW\n--------\n`message/stream` sent its events in the wrong order: the `final: true`\nstatus-update went out before the artifact that carries the agent's\nreply. A2A clients stop reading at the final event — that is what\n`final` means — so a well-behaved client streamed a task to completion\nand received no answer. Only clients that kept reading until the\nconnection closed saw the content.\n\nFixed in #622: the event that ends a stream (a terminal state, or a\npause on `input-required` / `auth-required`) is now always the last\nevent, after every artifact. A status that doesn't end the stream, like\n`working`, still arrives before its artifacts. No API changes; your\nclient gets the reply whether it stops at `final` or reads to the end.\n\nThe same day's docs change (#621) ships the 2026.48.3 release notes and\nthe concurrency guide, and fixes four examples that were broken before\n2026.48.3 — those live in the repo, not the package, so you get them\nfrom GitHub.\n\nBREAKING CHANGES\n----------------\nNone.\n\nIMPROVEMENTS\n------------\nStreaming (#622)\n  - The stream-ending status-update (`final: true`, or a pause for\n    input/auth) is emitted after all new artifacts in the same poll, in\n    the main polling loop and in the paused-state re-check.\n  - Non-ending statuses (`working`) keep their place before artifacts.\n\nDocs and examples (#621, repo only — not in the package)\n  - release-notes/2026.48.3.txt, and docs/worker-concurrency.md now\n    explains that only async handlers get concurrency, with the one-line\n    agno change (`agent.run` -> `await agent.arun`).\n  - docs/SCHEDULER.md: one worker per Redis queue; scale up with\n    AGENT__MAX_CONCURRENT_TASKS, not out.\n  - weather-research and premium-advisor read the A2A `parts` field again\n    (they read the retired `content` field and sent the model an empty\n    prompt); medical_agent no longer crashes at import; medical_agent and\n    document-analyzer take their model from OPENROUTER_MODEL instead of\n    pinning ones OpenRouter retired.\n\nKNOWN ISSUES\n------------\nCarried over from 2026.48.3 (see release-notes/2026.48.3.txt for detail):\n- Sync `def` handlers never overlap and can't be interrupted mid-run;\n  make the handler async to get concurrency and cancellation.\n- One worker per queue; a hard kill can lose an operation the worker\n  already took from Redis.\n- The TypeScript SDK doesn't yet abort your in-process JS handler on\n  cancel (the task still stays canceled).\n- A file part in the standard A2A shape needs an empty `text` field\n  until the FilePart fix lands.\n\nTECHNICAL DETAILS\n-----------------\n- bindu/server/handlers/message_handlers.py: artifact events for a poll\n  are collected first; the status event is emitted before them only if it\n  does not end the stream, otherwise after them. The paused re-check path\n  follows the same rule.\n\nTESTING\n-------\n- Full suite on a clean main: 1,161 passed, 28 skipped (Redis and\n  live-network tests that need extra setup); all 10 pre-commit hooks pass\n  on every file.\n- New stream tests assert that the artifact precedes the final event,\n  that nothing follows the final event, and that a `working` status\n  arriving with its artifact still comes first; one covers the paused\n  re-check.\n\nCOMMIT DETAILS\n--------------\nCommits since 2026.48.3:\n\n  - 0b024504: fix(stream): emit artifacts before the final status-update in message/stream (#622)\n  - add2e95c: docs(release): notes for 2026.48.3, concurrency guide, example fixes (#621)\n\nUSAGE WITH GIT\n--------------\n# View this release\ngit show 2026.48.4\n\n# Compare to previous release\ngit diff 2026.48.3..2026.48.4 --stat\n\nLINKS\n-----\n- Stream ordering PR: https://github.com/GetBindu/Bindu/pull/622\n- Docs and examples PR: https://github.com/GetBindu/Bindu/pull/621\n- Compare: https://github.com/GetBindu/Bindu/compare/2026.48.3...2026.48.4", "release_date": "2026-11-25T17:56:35Z", "release_url": "https://github.com/GetBindu/Bindu/releases/tag/2026.48.4", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 9897, "forks": 655, "issues": 151, "at": "2026-12-24T19:46:37Z"}, {"stars": 9897, "forks": 655, "issues": 151, "at": "2026-12-24T19:47:03Z"}, {"stars": 9897, "forks": 655, "issues": 151, "at": "2026-12-24T19:47:28Z"}, {"stars": 9897, "forks": 655, "issues": 151, "at": "2026-12-25T00:05:29Z"}, {"stars": 9897, "forks": 655, "issues": 151, "at": "2026-12-25T00:05:53Z"}, {"stars": 9897, "forks": 655, "issues": 151, "at": "2026-12-25T00:06:18Z"}, {"stars": 9897, "forks": 655, "issues": 151, "at": "2026-12-25T05:50:47Z"}, {"stars": 9897, "forks": 655, "issues": 151, "at": "2026-12-25T05:51:11Z"}, {"stars": 9897, "forks": 655, "issues": 151, "at": "2026-12-25T05:51:35Z"}, {"stars": 9896, "forks": 655, "issues": 151, "at": "2026-12-25T13:33:23Z"}, {"stars": 9896, "forks": 655, "issues": 151, "at": "2026-12-25T13:33:48Z"}, {"stars": 9896, "forks": 655, "issues": 151, "at": "2026-12-25T13:34:13Z"}, {"stars": 9894, "forks": 655, "issues": 151, "at": "2026-12-25T19:26:51Z"}, {"stars": 9894, "forks": 655, "issues": 151, "at": "2026-12-25T19:27:15Z"}, {"stars": 9894, "forks": 655, "issues": 151, "at": "2026-12-25T19:27:38Z"}, {"stars": 9894, "forks": 655, "issues": 151, "at": "2026-12-25T19:36:22Z"}, {"stars": 9894, "forks": 655, "issues": 151, "at": "2026-12-25T19:36:49Z"}, {"stars": 9894, "forks": 655, "issues": 151, "at": "2026-12-25T19:37:15Z"}, {"stars": 9895, "forks": 655, "issues": 151, "at": "2026-12-25T23:32:59Z"}, {"stars": 9895, "forks": 655, "issues": 151, "at": "2026-12-25T23:33:25Z"}, {"stars": 9895, "forks": 655, "issues": 151, "at": "2026-12-25T23:33:50Z"}, {"stars": 9895, "forks": 655, "issues": 151, "at": "2026-12-26T03:20:08Z"}, {"stars": 9895, "forks": 655, "issues": 151, "at": "2026-12-26T03:20:34Z"}, {"stars": 9895, "forks": 655, "issues": 151, "at": "2026-12-26T03:20:59Z"}, {"stars": 9895, "forks": 655, "issues": 151, "at": "2026-12-26T10:33:50Z"}, {"stars": 9895, "forks": 655, "issues": 151, "at": "2026-12-26T10:34:18Z"}, {"stars": 9895, "forks": 655, "issues": 151, "at": "2026-12-26T10:34:45Z"}, {"stars": 9895, "forks": 654, "issues": 151, "at": "2026-12-26T16:38:02Z"}, {"stars": 9895, "forks": 654, "issues": 151, "at": "2026-12-26T16:38:29Z"}, {"stars": 9895, "forks": 654, "issues": 151, "at": "2026-12-26T16:38:56Z"}, {"stars": 9895, "forks": 654, "issues": 151, "at": "2026-12-26T20:47:17Z"}, {"stars": 9895, "forks": 654, "issues": 151, "at": "2026-12-26T20:47:45Z"}, {"stars": 9895, "forks": 654, "issues": 151, "at": "2026-12-26T20:48:10Z"}, {"stars": 9895, "forks": 654, "issues": 151, "at": "2026-12-27T00:36:18Z"}, {"stars": 9895, "forks": 654, "issues": 151, "at": "2026-12-27T00:36:46Z"}, {"stars": 9895, "forks": 654, "issues": 151, "at": "2026-12-27T00:37:12Z"}, {"stars": 9893, "forks": 654, "issues": 152, "at": "2026-12-27T06:32:33Z"}, {"stars": 9893, "forks": 654, "issues": 152, "at": "2026-12-27T06:32:59Z"}, {"stars": 9893, "forks": 654, "issues": 152, "at": "2026-12-27T06:33:26Z"}, {"stars": 9892, "forks": 654, "issues": 152, "at": "2026-12-27T13:22:27Z"}, {"stars": 9892, "forks": 654, "issues": 152, "at": "2026-12-27T13:22:54Z"}, {"stars": 9892, "forks": 654, "issues": 152, "at": "2026-12-27T13:23:20Z"}, {"stars": 9892, "forks": 654, "issues": 152, "at": "2026-12-27T13:55:05Z"}, {"stars": 9892, "forks": 654, "issues": 152, "at": "2026-12-27T13:55:31Z"}, {"stars": 9892, "forks": 654, "issues": 152, "at": "2026-12-27T13:55:57Z"}, {"stars": 9890, "forks": 654, "issues": 152, "at": "2026-12-27T18:49:56Z"}, {"stars": 9890, "forks": 654, "issues": 152, "at": "2026-12-27T18:50:22Z"}, {"stars": 9890, "forks": 654, "issues": 152, "at": "2026-12-27T18:50:50Z"}, {"stars": 9890, "forks": 654, "issues": 152, "at": "2026-12-27T19:52:50Z"}, {"stars": 9890, "forks": 654, "issues": 152, "at": "2026-12-27T19:53:58Z"}, {"stars": 9890, "forks": 654, "issues": 152, "at": "2026-12-27T19:54:56Z"}, {"stars": 9890, "forks": 654, "issues": 152, "at": "2026-12-27T21:49:23Z"}, {"stars": 9890, "forks": 654, "issues": 152, "at": "2026-12-27T21:50:16Z"}, {"stars": 9890, "forks": 654, "issues": 152, "at": "2026-12-27T21:51:07Z"}, {"stars": 9890, "forks": 654, "issues": 152, "at": "2026-12-27T22:07:40Z"}, {"stars": 9890, "forks": 654, "issues": 152, "at": "2026-12-27T22:08:30Z"}, {"stars": 9890, "forks": 654, "issues": 152, "at": "2026-12-27T22:09:17Z"}, {"stars": 9890, "forks": 654, "issues": 152, "at": "2026-12-27T22:50:41Z"}, {"stars": 9890, "forks": 654, "issues": 152, "at": "2026-12-28T02:46:53Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

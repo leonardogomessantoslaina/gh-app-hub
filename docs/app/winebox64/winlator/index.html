@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>winlator · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/188635576?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>winlator</h1>
-        <div class="muted">winebox64 · winebox64/winlator</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/188635576?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>winlator</h1>
+          <div class="muted">winebox64 · winebox64/winlator</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v10.2 · 130,7 MB)">⬇ APK</span><span class="release-tag">v10.2</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/winebox64/winlator/releases/download/v10.2/winlator.apk" download rel="noopener" title="Baixar o APK de winlator (v10.2 · 130,7 MB)">⬇ Baixar APK (v10.2 · 130,7 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="winebox64/winlator" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://winlator.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/winebox64/winlator" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/winebox64/winlator/releases/download/v10.2/winlator.apk" download rel="noopener" title="Baixar o APK de winlator (v10.2 · 130,7 MB)">⬇ Baixar APK (v10.2 · 130,7 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="winebox64/winlator" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://winlator.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/winebox64/winlator" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Android application for running Windows applications with Wine and Box86/Box64</p>
     <div class="metrics">
       <div class="metric"><b>★ 578</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 32</b><span>forks</span></div>
-      <div class="metric"><b>C</b><span>linguagem principal</span></div>
+      <div class="metric"><b>C</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>18/03/2025</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>18/03/2025</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=dxvk-linux-native">#dxvk-linux-native</a><a class="tag" href="../../../index.html?q=dxvk-nvapi">#dxvk-nvapi</a><a class="tag" href="../../../index.html?q=dxvk-state-cache">#dxvk-state-cache</a><a class="tag" href="../../../index.html?q=environment">#environment</a><a class="tag" href="../../../index.html?q=game-developement">#game-developement</a><a class="tag" href="../../../index.html?q=linux-app">#linux-app</a><a class="tag" href="../../../index.html?q=mesa3d-drivers">#mesa3d-drivers</a><a class="tag" href="../../../index.html?q=proot-android">#proot-android</a><a class="tag" href="../../../index.html?q=software-rendering">#software-rendering</a><a class="tag" href="../../../index.html?q=turnip">#turnip</a><a class="tag" href="../../../index.html?q=user-space">#user-space</a><a class="tag" href="../../../index.html?q=vkd3d-proton">#vkd3d-proton</a><a class="tag" href="../../../index.html?q=wb64">#wb64</a><a class="tag" href="../../../index.html?q=windows-service">#windows-service</a><a class="tag" href="../../../index.html?q=wine-staging">#wine-staging</a><a class="tag" href="../../../index.html?q=winebox64">#winebox64</a><a class="tag" href="../../../index.html?q=winlator">#winlator</a><a class="tag" href="../../../index.html?q=winlator-wb">#winlator-wb</a><a class="tag" href="../../../index.html?q=winlator-wb64">#winlator-wb64</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -135,6 +129,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/winebox64/winlator/releases/download/v10.2/winlator.apk" download rel="noopener">⬇ winlator.apk</a><span class="muted">130,7 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Android application for running Windows applications with Wine and Box86/Box64</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=dxvk-linux-native">#dxvk-linux-native</a><a class="tag" href="../../../index.html?q=dxvk-nvapi">#dxvk-nvapi</a><a class="tag" href="../../../index.html?q=dxvk-state-cache">#dxvk-state-cache</a><a class="tag" href="../../../index.html?q=environment">#environment</a><a class="tag" href="../../../index.html?q=game-developement">#game-developement</a><a class="tag" href="../../../index.html?q=linux-app">#linux-app</a><a class="tag" href="../../../index.html?q=mesa3d-drivers">#mesa3d-drivers</a><a class="tag" href="../../../index.html?q=proot-android">#proot-android</a><a class="tag" href="../../../index.html?q=software-rendering">#software-rendering</a><a class="tag" href="../../../index.html?q=turnip">#turnip</a><a class="tag" href="../../../index.html?q=user-space">#user-space</a><a class="tag" href="../../../index.html?q=vkd3d-proton">#vkd3d-proton</a><a class="tag" href="../../../index.html?q=wb64">#wb64</a><a class="tag" href="../../../index.html?q=windows-service">#windows-service</a><a class="tag" href="../../../index.html?q=wine-staging">#wine-staging</a><a class="tag" href="../../../index.html?q=winebox64">#winebox64</a><a class="tag" href="../../../index.html?q=winlator">#winlator</a><a class="tag" href="../../../index.html?q=winlator-wb">#winlator-wb</a><a class="tag" href="../../../index.html?q=winlator-wb64">#winlator-wb64</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 578 agora</span></div>
@@ -142,13 +150,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="winebox64/winlator" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/winebox64/winlator/releases/download/v10.2/winlator.apk" download rel="noopener" title="Baixar o APK de winlator (v10.2 · 130,7 MB)">⬇ Baixar APK (v10.2 · 130,7 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "winebox64/winlator", "name": "winlator", "owner": "winebox64", "description": "Android application for running Windows applications with Wine and Box86/Box64", "html_url": "https://github.com/winebox64/winlator", "homepage": "https://winlator.org", "stars": 578, "forks": 32, "language": "C", "topics": ["android-app", "dxvk-linux-native", "dxvk-nvapi", "dxvk-state-cache", "environment", "game-developement", "linux-app", "mesa3d-drivers", "proot-android", "software-rendering", "turnip", "user-space", "vkd3d-proton", "wb64", "windows-service", "wine-staging", "winebox64", "winlator", "winlator-wb", "winlator-wb64"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/188635576?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:38Z", "last_synced": "2026-12-28T07:55:53Z", "last_pushed": "2025-03-18T01:28:27Z", "created_at": "2024-11-16T00:17:14Z", "updated_at": "2026-12-27T23:46:50Z", "apk_url": "https://github.com/winebox64/winlator/releases/download/v10.2/winlator.apk", "apk_name": "winlator.apk", "apk_size": 137000935, "apk_version": "v10.2", "apk_checked_at": "2026-12-27T22:52:59Z", "release_tag": "v10.2", "release_name": "Winlator 10.2 (Revision 2 Beta) Glibc unstable - Early Access", "release_body": "[![logo](https://github.com/user-attachments/assets/bd81f1a1-2391-4c39-abbd-a42b1f5ef65f)](https://github.com/winebox64/winlator/releases)\r\n\r\n\r\n<p align=\"left\">\r\n<img  src=\"https://img.shields.io/badge/Winlator%2010.2-white?style=plastic&logo=snapdragon&logoColor=C00000\" width=\"140\" /> \r\n<\/p>\r\n\r\n# Released for personal use\r\n\r\n### Winlator 10.2 (beta)\r\n- Now smaller, lighter, and faster! Save storage with optimized app packaged in 130MB and installed in just 1.3GB.\r\n- Updated latest DXVK Async (v2.6.1), and **DXVK ULL (v2.5.3.94)** focus on ultra low latency ~8ms at 60 FPS, ~4ms at 120 FPS, with slightly lower fps (small performance impact), Improves input responsiveness on NFS: Most Wanted 2012.\r\n![lv_0_20250323083625](https://github.com/user-attachments/assets/a0aab4ec-0637-4cd2-a171-8ad5a76d91cb)\r\n**Definition:**\r\n*What is ULL? Ultra-low latency refers to an extremely short delay or lag between a user's input and the system's response. It's measured in milliseconds (ms) or even nanoseconds (ns).*\r\n\r\n| *Input Latency* | *Gaming Experience* | *Suitability* |\r\n| --- | --- | --- |\r\n| 0-30 ms | Excellent | Competitive Gaming |\r\n| 30-50 ms | Good | Casual Gaming |\r\n| 50-100 ms | Fair | Non-Competitive Play |\r\n| 100-200 ms | Poor | Not Recommended |\r\n| 200+ ms | Unacceptable | Unplayable |\r\n\r\n- Updated DXVK HUD scale and opacity options have been added.\r\n- Updated 2 new configuration presets are available: `optmx11` for improved graphics and `perfx11` for better performance, the choice is yours.\r\n- ZINK_DEBUG has been updated with additional options\r\n- Zink Descriptors has been updated with additional options.\r\n- Updated components now fixed.\r\n- The loading is now way smoother and loads faster!\r\n- Updated Screen size resolutions and wider aspect ratio.\r\n- Updated FrameRate options\r\n- Updated environment variables are now activated by default.\r\n### Winlator 10.0 (beta)\r\n- Added missing MPEG-1 gstreamer plugin [#269](https://github.com/brunodev85/winlator/issues/269)\r\n- Added workaround for Dino Crisis 1/2 video issues\r\n- Updated Box64 (v0.3.4 release).~\r\n- Added native GLIBC for better I/O performance\r\n- Minor improvements to Vortek\r\n- Improved internal Registry Editor (Speeds up container startup)\r\n- Added option to open Android browser from Wine\r\n- Added option to use Android clipboard on Wine\r\n- Added option to capture pointer on external mouse\r\n- Added some network stuff on [Wine](https://github.com/brunodev85/wine-9.2-custom/commit/3437f8ee1617ba97550c96fb2dc4e210420aae93) (Fixes some games startup)\r\n- Implemented direct rendering on XServer and [Vulkan WSI X11](https://github.com/brunodev85/mesa3d-custom/blob/main/turnip-25.0.0/src/vulkan/wsi/wsi_common_x11.c) (Turnip).\r\n\r\n\r\n![animation](https://github.com/user-attachments/assets/937e1f8a-2b21-4e26-95a7-37020400bc60)\r\n\r\n\r\n----\r\n### ⚠️\r\n**Results can vary based on the device used, environmental conditions, and other factors, such as simultaneous processing, and different processor capabilities.**\r\n\r\n**If you experience errors or crashes, try changing DXVK, Graphics driver or Box64.*", "release_date": "2025-03-03T03:01:09Z", "release_url": "https://github.com/winebox64/winlator/releases/tag/v10.2", "release_prerelease": 0, "release_assets": [{"name": "winlator.apk", "size": 137000935, "url": "https://github.com/winebox64/winlator/releases/download/v10.2/winlator.apk"}], "android_stores": [], "snapshots": [{"stars": 577, "forks": 32, "issues": 0, "at": "2026-12-27T22:52:19Z"}, {"stars": 578, "forks": 32, "issues": 0, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

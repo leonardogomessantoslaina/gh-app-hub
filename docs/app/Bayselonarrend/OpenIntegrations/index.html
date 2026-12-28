@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>OpenIntegrations · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/105596284?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>OpenIntegrations</h1>
-        <div class="muted">Bayselonarrend · Bayselonarrend/OpenIntegrations</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/105596284?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>OpenIntegrations</h1>
+          <div class="muted">Bayselonarrend · Bayselonarrend/OpenIntegrations</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">2.3.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Bayselonarrend/OpenIntegrations" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://openintegrations.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Bayselonarrend/OpenIntegrations" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Bayselonarrend/OpenIntegrations" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://openintegrations.dev" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/Bayselonarrend/OpenIntegrations" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Набор инструментов интеграции с популярными сервисами и технологиями для 1С:Предприятие, OneScript и CLI+MCP (Telegram, VK, Bitrix24, Google, Яндекс, S3, PostgreSQL, SQLite, MySQL и др.)</p>
     <div class="metrics">
       <div class="metric"><b>★ 705</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 85</b><span>forks</span></div>
-      <div class="metric"><b>1C Enterprise</b><span>linguagem principal</span></div>
+      <div class="metric"><b>1C Enterprise</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=1c">#1c</a><a class="tag" href="../../../index.html?q=1c-edt">#1c-edt</a><a class="tag" href="../../../index.html?q=1c-enterprise">#1c-enterprise</a><a class="tag" href="../../../index.html?q=1script">#1script</a><a class="tag" href="../../../index.html?q=airtable">#airtable</a><a class="tag" href="../../../index.html?q=api">#api</a><a class="tag" href="../../../index.html?q=bsl">#bsl</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=cli-app">#cli-app</a><a class="tag" href="../../../index.html?q=google-cloud">#google-cloud</a><a class="tag" href="../../../index.html?q=integration">#integration</a><a class="tag" href="../../../index.html?q=notion">#notion</a><a class="tag" href="../../../index.html?q=onescript">#onescript</a><a class="tag" href="../../../index.html?q=postgresql">#postgresql</a><a class="tag" href="../../../index.html?q=slack">#slack</a><a class="tag" href="../../../index.html?q=telegram">#telegram</a><a class="tag" href="../../../index.html?q=twitter">#twitter</a><a class="tag" href="../../../index.html?q=viber">#viber</a><a class="tag" href="../../../index.html?q=vk">#vk</a><a class="tag" href="../../../index.html?q=yandex-disk">#yandex-disk</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -113,6 +107,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint-2.3.0_en-x86_64.AppImage" download rel="noopener">⬇ oint-2.3.0_en-x86_64.AppImage</a><span class="muted">109,5 MB</span></li><li class="asset-item"><a href="https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint-2.3.0_ru-x86_64.AppImage" download rel="noopener">⬇ oint-2.3.0_ru-x86_64.AppImage</a><span class="muted">109,7 MB</span></li><li class="asset-item"><a href="https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint_2.3.0_all_en.deb" download rel="noopener">⬇ oint_2.3.0_all_en.deb</a><span class="muted">109,2 MB</span></li><li class="asset-item"><a href="https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint_2.3.0_all_ru.deb" download rel="noopener">⬇ oint_2.3.0_all_ru.deb</a><span class="muted">109,4 MB</span></li><li class="asset-item"><a href="https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint_2.3.0_installer_en.exe" download rel="noopener">⬇ oint_2.3.0_installer_en.exe</a><span class="muted">101,5 MB</span></li><li class="asset-item"><a href="https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint_2.3.0_installer_ru.exe" download rel="noopener">⬇ oint_2.3.0_installer_ru.exe</a><span class="muted">101,6 MB</span></li><li class="asset-item"><a href="https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/EDT_EN.zip" download rel="noopener">⬇ EDT_EN.zip</a><span class="muted">65,1 MB</span></li><li class="asset-item"><a href="https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/EDT_RU.zip" download rel="noopener">⬇ EDT_RU.zip</a><span class="muted">66,2 MB</span></li><li class="asset-item"><a href="https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint-2.3.0-1.noarch_en.rpm" download rel="noopener">⬇ oint-2.3.0-1.noarch_en.rpm</a><span class="muted">109,0 MB</span></li><li class="asset-item"><a href="https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint-2.3.0-1.noarch_ru.rpm" download rel="noopener">⬇ oint-2.3.0-1.noarch_ru.rpm</a><span class="muted">109,2 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Набор инструментов интеграции с популярными сервисами и технологиями для 1С:Предприятие, OneScript и CLI+MCP (Telegram, VK, Bitrix24, Google, Яндекс, S3, PostgreSQL, SQLite, MySQL и др.)</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=1c">#1c</a><a class="tag" href="../../../index.html?q=1c-edt">#1c-edt</a><a class="tag" href="../../../index.html?q=1c-enterprise">#1c-enterprise</a><a class="tag" href="../../../index.html?q=1script">#1script</a><a class="tag" href="../../../index.html?q=airtable">#airtable</a><a class="tag" href="../../../index.html?q=api">#api</a><a class="tag" href="../../../index.html?q=bsl">#bsl</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=cli-app">#cli-app</a><a class="tag" href="../../../index.html?q=google-cloud">#google-cloud</a><a class="tag" href="../../../index.html?q=integration">#integration</a><a class="tag" href="../../../index.html?q=notion">#notion</a><a class="tag" href="../../../index.html?q=onescript">#onescript</a><a class="tag" href="../../../index.html?q=postgresql">#postgresql</a><a class="tag" href="../../../index.html?q=slack">#slack</a><a class="tag" href="../../../index.html?q=telegram">#telegram</a><a class="tag" href="../../../index.html?q=twitter">#twitter</a><a class="tag" href="../../../index.html?q=viber">#viber</a><a class="tag" href="../../../index.html?q=vk">#vk</a><a class="tag" href="../../../index.html?q=yandex-disk">#yandex-disk</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">60 leituras · 705 agora</span></div>
@@ -120,13 +128,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Bayselonarrend/OpenIntegrations" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://openintegrations.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "Bayselonarrend/OpenIntegrations", "name": "OpenIntegrations", "owner": "Bayselonarrend", "description": "Набор инструментов интеграции с популярными сервисами и технологиями для 1С:Предприятие, OneScript и CLI+MCP (Telegram, VK, Bitrix24, Google, Яндекс, S3, PostgreSQL, SQLite, MySQL и др.)", "html_url": "https://github.com/Bayselonarrend/OpenIntegrations", "homepage": "https://openintegrations.dev", "stars": 705, "forks": 85, "language": "1C Enterprise", "topics": ["1c", "1c-edt", "1c-enterprise", "1script", "airtable", "api", "bsl", "cli", "cli-app", "google-cloud", "integration", "notion", "onescript", "postgresql", "slack", "telegram", "twitter", "viber", "vk", "yandex-disk"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/105596284?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:47Z", "last_synced": "2026-12-28T07:55:08Z", "last_pushed": "2026-12-28T07:43:16Z", "created_at": "2023-12-29T06:21:14Z", "updated_at": "2026-12-24T14:18:26Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:09:10Z", "release_tag": "2.3.0", "release_name": "Version 2.3.0 - 20.07.2026", "release_body": "![cover](https://raw.githubusercontent.com/Bayselonarrend/OpenIntegrations/main/media/Covers/Archives.png)\r\n\r\n🇷🇺: Обновление Открытого пакета интеграций 2.3.0: Методы работы с архивами\r\n🇺🇸: Open integrations package update 2.3.0: Methods of working with archives\r\n\r\n## Новые функции / New functions\r\n\r\n>Полное описание всех функций вы можете найти на [openintegrations.dev](https://openintegrations.dev)\r\n>Full functions description you can find on [en.openintegrations.dev](https://en.openintegrations.dev)\r\n\r\n| API | 🇷🇺 | 🇺🇸 |\r\n|-|-|-|\r\n| <img src=\"https://raw.githubusercontent.com/Bayselonarrend/OpenIntegrations/main/media/7z.png\" width=\"32\"/> | Функции архивации/разархивации (6 функции) |  Archive/Extract functions (6 functions)  |\r\n| <img src=\"https://raw.githubusercontent.com/Bayselonarrend/OpenIntegrations/main/media/7z.png\" width=\"32\"/> | Функции получения метаданных (2 функции) |  Metadata retrieval functions (2 functions)  |\r\n| <img src=\"https://raw.githubusercontent.com/Bayselonarrend/OpenIntegrations/main/media/Tar.png\" width=\"32\"/> | Функции архивации/разархивации tar и tar.gz (5 функций) |  tar and tar.gz archive/extract functions (5 functions)  |\r\n| <img src=\"https://raw.githubusercontent.com/Bayselonarrend/OpenIntegrations/main/media/Tar.png\" width=\"32\"/> | Функции получения метаданных tar (2 функции) |  tar metadata retrieval functions (2 functions)  |\r\n| <img src=\"https://raw.githubusercontent.com/Bayselonarrend/OpenIntegrations/main/media/RAR.png\" width=\"32\"/> | Функции разархивации RAR (2 функции) |  RAR extract functions (2 functions)  |\r\n| <img src=\"https://raw.githubusercontent.com/Bayselonarrend/OpenIntegrations/main/media/RAR.png\" width=\"32\"/> | Функции получения метаданных RAR (2 функции) |  RAR metadata retrieval functions (2 functions)  |\r\n| <img src=\"https://raw.githubusercontent.com/Bayselonarrend/OpenIntegrations/main/media/Janx.png\" width=\"32\"/> | Оптимизирована сериализация данных без двоичных полей |  Optimized serialization for data without binary fields  |\r\n| <img src=\"https://raw.githubusercontent.com/Bayselonarrend/OpenIntegrations/main/media/HTTP.png\" width=\"32\"/> | Добавлена `Digest` авторизация |  Added `Digest` authentication  |\r\n| <img src=\"https://raw.githubusercontent.com/Bayselonarrend/OpenIntegrations/main/media/TCP.png\" width=\"32\"/> | Исправлено периодическое получение пустого ответа при чтении с маркером на Windows (таймаут сокета / публичный echo) |  Fixed intermittent empty reads with an end marker on Windows (socket timeout / public echo)  |\r\n| <img src=\"https://raw.githubusercontent.com/Bayselonarrend/OpenIntegrations/main/media/logo.png\" width=\"32\"/> | В CLI добавлены специальные значения `--out` (`_hex_`, `_base64_`, `_utf8_`) для вывода двоичных данных и строк в консоль в текстовом виде |  CLI now supports special `--out` values (`_hex_`, `_base64_`, `_utf8_`) to print binary data and strings to the console as text  |\r\n| <img src=\"https://raw.githubusercontent.com/Bayselonarrend/OpenIntegrations/main/media/logo.png\" width=\"32\"/> | Улучшена панель управления расширением в 1С, добавлен раздел обновлений |  Improved 1C extension management panel, added extension updates section  |\r\n\r\n## Скачать / Download\r\n\r\n>**Не знаете что выбрать?** Посетите [страницу \"О релизах\"](https://openintegrations.dev/docs/Start/Release-variants)\r\n>**Don't know what to choose?**  Visit [\"About releases\" page](https://en.openintegrations.dev/docs/Start/Release-variants)\r\n\r\n|| Тип поставки / Release type | Русская версия | English version |\r\n|-|-|-|-|\r\n|<img src=\"https://raw.githubusercontent.com/Bayselonarrend/OpenIntegrations/main/media/pins/1.png\" width=\"32\"/>| CFE (1C) | [OpenIntegrations_2.3.0_ru.cfe](https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/OpenIntegrations_2.3.0_ru.cfe) |  [OpenIntegrations_2.3.0_en.cfe](https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/OpenIntegrations_2.3.0_en.cfe) |\r\n|<img src=\"https://raw.githubusercontent.com/Bayselona", "release_date": "2026-07-20T06:39:04Z", "release_url": "https://github.com/Bayselonarrend/OpenIntegrations/releases/tag/2.3.0", "release_prerelease": 0, "release_assets": [{"name": "oint-2.3.0_en-x86_64.AppImage", "size": 114783424, "url": "https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint-2.3.0_en-x86_64.AppImage"}, {"name": "oint-2.3.0_ru-x86_64.AppImage", "size": 115020992, "url": "https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint-2.3.0_ru-x86_64.AppImage"}, {"name": "oint_2.3.0_all_en.deb", "size": 114477950, "url": "https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint_2.3.0_all_en.deb"}, {"name": "oint_2.3.0_all_ru.deb", "size": 114682450, "url": "https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint_2.3.0_all_ru.deb"}, {"name": "oint_2.3.0_installer_en.exe", "size": 106419497, "url": "https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint_2.3.0_installer_en.exe"}, {"name": "oint_2.3.0_installer_ru.exe", "size": 106488261, "url": "https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint_2.3.0_installer_ru.exe"}, {"name": "EDT_EN.zip", "size": 68287567, "url": "https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/EDT_EN.zip"}, {"name": "EDT_RU.zip", "size": 69390145, "url": "https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/EDT_RU.zip"}, {"name": "oint-2.3.0-1.noarch_en.rpm", "size": 114293010, "url": "https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint-2.3.0-1.noarch_en.rpm"}, {"name": "oint-2.3.0-1.noarch_ru.rpm", "size": 114503884, "url": "https://github.com/Bayselonarrend/OpenIntegrations/releases/download/2.3.0/oint-2.3.0-1.noarch_ru.rpm"}], "android_stores": [], "snapshots": [{"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-24T19:46:37Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-24T19:47:03Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-24T19:47:28Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T00:05:29Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T00:05:53Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T00:06:18Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T05:50:47Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T05:51:11Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T05:51:35Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T13:33:23Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T13:33:48Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T13:34:13Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T19:26:51Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T19:27:15Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T19:27:38Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T19:36:22Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T19:36:49Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T19:37:15Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T23:32:59Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T23:33:25Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-25T23:33:50Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-26T03:20:08Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-26T03:20:34Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-26T03:20:59Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-26T10:33:50Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-26T10:34:18Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-26T10:34:45Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-26T16:38:02Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-26T16:38:29Z"}, {"stars": 705, "forks": 85, "issues": 14, "at": "2026-12-26T16:38:56Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-26T20:47:17Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-26T20:47:45Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-26T20:48:10Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T00:36:18Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T00:36:46Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T00:37:12Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T06:32:33Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T06:32:59Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T06:33:26Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T13:22:27Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T13:22:54Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T13:23:20Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T13:55:05Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T13:55:31Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T13:55:57Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T18:49:56Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T18:50:22Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T18:50:50Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T19:52:50Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T19:53:58Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T19:54:56Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T21:49:23Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T21:50:16Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T21:51:07Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T22:07:40Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T22:08:30Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T22:09:17Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-27T22:50:41Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-28T02:46:53Z"}, {"stars": 705, "forks": 85, "issues": 15, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

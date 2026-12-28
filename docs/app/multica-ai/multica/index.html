@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>multica · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/254743058?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>multica</h1>
-        <div class="muted">multica-ai · multica-ai/multica</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/254743058?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>multica</h1>
+          <div class="muted">multica-ai · multica-ai/multica</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.17.4</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="multica-ai/multica" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://multica.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/multica-ai/multica" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="multica-ai/multica" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://multica.ai" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/multica-ai/multica" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and more to one shared board. Self-hostable.</p>
     <div class="metrics">
       <div class="metric"><b>★ 62.032</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 8.147</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>28/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
-    
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -106,6 +100,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-linux-amd64.deb" download rel="noopener">⬇ multica-desktop-0.17.4-linux-amd64.deb</a><span class="muted">192,1 MB</span></li><li class="asset-item"><a href="https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-linux-arm64.AppImage" download rel="noopener">⬇ multica-desktop-0.17.4-linux-arm64.AppImage</a><span class="muted">263,7 MB</span></li><li class="asset-item"><a href="https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-linux-arm64.deb" download rel="noopener">⬇ multica-desktop-0.17.4-linux-arm64.deb</a><span class="muted">186,6 MB</span></li><li class="asset-item"><a href="https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-linux-x86_64.AppImage" download rel="noopener">⬇ multica-desktop-0.17.4-linux-x86_64.AppImage</a><span class="muted">261,6 MB</span></li><li class="asset-item"><a href="https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-mac-arm64.dmg" download rel="noopener">⬇ multica-desktop-0.17.4-mac-arm64.dmg</a><span class="muted">259,0 MB</span></li><li class="asset-item"><a href="https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-mac-x64.dmg" download rel="noopener">⬇ multica-desktop-0.17.4-mac-x64.dmg</a><span class="muted">268,6 MB</span></li><li class="asset-item"><a href="https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-windows-arm64.exe" download rel="noopener">⬇ multica-desktop-0.17.4-windows-arm64.exe</a><span class="muted">202,3 MB</span></li><li class="asset-item"><a href="https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-windows-x64.exe" download rel="noopener">⬇ multica-desktop-0.17.4-windows-x64.exe</a><span class="muted">203,0 MB</span></li><li class="asset-item"><a href="https://github.com/multica-ai/multica/releases/download/v0.17.4/checksums.txt" download rel="noopener">⬇ checksums.txt</a><span class="muted">1 KB</span></li><li class="asset-item"><a href="https://github.com/multica-ai/multica/releases/download/v0.17.4/latest-arm64.yml" download rel="noopener">⬇ latest-arm64.yml</a><span class="muted">378 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and more to one shared board. Self-hostable.</p>
+    
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 62.032 agora</span></div>
@@ -113,13 +121,22 @@
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="multica-ai/multica" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://multica.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "multica-ai/multica", "name": "multica", "owner": "multica-ai", "description": "The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and more to one shared board. Self-hostable.", "html_url": "https://github.com/multica-ai/multica", "homepage": "https://multica.ai", "stars": 62032, "forks": 8147, "language": "Go", "topics": [], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/254743058?v=4", "source": "auto", "first_seen": "2026-12-28T07:54:59Z", "last_synced": "2026-12-28T07:54:59Z", "last_pushed": "2026-12-28T07:54:28Z", "created_at": "2026-01-13T17:59:46Z", "updated_at": "2026-12-28T07:49:37Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:55:23Z", "release_tag": "v0.17.4", "release_name": "v0.17.4", "release_body": "## Changelog\n* 4c9a2c445fcbc8537a190534371cd55bdb2d22e2 MUL-12193 Mask credential name/value pairs in YAML and JSON (#13773) (@multica-team[bot], @forrestchang, and @ldnvnbl)\n* 7612381c1a2d2cec4c2d611fcef543edf9ed4ceb MUL-12220 Edit project names and icons from either workbench title (#13801) (@multica-team[bot] and @forrestchang)\n* 290679bcd1472a48f57723679f3c04a897afb904 MUL-12223 Use a clear yellow for in progress marks in the Default light theme (#13806) (@multica-team[bot] and @forrestchang)\n* 54f12fbb52e7e639b57fe59b310e7b2570ac93aa MUL-12224 Initialize the project sidebar once from recent personal activity (#13803) (@multica-team[bot] and @forrestchang)\n* f7e1e881079b47016ccbb0f5a8e936ea72a409ff MUL-12225 Remove the extra gap after Issue board in project chat (#13814) (@multica-team[bot] and @forrestchang)\n* 4838801fe44e38ee405bb1de727e1d5f744e2d2e MUL-12225 Switch between chat and issue layouts from the project header (#13805) (@multica-team[bot] and @forrestchang)\n* 23be722a1f121855f0009fe63a47cf961f76c405 MUL-12226 Keep image height fixed while chat images load (#13807) (@multica-team[bot] and @forrestchang)\n* e2f1df862cde0635ae568d4d07328d2df5d41436 MUL-12229 Show people who know the old layout where things went (#13813) (@multica-team[bot] and @forrestchang)\n* 3cbaf79bd91980a43839cc7cbbf84441bf368b51 MUL-12233 Keep sidebar navigation available when switching layouts (#13808) (@multica-team[bot] and @forrestchang)\n* b07d68354cdf061b388657afe58b73c2e2d020d9 MUL-12234 Keep the sidebar usable when its saved lists fail to load (#13810) (@multica-team[bot] and @forrestchang)\n* e60e48755e072e43d10e278164a5828ba98faa6f MUL-12241 fix(chat): keep the reading position when sending a quote (#13827) (@multica-team[bot] and @forrestchang)\n* 838263313c86561dac5d5611fef4c0e952843266 MUL-12247: Retry failed Lead Agent lists without losing the draft selection (#13816) (@multica-team[bot] and @forrestchang)\n* ed34875121c2f375bf56e61c56b307ead8d5dc73 MUL-12252 Align project chat and task headers without moving the view switcher (#13830) (@multica-team[bot] and @forrestchang)\n* 20acf1e93f18d994894842c6df459efe3b9068e9 MUL-12265 fix(cli): explain a workspaces_root set to the user's own directory (#13838) (@multica-team[bot] and @Bohan-J)\n* d96eaf329c9c7400a66dc0555eab2bd265a7040b MUL-12279 Select the project board and expose its layout menu immediately (#13848) (@multica-team[bot] and @forrestchang)\n* f28a1de217a32d242b4494babcbfc5e2e9276ce5 chore(changelog): cover Desktop quit prompt and Windows panels in 0.17.3 (MUL-12197) (#13774) (@multica-team[bot] and @forrestchang)\n* 62f74502cde24882c5cced6ee8d96310112c1274 chore(changelog): release 0.17.4 (MUL-12282) (#13858) (@multica-team[bot] and @Bohan-J)\n* f361ff8561034f38d619a5f1afb251545167b859 docs: clarify repeat parent wakeups and offline machine alerts (MUL-12213) (#13792) (@multica-team[bot] and @forrestchang)\n* 9ecd7adb59e49e72f2e989a8f9866219265db9ff feat(docs): mention your own private docs without exposing their title (MUL-12237) (#13829) (@multica-team[bot] and @forrestchang)\n* 3ec9ca4c08b8c91a9f7dfe26bfb647848647328e feat(issues): allow up to 10 questions on a question card (MUL-12155) (#13729) (@multica-team[bot] and @Bohan-J)\n* 434ec8b950e5655dcc1caf9ede3890ad2654012b feat(issues): remember Include sub-issues in the execution log (MUL-12156) (#13727) (@multica-team[bot] and @Bohan-J)\n* 6ce79f0f84db9e0bd45fbde82aacd32d20606841 feat(layout): lead the 1.0 sidebar with Chat and Agents & squads (MUL-12133) (#13731) (@multica-team[bot] and @forrestchang)\n* 8d84fa9c30a042a788e58fa7e504cb64b73ad631 feat(projects): give each member their own Lead Agent chat (MUL-12129) (#13752) (@multica-team[bot] and @forrestchang)\n* bbfee8a372d7165314a8fb798270fed80877b57d feat(projects): name the project lead when creating a project (MUL-12232) (#13811) (@multica-team[bot] and @forrestchang)\n* ac228b6cf29fb8378267b5dceb7421b9ed141506 feat(projects): route private reply and failure notifications to ", "release_date": "2026-12-25T09:54:29Z", "release_url": "https://github.com/multica-ai/multica/releases/tag/v0.17.4", "release_prerelease": 0, "release_assets": [{"name": "multica-desktop-0.17.4-linux-amd64.deb", "size": 201439620, "url": "https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-linux-amd64.deb"}, {"name": "multica-desktop-0.17.4-linux-arm64.AppImage", "size": 276477778, "url": "https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-linux-arm64.AppImage"}, {"name": "multica-desktop-0.17.4-linux-arm64.deb", "size": 195630412, "url": "https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-linux-arm64.deb"}, {"name": "multica-desktop-0.17.4-linux-x86_64.AppImage", "size": 274295514, "url": "https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-linux-x86_64.AppImage"}, {"name": "multica-desktop-0.17.4-mac-arm64.dmg", "size": 271542097, "url": "https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-mac-arm64.dmg"}, {"name": "multica-desktop-0.17.4-mac-x64.dmg", "size": 281598172, "url": "https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-mac-x64.dmg"}, {"name": "multica-desktop-0.17.4-windows-arm64.exe", "size": 212105054, "url": "https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-windows-arm64.exe"}, {"name": "multica-desktop-0.17.4-windows-x64.exe", "size": 212852193, "url": "https://github.com/multica-ai/multica/releases/download/v0.17.4/multica-desktop-0.17.4-windows-x64.exe"}, {"name": "checksums.txt", "size": 1182, "url": "https://github.com/multica-ai/multica/releases/download/v0.17.4/checksums.txt"}, {"name": "latest-arm64.yml", "size": 378, "url": "https://github.com/multica-ai/multica/releases/download/v0.17.4/latest-arm64.yml"}], "android_stores": [], "snapshots": [{"stars": 62032, "forks": 8147, "issues": 2486, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

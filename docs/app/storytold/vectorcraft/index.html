@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>vectorcraft · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/76897702?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>vectorcraft</h1>
-        <div class="muted">storytold · storytold/vectorcraft</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/76897702?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>vectorcraft</h1>
+          <div class="muted">storytold · storytold/vectorcraft</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.27.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="storytold/vectorcraft" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://getartcraft.com/apps/vectorcraft" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/storytold/vectorcraft" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="storytold/vectorcraft" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://getartcraft.com/apps/vectorcraft" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/storytold/vectorcraft" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">VectorCraft: An open-source vector art tool written from scratch in pure Rust</p>
     <div class="metrics">
       <div class="metric"><b>★ 12.799</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 5.930</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=art">#art</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=rust-lang">#rust-lang</a><a class="tag" href="../../../index.html?q=svg">#svg</a><a class="tag" href="../../../index.html?q=svg-editor">#svg-editor</a><a class="tag" href="../../../index.html?q=vector-graphics">#vector-graphics</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -135,6 +129,20 @@ This release expands the Repeater and Create Font, adds timed saves to your own 
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-linux-aarch64.AppImage" download rel="noopener">⬇ vectorcraft-0.27.0-linux-aarch64.AppImage</a><span class="muted">212,2 MB</span></li><li class="asset-item"><a href="https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-linux-aarch64.deb" download rel="noopener">⬇ vectorcraft-0.27.0-linux-aarch64.deb</a><span class="muted">240,7 MB</span></li><li class="asset-item"><a href="https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-linux-riscv64.deb" download rel="noopener">⬇ vectorcraft-0.27.0-linux-riscv64.deb</a><span class="muted">248,0 MB</span></li><li class="asset-item"><a href="https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-linux-x86_64.AppImage" download rel="noopener">⬇ vectorcraft-0.27.0-linux-x86_64.AppImage</a><span class="muted">225,3 MB</span></li><li class="asset-item"><a href="https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-linux-x86_64.deb" download rel="noopener">⬇ vectorcraft-0.27.0-linux-x86_64.deb</a><span class="muted">250,8 MB</span></li><li class="asset-item"><a href="https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-macos-universal.dmg" download rel="noopener">⬇ vectorcraft-0.27.0-macos-universal.dmg</a><span class="muted">469,7 MB</span></li><li class="asset-item"><a href="https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-windows-arm64.msi" download rel="noopener">⬇ vectorcraft-0.27.0-windows-arm64.msi</a><span class="muted">175,4 MB</span></li><li class="asset-item"><a href="https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-windows-x64.msi" download rel="noopener">⬇ vectorcraft-0.27.0-windows-x64.msi</a><span class="muted">192,6 MB</span></li><li class="asset-item"><a href="https://github.com/storytold/vectorcraft/releases/download/v0.27.0/release-signing-key.asc" download rel="noopener">⬇ release-signing-key.asc</a><span class="muted">803 B</span></li><li class="asset-item"><a href="https://github.com/storytold/vectorcraft/releases/download/v0.27.0/SHA256SUMS.txt" download rel="noopener">⬇ SHA256SUMS.txt</a><span class="muted">5 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">VectorCraft: An open-source vector art tool written from scratch in pure Rust</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=art">#art</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=rust-lang">#rust-lang</a><a class="tag" href="../../../index.html?q=svg">#svg</a><a class="tag" href="../../../index.html?q=svg-editor">#svg-editor</a><a class="tag" href="../../../index.html?q=vector-graphics">#vector-graphics</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 12.799 agora</span></div>
@@ -142,13 +150,22 @@ This release expands the Repeater and Create Font, adds timed saves to your own 
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="storytold/vectorcraft" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://getartcraft.com/apps/vectorcraft" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "storytold/vectorcraft", "name": "vectorcraft", "owner": "storytold", "description": "VectorCraft: An open-source vector art tool written from scratch in pure Rust", "html_url": "https://github.com/storytold/vectorcraft", "homepage": "https://getartcraft.com/apps/vectorcraft", "stars": 12799, "forks": 5930, "language": "Rust", "topics": ["art", "rust", "rust-lang", "svg", "svg-editor", "vector-graphics"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/76897702?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:49Z", "last_synced": "2026-12-27T22:51:49Z", "last_pushed": "2026-12-27T22:41:48Z", "created_at": "2026-09-30T13:43:03Z", "updated_at": "2026-12-27T22:47:10Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:48:44Z", "release_tag": "v0.27.0", "release_name": "VectorCraft v0.27.0", "release_body": "## What changed in 0.27.0\n\nThis release expands the Repeater and Create Font, adds timed saves to your own file, and makes typing, dragging and panels do less work on each change.\n\n### Important fix\n\n- **Data Recovery:** VectorCraft no longer deletes folders it did not make. In earlier versions, if the Data Recovery folder was set to a folder that also held other work, such as the Desktop, starting the app could permanently delete unrelated folders in it. Unsaved drafts left by earlier versions can still be opened. (#10318)\n\n### New features\n\n**Repeater**\n\n- New layouts: Along Path, Offset Path, ZigZag, Waves, Concentric, Spiral, Offset Spiral, Polygonal Spiral, Swirling Lines, Sunflower, Random, Dispersed, Halton, Hammersley, Scattered, Shapes, Template and Recursion Tiles. (#12065, #12066, #12067, #12073)\n- Copies can take their size, rotation and color from the artwork beneath them. (#12062)\n- The new Repeater Style dialog manages the source symbols and saves a layout as a style or preset. (#12075)\n\n**Create Font**\n\n- Import outlines and metrics from WOFF2 fonts, and export TTC or OTC collections, a web font package or a printable PDF specimen. (#12622, #12605, #12643, #12636)\n- Build glyphs from other artboards, attach accents with anchors, and set cursor positions inside ligatures. (#12455, #12604)\n- Edit the font's metrics, check spacing, check coverage against character sets, and list outline problems by glyph. (#12640, #11990, #12549, #12611)\n- Assign several artboards to characters in one step. (#12631)\n\n**Drawing and editing**\n\n- The SVG Source panel lets you edit path geometry, IDs and classes as SVG and see the result on the canvas. (#11963)\n- The Width tool can slide the start of a width profile around a closed path. (#12169)\n- Shift-drag slides a mesh point along its mesh line. (#12519)\n- Live Paint Selection picks edges beside filled faces, and holding Alt or Option samples paints. (#12772, #12793)\n- Shape Builder and Live Paint Gap Detection bridge closed paths that nearly touch. (#12451)\n- Vector Halftone's CMYK screens have an angle and a visibility setting for each ink. (#12450)\n- Change Case can change only the characters selected with the Type tool. (#8699)\n- Two Balanced paragraph composers even out the lengths of ragged lines. (#10146)\n- A Hide Grid button beside the perspective plane widget hides the perspective grid. (#12583)\n\n**Workspace**\n\n- Copy and paste keep artwork and text editable between VectorCraft and other Craft apps that support the shared clipboard. (#12299)\n- Color groups open as folders in the Swatches panel and the Fill and Stroke popovers. (#12486)\n- The Properties panel's Quick Actions can hold tools. (#12460)\n- Preferences has a High contrast option for the interface. (#11501)\n- The interface is available in Tamil. (#6883)\n- On Windows, Setup… in the Print dialog opens the printer driver's own settings for the job. (#12453)\n\n### New options, off by default\n\n- **Save Changes to File Automatically** saves the document in front to its own `.vectorcraft` file every 5 minutes, or at the interval you set. Untitled documents and other formats still need File > Save. (#12081)\n- **Show Centerline Command** adds Object > Plug-ins > Path Precision Tools > Centerline…, which turns filled paths, outlined letters included, into editable stroked center paths. (#12479)\n- **Ungroup Keeps Clipping Masks** leaves clip groups whole. (#12620)\n- **Paintbrush Click Draws a Dot** draws a dot on a click without a drag. (#12591)\n- **Angle Ticks While Rotating**, **Angle Ticks for Type on a Path** and **Drawing Spacing Guides** add Smart Guides. (#12463, #12454, #12771)\n- **Transform Again Follows Undo History** repeats the transformation that Undo or Redo ends on. (#12797)\n- **Show CMYK and Gray Percents as Whole Numbers** rounds the percents shown. (#12656)\n- **Select Paths Edited with Width Tool** selects a path when you change its width. (#12586)\n- **Show a Center Handle on Radial Repeats** lets you drag ", "release_date": "2026-12-21T13:14:38Z", "release_url": "https://github.com/storytold/vectorcraft/releases/tag/v0.27.0", "release_prerelease": 0, "release_assets": [{"name": "vectorcraft-0.27.0-linux-aarch64.AppImage", "size": 222485000, "url": "https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-linux-aarch64.AppImage"}, {"name": "vectorcraft-0.27.0-linux-aarch64.deb", "size": 252412544, "url": "https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-linux-aarch64.deb"}, {"name": "vectorcraft-0.27.0-linux-riscv64.deb", "size": 260040320, "url": "https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-linux-riscv64.deb"}, {"name": "vectorcraft-0.27.0-linux-x86_64.AppImage", "size": 236202488, "url": "https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-linux-x86_64.AppImage"}, {"name": "vectorcraft-0.27.0-linux-x86_64.deb", "size": 263028970, "url": "https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-linux-x86_64.deb"}, {"name": "vectorcraft-0.27.0-macos-universal.dmg", "size": 492483072, "url": "https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-macos-universal.dmg"}, {"name": "vectorcraft-0.27.0-windows-arm64.msi", "size": 183918592, "url": "https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-windows-arm64.msi"}, {"name": "vectorcraft-0.27.0-windows-x64.msi", "size": 201986048, "url": "https://github.com/storytold/vectorcraft/releases/download/v0.27.0/vectorcraft-0.27.0-windows-x64.msi"}, {"name": "release-signing-key.asc", "size": 803, "url": "https://github.com/storytold/vectorcraft/releases/download/v0.27.0/release-signing-key.asc"}, {"name": "SHA256SUMS.txt", "size": 5379, "url": "https://github.com/storytold/vectorcraft/releases/download/v0.27.0/SHA256SUMS.txt"}], "android_stores": [], "snapshots": [{"stars": 12799, "forks": 5930, "issues": 1266, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

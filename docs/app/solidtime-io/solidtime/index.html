@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>solidtime · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/156823565?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>solidtime</h1>
-        <div class="muted">solidtime-io · solidtime-io/solidtime</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/156823565?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>solidtime</h1>
+          <div class="muted">solidtime-io · solidtime-io/solidtime</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.25.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="solidtime-io/solidtime" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://www.solidtime.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/solidtime-io/solidtime" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="solidtime-io/solidtime" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://www.solidtime.io" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/solidtime-io/solidtime" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Modern open-source time-tracking app</p>
     <div class="metrics">
       <div class="metric"><b>★ 9.203</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 553</b><span>forks</span></div>
-      <div class="metric"><b>PHP</b><span>linguagem principal</span></div>
+      <div class="metric"><b>PHP</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>23/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>23/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=laravel">#laravel</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=time-tracker">#time-tracker</a><a class="tag" href="../../../index.html?q=time-tracking">#time-tracking</a><a class="tag" href="../../../index.html?q=timetracker">#timetracker</a><a class="tag" href="../../../index.html?q=timetracking">#timetracking</a><a class="tag" href="../../../index.html?q=timetrackingapp">#timetrackingapp</a><a class="tag" href="../../../index.html?q=vue">#vue</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -134,6 +128,20 @@ Your browser tab now shows:
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Modern open-source time-tracking app</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=laravel">#laravel</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=time-tracker">#time-tracker</a><a class="tag" href="../../../index.html?q=time-tracking">#time-tracking</a><a class="tag" href="../../../index.html?q=timetracker">#timetracker</a><a class="tag" href="../../../index.html?q=timetracking">#timetracking</a><a class="tag" href="../../../index.html?q=timetrackingapp">#timetrackingapp</a><a class="tag" href="../../../index.html?q=vue">#vue</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 9.203 agora</span></div>
@@ -141,13 +149,22 @@ Your browser tab now shows:
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="solidtime-io/solidtime" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.solidtime.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "solidtime-io/solidtime", "name": "solidtime", "owner": "solidtime-io", "description": "Modern open-source time-tracking app", "html_url": "https://github.com/solidtime-io/solidtime", "homepage": "https://www.solidtime.io", "stars": 9203, "forks": 553, "language": "PHP", "topics": ["laravel", "self-hosted", "time-tracker", "time-tracking", "timetracker", "timetracking", "timetrackingapp", "vue"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/156823565?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T02:49:07Z", "last_pushed": "2026-12-23T18:22:30Z", "created_at": "2024-01-16T15:30:47Z", "updated_at": "2026-12-27T19:47:43Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:22Z", "release_tag": "v0.25.0", "release_name": "v0.25.0", "release_body": "> [!NOTE]\r\n> **Security release.** Please upgrade as soon as possible.\r\n> The Docker images now use **PHP 8.3.38**.\r\n\r\n## What's new in solidtime v0.25.0\r\n- **Running timer in the browser tab**\r\n- **Whitelabel support** for On-Premise Business instances\r\n\r\nPlease **keep your instance up to date**, especially in times like these.\r\nIf you prefer a hosted solution, [solidtime Cloud](https://app.solidtime.io/) is always up to date.\r\n\r\n\r\n## Whitelabel support for On-Premise Business\r\n\r\n<picture>\r\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.com/user-attachments/assets/104e0a5a-6ea9-4117-93fb-246823919e1f\">\r\n  <img width=\"580\" alt=\"Login page with custom branding\" src=\"https://github.com/user-attachments/assets/f345d7a2-08e4-400e-a17c-85ddfe0cc84f\">\r\n<\/picture>\r\n\r\nWith a [solidtime On-Premise Business](https://www.solidtime.io/pricing/on-premise) plan, you can use **your own branding**.\r\nThe new whitelabel settings in the admin panel let you customize:\r\n\r\n- **Name**: shown in the browser tab, in emails and in the admin panel\r\n- **Logos**: shown on the login page, in emails and in the admin panel\r\n- **Favicon**: shown in the browser tab and as the app icon\r\n- **Theme color**: used for the mobile browser UI and the installed app (PWA)\r\n\r\n\r\n## Running timer in the browser tab\r\n\r\n<picture>\r\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.com/user-attachments/assets/b2e0d053-bb65-4121-ab1a-ebfdcf6e7087\">\r\n  <img width=\"580\" alt=\"Browser tab showing the running timer\" src=\"https://github.com/user-attachments/assets/c19acdd9-4936-4282-9d76-77ee8c297f97\">\r\n<\/picture>\r\n\r\nYou can finally see your running timer in the browser tab! \r\nYour browser tab now shows:\r\n\r\n- whether a timer is running\r\n- how long it has been running\r\n- whether you are on a [break](https://docs.solidtime.io/user-guide/breaks)\r\n\r\n## Other fixes & improvements\r\n\r\n**Self-hosting**\r\n* More SMTP settings for self-hosting: `MAIL_TIMEOUT` (default 10s), `MAIL_VERIFY_PEER` to allow self-signed certificates, and `MAIL_REQUIRE_TLS`. A second SMTP server can be set via `MAIL_BACKUP_*` and used through `MAIL_FAILOVER_MAILERS` / `MAIL_FAILOVER_RETRY_AFTER`. `MAIL_ENCRYPTION` was removed because Laravel no longer reads it. See `.env.example` for all options. (#1457)\r\n* The `test:email` command has a new `--mailer` option to test a single mailer. When sending fails, it now prints the error with troubleshooting hints instead of crashing. (#1457)\r\n* New `IMPORT_MAX_IMPORTED_RECORDS` setting to cap the total number of records an organization can import across all its imports. Imports that would go over the limit are rolled back. Imports started from the admin panel are neither limited nor counted. (#1468)\r\n\r\n**Fixes**\r\n* Harvest exports with negative hours (e.g. `-0,01`) no longer fail the whole import. These entries are imported with a duration of 0. (#1459)\r\n* An invitation opened by someone who is already a member is now deleted instead of staying pending. (#1458)\r\n* Removing a member now also deletes that organization's open invitations for their email address. (#1458)\r\n* The web manifest and `robots.txt` are now served without starting a session, and the manifest is cached.", "release_date": "2026-12-17T22:37:52Z", "release_url": "https://github.com/solidtime-io/solidtime/releases/tag/v0.25.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 9203, "forks": 553, "issues": 33, "at": "2026-12-27T22:52:19Z"}, {"stars": 9203, "forks": 553, "issues": 33, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

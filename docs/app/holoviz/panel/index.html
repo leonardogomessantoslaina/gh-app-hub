@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>panel · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/51678735?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>panel</h1>
-        <div class="muted">holoviz · holoviz/panel</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/51678735?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>panel</h1>
+          <div class="muted">holoviz · holoviz/panel</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.12.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="holoviz/panel" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://panel.holoviz.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/holoviz/panel" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="holoviz/panel" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://panel.holoviz.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/holoviz/panel" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Panel: The powerful data exploration &amp; web app framework for Python</p>
     <div class="metrics">
       <div class="metric"><b>★ 5.857</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 726</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>BSD-3-Clause</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=bokeh">#bokeh</a><a class="tag" href="../../../index.html?q=control-panels">#control-panels</a><a class="tag" href="../../../index.html?q=dashboards">#dashboards</a><a class="tag" href="../../../index.html?q=dataapp">#dataapp</a><a class="tag" href="../../../index.html?q=datascience">#datascience</a><a class="tag" href="../../../index.html?q=dataviz">#dataviz</a><a class="tag" href="../../../index.html?q=gui">#gui</a><a class="tag" href="../../../index.html?q=holoviews">#holoviews</a><a class="tag" href="../../../index.html?q=holoviz">#holoviz</a><a class="tag" href="../../../index.html?q=hvplot">#hvplot</a><a class="tag" href="../../../index.html?q=jupyter">#jupyter</a><a class="tag" href="../../../index.html?q=matplotlib">#matplotlib</a><a class="tag" href="../../../index.html?q=panel">#panel</a><a class="tag" href="../../../index.html?q=plotly">#plotly</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -102,6 +96,20 @@ Many thanks to @philippjfr, @hoxbro, @AaryanRS, @Adithya6721, @chetansoni1569, @
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/holoviz/panel/releases/download/v1.12.0/holoviz-panel-1.12.0.tgz" download rel="noopener">⬇ holoviz-panel-1.12.0.tgz</a><span class="muted">11,6 MB</span></li><li class="asset-item"><a href="https://github.com/holoviz/panel/releases/download/v1.12.0/panel-1.12.0-py3-none-any.whl" download rel="noopener">⬇ panel-1.12.0-py3-none-any.whl</a><span class="muted">25,0 MB</span></li><li class="asset-item"><a href="https://github.com/holoviz/panel/releases/download/v1.12.0/panel-1.12.0-py_0.conda" download rel="noopener">⬇ panel-1.12.0-py_0.conda</a><span class="muted">20,6 MB</span></li><li class="asset-item"><a href="https://github.com/holoviz/panel/releases/download/v1.12.0/panel-1.12.0.tar.gz" download rel="noopener">⬇ panel-1.12.0.tar.gz</a><span class="muted">27,0 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Panel: The powerful data exploration &amp; web app framework for Python</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=bokeh">#bokeh</a><a class="tag" href="../../../index.html?q=control-panels">#control-panels</a><a class="tag" href="../../../index.html?q=dashboards">#dashboards</a><a class="tag" href="../../../index.html?q=dataapp">#dataapp</a><a class="tag" href="../../../index.html?q=datascience">#datascience</a><a class="tag" href="../../../index.html?q=dataviz">#dataviz</a><a class="tag" href="../../../index.html?q=gui">#gui</a><a class="tag" href="../../../index.html?q=holoviews">#holoviews</a><a class="tag" href="../../../index.html?q=holoviz">#holoviz</a><a class="tag" href="../../../index.html?q=hvplot">#hvplot</a><a class="tag" href="../../../index.html?q=jupyter">#jupyter</a><a class="tag" href="../../../index.html?q=matplotlib">#matplotlib</a><a class="tag" href="../../../index.html?q=panel">#panel</a><a class="tag" href="../../../index.html?q=plotly">#plotly</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 5.857 agora</span></div>
@@ -109,13 +117,22 @@ Many thanks to @philippjfr, @hoxbro, @AaryanRS, @Adithya6721, @chetansoni1569, @
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="holoviz/panel" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://panel.holoviz.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "holoviz/panel", "name": "panel", "owner": "holoviz", "description": "Panel: The powerful data exploration & web app framework for Python", "html_url": "https://github.com/holoviz/panel", "homepage": "https://panel.holoviz.org", "stars": 5857, "forks": 726, "language": "Python", "topics": ["bokeh", "control-panels", "dashboards", "dataapp", "datascience", "dataviz", "gui", "holoviews", "holoviz", "hvplot", "jupyter", "matplotlib", "panel", "plotly"], "license": "BSD-3-Clause", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/51678735?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:51Z", "last_synced": "2026-12-27T22:51:51Z", "last_pushed": "2026-12-27T22:51:31Z", "created_at": "2018-08-23T12:14:24Z", "updated_at": "2026-12-27T07:00:30Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:54:43Z", "release_tag": "v1.12.0", "release_name": "Version 1.12.0", "release_body": "Panel 1.12.0 lets you bookmark a page within an app and use the browser's Back and Forward buttons to return to it. For example, opening `/app/projects/alpha` can set the app's `project` parameter to `'alpha'`. On POSIX, `panel serve --num-procs N` now defaults to sticky routing.\r\n\r\n`CodeEditor` can suggest completions from a Python function and apply edits that users can undo. In a chat app, users can queue follow-up messages while a response is still streaming. Panel also fixes race conditions in apps that run callbacks on several threads or share components between sessions.\r\n\r\nIf you're upgrading, `Perspective` grids are now editable by default. `Tabulator` headers follow the alignment of the cells below them and boolean columns show ticks for true values. `pn.state.block_expiration()` now keeps only the current session alive. Panel requires `param>=2.5.0,<3.0` and supports panel-material-ui 0.18.\r\n\r\nMany thanks to @philippjfr, @hoxbro, @AaryanRS, @Adithya6721, @chetansoni1569, @chiruu12, @JoeyTan21 and @TheoMathurin and @Web4everyone32, and a warm welcome to our first-time contributors @abdullahbukhari006, @ankit-sahoo-10, @dineshjingar2001, @Evaloric-ZA, @FrustratedBoy420, @goul4rt, @khushalx, @Krish260653, @LearnerX16, @MahnoorAhmed999, @manavredhu, @mehzaayesh-alt, @MohamedO6, @riturajthakur1, @ruchiwange, @seagrady22, @SilentVotarry, @sparshk13, @SRIVISHNU-SNS, @varun1006, @Vishaltripathi1603 and @wonderg.\r\n\r\n### 🚀 Features\r\n\r\n* Map parameters to the URL path with `pn.state.location.sync_path(obj, '/projects/{project}')`. Serve the app with `panel serve app.py --subpaths` or `pn.serve(app, subpaths=True)` so a bookmarked path also works on reload. Use `location.url()` to build links relative to the app and `location.navigate()` to change the path, query and fragment in one history entry ([#9209](https://github.com/holoviz/panel/pull/9209), [#9267](https://github.com/holoviz/panel/pull/9267), [#9270](https://github.com/holoviz/panel/pull/9270))\r\n  * With `--subpaths`, `authorize_callback` receives the full request path. Check both the protected route and its subpaths, e.g. `path == '/admin' or path.startswith('/admin/')`\r\n  * To return HTTP 404 with your own page for a missing route, call `pn.state.set_response_status(404)` before Panel serves the page\r\n* Add `focus()`, `goto()`, a two-way `cursor` and undoable `replace()` edits to `CodeEditor`. Supply `completions` as a list or a Python function of the prefix, and set `run_key` and `format_key` to trigger the `run` and `format` events ([#9323](https://github.com/holoviz/panel/pull/9323), [#9332](https://github.com/holoviz/panel/pull/9332), [#9333](https://github.com/holoviz/panel/pull/9333))\r\n* Set `when_busy='queue'` on `ChatFeed` or `ChatInterface` to hold new messages until the current callback finishes. The default is still `'block'`, and `'interrupt'` is equivalent to `adaptive=True` ([#9288](https://github.com/holoviz/panel/pull/9288))\r\n* Add WebGL charts to `Perspective`, including box plots, density plots and maps. Existing `d3_*` plugin names select the corresponding new charts ([#9251](https://github.com/holoviz/panel/pull/9251))\r\n\r\n### ⚠️ Behaviour changes\r\n\r\n* On POSIX, `panel serve --num-procs N` now uses sticky routing so a reconnect can return to the worker that owns the session. Pass `--num-procs-mode shared` to keep the previous behaviour. Panel warns and falls back to shared mode with TLS or `--unix-socket` ([#9329](https://github.com/holoviz/panel/pull/9329))\r\n* A route such as `/files/{name:path}` now also matches `/files`. Tornado checks static files and other server endpoints first. Among equally specific app routes, it tries routes ending in `{name:path}` last. Unmatched optional groups no longer appear as `\"None\"` in `pn.state.route_params` ([#9209](https://github.com/holoviz/panel/pull/9209))\r\n* Back and Forward now update parameters synced with the path or query string. `pn.state.location.query_params` reflects the current query, but `pn.stat", "release_date": "2026-12-21T13:10:27Z", "release_url": "https://github.com/holoviz/panel/releases/tag/v1.12.0", "release_prerelease": 0, "release_assets": [{"name": "holoviz-panel-1.12.0.tgz", "size": 12148349, "url": "https://github.com/holoviz/panel/releases/download/v1.12.0/holoviz-panel-1.12.0.tgz"}, {"name": "panel-1.12.0-py3-none-any.whl", "size": 26241444, "url": "https://github.com/holoviz/panel/releases/download/v1.12.0/panel-1.12.0-py3-none-any.whl"}, {"name": "panel-1.12.0-py_0.conda", "size": 21552514, "url": "https://github.com/holoviz/panel/releases/download/v1.12.0/panel-1.12.0-py_0.conda"}, {"name": "panel-1.12.0.tar.gz", "size": 28260344, "url": "https://github.com/holoviz/panel/releases/download/v1.12.0/panel-1.12.0.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 5857, "forks": 726, "issues": 810, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

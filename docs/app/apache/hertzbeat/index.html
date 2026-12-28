@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>hertzbeat · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/47359?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>hertzbeat</h1>
-        <div class="muted">apache · apache/hertzbeat</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/47359?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>hertzbeat</h1>
+          <div class="muted">apache · apache/hertzbeat</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.9.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="apache/hertzbeat" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://hertzbeat.apache.org/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/apache/hertzbeat" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="apache/hertzbeat" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://hertzbeat.apache.org/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/apache/hertzbeat" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">An AI-powered next-generation open source real-time observability system.</p>
     <div class="metrics">
       <div class="metric"><b>★ 7.664</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.404</b><span>forks</span></div>
-      <div class="metric"><b>Java</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Java</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>26/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>26/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent">#agent</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=alerting">#alerting</a><a class="tag" href="../../../index.html?q=database">#database</a><a class="tag" href="../../../index.html?q=grafana">#grafana</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=logs">#logs</a><a class="tag" href="../../../index.html?q=metrics">#metrics</a><a class="tag" href="../../../index.html?q=monitor">#monitor</a><a class="tag" href="../../../index.html?q=monitoring">#monitoring</a><a class="tag" href="../../../index.html?q=notifications">#notifications</a><a class="tag" href="../../../index.html?q=observability">#observability</a><a class="tag" href="../../../index.html?q=prometheus">#prometheus</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=server">#server</a><a class="tag" href="../../../index.html?q=status">#status</a><a class="tag" href="../../../index.html?q=status-page">#status-page</a><a class="tag" href="../../../index.html?q=uptime">#uptime</a><a class="tag" href="../../../index.html?q=zabbix">#zabbix</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -108,6 +102,20 @@ Official source and binary distributions, signatures and checksums: [Apache Hert
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">An AI-powered next-generation open source real-time observability system.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent">#agent</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=alerting">#alerting</a><a class="tag" href="../../../index.html?q=database">#database</a><a class="tag" href="../../../index.html?q=grafana">#grafana</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=logs">#logs</a><a class="tag" href="../../../index.html?q=metrics">#metrics</a><a class="tag" href="../../../index.html?q=monitor">#monitor</a><a class="tag" href="../../../index.html?q=monitoring">#monitoring</a><a class="tag" href="../../../index.html?q=notifications">#notifications</a><a class="tag" href="../../../index.html?q=observability">#observability</a><a class="tag" href="../../../index.html?q=prometheus">#prometheus</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=server">#server</a><a class="tag" href="../../../index.html?q=status">#status</a><a class="tag" href="../../../index.html?q=status-page">#status-page</a><a class="tag" href="../../../index.html?q=uptime">#uptime</a><a class="tag" href="../../../index.html?q=zabbix">#zabbix</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 7.664 agora</span></div>
@@ -115,13 +123,22 @@ Official source and binary distributions, signatures and checksums: [Apache Hert
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="apache/hertzbeat" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://hertzbeat.apache.org/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "apache/hertzbeat", "name": "hertzbeat", "owner": "apache", "description": "An AI-powered next-generation open source real-time observability system.", "html_url": "https://github.com/apache/hertzbeat", "homepage": "https://hertzbeat.apache.org/", "stars": 7664, "forks": 1404, "language": "Java", "topics": ["agent", "ai", "alerting", "database", "grafana", "linux", "llm", "logs", "metrics", "monitor", "monitoring", "notifications", "observability", "prometheus", "self-hosted", "server", "status", "status-page", "uptime", "zabbix"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/47359?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T02:49:07Z", "last_pushed": "2026-12-26T13:07:12Z", "created_at": "2022-02-04T14:48:56Z", "updated_at": "2026-12-28T02:45:18Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:31Z", "release_tag": "v1.9.1", "release_name": "v1.9.1", "release_body": "## Note\nApache HertzBeat 1.9.1 is a maintenance release with collection, monitor management, credential and status-history fixes.\n\nManagement UI and API access now requires the exact `admin` role. Existing non-admin accounts are not automatically promoted. Review accounts and automation credentials before upgrading. Back up the database and deployment configuration, preserve `common.secret`, and use matching 1.9.1 manager and collector artifacts. Digest authentication is disabled in the shipped configuration; check your active configuration when upgrading.\n\nRead the [1.9.1 upgrade guide](https://hertzbeat.apache.org/docs/start/1.9.1-update/) and [release announcement](https://hertzbeat.apache.org/blog/2026/11/02/hertzbeat-v1.9.1/) before updating.\n\nOfficial source and binary distributions, signatures and checksums: [Apache HertzBeat 1.9.1 downloads](https://downloads.apache.org/hertzbeat/1.9.1/).\n\n## What's Changed\n* [bugfix] handle empty metric rows on the monitor detail page by @P-Peaceful in https://github.com/apache/hertzbeat/pull/4464\n* [bugfix] Fix bulk pause for large monitor selections (#4447) by @nihalritgithub in https://github.com/apache/hertzbeat/pull/4458\n* [1.9.1] Synchronize validated maintenance fixes into release branch by @zqr10159 in https://github.com/apache/hertzbeat/pull/4497\n* [1.9.1] Synchronize validated maintenance follow-up by @zqr10159 in https://github.com/apache/hertzbeat/pull/4501\n* [1.9.1] Synchronize official maintenance branch into release by @zqr10159 in https://github.com/apache/hertzbeat/pull/4502\n* [1.9.1] Sync ASF-allowed native GraalVM action by @zqr10159 in https://github.com/apache/hertzbeat/pull/4505\n* [1.9.1] Sync isolated HTTP E2E fixture by @zqr10159 in https://github.com/apache/hertzbeat/pull/4507\n* fix: complete Apache LICENSE text for 1.9.1 packages by @zqr10159 in https://github.com/apache/hertzbeat/pull/4509\n* fix: sync selected license choices to 1.9.1 by @zqr10159 in https://github.com/apache/hertzbeat/pull/4511\n* fix: sync credential and HTTP test fixes to 1.9.1 by @zqr10159 in https://github.com/apache/hertzbeat/pull/4513\n* fix: backport #4516 credential and Linux CPU fixes to 1.9.1 by @zqr10159 in https://github.com/apache/hertzbeat/pull/4517\n\n## New Contributors\n* @nihalritgithub made their first contribution in https://github.com/apache/hertzbeat/pull/4458\n\n**Full Changelog**: https://github.com/apache/hertzbeat/compare/v1.9.0...v1.9.1", "release_date": "2026-11-17T09:30:45Z", "release_url": "https://github.com/apache/hertzbeat/releases/tag/v1.9.1", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 7651, "forks": 1404, "issues": 319, "at": "2026-12-27T22:52:19Z"}, {"stars": 7664, "forks": 1404, "issues": 319, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>autoclip · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/78066887?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>autoclip</h1>
-        <div class="muted">zhouxiaoka · zhouxiaoka/autoclip</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/78066887?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>autoclip</h1>
+          <div class="muted">zhouxiaoka · zhouxiaoka/autoclip</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.8.3</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="zhouxiaoka/autoclip" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://autoclip.tv/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="zhouxiaoka/autoclip" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://autoclip.tv/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">AutoClip｜The open-source OpusClip alternative — local-first AI clipping &amp; MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。</p>
     <div class="metrics">
       <div class="metric"><b>★ 25.422</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 3.117</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-video-editor">#ai-video-editor</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=content-repurposing">#content-repurposing</a><a class="tag" href="../../../index.html?q=desktop-app">#desktop-app</a><a class="tag" href="../../../index.html?q=douyin">#douyin</a><a class="tag" href="../../../index.html?q=instagram-reels">#instagram-reels</a><a class="tag" href="../../../index.html?q=local-first">#local-first</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=opusclip-alternative">#opusclip-alternative</a><a class="tag" href="../../../index.html?q=podcast">#podcast</a><a class="tag" href="../../../index.html?q=subtitles">#subtitles</a><a class="tag" href="../../../index.html?q=tiktok">#tiktok</a><a class="tag" href="../../../index.html?q=video-clipping">#video-clipping</a><a class="tag" href="../../../index.html?q=video-editing-software">#video-editing-software</a><a class="tag" href="../../../index.html?q=whisper">#whisper</a><a class="tag" href="../../../index.html?q=xiaohongshu">#xiaohongshu</a><a class="tag" href="../../../index.html?q=youtube-shorts">#youtube-shorts</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -118,6 +112,20 @@ cd autoclip</code></pre></div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">AutoClip｜The open-source OpusClip alternative — local-first AI clipping &amp; MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-video-editor">#ai-video-editor</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=content-repurposing">#content-repurposing</a><a class="tag" href="../../../index.html?q=desktop-app">#desktop-app</a><a class="tag" href="../../../index.html?q=douyin">#douyin</a><a class="tag" href="../../../index.html?q=instagram-reels">#instagram-reels</a><a class="tag" href="../../../index.html?q=local-first">#local-first</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=opusclip-alternative">#opusclip-alternative</a><a class="tag" href="../../../index.html?q=podcast">#podcast</a><a class="tag" href="../../../index.html?q=subtitles">#subtitles</a><a class="tag" href="../../../index.html?q=tiktok">#tiktok</a><a class="tag" href="../../../index.html?q=video-clipping">#video-clipping</a><a class="tag" href="../../../index.html?q=video-editing-software">#video-editing-software</a><a class="tag" href="../../../index.html?q=whisper">#whisper</a><a class="tag" href="../../../index.html?q=xiaohongshu">#xiaohongshu</a><a class="tag" href="../../../index.html?q=youtube-shorts">#youtube-shorts</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">59 leituras · 25.422 agora</span></div>
@@ -125,13 +133,22 @@ cd autoclip</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="zhouxiaoka/autoclip" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://autoclip.tv/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "zhouxiaoka/autoclip", "name": "autoclip", "owner": "zhouxiaoka", "description": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。", "html_url": "https://github.com/zhouxiaoka/autoclip", "homepage": "https://autoclip.tv/", "stars": 25422, "forks": 3117, "language": "Python", "topics": ["ai-agent", "ai-video-editor", "claude-code", "content-repurposing", "desktop-app", "douyin", "instagram-reels", "local-first", "mcp", "mcp-server", "open-source", "opusclip-alternative", "podcast", "subtitles", "tiktok", "video-clipping", "video-editing-software", "whisper", "xiaohongshu", "youtube-shorts"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/78066887?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:44Z", "last_synced": "2026-12-28T02:47:22Z", "last_pushed": "2026-12-27T03:38:25Z", "created_at": "2025-07-08T04:51:15Z", "updated_at": "2026-12-28T02:25:37Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T18:50:45Z", "release_tag": "v1.8.3", "release_name": "AutoClip Desktop v1.8.3", "release_body": "## AutoClip Desktop v1.8.3\n\n[English](#english) · [中文](#中文)\n\n## English\n\n### Highlights\n\n- **AutoMotion Beta**: Automatically enhances your top pick in the background (`Top 1 / All / Off` in Preferences), adds one-click optional component install on cards & Settings, keeps your original clip untouched, and always publishes/exports your selected variant.\n- **Chinese & Multilingual Publishability**: Chinese projects now default to clean full-bleed `classic`/`interview_zh` styling with accurate `1080×1920` subtitles and Simplified punctuation; adds instant deduplicated **Refresh Batch** & 5 angle quick-picks plus stronger Editorial v2 hooks & `cinema` pacing.\n- **Editor & Import Fixes**: Fixes headline space deletion, prevents wrapped quote truncation, clearly separates link blocking from AI errors with 1-click local upload fallback, and includes recent failure context in feedback.\n\n### Fixes & Improvements\n\n- **AutoMotion Beta (First Release) (PR #1343, #1360, #1363–#1369, #1371, #1377–#1379, #1384, #1385, #1387, #1391, #1396, #1397, #1406, #1407, #1409, #1410)**:\n  - Enabled default `top1` background auto-enhancement (configurable via `Top 1 / All / Off` in Preferences), luminous 3-layer Apple Intelligence aura + 4-act sweep reveal, continuous polling while queued (`pending_ids`) without UI gaps, and direct variant switcher.\n  - Added sanitized optional enhancement runtime status, one-click in-place `framing/packaging` installation with auto-resume (`#1409`, `#1410`), permanent **Optional Enhancement Components** entry in Settings, faithful WYSIWYG export/ZIP/publish for active enhanced MP4, preserved 1.8s brand outro, untouched source clip, and previous enhanced version retention when re-runs fail.\n- **Publishability P0/P1 Quality & Speed (PR #1380, #1392–#1395, #1398, #1402, #1405)**:\n  - Switched Chinese default produce styling to clean `classic`/`interview_zh` full-bleed `crop` (`SAR 1:1`, exact `1080×1920` blurred portrait hard-subtitled clips), prioritized Shanghai COS mirrors, set `editorial` 10–12 char rhythm, and added Whisper `auto` Simplified Chinese punctuation injection.\n  - Added subtitle-reusing `POST /rescreen` with instant deduplicated **Refresh Batch** and 5 angle quick-picks (eliminating `409/422` conflicts), Editorial v2 2–3s Hook-first ranking + Chinese natural headline polish, and `cinema` English phrase splitting + safe duo wide-shot zoom.\n  - Added publish-intent, AutoMotion win-rate, watch-completion, and rescreen telemetry; stopped unsolicited browser clipboard reads on focus (`#1376`).\n- **User Feedback Fixes (Issues #1375, #1388, #1399; PR #1386, #1389, #1410)**:\n  - Fixed spaces being stripped while typing in `EditorInspector` headline input (Fixes `#1375`, PR `#1386`).\n  - Prevented wrapped multi-row `payoff_quote` from truncating the final word in Editorial v2 (Fixes `#1388`, PR `#1389`).\n  - Distinguished `source_blocked` (YouTube anti-bot) from AI provider failures with one-click local upload fallback (`/?source=file`) and attached 30-minute recent failure context in Settings feedback (Fixes `#1399`, PR `#1410`).\n\n### Download & Install\n\n| Platform | File | First Launch |\n|---|---|---|\n| macOS (Apple Silicon) | `AutoClip.Desktop_1.8.3_aarch64.dmg` | **Signed with Apple Developer ID & notarized by Apple (v1.7.3+)** — drag to Applications and double-click to open directly |\n| Windows 10/11 x64 | `AutoClip.Desktop_1.8.3_x64-setup.exe` | Unsigned: SmartScreen → **More info → Run anyway** |\n| CLI / MCP (Python 3.11+) | `autoclip-1.8.3-cli-mcp.zip` / `autoclip_mcp-1.8.3-py3-none-any.whl` | Setup & model config included in ZIP; requires FFmpeg |\n\n- **Zero runtime prerequisites**: Both desktop installers bundle portable Python and static FFmpeg. The Windows installer is per-user (no admin rights required) and downloads WebView2 automatically if missing.\n- **Intel Mac / Linux**: No desktop installer is provided; use Docker (`DOCKER.md`), `uvx autoclip-mcp`, or install the CLI from source (`python -m pip ", "release_date": "2026-12-25T19:24:55Z", "release_url": "https://github.com/zhouxiaoka/autoclip/releases/tag/v1.8.3", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 24992, "forks": 3077, "issues": 13, "at": "2026-12-24T19:46:37Z"}, {"stars": 24992, "forks": 3077, "issues": 13, "at": "2026-12-24T19:47:03Z"}, {"stars": 24992, "forks": 3077, "issues": 13, "at": "2026-12-24T19:47:28Z"}, {"stars": 24996, "forks": 3079, "issues": 15, "at": "2026-12-25T00:05:29Z"}, {"stars": 24996, "forks": 3079, "issues": 15, "at": "2026-12-25T00:05:53Z"}, {"stars": 24996, "forks": 3079, "issues": 15, "at": "2026-12-25T00:06:18Z"}, {"stars": 25009, "forks": 3079, "issues": 17, "at": "2026-12-25T05:50:47Z"}, {"stars": 25009, "forks": 3079, "issues": 17, "at": "2026-12-25T05:51:11Z"}, {"stars": 25009, "forks": 3079, "issues": 17, "at": "2026-12-25T05:51:35Z"}, {"stars": 25035, "forks": 3084, "issues": 17, "at": "2026-12-25T13:33:23Z"}, {"stars": 25035, "forks": 3084, "issues": 17, "at": "2026-12-25T13:33:48Z"}, {"stars": 25035, "forks": 3084, "issues": 17, "at": "2026-12-25T13:34:13Z"}, {"stars": 25051, "forks": 3087, "issues": 17, "at": "2026-12-25T19:26:51Z"}, {"stars": 25051, "forks": 3087, "issues": 17, "at": "2026-12-25T19:27:15Z"}, {"stars": 25051, "forks": 3087, "issues": 17, "at": "2026-12-25T19:27:38Z"}, {"stars": 25051, "forks": 3087, "issues": 17, "at": "2026-12-25T19:36:22Z"}, {"stars": 25051, "forks": 3087, "issues": 17, "at": "2026-12-25T19:36:49Z"}, {"stars": 25051, "forks": 3087, "issues": 17, "at": "2026-12-25T19:37:15Z"}, {"stars": 25061, "forks": 3088, "issues": 14, "at": "2026-12-25T23:32:59Z"}, {"stars": 25061, "forks": 3088, "issues": 14, "at": "2026-12-25T23:33:25Z"}, {"stars": 25061, "forks": 3088, "issues": 14, "at": "2026-12-25T23:33:50Z"}, {"stars": 25078, "forks": 3089, "issues": 14, "at": "2026-12-26T03:20:08Z"}, {"stars": 25078, "forks": 3089, "issues": 14, "at": "2026-12-26T03:20:34Z"}, {"stars": 25078, "forks": 3089, "issues": 14, "at": "2026-12-26T03:20:59Z"}, {"stars": 25106, "forks": 3095, "issues": 15, "at": "2026-12-26T10:33:50Z"}, {"stars": 25106, "forks": 3095, "issues": 15, "at": "2026-12-26T10:34:18Z"}, {"stars": 25106, "forks": 3095, "issues": 15, "at": "2026-12-26T10:34:45Z"}, {"stars": 25188, "forks": 3098, "issues": 15, "at": "2026-12-26T16:38:02Z"}, {"stars": 25188, "forks": 3098, "issues": 15, "at": "2026-12-26T16:38:29Z"}, {"stars": 25188, "forks": 3098, "issues": 15, "at": "2026-12-26T16:38:56Z"}, {"stars": 25231, "forks": 3099, "issues": 16, "at": "2026-12-26T20:47:17Z"}, {"stars": 25231, "forks": 3099, "issues": 16, "at": "2026-12-26T20:47:45Z"}, {"stars": 25230, "forks": 3099, "issues": 16, "at": "2026-12-26T20:48:10Z"}, {"stars": 25267, "forks": 3102, "issues": 16, "at": "2026-12-27T00:36:18Z"}, {"stars": 25267, "forks": 3102, "issues": 16, "at": "2026-12-27T00:36:46Z"}, {"stars": 25267, "forks": 3102, "issues": 16, "at": "2026-12-27T00:37:12Z"}, {"stars": 25331, "forks": 3109, "issues": 39, "at": "2026-12-27T06:32:33Z"}, {"stars": 25331, "forks": 3109, "issues": 39, "at": "2026-12-27T06:32:59Z"}, {"stars": 25331, "forks": 3109, "issues": 39, "at": "2026-12-27T06:33:26Z"}, {"stars": 25385, "forks": 3118, "issues": 47, "at": "2026-12-27T13:22:27Z"}, {"stars": 25385, "forks": 3118, "issues": 47, "at": "2026-12-27T13:22:54Z"}, {"stars": 25385, "forks": 3118, "issues": 47, "at": "2026-12-27T13:23:20Z"}, {"stars": 25385, "forks": 3118, "issues": 47, "at": "2026-12-27T13:55:05Z"}, {"stars": 25385, "forks": 3118, "issues": 47, "at": "2026-12-27T13:55:31Z"}, {"stars": 25385, "forks": 3118, "issues": 47, "at": "2026-12-27T13:55:57Z"}, {"stars": 25402, "forks": 3117, "issues": 47, "at": "2026-12-27T18:49:56Z"}, {"stars": 25402, "forks": 3117, "issues": 47, "at": "2026-12-27T18:50:22Z"}, {"stars": 25402, "forks": 3117, "issues": 47, "at": "2026-12-27T18:50:50Z"}, {"stars": 25404, "forks": 3117, "issues": 47, "at": "2026-12-27T19:52:50Z"}, {"stars": 25404, "forks": 3117, "issues": 47, "at": "2026-12-27T19:53:58Z"}, {"stars": 25404, "forks": 3117, "issues": 47, "at": "2026-12-27T19:54:56Z"}, {"stars": 25408, "forks": 3117, "issues": 47, "at": "2026-12-27T21:49:23Z"}, {"stars": 25408, "forks": 3117, "issues": 47, "at": "2026-12-27T21:50:16Z"}, {"stars": 25408, "forks": 3117, "issues": 47, "at": "2026-12-27T21:51:07Z"}, {"stars": 25409, "forks": 3117, "issues": 47, "at": "2026-12-27T22:07:40Z"}, {"stars": 25409, "forks": 3117, "issues": 47, "at": "2026-12-27T22:08:30Z"}, {"stars": 25409, "forks": 3117, "issues": 47, "at": "2026-12-27T22:09:17Z"}, {"stars": 25410, "forks": 3117, "issues": 47, "at": "2026-12-27T22:50:41Z"}, {"stars": 25422, "forks": 3117, "issues": 47, "at": "2026-12-28T02:46:53Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

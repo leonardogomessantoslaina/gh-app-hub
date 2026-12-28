@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>input-leaf · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/58170112?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>input-leaf</h1>
-        <div class="muted">anasvhora284 · anasvhora284/input-leaf</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/58170112?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>input-leaf</h1>
+          <div class="muted">anasvhora284 · anasvhora284/input-leaf</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.5.0 · 2,6 MB)">⬇ APK</span><span class="release-tag">v1.5.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_universal.apk" download rel="noopener" title="Baixar o APK de input-leaf (v1.5.0 · 2,6 MB)">⬇ Baixar APK (v1.5.0 · 2,6 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="anasvhora284/input-leaf" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://inputleaf.anasvhora.tech/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/anasvhora284/input-leaf" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_universal.apk" download rel="noopener" title="Baixar o APK de input-leaf (v1.5.0 · 2,6 MB)">⬇ Baixar APK (v1.5.0 · 2,6 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="anasvhora284/input-leaf" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://inputleaf.anasvhora.tech/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/anasvhora284/input-leaf" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Android client for Input Leap - share keyboard &amp; mouse from your pc to your phone</p>
     <div class="metrics">
       <div class="metric"><b>★ 88</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 13</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-client">#android-client</a><a class="tag" href="../../../index.html?q=android-client-input-leap">#android-client-input-leap</a><a class="tag" href="../../../index.html?q=barrier">#barrier</a><a class="tag" href="../../../index.html?q=deskflow">#deskflow</a><a class="tag" href="../../../index.html?q=deskflow-alternative">#deskflow-alternative</a><a class="tag" href="../../../index.html?q=deskflow-android">#deskflow-android</a><a class="tag" href="../../../index.html?q=input-leap">#input-leap</a><a class="tag" href="../../../index.html?q=input-leap-android">#input-leap-android</a><a class="tag" href="../../../index.html?q=input-share">#input-share</a><a class="tag" href="../../../index.html?q=input-sharing">#input-sharing</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=kotlin-android">#kotlin-android</a><a class="tag" href="../../../index.html?q=kvm">#kvm</a><a class="tag" href="../../../index.html?q=kvm-switch">#kvm-switch</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=synergy">#synergy</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -131,6 +125,20 @@ Thanks to everyone who tested and reported!
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_universal.apk" download rel="noopener">⬇ input-leaf_1.5.0_universal.apk</a><span class="muted">2,6 MB</span></li><li class="asset-item"><a href="https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_arm64-v8a.apk" download rel="noopener">⬇ input-leaf_1.5.0_arm64-v8a.apk</a><span class="muted">2,6 MB</span></li><li class="asset-item"><a href="https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_armeabi-v7a.apk" download rel="noopener">⬇ input-leaf_1.5.0_armeabi-v7a.apk</a><span class="muted">2,6 MB</span></li><li class="asset-item"><a href="https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_x86_64.apk" download rel="noopener">⬇ input-leaf_1.5.0_x86_64.apk</a><span class="muted">2,6 MB</span></li><li class="asset-item"><a href="https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_x86.apk" download rel="noopener">⬇ input-leaf_1.5.0_x86.apk</a><span class="muted">2,6 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Android client for Input Leap - share keyboard &amp; mouse from your pc to your phone</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-client">#android-client</a><a class="tag" href="../../../index.html?q=android-client-input-leap">#android-client-input-leap</a><a class="tag" href="../../../index.html?q=barrier">#barrier</a><a class="tag" href="../../../index.html?q=deskflow">#deskflow</a><a class="tag" href="../../../index.html?q=deskflow-alternative">#deskflow-alternative</a><a class="tag" href="../../../index.html?q=deskflow-android">#deskflow-android</a><a class="tag" href="../../../index.html?q=input-leap">#input-leap</a><a class="tag" href="../../../index.html?q=input-leap-android">#input-leap-android</a><a class="tag" href="../../../index.html?q=input-share">#input-share</a><a class="tag" href="../../../index.html?q=input-sharing">#input-sharing</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=kotlin-android">#kotlin-android</a><a class="tag" href="../../../index.html?q=kvm">#kvm</a><a class="tag" href="../../../index.html?q=kvm-switch">#kvm-switch</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=synergy">#synergy</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 88 agora</span></div>
@@ -138,13 +146,22 @@ Thanks to everyone who tested and reported!
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="anasvhora284/input-leaf" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_universal.apk" download rel="noopener" title="Baixar o APK de input-leaf (v1.5.0 · 2,6 MB)">⬇ Baixar APK (v1.5.0 · 2,6 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "anasvhora284/input-leaf", "name": "input-leaf", "owner": "anasvhora284", "description": "Android client for Input Leap - share keyboard & mouse from your pc to your phone ", "html_url": "https://github.com/anasvhora284/input-leaf", "homepage": "https://inputleaf.anasvhora.tech/", "stars": 88, "forks": 13, "language": "Kotlin", "topics": ["android-app", "android-client", "android-client-input-leap", "barrier", "deskflow", "deskflow-alternative", "deskflow-android", "input-leap", "input-leap-android", "input-share", "input-sharing", "kotlin", "kotlin-android", "kvm", "kvm-switch", "open-source", "synergy"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/58170112?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:36Z", "last_synced": "2026-12-28T02:48:13Z", "last_pushed": "2026-12-27T16:17:02Z", "created_at": "2026-03-21T07:26:05Z", "updated_at": "2026-12-21T15:32:51Z", "apk_url": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_universal.apk", "apk_name": "input-leaf_1.5.0_universal.apk", "apk_size": 2771053, "apk_version": "v1.5.0", "apk_checked_at": "2026-12-27T22:52:14Z", "release_tag": "v1.5.0", "release_name": "Input Leaf v1.5.0", "release_body": "## 🍃 Input Leaf v1.5.0\n\nExternal monitors, a mouse speed slider, pointer options for e-ink and slow screens, and a working scroll wheel and right-click in Stylus mode.\n\n### Some Settings Moved\nEverything about the pointer now has its own page, **Pointer options**. Your choices are kept.\n\n| Setting | Before | Now |\n|---|---|---|\n| Scroll speed | Settings → Input | Settings → Input → **Pointer options** |\n| Show cursor (was \"Show cursor overlay\") | Settings → Input | Settings → Input → **Pointer options** |\n| Cursor style | Settings → Input | Settings → Input → **Pointer options** |\n\n### Highlights & Improvements\n\n#### External Monitors\n- When Android moves the mouse pointer to a monitor you plug in, Input Leaf follows it and uses the monitor's full size. Confirmed on a Pixel 10 with a USB-C adapter (#112).\n- Needs the **Mouse** pointer device with Shizuku or root, on a phone that moves the pointer to the monitor (some with Android 16, and Android 17). There is nothing to turn on.\n\n#### Pointer Options\n- **Mouse speed:** a slider from 25% to 200% that only changes this device (#79).\n- **Scroll speed** is a slider too, and both have a reset button.\n- **For e-ink and slow screens**, off by default: **Slow down for small targets**, **Ripple when the pointer stops** and **Pointer trail**.\n\n#### Stylus Mode (Shizuku or root)\n- Scrolling works, and so does right-click in most apps. A few, like Google Files, still treat it as a normal tap (#89).\n\n#### Security and Privacy\n- The Home screen now shows when a connection isn't encrypted. Tunnels and USB cables don't need the warning.\n- Input Leaf asks before checking GitHub for updates when it opens, if it can't tell where it was installed from. You can change this in Settings → Updates.\n- **Find PCs automatically** in Settings → Connection turns off the network search when the app opens.\n\n#### Fixes\n- The Mouse pointer lands where it should when the screen resolution is lowered in Android's settings (Shizuku or root).\n- Opening the app from its notification no longer opens a second copy, which could hide the \"Certificate Changed!\" question.\n- When a trusted server stops using TLS, the message now says what to do.\n- Turning the phone while disconnected no longer leaves the pointer using the old orientation after an automatic reconnect.\n- If Android's own accessibility setting clicks whenever the mouse rests, Settings → Input now says so and takes you to it.\n- Connect options are greyed out while a connection is already in progress.\n\n### Contributors\nThanks to everyone who tested and reported!\n- **@josejaram**: external monitor request, tests and logs (#112).\n- **@aaa1386**: mouse speed and the e-ink pointer ideas (#79).\n- **FearMikey** (GitLab): a careful review for F-Droid that found the resolution bug and suggested the privacy options.\n- **Tao Zeng** (GitLab): a second F-Droid test that found the notification bug and the wrong TLS hint.\n\n### Installation\n1. Download the APK matching your device architecture (or `universal.apk`).\n2. Install the APK on your Android device.\n3. If using Shizuku (Recommended), ensure Shizuku is running before connecting. Rooted devices can use root injection instead.", "release_date": "2026-12-26T16:48:47Z", "release_url": "https://github.com/anasvhora284/input-leaf/releases/tag/v1.5.0", "release_prerelease": 0, "release_assets": [{"name": "input-leaf_1.5.0_universal.apk", "size": 2771053, "url": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_universal.apk"}, {"name": "input-leaf_1.5.0_arm64-v8a.apk", "size": 2746881, "url": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_arm64-v8a.apk"}, {"name": "input-leaf_1.5.0_armeabi-v7a.apk", "size": 2746281, "url": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_armeabi-v7a.apk"}, {"name": "input-leaf_1.5.0_x86_64.apk", "size": 2746867, "url": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_x86_64.apk"}, {"name": "input-leaf_1.5.0_x86.apk", "size": 2747085, "url": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_x86.apk"}], "android_stores": [], "snapshots": [{"stars": 88, "forks": 13, "issues": 8, "at": "2026-12-27T22:51:33Z"}, {"stars": 88, "forks": 13, "issues": 8, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

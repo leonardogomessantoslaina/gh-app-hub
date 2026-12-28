@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>MonkeyAI · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/7302766?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>MonkeyAI</h1>
-        <div class="muted">chaitin · chaitin/MonkeyAI</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/7302766?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>MonkeyAI</h1>
+          <div class="muted">chaitin · chaitin/MonkeyAI</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v26072801 · 75,1 MB)">⬇ APK</span><span class="release-tag">v26072801</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/chaitin/MonkeyAI/releases/download/v26072801/MonkeyCode-android.apk" download rel="noopener" title="Baixar o APK de MonkeyAI (v26072801 · 75,1 MB)">⬇ Baixar APK (v26072801 · 75,1 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="chaitin/MonkeyAI" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://work.baizhi.cloud/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/chaitin/MonkeyAI" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/chaitin/MonkeyAI/releases/download/v26072801/MonkeyCode-android.apk" download rel="noopener" title="Baixar o APK de MonkeyAI (v26072801 · 75,1 MB)">⬇ Baixar APK (v26072801 · 75,1 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="chaitin/MonkeyAI" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://work.baizhi.cloud/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/chaitin/MonkeyAI" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">AI workspace for teams</p>
     <div class="metrics">
       <div class="metric"><b>★ 5.598</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 860</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-coding">#ai-coding</a><a class="tag" href="../../../index.html?q=ai-coding-assistant">#ai-coding-assistant</a><a class="tag" href="../../../index.html?q=aicoding">#aicoding</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=coding">#coding</a><a class="tag" href="../../../index.html?q=cursor">#cursor</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=vibe-coding">#vibe-coding</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -96,6 +90,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/chaitin/MonkeyAI/releases/download/v26072801/MonkeyCode-android.apk" download rel="noopener">⬇ MonkeyCode-android.apk</a><span class="muted">75,1 MB</span></li><li class="asset-item"><a href="https://github.com/chaitin/MonkeyAI/releases/download/v26072801/MonkeyCode-macos-arm64.dmg" download rel="noopener">⬇ MonkeyCode-macos-arm64.dmg</a><span class="muted">99,6 MB</span></li><li class="asset-item"><a href="https://github.com/chaitin/MonkeyAI/releases/download/v26072801/MonkeyCode-macos-x86.dmg" download rel="noopener">⬇ MonkeyCode-macos-x86.dmg</a><span class="muted">104,8 MB</span></li><li class="asset-item"><a href="https://github.com/chaitin/MonkeyAI/releases/download/v26072801/MonkeyCode-windows.exe" download rel="noopener">⬇ MonkeyCode-windows.exe</a><span class="muted">81,7 MB</span></li><li class="asset-item"><a href="https://github.com/chaitin/MonkeyAI/releases/download/v26072801/MonkeyCode-ios.ipa" download rel="noopener">⬇ MonkeyCode-ios.ipa</a><span class="muted">25,9 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">AI workspace for teams</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-coding">#ai-coding</a><a class="tag" href="../../../index.html?q=ai-coding-assistant">#ai-coding-assistant</a><a class="tag" href="../../../index.html?q=aicoding">#aicoding</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=coding">#coding</a><a class="tag" href="../../../index.html?q=cursor">#cursor</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=vibe-coding">#vibe-coding</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 5.598 agora</span></div>
@@ -103,13 +111,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="chaitin/MonkeyAI" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/chaitin/MonkeyAI/releases/download/v26072801/MonkeyCode-android.apk" download rel="noopener" title="Baixar o APK de MonkeyAI (v26072801 · 75,1 MB)">⬇ Baixar APK (v26072801 · 75,1 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "chaitin/MonkeyAI", "name": "MonkeyAI", "owner": "chaitin", "description": "AI workspace for teams", "html_url": "https://github.com/chaitin/MonkeyAI", "homepage": "https://work.baizhi.cloud/", "stars": 5598, "forks": 860, "language": "TypeScript", "topics": ["ai", "ai-agent", "ai-coding", "ai-coding-assistant", "aicoding", "claude", "codex", "coding", "cursor", "opencode", "vibe-coding"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/7302766?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:21Z", "last_synced": "2026-12-28T02:49:03Z", "last_pushed": "2026-12-27T16:20:28Z", "created_at": "2025-06-25T06:35:32Z", "updated_at": "2026-12-28T00:42:10Z", "apk_url": "https://github.com/chaitin/MonkeyAI/releases/download/v26072801/MonkeyCode-android.apk", "apk_name": "MonkeyCode-android.apk", "apk_size": 78726457, "apk_version": "v26072801", "apk_checked_at": "2026-12-28T07:54:49Z", "release_tag": "v26072801", "release_name": "MonkeyCode v26072801", "release_body": "## What's Changed\r\n* fix(frontend): remove user message markdown background by @xiaomakuaiz in https://github.com/chaitin/MonkeyCode/pull/909\r\n* fix(frontend): 修复任务技能弹窗内容溢出 by @2379278408 in https://github.com/chaitin/MonkeyCode/pull/903\r\n* 修复启动任务模型选择被数据刷新覆盖 by @2379278408 in https://github.com/chaitin/MonkeyCode/pull/897\r\n* feat(frontend): 支持超长输入转 TXT 附件 by @2379278408 in https://github.com/chaitin/MonkeyCode/pull/886\r\n* 修复：Agent 重启确认弹窗支持键盘方向键切换 by @2379278408 in https://github.com/chaitin/MonkeyCode/pull/911\r\n* Feat branch list page by @ACaiCaiOnTheRoadSide in https://github.com/chaitin/MonkeyCode/pull/914\r\n* 修复英文界面长文案布局溢出 by @yokowu in https://github.com/chaitin/MonkeyCode/pull/917\r\n* feat: 完善 MonkeyCode Backend 全链路追踪 by @yokowu in https://github.com/chaitin/MonkeyCode/pull/884\r\n* feat: 官网新增桌面客户端（DESKTOP CLIENT）下载板块 by @xiaomakuaiz in https://github.com/chaitin/MonkeyCode/pull/927\r\n* 适配 Taskflow 水平扩展协议 by @yokowu in https://github.com/chaitin/MonkeyCode/pull/926\r\n* fix: avoid repeated skill requests for empty lists by @twursc in https://github.com/chaitin/MonkeyCode/pull/933\r\n* Feat/alipay app login by @xiaomakuaiz in https://github.com/chaitin/MonkeyCode/pull/934\r\n\r\n\r\n**Full Changelog**: https://github.com/chaitin/MonkeyCode/compare/v26072101...v26072801", "release_date": "2026-07-28T09:38:09Z", "release_url": "https://github.com/chaitin/MonkeyAI/releases/tag/v26072801", "release_prerelease": 0, "release_assets": [{"name": "MonkeyCode-android.apk", "size": 78726457, "url": "https://github.com/chaitin/MonkeyAI/releases/download/v26072801/MonkeyCode-android.apk"}, {"name": "MonkeyCode-macos-arm64.dmg", "size": 104473440, "url": "https://github.com/chaitin/MonkeyAI/releases/download/v26072801/MonkeyCode-macos-arm64.dmg"}, {"name": "MonkeyCode-macos-x86.dmg", "size": 109921767, "url": "https://github.com/chaitin/MonkeyAI/releases/download/v26072801/MonkeyCode-macos-x86.dmg"}, {"name": "MonkeyCode-windows.exe", "size": 85702621, "url": "https://github.com/chaitin/MonkeyAI/releases/download/v26072801/MonkeyCode-windows.exe"}, {"name": "MonkeyCode-ios.ipa", "size": 27189132, "url": "https://github.com/chaitin/MonkeyAI/releases/download/v26072801/MonkeyCode-ios.ipa"}], "android_stores": [], "snapshots": [{"stars": 5597, "forks": 860, "issues": 408, "at": "2026-12-27T22:52:19Z"}, {"stars": 5598, "forks": 860, "issues": 408, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

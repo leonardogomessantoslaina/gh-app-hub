@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>setfit · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/25720743?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>setfit</h1>
-        <div class="muted">huggingface · huggingface/setfit</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/25720743?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>setfit</h1>
+          <div class="muted">huggingface · huggingface/setfit</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.2.0</span><span class="tag">Embeddings</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="huggingface/setfit" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://hf.co/docs/setfit" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/huggingface/setfit" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="huggingface/setfit" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://hf.co/docs/setfit" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/huggingface/setfit" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Embeddings</span>
-    </div>
-    <p class="about-text">Efficient few-shot learning with Sentence Transformers</p>
     <div class="metrics">
       <div class="metric"><b>★ 2.892</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 280</b><span>forks</span></div>
-      <div class="metric"><b>Jupyter Notebook</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Jupyter Notebook</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>17/11/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>17/11/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=few-shot-learning">#few-shot-learning</a><a class="tag" href="../../../index.html?q=nlp">#nlp</a><a class="tag" href="../../../index.html?q=sentence-transformers">#sentence-transformers</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -111,6 +105,20 @@ Beyond that, `report_to` is now handed to the underlying Sentence Transformers t
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Embeddings</span>
+    </div>
+    <p class="about-text">Efficient few-shot learning with Sentence Transformers</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=few-shot-learning">#few-shot-learning</a><a class="tag" href="../../../index.html?q=nlp">#nlp</a><a class="tag" href="../../../index.html?q=sentence-transformers">#sentence-transformers</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 2.892 agora</span></div>
@@ -118,13 +126,22 @@ Beyond that, `report_to` is now handed to the underlying Sentence Transformers t
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="huggingface/setfit" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://hf.co/docs/setfit" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "huggingface/setfit", "name": "setfit", "owner": "huggingface", "description": "Efficient few-shot learning with Sentence Transformers", "html_url": "https://github.com/huggingface/setfit", "homepage": "https://hf.co/docs/setfit", "owner_avatar": "https://avatars.githubusercontent.com/u/25720743?v=4", "language": "Jupyter Notebook", "license": "Apache-2.0", "topics": ["few-shot-learning", "nlp", "sentence-transformers"], "stars": 2892, "forks": 280, "open_issues": 178, "created_at": "2022-06-30T07:10:15Z", "pushed_at": "2026-11-17T20:25:01Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:54:10Z", "release_tag": "v1.2.0", "release_name": "v1.2.0", "release_body": "This release introduces compatibility with `transformers` v5, `sentence-transformers` v5.4 and v6, `huggingface_hub` v1 and `datasets` v4 and v5, adds official support for Python 3.13, and fixes ONNX and OpenVINO exporting with the latest releases of their dependencies. The previous generation of these dependencies remains supported, and there shouldn't be any breaking changes.\r\n\r\nInstall this version with\r\n```\r\npip install -U setfit\r\n```\r\n\r\n## Compatibility with transformers v5, Sentence Transformers v6 and huggingface_hub v1 (#647)\r\nThe most recent releases of SetFit's core dependencies had each broken something. SetFit no longer imported with `transformers` v5, loading any model from the Hub failed with `huggingface_hub` v1, every Sentence Transformers import warned about deprecated module paths with `sentence-transformers` v5.4+, and `Trainer.evaluate` crashed on the lazy columns of `datasets` v4. All of these are resolved, while the older versions keep working. SetFit is now tested against `transformers` 4.41 through 5.16, `sentence-transformers` 3.0 through 6.0, `huggingface_hub` 0.24 through 1.30 and `datasets` 2.15 through 5.0, on Python 3.9 through 3.13.\r\n\r\nSome details worth knowing if you train with `transformers` v5:\r\n\r\n* `warmup_ratio` and `logging_dir` were removed in `transformers` v5. The `warmup_proportion` in the SetFit `TrainingArguments` keeps working, as it is now passed on as a fractional `warmup_steps`. `logging_dir` is ignored with a warning, as `transformers` v5 reads the `TENSORBOARD_LOGGING_DIR` environment variable instead.\r\n* The integration callbacks of `transformers`, such as those for Trackio and Weights & Biases, started reading arguments that only exist on the `transformers` `TrainingArguments`, e.g. `args.project`. The SetFit `TrainingArguments` now defers unknown attributes to the arguments of the underlying trainer, so these callbacks work out of the box.\r\n\r\nBeyond that, `report_to` is now handed to the underlying Sentence Transformers trainer when it is created, rather than afterwards. Previously, part of it was silently lost, so e.g. `report_to=\"none\"` still attached the CodeCarbon callback. This is a small behaviour change, but `report_to` is now simply honoured. Lastly, `SetFitModel.from_pretrained` with `local_files_only=True` or in offline mode works with `huggingface_hub` v1, which raises a different error for missing local files.\r\n\r\n## Python version support\r\n* We've added official support for Python 3.13, which is now included in the test suite. Python 3.9 remains the minimum version. (#647)\r\n\r\n## Exporting\r\n* ONNX exporting works again with recent `torch`, `onnx` and `skl2onnx` releases. `torch` 2.9 made the dynamo based exporter the default, which does not support the opsets used by SetFit, so the legacy exporter is now requested explicitly. `skl2onnx` 1.20 dropped `onnxconverter_common`, which the exporter relied on. The scikit-learn head is now always converted with float32 inputs, matching the float32 embeddings from the model body. (#647)\r\n* OpenVINO exporting works with `openvino` 2026, which removed the `openvino.runtime` module. (#647)\r\n\r\n## Minor changes\r\n* `evaluate` 0.4.6 or newer is now required, as older versions cannot load metrics with `huggingface_hub` v1. (#647)\r\n* `codecarbon` 2.6, 2.7 and 2.8 are excluded from the `codecarbon` extra. 2.6 spams the console, and 2.7 and 2.8 fail when a second tracker is started in the same process, which `AbsaTrainer` does. (#647)\r\n* The README, docs and notebooks now load datasets by their namespaced ids, e.g. `stanfordnlp/sst2` instead of `sst2`. The old namespace-less ids no longer resolve with recent `datasets` and `huggingface_hub` releases. (#649)\r\n* The CI now installs dependencies with `uv` and, next to the regular matrix, runs the minimum supported versions and the last `transformers` v4 based generation as separate presets. The GitHub Actions are pinned to commit SHAs and kept up to date by Dependabot. (#631, #641, #647)", "release_date": "2026-09-04T14:35:15Z", "release_url": "https://github.com/huggingface/setfit/releases/tag/v1.2.0", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "embeddings", "history": [["2026-12-24T13:11:48Z", 2889], ["2026-12-27T13:23:43Z", 2892]], "last_pushed": "2026-11-17T20:25:01Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 2889}, {"at": "2026-12-27T13:23:43Z", "stars": 2892}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

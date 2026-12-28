@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>rcx · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/6282238?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>rcx</h1>
-        <div class="muted">x0b · x0b/rcx</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/6282238?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>rcx</h1>
+          <div class="muted">x0b · x0b/rcx</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.12.2 · 71,3 MB)">⬇ APK</span><span class="release-tag">v1.12.2</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/x0b/rcx/releases/download/v1.12.2/rcx-v1.12.2-universal-release.apk" download rel="noopener" title="Baixar o APK de rcx (v1.12.2 · 71,3 MB)">⬇ Baixar APK (v1.12.2 · 71,3 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="x0b/rcx" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://x0b.github.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/x0b/rcx" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/x0b/rcx/releases/download/v1.12.2/rcx-v1.12.2-universal-release.apk" download rel="noopener" title="Baixar o APK de rcx (v1.12.2 · 71,3 MB)">⬇ Baixar APK (v1.12.2 · 71,3 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="x0b/rcx" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://x0b.github.io" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/x0b/rcx" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Rclone for Android</p>
     <div class="metrics">
       <div class="metric"><b>★ 2.084</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 292</b><span>forks</span></div>
-      <div class="metric"><b>Java</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Java</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>26/11/2023</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>26/11/2023</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-application">#android-application</a><a class="tag" href="../../../index.html?q=file-manager">#file-manager</a><a class="tag" href="../../../index.html?q=rclone">#rclone</a><a class="tag" href="../../../index.html?q=rclone-client">#rclone-client</a><a class="tag" href="../../../index.html?q=storage-access-framework">#storage-access-framework</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -126,6 +120,20 @@ You can report problems by creating a new issue here on GitHub (Please check out
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/x0b/rcx/releases/download/v1.12.2/rcx-v1.12.2-universal-release.apk" download rel="noopener">⬇ rcx-v1.12.2-universal-release.apk</a><span class="muted">71,3 MB</span></li><li class="asset-item"><a href="https://github.com/x0b/rcx/releases/download/v1.12.2/rcx-v1.12.2-arm64-v8a-release.apk" download rel="noopener">⬇ rcx-v1.12.2-arm64-v8a-release.apk</a><span class="muted">20,1 MB</span></li><li class="asset-item"><a href="https://github.com/x0b/rcx/releases/download/v1.12.2/rcx-v1.12.2-armeabi-v7a-release.apk" download rel="noopener">⬇ rcx-v1.12.2-armeabi-v7a-release.apk</a><span class="muted">20,0 MB</span></li><li class="asset-item"><a href="https://github.com/x0b/rcx/releases/download/v1.12.2/rcx-v1.12.2-x86_64-release.apk" download rel="noopener">⬇ rcx-v1.12.2-x86_64-release.apk</a><span class="muted">21,2 MB</span></li><li class="asset-item"><a href="https://github.com/x0b/rcx/releases/download/v1.12.2/rcx-v1.12.2-x86-release.apk" download rel="noopener">⬇ rcx-v1.12.2-x86-release.apk</a><span class="muted">21,1 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Rclone for Android</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-application">#android-application</a><a class="tag" href="../../../index.html?q=file-manager">#file-manager</a><a class="tag" href="../../../index.html?q=rclone">#rclone</a><a class="tag" href="../../../index.html?q=rclone-client">#rclone-client</a><a class="tag" href="../../../index.html?q=storage-access-framework">#storage-access-framework</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">10 leituras · 2.084 agora</span></div>
@@ -133,13 +141,22 @@ You can report problems by creating a new issue here on GitHub (Please check out
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="x0b/rcx" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/x0b/rcx/releases/download/v1.12.2/rcx-v1.12.2-universal-release.apk" download rel="noopener" title="Baixar o APK de rcx (v1.12.2 · 71,3 MB)">⬇ Baixar APK (v1.12.2 · 71,3 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "x0b/rcx", "name": "rcx", "owner": "x0b", "description": "Rclone for Android", "html_url": "https://github.com/x0b/rcx", "homepage": "https://x0b.github.io", "stars": 2084, "forks": 292, "language": "Java", "topics": ["android-app", "android-application", "file-manager", "rclone", "rclone-client", "storage-access-framework"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/6282238?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:17Z", "last_synced": "2026-12-28T07:54:13Z", "last_pushed": "2023-11-26T21:55:00Z", "created_at": "2018-05-20T10:41:17Z", "updated_at": "2026-12-28T05:25:05Z", "apk_url": "https://github.com/x0b/rcx/releases/download/v1.12.2/rcx-v1.12.2-universal-release.apk", "apk_name": "rcx-v1.12.2-universal-release.apk", "apk_size": 74724320, "apk_version": "v1.12.2", "apk_checked_at": "2026-12-27T21:50:07Z", "release_tag": "v1.12.2", "release_name": "v1.12.2 Release", "release_body": "**RCX - Rclone for Android**\r\n\r\nPlease enable error reporting when asked or later in ```Settings``` > ```Logging```: \"Send anonymous crash reports\" ([more info](https://x0b.github.io/rcx-privacy/#privacy-policy-)). \r\n\r\nIf you're curious and want to know what we are working on, there's a [new post](https://x0b.github.io/posts/july_2021_update/) with more details that.\r\n\r\n<details><summary>Changelog (click to expand) <\/summary><br>\r\n\r\n* Fixes\r\n    * Crash when WebView is (temporarily) not available\r\n    * Crash when app is paused while in large folder\r\n    * Crash when moving files\r\n    * Crash when retrieving thumbnail on SAF storage\r\n    * Crash when view is not loaded in Onboarding\r\n    * Crashes and errors when running on wrong ABI\r\n    * DocumentsProvider not showing up or delaying DocumentsUI significantly\r\n    * DocumentsProvider showing deleted remotes\r\n    * Downloading file with ASCII null in path\r\n    * OAuth locking up when reauthorizing remote ⭐\r\n    * Onboarding being displayed with white background on some devices\r\n    * Onboarding on Android R+ will now always request permissions\r\n    * OneDrive will now show an error message if there is no Webbrowser available\r\n    * Running jobs not keeping the service alive\r\n    * Unreadable locations shown in file picker\r\n    * Update notifications for GitHub release users ⭐\r\n    * Validation when reading rclone config\r\n    * Improve logging quality\r\n* Announcements\r\n  * [Support for Android 5 and 6 is officially deprecated](https://github.com/x0b/rcx/issues/143). \r\n<\/details>\r\n\r\n\r\n<details><summary>Known Issues (click to expand) <\/summary><br>\r\n\r\n* Android 11+: When selecting the internal storage or SD card for the SAF client, you cannot select the root storage and selected subfolders are missing. Workaround: Grant the all files access / MANAGE_EXTERNAL_STORAGE permission and keep \"Refresh local drives\" enabled to access those storage locations natively.\r\n* Android 11+:  If you have selected a different language than your phone's native language, this setting may not be applied correctly. This is currently under investigation.\r\n* Android 11+: Access to external USB OTG drives requires enabling the SAF Client in Settings > File Access and choosing the drive with \"Add Storage\". We are continuing to investigate if we can access those drives through all files access (native).\r\n* _Update `v1.12.2`: solved for most use cases._ The new SAF provider can get stuck in an invalid state, requiring force-closing **both** RCX and Android's Download/Files app. On some phones, DocumentsUI cannot be stopped manually; a phone reboot is required in those cases. \r\n<\/details>\r\n\r\n#### Feedback\r\nYou can report problems by creating a new issue here on GitHub (Please check out the known issues as well as previously reported issues before posting). Note that the new rclone background service notification is not a bug but required when \"Enable Content Provider Preview\" is enabled. If it is not actively used, it will stop itself the next time Android asks for more resources.\r\n\r\n[Join the Google Play alpha](https://groups.google.com/forum/#!forum/rcx-alpha/join) to receive new versions first (and sometimes pre-release versions). \r\n\r\n**Update 2021-07-19:** Google Play should properly update now for everyone, F-Droid is expected later this week.", "release_date": "2021-07-15T11:12:12Z", "release_url": "https://github.com/x0b/rcx/releases/tag/v1.12.2", "release_prerelease": 0, "release_assets": [{"name": "rcx-v1.12.2-universal-release.apk", "size": 74724320, "url": "https://github.com/x0b/rcx/releases/download/v1.12.2/rcx-v1.12.2-universal-release.apk"}, {"name": "rcx-v1.12.2-arm64-v8a-release.apk", "size": 21029218, "url": "https://github.com/x0b/rcx/releases/download/v1.12.2/rcx-v1.12.2-arm64-v8a-release.apk"}, {"name": "rcx-v1.12.2-armeabi-v7a-release.apk", "size": 20920405, "url": "https://github.com/x0b/rcx/releases/download/v1.12.2/rcx-v1.12.2-armeabi-v7a-release.apk"}, {"name": "rcx-v1.12.2-x86_64-release.apk", "size": 22256820, "url": "https://github.com/x0b/rcx/releases/download/v1.12.2/rcx-v1.12.2-x86_64-release.apk"}, {"name": "rcx-v1.12.2-x86-release.apk", "size": 22076855, "url": "https://github.com/x0b/rcx/releases/download/v1.12.2/rcx-v1.12.2-x86-release.apk"}], "android_stores": [], "snapshots": [{"stars": 2083, "forks": 292, "issues": 147, "at": "2026-12-27T19:52:50Z"}, {"stars": 2083, "forks": 292, "issues": 147, "at": "2026-12-27T19:53:58Z"}, {"stars": 2083, "forks": 292, "issues": 147, "at": "2026-12-27T19:54:56Z"}, {"stars": 2083, "forks": 292, "issues": 147, "at": "2026-12-27T21:49:23Z"}, {"stars": 2083, "forks": 292, "issues": 147, "at": "2026-12-27T21:50:16Z"}, {"stars": 2083, "forks": 292, "issues": 147, "at": "2026-12-27T21:51:07Z"}, {"stars": 2083, "forks": 292, "issues": 147, "at": "2026-12-27T22:07:40Z"}, {"stars": 2083, "forks": 292, "issues": 147, "at": "2026-12-27T22:08:30Z"}, {"stars": 2083, "forks": 292, "issues": 147, "at": "2026-12-27T22:09:17Z"}, {"stars": 2084, "forks": 292, "issues": 147, "at": "2026-12-28T07:54:03Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

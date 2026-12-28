@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>CodeNomad · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/244000212?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>CodeNomad</h1>
-        <div class="muted">NeuralNomadsAI · NeuralNomadsAI/CodeNomad</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/244000212?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>CodeNomad</h1>
+          <div class="muted">NeuralNomadsAI · NeuralNomadsAI/CodeNomad</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v2.1.2 · 83,2 MB)">⬇ APK</span><span class="release-tag">v2.1.2</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-android-arm64-2.1.2.apk" download rel="noopener" title="Baixar o APK de CodeNomad (v2.1.2 · 83,2 MB)">⬇ Baixar APK (v2.1.2 · 83,2 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="NeuralNomadsAI/CodeNomad" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://codenomad.neuralnomadsai.org/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/NeuralNomadsAI/CodeNomad" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-android-arm64-2.1.2.apk" download rel="noopener" title="Baixar o APK de CodeNomad (v2.1.2 · 83,2 MB)">⬇ Baixar APK (v2.1.2 · 83,2 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="NeuralNomadsAI/CodeNomad" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://codenomad.neuralnomadsai.org/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/NeuralNomadsAI/CodeNomad" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The Native Rust OpenCode Client for Developers</p>
     <div class="metrics">
       <div class="metric"><b>★ 2.742</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 183</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>28/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agentic-coding">#agentic-coding</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-coding">#ai-coding</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=coding-agent">#coding-agent</a><a class="tag" href="../../../index.html?q=desktop-app">#desktop-app</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=git-worktree">#git-worktree</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=rune">#rune</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=webassembly">#webassembly</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -117,6 +111,20 @@ This release keeps your devices paired when CodeNomad renews its HTTPS certifica
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-android-arm64-2.1.2.apk" download rel="noopener">⬇ CodeNomad-android-arm64-2.1.2.apk</a><span class="muted">83,2 MB</span></li><li class="asset-item"><a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-linux-arm64-2.1.2.AppImage" download rel="noopener">⬇ CodeNomad-linux-arm64-2.1.2.AppImage</a><span class="muted">73,6 MB</span></li><li class="asset-item"><a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-linux-x64-2.1.2.AppImage" download rel="noopener">⬇ CodeNomad-linux-x64-2.1.2.AppImage</a><span class="muted">77,5 MB</span></li><li class="asset-item"><a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-windows-x64-2.1.2-setup.exe" download rel="noopener">⬇ CodeNomad-windows-x64-2.1.2-setup.exe</a><span class="muted">76,0 MB</span></li><li class="asset-item"><a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-ios-2.1.2-unsigned.ipa" download rel="noopener">⬇ CodeNomad-ios-2.1.2-unsigned.ipa</a><span class="muted">37,9 MB</span></li><li class="asset-item"><a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-macos-arm64-2.1.2.app.tar.gz" download rel="noopener">⬇ CodeNomad-macos-arm64-2.1.2.app.tar.gz</a><span class="muted">74,5 MB</span></li><li class="asset-item"><a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-macos-x64-2.1.2.app.tar.gz" download rel="noopener">⬇ CodeNomad-macos-x64-2.1.2.app.tar.gz</a><span class="muted">79,4 MB</span></li><li class="asset-item"><a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-Server-linux-arm64-2.1.2.tar.gz" download rel="noopener">⬇ CodeNomad-Server-linux-arm64-2.1.2.tar.gz</a><span class="muted">33,9 MB</span></li><li class="asset-item"><a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-Server-linux-x64-2.1.2.tar.gz" download rel="noopener">⬇ CodeNomad-Server-linux-x64-2.1.2.tar.gz</a><span class="muted">35,1 MB</span></li><li class="asset-item"><a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-Server-macos-arm64-2.1.2.tar.gz" download rel="noopener">⬇ CodeNomad-Server-macos-arm64-2.1.2.tar.gz</a><span class="muted">33,4 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The Native Rust OpenCode Client for Developers</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agentic-coding">#agentic-coding</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-coding">#ai-coding</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=coding-agent">#coding-agent</a><a class="tag" href="../../../index.html?q=desktop-app">#desktop-app</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=git-worktree">#git-worktree</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=rune">#rune</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=webassembly">#webassembly</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 2.742 agora</span></div>
@@ -124,13 +132,22 @@ This release keeps your devices paired when CodeNomad renews its HTTPS certifica
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="NeuralNomadsAI/CodeNomad" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-android-arm64-2.1.2.apk" download rel="noopener" title="Baixar o APK de CodeNomad (v2.1.2 · 83,2 MB)">⬇ Baixar APK (v2.1.2 · 83,2 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "NeuralNomadsAI/CodeNomad", "name": "CodeNomad", "owner": "NeuralNomadsAI", "description": "The Native Rust OpenCode Client for Developers", "html_url": "https://github.com/NeuralNomadsAI/CodeNomad", "homepage": "https://codenomad.neuralnomadsai.org/", "stars": 2742, "forks": 183, "language": "Rust", "topics": ["agentic-coding", "ai", "ai-coding", "android", "coding-agent", "desktop-app", "developer-tools", "git-worktree", "ios", "llm", "opencode", "rune", "rust", "webassembly"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/244000212?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:03Z", "last_synced": "2026-12-28T02:48:03Z", "last_pushed": "2026-12-28T02:44:40Z", "created_at": "2025-11-01T23:29:24Z", "updated_at": "2026-12-28T02:47:57Z", "apk_url": "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-android-arm64-2.1.2.apk", "apk_name": "CodeNomad-android-arm64-2.1.2.apk", "apk_size": 87232461, "apk_version": "v2.1.2", "apk_checked_at": "2026-12-28T02:48:19Z", "release_tag": "v2.1.2", "release_name": "v2.1.2", "release_body": "# CodeNomad 2.1.2\n\nThis release keeps your devices paired when CodeNomad renews its HTTPS certificate. Projects opened from another computer now work like local ones, each tab has its own web preview, and a restarted server no longer makes you lose what you were typing.\n\n## Before you update\n\n- **Update the computer that runs your projects before its certificate is renewed (#3835).** Up to 2.1.1, the generated certificate lasts 30 days. The first start in its last three days replaces it, and every app paired over direct HTTPS then has to be paired again. With 2.1.2 installed before that, they stay paired. I tested a renewal on Windows with the desktop app's connection code, Edge, Chrome and Firefox, but not on a phone or in Safari.\n- **Paired devices can do more (#3828).** A device paired over HTTPS now has the same rights as the CodeNomad app on that computer. Revoke the devices you no longer trust in **Settings > Remote Access**.\n- **Install 2.1.2 on both sides** if you open projects from another computer, a phone or a tablet.\n- **Updating from 2.0.7?** Read [Before you update](https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.0) in the 2.1.0 notes first. OpenCode 2.6.7 or later is still required.\n\n## Projects on another computer\n\n- **The tab works on its own server (#3830, #3831):** New projects, clones, temporary tabs and Settings apply to the computer of the tab. Its folder reopens by itself after a server restart.\n- **Files (#3833, #3845):** Links to files outside the project open in the Files reader, and the Files panel no longer shows \"unreachable\" when a tab opens. Links to folders do not work yet.\n\n## Web preview\n\n- **One preview per tab (#3847, #3848):** Each tab keeps its own page, address and size, even when two tabs show the same conversation.\n- **From another device (#3829):** The preview button opens the page shown on the computer that runs the project.\n- **Agents (#3839, #3846, #3852):** An agent uses the preview of the tab you last wrote from, and can open your preview without being given an address.\n\n## Conversations\n\n- **Server restart (#3823, #3849):** The commit message, the open file, the model and agent pickers, a setting being typed and the rename and delete dialogs stay in place.\n- **Reading place (#3811, #3856):** CodeNomad returns to the right place in conversations with images, and after a restart that could open them at the end.\n- **Message filter (#3834):** Filtered conversations load faster.\n- **Slash commands (#3837):** Commands whose name matches what you type come first.\n\n## Design\n\n- **Images and Git (#3836):** The images in `.codenomad/design/` no longer appear in Git. Use `git add -f` to commit one.\n\n[Download CodeNomad](https://codenomad.neuralnomadsai.org/en/download.html) · [Documentation](https://codenomad.neuralnomadsai.org/) · [Full changelog](https://github.com/NeuralNomadsAI/CodeNomad/compare/v2.1.1...v2.1.2)\n\n<\!-- rune-release-plan: run_id=51947425845 plan_artifact_id=17912016908 plan_sha256=97c007e37f5f49f76f90ce07c3d87e3a5423d2ad18e79cb1ae70e0944bd0401e sha=28977cf7c2512d461a6a12ae64fbf9051e082e28 tag=v2.1.2 channel=stable -->\n<\!-- rune-release-promotion: run_id=51947425845 sha=28977cf7c2512d461a6a12ae64fbf9051e082e28 tag=v2.1.2 prerelease=false win_release_signed=false assets_sha256=586e5dc14e8191c23a4051eb2d983e68f2cdca9b56f104deb3d0e6faa5ebd0d9 -->", "release_date": "2026-12-26T14:01:25Z", "release_url": "https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.2", "release_prerelease": 0, "release_assets": [{"name": "CodeNomad-android-arm64-2.1.2.apk", "size": 87232461, "url": "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-android-arm64-2.1.2.apk"}, {"name": "CodeNomad-linux-arm64-2.1.2.AppImage", "size": 77195784, "url": "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-linux-arm64-2.1.2.AppImage"}, {"name": "CodeNomad-linux-x64-2.1.2.AppImage", "size": 81287672, "url": "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-linux-x64-2.1.2.AppImage"}, {"name": "CodeNomad-windows-x64-2.1.2-setup.exe", "size": 79647744, "url": "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-windows-x64-2.1.2-setup.exe"}, {"name": "CodeNomad-ios-2.1.2-unsigned.ipa", "size": 39716547, "url": "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-ios-2.1.2-unsigned.ipa"}, {"name": "CodeNomad-macos-arm64-2.1.2.app.tar.gz", "size": 78079091, "url": "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-macos-arm64-2.1.2.app.tar.gz"}, {"name": "CodeNomad-macos-x64-2.1.2.app.tar.gz", "size": 83208234, "url": "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-macos-x64-2.1.2.app.tar.gz"}, {"name": "CodeNomad-Server-linux-arm64-2.1.2.tar.gz", "size": 35590264, "url": "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-Server-linux-arm64-2.1.2.tar.gz"}, {"name": "CodeNomad-Server-linux-x64-2.1.2.tar.gz", "size": 36840545, "url": "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-Server-linux-x64-2.1.2.tar.gz"}, {"name": "CodeNomad-Server-macos-arm64-2.1.2.tar.gz", "size": 35019397, "url": "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-Server-macos-arm64-2.1.2.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 2742, "forks": 183, "issues": 8, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

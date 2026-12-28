@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>VeoWatermarkRemover · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/1035004?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>VeoWatermarkRemover</h1>
-        <div class="muted">allenk · allenk/VeoWatermarkRemover</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/1035004?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>VeoWatermarkRemover</h1>
+          <div class="muted">allenk · allenk/VeoWatermarkRemover</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.6.5-demo</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="allenk/VeoWatermarkRemover" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://allenkuo.medium.com/removing-gemini-ai-watermarks-a-deep-dive-into-reverse-alpha-blending-bbbd83af2a3f" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/allenk/VeoWatermarkRemover" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="allenk/VeoWatermarkRemover" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://allenkuo.medium.com/removing-gemini-ai-watermarks-a-deep-dive-into-reverse-alpha-blending-bbbd83af2a3f" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/allenk/VeoWatermarkRemover" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Remove Google Gemini 3.5 / Veo video watermarks with mathematically precise reverse alpha blending. Standalone Windows CLI — demo/preview build.</p>
     <div class="metrics">
       <div class="metric"><b>★ 290</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 34</b><span>forks</span></div>
-      <div class="metric"><b>—</b><span>linguagem principal</span></div>
+      <div class="metric"><b>—</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>10/08/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>10/08/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=cli-app">#cli-app</a><a class="tag" href="../../../index.html?q=gemini">#gemini</a><a class="tag" href="../../../index.html?q=gui-application">#gui-application</a><a class="tag" href="../../../index.html?q=veo3">#veo3</a><a class="tag" href="../../../index.html?q=watermark">#watermark</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -125,6 +119,20 @@ If this saved you time, you can support development on [Ko-fi](https://ko-fi.com
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/allenk/VeoWatermarkRemover/releases/download/v0.6.5-demo/GeminiWatermarkTool-Linux-x64-Video.zip" download rel="noopener">⬇ GeminiWatermarkTool-Linux-x64-Video.zip</a><span class="muted">20,6 MB</span></li><li class="asset-item"><a href="https://github.com/allenk/VeoWatermarkRemover/releases/download/v0.6.5-demo/GeminiWatermarkTool-macOS-Universal-Video.zip" download rel="noopener">⬇ GeminiWatermarkTool-macOS-Universal-Video.zip</a><span class="muted">31,6 MB</span></li><li class="asset-item"><a href="https://github.com/allenk/VeoWatermarkRemover/releases/download/v0.6.5-demo/GeminiWatermarkTool-Windows-x64-Video.zip" download rel="noopener">⬇ GeminiWatermarkTool-Windows-x64-Video.zip</a><span class="muted">16,3 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Remove Google Gemini 3.5 / Veo video watermarks with mathematically precise reverse alpha blending. Standalone Windows CLI — demo/preview build.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=cli-app">#cli-app</a><a class="tag" href="../../../index.html?q=gemini">#gemini</a><a class="tag" href="../../../index.html?q=gui-application">#gui-application</a><a class="tag" href="../../../index.html?q=veo3">#veo3</a><a class="tag" href="../../../index.html?q=watermark">#watermark</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">59 leituras · 290 agora</span></div>
@@ -132,13 +140,22 @@ If this saved you time, you can support development on [Ko-fi](https://ko-fi.com
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="allenk/VeoWatermarkRemover" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://allenkuo.medium.com/removing-gemini-ai-watermarks-a-deep-dive-into-reverse-alpha-blending-bbbd83af2a3f" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "allenk/VeoWatermarkRemover", "name": "VeoWatermarkRemover", "owner": "allenk", "description": "Remove Google Gemini 3.5 / Veo video watermarks with mathematically precise reverse alpha blending. Standalone Windows CLI — demo/preview build.", "html_url": "https://github.com/allenk/VeoWatermarkRemover", "homepage": "https://allenkuo.medium.com/removing-gemini-ai-watermarks-a-deep-dive-into-reverse-alpha-blending-bbbd83af2a3f", "stars": 290, "forks": 34, "language": null, "topics": ["cli-app", "gemini", "gui-application", "veo3", "watermark"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/1035004?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:47Z", "last_synced": "2026-12-28T02:47:28Z", "last_pushed": "2026-08-10T13:10:40Z", "created_at": "2026-03-24T22:01:49Z", "updated_at": "2026-12-25T16:19:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:09:47Z", "release_tag": "v0.6.5-demo", "release_name": "v0.6.5-demo — Half-scale stamped diamonds, --region manual lock, bright-scene & old-iGPU fixes", "release_body": "## `v0.6.5-demo — Half-scale stamped diamonds, --region manual lock, bright-scene & old-iGPU fixes`\n\nThis release teaches the tool a new watermark class — the **half-size \"stamped\" diamond** appearing on some newer free-tier / API outputs — and adds a manual `--region` lock for anything auto-detect doesn't know yet. Plus two reliability fixes: fewer missed frames on bright scenes, and a fix for corrupted output on old Intel iGPUs.\n\n### What's new\n\n- **Half-scale \"stamped\" diamonds are now found and removed** ([#31](https://github.com/allenk/VeoWatermarkRemover/issues/31)). Some newer clips carry a diamond about **half the usual size** at a nonstandard corner position (these appear to be stamped onto the video after generation). Previous versions could lock onto look-alike scene content nearby and report success while the real watermark stayed put. The smart search now scans down to these small sizes and holds every candidate to a stricter, data-calibrated bar — the real diamond wins.\n- **Manual `--region x,y,w,h` lock for video.** When a watermark sits somewhere auto-detect doesn't know yet, lock the exact spot yourself and pair it with `--veo-alpha` for intensity:\n  ```bash\n  ./GeminiWatermarkTool-Video -i in.mp4 -o out.mp4 --region \"1221,656,22,22\" --veo-alpha 0.98\n  ```\n  No `--region` = unchanged automatic behavior.\n- **Fewer missed frames on bright, busy backgrounds.** The \"watermark is occluded here, skip this frame\" guard now accounts for how faint a watermark *physically can be* over a bright background (ocean foam, snow, spray) instead of using a fixed bar — a fully visible diamond no longer slips through on a single frame while its neighbors are cleaned.\n- **Fix: \"diamond turns into a black square\" on old Intel iGPUs** ([#28](https://github.com/allenk/VeoWatermarkRemover/issues/28)). On systems whose Vulkan driver is present but broken (Mesa warns *\"Haswell Vulkan support is incomplete\"*), the AI denoise step could write a black patch. Device selection now skips broken and software-emulated Vulkan devices (llvmpipe/lavapipe & friends) and falls back to the fast native CPU path automatically. You can also force CPU outright with the new `--cpu` flag (or `GWT_CPU_DENOISE=1` in the environment).\n\n### How to use\n\nDrag a Veo/Gemini video onto the executable, or:\n\n```bash\n./GeminiWatermarkTool-Video your_video.mp4              # auto-detects + removes\n./GeminiWatermarkTool-Video --cpu your_video.mp4        # force CPU AI denoise (broken GPU drivers)\n./GeminiWatermarkTool-Video -i in.mp4 -o out.mp4 \\\n    --region \"x,y,w,h\" --veo-alpha 0.98                 # manual lock for unknown watermark spots\n```\n\nNo flags needed for the common case.\n\n### Security & verification\n\nThese binaries are **built by GitHub Actions from this repository's public, MIT-licensed source**, in a clean throwaway CI runner with public build logs — no human ever touches the file between source and release. Independent VirusTotal scans (the SHA256 is in each link, so you can match it against your download):\n\n- **Windows x64** — https://www.virustotal.com/gui/file/542d413f0cc0467e90bc0a13a197df55a811fce312f3f0fb6a151f548e2964a0\n- **Linux x64** — https://www.virustotal.com/gui/file/958a8f429208848af55d461754a841d5c5703301a61ac66d045831c5a9622654\n- **macOS Universal** — https://www.virustotal.com/gui/file/1998739f3a881d4cd9894b087a3eccba03d22b02bbcd9cfcc70dbeacf5aa6280\n\nThe executables are **unsigned**, so a brand-new release with zero antivirus reputation can occasionally trigger a *generic* heuristic false positive — it's about the file being new and unsigned, not about what the program does. Verify the SHA256 above, or build it yourself from source. Proper code signing is on the roadmap.\n\n### Demo build\n\nCLI-only demo/preview build, unsigned executable. Full GUI support arrives when this is merged into the main GeminiWatermarkTool release.\n\n### Support\n\nIf this saved you time, you can support development on [Ko-fi](https://ko-fi.com/allenkoss) or [PayPal", "release_date": "2026-08-10T13:10:41Z", "release_url": "https://github.com/allenk/VeoWatermarkRemover/releases/tag/v0.6.5-demo", "release_prerelease": 0, "release_assets": [{"name": "GeminiWatermarkTool-Linux-x64-Video.zip", "size": 21605480, "url": "https://github.com/allenk/VeoWatermarkRemover/releases/download/v0.6.5-demo/GeminiWatermarkTool-Linux-x64-Video.zip"}, {"name": "GeminiWatermarkTool-macOS-Universal-Video.zip", "size": 33103024, "url": "https://github.com/allenk/VeoWatermarkRemover/releases/download/v0.6.5-demo/GeminiWatermarkTool-macOS-Universal-Video.zip"}, {"name": "GeminiWatermarkTool-Windows-x64-Video.zip", "size": 17143448, "url": "https://github.com/allenk/VeoWatermarkRemover/releases/download/v0.6.5-demo/GeminiWatermarkTool-Windows-x64-Video.zip"}], "android_stores": [], "snapshots": [{"stars": 289, "forks": 34, "issues": 7, "at": "2026-12-24T19:46:37Z"}, {"stars": 289, "forks": 34, "issues": 7, "at": "2026-12-24T19:47:03Z"}, {"stars": 289, "forks": 34, "issues": 7, "at": "2026-12-24T19:47:28Z"}, {"stars": 289, "forks": 34, "issues": 7, "at": "2026-12-25T00:05:29Z"}, {"stars": 289, "forks": 34, "issues": 7, "at": "2026-12-25T00:05:53Z"}, {"stars": 289, "forks": 34, "issues": 7, "at": "2026-12-25T00:06:18Z"}, {"stars": 289, "forks": 34, "issues": 7, "at": "2026-12-25T05:50:47Z"}, {"stars": 289, "forks": 34, "issues": 7, "at": "2026-12-25T05:51:11Z"}, {"stars": 289, "forks": 34, "issues": 7, "at": "2026-12-25T05:51:35Z"}, {"stars": 289, "forks": 34, "issues": 7, "at": "2026-12-25T13:33:23Z"}, {"stars": 289, "forks": 34, "issues": 7, "at": "2026-12-25T13:33:48Z"}, {"stars": 289, "forks": 34, "issues": 7, "at": "2026-12-25T13:34:13Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-25T19:26:51Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-25T19:27:15Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-25T19:27:38Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-25T19:36:22Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-25T19:36:49Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-25T19:37:15Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-25T23:32:59Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-25T23:33:25Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-25T23:33:50Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-26T03:20:08Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-26T03:20:34Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-26T03:20:59Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-26T10:33:50Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-26T10:34:18Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-26T10:34:45Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-26T16:38:02Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-26T16:38:29Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-26T16:38:56Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-26T20:47:17Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-26T20:47:45Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-26T20:48:10Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T00:36:18Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T00:36:46Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T00:37:12Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T06:32:33Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T06:32:59Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T06:33:26Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T13:22:27Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T13:22:54Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T13:23:20Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T13:55:05Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T13:55:31Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T13:55:57Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T18:49:56Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T18:50:22Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T18:50:50Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T19:52:50Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T19:53:58Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T19:54:56Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T21:49:23Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T21:50:16Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T21:51:07Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T22:07:40Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T22:08:30Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T22:09:17Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-27T22:50:41Z"}, {"stars": 290, "forks": 34, "issues": 7, "at": "2026-12-28T02:46:53Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

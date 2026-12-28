@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>app-monorepo · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/61685601?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>app-monorepo</h1>
-        <div class="muted">OneKeyHQ · OneKeyHQ/app-monorepo</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/61685601?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>app-monorepo</h1>
+          <div class="muted">OneKeyHQ · OneKeyHQ/app-monorepo</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v6.8.0 · 248,2 MB)">⬇ APK</span><span class="release-tag">v6.8.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-android.apk" download rel="noopener" title="Baixar o APK de app-monorepo (v6.8.0 · 248,2 MB)">⬇ Baixar APK (v6.8.0 · 248,2 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="OneKeyHQ/app-monorepo" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://onekey.so" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/OneKeyHQ/app-monorepo" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-android.apk" download rel="noopener" title="Baixar o APK de app-monorepo (v6.8.0 · 248,2 MB)">⬇ Baixar APK (v6.8.0 · 248,2 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="OneKeyHQ/app-monorepo" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://onekey.so" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/OneKeyHQ/app-monorepo" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Secure, open source and community driven crypto wallet runs on all platforms and trusted by millions.</p>
     <div class="metrics">
       <div class="metric"><b>★ 2.497</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 555</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>28/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=bitcoin">#bitcoin</a><a class="tag" href="../../../index.html?q=blockchain">#blockchain</a><a class="tag" href="../../../index.html?q=crypto">#crypto</a><a class="tag" href="../../../index.html?q=defi">#defi</a><a class="tag" href="../../../index.html?q=electron">#electron</a><a class="tag" href="../../../index.html?q=ethereum">#ethereum</a><a class="tag" href="../../../index.html?q=expo">#expo</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=mobile">#mobile</a><a class="tag" href="../../../index.html?q=native">#native</a><a class="tag" href="../../../index.html?q=near">#near</a><a class="tag" href="../../../index.html?q=react">#react</a><a class="tag" href="../../../index.html?q=react-native">#react-native</a><a class="tag" href="../../../index.html?q=redux">#redux</a><a class="tag" href="../../../index.html?q=solana">#solana</a><a class="tag" href="../../../index.html?q=universal">#universal</a><a class="tag" href="../../../index.html?q=wallet">#wallet</a><a class="tag" href="../../../index.html?q=web">#web</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -125,6 +119,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-android.apk" download rel="noopener">⬇ OneKey-Wallet-6.8.0-android.apk</a><span class="muted">248,2 MB</span></li><li class="asset-item"><a href="https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-linux-arm64.AppImage" download rel="noopener">⬇ OneKey-Wallet-6.8.0-linux-arm64.AppImage</a><span class="muted">209,6 MB</span></li><li class="asset-item"><a href="https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-linux-x86_64.AppImage" download rel="noopener">⬇ OneKey-Wallet-6.8.0-linux-x86_64.AppImage</a><span class="muted">209,0 MB</span></li><li class="asset-item"><a href="https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-mac-arm64.dmg" download rel="noopener">⬇ OneKey-Wallet-6.8.0-mac-arm64.dmg</a><span class="muted">208,6 MB</span></li><li class="asset-item"><a href="https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-mac-universal.dmg" download rel="noopener">⬇ OneKey-Wallet-6.8.0-mac-universal.dmg</a><span class="muted">311,6 MB</span></li><li class="asset-item"><a href="https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-mac-x64.dmg" download rel="noopener">⬇ OneKey-Wallet-6.8.0-mac-x64.dmg</a><span class="muted">215,4 MB</span></li><li class="asset-item"><a href="https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-win-arm64.exe" download rel="noopener">⬇ OneKey-Wallet-6.8.0-win-arm64.exe</a><span class="muted">179,7 MB</span></li><li class="asset-item"><a href="https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-win-store.exe" download rel="noopener">⬇ OneKey-Wallet-6.8.0-win-store.exe</a><span class="muted">360,5 MB</span></li><li class="asset-item"><a href="https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-win-x64.exe" download rel="noopener">⬇ OneKey-Wallet-6.8.0-win-x64.exe</a><span class="muted">183,6 MB</span></li><li class="asset-item"><a href="https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-win.exe" download rel="noopener">⬇ OneKey-Wallet-6.8.0-win.exe</a><span class="muted">360,5 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Secure, open source and community driven crypto wallet runs on all platforms and trusted by millions.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=bitcoin">#bitcoin</a><a class="tag" href="../../../index.html?q=blockchain">#blockchain</a><a class="tag" href="../../../index.html?q=crypto">#crypto</a><a class="tag" href="../../../index.html?q=defi">#defi</a><a class="tag" href="../../../index.html?q=electron">#electron</a><a class="tag" href="../../../index.html?q=ethereum">#ethereum</a><a class="tag" href="../../../index.html?q=expo">#expo</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=mobile">#mobile</a><a class="tag" href="../../../index.html?q=native">#native</a><a class="tag" href="../../../index.html?q=near">#near</a><a class="tag" href="../../../index.html?q=react">#react</a><a class="tag" href="../../../index.html?q=react-native">#react-native</a><a class="tag" href="../../../index.html?q=redux">#redux</a><a class="tag" href="../../../index.html?q=solana">#solana</a><a class="tag" href="../../../index.html?q=universal">#universal</a><a class="tag" href="../../../index.html?q=wallet">#wallet</a><a class="tag" href="../../../index.html?q=web">#web</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 2.497 agora</span></div>
@@ -132,13 +140,22 @@
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="OneKeyHQ/app-monorepo" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-android.apk" download rel="noopener" title="Baixar o APK de app-monorepo (v6.8.0 · 248,2 MB)">⬇ Baixar APK (v6.8.0 · 248,2 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "OneKeyHQ/app-monorepo", "name": "app-monorepo", "owner": "OneKeyHQ", "description": "Secure, open source and community driven crypto wallet runs on all platforms and trusted by millions.", "html_url": "https://github.com/OneKeyHQ/app-monorepo", "homepage": "https://onekey.so", "stars": 2497, "forks": 555, "language": "TypeScript", "topics": ["android", "bitcoin", "blockchain", "crypto", "defi", "electron", "ethereum", "expo", "ios", "mobile", "native", "near", "react", "react-native", "redux", "solana", "universal", "wallet", "web"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/61685601?v=4", "source": "auto", "first_seen": "2026-12-28T07:54:59Z", "last_synced": "2026-12-28T07:54:59Z", "last_pushed": "2026-12-28T07:49:37Z", "created_at": "2021-11-22T14:54:51Z", "updated_at": "2026-12-28T07:48:52Z", "apk_url": "https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-android.apk", "apk_name": "OneKey-Wallet-6.8.0-android.apk", "apk_size": 260254242, "apk_version": "v6.8.0", "apk_checked_at": "2026-12-28T07:55:18Z", "release_tag": "v6.8.0", "release_name": "6.8.0", "release_body": "### ✨ New Features\r\n- Use the Starknet network, including private transfers. For hardware wallets, Pro 2 is supported\r\n- View Recent trades and the Depth chart of the order book in Perps\r\n- Use Unitas in DeFi to deposit USDT and XAUt on BNB Chain\r\n- Use ether.fi Liquid vaults in DeFi\r\n- Use Trade Again in Swap history to trade the same tokens again\r\n- Switch the Simple stock chart in Market and Swap between Pre-market, Regular market, Post-market, and All sessions\r\n### 💎 Improvements\r\n- Redesigned Device management, with devices shown as cards and device settings grouped by category on the details page\r\n- Perps now shows Last price at the top and in the order book, and the order book can be switched to show only bids or only asks\r\n- Dust sweep lists more tokens that can be converted\r\n- Some stock tokens (such as NVDAx) can be swapped from the wallet home screen, and Swap shows the same amount as your wallet\r\n- Redesigned the Trading hours panel for stocks in Market, with a session countdown and timeline\r\n- Switching address types in the BTC Address list no longer changes your default address type\r\n- Optimized OneKey Cloud sync when bulk adding or deleting accounts\r\n- The OneKey ID login dialog now explains what OneKey ID is for\r\n### 🐞 Bug Fixes\r\n- Fixed Tron transfers with Energy rental turned on possibly being sent twice when retried after a timeout or error\r\n- Fixed Lightning invoices with the lightning: prefix showing as an invalid address when scanned or pasted\r\n- Fixed Dust sweep sometimes failing to convert stock tokens\r\n- Fixed pressing Enter not confirming when importing a private key\r\n\r\n---\r\n\r\n### ✨ 新功能\r\n- 支持 Starknet 网络及隐私交易，硬件钱包可使用 Pro 2\r\n- Perps 新增「最近交易」及订单簿「深度图」\r\n- DeFi 新增 Unitas，可在 BNB Chain 存入 USDT 及 XAUt\r\n- DeFi 新增 ether.fi Liquid 金库\r\n- Swap 历史记录新增「再次兑换」，可用相同代币重新兑换\r\n- Market 及 Swap 的股票「简易」图表新增「盘前」「盘中」「盘后」及「全部时段」切换\r\n### 💎 改进\r\n- 「设备管理」改版，设备以卡片显示，详情页设置按类别分组\r\n- Perps 顶部及订单簿价格改为「最新价格」，订单簿可切换只显示买盘或卖盘\r\n- 「小额兑换」列出更多可兑换的代币\r\n- 部分股票代币（如 NVDAx）可从钱包首页兑换，Swap 显示的数量与钱包一致\r\n- Market 股票「交易时间」面板改版，新增时段倒计时及时间轴\r\n- BTC「地址列表」切换地址类型时，不再更改默认地址类型\r\n- 优化 OneKey Cloud 批量添加及删除账户的同步\r\n- OneKey ID 登录弹窗新增「OneKey ID 的用途」说明\r\n### 🐞 问题修复\r\n- 修复 Tron 开启「能量租赁」时，发送超时或出错后重试可能重复转账\r\n- 修复扫描或粘贴带「lightning:」前缀的闪电发票时，提示地址无效\r\n- 修复「小额兑换」股票代币有时兑换失败\r\n- 修复导入私钥时按 Enter 键无法确认", "release_date": "2026-12-02T15:26:11Z", "release_url": "https://github.com/OneKeyHQ/app-monorepo/releases/tag/v6.8.0", "release_prerelease": 0, "release_assets": [{"name": "OneKey-Wallet-6.8.0-android.apk", "size": 260254242, "url": "https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-android.apk"}, {"name": "OneKey-Wallet-6.8.0-linux-arm64.AppImage", "size": 219799862, "url": "https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-linux-arm64.AppImage"}, {"name": "OneKey-Wallet-6.8.0-linux-x86_64.AppImage", "size": 219191690, "url": "https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-linux-x86_64.AppImage"}, {"name": "OneKey-Wallet-6.8.0-mac-arm64.dmg", "size": 218719820, "url": "https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-mac-arm64.dmg"}, {"name": "OneKey-Wallet-6.8.0-mac-universal.dmg", "size": 326756542, "url": "https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-mac-universal.dmg"}, {"name": "OneKey-Wallet-6.8.0-mac-x64.dmg", "size": 225888210, "url": "https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-mac-x64.dmg"}, {"name": "OneKey-Wallet-6.8.0-win-arm64.exe", "size": 188478488, "url": "https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-win-arm64.exe"}, {"name": "OneKey-Wallet-6.8.0-win-store.exe", "size": 378005672, "url": "https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-win-store.exe"}, {"name": "OneKey-Wallet-6.8.0-win-x64.exe", "size": 192478784, "url": "https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-win-x64.exe"}, {"name": "OneKey-Wallet-6.8.0-win.exe", "size": 378002984, "url": "https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-win.exe"}], "android_stores": [], "snapshots": [{"stars": 2497, "forks": 555, "issues": 199, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>PocketSense · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/45077440?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>PocketSense</h1>
-        <div class="muted">software-ace · software-ace/PocketSense</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/45077440?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>PocketSense</h1>
+          <div class="muted">software-ace · software-ace/PocketSense</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v2.9.0 · 27,9 MB)">⬇ APK</span><span class="release-tag">v2.9.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de PocketSense (v2.9.0 · 27,9 MB)">⬇ Baixar APK (v2.9.0 · 27,9 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="software-ace/PocketSense" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://f-droid.org/packages/ace.software.pocketsense/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/software-ace/PocketSense" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de PocketSense (v2.9.0 · 27,9 MB)">⬇ Baixar APK (v2.9.0 · 27,9 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="software-ace/PocketSense" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://f-droid.org/packages/ace.software.pocketsense/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/software-ace/PocketSense" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Private, offline personal finance tracker for Android, Linux and Windows. Encrypted, in 100 currencies, English and Arabic.</p>
     <div class="metrics">
       <div class="metric"><b>★ 54</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 10</b><span>forks</span></div>
-      <div class="metric"><b>Dart</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Dart</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>05/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>05/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=arabic">#arabic</a><a class="tag" href="../../../index.html?q=budget">#budget</a><a class="tag" href="../../../index.html?q=budgeting">#budgeting</a><a class="tag" href="../../../index.html?q=dart">#dart</a><a class="tag" href="../../../index.html?q=expense-tracker">#expense-tracker</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=gpl3">#gpl3</a><a class="tag" href="../../../index.html?q=jordan">#jordan</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=money-manager">#money-manager</a><a class="tag" href="../../../index.html?q=offline-first">#offline-first</a><a class="tag" href="../../../index.html?q=personal-finance">#personal-finance</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=sqlcipher">#sqlcipher</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -126,6 +120,20 @@ All need glibc 2.35 or newer, and a running keyring (GNOME Keyring or KWallet) o
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-arm64-v8a.apk" download rel="noopener">⬇ PocketSense-v2.9.0-arm64-v8a.apk</a><span class="muted">27,9 MB</span></li><li class="asset-item"><a href="https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-armeabi-v7a.apk" download rel="noopener">⬇ PocketSense-v2.9.0-armeabi-v7a.apk</a><span class="muted">24,6 MB</span></li><li class="asset-item"><a href="https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-x86_64.apk" download rel="noopener">⬇ PocketSense-v2.9.0-x86_64.apk</a><span class="muted">29,7 MB</span></li><li class="asset-item"><a href="https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-linux-x64.deb" download rel="noopener">⬇ PocketSense-v2.9.0-linux-x64.deb</a><span class="muted">25,0 MB</span></li><li class="asset-item"><a href="https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-windows-x64-setup.exe" download rel="noopener">⬇ PocketSense-v2.9.0-windows-x64-setup.exe</a><span class="muted">18,8 MB</span></li><li class="asset-item"><a href="https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-windows-x64.msi" download rel="noopener">⬇ PocketSense-v2.9.0-windows-x64.msi</a><span class="muted">20,8 MB</span></li><li class="asset-item"><a href="https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-x86_64.AppImage" download rel="noopener">⬇ PocketSense-v2.9.0-x86_64.AppImage</a><span class="muted">22,7 MB</span></li><li class="asset-item"><a href="https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-legacy-linux-x64.AppImage.zsync" download rel="noopener">⬇ PocketSense-legacy-linux-x64.AppImage.zsync</a><span class="muted">80 KB</span></li><li class="asset-item"><a href="https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-linux-x64.rpm" download rel="noopener">⬇ PocketSense-v2.9.0-linux-x64.rpm</a><span class="muted">23,4 MB</span></li><li class="asset-item"><a href="https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-linux-x64.tar.gz" download rel="noopener">⬇ PocketSense-v2.9.0-linux-x64.tar.gz</a><span class="muted">24,1 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Private, offline personal finance tracker for Android, Linux and Windows. Encrypted, in 100 currencies, English and Arabic.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=arabic">#arabic</a><a class="tag" href="../../../index.html?q=budget">#budget</a><a class="tag" href="../../../index.html?q=budgeting">#budgeting</a><a class="tag" href="../../../index.html?q=dart">#dart</a><a class="tag" href="../../../index.html?q=expense-tracker">#expense-tracker</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=gpl3">#gpl3</a><a class="tag" href="../../../index.html?q=jordan">#jordan</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=money-manager">#money-manager</a><a class="tag" href="../../../index.html?q=offline-first">#offline-first</a><a class="tag" href="../../../index.html?q=personal-finance">#personal-finance</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=sqlcipher">#sqlcipher</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">4 leituras · 54 agora</span></div>
@@ -133,13 +141,22 @@ All need glibc 2.35 or newer, and a running keyring (GNOME Keyring or KWallet) o
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="software-ace/PocketSense" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de PocketSense (v2.9.0 · 27,9 MB)">⬇ Baixar APK (v2.9.0 · 27,9 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "software-ace/PocketSense", "name": "PocketSense", "owner": "software-ace", "description": "Private, offline personal finance tracker for Android, Linux and Windows. Encrypted, in 100 currencies, English and Arabic.", "html_url": "https://github.com/software-ace/PocketSense", "homepage": "https://f-droid.org/packages/ace.software.pocketsense/", "stars": 54, "forks": 10, "language": "Dart", "topics": ["android", "arabic", "budget", "budgeting", "dart", "expense-tracker", "f-droid", "flutter", "gpl3", "jordan", "linux", "money-manager", "offline-first", "personal-finance", "privacy", "sqlcipher"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/45077440?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:38Z", "last_synced": "2026-12-28T07:55:54Z", "last_pushed": "2026-12-05T13:04:56Z", "created_at": "2026-09-26T12:20:44Z", "updated_at": "2026-12-26T15:40:46Z", "apk_url": "https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-arm64-v8a.apk", "apk_name": "PocketSense-v2.9.0-arm64-v8a.apk", "apk_size": 29231637, "apk_version": "v2.9.0", "apk_checked_at": "2026-12-28T02:47:44Z", "release_tag": "v2.9.0", "release_name": "Pocket Sense v2.9.0", "release_body": "## ⚠️ Before you update\n\n- **Update every paired device.** This version keeps each budget's past limits, so its data is a newer version. Sync only works between devices on the same version: until all your paired devices have updated, they won't sync with each other.\n- **There's no going back to 2.8.** The first time 2.9.0 opens, it upgrades your data. An older version can't open it afterwards, or import a backup made by 2.9.0. Your entries, budgets and totals stay exactly as they were.\n\n## 🧾 See a budget's entries\n\nEach budget on the Budgets tab has a **See entries** row: what it counts this week or month, largest first, with a chip for each of its categories (#43). Tap an entry to edit it, or swipe it away to delete it. Tapping the budget itself still edits it.\n\n## 📊 Budget vs Spending\n\nA new Home card shows each month of a year: a bar for what you spent and a dashed line for that month's limit, red when you went over (#43). Pick the month like on the other charts, and one budget or **All budgets** (their limits added up, a category in two of them counted once). Tap a bar for its month's numbers, and **See entries** for the entries behind it. Move or hide the card in **Settings → Home page**.\n\nA weekly limit counts per day of the month, so 3 a week is 3 × 31 ÷ 7 = 13.286 in December. With one weekly budget picked, the card says so under its limit (\"JOD 3.000 a week × 31 days\").\n\n## 🕰️ Past limits are kept\n\nChange a budget's limit, or switch it between weekly and monthly, and the change counts from this month: earlier months keep the limit they had, and the budget's form tells you so before you save. A new budget has no limit before the month you made it. Budgets from before 2.9.0 have no history yet, so their earlier months use the limit they had on the day you update.\n\n## Download\n**Android**\n- Also on **[F-Droid](https://f-droid.org/packages/ace.software.pocketsense/)**, which keeps it updated. It ships these same signed APKs, so you can switch between the two and keep your data.\n- **`PocketSense-v2.9.0-arm64-v8a.apk`**: almost all modern Android phones. Use this one if unsure.\n- `PocketSense-v2.9.0-armeabi-v7a.apk`: older 32-bit phones\n- `PocketSense-v2.9.0-x86_64.apk`: emulators and Chromebooks\n\nInstalls as an update over any earlier version and keeps your data.\n\n**Windows 10 or 11 (x64)**: pick one.\n- **`PocketSense-v2.9.0-windows-x64-setup.exe`**: run it. It installs just for you without admin rights, or for everyone if you choose.\n- `PocketSense-v2.9.0-windows-x64.msi`: installs for everyone on the PC, for example when deploying it across an organization.\n- `PocketSense-v2.9.0-windows-x64.zip`: unpack it anywhere and run `pocket_sense.exe`.\n\n**Linux (x86_64)**: pick one.\n- **Debian, Ubuntu, Mint:** `PocketSense-v2.9.0-linux-x64.deb`\n  ```sh\n  sudo apt install ./PocketSense-v2.9.0-linux-x64.deb\n  ```\n- **Fedora, openSUSE:** `PocketSense-v2.9.0-linux-x64.rpm`\n  ```sh\n  sudo dnf install ./PocketSense-v2.9.0-linux-x64.rpm   # or: sudo zypper install\n  ```\n- **Any distro:** `PocketSense-v2.9.0-x86_64.AppImage`. Make it executable and run it.\n- **Any distro:** `PocketSense-v2.9.0-linux-x64.tar.gz`. Unpack it and run `./PocketSense/pocket_sense`.\n\nAll need glibc 2.35 or newer, and a running keyring (GNOME Keyring or KWallet) or a passphrase. With the AppImage or the tarball you also need GTK 3, and `parecord` for voice entry (`pulseaudio-utils` on Debian/Ubuntu/Fedora, `libpulse` on Arch).", "release_date": "2026-12-05T12:58:25Z", "release_url": "https://github.com/software-ace/PocketSense/releases/tag/v2.9.0", "release_prerelease": 0, "release_assets": [{"name": "PocketSense-v2.9.0-arm64-v8a.apk", "size": 29231637, "url": "https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-arm64-v8a.apk"}, {"name": "PocketSense-v2.9.0-armeabi-v7a.apk", "size": 25766511, "url": "https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-armeabi-v7a.apk"}, {"name": "PocketSense-v2.9.0-x86_64.apk", "size": 31149974, "url": "https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-x86_64.apk"}, {"name": "PocketSense-v2.9.0-linux-x64.deb", "size": 26170172, "url": "https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-linux-x64.deb"}, {"name": "PocketSense-v2.9.0-windows-x64-setup.exe", "size": 19736910, "url": "https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-windows-x64-setup.exe"}, {"name": "PocketSense-v2.9.0-windows-x64.msi", "size": 21815296, "url": "https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-windows-x64.msi"}, {"name": "PocketSense-v2.9.0-x86_64.AppImage", "size": 23816696, "url": "https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-x86_64.AppImage"}, {"name": "PocketSense-legacy-linux-x64.AppImage.zsync", "size": 81649, "url": "https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-legacy-linux-x64.AppImage.zsync"}, {"name": "PocketSense-v2.9.0-linux-x64.rpm", "size": 24552530, "url": "https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-linux-x64.rpm"}, {"name": "PocketSense-v2.9.0-linux-x64.tar.gz", "size": 25298477, "url": "https://github.com/software-ace/PocketSense/releases/download/v2.9.0/PocketSense-v2.9.0-linux-x64.tar.gz"}], "android_stores": [{"key": "fdroid", "label": "F-Droid", "url": "https://f-droid.org/packages/ace.software.pocketsense/"}], "snapshots": [{"stars": 54, "forks": 10, "issues": 6, "at": "2026-12-27T22:51:33Z"}, {"stars": 54, "forks": 10, "issues": 6, "at": "2026-12-27T22:52:19Z"}, {"stars": 54, "forks": 10, "issues": 6, "at": "2026-12-28T02:47:59Z"}, {"stars": 54, "forks": 10, "issues": 6, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

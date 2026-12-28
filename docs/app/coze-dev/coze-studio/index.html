@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>coze-studio · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/157483752?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>coze-studio</h1>
-        <div class="muted">coze-dev · coze-dev/coze-studio</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/157483752?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>coze-studio</h1>
+          <div class="muted">coze-dev · coze-dev/coze-studio</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.5.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="coze-dev/coze-studio" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/coze-dev/coze-studio" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="coze-dev/coze-studio" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/coze-dev/coze-studio" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">An AI agent development platform with all-in-one visual tools, simplifying agent creation, debugging, and deployment like never before. Coze your way to AI Agent creation.</p>
     <div class="metrics">
       <div class="metric"><b>★ 21.872</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 3.144</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>29/07/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>29/07/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent">#agent</a><a class="tag" href="../../../index.html?q=agent-platform">#agent-platform</a><a class="tag" href="../../../index.html?q=ai-plugins">#ai-plugins</a><a class="tag" href="../../../index.html?q=chatbot">#chatbot</a><a class="tag" href="../../../index.html?q=chatbot-framework">#chatbot-framework</a><a class="tag" href="../../../index.html?q=coze">#coze</a><a class="tag" href="../../../index.html?q=coze-platform">#coze-platform</a><a class="tag" href="../../../index.html?q=generative-ai">#generative-ai</a><a class="tag" href="../../../index.html?q=go">#go</a><a class="tag" href="../../../index.html?q=kouzi">#kouzi</a><a class="tag" href="../../../index.html?q=low-code-ai">#low-code-ai</a><a class="tag" href="../../../index.html?q=multimodel-ai">#multimodel-ai</a><a class="tag" href="../../../index.html?q=no-code">#no-code</a><a class="tag" href="../../../index.html?q=rag">#rag</a><a class="tag" href="../../../index.html?q=studio">#studio</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a><a class="tag" href="../../../index.html?q=workflow">#workflow</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -121,6 +115,20 @@ npm install</code></pre></div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">An AI agent development platform with all-in-one visual tools, simplifying agent creation, debugging, and deployment like never before. Coze your way to AI Agent creation.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent">#agent</a><a class="tag" href="../../../index.html?q=agent-platform">#agent-platform</a><a class="tag" href="../../../index.html?q=ai-plugins">#ai-plugins</a><a class="tag" href="../../../index.html?q=chatbot">#chatbot</a><a class="tag" href="../../../index.html?q=chatbot-framework">#chatbot-framework</a><a class="tag" href="../../../index.html?q=coze">#coze</a><a class="tag" href="../../../index.html?q=coze-platform">#coze-platform</a><a class="tag" href="../../../index.html?q=generative-ai">#generative-ai</a><a class="tag" href="../../../index.html?q=go">#go</a><a class="tag" href="../../../index.html?q=kouzi">#kouzi</a><a class="tag" href="../../../index.html?q=low-code-ai">#low-code-ai</a><a class="tag" href="../../../index.html?q=multimodel-ai">#multimodel-ai</a><a class="tag" href="../../../index.html?q=no-code">#no-code</a><a class="tag" href="../../../index.html?q=rag">#rag</a><a class="tag" href="../../../index.html?q=studio">#studio</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a><a class="tag" href="../../../index.html?q=workflow">#workflow</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">59 leituras · 21.872 agora</span></div>
@@ -128,13 +136,22 @@ npm install</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="coze-dev/coze-studio" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/coze-dev/coze-studio" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "coze-dev/coze-studio", "name": "coze-studio", "owner": "coze-dev", "description": "An AI agent development platform with all-in-one visual tools, simplifying agent creation, debugging, and deployment like never before. Coze your way to AI Agent creation.", "html_url": "https://github.com/coze-dev/coze-studio", "homepage": "", "stars": 21872, "forks": 3144, "language": "TypeScript", "topics": ["agent", "agent-platform", "ai-plugins", "chatbot", "chatbot-framework", "coze", "coze-platform", "generative-ai", "go", "kouzi", "low-code-ai", "multimodel-ai", "no-code", "rag", "studio", "typescript", "workflow"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/157483752?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:57Z", "last_synced": "2026-12-28T07:54:08Z", "last_pushed": "2026-07-29T03:18:43Z", "created_at": "2025-06-26T02:19:21Z", "updated_at": "2026-12-28T06:22:42Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T19:53:25Z", "release_tag": "v0.5.1", "release_name": "V0.5.1", "release_body": "# Image Version\r\n> cozedev/coze-studio-server:0.5.1\r\n> cozedev/coze-studio-web:0.5.1\r\n\r\n## What's Changed\r\n* feat: if .venv python not found ues system python by @fanlv in https://github.com/coze-dev/coze-studio/pull/2404\r\n* feat: update readme for model managerment by @fanlv in https://github.com/coze-dev/coze-studio/pull/2405\r\n* feat: add conversation retrieve api & return section id field in chat… by @junwen-lee in https://github.com/coze-dev/coze-studio/pull/2408\r\n* feat: optimize embedding configuration to support omitting model dims by @fanlv in https://github.com/coze-dev/coze-studio/pull/2412\r\n* feat: model configuration and embedding configuration optimization.  by @fanlv in https://github.com/coze-dev/coze-studio/pull/2414\r\n* feat: update code owner by @fanlv in https://github.com/coze-dev/coze-studio/pull/2417\r\n* feat: remove showWorkspaceContent by @fanlv in https://github.com/coze-dev/coze-studio/pull/2420\r\n* feat: add NATS EventBus implementation by @pozen in https://github.com/coze-dev/coze-studio/pull/2385\r\n* feat: support openapi chat with non-stream by @junwen-lee in https://github.com/coze-dev/coze-studio/pull/2431\r\n* fix: custom plugin validate by @yanwencheng in https://github.com/coze-dev/coze-studio/pull/2436\r\n* fix:  api horizontal privilege by @junwen-lee in https://github.com/coze-dev/coze-studio/pull/2434\r\n* feat: support conversation isolation by @junwen-lee in https://github.com/coze-dev/coze-studio/pull/2443\r\n* fix: ark ResponseFormat by @fanlv in https://github.com/coze-dev/coze-studio/pull/2446\r\n* fix: ensure admin email check is case-insensitive by @fanlv in https://github.com/coze-dev/coze-studio/pull/2448\r\n* fix: close io reader properly by @fanlv in https://github.com/coze-dev/coze-studio/pull/2464\r\n* fix: pkg name by @junwen-lee in https://github.com/coze-dev/coze-studio/pull/2465\r\n* fix: revert es relation type by @junwen-lee in https://github.com/coze-dev/coze-studio/pull/2463\r\n* feat(plugin): set X-Aiplugin-Connector-Identifier header to 'CozeUID' in conversation flow by @DMIAOCHEN in https://github.com/coze-dev/coze-studio/pull/2477\r\n* fix: change the configuration of ng default timeout by @junwen-lee in https://github.com/coze-dev/coze-studio/pull/2480\r\n* feat: eyurtsev/pyodide-sandbox -> langchain/pyodide-sandbox by @fanlv in https://github.com/coze-dev/coze-studio/pull/2498\r\n* fix: always select ID in GetAll pagination to prevent infinite loop by @zero4197 in https://github.com/coze-dev/coze-studio/pull/2497\r\n* perf: optimize MySQL connection pool settings by @zero4197 in https://github.com/coze-dev/coze-studio/pull/2524\r\n* perf: make MinIO SSL setting configurable via environment variable by @zero4197 in https://github.com/coze-dev/coze-studio/pull/2525\r\n* fix: chatsdk bot add quest and input node by @tomasyu985 in https://github.com/coze-dev/coze-studio/pull/2540\r\n* fix: memory sql injection by @N3kox in https://github.com/coze-dev/coze-studio/pull/2545\r\n* feat: update helm by @fanlv in https://github.com/coze-dev/coze-studio/pull/2553\r\n* fix(workflow): resolve batch node copy error by using clipboard service by @louisyoungx in https://github.com/coze-dev/coze-studio/pull/2555\r\n* fix(model): input messages do not contain elements with the role of user by @fanlv in https://github.com/coze-dev/coze-studio/pull/2557\r\n* feat: add knowledge openapi by @junwen-lee in https://github.com/coze-dev/coze-studio/pull/2562\r\n* fix(backend):  fixed the Workflow Icon URL expiration issue & workflow create conversation check permission by @zhuangjie1125 in https://github.com/coze-dev/coze-studio/pull/2563\r\n* fix: remove unsafe file python_script.py by @fanlv in https://github.com/coze-dev/coze-studio/pull/2572\r\n* feat: Add 'Client-Platform' header for server processing for PP-OCR and PP-Structure by @Bobholamovic in https://github.com/coze-dev/coze-studio/pull/2575\r\n* fix(helm): shrink model_meta.json to avoid ConfigMap annotation limit by @fanlv in https://github.com/coze-dev/coze-studio/pull/2579", "release_date": "2026-02-05T06:04:16Z", "release_url": "https://github.com/coze-dev/coze-studio/releases/tag/v0.5.1", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 21866, "forks": 3145, "issues": 584, "at": "2026-12-24T19:46:37Z"}, {"stars": 21866, "forks": 3145, "issues": 584, "at": "2026-12-24T19:47:03Z"}, {"stars": 21866, "forks": 3145, "issues": 584, "at": "2026-12-24T19:47:28Z"}, {"stars": 21866, "forks": 3145, "issues": 584, "at": "2026-12-25T00:05:29Z"}, {"stars": 21866, "forks": 3145, "issues": 584, "at": "2026-12-25T00:05:53Z"}, {"stars": 21866, "forks": 3145, "issues": 584, "at": "2026-12-25T00:06:18Z"}, {"stars": 21869, "forks": 3144, "issues": 584, "at": "2026-12-25T05:50:47Z"}, {"stars": 21869, "forks": 3144, "issues": 584, "at": "2026-12-25T05:51:11Z"}, {"stars": 21869, "forks": 3144, "issues": 584, "at": "2026-12-25T05:51:35Z"}, {"stars": 21869, "forks": 3144, "issues": 584, "at": "2026-12-25T13:33:23Z"}, {"stars": 21869, "forks": 3144, "issues": 584, "at": "2026-12-25T13:33:48Z"}, {"stars": 21869, "forks": 3144, "issues": 584, "at": "2026-12-25T13:34:13Z"}, {"stars": 21869, "forks": 3144, "issues": 584, "at": "2026-12-25T19:26:51Z"}, {"stars": 21869, "forks": 3144, "issues": 584, "at": "2026-12-25T19:27:15Z"}, {"stars": 21869, "forks": 3144, "issues": 584, "at": "2026-12-25T19:27:38Z"}, {"stars": 21869, "forks": 3144, "issues": 584, "at": "2026-12-25T19:36:22Z"}, {"stars": 21869, "forks": 3144, "issues": 584, "at": "2026-12-25T19:36:49Z"}, {"stars": 21869, "forks": 3144, "issues": 584, "at": "2026-12-25T19:37:15Z"}, {"stars": 21867, "forks": 3144, "issues": 584, "at": "2026-12-25T23:32:59Z"}, {"stars": 21867, "forks": 3144, "issues": 584, "at": "2026-12-25T23:33:25Z"}, {"stars": 21867, "forks": 3144, "issues": 584, "at": "2026-12-25T23:33:50Z"}, {"stars": 21867, "forks": 3144, "issues": 584, "at": "2026-12-26T03:20:08Z"}, {"stars": 21867, "forks": 3144, "issues": 584, "at": "2026-12-26T03:20:34Z"}, {"stars": 21867, "forks": 3144, "issues": 584, "at": "2026-12-26T03:20:59Z"}, {"stars": 21868, "forks": 3144, "issues": 584, "at": "2026-12-26T10:33:50Z"}, {"stars": 21868, "forks": 3144, "issues": 584, "at": "2026-12-26T10:34:18Z"}, {"stars": 21868, "forks": 3144, "issues": 584, "at": "2026-12-26T10:34:45Z"}, {"stars": 21869, "forks": 3144, "issues": 584, "at": "2026-12-26T16:38:02Z"}, {"stars": 21869, "forks": 3144, "issues": 584, "at": "2026-12-26T16:38:29Z"}, {"stars": 21869, "forks": 3144, "issues": 584, "at": "2026-12-26T16:38:56Z"}, {"stars": 21869, "forks": 3144, "issues": 589, "at": "2026-12-26T20:47:17Z"}, {"stars": 21869, "forks": 3144, "issues": 589, "at": "2026-12-26T20:47:45Z"}, {"stars": 21869, "forks": 3144, "issues": 589, "at": "2026-12-26T20:48:10Z"}, {"stars": 21868, "forks": 3144, "issues": 596, "at": "2026-12-27T00:36:18Z"}, {"stars": 21868, "forks": 3144, "issues": 596, "at": "2026-12-27T00:36:46Z"}, {"stars": 21868, "forks": 3144, "issues": 596, "at": "2026-12-27T00:37:12Z"}, {"stars": 21869, "forks": 3144, "issues": 605, "at": "2026-12-27T06:32:33Z"}, {"stars": 21869, "forks": 3144, "issues": 605, "at": "2026-12-27T06:32:59Z"}, {"stars": 21869, "forks": 3144, "issues": 605, "at": "2026-12-27T06:33:26Z"}, {"stars": 21870, "forks": 3144, "issues": 607, "at": "2026-12-27T13:22:27Z"}, {"stars": 21870, "forks": 3144, "issues": 607, "at": "2026-12-27T13:22:54Z"}, {"stars": 21870, "forks": 3144, "issues": 607, "at": "2026-12-27T13:23:20Z"}, {"stars": 21870, "forks": 3144, "issues": 607, "at": "2026-12-27T13:55:05Z"}, {"stars": 21870, "forks": 3144, "issues": 607, "at": "2026-12-27T13:55:31Z"}, {"stars": 21870, "forks": 3144, "issues": 607, "at": "2026-12-27T13:55:57Z"}, {"stars": 21871, "forks": 3144, "issues": 607, "at": "2026-12-27T18:49:56Z"}, {"stars": 21871, "forks": 3144, "issues": 607, "at": "2026-12-27T18:50:22Z"}, {"stars": 21871, "forks": 3144, "issues": 607, "at": "2026-12-27T18:50:50Z"}, {"stars": 21871, "forks": 3144, "issues": 607, "at": "2026-12-27T19:52:50Z"}, {"stars": 21871, "forks": 3144, "issues": 607, "at": "2026-12-27T19:53:58Z"}, {"stars": 21871, "forks": 3144, "issues": 607, "at": "2026-12-27T19:54:56Z"}, {"stars": 21871, "forks": 3144, "issues": 607, "at": "2026-12-27T21:49:23Z"}, {"stars": 21871, "forks": 3144, "issues": 607, "at": "2026-12-27T21:50:16Z"}, {"stars": 21871, "forks": 3144, "issues": 607, "at": "2026-12-27T21:51:07Z"}, {"stars": 21871, "forks": 3144, "issues": 607, "at": "2026-12-27T22:07:40Z"}, {"stars": 21871, "forks": 3144, "issues": 607, "at": "2026-12-27T22:08:30Z"}, {"stars": 21871, "forks": 3144, "issues": 607, "at": "2026-12-27T22:09:17Z"}, {"stars": 21871, "forks": 3144, "issues": 607, "at": "2026-12-27T22:50:41Z"}, {"stars": 21872, "forks": 3144, "issues": 607, "at": "2026-12-28T07:54:03Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

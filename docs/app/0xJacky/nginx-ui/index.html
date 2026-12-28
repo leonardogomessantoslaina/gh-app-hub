@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>nginx-ui · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/13096985?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>nginx-ui</h1>
-        <div class="muted">0xJacky · 0xJacky/nginx-ui</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/13096985?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>nginx-ui</h1>
+          <div class="muted">0xJacky · 0xJacky/nginx-ui</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v3.4.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="0xJacky/nginx-ui" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://nginxui.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/0xJacky/nginx-ui" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="0xJacky/nginx-ui" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://nginxui.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/0xJacky/nginx-ui" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Yet another WebUI for Nginx</p>
     <div class="metrics">
       <div class="metric"><b>★ 11.999</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 954</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=code-completion">#code-completion</a><a class="tag" href="../../../index.html?q=copilot">#copilot</a><a class="tag" href="../../../index.html?q=cron">#cron</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=go">#go</a><a class="tag" href="../../../index.html?q=letsencrypt">#letsencrypt</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=nginx">#nginx</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=vue">#vue</a><a class="tag" href="../../../index.html?q=webui">#webui</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -104,6 +98,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/app-dist.tar.gz" download rel="noopener">⬇ app-dist.tar.gz</a><span class="muted">2,9 MB</span></li><li class="asset-item"><a href="https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/app-dist.tar.gz.minisig" download rel="noopener">⬇ app-dist.tar.gz.minisig</a><span class="muted">292 B</span></li><li class="asset-item"><a href="https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-32.tar.gz" download rel="noopener">⬇ nginx-ui-linux-32.tar.gz</a><span class="muted">34,6 MB</span></li><li class="asset-item"><a href="https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-32.tar.gz.digest" download rel="noopener">⬇ nginx-ui-linux-32.tar.gz.digest</a><span class="muted">129 B</span></li><li class="asset-item"><a href="https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-32.tar.gz.minisig" download rel="noopener">⬇ nginx-ui-linux-32.tar.gz.minisig</a><span class="muted">292 B</span></li><li class="asset-item"><a href="https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-64.tar.gz" download rel="noopener">⬇ nginx-ui-linux-64.tar.gz</a><span class="muted">36,4 MB</span></li><li class="asset-item"><a href="https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-64.tar.gz.digest" download rel="noopener">⬇ nginx-ui-linux-64.tar.gz.digest</a><span class="muted">129 B</span></li><li class="asset-item"><a href="https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-64.tar.gz.minisig" download rel="noopener">⬇ nginx-ui-linux-64.tar.gz.minisig</a><span class="muted">292 B</span></li><li class="asset-item"><a href="https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-arm32-v5.tar.gz" download rel="noopener">⬇ nginx-ui-linux-arm32-v5.tar.gz</a><span class="muted">34,4 MB</span></li><li class="asset-item"><a href="https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-arm32-v5.tar.gz.digest" download rel="noopener">⬇ nginx-ui-linux-arm32-v5.tar.gz.digest</a><span class="muted">129 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Yet another WebUI for Nginx</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=code-completion">#code-completion</a><a class="tag" href="../../../index.html?q=copilot">#copilot</a><a class="tag" href="../../../index.html?q=cron">#cron</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=go">#go</a><a class="tag" href="../../../index.html?q=letsencrypt">#letsencrypt</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=nginx">#nginx</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=vue">#vue</a><a class="tag" href="../../../index.html?q=webui">#webui</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 11.999 agora</span></div>
@@ -111,13 +119,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="0xJacky/nginx-ui" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://nginxui.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "0xJacky/nginx-ui", "name": "nginx-ui", "owner": "0xJacky", "description": "Yet another WebUI for Nginx", "html_url": "https://github.com/0xJacky/nginx-ui", "homepage": "https://nginxui.com", "stars": 11999, "forks": 954, "language": "Go", "topics": ["code-completion", "copilot", "cron", "docker", "go", "letsencrypt", "linux", "macos", "mcp", "mcp-server", "nginx", "self-hosted", "vue", "webui", "windows"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/13096985?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T02:49:07Z", "last_pushed": "2026-12-27T13:45:39Z", "created_at": "2021-02-19T10:51:04Z", "updated_at": "2026-12-28T00:53:57Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:48:46Z", "release_tag": "v3.4.0", "release_name": "v3.4.0", "release_body": "> [!IMPORTANT]\n> After the update:\n>\n> 1. Reload every page of Nginx UI that was open during the update. Its live data and terminal cannot reconnect before that. Then sign out once and sign in again.\n> 2. Upgrade all nodes, the controllers as well as the child nodes. Some of the changes below only take effect on a node that runs this version itself.\n> 3. Give automation that reads `GET /api/nginx_log/entries` an access token with the `api:write` scope. `api:read` is no longer enough.\n> 4. If Nginx UI is behind your own Nginx, use the log format of the [proxy example](https://nginxui.com/guide/nginx-proxy-example), which keeps query strings out of the access log. The Docker image updates its own site file at the next start, unless you changed that file.\n> 5. Treat existing access logs that contain query strings as confidential, also in backups and in other systems they were sent to.\n> 6. Only if you set `[log_intake]` in `app.ini` without `[sls]`: v3.1.0 to v3.3.0 sent audit records to that receiver without the redaction of Nginx UI. Delete the old records there, sign out all sessions and rotate the secrets stored in Nginx UI.\n\n## Features\n\n- Upstream groups offer cookie-based session persistence (`sticky cookie`) and a `drain` server state on nginx 1.29.6 or later, so bound clients stay on a server while new clients move elsewhere (#1708) by @0xJacky ([501eaa9a](https://github.com/0xJacky/nginx-ui/commit/501eaa9a83e9bfc249bdff041d207a7d7ee5e712), [dfb63bd1](https://github.com/0xJacky/nginx-ui/commit/dfb63bd1b48760c831803be16356707f5e35e367))\n- A new built-in **Rate Limiting** site template limits request rate and concurrent connections per visitor IP (returning `429`), paired with a new guide on protecting sites (#1411) by @0xJacky ([d8113412](https://github.com/0xJacky/nginx-ui/commit/d81134125fa5d2df555f491ebc5a129146be2056))\n- A new `upstream_status` MCP tool (`mcp:read`) reports the configured state (`on`, `drain`, `down`) and reachability (`online`, `offline`, `check_failed`, `unknown`) of every configured `upstream` server and direct proxy target (#2281) by @0xJacky ([a3ae675d](https://github.com/0xJacky/nginx-ui/commit/a3ae675ddc1d66dd1d2853974984e000f7510441))\n- `IPWhiteList` accepts networks in CIDR notation next to single addresses, and an IPv6 address matches in every way it can be written. The proxy guide explains how to limit who can reach the sign in page (#1583) by @0xJacky ([cffc068f](https://github.com/0xJacky/nginx-ui/commit/cffc068f40926a585d1a40972241074cc915dc40))\n- A new guide explains how two Nginx UI nodes share a virtual IP address with Keepalived, so that the second server takes over when Nginx or the first server fails (#928) by @0xJacky ([84a49ead](https://github.com/0xJacky/nginx-ui/commit/84a49eadd667e72668acbef5546216e834855ecc))\n\n## Bug Fixes\n\n- The live log view replaces the values of credential query parameters, such as `token`, for access tokens, read-only users and requests relayed by another node. `GET /api/nginx_log/entries` needs the `api:write` scope, is not available to read-only users and answers only for the requested log, and log files below the configuration directory of Nginx are refused to read-only users and tokens by @0xJacky ([8f052c20](https://github.com/0xJacky/nginx-ui/commit/8f052c2054b7d6c71d88e1005b7695ab9e91309c))\n- A WebSocket token only works in the browser it was issued to, and the two-factor session is no longer part of a WebSocket URL. A WebSocket opened with an access token is closed when the token is revoked, rotated or expires, and when its creator is disabled, deleted or gets another role by @0xJacky ([5b556164](https://github.com/0xJacky/nginx-ui/commit/5b556164f248ffe326eafa81684b67d16a082446))\n- Answers relayed from a node can no longer set or clear cookies in the browser. Plugins may still set cookies of their own, but not those of Nginx UI by @0xJacky ([5b4f2a37](https://github.com/0xJacky/nginx-ui/commit/5b4f2a3713aa1df738649b26a05cd90a16fcda47))\n- Query s", "release_date": "2026-12-24T06:02:54Z", "release_url": "https://github.com/0xJacky/nginx-ui/releases/tag/v3.4.0", "release_prerelease": 0, "release_assets": [{"name": "app-dist.tar.gz", "size": 3018551, "url": "https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/app-dist.tar.gz"}, {"name": "app-dist.tar.gz.minisig", "size": 292, "url": "https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/app-dist.tar.gz.minisig"}, {"name": "nginx-ui-linux-32.tar.gz", "size": 36284822, "url": "https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-32.tar.gz"}, {"name": "nginx-ui-linux-32.tar.gz.digest", "size": 129, "url": "https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-32.tar.gz.digest"}, {"name": "nginx-ui-linux-32.tar.gz.minisig", "size": 292, "url": "https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-32.tar.gz.minisig"}, {"name": "nginx-ui-linux-64.tar.gz", "size": 38203773, "url": "https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-64.tar.gz"}, {"name": "nginx-ui-linux-64.tar.gz.digest", "size": 129, "url": "https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-64.tar.gz.digest"}, {"name": "nginx-ui-linux-64.tar.gz.minisig", "size": 292, "url": "https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-64.tar.gz.minisig"}, {"name": "nginx-ui-linux-arm32-v5.tar.gz", "size": 36110425, "url": "https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-arm32-v5.tar.gz"}, {"name": "nginx-ui-linux-arm32-v5.tar.gz.digest", "size": 129, "url": "https://github.com/0xJacky/nginx-ui/releases/download/v3.4.0/nginx-ui-linux-arm32-v5.tar.gz.digest"}], "android_stores": [], "snapshots": [{"stars": 11998, "forks": 955, "issues": 5, "at": "2026-12-27T22:52:19Z"}, {"stars": 11999, "forks": 954, "issues": 5, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

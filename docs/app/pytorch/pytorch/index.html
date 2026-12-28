@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>pytorch · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/21003710?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>pytorch</h1>
-        <div class="muted">pytorch · pytorch/pytorch</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/21003710?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>pytorch</h1>
+          <div class="muted">pytorch · pytorch/pytorch</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2.16.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="pytorch/pytorch" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://pytorch.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="pytorch/pytorch" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://pytorch.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Tensors and Dynamic neural networks in Python with strong GPU acceleration</p>
     <div class="metrics">
       <div class="metric"><b>★ 106.488</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 30.390</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=autograd">#autograd</a><a class="tag" href="../../../index.html?q=deep-learning">#deep-learning</a><a class="tag" href="../../../index.html?q=gpu">#gpu</a><a class="tag" href="../../../index.html?q=machine-learning">#machine-learning</a><a class="tag" href="../../../index.html?q=neural-network">#neural-network</a><a class="tag" href="../../../index.html?q=numpy">#numpy</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=tensor">#tensor</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -122,6 +116,20 @@ Versi</div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/pytorch/pytorch/releases/download/v2.16.0/pytorch-v2.16.0.tar.gz" download rel="noopener">⬇ pytorch-v2.16.0.tar.gz</a><span class="muted">795,1 MB</span></li><li class="asset-item"><a href="https://github.com/pytorch/pytorch/releases/download/v2.16.0/torch-2.16.0.tar.gz" download rel="noopener">⬇ torch-2.16.0.tar.gz</a><span class="muted">769,5 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Tensors and Dynamic neural networks in Python with strong GPU acceleration</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=autograd">#autograd</a><a class="tag" href="../../../index.html?q=deep-learning">#deep-learning</a><a class="tag" href="../../../index.html?q=gpu">#gpu</a><a class="tag" href="../../../index.html?q=machine-learning">#machine-learning</a><a class="tag" href="../../../index.html?q=neural-network">#neural-network</a><a class="tag" href="../../../index.html?q=numpy">#numpy</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=tensor">#tensor</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">62 leituras · 106.488 agora</span></div>
@@ -129,13 +137,22 @@ Versi</div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="pytorch/pytorch" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://pytorch.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "pytorch/pytorch", "name": "pytorch", "owner": "pytorch", "description": "Tensors and Dynamic neural networks in Python with strong GPU acceleration", "html_url": "https://github.com/pytorch/pytorch", "homepage": "https://pytorch.org", "stars": 106488, "forks": 30390, "language": "Python", "topics": ["autograd", "deep-learning", "gpu", "machine-learning", "neural-network", "numpy", "python", "tensor"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/21003710?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:42Z", "last_synced": "2026-12-28T07:55:02Z", "last_pushed": "2026-12-28T07:51:58Z", "created_at": "2016-08-13T05:26:41Z", "updated_at": "2026-12-28T07:33:52Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:51:27Z", "release_tag": "v2.16.0", "release_name": "PyTorch 2.16.0 Release", "release_body": "# PyTorch 2.16.0 Release Notes\r\n\r\n- [Highlights](#highlights)\r\n- [Backwards Incompatible Changes](#backwards-incompatible-changes)\r\n- [Deprecations](#deprecations)\r\n- [New Features](#new-features)\r\n- [Improvements](#improvements)\r\n- [Bug fixes](#bug-fixes)\r\n- [Performance](#performance)\r\n- [Security](#security)\r\n- [Developers](#developers)\r\n\r\n# Highlights\r\n\r\n- **Deprecated TorchScript frontend APIs are removed:** `torch.jit.script`, `trace`, `load`, `save`, `freeze` and related APIs, and `torch.load` of TorchScript archives, now raise errors; migrate to `torch.export`, `torch.compile` or ExecuTorch, as appropriate (#203621)\r\n- **`torch.compiler.precompile` captures whole programs:** `DynamoTracer` is the default, so a capture can span graph breaks, shape-dependent branches and multiple calls, and serving can run with no compilation at all (#198138, #198217, #198953)\r\n- **C++ FakeTensor (opt-in)** speeds up the FakeTensor work behind `torch.compile` and `torch.export` by about 22x per operator and reduces compile time by up to 30%; set `torch._dynamo.config.use_cpp_fake_tensor = True` or `CPP_FAKETENSOR=1`, with no code changes (#203092, #203853, #204979, #205160)\r\n- **Public functional collectives** in `torch.distributed.functional_collectives`, with autograd support and per-collective NCCL configuration; `torch.distributed.nn.functional` is deprecated (#200479, #194826, #200480)\r\n- **Encrypted distributed traffic:** TCPStore rendezvous can use TLS with certificates or TLS 1.3 pre-shared keys, and NCCL TCP sockets can be encrypted with a pre-shared key (#204159, #204294, #204291)\r\n- **Process group backends written in Python** through the new public `dist.BackendBase`, and one-sided transports gain a Mooncake backend and multi-peer endpoints (#200689, #202780, #202536)\r\n- **CUDA graphs for AOTInductor models**, checked at compile time and run through `run_with_lazy_cuda_graphs`, plus AOTInductor, CUDA graph tree and FlexAttention support for out-of-tree accelerators (#202229, #202231, #204396, #194598)\r\n- **Faster Apple Silicon** as attention, LSTM, FFT and normalization move to native Metal kernels (#201745, #201411)\r\n- **Broader platform support:** CUDA 13.5 wheels alongside the default CUDA 13.2, ROCm 10.1 and 10.2 wheels, Windows CUDA wheels that use NVIDIA's PyPI runtime packages, and faster FSDP2 sharding on non-zero dimensions (#204391, #196753, #194056, #197204)\r\n\r\nFor more details about these highlighted features, you can look at the release blogpost. Below are the full release notes for this release. Backwards incompatible changes, deprecations and new features link up to three of their pull requests; every pull request in the release is listed by area in the [release notes worksheets](https://github.com/meta-pytorch/torch-release-notes/tree/main/2.16.0).\r\n\r\n# Backwards Incompatible Changes\r\n\r\n## JIT\r\n\r\n### Remove the deprecated `torch.jit` frontend APIs `script`, `script_method`, `interface`, `trace`, `trace_module`, `load`, `save`, `freeze`, `optimize_for_inference`, `set_fusion_strategy`, `fork` and `wait`, and TorchScript loading in `torch.load` (#203621)\r\n\r\nCalling them raises `AttributeError: module 'torch.jit' has no attribute '<name>'`. `torch.load` raises the `RuntimeError` below for every TorchScript archive, including those from C++ `torch::save`; tensor and `state_dict` checkpoints still load. `ScriptModule`, `CompilationUnit`, `ignore`, `unused`, `is_scripting`, `is_tracing` and C++ `torch::jit::load` remain. Move each use to its replacement, as appropriate: `torch.compile` to speed up a model in Python, `torch.export` to capture a model and save it for deployment, and ExecuTorch for mobile and edge devices. Pass C++ tensors to Python with `torch::pickle_save`, or load old archives with PyTorch 2.15.\r\n\r\nVersion 2.15:\r\n```python\r\n>>> torch.jit.save(torch.jit.script(MyModule()), \"m.pt\")  # FutureWarning\r\n>>> torch.load(\"m.pt\", weights_only=False)\r\nRecursiveScriptModule(original_name=MyModule)\r\n```\r\n\r\nVersi", "release_date": "2026-12-17T17:10:21Z", "release_url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0", "release_prerelease": 0, "release_assets": [{"name": "pytorch-v2.16.0.tar.gz", "size": 833712763, "url": "https://github.com/pytorch/pytorch/releases/download/v2.16.0/pytorch-v2.16.0.tar.gz"}, {"name": "torch-2.16.0.tar.gz", "size": 806865927, "url": "https://github.com/pytorch/pytorch/releases/download/v2.16.0/torch-2.16.0.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 106309, "forks": 30357, "issues": 19656, "at": "2026-12-24T19:46:37Z"}, {"stars": 106309, "forks": 30357, "issues": 19656, "at": "2026-12-24T19:47:03Z"}, {"stars": 106309, "forks": 30357, "issues": 19656, "at": "2026-12-24T19:47:28Z"}, {"stars": 106327, "forks": 30358, "issues": 19654, "at": "2026-12-25T00:05:29Z"}, {"stars": 106327, "forks": 30358, "issues": 19654, "at": "2026-12-25T00:05:53Z"}, {"stars": 106327, "forks": 30358, "issues": 19654, "at": "2026-12-25T00:06:18Z"}, {"stars": 106343, "forks": 30360, "issues": 19649, "at": "2026-12-25T05:50:47Z"}, {"stars": 106343, "forks": 30360, "issues": 19649, "at": "2026-12-25T05:51:11Z"}, {"stars": 106343, "forks": 30360, "issues": 19649, "at": "2026-12-25T05:51:35Z"}, {"stars": 106354, "forks": 30366, "issues": 19651, "at": "2026-12-25T13:33:23Z"}, {"stars": 106354, "forks": 30366, "issues": 19651, "at": "2026-12-25T13:33:48Z"}, {"stars": 106354, "forks": 30366, "issues": 19651, "at": "2026-12-25T13:34:13Z"}, {"stars": 106359, "forks": 30369, "issues": 19649, "at": "2026-12-25T19:26:51Z"}, {"stars": 106359, "forks": 30369, "issues": 19649, "at": "2026-12-25T19:27:15Z"}, {"stars": 106359, "forks": 30369, "issues": 19649, "at": "2026-12-25T19:27:38Z"}, {"stars": 106361, "forks": 30369, "issues": 19649, "at": "2026-12-25T19:36:22Z"}, {"stars": 106361, "forks": 30369, "issues": 19649, "at": "2026-12-25T19:36:49Z"}, {"stars": 106361, "forks": 30369, "issues": 19649, "at": "2026-12-25T19:37:15Z"}, {"stars": 106365, "forks": 30369, "issues": 19640, "at": "2026-12-25T23:32:59Z"}, {"stars": 106365, "forks": 30369, "issues": 19640, "at": "2026-12-25T23:33:25Z"}, {"stars": 106365, "forks": 30369, "issues": 19640, "at": "2026-12-25T23:33:50Z"}, {"stars": 106370, "forks": 30370, "issues": 19657, "at": "2026-12-26T03:20:08Z"}, {"stars": 106370, "forks": 30370, "issues": 19657, "at": "2026-12-26T03:20:34Z"}, {"stars": 106370, "forks": 30370, "issues": 19657, "at": "2026-12-26T03:20:59Z"}, {"stars": 106390, "forks": 30374, "issues": 19651, "at": "2026-12-26T10:33:50Z"}, {"stars": 106390, "forks": 30374, "issues": 19651, "at": "2026-12-26T10:34:18Z"}, {"stars": 106390, "forks": 30374, "issues": 19651, "at": "2026-12-26T10:34:45Z"}, {"stars": 106408, "forks": 30379, "issues": 19650, "at": "2026-12-26T16:38:02Z"}, {"stars": 106408, "forks": 30379, "issues": 19650, "at": "2026-12-26T16:38:29Z"}, {"stars": 106408, "forks": 30379, "issues": 19650, "at": "2026-12-26T16:38:56Z"}, {"stars": 106419, "forks": 30378, "issues": 19659, "at": "2026-12-26T20:47:17Z"}, {"stars": 106419, "forks": 30378, "issues": 19659, "at": "2026-12-26T20:47:45Z"}, {"stars": 106419, "forks": 30378, "issues": 19659, "at": "2026-12-26T20:48:10Z"}, {"stars": 106425, "forks": 30383, "issues": 19657, "at": "2026-12-27T00:36:18Z"}, {"stars": 106425, "forks": 30383, "issues": 19657, "at": "2026-12-27T00:36:46Z"}, {"stars": 106425, "forks": 30383, "issues": 19657, "at": "2026-12-27T00:37:12Z"}, {"stars": 106437, "forks": 30384, "issues": 19668, "at": "2026-12-27T06:32:33Z"}, {"stars": 106437, "forks": 30384, "issues": 19668, "at": "2026-12-27T06:32:59Z"}, {"stars": 106437, "forks": 30384, "issues": 19668, "at": "2026-12-27T06:33:26Z"}, {"stars": 106451, "forks": 30388, "issues": 19669, "at": "2026-12-27T13:22:27Z"}, {"stars": 106451, "forks": 30388, "issues": 19669, "at": "2026-12-27T13:22:54Z"}, {"stars": 106451, "forks": 30388, "issues": 19669, "at": "2026-12-27T13:23:20Z"}, {"stars": 106451, "forks": 30388, "issues": 19669, "at": "2026-12-27T13:55:05Z"}, {"stars": 106451, "forks": 30388, "issues": 19669, "at": "2026-12-27T13:55:31Z"}, {"stars": 106451, "forks": 30388, "issues": 19669, "at": "2026-12-27T13:55:57Z"}, {"stars": 106462, "forks": 30391, "issues": 19664, "at": "2026-12-27T18:49:56Z"}, {"stars": 106462, "forks": 30391, "issues": 19664, "at": "2026-12-27T18:50:22Z"}, {"stars": 106462, "forks": 30391, "issues": 19664, "at": "2026-12-27T18:50:50Z"}, {"stars": 106467, "forks": 30392, "issues": 19664, "at": "2026-12-27T19:52:50Z"}, {"stars": 106467, "forks": 30392, "issues": 19664, "at": "2026-12-27T19:53:58Z"}, {"stars": 106467, "forks": 30392, "issues": 19665, "at": "2026-12-27T19:54:56Z"}, {"stars": 106472, "forks": 30391, "issues": 19671, "at": "2026-12-27T21:49:23Z"}, {"stars": 106472, "forks": 30391, "issues": 19671, "at": "2026-12-27T21:50:16Z"}, {"stars": 106472, "forks": 30391, "issues": 19671, "at": "2026-12-27T21:51:07Z"}, {"stars": 106472, "forks": 30391, "issues": 19671, "at": "2026-12-27T22:07:40Z"}, {"stars": 106472, "forks": 30391, "issues": 19671, "at": "2026-12-27T22:08:30Z"}, {"stars": 106472, "forks": 30391, "issues": 19671, "at": "2026-12-27T22:09:17Z"}, {"stars": 106472, "forks": 30391, "issues": 19680, "at": "2026-12-27T22:50:41Z"}, {"stars": 106472, "forks": 30391, "issues": 19680, "at": "2026-12-27T22:51:33Z"}, {"stars": 106475, "forks": 30391, "issues": 19697, "at": "2026-12-28T02:46:53Z"}, {"stars": 106475, "forks": 30391, "issues": 19696, "at": "2026-12-28T02:48:50Z"}, {"stars": 106488, "forks": 30390, "issues": 19713, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

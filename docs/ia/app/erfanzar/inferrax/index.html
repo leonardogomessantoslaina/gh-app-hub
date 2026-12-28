@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>inferrax · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/59269023?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>inferrax</h1>
-        <div class="muted">erfanzar · erfanzar/inferrax</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/59269023?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>inferrax</h1>
+          <div class="muted">erfanzar · erfanzar/inferrax</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.1.1</span><span class="tag">Texto &amp; Chat</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="erfanzar/inferrax" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/erfanzar/inferrax" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="erfanzar/inferrax" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/erfanzar/inferrax" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Texto &amp; Chat</span>
-    </div>
-    <p class="about-text">Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM</p>
     <div class="metrics">
       <div class="metric"><b>★ 949</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 71</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>26/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>26/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=anthropic-api">#anthropic-api</a><a class="tag" href="../../../index.html?q=apple-silicon">#apple-silicon</a><a class="tag" href="../../../index.html?q=inference">#inference</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=metal">#metal</a><a class="tag" href="../../../index.html?q=mlx">#mlx</a><a class="tag" href="../../../index.html?q=moe">#moe</a><a class="tag" href="../../../index.html?q=openai-api">#openai-api</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -123,6 +117,20 @@ Major performance, architecture, and workflow release for Apple Silicon (Rust + 
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Texto &amp; Chat</span>
+    </div>
+    <p class="about-text">Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=anthropic-api">#anthropic-api</a><a class="tag" href="../../../index.html?q=apple-silicon">#apple-silicon</a><a class="tag" href="../../../index.html?q=inference">#inference</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=metal">#metal</a><a class="tag" href="../../../index.html?q=mlx">#mlx</a><a class="tag" href="../../../index.html?q=moe">#moe</a><a class="tag" href="../../../index.html?q=openai-api">#openai-api</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 949 agora</span></div>
@@ -130,13 +138,22 @@ Major performance, architecture, and workflow release for Apple Silicon (Rust + 
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="erfanzar/inferrax" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/erfanzar/inferrax" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "erfanzar/inferrax", "name": "inferrax", "owner": "erfanzar", "description": "Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM", "html_url": "https://github.com/erfanzar/inferrax", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/59269023?v=4", "language": "Rust", "license": "MIT", "topics": ["anthropic-api", "apple-silicon", "inference", "llm", "metal", "mlx", "moe", "openai-api"], "stars": 949, "forks": 71, "open_issues": 20, "created_at": "2026-12-22T23:17:36Z", "pushed_at": "2026-12-26T00:01:52Z", "first_seen": "2026-12-27T22:53:03Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:57:36Z", "release_tag": "v0.1.1", "release_name": "Inferrax v0.1.1", "release_body": "## Inferrax v0.1.1\n\nMajor performance, architecture, and workflow release for Apple Silicon (Rust + native Metal, zero Python / MLX / `llama.cpp` runtime dependencies).\n\n### What's New\n- **Inkling-2 & Inkling-2-Mini on a modular Metal 4.1 ops layer (`src/ops.rs`, `native/ops.metal`)**: reusable `MTL4` concurrent auto-hazard primitives (`OpsTape`, NAX16/NAX64 grouped MoE, 4-tier 16-lane coalesced NVFP4/MXFP8 MoE, `ops_attn_split_nax`, Metal 3.2 fallback), 15-node branching-tree **DFlash2** (**207.0 tok/s**, 100% bit-exact parity), and native 8-token **DSpark/MTP** (**148.1 tok/s**, **0.43 s** cold boot).\n- **Shared INT8 KV cache (`--kv-cache int8`)**: cuts KV RAM/bandwidth ~2× across Qwen4 (`0.020` KLD, 100% needle pass 4K–113K) and Inkling-2 (`0.00548` KLD, 100.0% Top-1 vs `mlx_vlm`), pushing Qwen4 short coding to **320.6 tok/s** and 61K/113K TTFT down to **10.6 s / 22.6 s**.\n- **`.rax` pre-packed checkpoints, pure-Rust Hugging Face Hub client & Ollama-style agent launchers**:\n  - `inferrax pack <SRC> --out <DST.rax|DIR> --quant mxfp4` / `inspect --verify` / `push <LOCAL> <ORG/REPO>` (256-byte Metal-aligned payloads, SHA-256 checksums, resumable `Range` pull, LFS multipart push).\n  - Direct top-level serving & agent launchers (`inferrax launch xerxes|hermes|claude|codex|opencode --model org/repo --max-model-len 131k --cc 4`), plus native **`POST /v1/responses`** for OpenAI Codex CLI.\n- **4×16K concurrent shared-prefix serving (#15)**: GPU blit state cloning (`emlx_clone_buffers_raw`) for warm concurrent sharing + cold burst coalescing (`78.8 s` → **`7.88 s` cold / `0.31 s` warm**, **`110.6 tok/s`** aggregate, `0 B` swap).\n- **Tight bounded expert caps (4 GB / 8 GB)**: active-layer pinning, decode hit/miss GPU-I/O overlap, and 16K outer prefill slab for low-RAM Macs (`0 B` swap).\n- **Compatibility & stability fixes**:\n  - Native `MTLGPUFamilyApple10` probe (skips emulated NAX on M1–M4 Macs running macOS 26/27; #3, #4, #7, #16) and macOS 27.3+ guard for `mxint8` NAX (#15).\n  - Single-command-buffer `GpuQwen35` extended to 4/8-bit affine MLX checkpoints + unified default cache budgets across `chat`, `bench-decode`, `generate`, and examples (#4, #7, #16).\n  - Mistral 5 slab free-slice splitting, MXFP4 host-fallback eviction, and clean error recovery so `/health` never wedges (#5).\n  - Dedicated `TemplateKind::Qwen35` chat template + `<|im_start|>` stop handling (#13), mixed-bit/group `oQ4e-mtp` batched prefill fallback + `tokenizer-compat/tokenizer.json` (#14).\n\n---\n\n### Benchmarks (Apple M5 Max, 64 GiB, macOS 27.3, Metal 4.1, greedy decoding, `0 B` swap)\n\n#### Qwen4-35B-A3B (`lmstudio-community/Qwen4-35B-A3B-MLX-4bit` + MXFP4 DFlash2)\n\n<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/erfanzar/inferrax/v0.1.1/docs/bench-qwen4-dark.png\">\n    <img src=\"https://raw.githubusercontent.com/erfanzar/inferrax/v0.1.1/docs/bench-qwen4-light.png\" alt=\"Qwen4-35B-A3B benchmark comparison\" width=\"860\">\n  <\/picture>\n<\/p>\n\n| Metric | Inferrax v0.1.1 | LM Studio (`Splash 1.8.0`) | Apple MLX (`mlx 0.32.5`) | `mlx-rs` (`OminiX-MLX`) |\n| --- | ---: | ---: | ---: | ---: |\n| **Short coding decode (128 tok)** | **320.6 tok/s** *(INT8 KV)* / **264–288** *(FP16)* | 258.4 tok/s *(242–286)* | 81.5 tok/s | 77.1 tok/s |\n| **Cold load time** | **0.22 s** | 16.7–24.6 s | ~4.5 s | 2.3–3.1 s |\n| **61K prompt prefill / TTFT** | **5,771 tok/s (10.63 s)** *(INT8)* / **4,430 (13.85 s)** *(FP16)* | 3,588 tok/s (17.11 s) | 1,550 tok/s (39.6 s) | *(stopped @ 15K: +6.6G swap)* |\n| **113K prompt prefill / TTFT** | **5,014 tok/s (22.58 s)** *(INT8)* / **4,139 (27.36 s)** *(FP16)* | 3,422 tok/s (33.10 s) | *(not run)* | *(stopped @ 15K)* |\n| **4×16K concurrent shared prefix** | **0.31 s warm TTFT** · **110.6 agg tok/s** *(4/4 hits)* | — | — | — |\n| **4 GB / 8 GB bounded cap (9.8K TTFT)** | **31–32 / 47–49 tok/s** · **2.50 s TTFT** *(8.0 / 12.0 GiB)* | — | — | — |\n\n#### Inkling-2-Mini (`lmstudio-communi", "release_date": "2026-12-26T00:51:59Z", "release_url": "https://github.com/erfanzar/inferrax/releases/tag/v0.1.1", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-27T22:53:03Z", 949]], "last_pushed": "2026-12-26T00:01:52Z", "snapshots": [{"at": "2026-12-27T22:53:03Z", "stars": 949}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

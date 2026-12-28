@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>tart · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/14957082?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>tart</h1>
-        <div class="muted">openai · openai/tart</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/14957082?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>tart</h1>
+          <div class="muted">openai · openai/tart</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">2.43.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="openai/tart" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://tart.run" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/openai/tart" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="openai/tart" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://tart.run" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/openai/tart" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">macOS and Linux VMs on Apple Silicon to use in CI and other automations</p>
     <div class="metrics">
       <div class="metric"><b>★ 8.483</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 482</b><span>forks</span></div>
-      <div class="metric"><b>Swift</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Swift</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>10/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>10/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=apple-silicon">#apple-silicon</a><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=ci">#ci</a><a class="tag" href="../../../index.html?q=fair-source">#fair-source</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=tart">#tart</a><a class="tag" href="../../../index.html?q=virtualization">#virtualization</a><a class="tag" href="../../../index.html?q=virtualization-framework">#virtualization-framework</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -110,6 +104,20 @@
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">macOS and Linux VMs on Apple Silicon to use in CI and other automations</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=apple-silicon">#apple-silicon</a><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=ci">#ci</a><a class="tag" href="../../../index.html?q=fair-source">#fair-source</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=tart">#tart</a><a class="tag" href="../../../index.html?q=virtualization">#virtualization</a><a class="tag" href="../../../index.html?q=virtualization-framework">#virtualization-framework</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">59 leituras · 8.483 agora</span></div>
@@ -117,13 +125,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="openai/tart" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://tart.run" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "openai/tart", "name": "tart", "owner": "openai", "description": "macOS and Linux VMs on Apple Silicon to use in CI and other automations", "html_url": "https://github.com/openai/tart", "homepage": "https://tart.run", "stars": 8483, "forks": 482, "language": "Swift", "topics": ["apple-silicon", "automation", "ci", "fair-source", "macos", "tart", "virtualization", "virtualization-framework"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/14957082?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:59Z", "last_synced": "2026-12-28T07:54:11Z", "last_pushed": "2026-12-10T19:04:45Z", "created_at": "2022-02-01T11:22:40Z", "updated_at": "2026-12-28T06:50:06Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T19:55:40Z", "release_tag": "2.43.0", "release_name": "2.43.0", "release_body": "## Changelog\n* 666e1bdd27a0201e7a0b1fc5c9457d4ed68a20d3 Add --vsock-socket to expose guest vsock ports as Unix sockets (#1364)\n* 94bd959e4457dea77aee60cc0c5f814a1d5346ec Find Docker config credentials stored under URL keys (#1476)\n* c638e28b1cc08b66d0bac5eea635a06bd7f0494d Reject out-of-range tart prune --older-than and --space-budget values (#1475)\n* 6458fdb9ed45bb0dbf70fb9c3a2f45c7b6b82244 Protect existing VMs during tart create (#1398)\n* 2e098cf053350c5e0432dc6195b7a1ac077569ed Report registry hosts that start with a URL scheme (#1399)\n* cfa593afe65cecbfa5db94870563708ade54ab5d Don't replace the vms directory when a VM name is empty (#1424)\n* 03f51ef3561ed878a2df2e5442fa41e48a07676f Find Docker Hub credentials in Docker's config.json (#1456)\n* 9a5d3ac9d4192c5aeb312b9126103db87ea6c908 Verify pulled blobs against the digest they were requested by (#1463)\n* d76c385d95ecd754e0873bb81db3a16a234af429 Fix tart exec -t crash when stdout is not a terminal (#1378)\n* d1fad346848e40efe2fc697d95eb6354cb1a3da6 Report why Softnet's socket setup fails (#1443)\n* 538252847f19c8ed79a22ca7b271a095a4952331 Don't sleep after the last IP resolution attempt (#1417)\n* ad9a2937216bce7192e3107378e9048d50a92a19 Validate tart prune --entries before pruning (#1453)\n* 0b08c1a36cdb1f8d7391033e560178056a781575 Reject --serial together with --serial-path (#1452)\n* c5e05006c2b1b27c27f8f917efacb0ab87422472 Skip non-executable paths when resolving binaries (#1451)\n* 2a5418ec192a5f8fc8844cc5d8f52440b9d46416 Report a missing image in tart fqn (#1425)\n* 4ff5c6d1e79e97ee439c5a37d1223cf74c62d9df Prefer exact credHelpers entries over wildcard matches (#1450)\n* b0442e6abcc20aaf52ab6d06e9bc3ad0116c4227 Reject a manifest that doesn't match the digest it was pulled by (#1460)\n* 546bffc3004639cd4421537c3e24c06315585cf8 Don't keep another image's data when resuming a pull (#1435)\n* b4f3e9239b37485066733c3b07e99399c6aeace1 Match WWW-Authenticate directive names case-insensitively (#1474)\n* 085a076b191c4e6a81d95a92135ed9b4c3e06347 Remove dangling tag symlinks when pruning cached OCI images (#1428)\n* 09acf447b0ba6973f29fea9e53fea9af6b6df342 Validate arguments in tart set (#1387)\n* 08c1fa643e738ef799dfe38d8cedadadd6892c28 Add an optional @PPI to --display for HiDPI macOS VMs (#1449)\n* 9796ee0b535c1db8dcbfdc77d864b5957c57ab3c Explain Keychain errors when retrieving credentials (#1431)\n* aabebb2bd3cc7a541449763617e91c32b5a3114e Fail a pull when one of its last disk layers fails (#1436)\n* 0b6ddc33c92cfc229394d356d3124ca7c7a81690 Treat a credential helper's \"credentials not found\" as no credentials (#1462)\n* 2c9bfc44e3afe7c832cf84ddd3abb7945c03317f Don't report network errors as invalid credentials in tart login (#1455)\n* b73b590ee2a2fbf376660d01b5a7c84f2a292c2c Print readable DHCPD leases parse errors (#1454)\n* 6a38bafebe959db44d1360940e769b62ac086b57 Skip disk probes in tart list --quiet (#1430)\n* a8d03d4a1ae34705e153a376437cee3b4f6c4f63 Update dependencies flagged by Dependabot (#1445)", "release_date": "2026-12-10T00:09:00Z", "release_url": "https://github.com/openai/tart/releases/tag/2.43.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 8448, "forks": 474, "issues": 123, "at": "2026-12-24T19:46:37Z"}, {"stars": 8448, "forks": 474, "issues": 123, "at": "2026-12-24T19:47:03Z"}, {"stars": 8448, "forks": 474, "issues": 123, "at": "2026-12-24T19:47:28Z"}, {"stars": 8448, "forks": 475, "issues": 123, "at": "2026-12-25T00:05:29Z"}, {"stars": 8448, "forks": 475, "issues": 123, "at": "2026-12-25T00:05:53Z"}, {"stars": 8448, "forks": 475, "issues": 123, "at": "2026-12-25T00:06:18Z"}, {"stars": 8449, "forks": 476, "issues": 134, "at": "2026-12-25T05:50:47Z"}, {"stars": 8449, "forks": 476, "issues": 134, "at": "2026-12-25T05:51:11Z"}, {"stars": 8449, "forks": 476, "issues": 134, "at": "2026-12-25T05:51:35Z"}, {"stars": 8452, "forks": 477, "issues": 134, "at": "2026-12-25T13:33:23Z"}, {"stars": 8452, "forks": 477, "issues": 134, "at": "2026-12-25T13:33:48Z"}, {"stars": 8452, "forks": 477, "issues": 134, "at": "2026-12-25T13:34:13Z"}, {"stars": 8454, "forks": 477, "issues": 134, "at": "2026-12-25T19:26:51Z"}, {"stars": 8454, "forks": 477, "issues": 134, "at": "2026-12-25T19:27:15Z"}, {"stars": 8454, "forks": 477, "issues": 134, "at": "2026-12-25T19:27:38Z"}, {"stars": 8455, "forks": 477, "issues": 134, "at": "2026-12-25T19:36:22Z"}, {"stars": 8455, "forks": 477, "issues": 134, "at": "2026-12-25T19:36:49Z"}, {"stars": 8455, "forks": 477, "issues": 134, "at": "2026-12-25T19:37:15Z"}, {"stars": 8454, "forks": 478, "issues": 135, "at": "2026-12-25T23:32:59Z"}, {"stars": 8454, "forks": 478, "issues": 135, "at": "2026-12-25T23:33:25Z"}, {"stars": 8454, "forks": 478, "issues": 135, "at": "2026-12-25T23:33:50Z"}, {"stars": 8454, "forks": 478, "issues": 135, "at": "2026-12-26T03:20:08Z"}, {"stars": 8454, "forks": 478, "issues": 135, "at": "2026-12-26T03:20:34Z"}, {"stars": 8454, "forks": 478, "issues": 135, "at": "2026-12-26T03:20:59Z"}, {"stars": 8457, "forks": 478, "issues": 135, "at": "2026-12-26T10:33:50Z"}, {"stars": 8457, "forks": 478, "issues": 135, "at": "2026-12-26T10:34:18Z"}, {"stars": 8457, "forks": 478, "issues": 135, "at": "2026-12-26T10:34:45Z"}, {"stars": 8459, "forks": 478, "issues": 135, "at": "2026-12-26T16:38:02Z"}, {"stars": 8459, "forks": 478, "issues": 135, "at": "2026-12-26T16:38:29Z"}, {"stars": 8459, "forks": 478, "issues": 135, "at": "2026-12-26T16:38:56Z"}, {"stars": 8459, "forks": 478, "issues": 135, "at": "2026-12-26T20:47:17Z"}, {"stars": 8459, "forks": 478, "issues": 135, "at": "2026-12-26T20:47:45Z"}, {"stars": 8459, "forks": 478, "issues": 135, "at": "2026-12-26T20:48:10Z"}, {"stars": 8461, "forks": 479, "issues": 136, "at": "2026-12-27T00:36:18Z"}, {"stars": 8461, "forks": 479, "issues": 136, "at": "2026-12-27T00:36:46Z"}, {"stars": 8461, "forks": 479, "issues": 136, "at": "2026-12-27T00:37:12Z"}, {"stars": 8463, "forks": 479, "issues": 136, "at": "2026-12-27T06:32:33Z"}, {"stars": 8463, "forks": 479, "issues": 136, "at": "2026-12-27T06:32:59Z"}, {"stars": 8463, "forks": 479, "issues": 136, "at": "2026-12-27T06:33:26Z"}, {"stars": 8466, "forks": 479, "issues": 138, "at": "2026-12-27T13:22:27Z"}, {"stars": 8466, "forks": 479, "issues": 138, "at": "2026-12-27T13:22:54Z"}, {"stars": 8466, "forks": 479, "issues": 138, "at": "2026-12-27T13:23:20Z"}, {"stars": 8466, "forks": 479, "issues": 138, "at": "2026-12-27T13:55:05Z"}, {"stars": 8466, "forks": 479, "issues": 138, "at": "2026-12-27T13:55:31Z"}, {"stars": 8466, "forks": 479, "issues": 138, "at": "2026-12-27T13:55:57Z"}, {"stars": 8470, "forks": 480, "issues": 139, "at": "2026-12-27T18:49:56Z"}, {"stars": 8470, "forks": 480, "issues": 139, "at": "2026-12-27T18:50:22Z"}, {"stars": 8470, "forks": 480, "issues": 139, "at": "2026-12-27T18:50:50Z"}, {"stars": 8470, "forks": 480, "issues": 139, "at": "2026-12-27T19:52:50Z"}, {"stars": 8470, "forks": 480, "issues": 139, "at": "2026-12-27T19:53:58Z"}, {"stars": 8470, "forks": 480, "issues": 139, "at": "2026-12-27T19:54:56Z"}, {"stars": 8471, "forks": 481, "issues": 142, "at": "2026-12-27T21:49:23Z"}, {"stars": 8471, "forks": 481, "issues": 142, "at": "2026-12-27T21:50:16Z"}, {"stars": 8471, "forks": 481, "issues": 142, "at": "2026-12-27T21:51:07Z"}, {"stars": 8471, "forks": 481, "issues": 142, "at": "2026-12-27T22:07:40Z"}, {"stars": 8471, "forks": 481, "issues": 142, "at": "2026-12-27T22:08:30Z"}, {"stars": 8471, "forks": 481, "issues": 142, "at": "2026-12-27T22:09:17Z"}, {"stars": 8474, "forks": 481, "issues": 142, "at": "2026-12-27T22:50:41Z"}, {"stars": 8483, "forks": 482, "issues": 144, "at": "2026-12-28T07:54:03Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

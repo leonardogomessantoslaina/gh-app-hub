@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>ONSET · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/368331992?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>ONSET</h1>
-        <div class="muted">ONSET-TWITCH · ONSET-TWITCH/ONSET</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/368331992?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>ONSET</h1>
+          <div class="muted">ONSET-TWITCH · ONSET-TWITCH/ONSET</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (build-2011 · 64,0 MB)">⬇ APK</span><span class="release-tag">build-2011</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/ONSET-TWITCH/ONSET/releases/download/build-2011/onset-arm64.apk" download rel="noopener" title="Baixar o APK de ONSET (build-2011 · 64,0 MB)">⬇ Baixar APK (build-2011 · 64,0 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ONSET-TWITCH/ONSET" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://onsetapp.app" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/ONSET-TWITCH/ONSET" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/ONSET-TWITCH/ONSET/releases/download/build-2011/onset-arm64.apk" download rel="noopener" title="Baixar o APK de ONSET (build-2011 · 64,0 MB)">⬇ Baixar APK (build-2011 · 64,0 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ONSET-TWITCH/ONSET" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://onsetapp.app" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/ONSET-TWITCH/ONSET" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The low-latency Twitch client for Android. A native player that shows your delay to the streamer, full chat with 7TV, BTTV and FFZ emotes, mod tools, VODs, clips, notifications and tablet support. Free and open source, a fork of Frosty. Not affiliated with Twitch.</p>
     <div class="metrics">
       <div class="metric"><b>★ 32</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 2</b><span>forks</span></div>
-      <div class="metric"><b>Dart</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Dart</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=7tv">#7tv</a><a class="tag" href="../../../index.html?q=amazon-ivs">#amazon-ivs</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=betterttv">#betterttv</a><a class="tag" href="../../../index.html?q=bttv">#bttv</a><a class="tag" href="../../../index.html?q=dart">#dart</a><a class="tag" href="../../../index.html?q=emotes">#emotes</a><a class="tag" href="../../../index.html?q=ffz">#ffz</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=flutter-apps">#flutter-apps</a><a class="tag" href="../../../index.html?q=frankerfacez">#frankerfacez</a><a class="tag" href="../../../index.html?q=live-streaming">#live-streaming</a><a class="tag" href="../../../index.html?q=low-latency">#low-latency</a><a class="tag" href="../../../index.html?q=picture-in-picture">#picture-in-picture</a><a class="tag" href="../../../index.html?q=twitch">#twitch</a><a class="tag" href="../../../index.html?q=twitch-app">#twitch-app</a><a class="tag" href="../../../index.html?q=twitch-chat">#twitch-chat</a><a class="tag" href="../../../index.html?q=twitch-client">#twitch-client</a><a class="tag" href="../../../index.html?q=twitch-player">#twitch-player</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -124,6 +118,20 @@ Votre temps de visionnage compte à plus d’endroits, et un live reprend tout s
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/ONSET-TWITCH/ONSET/releases/download/build-2011/onset-arm64.apk" download rel="noopener">⬇ onset-arm64.apk</a><span class="muted">64,0 MB</span></li><li class="asset-item"><a href="https://github.com/ONSET-TWITCH/ONSET/releases/download/build-2011/onset-arm64.apk.sha256" download rel="noopener">⬇ onset-arm64.apk.sha256</a><span class="muted">65 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The low-latency Twitch client for Android. A native player that shows your delay to the streamer, full chat with 7TV, BTTV and FFZ emotes, mod tools, VODs, clips, notifications and tablet support. Free and open source, a fork of Frosty. Not affiliated with Twitch.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=7tv">#7tv</a><a class="tag" href="../../../index.html?q=amazon-ivs">#amazon-ivs</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=betterttv">#betterttv</a><a class="tag" href="../../../index.html?q=bttv">#bttv</a><a class="tag" href="../../../index.html?q=dart">#dart</a><a class="tag" href="../../../index.html?q=emotes">#emotes</a><a class="tag" href="../../../index.html?q=ffz">#ffz</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=flutter-apps">#flutter-apps</a><a class="tag" href="../../../index.html?q=frankerfacez">#frankerfacez</a><a class="tag" href="../../../index.html?q=live-streaming">#live-streaming</a><a class="tag" href="../../../index.html?q=low-latency">#low-latency</a><a class="tag" href="../../../index.html?q=picture-in-picture">#picture-in-picture</a><a class="tag" href="../../../index.html?q=twitch">#twitch</a><a class="tag" href="../../../index.html?q=twitch-app">#twitch-app</a><a class="tag" href="../../../index.html?q=twitch-chat">#twitch-chat</a><a class="tag" href="../../../index.html?q=twitch-client">#twitch-client</a><a class="tag" href="../../../index.html?q=twitch-player">#twitch-player</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">5 leituras · 32 agora</span></div>
@@ -131,13 +139,22 @@ Votre temps de visionnage compte à plus d’endroits, et un live reprend tout s
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="ONSET-TWITCH/ONSET" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/ONSET-TWITCH/ONSET/releases/download/build-2011/onset-arm64.apk" download rel="noopener" title="Baixar o APK de ONSET (build-2011 · 64,0 MB)">⬇ Baixar APK (build-2011 · 64,0 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "ONSET-TWITCH/ONSET", "name": "ONSET", "owner": "ONSET-TWITCH", "description": "The low-latency Twitch client for Android. A native player that shows your delay to the streamer, full chat with 7TV, BTTV and FFZ emotes, mod tools, VODs, clips, notifications and tablet support. Free and open source, a fork of Frosty. Not affiliated with Twitch.", "html_url": "https://github.com/ONSET-TWITCH/ONSET", "homepage": "https://onsetapp.app", "stars": 32, "forks": 2, "language": "Dart", "topics": ["7tv", "amazon-ivs", "android", "android-app", "betterttv", "bttv", "dart", "emotes", "ffz", "flutter", "flutter-apps", "frankerfacez", "live-streaming", "low-latency", "picture-in-picture", "twitch", "twitch-app", "twitch-chat", "twitch-client", "twitch-player"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/368331992?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-28T07:55:58Z", "last_pushed": "2026-12-28T01:43:57Z", "created_at": "2026-10-30T22:39:36Z", "updated_at": "2026-12-27T15:05:35Z", "apk_url": "https://github.com/ONSET-TWITCH/ONSET/releases/download/build-2011/onset-arm64.apk", "apk_name": "onset-arm64.apk", "apk_size": 67091816, "apk_version": "build-2011", "apk_checked_at": "2026-12-28T02:47:51Z", "release_tag": "build-2011", "release_name": "ONSET 1.3.5 (build 2011)", "release_body": "Your watch time now counts in more places, and a stream picks up by itself when your connection comes back.\n\n### Improvements\n\n- **Watch streaks, channel points and Drops in more places:** your time now counts in the mini player and in multistream too. Twitch counts two streams at a time, so in multistream those are the one you hear and one other.\n- **The bonus chest follows you:** with automatic collection on, ONSET also collects it in the mini player, in multistream and in the background.\n- A watch streak shows up as soon as Twitch counts it.\n- [Android] **Casting to a TV:** your watch time keeps counting after you leave the stream’s page, and pause and play in the notification control the TV.\n\n### Fixes\n\n- When your connection drops, the stream waits and starts again by itself. A stream you paused stays paused.\n- Opening ONSET without a connection no longer logs you out.\n- After you switch accounts, the other account’s watch streak no longer shows.\n- [Android] The phone stays awake while it casts, so the stream doesn’t stop when the screen turns off.\n\n### Install\n\n- **New to ONSET:** download `onset-arm64.apk` below and open it. It runs on Android 7.0 or later, on phones and tablets with a 64-bit ARM (arm64) processor.\n- **Already installed:** ONSET offers this update on its own, or tap **Check for updates** in `Settings › Other`.\n- **Obtainium:** [add ONSET to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/ONSET-TWITCH/ONSET) to get new releases there.\n\nSHA-256 of `onset-arm64.apk`: `b34c8f3d54f9b678b36ad3b86478e8c34dfde2467b1327a714bcb5987af63caf`\n\n<details>\n<summary>Notes en français<\/summary>\n\nVotre temps de visionnage compte à plus d’endroits, et un live reprend tout seul quand votre connexion revient.\n\n### Améliorations\n\n- **Séries, points de chaîne et Drops à plus d’endroits** : votre temps compte aussi dans le mini-lecteur et en multi-live. Twitch compte deux lives à la fois : en multi-live, ce sont celui que vous entendez et un autre.\n- **Le coffre bonus vous suit** : si la récupération automatique est activée, ONSET le récupère aussi dans le mini-lecteur, en multi-live et en arrière-plan.\n- Une série de visionnage s’affiche dès que Twitch la compte.\n- [Android] **Diffusion sur un téléviseur** : votre temps continue de compter quand vous quittez la page du live, et les boutons pause et lecture de la notification commandent le téléviseur.\n\n### Corrections\n\n- Quand votre connexion coupe, le live attend et reprend tout seul. Un live en pause reste en pause.\n- Ouvrir ONSET sans connexion ne vous déconnecte plus de votre compte.\n- Après un changement de compte, la série de visionnage de l’autre compte ne s’affiche plus.\n- [Android] Le téléphone reste actif pendant la diffusion : le live ne s’arrête plus quand l’écran s’éteint.\n\n<\/details>", "release_date": "2026-12-28T01:43:57Z", "release_url": "https://github.com/ONSET-TWITCH/ONSET/releases/tag/build-2011", "release_prerelease": 0, "release_assets": [{"name": "onset-arm64.apk", "size": 67091816, "url": "https://github.com/ONSET-TWITCH/ONSET/releases/download/build-2011/onset-arm64.apk"}, {"name": "onset-arm64.apk.sha256", "size": 65, "url": "https://github.com/ONSET-TWITCH/ONSET/releases/download/build-2011/onset-arm64.apk.sha256"}], "android_stores": [], "snapshots": [{"stars": 32, "forks": 2, "issues": 7, "at": "2026-12-27T22:51:33Z"}, {"stars": 32, "forks": 2, "issues": 7, "at": "2026-12-28T02:46:53Z"}, {"stars": 32, "forks": 2, "issues": 7, "at": "2026-12-28T02:48:50Z"}, {"stars": 32, "forks": 2, "issues": 7, "at": "2026-12-28T07:54:03Z"}, {"stars": 32, "forks": 2, "issues": 7, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

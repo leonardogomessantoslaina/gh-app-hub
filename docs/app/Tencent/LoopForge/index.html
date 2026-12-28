@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>LoopForge · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/18461506?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>LoopForge</h1>
-        <div class="muted">Tencent · Tencent/LoopForge</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/18461506?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>LoopForge</h1>
+          <div class="muted">Tencent · Tencent/LoopForge</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.4.6</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Tencent/LoopForge" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://loopforge.cn" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Tencent/LoopForge" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Tencent/LoopForge" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://loopforge.cn" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/Tencent/LoopForge" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Self-hosted workflows for coding-agent delivery. Orchestrate CodeBuddy, Codex and Claude Code with scripts and human approval gates. Includes Local workflows for coding assistants.</p>
     <div class="metrics">
       <div class="metric"><b>★ 7.205</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.042</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent-orchestration">#agent-orchestration</a><a class="tag" href="../../../index.html?q=agentic-workflow">#agentic-workflow</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-coding">#ai-coding</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=code-review">#code-review</a><a class="tag" href="../../../index.html?q=codebuddy">#codebuddy</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=coding-agents">#coding-agents</a><a class="tag" href="../../../index.html?q=cursor">#cursor</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=human-on-the-loop">#human-on-the-loop</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=multi-agent">#multi-agent</a><a class="tag" href="../../../index.html?q=sdlc">#sdlc</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=sop">#sop</a><a class="tag" href="../../../index.html?q=workflow-automation">#workflow-automation</a><a class="tag" href="../../../index.html?q=workflow-engine">#workflow-engine</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -124,6 +118,20 @@ Where `ghcr.io` is slow, set `MIRROR` to a registry host that replaces it (for e
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Self-hosted workflows for coding-agent delivery. Orchestrate CodeBuddy, Codex and Claude Code with scripts and human approval gates. Includes Local workflows for coding assistants.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent-orchestration">#agent-orchestration</a><a class="tag" href="../../../index.html?q=agentic-workflow">#agentic-workflow</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-coding">#ai-coding</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=code-review">#code-review</a><a class="tag" href="../../../index.html?q=codebuddy">#codebuddy</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=coding-agents">#coding-agents</a><a class="tag" href="../../../index.html?q=cursor">#cursor</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=human-on-the-loop">#human-on-the-loop</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=multi-agent">#multi-agent</a><a class="tag" href="../../../index.html?q=sdlc">#sdlc</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=sop">#sop</a><a class="tag" href="../../../index.html?q=workflow-automation">#workflow-automation</a><a class="tag" href="../../../index.html?q=workflow-engine">#workflow-engine</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 7.205 agora</span></div>
@@ -131,13 +139,22 @@ Where `ghcr.io` is slow, set `MIRROR` to a registry host that replaces it (for e
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Tencent/LoopForge" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://loopforge.cn" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "Tencent/LoopForge", "name": "LoopForge", "owner": "Tencent", "description": "Self-hosted workflows for coding-agent delivery. Orchestrate CodeBuddy, Codex and Claude Code with scripts and human approval gates. Includes Local workflows for coding assistants.", "html_url": "https://github.com/Tencent/LoopForge", "homepage": "https://loopforge.cn", "stars": 7205, "forks": 1042, "language": "Go", "topics": ["agent-orchestration", "agentic-workflow", "ai-agents", "ai-coding", "claude-code", "code-review", "codebuddy", "codex", "coding-agents", "cursor", "developer-tools", "human-on-the-loop", "llm", "mcp", "multi-agent", "sdlc", "self-hosted", "sop", "workflow-automation", "workflow-engine"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/18461506?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T07:55:12Z", "last_pushed": "2026-12-28T07:41:45Z", "created_at": "2026-07-28T03:51:01Z", "updated_at": "2026-12-28T07:52:16Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:38Z", "release_tag": "v0.4.6", "release_name": "LoopForge v0.4.6", "release_body": "## Install\n\n```bash\ngit clone --branch v0.4.6 https://github.com/Tencent/LoopForge.git\ncd LoopForge\n./start.sh\n```\n\nPlatform image: `ghcr.io/tencent/loopforge:0.4.6` (pinned in `compose.yaml`).\n\nDigest: `ghcr.io/tencent/loopforge@sha256:87379786ab9e3bf36ca5b1a9b6fff21429cb9d7414c8477daf5559bbff34e745`.\n\nBrowser sidecar: `ghcr.io/tencent/loopforge:browser-0.4.6` (`ghcr.io/tencent/loopforge@sha256:2d2c892a35ed1ea5b705f1408c91e2bc08cb769378db34fe995be8f6bc8c7a0e`).\n\nWhere `ghcr.io` is slow, set `MIRROR` to a registry host that replaces it (for example `MIRROR=ghcr.nju.edu.cn ./start.sh`). This trusts that host: the download is tagged as the pinned name. Check it with `docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/tencent/loopforge:0.4.6` and compare the digest after `@`. For an existing installation, read the [upgrade instructions in CHANGELOG.md](https://github.com/Tencent/LoopForge/blob/v0.4.6/CHANGELOG.md) before starting `v0.4.6`.\n\n## What's Changed\n* fix(web): keep the project when returning to the workbench from settings by @newexploreor in https://github.com/Tencent/LoopForge/pull/1824\n* fix(assistant): track native subagent dispatch lifecycle by @crispinhu27 in https://github.com/Tencent/LoopForge/pull/1844\n* fix(web): show runs waiting for confirmation or with a failed step apart from running ones by @newexploreor in https://github.com/Tencent/LoopForge/pull/1825\n* fix(sop): validate DAGs at publish and show cancelled approvals by @crispinhu27 in https://github.com/Tencent/LoopForge/pull/1892\n* fix(chatbot): 图片大图层支持下载原图 by @newexploreor in https://github.com/Tencent/LoopForge/pull/1900\n* fix(sandbox): 内置配方不再误报「正在构建沙箱镜像」，改为预置镜像缺失的可操作报错 (#1729) by @newexploreor in https://github.com/Tencent/LoopForge/pull/1800\n* feat(approvals): 人工验收/交接节点支持指定确认人（具体用户或角色） by @newexploreor in https://github.com/Tencent/LoopForge/pull/1897\n* fix(mcp): accept top-level query parameters on platform tools by @newexploreor in https://github.com/Tencent/LoopForge/pull/1907\n* fix(assistant): keep LOOPs saved from a chat in the chat's project by @newexploreor in https://github.com/Tencent/LoopForge/pull/1902\n* fix(catalog): let the product LOOP review rework 方案设计 on fresh and upgraded installs by @newexploreor in https://github.com/Tencent/LoopForge/pull/1898\n* fix(sop): keep a full diff and warn when a succeeded run leaves code unpushed by @newexploreor in https://github.com/Tencent/LoopForge/pull/1797\n* fix(web): 同一条 LOOP 的同名角色按节点区分，设置侧栏展开时角色列表不再丢失名称列 by @newexploreor in https://github.com/Tencent/LoopForge/pull/1814\n* docs(cursor): clarify Grok Build personal API key setup by @crispinhu27 in https://github.com/Tencent/LoopForge/pull/1895\n* fix(runtime): forward scoped Git credentials to Codex shells by @crispinhu27 in https://github.com/Tencent/LoopForge/pull/1905\n* feat(assistant): bind skills and keep memory for Main Bot by @newexploreor in https://github.com/Tencent/LoopForge/pull/1910\n* fix(assistant): recover conversations whose native journal overflows the context window by @newexploreor in https://github.com/Tencent/LoopForge/pull/1931\n* feat(codebuddy): 支持企业域 API Key by @crispinhu27 in https://github.com/Tencent/LoopForge/pull/1909\n* perf(workspace): shallow-clone new LOOP work branches by @crispinhu27 in https://github.com/Tencent/LoopForge/pull/1917\n* fix(runtime): disable DeepSeek shell tools in platform mode by @crispinhu27 in https://github.com/Tencent/LoopForge/pull/1930\n* feat(issues): 需求拆解与依赖编排，前置完成后自动启动 LOOP (#1330) by @newexploreor in https://github.com/Tencent/LoopForge/pull/1932\n* fix(web): LOOP 节点卡片与侧栏统一显示跟随责任人的执行器 by @newexploreor in https://github.com/Tencent/LoopForge/pull/1944\n* fix(runner): isolate native preview traffic by @crispinhu27 in https://github.com/Tencent/LoopForge/pull/1946\n* feat(loop): 角色、LOOP 步骤和需求可指定执行机器 by @newexploreor in https://github.com/Tencent/LoopForge/pull/1933\n* fix(antigravity): normalize Gemini base URLs by @crispinhu27 in https://github.com/Tencent/LoopForge/pull/1958\n* fix", "release_date": "2026-12-20T11:09:04Z", "release_url": "https://github.com/Tencent/LoopForge/releases/tag/v0.4.6", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 7177, "forks": 1039, "issues": 753, "at": "2026-12-27T22:52:19Z"}, {"stars": 7191, "forks": 1039, "issues": 753, "at": "2026-12-28T02:48:50Z"}, {"stars": 7205, "forks": 1042, "issues": 758, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

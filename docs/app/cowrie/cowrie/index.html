@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>cowrie · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/13053933?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>cowrie</h1>
-        <div class="muted">cowrie · cowrie/cowrie</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/13053933?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>cowrie</h1>
+          <div class="muted">cowrie · cowrie/cowrie</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v3.1.14</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="cowrie/cowrie" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://www.cowrie.org/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/cowrie/cowrie" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="cowrie/cowrie" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://www.cowrie.org/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/cowrie/cowrie" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Cowrie SSH/Telnet Honeypot https://docs.cowrie.org/</p>
     <div class="metrics">
       <div class="metric"><b>★ 6.988</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.145</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>28/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=attacker">#attacker</a><a class="tag" href="../../../index.html?q=cowrie">#cowrie</a><a class="tag" href="../../../index.html?q=cowrie-ssh">#cowrie-ssh</a><a class="tag" href="../../../index.html?q=deception">#deception</a><a class="tag" href="../../../index.html?q=decoy">#decoy</a><a class="tag" href="../../../index.html?q=honeypot">#honeypot</a><a class="tag" href="../../../index.html?q=kippo">#kippo</a><a class="tag" href="../../../index.html?q=scp">#scp</a><a class="tag" href="../../../index.html?q=security">#security</a><a class="tag" href="../../../index.html?q=sftp">#sftp</a><a class="tag" href="../../../index.html?q=ssh">#ssh</a><a class="tag" href="../../../index.html?q=telnet">#telnet</a><a class="tag" href="../../../index.html?q=telnet-honeypot">#telnet-honeypot</a><a class="tag" href="../../../index.html?q=threat-analysis">#threat-analysis</a><a class="tag" href="../../../index.html?q=threat-sharing">#threat-sharing</a><a class="tag" href="../../../index.html?q=threatintel">#threatintel</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -99,6 +93,20 @@
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Cowrie SSH/Telnet Honeypot https://docs.cowrie.org/</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=attacker">#attacker</a><a class="tag" href="../../../index.html?q=cowrie">#cowrie</a><a class="tag" href="../../../index.html?q=cowrie-ssh">#cowrie-ssh</a><a class="tag" href="../../../index.html?q=deception">#deception</a><a class="tag" href="../../../index.html?q=decoy">#decoy</a><a class="tag" href="../../../index.html?q=honeypot">#honeypot</a><a class="tag" href="../../../index.html?q=kippo">#kippo</a><a class="tag" href="../../../index.html?q=scp">#scp</a><a class="tag" href="../../../index.html?q=security">#security</a><a class="tag" href="../../../index.html?q=sftp">#sftp</a><a class="tag" href="../../../index.html?q=ssh">#ssh</a><a class="tag" href="../../../index.html?q=telnet">#telnet</a><a class="tag" href="../../../index.html?q=telnet-honeypot">#telnet-honeypot</a><a class="tag" href="../../../index.html?q=threat-analysis">#threat-analysis</a><a class="tag" href="../../../index.html?q=threat-sharing">#threat-sharing</a><a class="tag" href="../../../index.html?q=threatintel">#threatintel</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 6.988 agora</span></div>
@@ -106,13 +114,22 @@
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="cowrie/cowrie" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.cowrie.org/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "cowrie/cowrie", "name": "cowrie", "owner": "cowrie", "description": "Cowrie SSH/Telnet Honeypot https://docs.cowrie.org/", "html_url": "https://github.com/cowrie/cowrie", "homepage": "https://www.cowrie.org/", "stars": 6988, "forks": 1145, "language": "Python", "topics": ["attacker", "cowrie", "cowrie-ssh", "deception", "decoy", "honeypot", "kippo", "scp", "security", "sftp", "ssh", "telnet", "telnet-honeypot", "threat-analysis", "threat-sharing", "threatintel"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/13053933?v=4", "source": "auto", "first_seen": "2026-12-28T07:55:02Z", "last_synced": "2026-12-28T07:55:02Z", "last_pushed": "2026-12-28T07:27:54Z", "created_at": "2015-05-12T14:58:09Z", "updated_at": "2026-12-28T07:45:53Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:55:33Z", "release_tag": "v3.1.14", "release_name": "v3.1.14", "release_body": "## What's Changed\n* build(deps): bump cryptography from 50.0.2 to 51.0.1 by @dependabot[bot] in https://github.com/cowrie/cowrie/pull/40903\n* build(deps): bump regex from 2026.12.6 to 2026.12.10 by @dependabot[bot] in https://github.com/cowrie/cowrie/pull/40902\n* build(deps-dev): bump pipdeptree from 4.2.16 to 4.2.21 by @dependabot[bot] in https://github.com/cowrie/cowrie/pull/40901\n* build(deps-dev): bump types-regex from 2026.11.30.20261201 to 2026.12.8.20261209 by @dependabot[bot] in https://github.com/cowrie/cowrie/pull/40900\n* build(deps-dev): bump ruff from 0.17.6 to 0.17.7 by @dependabot[bot] in https://github.com/cowrie/cowrie/pull/40899\n* fix(build): leave __pycache__ out of the sdist and wheel by @micheloosterhof in https://github.com/cowrie/cowrie/pull/40904\n* feat(shell): add the builtin \"enable\" by @thomasfrey-cybersecurity in https://github.com/cowrie/cowrie/pull/40916\n* feat(commands): add atq and atrm by @thomasfrey-cybersecurity in https://github.com/cowrie/cowrie/pull/40917\n* fix(s3): upload files when the credentials have no s3:ListBucket by @Bungic in https://github.com/cowrie/cowrie/pull/40919\n* fix(ulimit): do not crash on ulimit -c by @rxxj25 in https://github.com/cowrie/cowrie/pull/40932\n* feat(commands): add nproc by @ZweeTy23 in https://github.com/cowrie/cowrie/pull/40928\n\n## New Contributors\n* @Bungic made their first contribution in https://github.com/cowrie/cowrie/pull/40919\n* @rxxj25 made their first contribution in https://github.com/cowrie/cowrie/pull/40932\n* @ZweeTy23 made their first contribution in https://github.com/cowrie/cowrie/pull/40928\n\n**Full Changelog**: https://github.com/cowrie/cowrie/compare/v3.1.13...v3.1.14", "release_date": "2026-12-28T04:43:34Z", "release_url": "https://github.com/cowrie/cowrie/releases/tag/v3.1.14", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 6988, "forks": 1145, "issues": 84, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

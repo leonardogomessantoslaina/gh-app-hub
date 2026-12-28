@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>goread · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/96969008?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>goread</h1>
-        <div class="muted">zhashut · zhashut/goread</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/96969008?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>goread</h1>
+          <div class="muted">zhashut · zhashut/goread</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.5.9 · 18,0 MB)">⬇ APK</span><span class="release-tag">v1.5.9</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/zhashut/goread/releases/download/v1.5.9/GoRead-v1.5.9-aarch64.apk" download rel="noopener" title="Baixar o APK de goread (v1.5.9 · 18,0 MB)">⬇ Baixar APK (v1.5.9 · 18,0 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="zhashut/goread" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/zhashut/goread" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/zhashut/goread/releases/download/v1.5.9/GoRead-v1.5.9-aarch64.apk" download rel="noopener" title="Baixar o APK de goread (v1.5.9 · 18,0 MB)">⬇ Baixar APK (v1.5.9 · 18,0 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="zhashut/goread" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn" id="detail-gh-btn" href="https://github.com/zhashut/goread" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">GoRead is a lightweight reader application designed specifically for local e‑book reading.</p>
     <div class="metrics">
       <div class="metric"><b>★ 643</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 32</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>31/10/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>31/10/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=bookshelf">#bookshelf</a><a class="tag" href="../../../index.html?q=ebook-reader">#ebook-reader</a><a class="tag" href="../../../index.html?q=epub">#epub</a><a class="tag" href="../../../index.html?q=ios-app">#ios-app</a><a class="tag" href="../../../index.html?q=offline-reading">#offline-reading</a><a class="tag" href="../../../index.html?q=pdf">#pdf</a><a class="tag" href="../../../index.html?q=reader">#reader</a><a class="tag" href="../../../index.html?q=tauri-v2">#tauri-v2</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -124,6 +118,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/zhashut/goread/releases/download/v1.5.9/GoRead-v1.5.9-aarch64.apk" download rel="noopener">⬇ GoRead-v1.5.9-aarch64.apk</a><span class="muted">18,0 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">GoRead is a lightweight reader application designed specifically for local e‑book reading.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=bookshelf">#bookshelf</a><a class="tag" href="../../../index.html?q=ebook-reader">#ebook-reader</a><a class="tag" href="../../../index.html?q=epub">#epub</a><a class="tag" href="../../../index.html?q=ios-app">#ios-app</a><a class="tag" href="../../../index.html?q=offline-reading">#offline-reading</a><a class="tag" href="../../../index.html?q=pdf">#pdf</a><a class="tag" href="../../../index.html?q=reader">#reader</a><a class="tag" href="../../../index.html?q=tauri-v2">#tauri-v2</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 643 agora</span></div>
@@ -131,13 +139,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="zhashut/goread" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/zhashut/goread/releases/download/v1.5.9/GoRead-v1.5.9-aarch64.apk" download rel="noopener" title="Baixar o APK de goread (v1.5.9 · 18,0 MB)">⬇ Baixar APK (v1.5.9 · 18,0 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "zhashut/goread", "name": "goread", "owner": "zhashut", "description": "GoRead is a lightweight reader application designed specifically for local e‑book reading.", "html_url": "https://github.com/zhashut/goread", "homepage": "", "stars": 643, "forks": 32, "language": "TypeScript", "topics": ["android-app", "bookshelf", "ebook-reader", "epub", "ios-app", "offline-reading", "pdf", "reader", "tauri-v2"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/96969008?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:38Z", "last_synced": "2026-12-28T07:55:53Z", "last_pushed": "2026-10-31T09:06:41Z", "created_at": "2025-10-07T05:56:59Z", "updated_at": "2026-12-26T16:58:11Z", "apk_url": "https://github.com/zhashut/goread/releases/download/v1.5.9/GoRead-v1.5.9-aarch64.apk", "apk_name": "GoRead-v1.5.9-aarch64.apk", "apk_size": 18826463, "apk_version": "v1.5.9", "apk_checked_at": "2026-12-27T22:52:57Z", "release_tag": "v1.5.9", "release_name": "GoRead v1.5.9", "release_body": "## GoRead v1.5.9\r\n\r\n### 🚀 新增\r\n\r\n#### 听书：系统媒体通知与锁屏控制（Android / iOS）\r\n\r\n- 朗读时提供系统媒体通知与锁屏播放卡片：书名、章节、当前句与章节进度，支持播放、暂停、停止、上一章/下一章及进度拖动；Android 通知还带封面大图标。\r\n- 章节进度按已读文本比例推进，章节时长按语速估算，并在播放中自动校准、按「引擎 + 语音 + 语言」记住。\r\n- Android 13+ 在设置页新增朗读通知权限项，未授权时可一键申请或跳转系统通知设置。\r\n\r\n#### EPUB3 固定版式\r\n\r\n- 自动识别固定版式章节，按书籍声明的逻辑尺寸渲染后等比缩放适配阅读区；内容超出声明视口时整页展开不裁切，且不覆盖书籍自身排版。\r\n\r\n#### EPUB3 阅读顺序\r\n\r\n- spine 中的导航文档不再作为正文出现：翻页、阅读进度与听书都会跳过，章节索引保持稳定，书签与已有进度不受影响。\r\n- 目录与正文中的章内锚点（脚注、交叉引用）可以正确跳转。\r\n\r\n#### 阅读页外观\r\n\r\n- 阅读页全屏统一底色，页边界改用纸张投影（深色主题为淡描边），PDF 暗色纸色与其他格式一致。\r\n- 状态栏与阅读页同底色，图标明暗随底色与浮层自动切换，离开阅读页恢复系统默认。\r\n\r\n### 🐛 修复\r\n\r\n#### 听书\r\n\r\n- 修复进度条跨章归零、章节内提前满格、拖动定位偏差，以及 Web Speech 下的进度问题。\r\n- 修复翻页、回到前台、后台跨章后朗读位置与高亮丢失，以及从章节中间起播时的重复朗读。\r\n- 修复被其他应用抢占音频焦点后朗读暂停且通知不再恢复，以及通知文案与封面不更新。\r\n\r\n#### 阅读器\r\n\r\n- 修复显示状态栏时横向阅读页底部文字被裁切、部分机型阅读页被黑色遮罩遮挡，以及挖孔屏遮挡首行与横屏行首/行尾。\r\n- 修复 EPUB 分页模式长按选字时页面抖动。\r\n\r\n#### iOS\r\n\r\n- 修复状态栏隐藏不生效、音量键翻页会改变系统音量并弹出音量条；外部文件、安全区与存储权限桥接与 Android 对齐。\r\n\r\n### ⚡ 性能\r\n\r\n- 听书按章反复读取缓存时不再每次回写访问时间，减少磁盘写 I/O。", "release_date": "2026-10-21T15:40:09Z", "release_url": "https://github.com/zhashut/goread/releases/tag/v1.5.9", "release_prerelease": 0, "release_assets": [{"name": "GoRead-v1.5.9-aarch64.apk", "size": 18826463, "url": "https://github.com/zhashut/goread/releases/download/v1.5.9/GoRead-v1.5.9-aarch64.apk"}], "android_stores": [], "snapshots": [{"stars": 643, "forks": 32, "issues": 1, "at": "2026-12-27T22:52:19Z"}, {"stars": 643, "forks": 32, "issues": 1, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

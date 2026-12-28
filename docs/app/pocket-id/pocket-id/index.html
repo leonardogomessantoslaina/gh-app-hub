@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>pocket-id · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/197418917?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>pocket-id</h1>
-        <div class="muted">pocket-id · pocket-id/pocket-id</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/197418917?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>pocket-id</h1>
+          <div class="muted">pocket-id · pocket-id/pocket-id</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v3.5.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="pocket-id/pocket-id" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://pocket-id.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/pocket-id/pocket-id" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="pocket-id/pocket-id" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://pocket-id.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/pocket-id/pocket-id" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The most user-friendly OpenID Connect Certified™ and OAuth 2.0 provider that lets users sign in to your applications with passkeys.</p>
     <div class="metrics">
       <div class="metric"><b>★ 11.290</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 396</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>BSD-2-Clause</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=authentication">#authentication</a><a class="tag" href="../../../index.html?q=authorization">#authorization</a><a class="tag" href="../../../index.html?q=idp">#idp</a><a class="tag" href="../../../index.html?q=oauth2">#oauth2</a><a class="tag" href="../../../index.html?q=oidc">#oidc</a><a class="tag" href="../../../index.html?q=passkeys">#passkeys</a><a class="tag" href="../../../index.html?q=security">#security</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -109,6 +103,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_windows_amd64.exe" download rel="noopener">⬇ pocket-id_windows_amd64.exe</a><span class="muted">72,4 MB</span></li><li class="asset-item"><a href="https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_windows_arm64.exe" download rel="noopener">⬇ pocket-id_windows_arm64.exe</a><span class="muted">67,0 MB</span></li><li class="asset-item"><a href="https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/checksums.txt" download rel="noopener">⬇ checksums.txt</a><span class="muted">2 KB</span></li><li class="asset-item"><a href="https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_3.5.0_darwin_amd64.sbom.spdx.json" download rel="noopener">⬇ pocket-id_3.5.0_darwin_amd64.sbom.spdx.json</a><span class="muted">369 KB</span></li><li class="asset-item"><a href="https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_3.5.0_darwin_arm64.sbom.spdx.json" download rel="noopener">⬇ pocket-id_3.5.0_darwin_arm64.sbom.spdx.json</a><span class="muted">369 KB</span></li><li class="asset-item"><a href="https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_3.5.0_freebsd_amd64.sbom.spdx.json" download rel="noopener">⬇ pocket-id_3.5.0_freebsd_amd64.sbom.spdx.json</a><span class="muted">371 KB</span></li><li class="asset-item"><a href="https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_3.5.0_freebsd_arm64.sbom.spdx.json" download rel="noopener">⬇ pocket-id_3.5.0_freebsd_arm64.sbom.spdx.json</a><span class="muted">371 KB</span></li><li class="asset-item"><a href="https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_3.5.0_linux_386.sbom.spdx.json" download rel="noopener">⬇ pocket-id_3.5.0_linux_386.sbom.spdx.json</a><span class="muted">371 KB</span></li><li class="asset-item"><a href="https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_3.5.0_linux_amd64.sbom.spdx.json" download rel="noopener">⬇ pocket-id_3.5.0_linux_amd64.sbom.spdx.json</a><span class="muted">371 KB</span></li><li class="asset-item"><a href="https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_3.5.0_linux_arm64.sbom.spdx.json" download rel="noopener">⬇ pocket-id_3.5.0_linux_arm64.sbom.spdx.json</a><span class="muted">371 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The most user-friendly OpenID Connect Certified™ and OAuth 2.0 provider that lets users sign in to your applications with passkeys.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=authentication">#authentication</a><a class="tag" href="../../../index.html?q=authorization">#authorization</a><a class="tag" href="../../../index.html?q=idp">#idp</a><a class="tag" href="../../../index.html?q=oauth2">#oauth2</a><a class="tag" href="../../../index.html?q=oidc">#oidc</a><a class="tag" href="../../../index.html?q=passkeys">#passkeys</a><a class="tag" href="../../../index.html?q=security">#security</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 11.290 agora</span></div>
@@ -116,13 +124,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="pocket-id/pocket-id" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://pocket-id.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "pocket-id/pocket-id", "name": "pocket-id", "owner": "pocket-id", "description": "The most user-friendly OpenID Connect Certified™ and OAuth 2.0 provider that lets users sign in to your applications with passkeys.", "html_url": "https://github.com/pocket-id/pocket-id", "homepage": "https://pocket-id.org", "stars": 11290, "forks": 396, "language": "Go", "topics": ["authentication", "authorization", "idp", "oauth2", "oidc", "passkeys", "security", "self-hosted"], "license": "BSD-2-Clause", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/197418917?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T07:55:10Z", "last_pushed": "2026-12-28T07:35:51Z", "created_at": "2024-08-11T18:57:32Z", "updated_at": "2026-12-28T07:46:23Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:13Z", "release_tag": "v3.5.0", "release_name": "v3.5.0", "release_body": "This release contains many security related fixes, found with LLMs. All the findings don't have a big impact but in the age of AI supported attacks it's better to be safe than sorry. One [advisory](https://github.com/pocket-id/pocket-id/security/advisories/GHSA-hc9r-cfgp-8fg8) has been published.\r\n### Features\r\n\r\n- add a token revocation endpoint ([3cb7b41](https://github.com/pocket-id/pocket-id/commit/3cb7b41016dbc7cce82275e6127f896ebf511f65) by @stonith404)\r\n\r\n### Bug Fixes\r\n\r\n- show new API keys on a single line ([d41e9e8](https://github.com/pocket-id/pocket-id/commit/d41e9e82b3a6398999597711834a89b971739352) by @stonith404)\r\n- members of an LDAP group with an invalid name are no longer synced ([\\#2052](https://github.com/pocket-id/pocket-id/pull/2052) by @libnewton)\r\n- signup links can add users to any group with only users:invite ([\\#2056](https://github.com/pocket-id/pocket-id/pull/2056) by @libnewton)\r\n- a user with more than 10 emails stops the SCIM sync ([\\#2048](https://github.com/pocket-id/pocket-id/pull/2048) by @libnewton)\r\n- signing out everywhere fails for users with very many grants ([\\#2049](https://github.com/pocket-id/pocket-id/pull/2049) by @libnewton)\r\n- a very long LDAP email stops the sync for everyone on Postgres ([\\#2051](https://github.com/pocket-id/pocket-id/pull/2051) by @libnewton)\r\n- an LDAP group name that is already taken stops the sync ([\\#2053](https://github.com/pocket-id/pocket-id/pull/2053) by @libnewton)\r\n- login codes still work after signing a user out everywhere ([\\#2058](https://github.com/pocket-id/pocket-id/pull/2058) by @libnewton)\r\n- the device code consent page does not mention the other device ([\\#2059](https://github.com/pocket-id/pocket-id/pull/2059) by @libnewton)\r\n- waiting device sign-ins can block other requests between replicas ([\\#2061](https://github.com/pocket-id/pocket-id/pull/2061) by @libnewton)\r\n- LDAP sync marks an email the user entered themselves as verified ([9499bc9](https://github.com/pocket-id/pocket-id/commit/9499bc9293b6597768aededa903118869c73cb6a) by @stonith404)\r\n- apps can sign users out without asking with an ID token from another session ([ab81c0e](https://github.com/pocket-id/pocket-id/commit/ab81c0ecec284442f19c51d34a2289e5736d0a32) by @stonith404)\r\n- signing a user out everywhere leaves them signed in to apps they opened without staying signed in ([c5b18c2](https://github.com/pocket-id/pocket-id/commit/c5b18c254d31d4a278694b9ab819ba0f8496402b) by @stonith404)\r\n- closing the connection while signing out can leave the session's apps signed in ([3ca9807](https://github.com/pocket-id/pocket-id/commit/3ca98073d9f1e4e5bdc17cc8e9f764cf7e782d5e) by @stonith404)\r\n- a U2F security key can pass as any certified model of its vendor ([a014a4a](https://github.com/pocket-id/pocket-id/commit/a014a4a742f6d161698525fec46bcc65259089a1) by @stonith404)\r\n- callback URL wildcards ignore letters, digits and underscores that follow them ([0ca3a33](https://github.com/pocket-id/pocket-id/commit/0ca3a3309d1d0cfcd3a7118fbf04cacbc07319ba) by @stonith404)\r\n- the import confirmation shows the database password ([d432c92](https://github.com/pocket-id/pocket-id/commit/d432c92a3f3f5ea421b01ca3d5daf66afff9fed9) by @stonith404)\r\n- a used client assertion can be replayed shortly after it expires ([5f3daf1](https://github.com/pocket-id/pocket-id/commit/5f3daf172e1a1e8b2b26c17e5fbca0e042bba6ed) by @stonith404)\r\n- device authorization requests reveal whether an API exists ([e14f07f](https://github.com/pocket-id/pocket-id/commit/e14f07fcb4143ce8aff772d7429de29e56eabff2) by @stonith404)\r\n- a request held open while signing out everywhere still gets a lasting grant ([fe6a5c5](https://github.com/pocket-id/pocket-id/commit/fe6a5c5f2a39d8140bdcbcb56833a5d5971f25e2) by @stonith404)\r\n- apps are not told about sign-outs when many users lose access at once ([c6eb2e1](https://github.com/pocket-id/pocket-id/commit/c6eb2e1feed121d83f21b00e423f2242c5f312c4) by @stonith404)\r\n- a stolen session token ca", "release_date": "2026-12-27T21:09:39Z", "release_url": "https://github.com/pocket-id/pocket-id/releases/tag/v3.5.0", "release_prerelease": 0, "release_assets": [{"name": "pocket-id_windows_amd64.exe", "size": 75889152, "url": "https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_windows_amd64.exe"}, {"name": "pocket-id_windows_arm64.exe", "size": 70268416, "url": "https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_windows_arm64.exe"}, {"name": "checksums.txt", "size": 2396, "url": "https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/checksums.txt"}, {"name": "pocket-id_3.5.0_darwin_amd64.sbom.spdx.json", "size": 377882, "url": "https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_3.5.0_darwin_amd64.sbom.spdx.json"}, {"name": "pocket-id_3.5.0_darwin_arm64.sbom.spdx.json", "size": 377882, "url": "https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_3.5.0_darwin_arm64.sbom.spdx.json"}, {"name": "pocket-id_3.5.0_freebsd_amd64.sbom.spdx.json", "size": 379961, "url": "https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_3.5.0_freebsd_amd64.sbom.spdx.json"}, {"name": "pocket-id_3.5.0_freebsd_arm64.sbom.spdx.json", "size": 379961, "url": "https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_3.5.0_freebsd_arm64.sbom.spdx.json"}, {"name": "pocket-id_3.5.0_linux_386.sbom.spdx.json", "size": 379592, "url": "https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_3.5.0_linux_386.sbom.spdx.json"}, {"name": "pocket-id_3.5.0_linux_amd64.sbom.spdx.json", "size": 380024, "url": "https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_3.5.0_linux_amd64.sbom.spdx.json"}, {"name": "pocket-id_3.5.0_linux_arm64.sbom.spdx.json", "size": 380024, "url": "https://github.com/pocket-id/pocket-id/releases/download/v3.5.0/pocket-id_3.5.0_linux_arm64.sbom.spdx.json"}], "android_stores": [], "snapshots": [{"stars": 11285, "forks": 396, "issues": 78, "at": "2026-12-27T22:52:19Z"}, {"stars": 11285, "forks": 396, "issues": 78, "at": "2026-12-28T02:48:50Z"}, {"stars": 11290, "forks": 396, "issues": 78, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

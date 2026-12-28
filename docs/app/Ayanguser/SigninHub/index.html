@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>SigninHub · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/283120995?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>SigninHub</h1>
-        <div class="muted">Ayanguser · Ayanguser/SigninHub</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/283120995?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>SigninHub</h1>
+          <div class="muted">Ayanguser · Ayanguser/SigninHub</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v3.2.3 · 2,3 MB)">⬇ APK</span><span class="release-tag">v3.2.3</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/Ayanguser/SigninHub/releases/download/v3.2.3/SigninHub-v3.2.3-406.apk" download rel="noopener" title="Baixar o APK de SigninHub (v3.2.3 · 2,3 MB)">⬇ Baixar APK (v3.2.3 · 2,3 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Ayanguser/SigninHub" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://aydylan.pages.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Ayanguser/SigninHub" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/Ayanguser/SigninHub/releases/download/v3.2.3/SigninHub-v3.2.3-406.apk" download rel="noopener" title="Baixar o APK de SigninHub (v3.2.3 · 2,3 MB)">⬇ Baixar APK (v3.2.3 · 2,3 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Ayanguser/SigninHub" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://aydylan.pages.dev" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/Ayanguser/SigninHub" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">纯手机端 AI 平台自动签到助手：WorkBuddy、Trae Solo、Qoder、MiniMax、华为码道、智谱清言、百度搭子、TeleAgent、小浣熊、讯飞 Loomy、AStudio。一键签到、每日打卡、多账号、签到记录与积分统计、任务中心、应用内更新，无需电脑与服务器。</p>
     <div class="metrics">
       <div class="metric"><b>★ 205</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 25</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>15/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>15/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=auto-checkin">#auto-checkin</a><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=check-in">#check-in</a><a class="tag" href="../../../index.html?q=checkin">#checkin</a><a class="tag" href="../../../index.html?q=daily-checkin">#daily-checkin</a><a class="tag" href="../../../index.html?q=dumate">#dumate</a><a class="tag" href="../../../index.html?q=huawei">#huawei</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=minimax">#minimax</a><a class="tag" href="../../../index.html?q=qoder">#qoder</a><a class="tag" href="../../../index.html?q=sign-in">#sign-in</a><a class="tag" href="../../../index.html?q=signin">#signin</a><a class="tag" href="../../../index.html?q=teleagent">#teleagent</a><a class="tag" href="../../../index.html?q=trae">#trae</a><a class="tag" href="../../../index.html?q=workbuddy">#workbuddy</a><a class="tag" href="../../../index.html?q=xiaohuanxiong">#xiaohuanxiong</a><a class="tag" href="../../../index.html?q=zhipu">#zhipu</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -108,6 +102,20 @@ SHA-256  7fe2d626c85fd321759858369acce7b0ede7bfebac2f48da692cfb69f88eb96c
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Ayanguser/SigninHub/releases/download/v3.2.3/SigninHub-v3.2.3-406.apk" download rel="noopener">⬇ SigninHub-v3.2.3-406.apk</a><span class="muted">2,3 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">纯手机端 AI 平台自动签到助手：WorkBuddy、Trae Solo、Qoder、MiniMax、华为码道、智谱清言、百度搭子、TeleAgent、小浣熊、讯飞 Loomy、AStudio。一键签到、每日打卡、多账号、签到记录与积分统计、任务中心、应用内更新，无需电脑与服务器。</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=auto-checkin">#auto-checkin</a><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=check-in">#check-in</a><a class="tag" href="../../../index.html?q=checkin">#checkin</a><a class="tag" href="../../../index.html?q=daily-checkin">#daily-checkin</a><a class="tag" href="../../../index.html?q=dumate">#dumate</a><a class="tag" href="../../../index.html?q=huawei">#huawei</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=minimax">#minimax</a><a class="tag" href="../../../index.html?q=qoder">#qoder</a><a class="tag" href="../../../index.html?q=sign-in">#sign-in</a><a class="tag" href="../../../index.html?q=signin">#signin</a><a class="tag" href="../../../index.html?q=teleagent">#teleagent</a><a class="tag" href="../../../index.html?q=trae">#trae</a><a class="tag" href="../../../index.html?q=workbuddy">#workbuddy</a><a class="tag" href="../../../index.html?q=xiaohuanxiong">#xiaohuanxiong</a><a class="tag" href="../../../index.html?q=zhipu">#zhipu</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">5 leituras · 205 agora</span></div>
@@ -115,13 +123,22 @@ SHA-256  7fe2d626c85fd321759858369acce7b0ede7bfebac2f48da692cfb69f88eb96c
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Ayanguser/SigninHub" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/Ayanguser/SigninHub/releases/download/v3.2.3/SigninHub-v3.2.3-406.apk" download rel="noopener" title="Baixar o APK de SigninHub (v3.2.3 · 2,3 MB)">⬇ Baixar APK (v3.2.3 · 2,3 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "Ayanguser/SigninHub", "name": "SigninHub", "owner": "Ayanguser", "description": "纯手机端 AI 平台自动签到助手：WorkBuddy、Trae Solo、Qoder、MiniMax、华为码道、智谱清言、百度搭子、TeleAgent、小浣熊、讯飞 Loomy、AStudio。一键签到、每日打卡、多账号、签到记录与积分统计、任务中心、应用内更新，无需电脑与服务器。", "html_url": "https://github.com/Ayanguser/SigninHub", "homepage": "https://aydylan.pages.dev", "stars": 205, "forks": 25, "language": "Kotlin", "topics": ["android", "android-app", "auto-checkin", "automation", "check-in", "checkin", "daily-checkin", "dumate", "huawei", "kotlin", "minimax", "qoder", "sign-in", "signin", "teleagent", "trae", "workbuddy", "xiaohuanxiong", "zhipu"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/283120995?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-28T07:55:58Z", "last_pushed": "2026-12-15T03:02:05Z", "created_at": "2026-11-23T09:33:27Z", "updated_at": "2026-12-28T06:19:43Z", "apk_url": "https://github.com/Ayanguser/SigninHub/releases/download/v3.2.3/SigninHub-v3.2.3-406.apk", "apk_name": "SigninHub-v3.2.3-406.apk", "apk_size": 2395837, "apk_version": "v3.2.3", "apk_checked_at": "2026-12-27T22:52:05Z", "release_tag": "v3.2.3", "release_name": "SigninHub-v3.2.3 (406)", "release_body": "# SigninHub v3.2.3 (406)\n\n自 v3.2.2 (405) 以来的全部更新。覆盖安装即可，账号 / Cookie / 昵称头像 / 签到记录都会保留。\n\n## V3.2.3 (406)\n\n- **45 条 BUG 批量修复**（P1 × 3 / P2 × 21 / P3 × 21）：\n  - **WorkBuddy 派猫自动化**：每日签到成功后自动领养 / 到站领奖 / 空闲派出；领奖后立刻再次出发，不再两天一轮。\n  - **多账号隔离**：智谱 / 千帆 / TeleAgent / 小浣熊按账号逐条刷余额；豆包身份键改 `uid_tt_ss → uid_tt → user_id → 哈希`，同号不再生成两张卡；Loomy 身份取 JWT `sub`，AStudio 只认 `account_id`。\n  - **重置更彻底**：清凭据时连豆包 / 千帆 / Loomy / AStudio / 小浣熊的多账号列表与 WebView 登录态一起清。\n  - **记录页按账号聚合**：同一天多账号不再混成一行；豆包 `wait` 状态不再落库。\n  - **OTA 更稳**：安装前按已下载包清单五道复验，下载先写 `.part` 再改名。\n  - **通知图标**：改单色，Android 13 后不再显示灰块。\n  - **账号服务**：邮件验证码补保留域 / MX / 配额；CORS 改白名单；`/api/license/verify` 只收 POST；诊断包先判大小再解压。\n  - **网络安全配置**：补 xunfei.cn / xfyun.cn / teleai.com.cn / xiaohuanxiong.com / qoder.cn / alibaba.com。\n- **社区与邀请**：设置页新增「社区与邀请」面板，QQ 群 `1138548053` 与六家邀请链接一键复制。\n- **界面**：配置卡开关移到折叠头；首页卡片长按拖拽排序；未启用服务不再显示在签到主页。\n\n## 安装与校验\n\n- 直接覆盖安装，不需要卸载；本机账号、Cookie、昵称头像、签到记录都会保留。\n- 若提示「应用未安装」，先核对 SHA-256，再重启手机重试。\n\n```\nSHA-256  7fe2d626c85fd321759858369acce7b0ede7bfebac2f48da692cfb69f88eb96c\n```\n\n> 软件内「关于页」的用户端更新说明统一为「解决了一些已知问题。」，本包的 OTA 更新弹窗已同步。", "release_date": "2026-12-10T06:33:58Z", "release_url": "https://github.com/Ayanguser/SigninHub/releases/tag/v3.2.3", "release_prerelease": 0, "release_assets": [{"name": "SigninHub-v3.2.3-406.apk", "size": 2395837, "url": "https://github.com/Ayanguser/SigninHub/releases/download/v3.2.3/SigninHub-v3.2.3-406.apk"}], "android_stores": [], "snapshots": [{"stars": 203, "forks": 25, "issues": 5, "at": "2026-12-27T22:51:33Z"}, {"stars": 204, "forks": 25, "issues": 5, "at": "2026-12-28T02:46:53Z"}, {"stars": 204, "forks": 25, "issues": 5, "at": "2026-12-28T02:48:50Z"}, {"stars": 205, "forks": 25, "issues": 5, "at": "2026-12-28T07:54:03Z"}, {"stars": 205, "forks": 25, "issues": 5, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

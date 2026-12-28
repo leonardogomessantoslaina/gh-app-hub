@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>n98-magerun2 · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/798490?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>n98-magerun2</h1>
-        <div class="muted">netz98 · netz98/n98-magerun2</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/798490?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>n98-magerun2</h1>
+          <div class="muted">netz98 · netz98/n98-magerun2</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">10.3.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="netz98/n98-magerun2" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://magerun.net" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/netz98/n98-magerun2" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="netz98/n98-magerun2" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://magerun.net" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/netz98/n98-magerun2" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The swiss army knife for Magento developers, sysadmins and devops. The tool provides a huge set of well tested command line commands which save hours of work time. All commands are extendable by a module API.</p>
     <div class="metrics">
       <div class="metric"><b>★ 927</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 233</b><span>forks</span></div>
-      <div class="metric"><b>PHP</b><span>linguagem principal</span></div>
+      <div class="metric"><b>PHP</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>25/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>25/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=cli-app">#cli-app</a><a class="tag" href="../../../index.html?q=magento2">#magento2</a><a class="tag" href="../../../index.html?q=php">#php</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -120,6 +114,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/netz98/n98-magerun2/releases/download/10.3.0/n98-magerun2.phar" download rel="noopener">⬇ n98-magerun2.phar</a><span class="muted">7,5 MB</span></li><li class="asset-item"><a href="https://github.com/netz98/n98-magerun2/releases/download/10.3.0/n98-magerun2.phar.asc" download rel="noopener">⬇ n98-magerun2.phar.asc</a><span class="muted">833 B</span></li><li class="asset-item"><a href="https://github.com/netz98/n98-magerun2/releases/download/10.3.0/n98-magerun2.phar.bundle" download rel="noopener">⬇ n98-magerun2.phar.bundle</a><span class="muted">10 KB</span></li><li class="asset-item"><a href="https://github.com/netz98/n98-magerun2/releases/download/10.3.0/n98-magerun2.phar.sig" download rel="noopener">⬇ n98-magerun2.phar.sig</a><span class="muted">72 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The swiss army knife for Magento developers, sysadmins and devops. The tool provides a huge set of well tested command line commands which save hours of work time. All commands are extendable by a module API.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=cli-app">#cli-app</a><a class="tag" href="../../../index.html?q=magento2">#magento2</a><a class="tag" href="../../../index.html?q=php">#php</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">60 leituras · 927 agora</span></div>
@@ -127,13 +135,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="netz98/n98-magerun2" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://magerun.net" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "netz98/n98-magerun2", "name": "n98-magerun2", "owner": "netz98", "description": "The swiss army knife for Magento developers, sysadmins and devops. The tool provides a huge set of well tested command line commands which save hours of work time. All commands are extendable by a module API.", "html_url": "https://github.com/netz98/n98-magerun2", "homepage": "https://magerun.net", "stars": 927, "forks": 233, "language": "PHP", "topics": ["cli-app", "magento2", "php"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/798490?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:47Z", "last_synced": "2026-12-28T07:55:08Z", "last_pushed": "2026-12-25T22:11:40Z", "created_at": "2014-10-27T10:38:12Z", "updated_at": "2026-12-22T16:18:14Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:09:04Z", "release_tag": "10.3.0", "release_name": "10.3.0", "release_body": "## 📦 Uncategorized\n\n- build(deps): bump the npm_and_yarn group across 1 directory with 2 updates\n   - PR: #2222\n- build(deps-dev): bump captainhook/captainhook from 5.29.2 to 5.29.3\n   - PR: #2219\n- build(deps-dev): bump friendsofphp/php-cs-fixer from 3.95.27 to 3.95.32\n   - PR: #2217\n- build(deps): bump laravel/prompts from 0.3.26 to 0.3.28\n   - PR: #2216\n- build(deps-dev): bump phpstan/phpstan from 2.3.1 to 2.3.7\n   - PR: #2210\n- build(deps): bump the npm_and_yarn group across 1 directory with 3 updates\n   - PR: #2223\n- fix(sys): treat replaced composer packages as installed\n   - PR: #2234\n- fix(sys): stop requiring the initStatements env key\n   - PR: #2235\n- build(deps-dev): bump friendsofphp/php-cs-fixer from 3.95.32 to 3.95.33\n   - PR: #2229\n- build(deps-dev): bump phpstan/phpstan from 2.3.7 to 2.4.0\n   - PR: #2228\n- build(deps): bump dompurify from 3.4.17 to 3.5.1 in /docs in the npm_and_yarn group across 1 directory\n   - PR: #2227\n- fix: only flush the full page cache when full_page is cleaned or flushed\n   - PR: #2225\n- build(deps-dev): bump phpunit/phpunit from 9.5.10 to 9.6.33 in /tests/N98/Util/_files/sample-project/composer in the composer group across 1 directory\n   - PR: #2221\n- build(deps): bump mcp/sdk from 0.9.0 to 0.10.0\n   - PR: #2218\n- feat: port dev:log toggle command\n   - PR: #2226\n- feat(github): add --skip-tests option to github:pr\n   - PR: #2239\n- fix(observer): report effective area configuration\n   - PR: #2238\n- feat(github): add --composer option to github:pr for cweagans/composer-patches\n   - PR: #2240\n- build(deps): bump laravel/prompts from 0.3.28 to 0.3.29\n   - PR: #2237", "release_date": "2026-12-18T13:20:13Z", "release_url": "https://github.com/netz98/n98-magerun2/releases/tag/10.3.0", "release_prerelease": 0, "release_assets": [{"name": "n98-magerun2.phar", "size": 7867521, "url": "https://github.com/netz98/n98-magerun2/releases/download/10.3.0/n98-magerun2.phar"}, {"name": "n98-magerun2.phar.asc", "size": 833, "url": "https://github.com/netz98/n98-magerun2/releases/download/10.3.0/n98-magerun2.phar.asc"}, {"name": "n98-magerun2.phar.bundle", "size": 9776, "url": "https://github.com/netz98/n98-magerun2/releases/download/10.3.0/n98-magerun2.phar.bundle"}, {"name": "n98-magerun2.phar.sig", "size": 72, "url": "https://github.com/netz98/n98-magerun2/releases/download/10.3.0/n98-magerun2.phar.sig"}], "android_stores": [], "snapshots": [{"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-24T19:46:37Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-24T19:47:03Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-24T19:47:28Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T00:05:29Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T00:05:53Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T00:06:18Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T05:50:47Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T05:51:11Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T05:51:35Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T13:33:23Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T13:33:48Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T13:34:13Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T19:26:51Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T19:27:15Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T19:27:38Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T19:36:22Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T19:36:49Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T19:37:15Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T23:32:59Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T23:33:25Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-25T23:33:50Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-26T03:20:08Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-26T03:20:34Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-26T03:20:59Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-26T10:33:50Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-26T10:34:18Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-26T10:34:45Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-26T16:38:02Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-26T16:38:29Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-26T16:38:56Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-26T20:47:17Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-26T20:47:45Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-26T20:48:10Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T00:36:18Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T00:36:46Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T00:37:12Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T06:32:33Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T06:32:59Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T06:33:26Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T13:22:27Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T13:22:54Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T13:23:20Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T13:55:05Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T13:55:31Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T13:55:57Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T18:49:56Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T18:50:22Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T18:50:50Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T19:52:50Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T19:53:58Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T19:54:56Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T21:49:23Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T21:50:16Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T21:51:07Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T22:07:40Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T22:08:30Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T22:09:17Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-27T22:50:41Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-28T02:46:53Z"}, {"stars": 927, "forks": 233, "issues": 6, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

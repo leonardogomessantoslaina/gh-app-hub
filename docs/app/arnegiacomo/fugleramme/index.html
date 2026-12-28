@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>fugleramme · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/45269747?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>fugleramme</h1>
-        <div class="muted">arnegiacomo · arnegiacomo/fugleramme</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/45269747?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>fugleramme</h1>
+          <div class="muted">arnegiacomo · arnegiacomo/fugleramme</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.3.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="arnegiacomo/fugleramme" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="http://arnegiacomo.dev/fugleramme/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/arnegiacomo/fugleramme" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="arnegiacomo/fugleramme" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="http://arnegiacomo.dev/fugleramme/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/arnegiacomo/fugleramme" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Bird frame for Raspberry Pi or your homelab - real-time bird detection by audio, fully local AI, rendered as real, hand-cut 1800s bird illustrations. On an e-ink panel, a TV, or any screen.</p>
     <div class="metrics">
       <div class="metric"><b>★ 4.241</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 199</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=bird-detection">#bird-detection</a><a class="tag" href="../../../index.html?q=birding">#birding</a><a class="tag" href="../../../index.html?q=birdnet">#birdnet</a><a class="tag" href="../../../index.html?q=birdnet-go">#birdnet-go</a><a class="tag" href="../../../index.html?q=birdwatching">#birdwatching</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=e-ink">#e-ink</a><a class="tag" href="../../../index.html?q=epaper">#epaper</a><a class="tag" href="../../../index.html?q=fugleramme">#fugleramme</a><a class="tag" href="../../../index.html?q=homelab">#homelab</a><a class="tag" href="../../../index.html?q=inky-impression">#inky-impression</a><a class="tag" href="../../../index.html?q=kiosk-software">#kiosk-software</a><a class="tag" href="../../../index.html?q=pimoroni">#pimoroni</a><a class="tag" href="../../../index.html?q=public-domain-art">#public-domain-art</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=raspberry-pi">#raspberry-pi</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -145,6 +139,20 @@ _This release is published under the MIT License._
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/arnegiacomo/fugleramme/releases/download/v1.3.0/classic.zip" download rel="noopener">⬇ classic.zip</a><span class="muted">324,2 MB</span></li><li class="asset-item"><a href="https://github.com/arnegiacomo/fugleramme/releases/download/v1.3.0/uv.lock" download rel="noopener">⬇ uv.lock</a><span class="muted">334 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Bird frame for Raspberry Pi or your homelab - real-time bird detection by audio, fully local AI, rendered as real, hand-cut 1800s bird illustrations. On an e-ink panel, a TV, or any screen.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=bird-detection">#bird-detection</a><a class="tag" href="../../../index.html?q=birding">#birding</a><a class="tag" href="../../../index.html?q=birdnet">#birdnet</a><a class="tag" href="../../../index.html?q=birdnet-go">#birdnet-go</a><a class="tag" href="../../../index.html?q=birdwatching">#birdwatching</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=e-ink">#e-ink</a><a class="tag" href="../../../index.html?q=epaper">#epaper</a><a class="tag" href="../../../index.html?q=fugleramme">#fugleramme</a><a class="tag" href="../../../index.html?q=homelab">#homelab</a><a class="tag" href="../../../index.html?q=inky-impression">#inky-impression</a><a class="tag" href="../../../index.html?q=kiosk-software">#kiosk-software</a><a class="tag" href="../../../index.html?q=pimoroni">#pimoroni</a><a class="tag" href="../../../index.html?q=public-domain-art">#public-domain-art</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=raspberry-pi">#raspberry-pi</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 4.241 agora</span></div>
@@ -152,13 +160,22 @@ _This release is published under the MIT License._
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="arnegiacomo/fugleramme" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="http://arnegiacomo.dev/fugleramme/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "arnegiacomo/fugleramme", "name": "fugleramme", "owner": "arnegiacomo", "description": "Bird frame for Raspberry Pi or your homelab - real-time bird detection by audio, fully local AI, rendered as real, hand-cut 1800s bird illustrations. On an e-ink panel, a TV, or any screen.", "html_url": "https://github.com/arnegiacomo/fugleramme", "homepage": "http://arnegiacomo.dev/fugleramme/", "stars": 4241, "forks": 199, "language": "Python", "topics": ["bird-detection", "birding", "birdnet", "birdnet-go", "birdwatching", "docker", "e-ink", "epaper", "fugleramme", "homelab", "inky-impression", "kiosk-software", "pimoroni", "public-domain-art", "python", "raspberry-pi", "self-hosted"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/45269747?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:51Z", "last_synced": "2026-12-27T22:51:51Z", "last_pushed": "2026-12-27T22:11:06Z", "created_at": "2026-07-08T19:01:49Z", "updated_at": "2026-12-27T15:42:02Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:56:18Z", "release_tag": "v1.3.0", "release_name": "v1.3.0", "release_body": "## Christmas greeting from Norway!\n\nTo everyone who received a fugleramme, gave one away or built their own this Christmas: I hope you had a great holiday, and that everything is working smoothly. I'm excited for next year and hope to continue growing this project!\n\n## What's new?\n\n- A security fix (see details below)\n- Green birds and leaves should look better on e-ink panels. Thanks to @WillAbides for reporting and testing and @alnr for the fix! (Tested on the Inky, not confirmed on other panels yet)\n- White birds should keep their outlines better on small screens and resolutions (like a 7.3\" panel)\n- You can number the birds without listing their names (pick **Not shown** beside **Numbered key**)\n- Other programs can read which birds are on the page, e.g. to show the names on a second screen or in Home Assistant. See [JSON endpoints](https://arnegiacomo.dev/fugleramme/screens/#json-endpoints). Thanks @jesshannon for the idea, and @yunshu0909 for implementation help\n- 14 new perches to fill out empty regions\n- Misc fixes (see below)\n\n## Security fix\n\n**I strongly recommend updating.**\n\nA website could change the settings of a frame without an admin password, if someone on your network visited that website. This goes for all frames without a password, no matter which address you use. Frames that ask for a password on the admin page are unaffected. Thanks to @skeetd (Erlend Røsvik, Intelliapp AS) for finding and reporting this!\n\n**Potentially breaking:** without a password, the admin page no longer works at your own domain name over plain `http://`, like `http://birds.example.com`. To get it back:\n\n1. Open it at the frame's IP address, like `http://192.168.1.50:8080/admin`.\n2. On the Security tab, tick **Require sign-in for the admin page**, set a password and save.\n\nNothing changes if you use the IP address, the `.local` hostname, a common router hostname like `birds.lan`, or `https://`. See [Troubleshooting](https://arnegiacomo.dev/fugleramme/troubleshooting/#the-admin-page-does-not-work-on-your-own-domain-name).\n\nThe easiest way to stay safe is to keep stuff up-to-date: turn on **Install new releases automatically** on the System tab. If you find a security problem in fugleramme, please [report it privately](https://github.com/arnegiacomo/fugleramme/security/policy).\n\n## Other fixes\n\n- The admin page takes less time to open when BirdNET-Go isn't answering\n- The web page retries if a new picture fails to load\n- The frame starts even if `settings.json` has an error\n- The frame no longer breaks with a mistyped BirdNET-Go address or BirdWeather station\n- Updates no longer overwrite your detection backups from before the last BirdNET-Go upgrade (going forwards)\n- Rerunning the installer keeps the ports your frame already uses\n- The margin test follows margins under 8% in the single-bird modes. Thanks @lvhaojie456!\n\nThanks @erendrake for finding some of these earlier on!\n\n## Coverage\n\n- 1874 plates / 1150 species, from 1809 plates / 1089 species in 1.2.0\n- 33 perches (up from 19)\n\nCoverage increases:\n\n- Australia: 86% to 93%\n- South Africa: 47% to 52%\n- New Zealand: 80% to 84%\n\n## Want to use the classic artwork?\n\n- Each release now bundles the classic artwork as a [zip](https://github.com/arnegiacomo/fugleramme/releases/latest/download/classic.zip) for easy use in your own bird-related projects! Make sure to respect the licences (see entries in `manifest.json`)\n- `source` in `manifest.json` files is now a name (`Gould`, `von Wright`) and not a key (`gould`, `vonwright`). If you're dependent on old keys you need to update\n\n## v1.3.0 (2026-12-26)\n\n_This release is published under the MIT License._\n\n### New\n\n- #490 number the birds without listing their names ([`0d54773`](https://github.com/arnegiacomo/fugleramme/commit/0d547733b4a2d2b84a1db2fa7cba45162485cecc))\n- #490 credit the perch and border in /frame.json and /collage.json ([`d3056f5`](https://github.com/arnegiacomo/fugleramme/commit/d3056f58ccdb8c7ac154792403f56d753bf5a12e))", "release_date": "2026-12-26T11:02:23Z", "release_url": "https://github.com/arnegiacomo/fugleramme/releases/tag/v1.3.0", "release_prerelease": 0, "release_assets": [{"name": "classic.zip", "size": 339918823, "url": "https://github.com/arnegiacomo/fugleramme/releases/download/v1.3.0/classic.zip"}, {"name": "uv.lock", "size": 342454, "url": "https://github.com/arnegiacomo/fugleramme/releases/download/v1.3.0/uv.lock"}], "android_stores": [], "snapshots": [{"stars": 4241, "forks": 199, "issues": 16, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

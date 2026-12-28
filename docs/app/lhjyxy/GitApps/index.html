@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>GitApps · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/318969190?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>GitApps</h1>
-        <div class="muted">lhjyxy · lhjyxy/GitApps</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/318969190?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>GitApps</h1>
+          <div class="muted">lhjyxy · lhjyxy/GitApps</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.6.3.0 · 21,5 MB)">⬇ APK</span><span class="release-tag">v1.6.3.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/lhjyxy/GitApps/releases/download/v1.6.3.0/GitApps-v1.6.3.0.apk" download rel="noopener" title="Baixar o APK de GitApps (v1.6.3.0 · 21,5 MB)">⬇ Baixar APK (v1.6.3.0 · 21,5 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="lhjyxy/GitApps" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://github.com/lhjyxy/GitApps/releases/latest" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/lhjyxy/GitApps" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/lhjyxy/GitApps/releases/download/v1.6.3.0/GitApps-v1.6.3.0.apk" download rel="noopener" title="Baixar o APK de GitApps (v1.6.3.0 · 21,5 MB)">⬇ Baixar APK (v1.6.3.0 · 21,5 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="lhjyxy/GitApps" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://github.com/lhjyxy/GitApps/releases/latest" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/lhjyxy/GitApps" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">GitApps — 面向全球用户的 Android 开源应用商店：多语言界面、全界面自动翻译、用母语搜外语应用、下载安装更新一条龙；在中国大陆也无需魔法直连 GitHub，体验同样出色。| A global Android app store for GitHub open-source apps: multilingual UI, auto-translation, native-language search, install &amp; updates — and it works great in mainland China without a VPN.</p>
     <div class="metrics">
       <div class="metric"><b>★ 98</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 0</b><span>forks</span></div>
-      <div class="metric"><b>Dart</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Dart</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-application">#android-application</a><a class="tag" href="../../../index.html?q=apk">#apk</a><a class="tag" href="../../../index.html?q=apk-downloader">#apk-downloader</a><a class="tag" href="../../../index.html?q=app-manager">#app-manager</a><a class="tag" href="../../../index.html?q=app-store">#app-store</a><a class="tag" href="../../../index.html?q=app-updater">#app-updater</a><a class="tag" href="../../../index.html?q=china">#china</a><a class="tag" href="../../../index.html?q=chinese">#chinese</a><a class="tag" href="../../../index.html?q=dart">#dart</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=github">#github</a><a class="tag" href="../../../index.html?q=github-api">#github-api</a><a class="tag" href="../../../index.html?q=github-client">#github-client</a><a class="tag" href="../../../index.html?q=liquid-glass">#liquid-glass</a><a class="tag" href="../../../index.html?q=mirror">#mirror</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=translation">#translation</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -94,6 +88,20 @@ APK SHA-256: 7343cfe0749a2fa413445b9870f230028b7a1c1b235841f56b280ff13fb82ce1
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/lhjyxy/GitApps/releases/download/v1.6.3.0/GitApps-v1.6.3.0.apk" download rel="noopener">⬇ GitApps-v1.6.3.0.apk</a><span class="muted">21,5 MB</span></li><li class="asset-item"><a href="https://github.com/lhjyxy/GitApps/releases/download/v1.6.3.0/GitApps-v1.6.3.0-.zip" download rel="noopener">⬇ GitApps-v1.6.3.0-.zip</a><span class="muted">3,0 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">GitApps — 面向全球用户的 Android 开源应用商店：多语言界面、全界面自动翻译、用母语搜外语应用、下载安装更新一条龙；在中国大陆也无需魔法直连 GitHub，体验同样出色。| A global Android app store for GitHub open-source apps: multilingual UI, auto-translation, native-language search, install &amp; updates — and it works great in mainland China without a VPN.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-application">#android-application</a><a class="tag" href="../../../index.html?q=apk">#apk</a><a class="tag" href="../../../index.html?q=apk-downloader">#apk-downloader</a><a class="tag" href="../../../index.html?q=app-manager">#app-manager</a><a class="tag" href="../../../index.html?q=app-store">#app-store</a><a class="tag" href="../../../index.html?q=app-updater">#app-updater</a><a class="tag" href="../../../index.html?q=china">#china</a><a class="tag" href="../../../index.html?q=chinese">#chinese</a><a class="tag" href="../../../index.html?q=dart">#dart</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=github">#github</a><a class="tag" href="../../../index.html?q=github-api">#github-api</a><a class="tag" href="../../../index.html?q=github-client">#github-client</a><a class="tag" href="../../../index.html?q=liquid-glass">#liquid-glass</a><a class="tag" href="../../../index.html?q=mirror">#mirror</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=translation">#translation</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">5 leituras · 98 agora</span></div>
@@ -101,13 +109,22 @@ APK SHA-256: 7343cfe0749a2fa413445b9870f230028b7a1c1b235841f56b280ff13fb82ce1
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="lhjyxy/GitApps" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/lhjyxy/GitApps/releases/download/v1.6.3.0/GitApps-v1.6.3.0.apk" download rel="noopener" title="Baixar o APK de GitApps (v1.6.3.0 · 21,5 MB)">⬇ Baixar APK (v1.6.3.0 · 21,5 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "lhjyxy/GitApps", "name": "GitApps", "owner": "lhjyxy", "description": "GitApps — 面向全球用户的 Android 开源应用商店：多语言界面、全界面自动翻译、用母语搜外语应用、下载安装更新一条龙；在中国大陆也无需魔法直连 GitHub，体验同样出色。| A global Android app store for GitHub open-source apps: multilingual UI, auto-translation, native-language search, install & updates — and it works great in mainland China without a VPN.", "html_url": "https://github.com/lhjyxy/GitApps", "homepage": "https://github.com/lhjyxy/GitApps/releases/latest", "stars": 98, "forks": 0, "language": "Dart", "topics": ["android", "android-app", "android-application", "apk", "apk-downloader", "app-manager", "app-store", "app-updater", "china", "chinese", "dart", "flutter", "foss", "github", "github-api", "github-client", "liquid-glass", "mirror", "open-source", "translation"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/318969190?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-28T07:55:58Z", "last_pushed": "2026-12-28T07:46:12Z", "created_at": "2026-12-24T03:57:05Z", "updated_at": "2026-12-28T07:46:24Z", "apk_url": "https://github.com/lhjyxy/GitApps/releases/download/v1.6.3.0/GitApps-v1.6.3.0.apk", "apk_name": "GitApps-v1.6.3.0.apk", "apk_size": 22556061, "apk_version": "v1.6.3.0", "apk_checked_at": "2026-12-27T22:52:16Z", "release_tag": "v1.6.3.0", "release_name": "GitApps v1.6.3.0", "release_body": "不用 VPN 打开 GitHub、中文搜英文应用、全界面自动翻译、下载安装更新一条龙。\r\n\r\n## 自 v1.6.2.0 以来的更新\r\n- 签名识别修复：读不到签名直接通过（默认功能，无开关）；签名不一致（可能是误判）、文件与发布不一致、自更新校验失败弹风险确认，可无视风险继续安装\r\n- 多线程下载真进度：线程数、分段色块、每线程明细；尾块慢时空闲线程切分并行补齐，校验阶段显示状态不再卡进度条\r\n- 应用识别单开关默认开启，副标题显示收录数：已收录开源 8821 个 · 闭源 4241 个；识别库升级，存量未识别自动重跑关联，关联不看版本号\r\n- 应用库标题滚动重叠修复\r\n- 新增提取 APK：保存到下载目录或以文件形式分享；分享弹窗含分享 APK 文件、分享仓库链接、保存到下载；详情页分享按钮\r\n- 镜像/加速/翻译配置导入导出：可导入自己的配置（文件/粘贴/分享打开），预览、合并或替换、坏条目报告、导入前备份可回退；14 条初始线路一直保留\r\n\r\n## 相关信息\r\n开源免费 GPL-3.0 · Android 9+ · 包名 com.lhjyxy99.gitapps · 可覆盖安装升级\r\nAPK SHA-256: 7343cfe0749a2fa413445b9870f230028b7a1c1b235841f56b280ff13fb82ce1\r\n源码包 SHA-256: 7e0c285afe468e1d446b25732aa87779d6cb9639386632d2d4335d536c265c0c", "release_date": "2026-12-27T01:55:43Z", "release_url": "https://github.com/lhjyxy/GitApps/releases/tag/v1.6.3.0", "release_prerelease": 0, "release_assets": [{"name": "GitApps-v1.6.3.0.apk", "size": 22556061, "url": "https://github.com/lhjyxy/GitApps/releases/download/v1.6.3.0/GitApps-v1.6.3.0.apk"}, {"name": "GitApps-v1.6.3.0-.zip", "size": 3162364, "url": "https://github.com/lhjyxy/GitApps/releases/download/v1.6.3.0/GitApps-v1.6.3.0-.zip"}], "android_stores": [], "snapshots": [{"stars": 85, "forks": 0, "issues": 4, "at": "2026-12-27T22:51:33Z"}, {"stars": 89, "forks": 0, "issues": 4, "at": "2026-12-28T02:46:53Z"}, {"stars": 89, "forks": 0, "issues": 4, "at": "2026-12-28T02:48:50Z"}, {"stars": 98, "forks": 0, "issues": 4, "at": "2026-12-28T07:54:03Z"}, {"stars": 98, "forks": 0, "issues": 4, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

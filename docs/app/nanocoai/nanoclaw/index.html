@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>nanoclaw · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/255066954?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>nanoclaw</h1>
-        <div class="muted">nanocoai · nanocoai/nanoclaw</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/255066954?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>nanoclaw</h1>
+          <div class="muted">nanocoai · nanocoai/nanoclaw</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2026.11.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="nanocoai/nanoclaw" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://nanoclaw.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/nanocoai/nanoclaw" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="nanocoai/nanoclaw" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://nanoclaw.dev" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/nanocoai/nanoclaw" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Your own always-on AI assistant: self-hosted, open source, lightweight. Each agent runs in its own container on your machine, on the harness you choose (Claude Code, Codex, Cursor, OpenCode). Talk to it from Slack, WhatsApp, Telegram, Discord and more.</p>
     <div class="metrics">
       <div class="metric"><b>★ 31.353</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 12.532</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=claude-skills">#claude-skills</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=cursor">#cursor</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=openclaw">#openclaw</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -97,6 +91,20 @@ Thanks to everyone who ran the betas and told us what broke, and to the communit
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Your own always-on AI assistant: self-hosted, open source, lightweight. Each agent runs in its own container on your machine, on the harness you choose (Claude Code, Codex, Cursor, OpenCode). Talk to it from Slack, WhatsApp, Telegram, Discord and more.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=claude-skills">#claude-skills</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=cursor">#cursor</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=openclaw">#openclaw</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 31.353 agora</span></div>
@@ -104,13 +112,22 @@ Thanks to everyone who ran the betas and told us what broke, and to the communit
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="nanocoai/nanoclaw" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://nanoclaw.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "nanocoai/nanoclaw", "name": "nanoclaw", "owner": "nanocoai", "description": "Your own always-on AI assistant: self-hosted, open source, lightweight. Each agent runs in its own container on your machine, on the harness you choose (Claude Code, Codex, Cursor, OpenCode). Talk to it from Slack, WhatsApp, Telegram, Discord and more.", "html_url": "https://github.com/nanocoai/nanoclaw", "homepage": "https://nanoclaw.dev", "stars": 31353, "forks": 12532, "language": "TypeScript", "topics": ["ai-agents", "ai-assistant", "claude-code", "claude-skills", "codex", "cursor", "docker", "openclaw", "opencode", "self-hosted"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/255066954?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:49Z", "last_synced": "2026-12-27T22:50:53Z", "last_pushed": "2026-12-27T12:24:44Z", "created_at": "2026-01-31T15:47:22Z", "updated_at": "2026-12-27T22:42:22Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T13:55:53Z", "release_tag": "v2026.11.0", "release_name": "v2026.11.0", "release_body": "NanoClaw 2026.11.0 is the new stable release, so `/update-nanoclaw` on the default `stable` channel now offers it. 🦐 It covers everything since 2026.10.0 and was tested on the `beta` channel through nine pre-releases. Five changes you'll notice first:\n\n- **Each agent gets only the keys you give it.** OneCLI moves to 1.45, where new agent groups get only their model key and other keys go to the groups you choose. OneCLI's database also gets its own password, which closes a critical security hole (see Security below). On OneCLI installs, both need a step from you. ([#4094](https://github.com/nanocoai/nanoclaw/pull/4094), [#4439](https://github.com/nanocoai/nanoclaw/pull/4439))\n- **Agents can create other agents from templates.** Ask for one in chat, or pick one from `ncl templates list` or the public library. ([#4112](https://github.com/nanocoai/nanoclaw/pull/4112))\n- **Cursor is an agent provider.** Run `/add-cursor`, or pick Cursor in setup, and your agents run on Cursor's Agent SDK. ([#4107](https://github.com/nanocoai/nanoclaw/pull/4107))\n- **Cards can show KPI fields, a table and charts.** Agents put them in `send_card` cards, and Slack draws them natively. ([#4292](https://github.com/nanocoai/nanoclaw/pull/4292))\n- **Newer models.** Locally built agent images run Claude Code 2.1.321 with Claude Haiku 5.5 and know Claude Fable 5.2. Codex groups signed in with ChatGPT can use GPT-6.2 Astra and GPT-6.2 Sol. ([#4332](https://github.com/nanocoai/nanoclaw/pull/4332), [#4446](https://github.com/nanocoai/nanoclaw/pull/4446))\n\nEight changes need action from some installs, among them the OneCLI upgrade, the OneCLI database password, the webhook address and two new Google Chat settings, so check the section below before you update.\n\nThanks to everyone who ran the betas and told us what broke, and to the community contributors whose fixes are in this release: @shachartal, @carstenf, @topcoder1, @antonio-antuan, @witek, @refactornator, @patrick-hofmann, @musashinm, @NechuBM, @petrolette, @echarrod, @stefancgillberg, @bmultini and @OowhitecatoO.\n\n### ⚠️ Before you update\n\n- [BREAKING] **Chat SDK channels move to adapter 4.41.1, which fixes Telegram messages with links that were never delivered.** Affected: installs where `grep -o '\"@chat-adapter/[a-z]*\"' package.json` prints anything (Telegram, Slack, Discord, Google Chat, Teams, WhatsApp Cloud, GitHub, Linear). Fix: `/update-nanoclaw` refreshes installed channels; after a manual merge, rerun `/add-<channel>` for each one. Google Chat: @mentions in spaces now need `GOOGLE_CHAT_BOT_USER_ID=users/<id>` in `.env` (DMs work without it; without it the log says \"Google Chat botUserId is not configured\" at startup): once the app has replied to you in a DM, list that DM's messages with the Chat API (`spaces.messages.list`), copy the `sender.name` of a message whose sender `type` is `BOT`, and restart the service. Slack agent-to-agent rooms: a sibling bot now arrives as `slack:bot:U…` instead of `slack:bot:B…`, so approve each sibling bot once more. Check: each channel answers a test message. Rollback: `pnpm exec tsx scripts/update-nanoclaw.ts rollback --id <transaction-id>` ([rolling back](https://docs.nanoclaw.dev/operate/upgrading#rolling-back)).\n  Thanks to @shachartal. ([#3570](https://github.com/nanocoai/nanoclaw/pull/3570), [#3993](https://github.com/nanocoai/nanoclaw/pull/3993))\n- [BREAKING] **Iron Proxy installs that connected Codex with ChatGPT before this release must sign in to Codex again.** Detect, from the NanoClaw folder (works while the service is stopped): `f=data/session-materials/iron-control/codex.json; [ -f \"$f\" ] && grep -q '\"mode\":\"chatgpt\"' \"$f\" && ! grep -q '\"accountId\"' \"$f\" && echo affected`. Once running, an affected install's Codex agents answer only with the failure notice (\"Sorry, something went wrong and I couldn't answer\") and the agent container log shows `selected workspace missing from routing discovery`. Why: Codex 0.156 and later check the login's workspace", "release_date": "2026-11-20T18:45:10Z", "release_url": "https://github.com/nanocoai/nanoclaw/releases/tag/v2026.11.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 31350, "forks": 12532, "issues": 1081, "at": "2026-12-24T19:46:37Z"}, {"stars": 31350, "forks": 12532, "issues": 1081, "at": "2026-12-24T19:47:03Z"}, {"stars": 31350, "forks": 12532, "issues": 1081, "at": "2026-12-24T19:47:28Z"}, {"stars": 31350, "forks": 12533, "issues": 1081, "at": "2026-12-25T00:05:29Z"}, {"stars": 31350, "forks": 12533, "issues": 1081, "at": "2026-12-25T00:05:53Z"}, {"stars": 31350, "forks": 12533, "issues": 1081, "at": "2026-12-25T00:06:18Z"}, {"stars": 31349, "forks": 12532, "issues": 1081, "at": "2026-12-25T05:50:47Z"}, {"stars": 31349, "forks": 12532, "issues": 1081, "at": "2026-12-25T05:51:11Z"}, {"stars": 31349, "forks": 12532, "issues": 1081, "at": "2026-12-25T05:51:35Z"}, {"stars": 31353, "forks": 12533, "issues": 1083, "at": "2026-12-25T13:33:23Z"}, {"stars": 31353, "forks": 12533, "issues": 1083, "at": "2026-12-25T13:33:48Z"}, {"stars": 31353, "forks": 12533, "issues": 1083, "at": "2026-12-25T13:34:13Z"}, {"stars": 31353, "forks": 12532, "issues": 1083, "at": "2026-12-25T19:26:51Z"}, {"stars": 31353, "forks": 12532, "issues": 1083, "at": "2026-12-25T19:27:15Z"}, {"stars": 31353, "forks": 12532, "issues": 1083, "at": "2026-12-25T19:27:38Z"}, {"stars": 31353, "forks": 12532, "issues": 1084, "at": "2026-12-25T19:36:22Z"}, {"stars": 31353, "forks": 12532, "issues": 1084, "at": "2026-12-25T19:36:49Z"}, {"stars": 31353, "forks": 12532, "issues": 1084, "at": "2026-12-25T19:37:15Z"}, {"stars": 31352, "forks": 12531, "issues": 1086, "at": "2026-12-25T23:32:59Z"}, {"stars": 31352, "forks": 12531, "issues": 1086, "at": "2026-12-25T23:33:25Z"}, {"stars": 31352, "forks": 12531, "issues": 1086, "at": "2026-12-25T23:33:50Z"}, {"stars": 31351, "forks": 12530, "issues": 1087, "at": "2026-12-26T03:20:08Z"}, {"stars": 31351, "forks": 12530, "issues": 1087, "at": "2026-12-26T03:20:34Z"}, {"stars": 31351, "forks": 12530, "issues": 1087, "at": "2026-12-26T03:20:59Z"}, {"stars": 31350, "forks": 12528, "issues": 1088, "at": "2026-12-26T10:33:50Z"}, {"stars": 31350, "forks": 12528, "issues": 1088, "at": "2026-12-26T10:34:18Z"}, {"stars": 31350, "forks": 12528, "issues": 1088, "at": "2026-12-26T10:34:45Z"}, {"stars": 31350, "forks": 12529, "issues": 1090, "at": "2026-12-26T16:38:02Z"}, {"stars": 31350, "forks": 12529, "issues": 1090, "at": "2026-12-26T16:38:29Z"}, {"stars": 31350, "forks": 12529, "issues": 1090, "at": "2026-12-26T16:38:56Z"}, {"stars": 31351, "forks": 12530, "issues": 1089, "at": "2026-12-26T20:47:17Z"}, {"stars": 31351, "forks": 12530, "issues": 1089, "at": "2026-12-26T20:47:45Z"}, {"stars": 31351, "forks": 12530, "issues": 1089, "at": "2026-12-26T20:48:10Z"}, {"stars": 31351, "forks": 12531, "issues": 1089, "at": "2026-12-27T00:36:18Z"}, {"stars": 31351, "forks": 12531, "issues": 1089, "at": "2026-12-27T00:36:46Z"}, {"stars": 31351, "forks": 12531, "issues": 1089, "at": "2026-12-27T00:37:12Z"}, {"stars": 31352, "forks": 12531, "issues": 1089, "at": "2026-12-27T06:32:33Z"}, {"stars": 31352, "forks": 12531, "issues": 1089, "at": "2026-12-27T06:32:59Z"}, {"stars": 31352, "forks": 12531, "issues": 1089, "at": "2026-12-27T06:33:26Z"}, {"stars": 31352, "forks": 12530, "issues": 1089, "at": "2026-12-27T13:22:27Z"}, {"stars": 31352, "forks": 12530, "issues": 1089, "at": "2026-12-27T13:22:54Z"}, {"stars": 31352, "forks": 12530, "issues": 1089, "at": "2026-12-27T13:23:20Z"}, {"stars": 31352, "forks": 12530, "issues": 1089, "at": "2026-12-27T13:55:05Z"}, {"stars": 31352, "forks": 12530, "issues": 1089, "at": "2026-12-27T13:55:31Z"}, {"stars": 31352, "forks": 12530, "issues": 1089, "at": "2026-12-27T13:55:57Z"}, {"stars": 31351, "forks": 12531, "issues": 1089, "at": "2026-12-27T18:49:56Z"}, {"stars": 31351, "forks": 12531, "issues": 1089, "at": "2026-12-27T18:50:22Z"}, {"stars": 31351, "forks": 12531, "issues": 1089, "at": "2026-12-27T18:50:50Z"}, {"stars": 31351, "forks": 12531, "issues": 1089, "at": "2026-12-27T19:52:50Z"}, {"stars": 31351, "forks": 12531, "issues": 1089, "at": "2026-12-27T19:53:58Z"}, {"stars": 31351, "forks": 12531, "issues": 1089, "at": "2026-12-27T19:54:56Z"}, {"stars": 31352, "forks": 12531, "issues": 1089, "at": "2026-12-27T21:49:23Z"}, {"stars": 31352, "forks": 12531, "issues": 1089, "at": "2026-12-27T21:50:16Z"}, {"stars": 31352, "forks": 12531, "issues": 1089, "at": "2026-12-27T21:51:07Z"}, {"stars": 31352, "forks": 12531, "issues": 1089, "at": "2026-12-27T22:07:40Z"}, {"stars": 31352, "forks": 12531, "issues": 1089, "at": "2026-12-27T22:08:30Z"}, {"stars": 31352, "forks": 12531, "issues": 1089, "at": "2026-12-27T22:09:17Z"}, {"stars": 31353, "forks": 12532, "issues": 1089, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

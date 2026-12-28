@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>SerialTest · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/62299611?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>SerialTest</h1>
-        <div class="muted">wh201906 · wh201906/SerialTest</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/62299611?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>SerialTest</h1>
+          <div class="muted">wh201906 · wh201906/SerialTest</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (V0.3.5 · 39,0 MB)">⬇ APK</span><span class="release-tag">V0.3.5</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-android.apk" download rel="noopener" title="Baixar o APK de SerialTest (V0.3.5 · 39,0 MB)">⬇ Baixar APK (V0.3.5 · 39,0 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="wh201906/SerialTest" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/wh201906/SerialTest" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-android.apk" download rel="noopener" title="Baixar o APK de SerialTest (V0.3.5 · 39,0 MB)">⬇ Baixar APK (V0.3.5 · 39,0 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="wh201906/SerialTest" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn" id="detail-gh-btn" href="https://github.com/wh201906/SerialTest" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Data transceiver(monitor)/realtime plotter/shortcut/file transceiver over serial port/Bluetooth/network on Windows/Linux/Android/macOS | 跨平台串口/蓝牙/网络调试助手，带数据收发/实时绘图/快捷发送/文件收发面板，可在PC和Android设备上使用</p>
     <div class="metrics">
       <div class="metric"><b>★ 1.685</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 280</b><span>forks</span></div>
-      <div class="metric"><b>C++</b><span>linguagem principal</span></div>
+      <div class="metric"><b>C++</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>17/06/2024</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>17/06/2024</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=bluetooth">#bluetooth</a><a class="tag" href="../../../index.html?q=bluetooth-le">#bluetooth-le</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=network">#network</a><a class="tag" href="../../../index.html?q=plot">#plot</a><a class="tag" href="../../../index.html?q=qcustomplot">#qcustomplot</a><a class="tag" href="../../../index.html?q=qt">#qt</a><a class="tag" href="../../../index.html?q=qt5">#qt5</a><a class="tag" href="../../../index.html?q=serial">#serial</a><a class="tag" href="../../../index.html?q=serial-monitor">#serial-monitor</a><a class="tag" href="../../../index.html?q=serialport">#serialport</a><a class="tag" href="../../../index.html?q=tcp">#tcp</a><a class="tag" href="../../../index.html?q=udp">#udp</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -105,6 +99,20 @@ Android ABIs: armeabi-v7a, arm64-v8a, x86, x86_64</div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-android.apk" download rel="noopener">⬇ V0.3.5-android.apk</a><span class="muted">39,0 MB</span></li><li class="asset-item"><a href="https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-macOS.dmg" download rel="noopener">⬇ V0.3.5-macOS.dmg</a><span class="muted">14,4 MB</span></li><li class="asset-item"><a href="https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-win32-MinGW.7z" download rel="noopener">⬇ V0.3.5-win32-MinGW.7z</a><span class="muted">9,1 MB</span></li><li class="asset-item"><a href="https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-win32-MSVC.7z" download rel="noopener">⬇ V0.3.5-win32-MSVC.7z</a><span class="muted">5,9 MB</span></li><li class="asset-item"><a href="https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-win64-MinGW.7z" download rel="noopener">⬇ V0.3.5-win64-MinGW.7z</a><span class="muted">8,8 MB</span></li><li class="asset-item"><a href="https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-win64-MSVC.7z" download rel="noopener">⬇ V0.3.5-win64-MSVC.7z</a><span class="muted">6,9 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Data transceiver(monitor)/realtime plotter/shortcut/file transceiver over serial port/Bluetooth/network on Windows/Linux/Android/macOS | 跨平台串口/蓝牙/网络调试助手，带数据收发/实时绘图/快捷发送/文件收发面板，可在PC和Android设备上使用</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=bluetooth">#bluetooth</a><a class="tag" href="../../../index.html?q=bluetooth-le">#bluetooth-le</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=network">#network</a><a class="tag" href="../../../index.html?q=plot">#plot</a><a class="tag" href="../../../index.html?q=qcustomplot">#qcustomplot</a><a class="tag" href="../../../index.html?q=qt">#qt</a><a class="tag" href="../../../index.html?q=qt5">#qt5</a><a class="tag" href="../../../index.html?q=serial">#serial</a><a class="tag" href="../../../index.html?q=serial-monitor">#serial-monitor</a><a class="tag" href="../../../index.html?q=serialport">#serialport</a><a class="tag" href="../../../index.html?q=tcp">#tcp</a><a class="tag" href="../../../index.html?q=udp">#udp</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">10 leituras · 1.685 agora</span></div>
@@ -112,13 +120,22 @@ Android ABIs: armeabi-v7a, arm64-v8a, x86, x86_64</div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="wh201906/SerialTest" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-android.apk" download rel="noopener" title="Baixar o APK de SerialTest (V0.3.5 · 39,0 MB)">⬇ Baixar APK (V0.3.5 · 39,0 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "wh201906/SerialTest", "name": "SerialTest", "owner": "wh201906", "description": "Data transceiver(monitor)/realtime plotter/shortcut/file transceiver over serial port/Bluetooth/network on Windows/Linux/Android/macOS | 跨平台串口/蓝牙/网络调试助手，带数据收发/实时绘图/快捷发送/文件收发面板，可在PC和Android设备上使用", "html_url": "https://github.com/wh201906/SerialTest", "homepage": "", "stars": 1685, "forks": 280, "language": "C++", "topics": ["android", "bluetooth", "bluetooth-le", "f-droid", "linux", "macos", "network", "plot", "qcustomplot", "qt", "qt5", "serial", "serial-monitor", "serialport", "tcp", "udp", "windows"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/62299611?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:19Z", "last_synced": "2026-12-28T07:54:16Z", "last_pushed": "2024-06-17T11:33:30Z", "created_at": "2020-06-23T11:21:49Z", "updated_at": "2026-12-28T02:26:09Z", "apk_url": "https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-android.apk", "apk_name": "V0.3.5-android.apk", "apk_size": 40858280, "apk_version": "V0.3.5", "apk_checked_at": "2026-12-27T21:50:12Z", "release_tag": "V0.3.5", "release_name": "V0.3.5", "release_body": "+ Improve BLE compatibility by adding support for WriteNoResponse operation (commit 0e5c82ea6c)\r\n+ Improve serial port compatibility by allowing non-fatal errors when setting DTR/RTS in the connecting process (commit cae854bcdd)\r\n+ Add Windows MSVC support for Bluetooth (commit 9760cccda8)\r\n+ Add support for restoring dock widgets status (commit c88b47e1b0)\r\n+ Add an option for enabling/disabling touch scrolling gesture (commit fda6389c31)\r\n+ Replace \"√\"(U+221A) with \"OK\" in the status bar for the visual consistency across all platforms (commit 574360343e)\r\n+ DataTab: Keep selection unchanged when appending received data (commit 86508ff76b)\r\n+ Fix a few bugs\r\n\r\nFor Bluetooth LE debugging on Windows, the archives with the `-MSVC` suffix might have better compatibility.  \r\nFor debugging other connections on Windows, please consider the archives with the `-MinGW` suffix.  \r\n***  \r\n+ 改进蓝牙BLE连接兼容性，支持WriteNoResponse操作 (commit 0e5c82ea6c)\r\n+ 改进串口连接兼容性，在建立连接并尝试设置DTR/RTS信号时忽略设置失败的错误 (commit cae854bcdd)\r\n+ 在MSVC编译器生成的程序中添加蓝牙支持 (commit 9760cccda8)\r\n+ 支持自动保存窗口布局 (commit c88b47e1b0)\r\n+ 支持配置触摸滚动手势 (commit fda6389c31)\r\n+ 将状态栏中的\"√\"(U+221A)替换为\"OK\"以确保不同平台上的显示效果一致 (commit 574360343e)\r\n+ 数据面板: 在新增已接收数据时保持已选中状态不被清除 (commit 86508ff76b)\r\n+ 修复若干BUG\r\n\r\n如需在Windows平台上调试蓝牙BLE，请优先选用带`-MSVC`后缀的版本，兼容性可能会更好。  \r\n如需在Windows平台上调试其它类型的连接，请优先选用带`-MinGW`后缀的版本。  \r\n***\r\nAndroid ABIs: armeabi-v7a, arm64-v8a, x86, x86_64", "release_date": "2024-04-18T12:49:35Z", "release_url": "https://github.com/wh201906/SerialTest/releases/tag/V0.3.5", "release_prerelease": 0, "release_assets": [{"name": "V0.3.5-android.apk", "size": 40858280, "url": "https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-android.apk"}, {"name": "V0.3.5-macOS.dmg", "size": 15121510, "url": "https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-macOS.dmg"}, {"name": "V0.3.5-win32-MinGW.7z", "size": 9512470, "url": "https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-win32-MinGW.7z"}, {"name": "V0.3.5-win32-MSVC.7z", "size": 6192375, "url": "https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-win32-MSVC.7z"}, {"name": "V0.3.5-win64-MinGW.7z", "size": 9247862, "url": "https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-win64-MinGW.7z"}, {"name": "V0.3.5-win64-MSVC.7z", "size": 7281580, "url": "https://github.com/wh201906/SerialTest/releases/download/V0.3.5/V0.3.5-win64-MSVC.7z"}], "android_stores": [], "snapshots": [{"stars": 1684, "forks": 280, "issues": 28, "at": "2026-12-27T19:52:50Z"}, {"stars": 1684, "forks": 280, "issues": 28, "at": "2026-12-27T19:53:58Z"}, {"stars": 1684, "forks": 280, "issues": 28, "at": "2026-12-27T19:54:56Z"}, {"stars": 1684, "forks": 280, "issues": 28, "at": "2026-12-27T21:49:23Z"}, {"stars": 1684, "forks": 280, "issues": 28, "at": "2026-12-27T21:50:16Z"}, {"stars": 1684, "forks": 280, "issues": 28, "at": "2026-12-27T21:51:07Z"}, {"stars": 1684, "forks": 280, "issues": 28, "at": "2026-12-27T22:07:40Z"}, {"stars": 1684, "forks": 280, "issues": 28, "at": "2026-12-27T22:08:30Z"}, {"stars": 1684, "forks": 280, "issues": 28, "at": "2026-12-27T22:09:17Z"}, {"stars": 1685, "forks": 280, "issues": 28, "at": "2026-12-28T07:54:03Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

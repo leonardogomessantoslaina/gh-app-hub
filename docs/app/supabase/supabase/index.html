@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>supabase · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/54469796?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>supabase</h1>
-        <div class="muted">supabase · supabase/supabase</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/54469796?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>supabase</h1>
+          <div class="muted">supabase · supabase/supabase</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.26.08</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="supabase/supabase" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://supabase.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/supabase/supabase" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="supabase/supabase" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://supabase.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/supabase/supabase" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.</p>
     <div class="metrics">
       <div class="metric"><b>★ 116.518</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 14.825</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>28/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=alternative">#alternative</a><a class="tag" href="../../../index.html?q=auth">#auth</a><a class="tag" href="../../../index.html?q=database">#database</a><a class="tag" href="../../../index.html?q=deno">#deno</a><a class="tag" href="../../../index.html?q=embeddings">#embeddings</a><a class="tag" href="../../../index.html?q=example">#example</a><a class="tag" href="../../../index.html?q=firebase">#firebase</a><a class="tag" href="../../../index.html?q=nextjs">#nextjs</a><a class="tag" href="../../../index.html?q=oauth2">#oauth2</a><a class="tag" href="../../../index.html?q=pgvector">#pgvector</a><a class="tag" href="../../../index.html?q=postgis">#postgis</a><a class="tag" href="../../../index.html?q=postgres">#postgres</a><a class="tag" href="../../../index.html?q=postgresql">#postgresql</a><a class="tag" href="../../../index.html?q=postgrest">#postgrest</a><a class="tag" href="../../../index.html?q=realtime">#realtime</a><a class="tag" href="../../../index.html?q=supabase">#supabase</a><a class="tag" href="../../../index.html?q=vectors">#vectors</a><a class="tag" href="../../../index.html?q=websockets">#websockets</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -148,6 +142,20 @@ CipherStash adds field-level encryption to Supabase with queryable ciphertext, z
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=alternative">#alternative</a><a class="tag" href="../../../index.html?q=auth">#auth</a><a class="tag" href="../../../index.html?q=database">#database</a><a class="tag" href="../../../index.html?q=deno">#deno</a><a class="tag" href="../../../index.html?q=embeddings">#embeddings</a><a class="tag" href="../../../index.html?q=example">#example</a><a class="tag" href="../../../index.html?q=firebase">#firebase</a><a class="tag" href="../../../index.html?q=nextjs">#nextjs</a><a class="tag" href="../../../index.html?q=oauth2">#oauth2</a><a class="tag" href="../../../index.html?q=pgvector">#pgvector</a><a class="tag" href="../../../index.html?q=postgis">#postgis</a><a class="tag" href="../../../index.html?q=postgres">#postgres</a><a class="tag" href="../../../index.html?q=postgresql">#postgresql</a><a class="tag" href="../../../index.html?q=postgrest">#postgrest</a><a class="tag" href="../../../index.html?q=realtime">#realtime</a><a class="tag" href="../../../index.html?q=supabase">#supabase</a><a class="tag" href="../../../index.html?q=vectors">#vectors</a><a class="tag" href="../../../index.html?q=websockets">#websockets</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 116.518 agora</span></div>
@@ -155,13 +163,22 @@ CipherStash adds field-level encryption to Supabase with queryable ciphertext, z
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="supabase/supabase" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://supabase.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "supabase/supabase", "name": "supabase", "owner": "supabase", "description": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.", "html_url": "https://github.com/supabase/supabase", "homepage": "https://supabase.com", "stars": 116518, "forks": 14825, "language": "TypeScript", "topics": ["ai", "alternative", "auth", "database", "deno", "embeddings", "example", "firebase", "nextjs", "oauth2", "pgvector", "postgis", "postgres", "postgresql", "postgrest", "realtime", "supabase", "vectors", "websockets"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/54469796?v=4", "source": "auto", "first_seen": "2026-12-28T07:54:59Z", "last_synced": "2026-12-28T07:54:59Z", "last_pushed": "2026-12-28T07:48:42Z", "created_at": "2019-10-12T05:56:49Z", "updated_at": "2026-12-28T07:50:23Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:55:21Z", "release_tag": "v1.26.08", "release_name": "Developer Update - August 2026", "release_body": "Here’s everything that happened with Supabase in the last month:\r\n\r\n## Supabase Select SF 2026\r\n\r\n<img width=\"1200\" height=\"486\" alt=\"select\" src=\"https://github.com/user-attachments/assets/45a7d284-e240-424f-ae78-3c5f301be89a\" />\r\n\r\nSupabase Select returns to San Francisco on October 2, a curated day of talks, feature deep dives, and more activations. Tickets are now available by application.\r\n\r\n[Get your ticket →](https://select.supabase.com/)\r\n\r\n## Supabase Pipelines is now in public alpha\r\n\r\n<img width=\"1200\" height=\"485\" alt=\"pipelines (2)\" src=\"https://github.com/user-attachments/assets/58787029-7894-480a-a8ac-6c95ce84e136\" />\r\n\r\nSupabase Pipelines streams Postgres changes to BigQuery in near real time, a managed CDC service you configure in the Dashboard, now available on all paid plans.\r\n\r\n[Read the blog →](https://supabase.com/blog/supabase-pipelines-public-alpha)\r\n\r\n## Sign in with ChatGPT is now in beta\r\n\r\n!chatgpt.png\r\n\r\nSign in to Supabase with your ChatGPT account, or connect Supabase to ChatGPT on desktop, web, and mobile through the ChatGPT plugins directory.\r\n\r\n[Read the blog →](https://supabase.com/blog/sign-in-with-chatgpt-beta)\r\n\r\n## Unified Logs is now in open beta\r\n\r\n<img width=\"2400\" height=\"970\" alt=\"logs\" src=\"https://github.com/user-attachments/assets/f0d56e38-6aa2-49f7-99e9-4324104b52c3\" />\r\n\r\nUnified Logs gives you one searchable view across every Supabase service, with live tail, filtering, and a timeline.\r\n\r\n[Read the blog →](https://supabase.com/blog/unified-logs-open-beta)\r\n\r\n## Observability for every project with Grafana Cloud\r\n\r\n<img width=\"1200\" height=\"485\" alt=\"grafana\" src=\"https://github.com/user-attachments/assets/8b94a3dd-876c-429f-a291-519b35d20d3a\" />\r\n\r\nConnect any Supabase project to Grafana Cloud in one click for a pre-built dashboard, alerting, and metrics, available on every plan including Free.\r\n\r\n[Read the blog →](https://supabase.com/blog/observability-for-every-supabase-project-with-grafana-cloud)\r\n\r\n## Introducing Supabase Evals\r\n\r\n<img width=\"1200\" height=\"485\" alt=\"evals\" src=\"https://github.com/user-attachments/assets/68dcf669-0a46-42e9-814d-8e3dcb440b1c\" />\r\n\r\nSupabase Evals is now open source, a benchmark that runs AI coding agents like Claude Code and Codex against real Supabase tasks and publishes the scores.\r\n\r\n[Read the blog →](https://supabase.com/blog/introducing-supabase-evals) \r\n\r\n## Searchable field-level encryption with CipherStash\r\n\r\n<img width=\"1200\" height=\"485\" alt=\"cipherstash\" src=\"https://github.com/user-attachments/assets/df164a2e-2779-4588-b828-7e278bfa3282\" />\r\n\r\nCipherStash adds field-level encryption to Supabase with queryable ciphertext, zero-knowledge key management, and no schema changes.\r\n\r\n[Read the blog →](https://supabase.com/blog/searchable-field-level-encryption-with-cipherstash)\r\n\r\n## Quick Product Announcements\r\n\r\n- The Edge Functions overview page now shows each function's error rates, execution time, and CPU and memory use in one place. [[Twitter](https://x.com/supabase/status/2080669559967657995)]\r\n- Extension version pinning is deprecated: from August 5, an explicit version in `CREATE` or `ALTER EXTENSION` is ignored and the default version installs with a warning. [[Changelog](https://supabase.com/changelog/extension-version-pinning-ignored)]\r\n- The Management API `analytics/endpoints/logs.all` endpoint is migrating to the new logs endpoint, so update any clients that query project logs. [[Changelog](https://supabase.com/changelog/48235-migration-of-supabase-management-api-logs-all-analytics-endpoint-to-logs-endpoint)]\r\n- Supabase now blocks all changes to the `realtime` schema: creating, altering, or dropping objects fails with a permission error, and RLS policies on `realtime.messages` keep working. [[Changelog](https://supabase.com/changelog/realtime-schema-locked-down-against-modification)]\r\n\r\n## Made with Supabase\r\n\r\n- byTheLab GEO Score measures how visible your brand is across AI search engines like ChatGPT, Claude, Perplexi", "release_date": "2026-08-07T13:57:57Z", "release_url": "https://github.com/supabase/supabase/releases/tag/v1.26.08", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 116518, "forks": 14825, "issues": 1636, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

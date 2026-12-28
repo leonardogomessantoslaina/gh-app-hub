@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>Kryfo · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/282634068?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>Kryfo</h1>
-        <div class="muted">GnosiWorks · GnosiWorks/Kryfo</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/282634068?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Kryfo</h1>
+          <div class="muted">GnosiWorks · GnosiWorks/Kryfo</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v0.6.4 · 182,5 MB)">⬇ APK</span><span class="release-tag">v0.6.4</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/app-universal-release.apk" download rel="noopener" title="Baixar o APK de Kryfo (v0.6.4 · 182,5 MB)">⬇ Baixar APK (v0.6.4 · 182,5 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="GnosiWorks/Kryfo" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://kryfo.app" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/GnosiWorks/Kryfo" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/app-universal-release.apk" download rel="noopener" title="Baixar o APK de Kryfo (v0.6.4 · 182,5 MB)">⬇ Baixar APK (v0.6.4 · 182,5 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="GnosiWorks/Kryfo" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://kryfo.app" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/GnosiWorks/Kryfo" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Private messenger over Tor. No phone number, no email, no account post-quantum.</p>
     <div class="metrics">
       <div class="metric"><b>★ 90</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 15</b><span>forks</span></div>
-      <div class="metric"><b>Dart</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Dart</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>24/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>24/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=censorship-circumvention">#censorship-circumvention</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=messenger">#messenger</a><a class="tag" href="../../../index.html?q=nostr">#nostr</a><a class="tag" href="../../../index.html?q=post-quantum">#post-quantum</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=signal-protocol">#signal-protocol</a><a class="tag" href="../../../index.html?q=tor">#tor</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -121,6 +115,20 @@ Changed
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/app-universal-release.apk" download rel="noopener">⬇ app-universal-release.apk</a><span class="muted">182,5 MB</span></li><li class="asset-item"><a href="https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/app-arm64-v8a-release.apk" download rel="noopener">⬇ app-arm64-v8a-release.apk</a><span class="muted">97,4 MB</span></li><li class="asset-item"><a href="https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/app-armeabi-v7a-release.apk" download rel="noopener">⬇ app-armeabi-v7a-release.apk</a><span class="muted">92,1 MB</span></li><li class="asset-item"><a href="https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/app-x86_64-release.apk" download rel="noopener">⬇ app-x86_64-release.apk</a><span class="muted">103,4 MB</span></li><li class="asset-item"><a href="https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/kryfo-0.6.4-windows-x64-setup.exe" download rel="noopener">⬇ kryfo-0.6.4-windows-x64-setup.exe</a><span class="muted">42,2 MB</span></li><li class="asset-item"><a href="https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/kryfo-0.6.4-beta-linux-x64.tar.gz" download rel="noopener">⬇ kryfo-0.6.4-beta-linux-x64.tar.gz</a><span class="muted">50,2 MB</span></li><li class="asset-item"><a href="https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/kryfo-0.6.4-windows-x64.zip" download rel="noopener">⬇ kryfo-0.6.4-windows-x64.zip</a><span class="muted">46,9 MB</span></li><li class="asset-item"><a href="https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/libkryfo_signal-0.6.4-source.tar.gz" download rel="noopener">⬇ libkryfo_signal-0.6.4-source.tar.gz</a><span class="muted">19,3 MB</span></li><li class="asset-item"><a href="https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/SHA256SUMS" download rel="noopener">⬇ SHA256SUMS</a><span class="muted">469 B</span></li><li class="asset-item"><a href="https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/SHA256SUMS-linux" download rel="noopener">⬇ SHA256SUMS-linux</a><span class="muted">100 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Private messenger over Tor. No phone number, no email, no account post-quantum.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=censorship-circumvention">#censorship-circumvention</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=messenger">#messenger</a><a class="tag" href="../../../index.html?q=nostr">#nostr</a><a class="tag" href="../../../index.html?q=post-quantum">#post-quantum</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=signal-protocol">#signal-protocol</a><a class="tag" href="../../../index.html?q=tor">#tor</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">4 leituras · 90 agora</span></div>
@@ -128,13 +136,22 @@ Changed
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="GnosiWorks/Kryfo" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/app-universal-release.apk" download rel="noopener" title="Baixar o APK de Kryfo (v0.6.4 · 182,5 MB)">⬇ Baixar APK (v0.6.4 · 182,5 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "GnosiWorks/Kryfo", "name": "Kryfo", "owner": "GnosiWorks", "description": "Private messenger over Tor. No phone number, no email, no account post-quantum.", "html_url": "https://github.com/GnosiWorks/Kryfo", "homepage": "https://kryfo.app", "stars": 90, "forks": 15, "language": "Dart", "topics": ["censorship-circumvention", "f-droid", "flutter", "golang", "messenger", "nostr", "post-quantum", "privacy", "signal-protocol", "tor"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/282634068?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:38Z", "last_synced": "2026-12-28T07:55:54Z", "last_pushed": "2026-12-24T19:49:36Z", "created_at": "2026-09-26T12:51:36Z", "updated_at": "2026-12-24T16:49:10Z", "apk_url": "https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/app-universal-release.apk", "apk_name": "app-universal-release.apk", "apk_size": 191372831, "apk_version": "v0.6.4", "apk_checked_at": "2026-12-27T22:52:14Z", "release_tag": "v0.6.4", "release_name": "0.6.4", "release_body": "Kryfo 0.6.4 brings a fresh new look, Share Kryfo offline, Block AI and screenshots, light cover traffic, find people by @name, notes to self on your computers, sharper photos, smaller videos and six new app languages. Kryfo on a computer now updates itself after one click.\n\nAdded\n- Share Kryfo offline, from a phone or a computer: a Wi-Fi page with a QR code, a USB stick or SD card, or a message in a Kryfo chat. 4 words on both screens help you spot a mix-up. Both apps are offered: Kryfo and Kryfo for older phones.\n- Clear chat for both: a 1:1 chat can be cleared on your side only or on both sides.\n- Find by @name in the + sheet, and a People chip in search. Typing @ looks people up as you type.\n- Names: the name you gave a contact comes first, then their @name, then their three words. Their @name is saved when you add them.\n- Search finds chats by their three words, by name and in archived chats.\n- Note to self syncs with your linked computers, files included, and notes can be edited.\n- \"Recording voice message\" shows like typing does, with the same setting.\n- Videos are made smaller before they go, to about 720p, and leave the clip's place, time and phone details behind.\n- Save whole albums.\n- More files open inside Kryfo: Markdown, logs and JSON with find, CSV and TSV as a table, SVG as a picture. PDFs show their page count, and office files get their own card.\n- Formatting: a formatting bar, Markdown as you type, and spoilers. Links ask before they open.\n- Seven reactions, and a group photo set by the admin.\n- Fokia Emotes: a new sticker tab with six animated Fokias.\n- Block AI and screenshots, under Your protections: stops screenshots, and stops Gemini and other assistants from reading Kryfo. On Windows it keeps Kryfo's window out of screenshots, screen recording and Recall, and it is on from the start on Windows 11.\n- Light cover traffic, under Your protections: sends small dummy messages to your own inbox while Kryfo is in use. It pauses by itself when data saver is on.\n- \"What Kryfo can't stop\": a screen in Settings > About, readable offline.\n- Translation packs for Japanese, Korean, Bengali and Urdu, and Translate in the menu of every message. A line says when a translation went through English.\n- Six new app languages: Amharic, Bengali, Burmese, Japanese, Korean and Urdu. 23 in all.\n- Tap a photo you picked to see it full size before you send it.\n- On a computer: Kryfo downloads its update and installs it after one click, on Windows and Linux, with every download checked against our signed release. \"Start Kryfo with Windows\", a \"When I close the window\" setting, and a tray menu.\n- On a computer: create groups, rename them and add people. The phone makes the change, and it says \"Made from your computer.\"\n- On a computer: Open with hands a copy to the app you pick.\n- On a computer: new message sounds, and one summary after it catches up instead of a notification per message.\n- Tablets turn sideways and show chats side by side.\n- Zoom a photo up to 6 times: it fills the screen, and a pull closes the viewer from anywhere.\n- Hold a reaction to send it big: it plays large once for them too.\n- Message requests show the sender's @name, checked against the name registry, with their three words small underneath.\n- When you remove your @name, nobody can claim it for 30 days, and only you can take it back.\n\nChanged\n- When someone adds you by QR code, you get a notification for their message request, as for a first message.\n- On Fast, adding people, @names and people search go straight to our servers, as messages do.\n- On Fast, translation packs download straight from our server.\n- New @names need at least 5 characters.\n- Photos go at one size for everyone, a little sharper than before. Send as a file to keep the original.\n- Photos and videos in a chat show the picture only, without the file name.\n- Smoother motion for swipes, sheets, switches and counts, and Kryfo keeps still when your phone asks for reduced motion.\n- A message r", "release_date": "2026-12-02T15:55:32Z", "release_url": "https://github.com/GnosiWorks/Kryfo/releases/tag/v0.6.4", "release_prerelease": 0, "release_assets": [{"name": "app-universal-release.apk", "size": 191372831, "url": "https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/app-universal-release.apk"}, {"name": "app-arm64-v8a-release.apk", "size": 102177373, "url": "https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/app-arm64-v8a-release.apk"}, {"name": "app-armeabi-v7a-release.apk", "size": 96574069, "url": "https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/app-armeabi-v7a-release.apk"}, {"name": "app-x86_64-release.apk", "size": 108436025, "url": "https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/app-x86_64-release.apk"}, {"name": "kryfo-0.6.4-windows-x64-setup.exe", "size": 44237622, "url": "https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/kryfo-0.6.4-windows-x64-setup.exe"}, {"name": "kryfo-0.6.4-beta-linux-x64.tar.gz", "size": 52593808, "url": "https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/kryfo-0.6.4-beta-linux-x64.tar.gz"}, {"name": "kryfo-0.6.4-windows-x64.zip", "size": 49157381, "url": "https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/kryfo-0.6.4-windows-x64.zip"}, {"name": "libkryfo_signal-0.6.4-source.tar.gz", "size": 20209604, "url": "https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/libkryfo_signal-0.6.4-source.tar.gz"}, {"name": "SHA256SUMS", "size": 469, "url": "https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/SHA256SUMS"}, {"name": "SHA256SUMS-linux", "size": 100, "url": "https://github.com/GnosiWorks/Kryfo/releases/download/v0.6.4/SHA256SUMS-linux"}], "android_stores": [], "snapshots": [{"stars": 90, "forks": 15, "issues": 4, "at": "2026-12-27T22:51:33Z"}, {"stars": 90, "forks": 15, "issues": 4, "at": "2026-12-27T22:52:19Z"}, {"stars": 90, "forks": 15, "issues": 4, "at": "2026-12-28T02:47:59Z"}, {"stars": 90, "forks": 15, "issues": 4, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>mirabase · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/358597430?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>mirabase</h1>
-        <div class="muted">mirabase · mirabase/mirabase</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/358597430?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>mirabase</h1>
+          <div class="muted">mirabase · mirabase/mirabase</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.12.0</span><span class="tag">Texto &amp; Chat</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="mirabase/mirabase" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://mirabase.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/mirabase/mirabase" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="mirabase/mirabase" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://mirabase.io" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/mirabase/mirabase" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Texto &amp; Chat</span>
-    </div>
-    <p class="about-text">Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client.</p>
     <div class="metrics">
       <div class="metric"><b>★ 1.813</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 132</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent-context">#agent-context</a><a class="tag" href="../../../index.html?q=agent-memory">#agent-memory</a><a class="tag" href="../../../index.html?q=agentic-rag">#agentic-rag</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-memory">#ai-memory</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=context-database">#context-database</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -126,6 +120,20 @@ which the engine has to stop for a moment, and read these points:
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/mirabase/mirabase/releases/download/v0.12.0/install.sh" download rel="noopener">⬇ install.sh</a><span class="muted">43 KB</span></li><li class="asset-item"><a href="https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase-0.12.0-py3-none-any.whl" download rel="noopener">⬇ mirabase-0.12.0-py3-none-any.whl</a><span class="muted">195 KB</span></li><li class="asset-item"><a href="https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase-0.12.0.tar.gz" download rel="noopener">⬇ mirabase-0.12.0.tar.gz</a><span class="muted">190 KB</span></li><li class="asset-item"><a href="https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase-sdk-0.12.0.tgz" download rel="noopener">⬇ mirabase-sdk-0.12.0.tgz</a><span class="muted">394 KB</span></li><li class="asset-item"><a href="https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase-sdk_0.12.0_SHA256SUMS" download rel="noopener">⬇ mirabase-sdk_0.12.0_SHA256SUMS</a><span class="muted">278 B</span></li><li class="asset-item"><a href="https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase_0.12.0.intoto.jsonl" download rel="noopener">⬇ mirabase_0.12.0.intoto.jsonl</a><span class="muted">12 KB</span></li><li class="asset-item"><a href="https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase_0.12.0.sigstore.json" download rel="noopener">⬇ mirabase_0.12.0.sigstore.json</a><span class="muted">12 KB</span></li><li class="asset-item"><a href="https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase_0.12.0_darwin_amd64.tar.gz" download rel="noopener">⬇ mirabase_0.12.0_darwin_amd64.tar.gz</a><span class="muted">8,7 MB</span></li><li class="asset-item"><a href="https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase_0.12.0_darwin_arm64.tar.gz" download rel="noopener">⬇ mirabase_0.12.0_darwin_arm64.tar.gz</a><span class="muted">8,5 MB</span></li><li class="asset-item"><a href="https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase_0.12.0_linux_amd64.tar.gz" download rel="noopener">⬇ mirabase_0.12.0_linux_amd64.tar.gz</a><span class="muted">8,7 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Texto &amp; Chat</span>
+    </div>
+    <p class="about-text">Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent-context">#agent-context</a><a class="tag" href="../../../index.html?q=agent-memory">#agent-memory</a><a class="tag" href="../../../index.html?q=agentic-rag">#agentic-rag</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-memory">#ai-memory</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=context-database">#context-database</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 1.813 agora</span></div>
@@ -133,13 +141,22 @@ which the engine has to stop for a moment, and read these points:
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="mirabase/mirabase" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://mirabase.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "mirabase/mirabase", "name": "mirabase", "owner": "mirabase", "description": "Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client.", "html_url": "https://github.com/mirabase/mirabase", "homepage": "https://mirabase.io", "owner_avatar": "https://avatars.githubusercontent.com/u/358597430?v=4", "language": "TypeScript", "license": "Apache-2.0", "topics": ["agent-context", "agent-memory", "agentic-rag", "ai-agents", "ai-memory", "claude-code", "codex", "context-database"], "stars": 1813, "forks": 132, "open_issues": 113, "created_at": "2026-12-07T09:34:39Z", "pushed_at": "2026-12-27T22:09:44Z", "first_seen": "2026-12-27T22:53:03Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:50:51Z", "release_tag": "v0.12.0", "release_name": "Mirabase 0.12.0", "release_body": "This release has a new console, keys for managing Spaces and access, and clearer answers to \"which Space did this go to?\".\n\n## What is new\n\n**A new console.** Every Space has five pages: Home, Files, Knowledge, Memory and Context. Ask a question on Home and get the answer there, with its sources. \"Needs you\" lists what waits for a person: memories to review, failed files, keys that expire soon. One page, Agents, shows every agent and every API key, what each may do and when it was last seen. `Ctrl K` or `⌘K` searches files, memories and facts.\n\n**Management keys.** A management key creates Spaces, sets who can use them, and issues, narrows and revokes keys. The key itself cannot read or write files or memories, search, or ask for answers. Its holder can issue keys that do, so keep it like the Owner's password. You can give one to an AI agent, with an expiry date; that agent then sees the management tools only and cannot delete a Space.\n\n**Agents know which Space they are in.** An agent that sees several Spaces is told which one is the user's own. Every save says where it went, and a search over several Spaces names the Space of each result.\n\n**Teams see when memory disagrees.** Saving a team memory shows confirmed memories that share many of its words, so a person can say which is right. Nothing is replaced on its own. The check compares words, so the same decision in other words is not found.\n\n**Bring what your coding agents remember.** `npx @mirabase/migrate agents` finds the memories of Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and others on your computer. Look at them, untick what you do not want, import, and undo if you change your mind. Nothing is sent before you press Import.\n\n**Space templates.** One command sets up a Space with its files, its agents and a limited key for each. Three come with this release: project memory for coding agents, a second brain for notes, and a team of agents.\n\n**Context that suits prompt caches.** The SDK wrappers put context at the end of the user message, not into the system prompt. As long as a conversation only grows at its end, the start of the prompt stays the same.\n\n**Webhooks and events work without a setting.** You no longer set a key first.\n\nThere are also many fixes in reading web pages, PDFs and e-mail, in the CLI's sync, in the installers for coding agents, and in backups on Kubernetes.\n\nThank you to everyone who reported a problem or sent a change.\n\n---\n\nThis release rebuilds the console and adds what a team needs around it. Every Space has five pages (Home, Files,\nKnowledge, Memory and Context), Home answers questions, and one Agents page holds every agent and key. Management keys\nlet a person or an agent manage Spaces, members and keys. The key itself reads no content, but its holder can issue keys\nthat do, so keep it like the Owner's password. An agent that sees several Spaces is told which one is the user's own and\nwhere each result comes from. `npx @mirabase/migrate agents` imports what the coding agents on a computer remember.\nSpace templates set up a Space with its agents in one command. An edit that was confirmed stays, also when processing it\nfails. The SDK wrappers place context so that a model provider's prompt cache stays usable. The release also has\nsecurity fixes for the engine, the SDKs, the CLI and the installer, so please upgrade soon.\n\n### Before you upgrade\n\nAn installation on 0.11.5 or newer can move to 0.12.0 with a rolling upgrade (see Migrations). Make a backup first, for\nwhich the engine has to stop for a moment, and read these points:\n\n- **While old and new engines run side by side,** set `MIRABASE_DEVELOPER_MEMORY_EVENTS` and\n  `MIRABASE_DEVELOPER_PROCESSING_EVENTS` to `off` on the new ones. These events are on by default now, and an older\n  engine can stop on them in the change feed of a branch. Remove the two lines when the last older engine has stopped.\n  Before you go back to 0.11.8, set both to `off` again and let everything that rea", "release_date": "2026-12-26T09:00:58Z", "release_url": "https://github.com/mirabase/mirabase/releases/tag/v0.12.0", "release_prerelease": false, "release_assets": [{"name": "install.sh", "size": 44085, "url": "https://github.com/mirabase/mirabase/releases/download/v0.12.0/install.sh"}, {"name": "mirabase-0.12.0-py3-none-any.whl", "size": 199363, "url": "https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase-0.12.0-py3-none-any.whl"}, {"name": "mirabase-0.12.0.tar.gz", "size": 194120, "url": "https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase-0.12.0.tar.gz"}, {"name": "mirabase-sdk-0.12.0.tgz", "size": 403496, "url": "https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase-sdk-0.12.0.tgz"}, {"name": "mirabase-sdk_0.12.0_SHA256SUMS", "size": 278, "url": "https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase-sdk_0.12.0_SHA256SUMS"}, {"name": "mirabase_0.12.0.intoto.jsonl", "size": 12040, "url": "https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase_0.12.0.intoto.jsonl"}, {"name": "mirabase_0.12.0.sigstore.json", "size": 12040, "url": "https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase_0.12.0.sigstore.json"}, {"name": "mirabase_0.12.0_darwin_amd64.tar.gz", "size": 9153413, "url": "https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase_0.12.0_darwin_amd64.tar.gz"}, {"name": "mirabase_0.12.0_darwin_arm64.tar.gz", "size": 8936310, "url": "https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase_0.12.0_darwin_arm64.tar.gz"}, {"name": "mirabase_0.12.0_linux_amd64.tar.gz", "size": 9111819, "url": "https://github.com/mirabase/mirabase/releases/download/v0.12.0/mirabase_0.12.0_linux_amd64.tar.gz"}], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-27T22:53:03Z", 1813]], "last_pushed": "2026-12-27T22:09:44Z", "snapshots": [{"at": "2026-12-27T22:53:03Z", "stars": 1813}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

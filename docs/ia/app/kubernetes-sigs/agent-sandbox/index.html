@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>agent-sandbox · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/36015203?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>agent-sandbox</h1>
-        <div class="muted">kubernetes-sigs · kubernetes-sigs/agent-sandbox</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/36015203?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>agent-sandbox</h1>
+          <div class="muted">kubernetes-sigs · kubernetes-sigs/agent-sandbox</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.0.15</span><span class="tag">Aprendizado por Reforço</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="kubernetes-sigs/agent-sandbox" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://agent-sandbox.sigs.k8s.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/kubernetes-sigs/agent-sandbox" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="kubernetes-sigs/agent-sandbox" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://agent-sandbox.sigs.k8s.io" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/kubernetes-sigs/agent-sandbox" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Aprendizado por Reforço</span>
-    </div>
-    <p class="about-text">agent-sandbox enables easy management of isolated, stateful, singleton workloads, ideal for use cases like AI agent runtimes  and reinforcement learning (RL).</p>
     <div class="metrics">
       <div class="metric"><b>★ 5.019</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 713</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>23/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>23/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent">#agent</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=kubernetes">#kubernetes</a><a class="tag" href="../../../index.html?q=rl">#rl</a><a class="tag" href="../../../index.html?q=sandbox">#sandbox</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -103,6 +97,20 @@ Agent Sandbox **v1.0.15** adds configurable PVC retention policies (`Delete` or 
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/kubernetes-sigs/agent-sandbox/releases/download/v1.0.15/extensions.yaml" download rel="noopener">⬇ extensions.yaml</a><span class="muted">221 KB</span></li><li class="asset-item"><a href="https://github.com/kubernetes-sigs/agent-sandbox/releases/download/v1.0.15/sandbox-with-extensions.yaml" download rel="noopener">⬇ sandbox-with-extensions.yaml</a><span class="muted">422 KB</span></li><li class="asset-item"><a href="https://github.com/kubernetes-sigs/agent-sandbox/releases/download/v1.0.15/sandbox.yaml" download rel="noopener">⬇ sandbox.yaml</a><span class="muted">203 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Aprendizado por Reforço</span>
+    </div>
+    <p class="about-text">agent-sandbox enables easy management of isolated, stateful, singleton workloads, ideal for use cases like AI agent runtimes  and reinforcement learning (RL).</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent">#agent</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=kubernetes">#kubernetes</a><a class="tag" href="../../../index.html?q=rl">#rl</a><a class="tag" href="../../../index.html?q=sandbox">#sandbox</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">9 leituras · 5.019 agora</span></div>
@@ -110,13 +118,22 @@ Agent Sandbox **v1.0.15** adds configurable PVC retention policies (`Delete` or 
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="kubernetes-sigs/agent-sandbox" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://agent-sandbox.sigs.k8s.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "kubernetes-sigs/agent-sandbox", "name": "agent-sandbox", "owner": "kubernetes-sigs", "description": "agent-sandbox enables easy management of isolated, stateful, singleton workloads, ideal for use cases like AI agent runtimes  and reinforcement learning (RL).", "html_url": "https://github.com/kubernetes-sigs/agent-sandbox", "homepage": "https://agent-sandbox.sigs.k8s.io", "owner_avatar": "https://avatars.githubusercontent.com/u/36015203?v=4", "language": "Go", "license": "Apache-2.0", "topics": ["agent", "ai", "kubernetes", "rl", "sandbox"], "stars": 5019, "forks": 713, "open_issues": 259, "created_at": "2025-08-12T04:55:05Z", "pushed_at": "2026-12-23T20:34:57Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:10:50Z", "release_tag": "v1.0.15", "release_name": "v1.0.15", "release_body": "# 🚀 Announcing Agent Sandbox v1.0.15!\r\n\r\nAgent Sandbox **v1.0.15** adds configurable PVC retention policies (`Delete` or `Retain`) for `Sandbox` and `SandboxTemplate`, namespace-scoped controller deployments via `--namespace` and Helm `controller.watchNamespace`, `-o wide` printer columns across all CRDs, GKE Pod Snapshots extensions for the Go and TypeScript SDKs, improved error handling in `sandboxd`, `SandboxClaim`, and the Go SDK managed `Client`, plus updated examples and credential-free release tooling.\r\n\r\n---\r\n\r\n### Highlights\r\n\r\n#### Core & Extension Controllers\r\n* **PVC retention policy for Sandboxes (#2213):** Adds `spec.persistentVolumeClaimRetentionPolicy.whenDeleted` (`Delete` or `Retain`, default `Delete`) to `Sandbox` and `SandboxTemplate`. When set to `Retain`, the controller creates PVCs from `volumeClaimTemplates` without a `Sandbox` owner reference and strips `Sandbox` owner references from existing or expired `Sandbox` PVCs so data outlives `Sandbox` deletion. `SandboxWarmPool` keeps unclaimed pool members on `Delete`, and `SandboxClaim` adoption applies the `SandboxTemplate`'s policy at handover (falling back to `Retain` and emitting a `PVCsRetainedWithoutTemplate` warning event on the `SandboxClaim` if the template cannot be read). \r\n* **Namespace-scoped controller deployments (#1213):** Adds `--namespace` (comma-separated namespaces, falling back to `WATCH_NAMESPACE`) to `agent-sandbox-controller` and `controller.watchNamespace` to the Helm chart. When `controller.watchNamespace` is set, the Helm chart injects `--leader-election-namespace` defaulting to the controller namespace (unless `controller.leaderElectionNamespace` is set) and skips rendering `ClusterRole` and `ClusterRoleBinding` resources; operators must supply namespace-scoped workload `Role` and `RoleBinding` resources, plus leader-election RBAC when `controller.leaderElect=true` (the default). Running in namespaced mode outside a cluster with leader election enabled requires `--leader-election-namespace`.\r\n* **`kubectl get -o wide` printer columns (#2400):** Adds or reorders `priority=1` printer columns across all four Agent Sandbox CRDs: adds `IP`, `Node`, and `Controller` on `Sandbox`, `WarmPool` on `SandboxClaim`, and `Runtime` (alongside an explicit `Age` column) on `SandboxTemplate`, and moves `Template` after `Age` on `SandboxWarmPool`.\r\n* **`SandboxClaim` metadata conflict handling (#2617):** Unbound `SandboxClaim`s whose `spec.additionalPodMetadata` conflicts with `SandboxTemplate` labels or annotations now report `Ready=False` with reason `InvalidMetadata` and stop retrying, and warm-pool candidates are validated before recording an adoption assignment.\r\n* **`SandboxWarmPool` orphan-deletion race fix (#2583):** Reads the `SandboxWarmPool` directly from the API server before adopting or deleting unowned pool members so deleting a pool with `--cascade=orphan` does not re-adopt released `Sandbox` objects.\r\n\r\n#### sandboxd\r\n* **Non-retryable REST filesystem status codes (#2685):** `sandboxd` `/v1/files/{path}` endpoints now map additional non-retryable filesystem errors to specific HTTP/API status codes instead of `500 INTERNAL`, avoiding unnecessary SDK retries: `403 PERMISSION_DENIED` for `EROFS` and for permission errors during directory listing and `DELETE` paths, `409 CONFLICT` for `EBUSY`, `ETXTBSY`, and `EEXIST`/`ENOTEMPTY` (such as `PUT` under a dangling symlink), `400 INVALID_ARGUMENT` for NUL bytes and symlink loops (`ELOOP`), and `507 RESOURCE_EXHAUSTED` for `EFBIG`. `ENOTDIR` (`404 NOT_FOUND`) is also consolidated into `writeFSError` so it covers failures occurring after path resolution (including `:move` and `:copy`).\r\n* **gRPC `cwd` and `WatchDir` status codes (#2695):** `Execute`, `ExecuteWithLimits`, `Start` (on `cwd`), and `WatchDir` (on `path`) now return `PERMISSION_DENIED` for permission errors and `INVALID_ARGUMENT` for NUL bytes, symlink loops, or overlong paths instead of `INTERNAL`.\r\n\r\n#### SDKs\r\n* **Go SDK:**\r\n  ", "release_date": "2026-12-17T19:58:56Z", "release_url": "https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.15", "release_prerelease": false, "release_assets": [{"name": "extensions.yaml", "size": 226708, "url": "https://github.com/kubernetes-sigs/agent-sandbox/releases/download/v1.0.15/extensions.yaml"}, {"name": "sandbox-with-extensions.yaml", "size": 431851, "url": "https://github.com/kubernetes-sigs/agent-sandbox/releases/download/v1.0.15/sandbox-with-extensions.yaml"}, {"name": "sandbox.yaml", "size": 207807, "url": "https://github.com/kubernetes-sigs/agent-sandbox/releases/download/v1.0.15/sandbox.yaml"}], "android_stores": [], "group": "model", "category": "rl", "history": [["2026-12-24T13:11:48Z", 4994], ["2026-12-24T16:02:08Z", 4997], ["2026-12-25T00:06:41Z", 4999], ["2026-12-25T19:27:59Z", 5004], ["2026-12-26T03:21:22Z", 5005], ["2026-12-26T20:48:32Z", 5012], ["2026-12-27T13:23:43Z", 5016], ["2026-12-27T19:55:47Z", 5018], ["2026-12-27T22:53:03Z", 5019]], "last_pushed": "2026-12-23T20:34:57Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 4994}, {"at": "2026-12-24T16:02:08Z", "stars": 4997}, {"at": "2026-12-25T00:06:41Z", "stars": 4999}, {"at": "2026-12-25T19:27:59Z", "stars": 5004}, {"at": "2026-12-26T03:21:22Z", "stars": 5005}, {"at": "2026-12-26T20:48:32Z", "stars": 5012}, {"at": "2026-12-27T13:23:43Z", "stars": 5016}, {"at": "2026-12-27T19:55:47Z", "stars": 5018}, {"at": "2026-12-27T22:53:03Z", "stars": 5019}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

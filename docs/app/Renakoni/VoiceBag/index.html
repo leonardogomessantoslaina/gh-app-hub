@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>VoiceBag · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/129755144?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>VoiceBag</h1>
-        <div class="muted">Renakoni · Renakoni/VoiceBag</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/129755144?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>VoiceBag</h1>
+          <div class="muted">Renakoni · Renakoni/VoiceBag</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.3.1 · 11,4 MB)">⬇ APK</span><span class="release-tag">v1.3.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/Renakoni/VoiceBag/releases/download/v1.3.1/VoiceBag-1.3.1-arm64.apk" download rel="noopener" title="Baixar o APK de VoiceBag (v1.3.1 · 11,4 MB)">⬇ Baixar APK (v1.3.1 · 11,4 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Renakoni/VoiceBag" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Renakoni/VoiceBag" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/Renakoni/VoiceBag/releases/download/v1.3.1/VoiceBag-1.3.1-arm64.apk" download rel="noopener" title="Baixar o APK de VoiceBag (v1.3.1 · 11,4 MB)">⬇ Baixar APK (v1.3.1 · 11,4 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Renakoni/VoiceBag" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn" id="detail-gh-btn" href="https://github.com/Renakoni/VoiceBag" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">VoiceBag— 最好用的 Android 离线多模型 TTS 与音色克隆（误），支持 GPU/NPU 加速 | Offline multi-model TTS &amp; voice cloning on Android with GPU/NPU acceleration.</p>
     <div class="metrics">
       <div class="metric"><b>★ 1.019</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 63</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>23/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>23/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-tts">#android-tts</a><a class="tag" href="../../../index.html?q=edge-ai">#edge-ai</a><a class="tag" href="../../../index.html?q=gpt-sovits">#gpt-sovits</a><a class="tag" href="../../../index.html?q=multilingual">#multilingual</a><a class="tag" href="../../../index.html?q=npu">#npu</a><a class="tag" href="../../../index.html?q=offline-ai">#offline-ai</a><a class="tag" href="../../../index.html?q=on-device-ai">#on-device-ai</a><a class="tag" href="../../../index.html?q=onnx-runtime">#onnx-runtime</a><a class="tag" href="../../../index.html?q=qnn">#qnn</a><a class="tag" href="../../../index.html?q=snapdragon">#snapdragon</a><a class="tag" href="../../../index.html?q=speech-synthesis">#speech-synthesis</a><a class="tag" href="../../../index.html?q=streaming-tts">#streaming-tts</a><a class="tag" href="../../../index.html?q=text-to-speech">#text-to-speech</a><a class="tag" href="../../../index.html?q=tts">#tts</a><a class="tag" href="../../../index.html?q=voice-cloning">#voice-cloning</a><a class="tag" href="../../../index.html?q=webgpu">#webgpu</a><a class="tag" href="../../../index.html?q=zero-shot-tts">#zero-shot-tts</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -95,6 +89,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Renakoni/VoiceBag/releases/download/v1.3.1/VoiceBag-1.3.1-arm64.apk" download rel="noopener">⬇ VoiceBag-1.3.1-arm64.apk</a><span class="muted">11,4 MB</span></li><li class="asset-item"><a href="https://github.com/Renakoni/VoiceBag/releases/download/v1.3.1/SHA256SUMS.txt" download rel="noopener">⬇ SHA256SUMS.txt</a><span class="muted">196 B</span></li><li class="asset-item"><a href="https://github.com/Renakoni/VoiceBag/releases/download/v1.3.1/VoiceBag-1.3.1-third-party-sources.zip" download rel="noopener">⬇ VoiceBag-1.3.1-third-party-sources.zip</a><span class="muted">357 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">VoiceBag— 最好用的 Android 离线多模型 TTS 与音色克隆（误），支持 GPU/NPU 加速 | Offline multi-model TTS &amp; voice cloning on Android with GPU/NPU acceleration.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-tts">#android-tts</a><a class="tag" href="../../../index.html?q=edge-ai">#edge-ai</a><a class="tag" href="../../../index.html?q=gpt-sovits">#gpt-sovits</a><a class="tag" href="../../../index.html?q=multilingual">#multilingual</a><a class="tag" href="../../../index.html?q=npu">#npu</a><a class="tag" href="../../../index.html?q=offline-ai">#offline-ai</a><a class="tag" href="../../../index.html?q=on-device-ai">#on-device-ai</a><a class="tag" href="../../../index.html?q=onnx-runtime">#onnx-runtime</a><a class="tag" href="../../../index.html?q=qnn">#qnn</a><a class="tag" href="../../../index.html?q=snapdragon">#snapdragon</a><a class="tag" href="../../../index.html?q=speech-synthesis">#speech-synthesis</a><a class="tag" href="../../../index.html?q=streaming-tts">#streaming-tts</a><a class="tag" href="../../../index.html?q=text-to-speech">#text-to-speech</a><a class="tag" href="../../../index.html?q=tts">#tts</a><a class="tag" href="../../../index.html?q=voice-cloning">#voice-cloning</a><a class="tag" href="../../../index.html?q=webgpu">#webgpu</a><a class="tag" href="../../../index.html?q=zero-shot-tts">#zero-shot-tts</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">6 leituras · 1.019 agora</span></div>
@@ -102,13 +110,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Renakoni/VoiceBag" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/Renakoni/VoiceBag/releases/download/v1.3.1/VoiceBag-1.3.1-arm64.apk" download rel="noopener" title="Baixar o APK de VoiceBag (v1.3.1 · 11,4 MB)">⬇ Baixar APK (v1.3.1 · 11,4 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "Renakoni/VoiceBag", "name": "VoiceBag", "owner": "Renakoni", "description": "VoiceBag— 最好用的 Android 离线多模型 TTS 与音色克隆（误），支持 GPU/NPU 加速 | Offline multi-model TTS & voice cloning on Android with GPU/NPU acceleration.", "html_url": "https://github.com/Renakoni/VoiceBag", "homepage": "", "stars": 1019, "forks": 63, "language": "Kotlin", "topics": ["android", "android-app", "android-tts", "edge-ai", "gpt-sovits", "multilingual", "npu", "offline-ai", "on-device-ai", "onnx-runtime", "qnn", "snapdragon", "speech-synthesis", "streaming-tts", "text-to-speech", "tts", "voice-cloning", "webgpu", "zero-shot-tts"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/129755144?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-28T07:56:00Z", "last_pushed": "2026-12-23T15:04:16Z", "created_at": "2026-11-14T13:55:51Z", "updated_at": "2026-12-27T06:35:24Z", "apk_url": "https://github.com/Renakoni/VoiceBag/releases/download/v1.3.1/VoiceBag-1.3.1-arm64.apk", "apk_name": "VoiceBag-1.3.1-arm64.apk", "apk_size": 11988232, "apk_version": "v1.3.1", "apk_checked_at": "2026-12-27T22:51:53Z", "release_tag": "v1.3.1", "release_name": "VoiceBag 1.3.1", "release_body": "## 中文\n\n### IndexTTS-2.5\n\n- 支持中文、英语、日语、西班牙语和阿拉伯语朗读，可自动分段处理长文本，支持整段生成和流式播放。\n- 用一段录音即可克隆音色，无需填写原文。可另选一个音色作为情感参考，也可以混合八种情感。\n- 高级设置支持调整采样步数、时长和引导强度等参数。在支持的设备上可启用 GPU 和 NPU 加速。\n\n## English\n\n### IndexTTS-2.5\n\n- Generate speech in Chinese, English, Japanese, Spanish and Arabic. Long text is split automatically for both full generation and streaming playback.\n- Clone a voice from a single recording without a transcript. Choose another voice as an emotion reference or blend eight emotions.\n- Adjust sampling steps, duration and guidance strength in Advanced settings. Compatible devices can use GPU and NPU acceleration.", "release_date": "2026-12-23T15:04:16Z", "release_url": "https://github.com/Renakoni/VoiceBag/releases/tag/v1.3.1", "release_prerelease": 0, "release_assets": [{"name": "VoiceBag-1.3.1-arm64.apk", "size": 11988232, "url": "https://github.com/Renakoni/VoiceBag/releases/download/v1.3.1/VoiceBag-1.3.1-arm64.apk"}, {"name": "SHA256SUMS.txt", "size": 196, "url": "https://github.com/Renakoni/VoiceBag/releases/download/v1.3.1/SHA256SUMS.txt"}, {"name": "VoiceBag-1.3.1-third-party-sources.zip", "size": 365828, "url": "https://github.com/Renakoni/VoiceBag/releases/download/v1.3.1/VoiceBag-1.3.1-third-party-sources.zip"}], "android_stores": [], "snapshots": [{"stars": 1019, "forks": 63, "issues": 3, "at": "2026-12-27T22:51:33Z"}, {"stars": 1019, "forks": 63, "issues": 3, "at": "2026-12-27T22:52:19Z"}, {"stars": 1019, "forks": 63, "issues": 3, "at": "2026-12-28T02:46:53Z"}, {"stars": 1019, "forks": 63, "issues": 3, "at": "2026-12-28T02:48:50Z"}, {"stars": 1019, "forks": 63, "issues": 3, "at": "2026-12-28T07:54:03Z"}, {"stars": 1019, "forks": 63, "issues": 3, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

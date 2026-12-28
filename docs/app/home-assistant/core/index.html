@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>core · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/13844975?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>core</h1>
-        <div class="muted">home-assistant · home-assistant/core</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/13844975?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>core</h1>
+          <div class="muted">home-assistant · home-assistant/core</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">2026.12.3</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="home-assistant/core" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://www.home-assistant.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/home-assistant/core" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="home-assistant/core" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://www.home-assistant.io" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/home-assistant/core" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">:house_with_garden: Open source home automation that puts local control and privacy first.</p>
     <div class="metrics">
       <div class="metric"><b>★ 93.363</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 39.592</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=asyncio">#asyncio</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=home-automation">#home-automation</a><a class="tag" href="../../../index.html?q=internet-of-things">#internet-of-things</a><a class="tag" href="../../../index.html?q=iot">#iot</a><a class="tag" href="../../../index.html?q=mqtt">#mqtt</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=raspberry-pi">#raspberry-pi</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -119,6 +113,20 @@
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">:house_with_garden: Open source home automation that puts local control and privacy first.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=asyncio">#asyncio</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=home-automation">#home-automation</a><a class="tag" href="../../../index.html?q=internet-of-things">#internet-of-things</a><a class="tag" href="../../../index.html?q=iot">#iot</a><a class="tag" href="../../../index.html?q=mqtt">#mqtt</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=raspberry-pi">#raspberry-pi</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">61 leituras · 93.363 agora</span></div>
@@ -126,13 +134,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="home-assistant/core" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.home-assistant.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "home-assistant/core", "name": "core", "owner": "home-assistant", "description": ":house_with_garden: Open source home automation that puts local control and privacy first.", "html_url": "https://github.com/home-assistant/core", "homepage": "https://www.home-assistant.io", "stars": 93363, "forks": 39592, "language": "Python", "topics": ["asyncio", "hacktoberfest", "home-automation", "internet-of-things", "iot", "mqtt", "python", "raspberry-pi"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/13844975?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:42Z", "last_synced": "2026-12-28T02:49:00Z", "last_pushed": "2026-12-28T01:06:26Z", "created_at": "2013-09-17T07:29:48Z", "updated_at": "2026-12-28T02:35:04Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:51:30Z", "release_tag": "2026.12.3", "release_name": "2026.12.3", "release_body": "- Bump aioswitcher to 6.8.1 ([@thecode] - [#197797]) ([switcher_kis docs]) (dependency)\r\n- Name the wake word to the Voice app only when it can verify it ([@synesthesiam] - [#196758]) ([voice_support docs])\r\n- Only add PLAY_MEDIA to appropriate devices in Alexa Devices ([@jamesonuk] - [#196967]) ([alexa_devices docs])\r\n- Switch brightness property between LogoLED and LightLED ([@dgomes] - [#196879]) ([v2c docs])\r\n- Skip template section with a blueprint error ([@emontnemery] - [#197671]) ([template docs])\r\n- Fix Emby entity name fallback ([@mezz64] - [#197002]) ([emby docs])\r\n- Treat an unspecified ESPHome RF frequency range as any frequency ([@kbx81] - [#197459]) ([esphome docs])\r\n- Fix firmware update progress in devolo Home Network ([@Shutgun] - [#197733]) ([devolo_home_network docs])\r\n- Keep last SmartTub data through aiohttp client errors ([@mdz] - [#197482]) ([smarttub docs])\r\n- Return the browsed identifier from the iCloud media source ([@varunbhandarii] - [#197417]) ([icloud docs])\r\n- Raise a browse error when Roon rejects a stale browse item key ([@varunbhandarii] - [#197495]) ([roon docs])\r\n- Pass the deep standby option to the Enigma2 device ([@varunbhandarii] - [#197416]) ([enigma2 docs])\r\n- Return no PrusaLink preview image when the printer does not find it ([@varunbhandarii] - [#197496]) ([prusalink docs])\r\n- Avoid signing public uploaded image URLs ([@BookCatKid] - [#197033]) ([media_player docs])\r\n- Handle missing runtime_data from forecast solar energy ([@andrew-codechimp] - [#197168]) ([forecast_solar docs])\r\n- Recognize Arabic question mark for continue conversation ([@loydlobo7] - [#197536]) ([conversation docs])\r\n- Use the update listener to reload Google Generative AI after reauth ([@martin-s-a] - [#196826]) ([google_generative_ai_conversation docs])\r\n- Skip ignored entries in ZBT-1/ZBT-2 USB port event callback ([@eddarmitage] - [#195673]) ([homeassistant_connect_zbt2 docs]) ([homeassistant_sky_connect docs])\r\n- Fix Plex account setup failing when a discovered server is ignored ([@jaeminbird] - [#195251]) ([plex docs])\r\n- Fix Synology DSM 2SA step crashing when the flow is reopened ([@hereiszepedro] - [#196951]) ([synology_dsm docs])\r\n- Raise HomeAssistantError on CalDAV get_events errors ([@guilhermekardoso] - [#196993]) ([caldav docs])\r\n- Restore the generic thermostat preset temperature when a target is set ([@cpruijsen] - [#197195]) ([generic_thermostat docs])\r\n- Stop integrating Riemann sum sensor while Home Assistant is stopping ([@chandak-Shubham] - [#197172]) ([integration docs])\r\n- Start Dexcom reauth on account error during data update ([@twiesing] - [#197805]) ([dexcom docs])\r\n- Only offer the Google Assistant camera stream when the camera has HLS ([@alexdonzel] - [#197350]) ([alexa docs]) ([google_assistant docs])\r\n- Only offer the Alexa HLS camera stream when the camera has HLS ([@alexdonzel] - [#197372]) ([alexa docs])\r\n- Handle network errors in the xiaomi_miio update ([@Nghiauet] - [#194441]) ([xiaomi_miio docs])\r\n- Bump aioshelly to 14.8.1 ([@thecode] - [#197891]) ([shelly docs]) (dependency)\r\n- Bump frontend to 20261125.6 ([@bramkragten] - [#197893]) ([frontend docs]) (dependency)\r\n- Bump aioamazondevices to 18.2.1 ([@chemelli74] - [#197865]) ([alexa_devices docs]) (dependency)\r\n- Bump aiohpprinter to 3.9.1 ([@chemelli74] - [#197866]) ([hp_printer docs]) (dependency)\r\n- Bump aiovitesy to 1.4.10 ([@chemelli74] - [#197867]) ([vitesy docs]) (dependency)\r\n- Bump aiocomelit to 3.0.3 ([@chemelli74] - [#197869]) ([comelit docs]) (dependency)\r\n- Bump aiovodafone to 3.3.15 ([@chemelli74] - [#197870]) ([vodafone_station docs]) (dependency)\r\n- Bump aiowebostv to 2.0.2 ([@thecode] - [#197885]) ([webostv docs]) (dependency)\r\n- Bump reolink_aio to 0.23.4 ([@starkillerOG] - [#197898]) ([reolink docs]) (dependency)\r\n- Bump deebot-client to 18.8.0 ([@erwindouna] - [#194608]) ([ecovacs docs]) (dependency)\r\n- Bump deebot-client to 18.9.0 ([@edenhaus] - [#197899]) ([ecovacs docs]) (dependency)\r\n- Explain B", "release_date": "2026-12-19T21:13:25Z", "release_url": "https://github.com/home-assistant/core/releases/tag/2026.12.3", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 93202, "forks": 39570, "issues": 4187, "at": "2026-12-24T19:46:37Z"}, {"stars": 93202, "forks": 39570, "issues": 4187, "at": "2026-12-24T19:47:03Z"}, {"stars": 93202, "forks": 39570, "issues": 4187, "at": "2026-12-24T19:47:28Z"}, {"stars": 93215, "forks": 39571, "issues": 4197, "at": "2026-12-25T00:05:29Z"}, {"stars": 93215, "forks": 39571, "issues": 4197, "at": "2026-12-25T00:05:53Z"}, {"stars": 93215, "forks": 39571, "issues": 4197, "at": "2026-12-25T00:06:18Z"}, {"stars": 93226, "forks": 39573, "issues": 4206, "at": "2026-12-25T05:50:47Z"}, {"stars": 93226, "forks": 39573, "issues": 4206, "at": "2026-12-25T05:51:11Z"}, {"stars": 93226, "forks": 39573, "issues": 4206, "at": "2026-12-25T05:51:35Z"}, {"stars": 93240, "forks": 39580, "issues": 4143, "at": "2026-12-25T13:33:23Z"}, {"stars": 93240, "forks": 39580, "issues": 4143, "at": "2026-12-25T13:33:48Z"}, {"stars": 93240, "forks": 39580, "issues": 4143, "at": "2026-12-25T13:34:13Z"}, {"stars": 93248, "forks": 39585, "issues": 4145, "at": "2026-12-25T19:26:51Z"}, {"stars": 93248, "forks": 39585, "issues": 4145, "at": "2026-12-25T19:27:15Z"}, {"stars": 93248, "forks": 39585, "issues": 4145, "at": "2026-12-25T19:27:38Z"}, {"stars": 93248, "forks": 39585, "issues": 4146, "at": "2026-12-25T19:36:22Z"}, {"stars": 93248, "forks": 39585, "issues": 4146, "at": "2026-12-25T19:36:49Z"}, {"stars": 93248, "forks": 39585, "issues": 4145, "at": "2026-12-25T19:37:15Z"}, {"stars": 93257, "forks": 39585, "issues": 4154, "at": "2026-12-25T23:32:59Z"}, {"stars": 93257, "forks": 39585, "issues": 4154, "at": "2026-12-25T23:33:25Z"}, {"stars": 93257, "forks": 39585, "issues": 4154, "at": "2026-12-25T23:33:50Z"}, {"stars": 93260, "forks": 39585, "issues": 4161, "at": "2026-12-26T03:20:08Z"}, {"stars": 93260, "forks": 39585, "issues": 4161, "at": "2026-12-26T03:20:34Z"}, {"stars": 93260, "forks": 39585, "issues": 4161, "at": "2026-12-26T03:20:59Z"}, {"stars": 93275, "forks": 39585, "issues": 4180, "at": "2026-12-26T10:33:50Z"}, {"stars": 93275, "forks": 39585, "issues": 4180, "at": "2026-12-26T10:34:18Z"}, {"stars": 93275, "forks": 39585, "issues": 4180, "at": "2026-12-26T10:34:45Z"}, {"stars": 93283, "forks": 39580, "issues": 4150, "at": "2026-12-26T16:38:02Z"}, {"stars": 93283, "forks": 39580, "issues": 4150, "at": "2026-12-26T16:38:29Z"}, {"stars": 93283, "forks": 39580, "issues": 4150, "at": "2026-12-26T16:38:56Z"}, {"stars": 93294, "forks": 39580, "issues": 4154, "at": "2026-12-26T20:47:17Z"}, {"stars": 93294, "forks": 39580, "issues": 4154, "at": "2026-12-26T20:47:45Z"}, {"stars": 93294, "forks": 39580, "issues": 4154, "at": "2026-12-26T20:48:10Z"}, {"stars": 93302, "forks": 39585, "issues": 4173, "at": "2026-12-27T00:36:18Z"}, {"stars": 93302, "forks": 39585, "issues": 4173, "at": "2026-12-27T00:36:46Z"}, {"stars": 93302, "forks": 39585, "issues": 4173, "at": "2026-12-27T00:37:12Z"}, {"stars": 93316, "forks": 39587, "issues": 4183, "at": "2026-12-27T06:32:33Z"}, {"stars": 93316, "forks": 39587, "issues": 4183, "at": "2026-12-27T06:32:59Z"}, {"stars": 93316, "forks": 39587, "issues": 4183, "at": "2026-12-27T06:33:26Z"}, {"stars": 93337, "forks": 39588, "issues": 4188, "at": "2026-12-27T13:22:27Z"}, {"stars": 93337, "forks": 39588, "issues": 4188, "at": "2026-12-27T13:22:54Z"}, {"stars": 93337, "forks": 39588, "issues": 4190, "at": "2026-12-27T13:23:20Z"}, {"stars": 93339, "forks": 39586, "issues": 4191, "at": "2026-12-27T13:55:05Z"}, {"stars": 93339, "forks": 39586, "issues": 4191, "at": "2026-12-27T13:55:31Z"}, {"stars": 93339, "forks": 39586, "issues": 4191, "at": "2026-12-27T13:55:57Z"}, {"stars": 93353, "forks": 39591, "issues": 4209, "at": "2026-12-27T18:49:56Z"}, {"stars": 93353, "forks": 39591, "issues": 4209, "at": "2026-12-27T18:50:22Z"}, {"stars": 93353, "forks": 39591, "issues": 4209, "at": "2026-12-27T18:50:50Z"}, {"stars": 93354, "forks": 39590, "issues": 4195, "at": "2026-12-27T19:52:50Z"}, {"stars": 93354, "forks": 39590, "issues": 4195, "at": "2026-12-27T19:53:58Z"}, {"stars": 93354, "forks": 39590, "issues": 4195, "at": "2026-12-27T19:54:56Z"}, {"stars": 93354, "forks": 39592, "issues": 4206, "at": "2026-12-27T21:49:23Z"}, {"stars": 93354, "forks": 39592, "issues": 4206, "at": "2026-12-27T21:50:16Z"}, {"stars": 93354, "forks": 39592, "issues": 4206, "at": "2026-12-27T21:51:07Z"}, {"stars": 93354, "forks": 39591, "issues": 4203, "at": "2026-12-27T22:07:40Z"}, {"stars": 93354, "forks": 39591, "issues": 4203, "at": "2026-12-27T22:08:30Z"}, {"stars": 93354, "forks": 39591, "issues": 4203, "at": "2026-12-27T22:09:17Z"}, {"stars": 93356, "forks": 39590, "issues": 4201, "at": "2026-12-27T22:50:41Z"}, {"stars": 93356, "forks": 39590, "issues": 4201, "at": "2026-12-27T22:51:33Z"}, {"stars": 93363, "forks": 39592, "issues": 4180, "at": "2026-12-28T02:46:53Z"}, {"stars": 93363, "forks": 39592, "issues": 4180, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

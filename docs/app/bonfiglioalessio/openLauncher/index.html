@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>openLauncher · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/52224078?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>openLauncher</h1>
-        <div class="muted">bonfiglioalessio · bonfiglioalessio/openLauncher</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/52224078?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>openLauncher</h1>
+          <div class="muted">bonfiglioalessio · bonfiglioalessio/openLauncher</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.7.0 · 3,2 MB)">⬇ APK</span><span class="release-tag">v1.7.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/bonfiglioalessio/openLauncher/releases/download/v1.7.0/OpenLauncher-v1.7.0.apk" download rel="noopener" title="Baixar o APK de openLauncher (v1.7.0 · 3,2 MB)">⬇ Baixar APK (v1.7.0 · 3,2 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="bonfiglioalessio/openLauncher" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://bonfiglioalessio.github.io/openLauncher/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/bonfiglioalessio/openLauncher" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/bonfiglioalessio/openLauncher/releases/download/v1.7.0/OpenLauncher-v1.7.0.apk" download rel="noopener" title="Baixar o APK de openLauncher (v1.7.0 · 3,2 MB)">⬇ Baixar APK (v1.7.0 · 3,2 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="bonfiglioalessio/openLauncher" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://bonfiglioalessio.github.io/openLauncher/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/bonfiglioalessio/openLauncher" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Minimalist, fast Niagara-inspired Android launcher built with Kotlin and Jetpack Compose</p>
     <div class="metrics">
       <div class="metric"><b>★ 295</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 21</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-launcher">#android-launcher</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=fdroid">#fdroid</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=gplv3">#gplv3</a><a class="tag" href="../../../index.html?q=homescreen">#homescreen</a><a class="tag" href="../../../index.html?q=icon-pack">#icon-pack</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=launcher">#launcher</a><a class="tag" href="../../../index.html?q=material3">#material3</a><a class="tag" href="../../../index.html?q=minimalist">#minimalist</a><a class="tag" href="../../../index.html?q=minimalist-launcher">#minimalist-launcher</a><a class="tag" href="../../../index.html?q=niagara">#niagara</a><a class="tag" href="../../../index.html?q=obtainium">#obtainium</a><a class="tag" href="../../../index.html?q=offline">#offline</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -99,6 +93,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/bonfiglioalessio/openLauncher/releases/download/v1.7.0/OpenLauncher-v1.7.0.apk" download rel="noopener">⬇ OpenLauncher-v1.7.0.apk</a><span class="muted">3,2 MB</span></li><li class="asset-item"><a href="https://github.com/bonfiglioalessio/openLauncher/releases/download/v1.7.0/OpenLauncher-v1.7.0.aab" download rel="noopener">⬇ OpenLauncher-v1.7.0.aab</a><span class="muted">6,2 MB</span></li><li class="asset-item"><a href="https://github.com/bonfiglioalessio/openLauncher/releases/download/v1.7.0/OpenLauncher-v1.7.0.aab.sha256" download rel="noopener">⬇ OpenLauncher-v1.7.0.aab.sha256</a><span class="muted">90 B</span></li><li class="asset-item"><a href="https://github.com/bonfiglioalessio/openLauncher/releases/download/v1.7.0/OpenLauncher-v1.7.0.apk.sha256" download rel="noopener">⬇ OpenLauncher-v1.7.0.apk.sha256</a><span class="muted">90 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Minimalist, fast Niagara-inspired Android launcher built with Kotlin and Jetpack Compose</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-launcher">#android-launcher</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=fdroid">#fdroid</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=gplv3">#gplv3</a><a class="tag" href="../../../index.html?q=homescreen">#homescreen</a><a class="tag" href="../../../index.html?q=icon-pack">#icon-pack</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=launcher">#launcher</a><a class="tag" href="../../../index.html?q=material3">#material3</a><a class="tag" href="../../../index.html?q=minimalist">#minimalist</a><a class="tag" href="../../../index.html?q=minimalist-launcher">#minimalist-launcher</a><a class="tag" href="../../../index.html?q=niagara">#niagara</a><a class="tag" href="../../../index.html?q=obtainium">#obtainium</a><a class="tag" href="../../../index.html?q=offline">#offline</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">15 leituras · 295 agora</span></div>
@@ -106,13 +114,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="bonfiglioalessio/openLauncher" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/bonfiglioalessio/openLauncher/releases/download/v1.7.0/OpenLauncher-v1.7.0.apk" download rel="noopener" title="Baixar o APK de openLauncher (v1.7.0 · 3,2 MB)">⬇ Baixar APK (v1.7.0 · 3,2 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "bonfiglioalessio/openLauncher", "name": "openLauncher", "owner": "bonfiglioalessio", "description": "Minimalist, fast Niagara-inspired Android launcher built with Kotlin and Jetpack Compose", "html_url": "https://github.com/bonfiglioalessio/openLauncher", "homepage": "https://bonfiglioalessio.github.io/openLauncher/", "stars": 295, "forks": 21, "language": "Kotlin", "topics": ["android", "android-app", "android-launcher", "f-droid", "fdroid", "foss", "gplv3", "homescreen", "icon-pack", "jetpack-compose", "kotlin", "launcher", "material3", "minimalist", "minimalist-launcher", "niagara", "obtainium", "offline", "open-source", "privacy"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/52224078?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:19Z", "last_synced": "2026-12-28T07:55:58Z", "last_pushed": "2026-12-27T20:34:32Z", "created_at": "2026-12-02T16:16:08Z", "updated_at": "2026-12-27T23:27:27Z", "apk_url": "https://github.com/bonfiglioalessio/openLauncher/releases/download/v1.7.0/OpenLauncher-v1.7.0.apk", "apk_name": "OpenLauncher-v1.7.0.apk", "apk_size": 3354638, "apk_version": "v1.7.0", "apk_checked_at": "2026-12-27T21:51:01Z", "release_tag": "v1.7.0", "release_name": "v1.7.0", "release_body": "### Added\n\n- **Hide Clock & Clock Position** (#41): Added toggles inside `Settings → Appearance → Clock` (included in backups) to hide the Home clock/date header for an apps-only Home screen and adjust its vertical height when shown.\n- **Greek Localization** (#47): Added complete Greek (`values-el`) translation and registered `el` in `localeFilters` so it ships in release builds and appears in the in-app language picker.\n- **Finnish Localization** (#60): Added a complete Finnish (`values-fi`) translation contributed by @Raitsa and registered `fi` in `localeFilters` so it ships in release builds and appears in the in-app language picker.\n- **One-Tap Sort A–Z in Manage Favorites** (#50): Added a **Sort A–Z** button alongside `+ Folder` inside Manage favorites (`EditFavoritesSheet`) to sort apps, folders, and shortcuts alphabetically using locale-aware comparison before saving.\n- **Swipe-to-Dismiss Bottom Media Card** (#48): Horizontal swipe on the bottom media player card temporarily dismisses it until the next track or playback session, with TalkBack dismiss support.\n- **Quick Button**: Optional Niagara-style floating corner button on Home (off by default, configured under `Settings → Navigation & Search → Gestures → Quick button` or by long-pressing the button). Supports independent **Tap** (default: Search) and **Swipe up** (default: Web search) actions—including Search, Web search, Assistant, Lock screen, All apps, Timeline, Hub, Torch, Add To-Do, Settings, or any non-Private-Space app—clears the alphabet rail, follows left-hand mode, and is included in backups.\n- **Popup Folder Window**: New `Settings → Home & Notifications → Favorites → Folder open style` option (**Bottom sheet** / **Popup window**, included in backups) to open folders as a centered in-window card with GPU-only animation for easier one-handed reach.\n- **Widgets in Folders**: Any folder can now host an Android widget above its app list (configured in **Edit folder → Widget** with **Compact** / **Medium** / **Large** height, reconfigure, and remove), sharing `HomeWidgetHostManager` monochrome/corner-radius styling, Work Profile pause isolation, and orphan cleanup (Room v11 with `MIGRATION_10_11`; widget IDs are excluded from backups).\n- **Show-in Picker in Add to Folder**: Creating a new folder from an app's long-press **Add to folder** sheet now lets you choose **Home**, **Drawer**, or **Both** directly (defaulting to **Drawer** when opened from the app list/search), and existing drawer-only/both folders display their placement badge.\n- **App Font**: Added `Settings → Appearance → Text → Font` to choose the launcher-wide font (**Default**, **System**, **Work Sans**, **Josefin Sans**, **Serif**, **Monospace**, or a custom `.ttf`/`.otf` file) across Home, drawer, search, sheets, and Settings while keeping the Home clock font independent; included in backups.\n- **Report an Issue from Settings** (#62): The Settings footer now has **Report an issue**, which opens GitHub's bug report form in the browser with the OpenLauncher version, device, Android version, app language and key enabled settings pre-filled, and **Copy environment details** for pasting them into an existing thread. No new permissions; nothing is sent until the user submits the issue.\n- **Support OpenLauncher**: Added a **Support OpenLauncher** link in the Settings footer and an info bottom sheet that opens the project's static support page (`https://bonfiglioalessio.github.io/openLauncher/support.html`). No new permissions, no ads, and no locked features.\n- **Displayed Calendars Filter**: Added a **Displayed calendars** picker (available from `Settings → Home & Notifications → Widgets & Quick Bar` and from the calendar filter chip inside **Timeline**) so you can untick specific visible calendars without changing system Calendar settings. Selections apply instantly across NOW and Timeline and are excluded from backups because calendar IDs are device-local.\n\n### Changed\n\n- **Baseline Profile & Cold-", "release_date": "2026-12-26T11:41:36Z", "release_url": "https://github.com/bonfiglioalessio/openLauncher/releases/tag/v1.7.0", "release_prerelease": 0, "release_assets": [{"name": "OpenLauncher-v1.7.0.apk", "size": 3354638, "url": "https://github.com/bonfiglioalessio/openLauncher/releases/download/v1.7.0/OpenLauncher-v1.7.0.apk"}, {"name": "OpenLauncher-v1.7.0.aab", "size": 6543731, "url": "https://github.com/bonfiglioalessio/openLauncher/releases/download/v1.7.0/OpenLauncher-v1.7.0.aab"}, {"name": "OpenLauncher-v1.7.0.aab.sha256", "size": 90, "url": "https://github.com/bonfiglioalessio/openLauncher/releases/download/v1.7.0/OpenLauncher-v1.7.0.aab.sha256"}, {"name": "OpenLauncher-v1.7.0.apk.sha256", "size": 90, "url": "https://github.com/bonfiglioalessio/openLauncher/releases/download/v1.7.0/OpenLauncher-v1.7.0.apk.sha256"}], "android_stores": [], "snapshots": [{"stars": 293, "forks": 20, "issues": 20, "at": "2026-12-27T19:52:50Z"}, {"stars": 293, "forks": 20, "issues": 20, "at": "2026-12-27T19:53:58Z"}, {"stars": 293, "forks": 20, "issues": 20, "at": "2026-12-27T19:54:56Z"}, {"stars": 293, "forks": 20, "issues": 18, "at": "2026-12-27T21:49:23Z"}, {"stars": 293, "forks": 20, "issues": 18, "at": "2026-12-27T21:50:16Z"}, {"stars": 293, "forks": 20, "issues": 18, "at": "2026-12-27T21:51:07Z"}, {"stars": 294, "forks": 20, "issues": 18, "at": "2026-12-27T22:07:40Z"}, {"stars": 294, "forks": 20, "issues": 18, "at": "2026-12-27T22:08:30Z"}, {"stars": 294, "forks": 20, "issues": 18, "at": "2026-12-27T22:09:17Z"}, {"stars": 294, "forks": 20, "issues": 18, "at": "2026-12-27T22:51:33Z"}, {"stars": 295, "forks": 21, "issues": 18, "at": "2026-12-28T02:46:53Z"}, {"stars": 295, "forks": 21, "issues": 18, "at": "2026-12-28T02:47:59Z"}, {"stars": 295, "forks": 21, "issues": 18, "at": "2026-12-28T02:48:50Z"}, {"stars": 295, "forks": 21, "issues": 18, "at": "2026-12-28T07:54:03Z"}, {"stars": 295, "forks": 21, "issues": 18, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

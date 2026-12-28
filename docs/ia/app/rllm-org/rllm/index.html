@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>rllm · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/221438497?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>rllm</h1>
-        <div class="muted">rllm-org · rllm-org/rllm</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/221438497?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>rllm</h1>
+          <div class="muted">rllm-org · rllm-org/rllm</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.3.0-pre</span><span class="tag">Aprendizado por Reforço</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="rllm-org/rllm" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://docs.rllm-project.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/rllm-org/rllm" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="rllm-org/rllm" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://docs.rllm-project.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/rllm-org/rllm" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Aprendizado por Reforço</span>
-    </div>
-    <p class="about-text">Democratizing Reinforcement Learning for LLMs</p>
     <div class="metrics">
       <div class="metric"><b>★ 5.966</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 663</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>18/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>18/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent-framework">#agent-framework</a><a class="tag" href="../../../index.html?q=agentic-workflow">#agentic-workflow</a><a class="tag" href="../../../index.html?q=coding-agent">#coding-agent</a><a class="tag" href="../../../index.html?q=distributed-training">#distributed-training</a><a class="tag" href="../../../index.html?q=llm-reasoning">#llm-reasoning</a><a class="tag" href="../../../index.html?q=llm-training">#llm-training</a><a class="tag" href="../../../index.html?q=machine-learning">#machine-learning</a><a class="tag" href="../../../index.html?q=ml-infrastructure">#ml-infrastructure</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -117,6 +111,20 @@ cd rllm</code></pre></div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Aprendizado por Reforço</span>
+    </div>
+    <p class="about-text">Democratizing Reinforcement Learning for LLMs</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent-framework">#agent-framework</a><a class="tag" href="../../../index.html?q=agentic-workflow">#agentic-workflow</a><a class="tag" href="../../../index.html?q=coding-agent">#coding-agent</a><a class="tag" href="../../../index.html?q=distributed-training">#distributed-training</a><a class="tag" href="../../../index.html?q=llm-reasoning">#llm-reasoning</a><a class="tag" href="../../../index.html?q=llm-training">#llm-training</a><a class="tag" href="../../../index.html?q=machine-learning">#machine-learning</a><a class="tag" href="../../../index.html?q=ml-infrastructure">#ml-infrastructure</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">4 leituras · 5.966 agora</span></div>
@@ -124,13 +132,22 @@ cd rllm</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="rllm-org/rllm" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://docs.rllm-project.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "rllm-org/rllm", "name": "rllm", "owner": "rllm-org", "description": "Democratizing Reinforcement Learning for LLMs", "html_url": "https://github.com/rllm-org/rllm", "homepage": "https://docs.rllm-project.com", "owner_avatar": "https://avatars.githubusercontent.com/u/221438497?v=4", "language": "Python", "license": "Apache-2.0", "topics": ["agent-framework", "agentic-workflow", "coding-agent", "distributed-training", "llm-reasoning", "llm-training", "machine-learning", "ml-infrastructure"], "stars": 5966, "forks": 663, "open_issues": 252, "created_at": "2025-01-26T05:31:40Z", "pushed_at": "2026-12-18T03:05:31Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T21:53:05Z", "release_tag": "v0.3.0-pre", "release_name": "rLLM: v0.3.0-pre", "release_body": "## What's Changed\r\n* [feature] add support for on policy distillation by @kylemontgomery1 in https://github.com/rllm-org/rllm/pull/356\r\n* [Bugfix] Make sure the tracking logger is now explicitly finished by trainers by @listar2000 in https://github.com/rllm-org/rllm/pull/358\r\n* Add Geo3K Tinker training example with VLM support by @BrianChen26 in https://github.com/rllm-org/rllm/pull/357\r\n* Support custom metric for SDK by @thwu1 in https://github.com/rllm-org/rllm/pull/362\r\n* fix: typo in bibtex by @tongyx361 in https://github.com/rllm-org/rllm/pull/363\r\n* Fireworks API returns raw token ids to avoid re-tokenization by @1stprinciple in https://github.com/rllm-org/rllm/pull/301\r\n* overlong_filter in stepwise RL by @LianShuQuan in https://github.com/rllm-org/rllm/pull/365\r\n* Verifiers and Prime Intellect Environment Integration & Example by @alt-glitch in https://github.com/rllm-org/rllm/pull/367\r\n* Add test_train.sh for docs build by @alt-glitch in https://github.com/rllm-org/rllm/pull/374\r\n* Resolve Tinker error in advantage computation by @listar2000 in https://github.com/rllm-org/rllm/pull/375\r\n* Merge nightly branch into main by @listar2000 in https://github.com/rllm-org/rllm/pull/377\r\n* [Fix] Add a few patches to unified trainer by @listar2000 in https://github.com/rllm-org/rllm/pull/383\r\n* [Doc improvements] Add the missing multi-GPU configuration options to the evaluation scripts in the quick-start documentation. by @SyncLionPaw in https://github.com/rllm-org/rllm/pull/384\r\n* [Fix] Further enhancements to the Unified Trainer by @listar2000 in https://github.com/rllm-org/rllm/pull/385\r\n* [Experimental] Fixing Tinker rollout prompt ids by @listar2000 in https://github.com/rllm-org/rllm/pull/390\r\n* Reset workflow with task and uid before workflow execution by @JasonWei05 in https://github.com/rllm-org/rllm/pull/389\r\n* Fully Async Trainer by @thwu1 in https://github.com/rllm-org/rllm/pull/394\r\n* Add LLM-in-Sandbox to awesome projects by @cdxeve in https://github.com/rllm-org/rllm/pull/395\r\n* 【Fix】All content in examples/search were empty by @Fulin-Gao in https://github.com/rllm-org/rllm/pull/396\r\n* [Feat] Important updates to the experimental unified trainer by @listar2000 in https://github.com/rllm-org/rllm/pull/398\r\n* FinQA Release by @mananroongta in https://github.com/rllm-org/rllm/pull/393\r\n* Refactor unified trainer async flow and add precomputed-advantage + Tinker rollout fixes by @listar2000 in https://github.com/rllm-org/rllm/pull/401\r\n* feat(tracking): integrate changes need for the rllm-ui by @Chanbinski in https://github.com/rllm-org/rllm/pull/402\r\n* Fixed the qwen parser to handle case when model is non-thinking but user put disable_thinking=false as config by @jeewoo-lee in https://github.com/rllm-org/rllm/pull/405\r\n* Enable TrajectorygGoup's role specific RL advantage estimator via unified trainer hook by @listar2000 in https://github.com/rllm-org/rllm/pull/408\r\n* Move Tinker backend to rllm.trainer.tinker and deprecate legacy trainer APIs under rllm.trainer.deprecated by @listar2000 in https://github.com/rllm-org/rllm/pull/409\r\n* Refactor RL advantage estimators and add REINFORCE++ baseline/RLOO support by @listar2000 in https://github.com/rllm-org/rllm/pull/410\r\n* Extend On-Policy Distillation support with unified trainer example by @BrianChen26 in https://github.com/rllm-org/rllm/pull/406\r\n* [Doc] Unified trainer docs by @listar2000 in https://github.com/rllm-org/rllm/pull/414\r\n* [Fix] Put doc images into assets by @listar2000 in https://github.com/rllm-org/rllm/pull/415\r\n* [Fix] Hot-fix advantage calcuilation unpacking issue by @listar2000 in https://github.com/rllm-org/rllm/pull/416\r\n* Add deprecation notices in docs by @listar2000 in https://github.com/rllm-org/rllm/pull/417\r\n* feat(tracking): UILogger with non-blocking background worker by @Chanbinski in https://github.com/rllm-org/rllm/pull/419\r\n* feat(rllm-model-gateway): add standalone proxy server for rLLM  by @luyuzhe111 in https://github.com/rllm", "release_date": "2026-04-30T07:22:47Z", "release_url": "https://github.com/rllm-org/rllm/releases/tag/v0.3.0-pre", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "rl", "history": [["2026-12-24T13:11:48Z", 5962], ["2026-12-25T19:27:59Z", 5964], ["2026-12-26T20:48:32Z", 5965], ["2026-12-27T19:55:47Z", 5966]], "last_pushed": "2026-12-18T03:05:31Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 5962}, {"at": "2026-12-25T19:27:59Z", "stars": 5964}, {"at": "2026-12-26T20:48:32Z", "stars": 5965}, {"at": "2026-12-27T19:55:47Z", "stars": 5966}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

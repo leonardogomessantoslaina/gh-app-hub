@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>PowerToys · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/6154722?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>PowerToys</h1>
-        <div class="muted">microsoft · microsoft/PowerToys</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/6154722?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>PowerToys</h1>
+          <div class="muted">microsoft · microsoft/PowerToys</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.103.3551</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="microsoft/PowerToys" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/microsoft/PowerToys" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="microsoft/PowerToys" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/microsoft/PowerToys" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows</p>
     <div class="metrics">
       <div class="metric"><b>★ 143.130</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 8.808</b><span>forks</span></div>
-      <div class="metric"><b>C</b><span>linguagem principal</span></div>
+      <div class="metric"><b>C</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=advanced-paste">#advanced-paste</a><a class="tag" href="../../../index.html?q=color-picker">#color-picker</a><a class="tag" href="../../../index.html?q=command-palette">#command-palette</a><a class="tag" href="../../../index.html?q=desktop">#desktop</a><a class="tag" href="../../../index.html?q=fancyzones">#fancyzones</a><a class="tag" href="../../../index.html?q=keyboard-manager">#keyboard-manager</a><a class="tag" href="../../../index.html?q=microsoft-powertoys">#microsoft-powertoys</a><a class="tag" href="../../../index.html?q=powerrename">#powerrename</a><a class="tag" href="../../../index.html?q=powertoys">#powertoys</a><a class="tag" href="../../../index.html?q=windows">#windows</a><a class="tag" href="../../../index.html?q=windows-10">#windows-10</a><a class="tag" href="../../../index.html?q=windows-11">#windows-11</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -128,6 +122,20 @@ Finding fil</div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysSetup-0.103.3551.0-arm64.exe" download rel="noopener">⬇ PowerToysSetup-0.103.3551.0-arm64.exe</a><span class="muted">295,0 MB</span></li><li class="asset-item"><a href="https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysSetup-0.103.3551.0-x64.exe" download rel="noopener">⬇ PowerToysSetup-0.103.3551.0-x64.exe</a><span class="muted">301,1 MB</span></li><li class="asset-item"><a href="https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysUserSetup-0.103.3551.0-arm64.exe" download rel="noopener">⬇ PowerToysUserSetup-0.103.3551.0-arm64.exe</a><span class="muted">295,0 MB</span></li><li class="asset-item"><a href="https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysUserSetup-0.103.3551.0-x64.exe" download rel="noopener">⬇ PowerToysUserSetup-0.103.3551.0-x64.exe</a><span class="muted">301,1 MB</span></li><li class="asset-item"><a href="https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/GroupPolicyObjectFiles-0.103.3551.0.zip" download rel="noopener">⬇ GroupPolicyObjectFiles-0.103.3551.0.zip</a><span class="muted">9 KB</span></li><li class="asset-item"><a href="https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/symbols-arm64.zip" download rel="noopener">⬇ symbols-arm64.zip</a><span class="muted">383,3 MB</span></li><li class="asset-item"><a href="https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/symbols-x64.zip" download rel="noopener">⬇ symbols-x64.zip</a><span class="muted">389,4 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=advanced-paste">#advanced-paste</a><a class="tag" href="../../../index.html?q=color-picker">#color-picker</a><a class="tag" href="../../../index.html?q=command-palette">#command-palette</a><a class="tag" href="../../../index.html?q=desktop">#desktop</a><a class="tag" href="../../../index.html?q=fancyzones">#fancyzones</a><a class="tag" href="../../../index.html?q=keyboard-manager">#keyboard-manager</a><a class="tag" href="../../../index.html?q=microsoft-powertoys">#microsoft-powertoys</a><a class="tag" href="../../../index.html?q=powerrename">#powerrename</a><a class="tag" href="../../../index.html?q=powertoys">#powertoys</a><a class="tag" href="../../../index.html?q=windows">#windows</a><a class="tag" href="../../../index.html?q=windows-10">#windows-10</a><a class="tag" href="../../../index.html?q=windows-11">#windows-11</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">61 leituras · 143.130 agora</span></div>
@@ -135,13 +143,22 @@ Finding fil</div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="microsoft/PowerToys" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/microsoft/PowerToys" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "microsoft/PowerToys", "name": "PowerToys", "owner": "microsoft", "description": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows", "html_url": "https://github.com/microsoft/PowerToys", "homepage": "", "stars": 143130, "forks": 8808, "language": "C", "topics": ["advanced-paste", "color-picker", "command-palette", "desktop", "fancyzones", "keyboard-manager", "microsoft-powertoys", "powerrename", "powertoys", "windows", "windows-10", "windows-11"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/6154722?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:40Z", "last_synced": "2026-12-28T07:56:04Z", "last_pushed": "2026-12-28T06:57:27Z", "created_at": "2019-05-01T17:44:02Z", "updated_at": "2026-12-28T07:44:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:51:22Z", "release_tag": "v0.103.3551", "release_name": "Release v0.103.3551", "release_body": "![Hero image of what's new in version 0.103](https://github.com/user-attachments/assets/a8a7a07f-d272-4829-bca7-314962178f2c)\r\n\r\n## Installer Hashes\r\n\r\n| Description | Filename | sha256 hash |\r\n| --- | --- | --- |\r\n| Per user - x64 | [PowerToysUserSetup-0.103.3551.0-x64.exe][ptUserX64] | FA51B2C2760458A2D699C0D80DD3D5024368986C26CDCB00981717F14DED8C60 |\r\n| Per user - ARM64 | [PowerToysUserSetup-0.103.3551.0-arm64.exe][ptUserArm64] | 976045DE8646A46BB04C61320288C0A6B5097618FE8254F06D480321C822CE6A |\r\n| Machine wide - x64 | [PowerToysSetup-0.103.3551.0-x64.exe][ptMachineX64] | 6EC94B191A316722BEB02034FB001B7B6E1304CB77DDFCEAC946708E9336149E |\r\n| Machine wide - ARM64 | [PowerToysSetup-0.103.3551.0-arm64.exe][ptMachineArm64] | 445C98BFDA4B3196CFC21942BC1C1CBC75A9B265B57DF2B044F02E83FD9E155D |\r\n\r\n[ptUserX64]: https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysUserSetup-0.103.3551.0-x64.exe\r\n[ptUserArm64]: https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysUserSetup-0.103.3551.0-arm64.exe\r\n[ptMachineX64]: https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysSetup-0.103.3551.0-x64.exe\r\n[ptMachineArm64]: https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysSetup-0.103.3551.0-arm64.exe\r\n\r\n##\r\n\r\n#### Highlights\r\n\r\nFor 0.103, we've been heads down on **making PowerToys faster** and **fixing crashes and hangs**, and we updated a lot of our infrastructure along the way. Most of this work happens under the hood, but you should feel it: PowerToys now does less work at startup and runs more reliably day to day. There's plenty of new stuff too, including a **Command Palette tray menu**, a redesigned **Performance Monitor**, **Paste as JPG** in Advanced Paste, and a **WinUI 3 Workspaces editor** with a command line to match.\r\n\r\n**⚠️ Important**\r\n\r\n- **Microsoft Store users:** If you installed PowerToys through the Microsoft Store, the 0.103 update might not show up yet. We're working on a fix.\r\n- **Mouse Without Borders:** Update PowerToys on all connected PCs to the same version. This release can't connect to older versions. You can keep your existing pairing key.\r\n\r\n## 🔄 A big reliability push\r\n\r\nA lot of the 276 pull requests in this release went into the parts of PowerToys you don't see: performance, stability, and the infrastructure underneath. Here are the main improvements:\r\n\r\n- **Improved performance:** PowerToys now only loads the utilities you've turned on, so it does less work at startup and in File Explorer's right-click menus.\r\n- **Fewer crashes and hangs:** We fixed more than two dozen crashes and hangs across PowerToys, Settings, Command Palette, and individual utilities.\r\n- **Sturdier command-line tools:** Several of the PowerToys [command-line tools](https://learn.microsoft.com/windows/powertoys/command-line-tools) now report invalid options clearly instead of crashing.\r\n- **Better accessibility:** Settings and Shortcut Guide work better with the keyboard and screen readers.\r\n- **Updated foundations:** PowerToys moved to .NET 11, and more of the suite moved from WPF to WinUI 3.\r\n\r\nWe also worked through the issue backlog and closed hundreds of issues that were already fixed or no longer apply, so it's easier to see what's still open.\r\n\r\nPRs: [#52057](https://github.com/microsoft/PowerToys/pull/52057), [#51433](https://github.com/microsoft/PowerToys/pull/51433), [#51944](https://github.com/microsoft/PowerToys/pull/51944), [#52335](https://github.com/microsoft/PowerToys/pull/52335), [#50948](https://github.com/microsoft/PowerToys/pull/50948), and [#52054](https://github.com/microsoft/PowerToys/pull/52054) (Thanks, [@jiripolasek](https://github.com/jiripolasek), [@MarioHewardt](https://github.com/MarioHewardt), [@Alb11747](https://github.com/Alb11747), and [@snickler](https://github.com/snickler)!)\r\n\r\n## ⚡ Command Palette: improved file search, a tray menu, and a new Performance Monitor\r\n\r\n### Improved file search\r\n\r\nFinding fil", "release_date": "2026-12-22T08:01:18Z", "release_url": "https://github.com/microsoft/PowerToys/releases/tag/v0.103.3551", "release_prerelease": 0, "release_assets": [{"name": "PowerToysSetup-0.103.3551.0-arm64.exe", "size": 309326536, "url": "https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysSetup-0.103.3551.0-arm64.exe"}, {"name": "PowerToysSetup-0.103.3551.0-x64.exe", "size": 315738496, "url": "https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysSetup-0.103.3551.0-x64.exe"}, {"name": "PowerToysUserSetup-0.103.3551.0-arm64.exe", "size": 309280656, "url": "https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysUserSetup-0.103.3551.0-arm64.exe"}, {"name": "PowerToysUserSetup-0.103.3551.0-x64.exe", "size": 315693640, "url": "https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysUserSetup-0.103.3551.0-x64.exe"}, {"name": "GroupPolicyObjectFiles-0.103.3551.0.zip", "size": 9005, "url": "https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/GroupPolicyObjectFiles-0.103.3551.0.zip"}, {"name": "symbols-arm64.zip", "size": 401867057, "url": "https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/symbols-arm64.zip"}, {"name": "symbols-x64.zip", "size": 408363510, "url": "https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/symbols-x64.zip"}], "android_stores": [], "snapshots": [{"stars": 142899, "forks": 8795, "issues": 6343, "at": "2026-12-24T19:46:37Z"}, {"stars": 142899, "forks": 8795, "issues": 6343, "at": "2026-12-24T19:47:03Z"}, {"stars": 142899, "forks": 8795, "issues": 6343, "at": "2026-12-24T19:47:28Z"}, {"stars": 142906, "forks": 8795, "issues": 6346, "at": "2026-12-25T00:05:29Z"}, {"stars": 142906, "forks": 8795, "issues": 6346, "at": "2026-12-25T00:05:53Z"}, {"stars": 142906, "forks": 8795, "issues": 6346, "at": "2026-12-25T00:06:18Z"}, {"stars": 142918, "forks": 8794, "issues": 6357, "at": "2026-12-25T05:50:47Z"}, {"stars": 142918, "forks": 8794, "issues": 6357, "at": "2026-12-25T05:51:11Z"}, {"stars": 142918, "forks": 8794, "issues": 6357, "at": "2026-12-25T05:51:35Z"}, {"stars": 142948, "forks": 8794, "issues": 6302, "at": "2026-12-25T13:33:23Z"}, {"stars": 142948, "forks": 8794, "issues": 6302, "at": "2026-12-25T13:33:48Z"}, {"stars": 142948, "forks": 8794, "issues": 6302, "at": "2026-12-25T13:34:13Z"}, {"stars": 142970, "forks": 8795, "issues": 6303, "at": "2026-12-25T19:26:51Z"}, {"stars": 142970, "forks": 8795, "issues": 6303, "at": "2026-12-25T19:27:15Z"}, {"stars": 142970, "forks": 8795, "issues": 6303, "at": "2026-12-25T19:27:38Z"}, {"stars": 142970, "forks": 8795, "issues": 6303, "at": "2026-12-25T19:36:22Z"}, {"stars": 142970, "forks": 8795, "issues": 6303, "at": "2026-12-25T19:36:49Z"}, {"stars": 142971, "forks": 8795, "issues": 6303, "at": "2026-12-25T19:37:15Z"}, {"stars": 142980, "forks": 8796, "issues": 6305, "at": "2026-12-25T23:32:59Z"}, {"stars": 142980, "forks": 8796, "issues": 6305, "at": "2026-12-25T23:33:25Z"}, {"stars": 142980, "forks": 8796, "issues": 6305, "at": "2026-12-25T23:33:50Z"}, {"stars": 142991, "forks": 8795, "issues": 6307, "at": "2026-12-26T03:20:08Z"}, {"stars": 142991, "forks": 8795, "issues": 6307, "at": "2026-12-26T03:20:34Z"}, {"stars": 142991, "forks": 8795, "issues": 6307, "at": "2026-12-26T03:20:59Z"}, {"stars": 143018, "forks": 8796, "issues": 6305, "at": "2026-12-26T10:33:50Z"}, {"stars": 143018, "forks": 8796, "issues": 6305, "at": "2026-12-26T10:34:18Z"}, {"stars": 143018, "forks": 8796, "issues": 6305, "at": "2026-12-26T10:34:45Z"}, {"stars": 143040, "forks": 8795, "issues": 6306, "at": "2026-12-26T16:38:02Z"}, {"stars": 143040, "forks": 8795, "issues": 6306, "at": "2026-12-26T16:38:29Z"}, {"stars": 143040, "forks": 8795, "issues": 6306, "at": "2026-12-26T16:38:56Z"}, {"stars": 143048, "forks": 8797, "issues": 6306, "at": "2026-12-26T20:47:17Z"}, {"stars": 143048, "forks": 8797, "issues": 6306, "at": "2026-12-26T20:47:45Z"}, {"stars": 143048, "forks": 8797, "issues": 6306, "at": "2026-12-26T20:48:10Z"}, {"stars": 143055, "forks": 8800, "issues": 6308, "at": "2026-12-27T00:36:18Z"}, {"stars": 143055, "forks": 8800, "issues": 6308, "at": "2026-12-27T00:36:46Z"}, {"stars": 143055, "forks": 8800, "issues": 6308, "at": "2026-12-27T00:37:12Z"}, {"stars": 143061, "forks": 8803, "issues": 6303, "at": "2026-12-27T06:32:33Z"}, {"stars": 143061, "forks": 8803, "issues": 6303, "at": "2026-12-27T06:32:59Z"}, {"stars": 143061, "forks": 8803, "issues": 6303, "at": "2026-12-27T06:33:26Z"}, {"stars": 143083, "forks": 8804, "issues": 6302, "at": "2026-12-27T13:22:27Z"}, {"stars": 143083, "forks": 8804, "issues": 6301, "at": "2026-12-27T13:22:54Z"}, {"stars": 143083, "forks": 8804, "issues": 6301, "at": "2026-12-27T13:23:20Z"}, {"stars": 143085, "forks": 8804, "issues": 6301, "at": "2026-12-27T13:55:05Z"}, {"stars": 143085, "forks": 8804, "issues": 6301, "at": "2026-12-27T13:55:31Z"}, {"stars": 143085, "forks": 8804, "issues": 6301, "at": "2026-12-27T13:55:57Z"}, {"stars": 143100, "forks": 8806, "issues": 6303, "at": "2026-12-27T18:49:56Z"}, {"stars": 143100, "forks": 8806, "issues": 6303, "at": "2026-12-27T18:50:22Z"}, {"stars": 143100, "forks": 8806, "issues": 6303, "at": "2026-12-27T18:50:50Z"}, {"stars": 143099, "forks": 8806, "issues": 6302, "at": "2026-12-27T19:52:50Z"}, {"stars": 143099, "forks": 8806, "issues": 6302, "at": "2026-12-27T19:53:58Z"}, {"stars": 143099, "forks": 8806, "issues": 6302, "at": "2026-12-27T19:54:56Z"}, {"stars": 143105, "forks": 8807, "issues": 6303, "at": "2026-12-27T21:49:23Z"}, {"stars": 143105, "forks": 8807, "issues": 6303, "at": "2026-12-27T21:50:16Z"}, {"stars": 143105, "forks": 8807, "issues": 6303, "at": "2026-12-27T21:51:07Z"}, {"stars": 143105, "forks": 8806, "issues": 6303, "at": "2026-12-27T22:07:40Z"}, {"stars": 143105, "forks": 8806, "issues": 6303, "at": "2026-12-27T22:08:30Z"}, {"stars": 143105, "forks": 8806, "issues": 6303, "at": "2026-12-27T22:09:17Z"}, {"stars": 143106, "forks": 8806, "issues": 6303, "at": "2026-12-27T22:50:41Z"}, {"stars": 143116, "forks": 8806, "issues": 6307, "at": "2026-12-28T02:46:53Z"}, {"stars": 143116, "forks": 8806, "issues": 6307, "at": "2026-12-28T02:48:50Z"}, {"stars": 143130, "forks": 8808, "issues": 6310, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

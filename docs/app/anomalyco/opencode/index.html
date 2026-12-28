@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>opencode · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/66570915?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>opencode</h1>
-        <div class="muted">anomalyco · anomalyco/opencode</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/66570915?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>opencode</h1>
+          <div class="muted">anomalyco · anomalyco/opencode</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2.6.7</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="anomalyco/opencode" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://opencode.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/anomalyco/opencode" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="anomalyco/opencode" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://opencode.ai" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/anomalyco/opencode" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The open source coding agent.</p>
     <div class="metrics">
       <div class="metric"><b>★ 237.017</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 32.839</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -108,6 +102,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-linux-amd64.deb" download rel="noopener">⬇ opencode-desktop-linux-amd64.deb</a><span class="muted">151,4 MB</span></li><li class="asset-item"><a href="https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-linux-arm64.AppImage" download rel="noopener">⬇ opencode-desktop-linux-arm64.AppImage</a><span class="muted">182,0 MB</span></li><li class="asset-item"><a href="https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-linux-arm64.deb" download rel="noopener">⬇ opencode-desktop-linux-arm64.deb</a><span class="muted">140,2 MB</span></li><li class="asset-item"><a href="https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-linux-x86_64.AppImage" download rel="noopener">⬇ opencode-desktop-linux-x86_64.AppImage</a><span class="muted">187,7 MB</span></li><li class="asset-item"><a href="https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-mac-arm64.dmg" download rel="noopener">⬇ opencode-desktop-mac-arm64.dmg</a><span class="muted">169,3 MB</span></li><li class="asset-item"><a href="https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-mac-x64.dmg" download rel="noopener">⬇ opencode-desktop-mac-x64.dmg</a><span class="muted">175,6 MB</span></li><li class="asset-item"><a href="https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-win-arm64.exe" download rel="noopener">⬇ opencode-desktop-win-arm64.exe</a><span class="muted">149,6 MB</span></li><li class="asset-item"><a href="https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-win-x64.exe" download rel="noopener">⬇ opencode-desktop-win-x64.exe</a><span class="muted">158,7 MB</span></li><li class="asset-item"><a href="https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-darwin-arm64.zip" download rel="noopener">⬇ opencode-darwin-arm64.zip</a><span class="muted">108,5 MB</span></li><li class="asset-item"><a href="https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-darwin-x64-baseline.zip" download rel="noopener">⬇ opencode-darwin-x64-baseline.zip</a><span class="muted">108,8 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The open source coding agent.</p>
+    
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">62 leituras · 237.017 agora</span></div>
@@ -115,13 +123,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="anomalyco/opencode" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://opencode.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "anomalyco/opencode", "name": "opencode", "owner": "anomalyco", "description": "The open source coding agent.", "html_url": "https://github.com/anomalyco/opencode", "homepage": "https://opencode.ai", "stars": 237017, "forks": 32839, "language": "Rust", "topics": [], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/66570915?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:40Z", "last_synced": "2026-12-28T07:56:04Z", "last_pushed": "2026-12-28T07:53:19Z", "created_at": "2025-04-30T20:08:00Z", "updated_at": "2026-12-28T07:55:58Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:51:14Z", "release_tag": "v2.6.7", "release_name": "v2.6.7", "release_body": "### Highlights\n\n- **Persistent mode on more models**: The `Persistent` variant is now available on Responses API models that support it, keeping the agent working through a task to a verified result. ([#74258](https://github.com/anomalyco/opencode/pull/74258))\n- **Export sessions as Markdown**: Export full transcripts as Markdown or JSON from the `Export` menu or command palette on Desktop and OpenCode Web. ([#74448](https://github.com/anomalyco/opencode/pull/74448))\n- **Inline HTML previews**: Preview local HTML files right inside `Files` instead of leaving the panel, with live CSS, JS, assets, and links on Desktop. ([#72714](https://github.com/anomalyco/opencode/pull/72714))\n- **Screen-reader mode**: Choose `Auto`, `On`, or `Off` under `Settings → Appearance → Screen reader` for native browse mode and thinking or stopping cues. ([#74793](https://github.com/anomalyco/opencode/pull/74793), [#74804](https://github.com/anomalyco/opencode/pull/74804))\n\n### Core\n\n#### Improvements\n\n- Offer `Persistent` on Responses API models declaring `disabled` effort, with per-API effort lists and no subagent inheritance. ([#74258](https://github.com/anomalyco/opencode/pull/74258))\n- Support Azure OpenAI and Google Vertex AI in `decision()` and `decisions` using existing auth. ([#74378](https://github.com/anomalyco/opencode/pull/74378))\n- Graduate OpenID Connect sign-in status in `/connect` and Desktop out of `experimental.identity_status`. ([#74415](https://github.com/anomalyco/opencode/pull/74415))\n- Enrich built-in LiteLLM models from `models.dev` (keeping overrides), and add opt-in separate sign-ins and catalogs for named gateways (`experimental.litellm_gateways`). Thanks [@alilxxey](https://github.com/alilxxey). ([#71623](https://github.com/anomalyco/opencode/pull/71623), [#74424](https://github.com/anomalyco/opencode/pull/74424))\n- Raise the Code Mode `tools.shell` output cap to 1 MiB and remove its line cap. ([#74292](https://github.com/anomalyco/opencode/pull/74292))\n- Add `\"titles\"` and `\"updates\"` to Claude `thinking.display` on Anthropic Messages and Bedrock Converse. ([#74847](https://github.com/anomalyco/opencode/pull/74847))\n- Refresh bundled `models.dev` catalogs (Anthropic, OpenCode, and built-in snapshot). ([#75028](https://github.com/anomalyco/opencode/pull/75028))\n- Remove the opt-in `env_secrets` (including `Settings → Secrets`, `/secret`, and stored values on upgrade), `idle_compaction`, and `wait` experiments. ([#74135](https://github.com/anomalyco/opencode/pull/74135), [#74413](https://github.com/anomalyco/opencode/pull/74413), [#74716](https://github.com/anomalyco/opencode/pull/74716), [#74736](https://github.com/anomalyco/opencode/pull/74736))\n\n#### Bug fixes\n\n- Watch local plugins' `./gui-experimental` folders for edits so remote and OpenCode Web clients reload without restarting. ([#73905](https://github.com/anomalyco/opencode/pull/73905))\n- Report exhausted quotas to ACP as `-32003`, forward updates after background work resumes, and route permissions to the nearest listener. Thanks [@maharshi365](https://github.com/maharshi365). ([#73743](https://github.com/anomalyco/opencode/pull/73743), [#74441](https://github.com/anomalyco/opencode/pull/74441))\n- Read `reasoning_effort_levels` and `default_reasoning_effort` from LiteLLM's `/v1/model/info`. Thanks [@ms1design](https://github.com/ms1design). ([#69752](https://github.com/anomalyco/opencode/pull/69752))\n- Keep MCP OAuth sessions intact on refresh: invalidate refused credentials in place after a 401, accept `code` error fields, retry `invalid_scope` without `scope`, and avoid starting new refreshes while closing. ([#74368](https://github.com/anomalyco/opencode/pull/74368))\n- Omit `?codemode=false` on `agenttools.wolfram.com` and `mcp.launchdarkly.com` MCP URLs. ([#74439](https://github.com/anomalyco/opencode/pull/74439))\n- Allow `apiKey: false` on Amazon Bedrock so caller `authorization` headers pass through, and keep Vertex and inherited Bedrock settings out of unrel", "release_date": "2026-12-22T10:06:34Z", "release_url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7", "release_prerelease": 0, "release_assets": [{"name": "opencode-desktop-linux-amd64.deb", "size": 158790296, "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-linux-amd64.deb"}, {"name": "opencode-desktop-linux-arm64.AppImage", "size": 190876168, "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-linux-arm64.AppImage"}, {"name": "opencode-desktop-linux-arm64.deb", "size": 147024052, "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-linux-arm64.deb"}, {"name": "opencode-desktop-linux-x86_64.AppImage", "size": 196860408, "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-linux-x86_64.AppImage"}, {"name": "opencode-desktop-mac-arm64.dmg", "size": 177564091, "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-mac-arm64.dmg"}, {"name": "opencode-desktop-mac-x64.dmg", "size": 184138300, "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-mac-x64.dmg"}, {"name": "opencode-desktop-win-arm64.exe", "size": 156859784, "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-win-arm64.exe"}, {"name": "opencode-desktop-win-x64.exe", "size": 166459784, "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-win-x64.exe"}, {"name": "opencode-darwin-arm64.zip", "size": 113797936, "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-darwin-arm64.zip"}, {"name": "opencode-darwin-x64-baseline.zip", "size": 114055925, "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-darwin-x64-baseline.zip"}], "android_stores": [], "snapshots": [{"stars": 235966, "forks": 32597, "issues": 4029, "at": "2026-12-24T19:46:37Z"}, {"stars": 235967, "forks": 32597, "issues": 4029, "at": "2026-12-24T19:47:03Z"}, {"stars": 235967, "forks": 32597, "issues": 4029, "at": "2026-12-24T19:47:28Z"}, {"stars": 236002, "forks": 32603, "issues": 4000, "at": "2026-12-25T00:05:29Z"}, {"stars": 236002, "forks": 32603, "issues": 4000, "at": "2026-12-25T00:05:53Z"}, {"stars": 236002, "forks": 32603, "issues": 4000, "at": "2026-12-25T00:06:18Z"}, {"stars": 236082, "forks": 32623, "issues": 4017, "at": "2026-12-25T05:50:47Z"}, {"stars": 236082, "forks": 32623, "issues": 4017, "at": "2026-12-25T05:51:11Z"}, {"stars": 236082, "forks": 32623, "issues": 4017, "at": "2026-12-25T05:51:35Z"}, {"stars": 236193, "forks": 32652, "issues": 4004, "at": "2026-12-25T13:33:23Z"}, {"stars": 236193, "forks": 32652, "issues": 4004, "at": "2026-12-25T13:33:48Z"}, {"stars": 236193, "forks": 32652, "issues": 4004, "at": "2026-12-25T13:34:13Z"}, {"stars": 236282, "forks": 32673, "issues": 4046, "at": "2026-12-25T19:26:51Z"}, {"stars": 236282, "forks": 32673, "issues": 4046, "at": "2026-12-25T19:27:15Z"}, {"stars": 236282, "forks": 32673, "issues": 4046, "at": "2026-12-25T19:27:38Z"}, {"stars": 236285, "forks": 32673, "issues": 4046, "at": "2026-12-25T19:36:22Z"}, {"stars": 236285, "forks": 32673, "issues": 4046, "at": "2026-12-25T19:36:49Z"}, {"stars": 236285, "forks": 32673, "issues": 4046, "at": "2026-12-25T19:37:15Z"}, {"stars": 236331, "forks": 32690, "issues": 4012, "at": "2026-12-25T23:32:59Z"}, {"stars": 236331, "forks": 32690, "issues": 4012, "at": "2026-12-25T23:33:25Z"}, {"stars": 236332, "forks": 32690, "issues": 4012, "at": "2026-12-25T23:33:50Z"}, {"stars": 236378, "forks": 32702, "issues": 4022, "at": "2026-12-26T03:20:08Z"}, {"stars": 236378, "forks": 32702, "issues": 4022, "at": "2026-12-26T03:20:34Z"}, {"stars": 236378, "forks": 32702, "issues": 4022, "at": "2026-12-26T03:20:59Z"}, {"stars": 236466, "forks": 32714, "issues": 4004, "at": "2026-12-26T10:33:50Z"}, {"stars": 236466, "forks": 32714, "issues": 4004, "at": "2026-12-26T10:34:18Z"}, {"stars": 236467, "forks": 32714, "issues": 4004, "at": "2026-12-26T10:34:45Z"}, {"stars": 236547, "forks": 32739, "issues": 4044, "at": "2026-12-26T16:38:02Z"}, {"stars": 236547, "forks": 32739, "issues": 4044, "at": "2026-12-26T16:38:29Z"}, {"stars": 236548, "forks": 32740, "issues": 4045, "at": "2026-12-26T16:38:56Z"}, {"stars": 236596, "forks": 32751, "issues": 4064, "at": "2026-12-26T20:47:17Z"}, {"stars": 236596, "forks": 32751, "issues": 4063, "at": "2026-12-26T20:47:45Z"}, {"stars": 236596, "forks": 32751, "issues": 4063, "at": "2026-12-26T20:48:10Z"}, {"stars": 236629, "forks": 32763, "issues": 4030, "at": "2026-12-27T00:36:18Z"}, {"stars": 236629, "forks": 32763, "issues": 4030, "at": "2026-12-27T00:36:46Z"}, {"stars": 236629, "forks": 32763, "issues": 4030, "at": "2026-12-27T00:37:12Z"}, {"stars": 236672, "forks": 32772, "issues": 3981, "at": "2026-12-27T06:32:33Z"}, {"stars": 236672, "forks": 32772, "issues": 3981, "at": "2026-12-27T06:32:59Z"}, {"stars": 236672, "forks": 32772, "issues": 3981, "at": "2026-12-27T06:33:26Z"}, {"stars": 236766, "forks": 32792, "issues": 3886, "at": "2026-12-27T13:22:27Z"}, {"stars": 236766, "forks": 32792, "issues": 3886, "at": "2026-12-27T13:22:54Z"}, {"stars": 236766, "forks": 32792, "issues": 3886, "at": "2026-12-27T13:23:20Z"}, {"stars": 236777, "forks": 32792, "issues": 3888, "at": "2026-12-27T13:55:05Z"}, {"stars": 236777, "forks": 32792, "issues": 3889, "at": "2026-12-27T13:55:31Z"}, {"stars": 236777, "forks": 32792, "issues": 3889, "at": "2026-12-27T13:55:57Z"}, {"stars": 236855, "forks": 32809, "issues": 3901, "at": "2026-12-27T18:49:56Z"}, {"stars": 236855, "forks": 32809, "issues": 3901, "at": "2026-12-27T18:50:22Z"}, {"stars": 236855, "forks": 32809, "issues": 3901, "at": "2026-12-27T18:50:50Z"}, {"stars": 236865, "forks": 32815, "issues": 3914, "at": "2026-12-27T19:52:50Z"}, {"stars": 236865, "forks": 32815, "issues": 3914, "at": "2026-12-27T19:53:58Z"}, {"stars": 236865, "forks": 32815, "issues": 3914, "at": "2026-12-27T19:54:56Z"}, {"stars": 236884, "forks": 32821, "issues": 3929, "at": "2026-12-27T21:49:23Z"}, {"stars": 236885, "forks": 32821, "issues": 3929, "at": "2026-12-27T21:50:16Z"}, {"stars": 236886, "forks": 32821, "issues": 3928, "at": "2026-12-27T21:51:07Z"}, {"stars": 236889, "forks": 32820, "issues": 3926, "at": "2026-12-27T22:07:40Z"}, {"stars": 236889, "forks": 32820, "issues": 3924, "at": "2026-12-27T22:08:30Z"}, {"stars": 236889, "forks": 32820, "issues": 3922, "at": "2026-12-27T22:09:17Z"}, {"stars": 236894, "forks": 32822, "issues": 3897, "at": "2026-12-27T22:50:41Z"}, {"stars": 236950, "forks": 32827, "issues": 3912, "at": "2026-12-28T02:46:53Z"}, {"stars": 236950, "forks": 32827, "issues": 3909, "at": "2026-12-28T02:48:50Z"}, {"stars": 237017, "forks": 32839, "issues": 3670, "at": "2026-12-28T07:54:55Z"}, {"stars": 237017, "forks": 32839, "issues": 3670, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

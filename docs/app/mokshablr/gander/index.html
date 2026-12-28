@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>gander · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/74970809?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>gander</h1>
-        <div class="muted">mokshablr · mokshablr/gander</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/74970809?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>gander</h1>
+          <div class="muted">mokshablr · mokshablr/gander</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v2.15 · 5,7 MB)">⬇ APK</span><span class="release-tag">v2.15</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/mokshablr/gander/releases/download/v2.15/Gander-2.15.apk" download rel="noopener" title="Baixar o APK de gander (v2.15 · 5,7 MB)">⬇ Baixar APK (v2.15 · 5,7 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="mokshablr/gander" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://arjun.maniyani.com/gander" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/mokshablr/gander" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/mokshablr/gander/releases/download/v2.15/Gander-2.15.apk" download rel="noopener" title="Baixar o APK de gander (v2.15 · 5,7 MB)">⬇ Baixar APK (v2.15 · 5,7 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="mokshablr/gander" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://arjun.maniyani.com/gander" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/mokshablr/gander" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Take a gander at any file. Offline, zero-permission Android viewer for PDF, Word, Excel, PowerPoint, ODT, RTF, ZIP, STL, photos, video, audio, Markdown and code.</p>
     <div class="metrics">
       <div class="metric"><b>★ 1.554</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 91</b><span>forks</span></div>
-      <div class="metric"><b>JavaScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>JavaScript</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=apk">#apk</a><a class="tag" href="../../../index.html?q=document-viewer">#document-viewer</a><a class="tag" href="../../../index.html?q=docx">#docx</a><a class="tag" href="../../../index.html?q=docx-viewer">#docx-viewer</a><a class="tag" href="../../../index.html?q=exoplayer">#exoplayer</a><a class="tag" href="../../../index.html?q=file-viewer">#file-viewer</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=markdown">#markdown</a><a class="tag" href="../../../index.html?q=material-design">#material-design</a><a class="tag" href="../../../index.html?q=no-permissions">#no-permissions</a><a class="tag" href="../../../index.html?q=offline-first">#offline-first</a><a class="tag" href="../../../index.html?q=pdf-viewer">#pdf-viewer</a><a class="tag" href="../../../index.html?q=pptx">#pptx</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=stl-viewer">#stl-viewer</a><a class="tag" href="../../../index.html?q=video-player">#video-player</a><a class="tag" href="../../../index.html?q=xlsx">#xlsx</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -126,6 +120,20 @@ And the APK itself:
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/mokshablr/gander/releases/download/v2.15/Gander-2.15.apk" download rel="noopener">⬇ Gander-2.15.apk</a><span class="muted">5,7 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Take a gander at any file. Offline, zero-permission Android viewer for PDF, Word, Excel, PowerPoint, ODT, RTF, ZIP, STL, photos, video, audio, Markdown and code.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=apk">#apk</a><a class="tag" href="../../../index.html?q=document-viewer">#document-viewer</a><a class="tag" href="../../../index.html?q=docx">#docx</a><a class="tag" href="../../../index.html?q=docx-viewer">#docx-viewer</a><a class="tag" href="../../../index.html?q=exoplayer">#exoplayer</a><a class="tag" href="../../../index.html?q=file-viewer">#file-viewer</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=markdown">#markdown</a><a class="tag" href="../../../index.html?q=material-design">#material-design</a><a class="tag" href="../../../index.html?q=no-permissions">#no-permissions</a><a class="tag" href="../../../index.html?q=offline-first">#offline-first</a><a class="tag" href="../../../index.html?q=pdf-viewer">#pdf-viewer</a><a class="tag" href="../../../index.html?q=pptx">#pptx</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=stl-viewer">#stl-viewer</a><a class="tag" href="../../../index.html?q=video-player">#video-player</a><a class="tag" href="../../../index.html?q=xlsx">#xlsx</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">15 leituras · 1.554 agora</span></div>
@@ -133,13 +141,22 @@ And the APK itself:
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="mokshablr/gander" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/mokshablr/gander/releases/download/v2.15/Gander-2.15.apk" download rel="noopener" title="Baixar o APK de gander (v2.15 · 5,7 MB)">⬇ Baixar APK (v2.15 · 5,7 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "mokshablr/gander", "name": "gander", "owner": "mokshablr", "description": "Take a gander at any file. Offline, zero-permission Android viewer for PDF, Word, Excel, PowerPoint, ODT, RTF, ZIP, STL, photos, video, audio, Markdown and code.", "html_url": "https://github.com/mokshablr/gander", "homepage": "https://arjun.maniyani.com/gander", "stars": 1554, "forks": 91, "language": "JavaScript", "topics": ["android", "android-app", "apk", "document-viewer", "docx", "docx-viewer", "exoplayer", "file-viewer", "foss", "kotlin", "markdown", "material-design", "no-permissions", "offline-first", "pdf-viewer", "pptx", "privacy", "stl-viewer", "video-player", "xlsx"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/74970809?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:17Z", "last_synced": "2026-12-28T07:56:00Z", "last_pushed": "2026-12-28T07:27:44Z", "created_at": "2026-07-19T08:40:10Z", "updated_at": "2026-12-27T22:00:31Z", "apk_url": "https://github.com/mokshablr/gander/releases/download/v2.15/Gander-2.15.apk", "apk_name": "Gander-2.15.apk", "apk_size": 5964686, "apk_version": "v2.15", "apk_checked_at": "2026-12-27T21:50:44Z", "release_tag": "v2.15", "release_name": "Gander 2.15", "release_body": "Gander 2.15 opens old PowerPoint files as an outline, and draws many of the diagrams, equations and bar charts that came out as boxes, blank or wrong.\n\n**Gander is on [Google Play](https://play.google.com/store/apps/details?id=com.arjun.gander&listing=github)**, signed with the same key as these releases.\n\n### Old PowerPoint files\n\n- A `.ppt`, `.pps` or `.pot` from PowerPoint 97 to 2003 opens as an outline: each slide's title, text and pictures in order, with its speaker notes. The slide's layout is not drawn. A note at the top says so, with Open in another app for an app that draws the slides.\n- A `.pptx` that was renamed `.ppt` opens as the slides it is. A `.pot` that is a translation template opens as text.\n\n### Diagrams and equations\n\n- WMF and EMF pictures are drawn in slides, Word documents, `.doc`, `.odt` and `.rtf` files and spreadsheets. Many diagrams pasted from older programs are kept in these Windows formats, and each was a box or a broken picture. Thanks @raunak-1703, #100.\n- An equation made with Office's old equation editor is drawn in a Word document, where it was left out.\n- An equation or chart that PowerPoint 2007 kept as an object in a slide is drawn, where it was left out with nothing in its place.\n\nThese need Android System WebView 80 or newer. An older one keeps the box.\n\n### Slides\n\n- Bar charts are drawn as the deck lays them out: running across, stacked, or stacked to 100%. Thanks @PohpeDJH, #106.\n- A cropped picture shows only the part kept, where it was squeezed whole into its frame.\n- A picture's brightness and contrast are drawn as PowerPoint draws them, so equations kept as white pictures no longer vanish on a white slide.\n- Shapes in a group that was moved or resized sit where the group puts them, and the thin red outline around grouped shapes is gone.\n- A chart name with an ampersand, such as \"R&D\", reads as it should.\n\n### CAD drawings and 3D models\n\n- A `.dxf` sent through WhatsApp opens as the drawing, where Gander showed the text inside it. Thanks @raunak-1703, [#104](https://github.com/mokshablr/gander/discussions/104).\n\n### Safety\n\n- A crafted slide deck can no longer use a chart's names to put its own markup or styles over the page.\n\n### Install\n\n`Gander-2.15.apk` runs on every phone. The app ships no native libraries, so there is no architecture to choose.\n\nViewing PDFs in full needs Android System WebView 125 or newer (May 2024), Word documents 80 and Markdown files 93. Any phone still receiving WebView updates is well past all three. Below 125, on Android 9 and later, PDFs open in a simple view.\n\nVerify before installing if you like. Signing certificate SHA-256:\n\n    5B:5C:F6:4A:94:23:7C:D5:F0:E0:85:76:00:38:BC:1C:EB:DF:18:DA:BA:5C:B3:EA:CA:7C:15:9F:22:A7:E2:4B\n\nAnd the APK itself:\n\n    f7f40132cb1cb9ecd952958a94fc25be22535906275bc8a6b9cd135110c755c5", "release_date": "2026-12-20T11:20:34Z", "release_url": "https://github.com/mokshablr/gander/releases/tag/v2.15", "release_prerelease": 0, "release_assets": [{"name": "Gander-2.15.apk", "size": 5964686, "url": "https://github.com/mokshablr/gander/releases/download/v2.15/Gander-2.15.apk"}], "android_stores": [{"key": "play", "label": "Google Play", "url": "https://play.google.com/store/apps/details?id=com.arjun.gander"}], "snapshots": [{"stars": 1553, "forks": 91, "issues": 9, "at": "2026-12-27T19:52:50Z"}, {"stars": 1553, "forks": 91, "issues": 9, "at": "2026-12-27T19:53:58Z"}, {"stars": 1553, "forks": 91, "issues": 9, "at": "2026-12-27T19:54:56Z"}, {"stars": 1553, "forks": 91, "issues": 10, "at": "2026-12-27T21:49:23Z"}, {"stars": 1553, "forks": 91, "issues": 10, "at": "2026-12-27T21:50:16Z"}, {"stars": 1553, "forks": 91, "issues": 10, "at": "2026-12-27T21:51:07Z"}, {"stars": 1554, "forks": 91, "issues": 10, "at": "2026-12-27T22:07:40Z"}, {"stars": 1554, "forks": 91, "issues": 10, "at": "2026-12-27T22:08:30Z"}, {"stars": 1554, "forks": 91, "issues": 10, "at": "2026-12-27T22:09:17Z"}, {"stars": 1554, "forks": 91, "issues": 10, "at": "2026-12-27T22:51:33Z"}, {"stars": 1554, "forks": 91, "issues": 10, "at": "2026-12-28T02:46:53Z"}, {"stars": 1554, "forks": 91, "issues": 10, "at": "2026-12-28T02:47:59Z"}, {"stars": 1554, "forks": 91, "issues": 10, "at": "2026-12-28T02:48:50Z"}, {"stars": 1554, "forks": 91, "issues": 9, "at": "2026-12-28T07:54:03Z"}, {"stars": 1554, "forks": 91, "issues": 9, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

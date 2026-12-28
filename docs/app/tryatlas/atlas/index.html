@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>atlas · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/299931515?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>atlas</h1>
-        <div class="muted">tryatlas · tryatlas/atlas</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/299931515?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>atlas</h1>
+          <div class="muted">tryatlas · tryatlas/atlas</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">alpha-0.6.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="tryatlas/atlas" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://www.tryatlas.cc/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/tryatlas/atlas" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="tryatlas/atlas" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://www.tryatlas.cc/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/tryatlas/atlas" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Source control for agents. Use multiple coding agents, track their changes and query them in one place</p>
     <div class="metrics">
       <div class="metric"><b>★ 9.042</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 383</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-coding-assistant">#ai-coding-assistant</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=coding-agents">#coding-agents</a><a class="tag" href="../../../index.html?q=git">#git</a><a class="tag" href="../../../index.html?q=gitops">#gitops</a><a class="tag" href="../../../index.html?q=kilo-code">#kilo-code</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-client">#mcp-client</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=opencode-ai">#opencode-ai</a><a class="tag" href="../../../index.html?q=opencode-skills">#opencode-skills</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=skills">#skills</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -112,6 +106,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/Atlas_0.6.0_aarch64.dmg" download rel="noopener">⬇ Atlas_0.6.0_aarch64.dmg</a><span class="muted">84,3 MB</span></li><li class="asset-item"><a href="https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/Atlas_0.6.0_x64_en-US.msi" download rel="noopener">⬇ Atlas_0.6.0_x64_en-US.msi</a><span class="muted">89,4 MB</span></li><li class="asset-item"><a href="https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/Atlas_0.6.0_x86_64.dmg" download rel="noopener">⬇ Atlas_0.6.0_x86_64.dmg</a><span class="muted">94,7 MB</span></li><li class="asset-item"><a href="https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/tryatlas_0.6.0_aarch64.AppImage" download rel="noopener">⬇ tryatlas_0.6.0_aarch64.AppImage</a><span class="muted">146,7 MB</span></li><li class="asset-item"><a href="https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/tryatlas_0.6.0_amd64.AppImage" download rel="noopener">⬇ tryatlas_0.6.0_amd64.AppImage</a><span class="muted">153,5 MB</span></li><li class="asset-item"><a href="https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/tryatlas_0.6.0_amd64.deb" download rel="noopener">⬇ tryatlas_0.6.0_amd64.deb</a><span class="muted">64,1 MB</span></li><li class="asset-item"><a href="https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/tryatlas_0.6.0_arm64.deb" download rel="noopener">⬇ tryatlas_0.6.0_arm64.deb</a><span class="muted">60,2 MB</span></li><li class="asset-item"><a href="https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/atlas-0.6.0-linux-aarch64.tar.gz" download rel="noopener">⬇ atlas-0.6.0-linux-aarch64.tar.gz</a><span class="muted">80,3 MB</span></li><li class="asset-item"><a href="https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/atlas-0.6.0-linux-x86_64.tar.gz" download rel="noopener">⬇ atlas-0.6.0-linux-x86_64.tar.gz</a><span class="muted">86,4 MB</span></li><li class="asset-item"><a href="https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/atlas-release-signing-key.asc" download rel="noopener">⬇ atlas-release-signing-key.asc</a><span class="muted">2 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Source control for agents. Use multiple coding agents, track their changes and query them in one place</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-coding-assistant">#ai-coding-assistant</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=coding-agents">#coding-agents</a><a class="tag" href="../../../index.html?q=git">#git</a><a class="tag" href="../../../index.html?q=gitops">#gitops</a><a class="tag" href="../../../index.html?q=kilo-code">#kilo-code</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-client">#mcp-client</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=opencode-ai">#opencode-ai</a><a class="tag" href="../../../index.html?q=opencode-skills">#opencode-skills</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=skills">#skills</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 9.042 agora</span></div>
@@ -119,13 +127,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="tryatlas/atlas" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.tryatlas.cc/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "tryatlas/atlas", "name": "atlas", "owner": "tryatlas", "description": "Source control for agents. Use multiple coding agents, track their changes and query them in one place", "html_url": "https://github.com/tryatlas/atlas", "homepage": "https://www.tryatlas.cc/", "stars": 9042, "forks": 383, "language": "TypeScript", "topics": ["ai", "ai-coding-assistant", "claude-code", "codex", "coding-agents", "git", "gitops", "kilo-code", "mcp", "mcp-client", "opencode", "opencode-ai", "opencode-skills", "self-hosted", "skills"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/299931515?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T02:49:07Z", "last_pushed": "2026-12-27T07:54:57Z", "created_at": "2026-05-14T16:48:52Z", "updated_at": "2026-12-27T22:12:05Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:22Z", "release_tag": "alpha-0.6.0", "release_name": "alpha: v0.6.0", "release_body": "## [0.6.0](https://github.com/tryatlas/atlas/compare/alpha-0.5.3...alpha-0.6.0) (2026-12-09)\n\n\n### Features\n\n* **chat:** readable permission card and arrow-key message recall ([#706](https://github.com/tryatlas/atlas/issues/706)) ([b52a847](https://github.com/tryatlas/atlas/commit/b52a847c2d627f976ed26ee2f3ef47ec42799f71))\n* **chat:** recall sent messages with the arrow keys ([8c5a3c3](https://github.com/tryatlas/atlas/commit/8c5a3c3d0a4b6f96c8c05e0b8ac6d5e7408e8bda))\n* **memory:** a displaced rule is kept and flagged for the user ([de46769](https://github.com/tryatlas/atlas/commit/de467695710bd6d8af91acb659c82192740e6846))\n* **memory:** a displaced rule is kept and flagged for the user ([#718](https://github.com/tryatlas/atlas/issues/718)) ([94abe92](https://github.com/tryatlas/atlas/commit/94abe92032889c1276a77ce9383ed6d8248e3671))\n* **memory:** sessions learn that memory changed, and can wait for it ([4836b81](https://github.com/tryatlas/atlas/commit/4836b814c09e512e41b6759ec30c21d9cc1a8a18))\n* **memory:** sessions learn that memory changed, and can wait for it ([#717](https://github.com/tryatlas/atlas/issues/717)) ([f971a36](https://github.com/tryatlas/atlas/commit/f971a369d7a8533b1207428f97411698a2729b30))\n* remove the built-in browser ([55b9e8a](https://github.com/tryatlas/atlas/commit/55b9e8afd7ad52549fe4996240c8e40662c24956))\n\n\n### Fixes\n\n* apply the 2026-11-24 codebase remediation ([06778be](https://github.com/tryatlas/atlas/commit/06778beb6fc2ae4fd157c74686f5941638fb54c4))\n* **capture:** key the sync worker test's stores by canonical path ([60df9e4](https://github.com/tryatlas/atlas/commit/60df9e4ca269a600a08889650f465bf9b74d2bd6))\n* **chat:** complete the highlighted @ mention on Tab ([123e7fe](https://github.com/tryatlas/atlas/commit/123e7fed6953ee40e22facf01e5ec2492679639a))\n* **chat:** complete the highlighted @ mention on Tab ([#705](https://github.com/tryatlas/atlas/issues/705)) ([3801cd2](https://github.com/tryatlas/atlas/commit/3801cd21f3164ed41d1af42a7bbcd85f9b80f191))\n* **chat:** name the bound agent once in permission options ([a6a6fba](https://github.com/tryatlas/atlas/commit/a6a6fba1d9b65d3358298f944bce032a11641a32))\n* **chat:** show permission requests in the transcript's words ([d9ebac3](https://github.com/tryatlas/atlas/commit/d9ebac3699440816ff9f5dde81da20aeba1dce66))\n* **editor:** keep newer edits dirty after a save finishes ([3ab817f](https://github.com/tryatlas/atlas/commit/3ab817f0fbe89616b5bd2cd9e0a15efb014b1b01))\n* **editor:** keep newer edits dirty after a save finishes ([508d13f](https://github.com/tryatlas/atlas/commit/508d13f73d1892fb989355e058650ffcd24eb907))\n* **editor:** preserve case-insensitive fallback file search ([afcea50](https://github.com/tryatlas/atlas/commit/afcea509fa73aa77956aa945d668ff14c8c8a2a7))\n* **editor:** preserve case-insensitive fallback file search ([d4f20af](https://github.com/tryatlas/atlas/commit/d4f20afaaf81a092caf37e1b8d4620f7c055eca2))\n* **engine:** name Stdio in full in the macOS-only xcode-select probe ([4edc1e8](https://github.com/tryatlas/atlas/commit/4edc1e83b90e6780bff2a0870fac6e98f8ca8d54))\n* **linux:** stop installing the native GTK menu bar ([6045a82](https://github.com/tryatlas/atlas/commit/6045a8255d69d0d1d1bc74cf60fa34fd098d4e77))\n* **memory:** search priors re-rank what the legs found and never out-vote them ([2b1e87d](https://github.com/tryatlas/atlas/commit/2b1e87d5e5103ea53acc8c96d9c7b7293f7b8d41))\n* **memory:** search priors re-rank what the legs found and never out-vote them ([#716](https://github.com/tryatlas/atlas/issues/716)) ([ca0ccff](https://github.com/tryatlas/atlas/commit/ca0ccff8a683abd4bd5bf974254536bd25bdfc63))\n* **memory:** the handoff note drops memories whose evidence is stale ([625cfe0](https://github.com/tryatlas/atlas/commit/625cfe051ccf0c24d8ead3d196cd737c57cace4f))\n* **memory:** the handoff note drops memories whose evidence is stale ([#715](https://github.com/tryatlas/atlas/issues/715)) ([884dce1](https://github.com/tryatl", "release_date": "2026-12-09T06:17:50Z", "release_url": "https://github.com/tryatlas/atlas/releases/tag/alpha-0.6.0", "release_prerelease": 0, "release_assets": [{"name": "Atlas_0.6.0_aarch64.dmg", "size": 88357827, "url": "https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/Atlas_0.6.0_aarch64.dmg"}, {"name": "Atlas_0.6.0_x64_en-US.msi", "size": 93736960, "url": "https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/Atlas_0.6.0_x64_en-US.msi"}, {"name": "Atlas_0.6.0_x86_64.dmg", "size": 99318779, "url": "https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/Atlas_0.6.0_x86_64.dmg"}, {"name": "tryatlas_0.6.0_aarch64.AppImage", "size": 153844232, "url": "https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/tryatlas_0.6.0_aarch64.AppImage"}, {"name": "tryatlas_0.6.0_amd64.AppImage", "size": 160987640, "url": "https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/tryatlas_0.6.0_amd64.AppImage"}, {"name": "tryatlas_0.6.0_amd64.deb", "size": 67201662, "url": "https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/tryatlas_0.6.0_amd64.deb"}, {"name": "tryatlas_0.6.0_arm64.deb", "size": 63154780, "url": "https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/tryatlas_0.6.0_arm64.deb"}, {"name": "atlas-0.6.0-linux-aarch64.tar.gz", "size": 84241548, "url": "https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/atlas-0.6.0-linux-aarch64.tar.gz"}, {"name": "atlas-0.6.0-linux-x86_64.tar.gz", "size": 90633583, "url": "https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/atlas-0.6.0-linux-x86_64.tar.gz"}, {"name": "atlas-release-signing-key.asc", "size": 1672, "url": "https://github.com/tryatlas/atlas/releases/download/alpha-0.6.0/atlas-release-signing-key.asc"}], "android_stores": [], "snapshots": [{"stars": 9042, "forks": 383, "issues": 48, "at": "2026-12-27T22:52:19Z"}, {"stars": 9042, "forks": 383, "issues": 48, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

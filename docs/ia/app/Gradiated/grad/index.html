@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>grad · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/310135902?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>grad</h1>
-        <div class="muted">Gradiated · Gradiated/grad</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/310135902?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>grad</h1>
+          <div class="muted">Gradiated · Gradiated/grad</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.12.0</span><span class="tag">Texto &amp; Chat</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Gradiated/grad" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://gradiated.com/docs/training" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Gradiated/grad" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Gradiated/grad" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://gradiated.com/docs/training" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/Gradiated/grad" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Texto &amp; Chat</span>
-    </div>
-    <p class="about-text">Open-source post-training stack for developers. Train, evaluate and ship task-specific models.</p>
     <div class="metrics">
       <div class="metric"><b>★ 1.720</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 106</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=fine-tuning">#fine-tuning</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=lora">#lora</a><a class="tag" href="../../../index.html?q=machine-learning">#machine-learning</a><a class="tag" href="../../../index.html?q=mlops">#mlops</a><a class="tag" href="../../../index.html?q=post-training">#post-training</a><a class="tag" href="../../../index.html?q=training">#training</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -91,6 +85,20 @@ cd grad</code></pre></div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-0.12.0.tgz" download rel="noopener">⬇ grad-0.12.0.tgz</a><span class="muted">47 KB</span></li><li class="asset-item"><a href="https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-aarch64-apple-darwin.tar.gz" download rel="noopener">⬇ grad-aarch64-apple-darwin.tar.gz</a><span class="muted">41,1 MB</span></li><li class="asset-item"><a href="https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-aarch64-apple-darwin.tar.gz.sha256" download rel="noopener">⬇ grad-aarch64-apple-darwin.tar.gz.sha256</a><span class="muted">99 B</span></li><li class="asset-item"><a href="https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-aarch64-unknown-linux-musl.tar.gz" download rel="noopener">⬇ grad-aarch64-unknown-linux-musl.tar.gz</a><span class="muted">33,1 MB</span></li><li class="asset-item"><a href="https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-aarch64-unknown-linux-musl.tar.gz.sha256" download rel="noopener">⬇ grad-aarch64-unknown-linux-musl.tar.gz.sha256</a><span class="muted">105 B</span></li><li class="asset-item"><a href="https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-x86_64-apple-darwin.tar.gz" download rel="noopener">⬇ grad-x86_64-apple-darwin.tar.gz</a><span class="muted">31,6 MB</span></li><li class="asset-item"><a href="https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-x86_64-apple-darwin.tar.gz.sha256" download rel="noopener">⬇ grad-x86_64-apple-darwin.tar.gz.sha256</a><span class="muted">98 B</span></li><li class="asset-item"><a href="https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-x86_64-unknown-linux-musl.tar.gz" download rel="noopener">⬇ grad-x86_64-unknown-linux-musl.tar.gz</a><span class="muted">34,5 MB</span></li><li class="asset-item"><a href="https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-x86_64-unknown-linux-musl.tar.gz.sha256" download rel="noopener">⬇ grad-x86_64-unknown-linux-musl.tar.gz.sha256</a><span class="muted">104 B</span></li><li class="asset-item"><a href="https://github.com/Gradiated/grad/releases/download/v0.12.0/grad_sdk-0.12.0-py3-none-any.whl" download rel="noopener">⬇ grad_sdk-0.12.0-py3-none-any.whl</a><span class="muted">442 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Texto &amp; Chat</span>
+    </div>
+    <p class="about-text">Open-source post-training stack for developers. Train, evaluate and ship task-specific models.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=fine-tuning">#fine-tuning</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=lora">#lora</a><a class="tag" href="../../../index.html?q=machine-learning">#machine-learning</a><a class="tag" href="../../../index.html?q=mlops">#mlops</a><a class="tag" href="../../../index.html?q=post-training">#post-training</a><a class="tag" href="../../../index.html?q=training">#training</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 1.720 agora</span></div>
@@ -98,13 +106,22 @@ cd grad</code></pre></div></div>
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Gradiated/grad" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://gradiated.com/docs/training" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "Gradiated/grad", "name": "grad", "owner": "Gradiated", "description": "Open-source post-training stack for developers. Train, evaluate and ship task-specific models.", "html_url": "https://github.com/Gradiated/grad", "homepage": "https://gradiated.com/docs/training", "owner_avatar": "https://avatars.githubusercontent.com/u/310135902?v=4", "language": "Python", "license": "MIT", "topics": ["ai", "fine-tuning", "llm", "lora", "machine-learning", "mlops", "post-training", "training"], "stars": 1720, "forks": 106, "open_issues": 31, "created_at": "2026-11-26T23:13:51Z", "pushed_at": "2026-12-27T22:49:10Z", "first_seen": "2026-12-27T22:53:03Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:50:52Z", "release_tag": "v0.12.0", "release_name": "v0.12.0", "release_body": "### Upgrading\n\n**Breaking change for registered training machines.** A registered worker on 0.11.0 cannot claim jobs from a 0.12.0 server, and a 0.12.0 worker cannot claim jobs from a 0.11.0 server. A version mismatch can look like a rejected registration. Upgrading a server during training can interrupt active jobs. ([#322](https://github.com/Gradiated/grad/pull/322))\n\n1. On each registered machine, run `grad worker drain NAME` and wait for the current job to finish and the worker to exit.\n2. Upgrade the worker CLI to 0.12.0 while the worker is stopped.\n   - If you self-host, upgrade all server replicas to 0.12.0 before restarting workers. Route `/v1/workers` and its subpaths to the workspace API over HTTPS. Keep `/v1/trainer-jobs/` private for platform workers.\n   - If you use Grad Cloud, wait until the service supports registered workers before starting the new CLI worker. Grad handles the server upgrade.\n3. Restart each worker using its original `grad worker start` command and environment. Preserve `--device` and `--detach` if used. Omitting `--device` can select a different GPU.", "release_date": "2026-12-27T17:12:43Z", "release_url": "https://github.com/Gradiated/grad/releases/tag/v0.12.0", "release_prerelease": false, "release_assets": [{"name": "grad-0.12.0.tgz", "size": 47821, "url": "https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-0.12.0.tgz"}, {"name": "grad-aarch64-apple-darwin.tar.gz", "size": 43111641, "url": "https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-aarch64-apple-darwin.tar.gz"}, {"name": "grad-aarch64-apple-darwin.tar.gz.sha256", "size": 99, "url": "https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-aarch64-apple-darwin.tar.gz.sha256"}, {"name": "grad-aarch64-unknown-linux-musl.tar.gz", "size": 34724664, "url": "https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-aarch64-unknown-linux-musl.tar.gz"}, {"name": "grad-aarch64-unknown-linux-musl.tar.gz.sha256", "size": 105, "url": "https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-aarch64-unknown-linux-musl.tar.gz.sha256"}, {"name": "grad-x86_64-apple-darwin.tar.gz", "size": 33173446, "url": "https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-x86_64-apple-darwin.tar.gz"}, {"name": "grad-x86_64-apple-darwin.tar.gz.sha256", "size": 98, "url": "https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-x86_64-apple-darwin.tar.gz.sha256"}, {"name": "grad-x86_64-unknown-linux-musl.tar.gz", "size": 36206450, "url": "https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-x86_64-unknown-linux-musl.tar.gz"}, {"name": "grad-x86_64-unknown-linux-musl.tar.gz.sha256", "size": 104, "url": "https://github.com/Gradiated/grad/releases/download/v0.12.0/grad-x86_64-unknown-linux-musl.tar.gz.sha256"}, {"name": "grad_sdk-0.12.0-py3-none-any.whl", "size": 452131, "url": "https://github.com/Gradiated/grad/releases/download/v0.12.0/grad_sdk-0.12.0-py3-none-any.whl"}], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-27T22:53:03Z", 1720]], "last_pushed": "2026-12-27T22:49:10Z", "snapshots": [{"at": "2026-12-27T22:53:03Z", "stars": 1720}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

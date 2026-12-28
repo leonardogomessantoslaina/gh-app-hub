@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>composio · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/128464815?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>composio</h1>
-        <div class="muted">ComposioHQ · ComposioHQ/composio</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/128464815?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>composio</h1>
+          <div class="muted">ComposioHQ · ComposioHQ/composio</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">@composio/cli@0.6.9</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ComposioHQ/composio" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://docs.composio.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/ComposioHQ/composio" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ComposioHQ/composio" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://docs.composio.dev" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/ComposioHQ/composio" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The integration layer for AI agents, with 2,500+ toolkits, managed authentication, tool search, and sandboxed execution.</p>
     <div class="metrics">
       <div class="metric"><b>★ 31.774</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 5.063</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>26/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>26/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agentic-ai">#agentic-ai</a><a class="tag" href="../../../index.html?q=agents">#agents</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-governance">#ai-governance</a><a class="tag" href="../../../index.html?q=ai-tools">#ai-tools</a><a class="tag" href="../../../index.html?q=aiagents">#aiagents</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=javascript">#javascript</a><a class="tag" href="../../../index.html?q=js">#js</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=llmops">#llmops</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=remote-mcp-server">#remote-mcp-server</a><a class="tag" href="../../../index.html?q=tool-calling">#tool-calling</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -114,6 +108,20 @@ cd composio</code></pre></div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The integration layer for AI agents, with 2,500+ toolkits, managed authentication, tool search, and sandboxed execution.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agentic-ai">#agentic-ai</a><a class="tag" href="../../../index.html?q=agents">#agents</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-governance">#ai-governance</a><a class="tag" href="../../../index.html?q=ai-tools">#ai-tools</a><a class="tag" href="../../../index.html?q=aiagents">#aiagents</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=javascript">#javascript</a><a class="tag" href="../../../index.html?q=js">#js</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=llmops">#llmops</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=remote-mcp-server">#remote-mcp-server</a><a class="tag" href="../../../index.html?q=tool-calling">#tool-calling</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 31.774 agora</span></div>
@@ -121,13 +129,22 @@ cd composio</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="ComposioHQ/composio" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://docs.composio.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "ComposioHQ/composio", "name": "composio", "owner": "ComposioHQ", "description": "The integration layer for AI agents, with 2,500+ toolkits, managed authentication, tool search, and sandboxed execution.", "html_url": "https://github.com/ComposioHQ/composio", "homepage": "https://docs.composio.dev", "stars": 31774, "forks": 5063, "language": "TypeScript", "topics": ["agentic-ai", "agents", "ai", "ai-agents", "ai-governance", "ai-tools", "aiagents", "developer-tools", "javascript", "js", "llm", "llmops", "mcp", "python", "remote-mcp-server", "tool-calling", "typescript"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/128464815?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:52Z", "last_synced": "2026-12-27T22:50:55Z", "last_pushed": "2026-12-26T15:06:40Z", "created_at": "2024-02-23T13:58:27Z", "updated_at": "2026-12-27T21:19:16Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T13:55:28Z", "release_tag": "@composio/cli@0.6.9", "release_name": "CLI @composio/cli@0.6.9", "release_body": "## What's Changed\n* docs: update toolkits, API spec, and meta tools data by @sdkrelease[bot] in https://github.com/ComposioHQ/composio/pull/5859\n* docs: update guides for SDK changes by @sdkrelease[bot] in https://github.com/ComposioHQ/composio/pull/5850\n* chore(sdk): update composio-client to 2.7.0 by @sdkrelease[bot] in https://github.com/ComposioHQ/composio/pull/5861\n* fix(scripts): release every catalog client dependent on a client update by @jkomyno in https://github.com/ComposioHQ/composio/pull/5862\n* fix(core,py): parse trigger webhooks by the platform's webhook contract by @jkomyno in https://github.com/ComposioHQ/composio/pull/5860\n* fix(core,py): accept connection-expired events without the deprecated `user_id` by @jkomyno in https://github.com/ComposioHQ/composio/pull/5865\n* docs: bring your own S3 bucket (BYOB) for project files by @shubham22 in https://github.com/ComposioHQ/composio/pull/5795\n* feat(core,py): type the activated, trigger-disabled and session hook webhook contracts by @jkomyno in https://github.com/ComposioHQ/composio/pull/5866\n* fix(py): wait for every chunk before delivering a trigger event by @jkomyno in https://github.com/ComposioHQ/composio/pull/5883\n* chore(release): publish SDK packages by @sdkrelease[bot] in https://github.com/ComposioHQ/composio/pull/5888\n* docs: promote the SDK reference for sdk-release/50094251484 by @sdkrelease[bot] in https://github.com/ComposioHQ/composio/pull/5891\n* docs(cli): update the stable changelog by @sdkrelease[bot] in https://github.com/ComposioHQ/composio/pull/5885\n* refactor(cli): remove duplicate environment variables by @jkomyno in https://github.com/ComposioHQ/composio/pull/5871\n* test(cli): run release checks against GitHub's own addresses by @jkomyno in https://github.com/ComposioHQ/composio/pull/5872\n* fix(cli): ignore developer overrides in release builds by @jkomyno in https://github.com/ComposioHQ/composio/pull/5873\n* fix(cli): always check certificates when downloading releases by @jkomyno in https://github.com/ComposioHQ/composio/pull/5874\n* fix(cli): require a checksum for support files and skills by @jkomyno in https://github.com/ComposioHQ/composio/pull/5880\n* feat(cli): report Codex hook trust in setup by @jkomyno in https://github.com/ComposioHQ/composio/pull/5876\n* feat(cli): track agent sessions and nudges from the CLI hooks by @jkomyno in https://github.com/ComposioHQ/composio/pull/5877\n* feat(cli): add composio doctor by @jkomyno in https://github.com/ComposioHQ/composio/pull/5878\n* feat(cli): take the hooks over from the Composio plugin without removing it by @jkomyno in https://github.com/ComposioHQ/composio/pull/5884\n* docs: update toolkits, API spec, and meta tools data by @sdkrelease[bot] in https://github.com/ComposioHQ/composio/pull/5870\n* fix(docs): restore source-backed freshness in deployed docs by @olearycrew in https://github.com/ComposioHQ/composio/pull/5467\n* fix(cli): bound cleanup of the Codex hook trust probe by @jkomyno in https://github.com/ComposioHQ/composio/pull/5892\n* feat(cli): suggest toolkits when `link` gets an unknown slug by @composio-zen[bot] in https://github.com/ComposioHQ/composio/pull/5903\n* docs(connect-link): list ja, ko, de, nl and zh-TW locales by @akram-composio in https://github.com/ComposioHQ/composio/pull/5895\n* revert(cli): remove toolkit suggestions from link (#5903) by @jkomyno in https://github.com/ComposioHQ/composio/pull/5910\n* fix(cli): retry Windows installer test cleanup while the executable is locked by @jkomyno in https://github.com/ComposioHQ/composio/pull/5912\n\n\n**Full Changelog**: https://github.com/ComposioHQ/composio/compare/@composio/cli@0.6.8...@composio/cli@0.6.9", "release_date": "2026-12-20T23:50:21Z", "release_url": "https://github.com/ComposioHQ/composio/releases/tag/%40composio/cli%400.6.9", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 31740, "forks": 5059, "issues": 168, "at": "2026-12-24T19:46:37Z"}, {"stars": 31740, "forks": 5059, "issues": 168, "at": "2026-12-24T19:47:03Z"}, {"stars": 31740, "forks": 5059, "issues": 168, "at": "2026-12-24T19:47:28Z"}, {"stars": 31741, "forks": 5060, "issues": 168, "at": "2026-12-25T00:05:29Z"}, {"stars": 31741, "forks": 5060, "issues": 168, "at": "2026-12-25T00:05:53Z"}, {"stars": 31741, "forks": 5060, "issues": 168, "at": "2026-12-25T00:06:18Z"}, {"stars": 31742, "forks": 5060, "issues": 165, "at": "2026-12-25T05:50:47Z"}, {"stars": 31742, "forks": 5060, "issues": 165, "at": "2026-12-25T05:51:11Z"}, {"stars": 31742, "forks": 5060, "issues": 165, "at": "2026-12-25T05:51:35Z"}, {"stars": 31743, "forks": 5061, "issues": 166, "at": "2026-12-25T13:33:23Z"}, {"stars": 31743, "forks": 5061, "issues": 166, "at": "2026-12-25T13:33:48Z"}, {"stars": 31743, "forks": 5061, "issues": 166, "at": "2026-12-25T13:34:13Z"}, {"stars": 31748, "forks": 5061, "issues": 166, "at": "2026-12-25T19:26:51Z"}, {"stars": 31748, "forks": 5061, "issues": 166, "at": "2026-12-25T19:27:15Z"}, {"stars": 31748, "forks": 5061, "issues": 166, "at": "2026-12-25T19:27:38Z"}, {"stars": 31748, "forks": 5061, "issues": 166, "at": "2026-12-25T19:36:22Z"}, {"stars": 31748, "forks": 5061, "issues": 166, "at": "2026-12-25T19:36:49Z"}, {"stars": 31748, "forks": 5061, "issues": 166, "at": "2026-12-25T19:37:15Z"}, {"stars": 31750, "forks": 5061, "issues": 166, "at": "2026-12-25T23:32:59Z"}, {"stars": 31750, "forks": 5061, "issues": 166, "at": "2026-12-25T23:33:25Z"}, {"stars": 31750, "forks": 5061, "issues": 166, "at": "2026-12-25T23:33:50Z"}, {"stars": 31750, "forks": 5061, "issues": 166, "at": "2026-12-26T03:20:08Z"}, {"stars": 31750, "forks": 5061, "issues": 166, "at": "2026-12-26T03:20:34Z"}, {"stars": 31750, "forks": 5061, "issues": 166, "at": "2026-12-26T03:20:59Z"}, {"stars": 31753, "forks": 5062, "issues": 167, "at": "2026-12-26T10:33:50Z"}, {"stars": 31753, "forks": 5062, "issues": 167, "at": "2026-12-26T10:34:18Z"}, {"stars": 31753, "forks": 5062, "issues": 167, "at": "2026-12-26T10:34:45Z"}, {"stars": 31760, "forks": 5063, "issues": 166, "at": "2026-12-26T16:38:02Z"}, {"stars": 31760, "forks": 5063, "issues": 166, "at": "2026-12-26T16:38:29Z"}, {"stars": 31760, "forks": 5063, "issues": 166, "at": "2026-12-26T16:38:56Z"}, {"stars": 31761, "forks": 5062, "issues": 166, "at": "2026-12-26T20:47:17Z"}, {"stars": 31761, "forks": 5062, "issues": 166, "at": "2026-12-26T20:47:45Z"}, {"stars": 31761, "forks": 5062, "issues": 166, "at": "2026-12-26T20:48:10Z"}, {"stars": 31763, "forks": 5063, "issues": 166, "at": "2026-12-27T00:36:18Z"}, {"stars": 31763, "forks": 5063, "issues": 166, "at": "2026-12-27T00:36:46Z"}, {"stars": 31763, "forks": 5063, "issues": 166, "at": "2026-12-27T00:37:12Z"}, {"stars": 31764, "forks": 5063, "issues": 166, "at": "2026-12-27T06:32:33Z"}, {"stars": 31764, "forks": 5063, "issues": 166, "at": "2026-12-27T06:32:59Z"}, {"stars": 31764, "forks": 5063, "issues": 166, "at": "2026-12-27T06:33:26Z"}, {"stars": 31768, "forks": 5063, "issues": 166, "at": "2026-12-27T13:22:27Z"}, {"stars": 31768, "forks": 5063, "issues": 166, "at": "2026-12-27T13:22:54Z"}, {"stars": 31768, "forks": 5063, "issues": 166, "at": "2026-12-27T13:23:20Z"}, {"stars": 31768, "forks": 5063, "issues": 166, "at": "2026-12-27T13:55:05Z"}, {"stars": 31768, "forks": 5063, "issues": 166, "at": "2026-12-27T13:55:31Z"}, {"stars": 31768, "forks": 5063, "issues": 166, "at": "2026-12-27T13:55:57Z"}, {"stars": 31771, "forks": 5063, "issues": 166, "at": "2026-12-27T18:49:56Z"}, {"stars": 31771, "forks": 5063, "issues": 166, "at": "2026-12-27T18:50:22Z"}, {"stars": 31771, "forks": 5063, "issues": 166, "at": "2026-12-27T18:50:50Z"}, {"stars": 31773, "forks": 5063, "issues": 166, "at": "2026-12-27T19:52:50Z"}, {"stars": 31773, "forks": 5063, "issues": 166, "at": "2026-12-27T19:53:58Z"}, {"stars": 31773, "forks": 5063, "issues": 166, "at": "2026-12-27T19:54:56Z"}, {"stars": 31774, "forks": 5063, "issues": 166, "at": "2026-12-27T21:49:23Z"}, {"stars": 31774, "forks": 5063, "issues": 166, "at": "2026-12-27T21:50:16Z"}, {"stars": 31774, "forks": 5063, "issues": 166, "at": "2026-12-27T21:51:07Z"}, {"stars": 31774, "forks": 5063, "issues": 166, "at": "2026-12-27T22:07:40Z"}, {"stars": 31774, "forks": 5063, "issues": 166, "at": "2026-12-27T22:08:30Z"}, {"stars": 31774, "forks": 5063, "issues": 166, "at": "2026-12-27T22:09:17Z"}, {"stars": 31774, "forks": 5063, "issues": 166, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

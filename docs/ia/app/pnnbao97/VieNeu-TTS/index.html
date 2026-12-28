@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>VieNeu-TTS · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/179232022?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>VieNeu-TTS</h1>
-        <div class="muted">pnnbao97 · pnnbao97/VieNeu-TTS</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/179232022?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>VieNeu-TTS</h1>
+          <div class="muted">pnnbao97 · pnnbao97/VieNeu-TTS</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">app-v0.19.8</span><span class="tag">Áudio &amp; Voz</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="pnnbao97/VieNeu-TTS" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://www.vieneu.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/pnnbao97/VieNeu-TTS" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="pnnbao97/VieNeu-TTS" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://www.vieneu.io" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/pnnbao97/VieNeu-TTS" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Áudio &amp; Voz</span>
-    </div>
-    <p class="about-text">Vietnamese TTS with instant voice cloning • On-device • Real-time CPU inference • 48kHz audio quality • Chuyển văn bản thành giọng nói tiếng Việt • Text to speech tiếng Việt • TTS tiếng Việt</p>
     <div class="metrics">
       <div class="metric"><b>★ 4.058</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.185</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=deep-learning">#deep-learning</a><a class="tag" href="../../../index.html?q=on-device-ml">#on-device-ml</a><a class="tag" href="../../../index.html?q=real-time">#real-time</a><a class="tag" href="../../../index.html?q=speech-synthesis">#speech-synthesis</a><a class="tag" href="../../../index.html?q=text-to-speech">#text-to-speech</a><a class="tag" href="../../../index.html?q=tts">#tts</a><a class="tag" href="../../../index.html?q=vietnamese">#vietnamese</a><a class="tag" href="../../../index.html?q=vietnamese-language">#vietnamese-language</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -103,6 +97,20 @@ App đang chạy sẽ tự cập nhật khi mở; hoặc tải bộ cài ở tr�
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/pnnbao97/VieNeu-TTS/releases/download/app-v0.19.8/VieNeu_0.19.8_x64-setup.exe" download rel="noopener">⬇ VieNeu_0.19.8_x64-setup.exe</a><span class="muted">94,3 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Áudio &amp; Voz</span>
+    </div>
+    <p class="about-text">Vietnamese TTS with instant voice cloning • On-device • Real-time CPU inference • 48kHz audio quality • Chuyển văn bản thành giọng nói tiếng Việt • Text to speech tiếng Việt • TTS tiếng Việt</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=deep-learning">#deep-learning</a><a class="tag" href="../../../index.html?q=on-device-ml">#on-device-ml</a><a class="tag" href="../../../index.html?q=real-time">#real-time</a><a class="tag" href="../../../index.html?q=speech-synthesis">#speech-synthesis</a><a class="tag" href="../../../index.html?q=text-to-speech">#text-to-speech</a><a class="tag" href="../../../index.html?q=tts">#tts</a><a class="tag" href="../../../index.html?q=vietnamese">#vietnamese</a><a class="tag" href="../../../index.html?q=vietnamese-language">#vietnamese-language</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">8 leituras · 4.058 agora</span></div>
@@ -110,13 +118,22 @@ App đang chạy sẽ tự cập nhật khi mở; hoặc tải bộ cài ở tr�
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="pnnbao97/VieNeu-TTS" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.vieneu.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "pnnbao97/VieNeu-TTS", "name": "VieNeu-TTS", "owner": "pnnbao97", "description": "Vietnamese TTS with instant voice cloning • On-device • Real-time CPU inference • 48kHz audio quality • Chuyển văn bản thành giọng nói tiếng Việt • Text to speech tiếng Việt • TTS tiếng Việt ", "html_url": "https://github.com/pnnbao97/VieNeu-TTS", "homepage": "https://www.vieneu.io", "owner_avatar": "https://avatars.githubusercontent.com/u/179232022?v=4", "language": "Python", "license": "Apache-2.0", "topics": ["deep-learning", "on-device-ml", "real-time", "speech-synthesis", "text-to-speech", "tts", "vietnamese", "vietnamese-language"], "stars": 4058, "forks": 1185, "open_issues": 7, "created_at": "2025-10-28T14:07:23Z", "pushed_at": "2026-12-27T01:37:16Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:10:56Z", "release_tag": "app-v0.19.8", "release_name": "VieNeu Desktop App for Windows (v0.19.8)", "release_body": "Bản **VieNeu Desktop** 0.19.8: trong Lồng tiếng, mỗi câu đã có giọng có thêm nút tải riêng giọng câu đó, không phải xuất cả dự án.\n\n> **VieNeu Desktop** 0.19.8: in Dubbing, every voiced line now has a button that saves that line's audio on its own, without exporting the whole project.\n\n## Tải về / Download\n\n- **Windows x64**: [VieNeu_0.19.8_x64-setup.exe](https://github.com/pnnbao97/VieNeu-TTS/releases/download/app-v0.19.8/VieNeu_0.19.8_x64-setup.exe) — 98.928.160 byte (94,3 MB) · SHA-256 `fb2412c1629c31b140c3e81291567a8ff3ef8934a170ada4fdb60f0687872775`\n- Kiểm tra bộ cài: chuột phải → **Properties → Digital Signatures**, phải thấy **DARKLY TECHNOLOGIES COMPANY LIMITED**. Nếu SmartScreen còn cảnh báo và tên nhà phát hành đúng như trên, chọn **More info → Run anyway**. / Check the installer: right-click → **Properties → Digital Signatures** should show **DARKLY TECHNOLOGIES COMPANY LIMITED**. If SmartScreen still warns and the publisher matches, choose **More info → Run anyway**.\n\n## Có gì trong 0.19.8\n\n**Lồng tiếng: tải riêng giọng một câu**\n\n- Cạnh nút **Nghe thử** của mỗi câu đã có giọng có thêm nút tải. Bấm vào, chọn chỗ lưu, app lưu giọng câu đó thành một tệp WAV. Phim dài cũng không phải xuất cả dự án chỉ để lấy lại một câu.\n- Tên tệp gồm tên dự án, số thứ tự câu và mấy chữ đầu của câu, ví dụ `phim-tap-1_007_xin-chao-cac-ban.wav`. Lưu nhiều câu vào cùng một thư mục thì tệp vẫn xếp đúng thứ tự kịch bản.\n\n> EN: Next to **Nghe thử** (Preview), every voiced line now has a download button. Click it, pick where to save, and the app saves that line's audio as a WAV file, so a long film no longer has to be exported in full to get one line back. The file is named after the project, the line number and the first words of the line, e.g. `phim-tap-1_007_xin-chao-cac-ban.wav`, so several lines saved in one folder sort in script order.\n\n## Cập nhật / Update\n\nApp đang chạy sẽ tự cập nhật khi mở; hoặc tải bộ cài ở trên và cài đè. / The app updates itself on launch; or download the installer above and install over the current version.", "release_date": "2026-12-08T12:37:00Z", "release_url": "https://github.com/pnnbao97/VieNeu-TTS/releases/tag/app-v0.19.8", "release_prerelease": false, "release_assets": [{"name": "VieNeu_0.19.8_x64-setup.exe", "size": 98928160, "url": "https://github.com/pnnbao97/VieNeu-TTS/releases/download/app-v0.19.8/VieNeu_0.19.8_x64-setup.exe"}], "android_stores": [], "group": "model", "category": "audio", "history": [["2026-12-24T13:11:48Z", 4000], ["2026-12-24T16:02:08Z", 4003], ["2026-12-25T00:06:41Z", 4004], ["2026-12-25T19:27:59Z", 4015], ["2026-12-26T03:21:22Z", 4019], ["2026-12-26T20:48:32Z", 4044], ["2026-12-27T13:23:43Z", 4053], ["2026-12-27T19:55:47Z", 4058]], "last_pushed": "2026-12-27T01:37:16Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 4000}, {"at": "2026-12-24T16:02:08Z", "stars": 4003}, {"at": "2026-12-25T00:06:41Z", "stars": 4004}, {"at": "2026-12-25T19:27:59Z", "stars": 4015}, {"at": "2026-12-26T03:21:22Z", "stars": 4019}, {"at": "2026-12-26T20:48:32Z", "stars": 4044}, {"at": "2026-12-27T13:23:43Z", "stars": 4053}, {"at": "2026-12-27T19:55:47Z", "stars": 4058}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

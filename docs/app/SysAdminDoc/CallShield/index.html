@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>CallShield · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/54586742?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>CallShield</h1>
-        <div class="muted">SysAdminDoc · SysAdminDoc/CallShield</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/54586742?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>CallShield</h1>
+          <div class="muted">SysAdminDoc · SysAdminDoc/CallShield</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.16.0 · 12,5 MB)">⬇ APK</span><span class="release-tag">v1.16.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/SysAdminDoc/CallShield/releases/download/v1.16.0/CallShield-v1.16.0.apk" download rel="noopener" title="Baixar o APK de CallShield (v1.16.0 · 12,5 MB)">⬇ Baixar APK (v1.16.0 · 12,5 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="SysAdminDoc/CallShield" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://github.com/SysAdminDoc/CallShield/releases" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/SysAdminDoc/CallShield" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/SysAdminDoc/CallShield/releases/download/v1.16.0/CallShield-v1.16.0.apk" download rel="noopener" title="Baixar o APK de CallShield (v1.16.0 · 12,5 MB)">⬇ Baixar APK (v1.16.0 · 12,5 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="SysAdminDoc/CallShield" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://github.com/SysAdminDoc/CallShield/releases" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/SysAdminDoc/CallShield" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Open-source spam call and text blocker for Android. GitHub-hosted spam database, no subscriptions.</p>
     <div class="metrics">
       <div class="metric"><b>★ 131</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 15</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=call-blocker">#call-blocker</a><a class="tag" href="../../../index.html?q=call-screening">#call-screening</a><a class="tag" href="../../../index.html?q=caller-id">#caller-id</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=sms-spam">#sms-spam</a><a class="tag" href="../../../index.html?q=spam-blocker">#spam-blocker</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -93,6 +87,20 @@ Issue reports this release changed something for: #53.</div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/SysAdminDoc/CallShield/releases/download/v1.16.0/CallShield-v1.16.0.apk" download rel="noopener">⬇ CallShield-v1.16.0.apk</a><span class="muted">12,5 MB</span></li><li class="asset-item"><a href="https://github.com/SysAdminDoc/CallShield/releases/download/v1.16.0/CallShield-v1.16.0.cdx.json" download rel="noopener">⬇ CallShield-v1.16.0.cdx.json</a><span class="muted">67 KB</span></li><li class="asset-item"><a href="https://github.com/SysAdminDoc/CallShield/releases/download/v1.16.0/CallShield-v1.16.0.provenance.json" download rel="noopener">⬇ CallShield-v1.16.0.provenance.json</a><span class="muted">2 KB</span></li><li class="asset-item"><a href="https://github.com/SysAdminDoc/CallShield/releases/download/v1.16.0/CallShield-v1.16.0.sha256" download rel="noopener">⬇ CallShield-v1.16.0.sha256</a><span class="muted">88 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Open-source spam call and text blocker for Android. GitHub-hosted spam database, no subscriptions.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=call-blocker">#call-blocker</a><a class="tag" href="../../../index.html?q=call-screening">#call-screening</a><a class="tag" href="../../../index.html?q=caller-id">#caller-id</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=sms-spam">#sms-spam</a><a class="tag" href="../../../index.html?q=spam-blocker">#spam-blocker</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 131 agora</span></div>
@@ -100,13 +108,22 @@ Issue reports this release changed something for: #53.</div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="SysAdminDoc/CallShield" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/SysAdminDoc/CallShield/releases/download/v1.16.0/CallShield-v1.16.0.apk" download rel="noopener" title="Baixar o APK de CallShield (v1.16.0 · 12,5 MB)">⬇ Baixar APK (v1.16.0 · 12,5 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "SysAdminDoc/CallShield", "name": "CallShield", "owner": "SysAdminDoc", "description": "Open-source spam call and text blocker for Android. GitHub-hosted spam database, no subscriptions.", "html_url": "https://github.com/SysAdminDoc/CallShield", "homepage": "https://github.com/SysAdminDoc/CallShield/releases", "stars": 131, "forks": 15, "language": "Kotlin", "topics": ["android", "android-app", "call-blocker", "call-screening", "caller-id", "kotlin", "sms-spam", "spam-blocker"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/54586742?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:35Z", "last_synced": "2026-12-28T02:48:13Z", "last_pushed": "2026-12-28T02:10:03Z", "created_at": "2026-03-22T21:14:22Z", "updated_at": "2026-12-27T10:54:32Z", "apk_url": "https://github.com/SysAdminDoc/CallShield/releases/download/v1.16.0/CallShield-v1.16.0.apk", "apk_name": "CallShield-v1.16.0.apk", "apk_size": 13104360, "apk_version": "v1.16.0", "apk_checked_at": "2026-12-27T22:52:10Z", "release_tag": "v1.16.0", "release_name": "v1.16.0", "release_body": "Senior care can put an answered call from someone you know on speaker, and the Caregiver card can keep CallShield from being force stopped or uninstalled. The spam reports you send are sealed now, so the number you reported no longer shows up in the public repo. The full list is under v1.16.0 in [CHANGELOG.md](https://github.com/SysAdminDoc/CallShield/blob/master/CHANGELOG.md).\n\n## Changes\n\n- Senior care can put an answered call on speaker (#53). When a call from a contact or a number on your allow list is answered on the earpiece, CallShield moves it to the speaker once. A headset is left alone, and so is a call you move back. Your phone app keeps its own call screen. Android 12 and later only let an app do this after a one-time command from a computer, which Settings shows and copies for you.\n- The Caregiver card can keep CallShield on the phone (#53). It makes CallShield a device admin that asks for no admin powers, so Android greys out Force stop and won't uninstall it until the switch is off. Android's page for turning it off shows a warning to hang up and call family if a caller asked for it. Turning the switch off in CallShield asks for the Settings PIN.\n- Spam reports are sealed before they reach the public repo. The report service encrypts each one with a key only the maintainer holds, and neither the file name nor the commit message shows the number anymore. The list of reports waiting to be merged is kept sealed the same way. Reports saved before this change are still readable in the repo's history.\n\n## Data\n\n- Database v71 holds 51,678 numbers, with the report queue merged in. FTC complaints still run through November 16.\n\nIssue reports this release changed something for: #53.", "release_date": "2026-12-13T01:40:38Z", "release_url": "https://github.com/SysAdminDoc/CallShield/releases/tag/v1.16.0", "release_prerelease": 0, "release_assets": [{"name": "CallShield-v1.16.0.apk", "size": 13104360, "url": "https://github.com/SysAdminDoc/CallShield/releases/download/v1.16.0/CallShield-v1.16.0.apk"}, {"name": "CallShield-v1.16.0.cdx.json", "size": 68292, "url": "https://github.com/SysAdminDoc/CallShield/releases/download/v1.16.0/CallShield-v1.16.0.cdx.json"}, {"name": "CallShield-v1.16.0.provenance.json", "size": 1696, "url": "https://github.com/SysAdminDoc/CallShield/releases/download/v1.16.0/CallShield-v1.16.0.provenance.json"}, {"name": "CallShield-v1.16.0.sha256", "size": 88, "url": "https://github.com/SysAdminDoc/CallShield/releases/download/v1.16.0/CallShield-v1.16.0.sha256"}], "android_stores": [], "snapshots": [{"stars": 131, "forks": 15, "issues": 30, "at": "2026-12-27T22:51:33Z"}, {"stars": 131, "forks": 15, "issues": 30, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>llama-swap · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/83972?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>llama-swap</h1>
-        <div class="muted">mostlygeek · mostlygeek/llama-swap</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/83972?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>llama-swap</h1>
+          <div class="muted">mostlygeek · mostlygeek/llama-swap</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v286</span><span class="tag">Texto &amp; Chat</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="mostlygeek/llama-swap" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://llama-swap.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/mostlygeek/llama-swap" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="mostlygeek/llama-swap" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://llama-swap.ai" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/mostlygeek/llama-swap" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Texto &amp; Chat</span>
-    </div>
-    <p class="about-text">Reliable model swapping for any local AI server. Chosen by thousands of users.  Batteries included. If we don't have it, you probably don't need it.</p>
     <div class="metrics">
       <div class="metric"><b>★ 6.626</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 626</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>26/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>26/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=llama">#llama</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=localllama">#localllama</a><a class="tag" href="../../../index.html?q=localllm">#localllm</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -102,6 +96,20 @@ Thank you to the contributors in this release for PRs and filing security issues
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/mostlygeek/llama-swap/releases/download/v286/llama-swap_286_checksums.txt" download rel="noopener">⬇ llama-swap_286_checksums.txt</a><span class="muted">603 B</span></li><li class="asset-item"><a href="https://github.com/mostlygeek/llama-swap/releases/download/v286/llama-swap_286_darwin_amd64.tar.gz" download rel="noopener">⬇ llama-swap_286_darwin_amd64.tar.gz</a><span class="muted">24,3 MB</span></li><li class="asset-item"><a href="https://github.com/mostlygeek/llama-swap/releases/download/v286/llama-swap_286_darwin_arm64.tar.gz" download rel="noopener">⬇ llama-swap_286_darwin_arm64.tar.gz</a><span class="muted">23,3 MB</span></li><li class="asset-item"><a href="https://github.com/mostlygeek/llama-swap/releases/download/v286/llama-swap_286_freebsd_amd64.tar.gz" download rel="noopener">⬇ llama-swap_286_freebsd_amd64.tar.gz</a><span class="muted">23,5 MB</span></li><li class="asset-item"><a href="https://github.com/mostlygeek/llama-swap/releases/download/v286/llama-swap_286_linux_amd64.tar.gz" download rel="noopener">⬇ llama-swap_286_linux_amd64.tar.gz</a><span class="muted">24,4 MB</span></li><li class="asset-item"><a href="https://github.com/mostlygeek/llama-swap/releases/download/v286/llama-swap_286_linux_arm64.tar.gz" download rel="noopener">⬇ llama-swap_286_linux_arm64.tar.gz</a><span class="muted">22,8 MB</span></li><li class="asset-item"><a href="https://github.com/mostlygeek/llama-swap/releases/download/v286/llama-swap_286_windows_amd64.zip" download rel="noopener">⬇ llama-swap_286_windows_amd64.zip</a><span class="muted">24,3 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Texto &amp; Chat</span>
+    </div>
+    <p class="about-text">Reliable model swapping for any local AI server. Chosen by thousands of users.  Batteries included. If we don't have it, you probably don't need it.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=llama">#llama</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=localllama">#localllama</a><a class="tag" href="../../../index.html?q=localllm">#localllm</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">9 leituras · 6.626 agora</span></div>
@@ -109,13 +117,22 @@ Thank you to the contributors in this release for PRs and filing security issues
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="mostlygeek/llama-swap" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://llama-swap.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "mostlygeek/llama-swap", "name": "llama-swap", "owner": "mostlygeek", "description": "Reliable model swapping for any local AI server. Chosen by thousands of users.  Batteries included. If we don't have it, you probably don't need it.", "html_url": "https://github.com/mostlygeek/llama-swap", "homepage": "https://llama-swap.ai", "owner_avatar": "https://avatars.githubusercontent.com/u/83972?v=4", "language": "Go", "license": "MIT", "topics": ["ai", "golang", "llama", "llm", "localllama", "localllm"], "stars": 6626, "forks": 626, "open_issues": 145, "created_at": "2024-10-04T04:06:01Z", "pushed_at": "2026-12-26T07:10:48Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T21:53:02Z", "release_tag": "v286", "release_name": "v286", "release_body": "Adds async video generation via /v1/videos, waits for cmdStop during swaps, and fixes several UI, validation, and image issues.\n\nThe long awaited support for /v1/videos. This endpoint required adding async task tracking capabilities to llama-swap so a busy video model does not get swapped out while it is still working.\n\nThank you to the contributors in this release for PRs and filing security issues.\n\n----\n\n### Features\n\n- **Async video generation**: Added /v1/videos routes for creating, checking, downloading, and deleting video jobs while keeping the model loaded. [#1545](https://github.com/mostlygeek/llama-swap/pull/1545) [@mostlygeek](https://github.com/mostlygeek)\n- **Token/sec chart toggles**: Token usage legend lines can be hidden in Tokens/sec mode, so a dominant rate no longer hides the others. [#1537](https://github.com/mostlygeek/llama-swap/pull/1537) [@mostlygeek](https://github.com/mostlygeek)\n- **1CatRT vLLM detection**: 1CatRT's owned_by value is now recognized as the vLLM family for proper usage metrics. [#1533](https://github.com/mostlygeek/llama-swap/pull/1533) [@theslava](https://github.com/theslava)\n\n### Fixes\n\n- **cmdStop wait**: Models now wait for cmdStop to return before counting as stopped, so the next model doesn't start before the previous one frees its resources. [#1543](https://github.com/mostlygeek/llama-swap/pull/1543) [@mostlygeek](https://github.com/mostlygeek)\n- **Unsafe HTML in replies**: Model replies render HTML as text and strip unsafe link URLs, so hostile responses can't run script in the UI session. [#1539](https://github.com/mostlygeek/llama-swap/pull/1539) [@mostlygeek](https://github.com/mostlygeek)\n- **Slow Vulkan prompts**: The Vulkan image is built on Ubuntu 26.04 with newer Mesa, fixing 9-23% slower prompt processing on RX 9070 XT. [#1541](https://github.com/mostlygeek/llama-swap/pull/1541) [@akmeredev](https://github.com/akmeredev)\n- **Empty cmd validation**: Models with an empty or blank cmd are rejected when the config loads instead of failing every request after startup. [#1525](https://github.com/mostlygeek/llama-swap/pull/1525) [@Dave3991](https://github.com/Dave3991)", "release_date": "2026-12-23T05:20:02Z", "release_url": "https://github.com/mostlygeek/llama-swap/releases/tag/v286", "release_prerelease": false, "release_assets": [{"name": "llama-swap_286_checksums.txt", "size": 603, "url": "https://github.com/mostlygeek/llama-swap/releases/download/v286/llama-swap_286_checksums.txt"}, {"name": "llama-swap_286_darwin_amd64.tar.gz", "size": 25459210, "url": "https://github.com/mostlygeek/llama-swap/releases/download/v286/llama-swap_286_darwin_amd64.tar.gz"}, {"name": "llama-swap_286_darwin_arm64.tar.gz", "size": 24431703, "url": "https://github.com/mostlygeek/llama-swap/releases/download/v286/llama-swap_286_darwin_arm64.tar.gz"}, {"name": "llama-swap_286_freebsd_amd64.tar.gz", "size": 24618702, "url": "https://github.com/mostlygeek/llama-swap/releases/download/v286/llama-swap_286_freebsd_amd64.tar.gz"}, {"name": "llama-swap_286_linux_amd64.tar.gz", "size": 25589255, "url": "https://github.com/mostlygeek/llama-swap/releases/download/v286/llama-swap_286_linux_amd64.tar.gz"}, {"name": "llama-swap_286_linux_arm64.tar.gz", "size": 23951169, "url": "https://github.com/mostlygeek/llama-swap/releases/download/v286/llama-swap_286_linux_arm64.tar.gz"}, {"name": "llama-swap_286_windows_amd64.zip", "size": 25520650, "url": "https://github.com/mostlygeek/llama-swap/releases/download/v286/llama-swap_286_windows_amd64.zip"}], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-24T13:11:48Z", 6592], ["2026-12-24T17:20:15Z", 6595], ["2026-12-25T05:51:55Z", 6602], ["2026-12-25T19:37:37Z", 6607], ["2026-12-26T10:35:08Z", 6612], ["2026-12-27T00:37:35Z", 6617], ["2026-12-27T13:56:21Z", 6623], ["2026-12-27T21:51:54Z", 6625], ["2026-12-28T02:49:39Z", 6626]], "last_pushed": "2026-12-26T07:10:48Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 6592}, {"at": "2026-12-24T17:20:15Z", "stars": 6595}, {"at": "2026-12-25T05:51:55Z", "stars": 6602}, {"at": "2026-12-25T19:37:37Z", "stars": 6607}, {"at": "2026-12-26T10:35:08Z", "stars": 6612}, {"at": "2026-12-27T00:37:35Z", "stars": 6617}, {"at": "2026-12-27T13:56:21Z", "stars": 6623}, {"at": "2026-12-27T21:51:54Z", "stars": 6625}, {"at": "2026-12-28T02:49:39Z", "stars": 6626}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

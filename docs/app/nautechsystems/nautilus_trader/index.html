@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>nautilus_trader · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/33360632?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>nautilus_trader</h1>
-        <div class="muted">nautechsystems · nautechsystems/nautilus_trader</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/33360632?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>nautilus_trader</h1>
+          <div class="muted">nautechsystems · nautechsystems/nautilus_trader</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2.0.0rc12</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="nautechsystems/nautilus_trader" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://nautilustrader.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/nautechsystems/nautilus_trader" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="nautechsystems/nautilus_trader" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://nautilustrader.io" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/nautechsystems/nautilus_trader" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Production-grade Rust-native trading engine with deterministic event-driven architecture</p>
     <div class="metrics">
       <div class="metric"><b>★ 32.907</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 4.592</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>LGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=algorithmic-trading-engine">#algorithmic-trading-engine</a><a class="tag" href="../../../index.html?q=artificial-intelligence">#artificial-intelligence</a><a class="tag" href="../../../index.html?q=crypto-trading">#crypto-trading</a><a class="tag" href="../../../index.html?q=equity-trading">#equity-trading</a><a class="tag" href="../../../index.html?q=forex">#forex</a><a class="tag" href="../../../index.html?q=futures-trading">#futures-trading</a><a class="tag" href="../../../index.html?q=machine-learning">#machine-learning</a><a class="tag" href="../../../index.html?q=options-trading">#options-trading</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=sports-betting">#sports-betting</a><a class="tag" href="../../../index.html?q=trading">#trading</a><a class="tag" href="../../../index.html?q=trading-platform">#trading-platform</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -132,6 +126,20 @@ Released on 26th December 2026 (UTC).
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/crates-manifest.json" download rel="noopener">⬇ crates-manifest.json</a><span class="muted">29 KB</span></li><li class="asset-item"><a href="https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/dist-manifest.json" download rel="noopener">⬇ dist-manifest.json</a><span class="muted">3 KB</span></li><li class="asset-item"><a href="https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl" download rel="noopener">⬇ nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl</a><span class="muted">70,4 MB</span></li><li class="asset-item"><a href="https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl.intoto.jsonl" download rel="noopener">⬇ nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl.intoto.jsonl</a><span class="muted">4 KB</span></li><li class="asset-item"><a href="https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl.sha256" download rel="noopener">⬇ nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl.sha256</a><span class="muted">126 B</span></li><li class="asset-item"><a href="https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl.sigstore" download rel="noopener">⬇ nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl.sigstore</a><span class="muted">13 KB</span></li><li class="asset-item"><a href="https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl" download rel="noopener">⬇ nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl</a><span class="muted">77,4 MB</span></li><li class="asset-item"><a href="https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl.intoto.jsonl" download rel="noopener">⬇ nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl.intoto.jsonl</a><span class="muted">4 KB</span></li><li class="asset-item"><a href="https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl.sha256" download rel="noopener">⬇ nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl.sha256</a><span class="muted">131 B</span></li><li class="asset-item"><a href="https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl.sigstore" download rel="noopener">⬇ nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl.sigstore</a><span class="muted">13 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Production-grade Rust-native trading engine with deterministic event-driven architecture</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=algorithmic-trading-engine">#algorithmic-trading-engine</a><a class="tag" href="../../../index.html?q=artificial-intelligence">#artificial-intelligence</a><a class="tag" href="../../../index.html?q=crypto-trading">#crypto-trading</a><a class="tag" href="../../../index.html?q=equity-trading">#equity-trading</a><a class="tag" href="../../../index.html?q=forex">#forex</a><a class="tag" href="../../../index.html?q=futures-trading">#futures-trading</a><a class="tag" href="../../../index.html?q=machine-learning">#machine-learning</a><a class="tag" href="../../../index.html?q=options-trading">#options-trading</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=sports-betting">#sports-betting</a><a class="tag" href="../../../index.html?q=trading">#trading</a><a class="tag" href="../../../index.html?q=trading-platform">#trading-platform</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 32.907 agora</span></div>
@@ -139,13 +147,22 @@ Released on 26th December 2026 (UTC).
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="nautechsystems/nautilus_trader" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://nautilustrader.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "nautechsystems/nautilus_trader", "name": "nautilus_trader", "owner": "nautechsystems", "description": "Production-grade Rust-native trading engine with deterministic event-driven architecture", "html_url": "https://github.com/nautechsystems/nautilus_trader", "homepage": "https://nautilustrader.io", "stars": 32907, "forks": 4592, "language": "Rust", "topics": ["algorithmic-trading-engine", "artificial-intelligence", "crypto-trading", "equity-trading", "forex", "futures-trading", "machine-learning", "options-trading", "python", "rust", "sports-betting", "trading", "trading-platform"], "license": "LGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/33360632?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:49Z", "last_synced": "2026-12-27T22:51:49Z", "last_pushed": "2026-12-27T22:50:49Z", "created_at": "2018-06-25T06:26:16Z", "updated_at": "2026-12-27T22:11:00Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:48:35Z", "release_tag": "v2.0.0rc12", "release_name": "NautilusTrader 2.0.0rc12", "release_body": "# NautilusTrader 2.0.0rc12\n\nReleased on 26th December 2026 (UTC).\n\n### Enhancements\n\n- Added `SplitAlgorithm` for immediate quantity-capped market and limit order splitting\n- Added trade-based option chains with moving ATM references from instrument prices or completed bars\n- Added `INDEX` bar prices and time bar aggregation from mark and index price updates\n- Added `origin_offset` parameter to override time bar origin offsets per command (#6005), thanks @faysou\n- Added `Bar::to_trade_ticks` with Python bindings to convert LAST bars into synthetic trades\n- Added `CacheConfig.market_data_types` to select which data types to persist (#5383), thanks for reporting @luk911\n- Added `shutdown.reason` to backtest result summaries (#5913), thanks for reporting @luk911\n- Added portable bindings for `Strategy::modify_order` and `ExecutionAlgorithm` `spawn_limit` and `submit_order`\n- Added access to `FeeModel` and `FillModel` in `nautilus-model` and `LatencyModel` in `nautilus-common`\n- Added defaults for `FillModel::get_orderbook_for_fill_simulation` and `LatencyModel::get_base_latency`\n- Added reversible logging bypass for node sessions with a running writer via `logging_clear_bypass`\n- Added per-upgrade header provider for `WebSocketClient` handler mode\n- Added Binance Portfolio Margin private streams and typed order, trade, and position models\n- Added Bybit paginated unified account transaction logs in Rust and Python (#5907), thanks @salbang\n- Added Bybit linear and inverse instrument tags to `instrument.info`\n- Added Coinbase four-hour historical bar requests\n- Added Deribit delta-neutral example for linear BTC options and the USDC perpetual\n- Added Deribit historical funding rate requests\n- Added GridNews adapter for historical search and live streaming of news and press releases\n- Added Hyperliquid builder dex allowlist for perpetual execution and reconciliation (#5928), thanks @rannamets\n- Added Lighter Core binary options REST event queries and typed REST and WebSocket wire models\n- Added Lighter Core binary options market data, lifecycle status, and execution-coordinated close barrier support\n- Added Lighter Core binary options limit and market order execution and taker-delay handling\n- Added Lighter Core binary options collateral accounting and zero-fee settlement fill parsing\n- Added Lighter Core binary options position reporting, reconciliation, and collateral reserve sync\n- Added Lighter Core binary options settlement and recovery of pending payouts\n- Added Lighter integrator fee ticks to reported fill commission calculations across markets\n- Added Lighter Core opt-in binary options event discovery and `BinaryOption` instrument mapping\n- Added OKX `get_delta_hedge_currencies` for public delta hedge currency mappings\n- Added Polymarket `--v2-pusd-max` for maximum V2 pUSD approvals from an EOA\n\n### Breaking Changes\n\n- Removed Python `PositionStatusReport.strategy_id`. Use `instrument_id` for the value it returned\n- Removed `FeeModel::get_commission_with_context` in Rust. Use `get_commission` with a final `Option<Price>`\n- Removed `ExecutionClientCore::is_disconnected`. Use `!session_established()`\n- Removed C `precision_from_cstr`. Determine decimal precision in the calling code\n- Removed Hyperliquid `WsDispatchState::buffer_submission_rejection`. Route reports via `dispatch_order_event`\n- Removed Kraken `WsDispatchState::forget_order_client_id`. Closing frames clear links (#5926), thanks @zhaow-de\n- Renamed `ExecutionClientCore::is_connected` to `session_established`\n- Renamed `ExecutionClientCore::set_connected` to `set_session_established`\n- Renamed `ExecutionClientCore::set_disconnected` to `clear_session_established`\n- Renamed Polymarket `parse_trade_tick` to `parse_trade`\n- Changed `RateLimiter::await_keys_ready` to return `Result`. Handle `BurstCapacityError`\n- Changed `HttpClient::await_rate_limits` to return `Result`. Handle `HttpClientError`\n- Changed shutdown to stop strategies before execution algorithms and actor", "release_date": "2026-12-26T06:16:06Z", "release_url": "https://github.com/nautechsystems/nautilus_trader/releases/tag/v2.0.0rc12", "release_prerelease": 1, "release_assets": [{"name": "crates-manifest.json", "size": 29338, "url": "https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/crates-manifest.json"}, {"name": "dist-manifest.json", "size": 2649, "url": "https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/dist-manifest.json"}, {"name": "nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl", "size": 73823643, "url": "https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl"}, {"name": "nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl.intoto.jsonl", "size": 3962, "url": "https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl.intoto.jsonl"}, {"name": "nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl.sha256", "size": 126, "url": "https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl.sha256"}, {"name": "nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl.sigstore", "size": 13213, "url": "https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-macosx_11_0_arm64.whl.sigstore"}, {"name": "nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl", "size": 81146157, "url": "https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl"}, {"name": "nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl.intoto.jsonl", "size": 3962, "url": "https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl.intoto.jsonl"}, {"name": "nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl.sha256", "size": 131, "url": "https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl.sha256"}, {"name": "nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl.sigstore", "size": 13213, "url": "https://github.com/nautechsystems/nautilus_trader/releases/download/v2.0.0rc12/nautilus_trader-2.0.0rc12-cp313-cp313-manylinux_2_34_aarch64.whl.sigstore"}], "android_stores": [], "snapshots": [{"stars": 32907, "forks": 4592, "issues": 137, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

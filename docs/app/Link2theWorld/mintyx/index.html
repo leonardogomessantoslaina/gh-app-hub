@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>mintyx · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/96374458?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>mintyx</h1>
-        <div class="muted">Link2theWorld · Link2theWorld/mintyx</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/96374458?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>mintyx</h1>
+          <div class="muted">Link2theWorld · Link2theWorld/mintyx</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.0.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Link2theWorld/mintyx" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://link2theworld.github.io/mintyx/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Link2theWorld/mintyx" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Link2theWorld/mintyx" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://link2theworld.github.io/mintyx/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/Link2theWorld/mintyx" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A quiet roof in the cloud, without ever speaking to a terminal. Self-hosted Xray &amp; NaiveProxy VPS panel with a one-click desktop SSH deployer: VLESS REALITY, XHTTP, Hysteria2, auto-healing cover sites, visual route graph, 3x-ui migration &amp; Myntra pairing.</p>
     <div class="metrics">
       <div class="metric"><b>★ 62</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 5</b><span>forks</span></div>
-      <div class="metric"><b>Dart</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Dart</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=3x-ui">#3x-ui</a><a class="tag" href="../../../index.html?q=caddy">#caddy</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=hysteria2">#hysteria2</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=myntra">#myntra</a><a class="tag" href="../../../index.html?q=naiveproxy">#naiveproxy</a><a class="tag" href="../../../index.html?q=one-click-deploy">#one-click-deploy</a><a class="tag" href="../../../index.html?q=proxy-panel">#proxy-panel</a><a class="tag" href="../../../index.html?q=react">#react</a><a class="tag" href="../../../index.html?q=reality">#reality</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=ssh">#ssh</a><a class="tag" href="../../../index.html?q=vless">#vless</a><a class="tag" href="../../../index.html?q=vps">#vps</a><a class="tag" href="../../../index.html?q=wireguard">#wireguard</a><a class="tag" href="../../../index.html?q=xhttp">#xhttp</a><a class="tag" href="../../../index.html?q=xray">#xray</a><a class="tag" href="../../../index.html?q=xray-core">#xray-core</a><a class="tag" href="../../../index.html?q=xray-panel">#xray-panel</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -131,6 +125,20 @@ To upgrade a server, open its Panel settings in Myntra and choose Upgrade server
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Link2theWorld/mintyx/releases/download/v1.0.0/mintyx-deploy-windows.exe" download rel="noopener">⬇ mintyx-deploy-windows.exe</a><span class="muted">44,8 MB</span></li><li class="asset-item"><a href="https://github.com/Link2theWorld/mintyx/releases/download/v1.0.0/mintyx-deploy-linux.tar.gz" download rel="noopener">⬇ mintyx-deploy-linux.tar.gz</a><span class="muted">18,4 MB</span></li><li class="asset-item"><a href="https://github.com/Link2theWorld/mintyx/releases/download/v1.0.0/mintyx-deploy-macos.zip" download rel="noopener">⬇ mintyx-deploy-macos.zip</a><span class="muted">37,0 MB</span></li><li class="asset-item"><a href="https://github.com/Link2theWorld/mintyx/releases/download/v1.0.0/mintyx-linux-amd64" download rel="noopener">⬇ mintyx-linux-amd64</a><span class="muted">18,3 MB</span></li><li class="asset-item"><a href="https://github.com/Link2theWorld/mintyx/releases/download/v1.0.0/mintyx-linux-arm64" download rel="noopener">⬇ mintyx-linux-arm64</a><span class="muted">17,3 MB</span></li><li class="asset-item"><a href="https://github.com/Link2theWorld/mintyx/releases/download/v1.0.0/SHA256SUMS.txt" download rel="noopener">⬇ SHA256SUMS.txt</a><span class="muted">445 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A quiet roof in the cloud, without ever speaking to a terminal. Self-hosted Xray &amp; NaiveProxy VPS panel with a one-click desktop SSH deployer: VLESS REALITY, XHTTP, Hysteria2, auto-healing cover sites, visual route graph, 3x-ui migration &amp; Myntra pairing.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=3x-ui">#3x-ui</a><a class="tag" href="../../../index.html?q=caddy">#caddy</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=hysteria2">#hysteria2</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=myntra">#myntra</a><a class="tag" href="../../../index.html?q=naiveproxy">#naiveproxy</a><a class="tag" href="../../../index.html?q=one-click-deploy">#one-click-deploy</a><a class="tag" href="../../../index.html?q=proxy-panel">#proxy-panel</a><a class="tag" href="../../../index.html?q=react">#react</a><a class="tag" href="../../../index.html?q=reality">#reality</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=ssh">#ssh</a><a class="tag" href="../../../index.html?q=vless">#vless</a><a class="tag" href="../../../index.html?q=vps">#vps</a><a class="tag" href="../../../index.html?q=wireguard">#wireguard</a><a class="tag" href="../../../index.html?q=xhttp">#xhttp</a><a class="tag" href="../../../index.html?q=xray">#xray</a><a class="tag" href="../../../index.html?q=xray-core">#xray-core</a><a class="tag" href="../../../index.html?q=xray-panel">#xray-panel</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 62 agora</span></div>
@@ -138,13 +146,22 @@ To upgrade a server, open its Panel settings in Myntra and choose Upgrade server
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Link2theWorld/mintyx" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://link2theworld.github.io/mintyx/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "Link2theWorld/mintyx", "name": "mintyx", "owner": "Link2theWorld", "description": "A quiet roof in the cloud, without ever speaking to a terminal. Self-hosted Xray & NaiveProxy VPS panel with a one-click desktop SSH deployer: VLESS REALITY, XHTTP, Hysteria2, auto-healing cover sites, visual route graph, 3x-ui migration & Myntra pairing.", "html_url": "https://github.com/Link2theWorld/mintyx", "homepage": "https://link2theworld.github.io/mintyx/", "stars": 62, "forks": 5, "language": "Dart", "topics": ["3x-ui", "caddy", "golang", "hysteria2", "linux", "myntra", "naiveproxy", "one-click-deploy", "proxy-panel", "react", "reality", "self-hosted", "ssh", "vless", "vps", "wireguard", "xhttp", "xray", "xray-core", "xray-panel"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/96374458?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:46Z", "last_synced": "2026-12-28T07:54:57Z", "last_pushed": "2026-12-28T07:21:35Z", "created_at": "2026-11-22T17:52:59Z", "updated_at": "2026-12-25T19:52:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:47:40Z", "release_tag": "v1.0.0", "release_name": "Mintyx v1.0.0", "release_body": "VPS 上的苹果式体验，把运维变简单，专为普通人设计。\nServer ops made simple, designed for everyday people.\n\n在自己的电脑上运行部署器（或直接在 [Myntra](https://github.com/Link2theWorld/Myntra) 客户端里点“部署新服务器”），填上服务器的 IP、端口、用户名和密码，点“开始部署”，几分钟后面板就装好了。\n\n## 下载哪个\n\n### 桌面一键部署器（在你的电脑上运行）\n\n| 你的电脑 | 下载这个文件 | 怎么打开 |\n|---|---|---|\n| Windows 10 / 11 | `mintyx-deploy-windows.exe` | 双击 |\n| macOS（Apple 芯片和 Intel 都能用） | `mintyx-deploy-macos.zip` | 双击解压，再双击 `mintyx-deploy` |\n| Linux（x86_64） | `mintyx-deploy-linux.tar.gz` | `tar xzf mintyx-deploy-linux.tar.gz && ./mintyx-deploy` |\n\n### 独立服务端面板二进制（在 Linux VPS 上直接运行，已内嵌 Web 面板）\n\n| 服务器架构 | 下载这个文件 |\n|---|---|\n| Linux `x86_64` (`amd64`) | `mintyx-linux-amd64` |\n| Linux `arm64` (`aarch64`) | `mintyx-linux-arm64` |\n\n所有文件均包含在 `SHA256SUMS.txt` 中。服务器要求：使用 systemd 的 64 位 Linux（x86_64 或 arm64），用 root 或能 sudo 的用户登录。\n\n## 第一次打开被系统拦住\n\n- **Windows**：出现“Windows 已保护你的电脑”时，点“更多信息”，再点“仍要运行”。\n- **macOS 15 及以后**：先点“完成”，到“系统设置 → 隐私与安全性”最下面点“仍要打开”，再确认一次。\n- **macOS 14 及更早**：按住 Control 点 `mintyx-deploy`，选“打开”。\n\n浏览器下载时的拦截、杀毒软件误报和核对 SHA-256 的方法，见\n[部署器说明](https://github.com/Link2theWorld/mintyx/blob/main/docs/deployer.md#第一次打开被系统拦住)。\n\n\n## 更新内容\n\n- 配合 Myntra 4.2.0，服务器桌面里的软件有了图形窗口：文件、Docker、网站（Nginx 和 Caddy）、Fail2Ban、进程、流量统计、测速，以及 Claude Code 和 Codex 的常用设置。\n- 可以在 Myntra 里放行端口、打开网络加速。关端口前会先确认 SSH 用的端口，不会把正在用的关掉。\n- 应用目录去掉 OpenClaw，已经装了的不受影响。\n- 修复：某个账户里的程序卡住时，软件列表会一直打不开。\n\n已有服务器的升级办法：在 Myntra 里打开服务器的「面板设置」，点「升级服务端组件」，或者用新的部署器再部署一次。账号、线路和访客都会保留。\n\n## What's new\n\n- With Myntra 4.2.0, the software on a server's desktop has windows of its own: files, Docker, websites (Nginx and Caddy), Fail2Ban, processes, traffic, speed tests, and the everyday settings of Claude Code and Codex.\n- Open ports and turn on network acceleration from Myntra. Before a port is closed the panel looks up the one SSH uses, so it never closes that one.\n- OpenClaw is gone from the app catalog. Copies already installed are left alone.\n- Fixed: the app list never opened while a program in some account hung.\n\nTo upgrade a server, open its Panel settings in Myntra and choose Upgrade server components, or run the new deployer on it again. Accounts, lines and visitors are kept.", "release_date": "2026-12-23T18:38:00Z", "release_url": "https://github.com/Link2theWorld/mintyx/releases/tag/v1.0.0", "release_prerelease": 0, "release_assets": [{"name": "mintyx-deploy-windows.exe", "size": 46994944, "url": "https://github.com/Link2theWorld/mintyx/releases/download/v1.0.0/mintyx-deploy-windows.exe"}, {"name": "mintyx-deploy-linux.tar.gz", "size": 19340302, "url": "https://github.com/Link2theWorld/mintyx/releases/download/v1.0.0/mintyx-deploy-linux.tar.gz"}, {"name": "mintyx-deploy-macos.zip", "size": 38833673, "url": "https://github.com/Link2theWorld/mintyx/releases/download/v1.0.0/mintyx-deploy-macos.zip"}, {"name": "mintyx-linux-amd64", "size": 19222688, "url": "https://github.com/Link2theWorld/mintyx/releases/download/v1.0.0/mintyx-linux-amd64"}, {"name": "mintyx-linux-arm64", "size": 18088096, "url": "https://github.com/Link2theWorld/mintyx/releases/download/v1.0.0/mintyx-linux-arm64"}, {"name": "SHA256SUMS.txt", "size": 445, "url": "https://github.com/Link2theWorld/mintyx/releases/download/v1.0.0/SHA256SUMS.txt"}], "android_stores": [], "snapshots": [{"stars": 62, "forks": 5, "issues": 1, "at": "2026-12-27T22:51:33Z"}, {"stars": 62, "forks": 5, "issues": 2, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

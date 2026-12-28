@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>JiwuChat · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/102936347?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>JiwuChat</h1>
-        <div class="muted">KiWi233333 · KiWi233333/JiwuChat</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/102936347?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>JiwuChat</h1>
+          <div class="muted">KiWi233333 · KiWi233333/JiwuChat</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v2.0.5 · 58,0 MB)">⬇ APK</span><span class="release-tag">v2.0.5</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5.apk" download rel="noopener" title="Baixar o APK de JiwuChat (v2.0.5 · 58,0 MB)">⬇ Baixar APK (v2.0.5 · 58,0 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="KiWi233333/JiwuChat" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://blog.jiwuchat.top" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/KiWi233333/JiwuChat" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5.apk" download rel="noopener" title="Baixar o APK de JiwuChat (v2.0.5 · 58,0 MB)">⬇ Baixar APK (v2.0.5 · 58,0 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="KiWi233333/JiwuChat" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://blog.jiwuchat.top" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/KiWi233333/JiwuChat" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">JiwuChat 🍂 - A lightweight cross-platform instant messaging app with integrated AI assistants (DeepSeek/Gemini/Kimi). Features real-time messaging, audio/video calls, multi-device sync, and customizable themes. Built with Vue3 &amp; Tauri2 🍒</p>
     <div class="metrics">
       <div class="metric"><b>★ 753</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 139</b><span>forks</span></div>
-      <div class="metric"><b>Vue</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Vue</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>09/10/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>09/10/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=chat-application">#chat-application</a><a class="tag" href="../../../index.html?q=desktop-app">#desktop-app</a><a class="tag" href="../../../index.html?q=instant-messaging">#instant-messaging</a><a class="tag" href="../../../index.html?q=linux-app">#linux-app</a><a class="tag" href="../../../index.html?q=macos-app">#macos-app</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=multi-platform">#multi-platform</a><a class="tag" href="../../../index.html?q=nuxt3">#nuxt3</a><a class="tag" href="../../../index.html?q=real-time-messaging">#real-time-messaging</a><a class="tag" href="../../../index.html?q=tauri2">#tauri2</a><a class="tag" href="../../../index.html?q=vite">#vite</a><a class="tag" href="../../../index.html?q=vue">#vue</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -123,6 +117,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5.apk" download rel="noopener">⬇ JiwuChat_2.0.5.apk</a><span class="muted">58,0 MB</span></li><li class="asset-item"><a href="https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5_aarch64.dmg" download rel="noopener">⬇ JiwuChat_2.0.5_aarch64.dmg</a><span class="muted">5,8 MB</span></li><li class="asset-item"><a href="https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5_amd64.AppImage" download rel="noopener">⬇ JiwuChat_2.0.5_amd64.AppImage</a><span class="muted">92,8 MB</span></li><li class="asset-item"><a href="https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5_amd64.deb" download rel="noopener">⬇ JiwuChat_2.0.5_amd64.deb</a><span class="muted">7,8 MB</span></li><li class="asset-item"><a href="https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5_x64-setup.exe" download rel="noopener">⬇ JiwuChat_2.0.5_x64-setup.exe</a><span class="muted">4,0 MB</span></li><li class="asset-item"><a href="https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5_x64.dmg" download rel="noopener">⬇ JiwuChat_2.0.5_x64.dmg</a><span class="muted">6,0 MB</span></li><li class="asset-item"><a href="https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5_x64_zh-CN.msi" download rel="noopener">⬇ JiwuChat_2.0.5_x64_zh-CN.msi</a><span class="muted">5,0 MB</span></li><li class="asset-item"><a href="https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat-2.0.5-1.x86_64.rpm" download rel="noopener">⬇ JiwuChat-2.0.5-1.x86_64.rpm</a><span class="muted">7,6 MB</span></li><li class="asset-item"><a href="https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat-2.0.5-1.x86_64.rpm.sig" download rel="noopener">⬇ JiwuChat-2.0.5-1.x86_64.rpm.sig</a><span class="muted">436 B</span></li><li class="asset-item"><a href="https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5_amd64.AppImage.sig" download rel="noopener">⬇ JiwuChat_2.0.5_amd64.AppImage.sig</a><span class="muted">440 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">JiwuChat 🍂 - A lightweight cross-platform instant messaging app with integrated AI assistants (DeepSeek/Gemini/Kimi). Features real-time messaging, audio/video calls, multi-device sync, and customizable themes. Built with Vue3 &amp; Tauri2 🍒</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=chat-application">#chat-application</a><a class="tag" href="../../../index.html?q=desktop-app">#desktop-app</a><a class="tag" href="../../../index.html?q=instant-messaging">#instant-messaging</a><a class="tag" href="../../../index.html?q=linux-app">#linux-app</a><a class="tag" href="../../../index.html?q=macos-app">#macos-app</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=multi-platform">#multi-platform</a><a class="tag" href="../../../index.html?q=nuxt3">#nuxt3</a><a class="tag" href="../../../index.html?q=real-time-messaging">#real-time-messaging</a><a class="tag" href="../../../index.html?q=tauri2">#tauri2</a><a class="tag" href="../../../index.html?q=vite">#vite</a><a class="tag" href="../../../index.html?q=vue">#vue</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 753 agora</span></div>
@@ -130,13 +138,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="KiWi233333/JiwuChat" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5.apk" download rel="noopener" title="Baixar o APK de JiwuChat (v2.0.5 · 58,0 MB)">⬇ Baixar APK (v2.0.5 · 58,0 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "KiWi233333/JiwuChat", "name": "JiwuChat", "owner": "KiWi233333", "description": "JiwuChat 🍂 - A lightweight cross-platform instant messaging app with integrated AI assistants (DeepSeek/Gemini/Kimi). Features real-time messaging, audio/video calls, multi-device sync, and customizable themes. Built with Vue3 & Tauri2 🍒", "html_url": "https://github.com/KiWi233333/JiwuChat", "homepage": "https://blog.jiwuchat.top", "stars": 753, "forks": 139, "language": "Vue", "topics": ["ai", "android-app", "chat-application", "desktop-app", "instant-messaging", "linux-app", "macos-app", "mcp", "multi-platform", "nuxt3", "real-time-messaging", "tauri2", "vite", "vue"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/102936347?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:38Z", "last_synced": "2026-12-28T07:55:53Z", "last_pushed": "2026-10-09T02:29:05Z", "created_at": "2024-05-03T12:38:16Z", "updated_at": "2026-12-17T04:37:43Z", "apk_url": "https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5.apk", "apk_name": "JiwuChat_2.0.5.apk", "apk_size": 60846966, "apk_version": "v2.0.5", "apk_checked_at": "2026-12-27T22:52:53Z", "release_tag": "v2.0.5", "release_name": "🔥 Release v2.0.5", "release_body": "# 2.0.5 版本说明\n\n本次更新聚焦 AI 助手体验与全端交互：模型选择器新增思考强度快捷入口与浮出式参数面板，定时任务页重构日历动画与输入框式 Composer，表情面板新增常用分类，消息输入框升级 TipTap 编辑器，Android 支持文件下载与应用更新，并修复多项界面与稳定性问题。\n\n## 🤯 更新说明\n\n- **AI 助手更顺手**：模型选择器新增思考强度快捷入口，参数配置改为浮出式级联菜单；定时任务页重构日历过渡，弹窗改为输入框式 Composer。\n- **聊天输入更强**：输入框升级 TipTap 编辑器；打开会话定位首条未读，刷新详情保留本地未读状态。\n- **表情面板更快**：新增常用分类，长列表虚拟化渲染，不再误判一屏内滚动到底。\n- **桌面与 Android 更完整**：侧栏支持窗口拖拽，弹窗支持快捷键分层回退；Android 支持文件下载与应用更新。\n- **界面更稳**：浮层动态 z-index 防遮挡，修复 Dashboard 空白、新对话空白、侧栏闪烁、日历滚动跳动等问题。\n\n## ✨ 新功能与体验增强\n\n- [x] feat(ai): 模型选择器新增思考强度快捷入口与共用参数面板 ([#302cb513](https://github.com/KiWi233333/JiwuChat/commit/302cb51329697a53c3e74aee6d257af3b28d0204))\n- [x] feat(ai): 模型选择器参数配置与部署列表改为浮出式级联子菜单 ([#429a75e2](https://github.com/KiWi233333/JiwuChat/commit/429a75e2b10e2856e173a964888ebf1e5d5fbd87))\n- [x] feat(ai): 定时任务弹窗重构为输入框式 Composer ([#247a5984](https://github.com/KiWi233333/JiwuChat/commit/247a5984fdc392b8809d5025dbc9382ad51944b8))\n- [x] feat(ai): 定时任务页视图精修，空状态同形骨架与日历 FLIP 过渡 ([#d63d77ce](https://github.com/KiWi233333/JiwuChat/commit/d63d77cef32d23a96ad0b2c0e9ab8db91622223b))\n- [x] feat(ai): 任务日历新增「今日」按钮与滚动定位视口感知 ([#0f30a4c1](https://github.com/KiWi233333/JiwuChat/commit/0f30a4c12910acdf385b8b31ea52ff1657062ad6))\n- [x] feat(ai): 任务日历月年视图切换 FLIP 动画 ([#e73a10b0](https://github.com/KiWi233333/JiwuChat/commit/e73a10b0369fd73e4193b958344a6d3a7c3d9119))\n- [x] feat(ai): 分享选择列表改为纯文本摘要，修复分享图生成失败 ([#ecfb7730](https://github.com/KiWi233333/JiwuChat/commit/ecfb7730f4987234f21ced6ed540591a5fb5f304))\n- [x] feat(ai): 侧栏头部支持桌面端窗口拖拽 ([#6d733857](https://github.com/KiWi233333/JiwuChat/commit/6d733857e25fada43bbdd6469ae275a754973ef7))\n- [x] feat(emoji): 表情面板新增常用分类并改用虚拟列表渲染 ([#3a511750](https://github.com/KiWi233333/JiwuChat/commit/3a51175083900b4098e70869b8f4342d6a1ae020))\n- [x] feat(chat): 打开会话时定位首条未读并恢复阅读位置 ([#e7d06db6](https://github.com/KiWi233333/JiwuChat/commit/e7d06db64df54fc4da9d352810877d988c3aab8a))\n- [x] feat(desktop): 弹窗支持 Cmd/Ctrl+W 关闭与 Escape 分层回退 ([#7cc03f8e](https://github.com/KiWi233333/JiwuChat/commit/7cc03f8e1cb1f9b6dbbc63c2dbc6e0c19dbe6ab2))\n- [x] feat(common): 动态表单新增 filled 次级配色外观 ([#b57b890c](https://github.com/KiWi233333/JiwuChat/commit/b57b890cc9f8445ac0b8b4f32b554d30540bd4eb))\n- [x] feat(android): 支持 Android 文件下载与应用更新 ([#00b33418](https://github.com/KiWi233333/JiwuChat/commit/00b33418e0d23b916504789a6cdb098fc89f0f11))\n- [x] feat(android): 完善文件下载保存位置与更新检查结果处理 ([#ae476cb2](https://github.com/KiWi233333/JiwuChat/commit/ae476cb298aa5df0321ff694a12ad3c056bd6845))\n\n## 🐛 修复了以下问题\n\n- [x] fix(ai): Dashboard 会话状态收口，删除或新建不再停在空白空壳 ([#ad15fcac](https://github.com/KiWi233333/JiwuChat/commit/ad15fcac6a6764939d2c7c6bb24ac006dafa374d))\n- [x] fix(ai): 修复新对话按钮清空会话后主区域空白 ([#4ff32ff2](https://github.com/KiWi233333/JiwuChat/commit/4ff32ff21547825a8812ec14ce1a8a36d119cd49))\n- [x] fix(ai): 修复 Agent 页面切换时侧边栏闪烁卡顿 ([#85db12e1](https://github.com/KiWi233333/JiwuChat/commit/85db12e1af383d16765d6cb0f8a23d3bd6631922))\n- [x] fix(ai): 任务表单校验失败不再标红控件 ([#b9b53b04](https://github.com/KiWi233333/JiwuChat/commit/b9b53b04524258de2668843c731ce15375071090))\n- [x] fix(ai): 修复任务日历月切年时的滚动跳动 ([#e4349c9c](https://github.com/KiWi233333/JiwuChat/commit/e4349c9c1dd443e3b4da026db9fb2e5c49de9b81))\n- [x] fix(ai): 统一深色下底部输入栏背景与滚动渐隐色 ([#c49bd213](https://github.com/KiWi233333/JiwuChat/commit/c49bd2130af4627b103a6bc18176113a466fd98e))\n- [x] fix(chat): 会话详情刷新时保留本地未读状态 ([#d48273da](https://github.com/KiWi233333/JiwuChat/commit/d48273dac726f26293f002395598dfdb173ab25b))\n- [x] fix(emoji): 表情内容不足一屏时不再误判滚动到底 ([#0730ccf9](https://github.com/KiWi233333/JiwuChat/commit/0730ccf9141878b9e7707abc8c86ff31326f544e))\n- [x] fix(common): 浮层改用动态 z-index，避免后打开的浮层被遮挡 ([#a9ae3054](https://github.com/KiWi233333/JiwuChat/commit/a9ae30549e7b13dcbafa831c2658806777683f8e))\n- [x] fix(setting): 更新提示弹窗增加窗口边界间距 ([#55eaa438](https://github.com/KiWi233333/JiwuChat/commit/55eaa438fa30ffb6bd43caeabef645421002b328))\n- [x] fix(login): 降低点阵密度并放慢背景动画 ([#897f4b63](https://github.com/KiWi233333/JiwuChat/commit/897f4b632549619feab30f8ba0d8d20d56f38dc5))\n- ", "release_date": "2026-10-09T02:29:05Z", "release_url": "https://github.com/KiWi233333/JiwuChat/releases/tag/v2.0.5", "release_prerelease": 0, "release_assets": [{"name": "JiwuChat_2.0.5.apk", "size": 60846966, "url": "https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5.apk"}, {"name": "JiwuChat_2.0.5_aarch64.dmg", "size": 6078001, "url": "https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5_aarch64.dmg"}, {"name": "JiwuChat_2.0.5_amd64.AppImage", "size": 97282552, "url": "https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5_amd64.AppImage"}, {"name": "JiwuChat_2.0.5_amd64.deb", "size": 8140938, "url": "https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5_amd64.deb"}, {"name": "JiwuChat_2.0.5_x64-setup.exe", "size": 4180092, "url": "https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5_x64-setup.exe"}, {"name": "JiwuChat_2.0.5_x64.dmg", "size": 6296310, "url": "https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5_x64.dmg"}, {"name": "JiwuChat_2.0.5_x64_zh-CN.msi", "size": 5246976, "url": "https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5_x64_zh-CN.msi"}, {"name": "JiwuChat-2.0.5-1.x86_64.rpm", "size": 7996089, "url": "https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat-2.0.5-1.x86_64.rpm"}, {"name": "JiwuChat-2.0.5-1.x86_64.rpm.sig", "size": 436, "url": "https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat-2.0.5-1.x86_64.rpm.sig"}, {"name": "JiwuChat_2.0.5_amd64.AppImage.sig", "size": 440, "url": "https://github.com/KiWi233333/JiwuChat/releases/download/v2.0.5/JiwuChat_2.0.5_amd64.AppImage.sig"}], "android_stores": [], "snapshots": [{"stars": 753, "forks": 139, "issues": 3, "at": "2026-12-27T22:52:19Z"}, {"stars": 753, "forks": 139, "issues": 3, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

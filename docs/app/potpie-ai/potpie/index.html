@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>potpie · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/148619568?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>potpie</h1>
-        <div class="muted">potpie-ai · potpie-ai/potpie</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/148619568?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>potpie</h1>
+          <div class="muted">potpie-ai · potpie-ai/potpie</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2.1.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="potpie-ai/potpie" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://potpie.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/potpie-ai/potpie" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="potpie-ai/potpie" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://potpie.ai" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/potpie-ai/potpie" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Context Graph for AI Native SDLC</p>
     <div class="metrics">
       <div class="metric"><b>★ 5.824</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 705</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agents">#agents</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=artificial-intelligence">#artificial-intelligence</a><a class="tag" href="../../../index.html?q=context-graph">#context-graph</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=devtools">#devtools</a><a class="tag" href="../../../index.html?q=generative-ai">#generative-ai</a><a class="tag" href="../../../index.html?q=knowledge-graph">#knowledge-graph</a><a class="tag" href="../../../index.html?q=rag">#rag</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -111,6 +105,20 @@ Commands now start the daemon when none is running, so `potpie status` and the r
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Context Graph for AI Native SDLC</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agents">#agents</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=artificial-intelligence">#artificial-intelligence</a><a class="tag" href="../../../index.html?q=context-graph">#context-graph</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=devtools">#devtools</a><a class="tag" href="../../../index.html?q=generative-ai">#generative-ai</a><a class="tag" href="../../../index.html?q=knowledge-graph">#knowledge-graph</a><a class="tag" href="../../../index.html?q=rag">#rag</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 5.824 agora</span></div>
@@ -118,13 +126,22 @@ Commands now start the daemon when none is running, so `potpie status` and the r
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="potpie-ai/potpie" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://potpie.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "potpie-ai/potpie", "name": "potpie", "owner": "potpie-ai", "description": "Context Graph for AI Native SDLC", "html_url": "https://github.com/potpie-ai/potpie", "homepage": "https://potpie.ai", "stars": 5824, "forks": 705, "language": "Python", "topics": ["agents", "ai-agents", "artificial-intelligence", "context-graph", "developer-tools", "devtools", "generative-ai", "knowledge-graph", "rag"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/148619568?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:28Z", "last_synced": "2026-12-28T02:49:10Z", "last_pushed": "2026-12-27T18:09:23Z", "created_at": "2024-08-12T09:18:25Z", "updated_at": "2026-12-28T01:03:56Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:54:44Z", "release_tag": "v2.1.0", "release_name": "v2.1.0", "release_body": "# v2.1.0\r\n\r\nPotpie v2.1.0 brings code from your local checkouts into `potpie search` and `potpie resolve`, speeds up repeat CLI queries by 4 to 7 times, and puts each FalkorDB pot in its own graph for 20x faster concurrent writes. Document search now answers in milliseconds at 10,000 documents, and the `embeddings` extra downloads about 60 MB instead of 3.1 GB. On first start after upgrading, Potpie backs up `~/.potpie` and upgrades your local data format automatically.\r\n\r\nThis release also publishes `potpie-context-engine` v0.3.0, which removes Neo4j support, and `potpie-parsing` v0.1.1, which speeds up code symbol search and graph extraction. Both `potpie` and `potpie-context-engine` now require `potpie-parsing>=0.1.1,<0.2`.\r\n\r\n## Highlights\r\n\r\n### Code in search results\r\n\r\n`potpie search` and `potpie resolve` can include code from the pot's registered checkouts as one more result family. `--code` and `--no-code` turn it on or off for one request, and the `search.code` setting (`off`, `on`, or `auto`) sets the default. `auto` searches code when the query is one identifier or path, or the intent is feature, debugging, refactor, test, or review. Code takes at most a third of a `search` page and a quarter of a `resolve` page while other families have results. The code index is cached per checkout, so after the first search, later ones take about 30 ms.\r\n\r\n### Faster CLI and code parsing\r\n\r\nPlain `potpie resolve`, `potpie search`, and `potpie record` calls against a running local daemon now use a fast client path that answers 4 to 7 times faster (about 84 to 153 ms instead of 581 to 644 ms) and cuts peak memory from 51 MiB to 21 to 25 MiB. Other CLI commands start 1.1 to 3.6 times faster with 14 to 33% lower peak memory (`--version` drops from 702 ms to 197 ms, `pot list` from 840 ms to 528 ms, and `status` from 922 ms to 679 ms). In `potpie-parsing` v0.1.1, `find_symbols` runs up to 8.4 times faster (4.7 s to 561 ms on the Potpie repository with no matches, 4.0 s to 479 ms for 200 matches) and `extract_graph` runs 1.9 times faster (2.9 s to 1.49 s).\r\n\r\n### Faster FalkorDB graphs\r\n\r\nEach FalkorDB pot is stored in its own graph, so a write to one pot no longer blocks or restarts writes and reads in another. With 16 concurrent writers, throughput went from 4.5 to 91 writes per second, and every write lands where about one in thirteen used to be lost. On a 30,000-fact pot, `resolve` dropped from 1,436 ms to 102 ms and a timeline read from 1,189 ms to 31 ms. A search for a named record such as \"PR 42\" no longer fetches every claim in the pot: on a 200,000-claim pot it takes 1.8 s instead of 6.5 s.\r\n\r\n### Faster document search\r\n\r\nDocument search now runs concurrently and reads only the pot it searches. At 10,000 documents, a search in a median-size pot takes about 3 ms instead of 200 ms, and 8 concurrent callers get 211 searches per second instead of 4.5. Each pot gets its own keyword index, imports keep moving while others search, and search no longer waits on Qdrant uploads.\r\n\r\n### Smaller, GPU-ready embeddings\r\n\r\nThe `embeddings` extra runs the same `all-MiniLM-L6-v2` model on ONNX Runtime instead of PyTorch. It downloads about 60 MB instead of 3.1 GB on Linux, and it now installs on Windows ARM64. The new `embeddings-gpu` extra runs the model on NVIDIA GPUs on Linux and Windows x64. The `embedding_device` setting picks `auto`, `cpu`, or `cuda`, and `potpie setup` reports the device it got. The vectors match the PyTorch build, so existing indexes keep working without re-embedding.\r\n\r\n### Automatic data upgrades and on-demand daemon\r\n\r\nCommands now start the daemon when none is running, so `potpie status` and the rest work after a reboot instead of failing until you run `potpie daemon start`. The daemon is spawned so exiting a CLI command or `potpie --json setup` never kills it, and a running 2.0.2 daemon is replaced automatically while keeping its backend. Before the new daemon opens any data, Potpie copies your home to `~/.potpi", "release_date": "2026-12-16T13:53:46Z", "release_url": "https://github.com/potpie-ai/potpie/releases/tag/v2.1.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 5823, "forks": 705, "issues": 80, "at": "2026-12-27T22:52:19Z"}, {"stars": 5824, "forks": 705, "issues": 82, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

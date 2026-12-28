@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>torchtitan · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/21003710?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>torchtitan</h1>
-        <div class="muted">pytorch · pytorch/torchtitan</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/21003710?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>torchtitan</h1>
+          <div class="muted">pytorch · pytorch/torchtitan</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.5.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="pytorch/torchtitan" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/pytorch/torchtitan" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="pytorch/torchtitan" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/pytorch/torchtitan" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A PyTorch native platform for training generative AI models</p>
     <div class="metrics">
       <div class="metric"><b>★ 6.133</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.178</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>BSD-3-Clause</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -109,6 +103,20 @@ These highlights cover changes since 0.4.0.
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A PyTorch native platform for training generative AI models</p>
+    
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 6.133 agora</span></div>
@@ -116,13 +124,22 @@ These highlights cover changes since 0.4.0.
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="pytorch/torchtitan" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/pytorch/torchtitan" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "pytorch/torchtitan", "name": "torchtitan", "owner": "pytorch", "description": "A PyTorch native platform for training generative AI models", "html_url": "https://github.com/pytorch/torchtitan", "homepage": "", "stars": 6133, "forks": 1178, "language": "Python", "topics": [], "license": "BSD-3-Clause", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/21003710?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:51Z", "last_synced": "2026-12-27T22:51:51Z", "last_pushed": "2026-12-27T21:31:46Z", "created_at": "2023-12-13T01:51:37Z", "updated_at": "2026-12-27T18:44:03Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:54:41Z", "release_tag": "v0.5.0", "release_name": "v0.5.0", "release_body": "# TorchTitan 0.5.0\r\n\r\nTorchTitan 0.5.0 aligns with PyTorch 2.16 and is validated with:\r\n\r\n| Component | Version |\r\n| --- | --- |\r\n| Python | 3.11, 3.12 |\r\n| PyTorch | 2.16.0 (CUDA 13.2 wheels) |\r\n| torchvision | 0.29.2 |\r\n| TorchAO | nightly (MXFP8 and NVFP4 paths) |\r\n\r\nThese highlights cover changes since 0.4.0.\r\n\r\n## New model implementations\r\n\r\n- **Qwen3.8-Flash-Next:** Adds the 125B-A6B model with row-sharded per-layer embeddings (PLE), sparse attention with static-shape block selection, FSDP, expert, tensor and sequence parallelism, and an accelerator-graph test. ([#6046](https://github.com/pytorch/torchtitan/pull/6046), [#6047](https://github.com/pytorch/torchtitan/pull/6047), [#6052](https://github.com/pytorch/torchtitan/pull/6052), [#6053](https://github.com/pytorch/torchtitan/pull/6053), [#6054](https://github.com/pytorch/torchtitan/pull/6054))\r\n- **Kimi K3.1 Pro:** Adds Kimi K3.1 Pro with Gated DSA. Kimi K3 also gains full-scale MXFP8 recipes and runs Dist-MoE through its pipeline stages, including SiTU-GLU experts. ([#6007](https://github.com/pytorch/torchtitan/pull/6007), [#5793](https://github.com/pytorch/torchtitan/pull/5793), [#6049](https://github.com/pytorch/torchtitan/pull/6049), [#5684](https://github.com/pytorch/torchtitan/pull/5684))\r\n- **DeepSeek V4:** Adds pipeline parallelism for the decoder and DistMuon support. DeepSeek V3 and V4 now share one MTP decoder. ([#4782](https://github.com/pytorch/torchtitan/pull/4782), [#4920](https://github.com/pytorch/torchtitan/pull/4920), [#6289](https://github.com/pytorch/torchtitan/pull/6289))\r\n- **Muse Spark:** Adds DeepEP and HybridEP expert parallelism and a 64-GPU Dist-MoE recipe with varlen attention. ([#6037](https://github.com/pytorch/torchtitan/pull/6037), [#6032](https://github.com/pytorch/torchtitan/pull/6032), [#5882](https://github.com/pytorch/torchtitan/pull/5882))\r\n\r\n## Training performance and memory\r\n\r\n- **Activation offloading and remat policies:** Activation offloading now runs on `torch_remat` saved-tensor hooks, and remat policies can be set per block. See the devlogs [Activation Offloading in TorchTitan](https://docs.pytorch.org/devlogs/distributed/2026-12-17-activation-offloading-in-torchtitan/) and [Making torch_remat work in TorchTitan](https://docs.pytorch.org/devlogs/distributed/2026-11-19-torch-remat-in-torchtitan/). ([#6020](https://github.com/pytorch/torchtitan/pull/6020), [#6137](https://github.com/pytorch/torchtitan/pull/6137), [#6104](https://github.com/pytorch/torchtitan/pull/6104))\r\n- **Optimizer memory:** Fused Adam/AdamW can keep its moments in pinned host memory with zero-copy access, allocating no GPU memory for them. ([#5881](https://github.com/pytorch/torchtitan/pull/5881))\r\n- **Context parallelism:** Adds Ulysses CP for KDA and GDN, runs context-parallel linear attention in head chunks to lower peak memory, supports Ulysses CP larger than the number of KV heads, and runs fused MLA kernels with CP. ([#5590](https://github.com/pytorch/torchtitan/pull/5590), [#6340](https://github.com/pytorch/torchtitan/pull/6340), [#6285](https://github.com/pytorch/torchtitan/pull/6285), [#5641](https://github.com/pytorch/torchtitan/pull/5641))\r\n- **Local compilation:** More `local_compile` regions are on by default, including Muse Spark's norms, RoPE and SwiGLU, DeepSeek MLA RoPE, and Qwen3.5 attention output gating and GDN gates. See the devlog [Local Compile in TorchTitan](https://docs.pytorch.org/devlogs/distributed/2026-12-10-local-compile-in-torchtitan/). ([#5433](https://github.com/pytorch/torchtitan/pull/5433), [#5561](https://github.com/pytorch/torchtitan/pull/5561), [#5161](https://github.com/pytorch/torchtitan/pull/5161), [#6321](https://github.com/pytorch/torchtitan/pull/6321))\r\n- **MoE and FSDP:** Faster all-to-all permute/unpermute, router scores applied before the W2 projection, and FSDP all-gathers on the compute stream. ([#5162](https://github.com/pytorch/torchtitan/pull/5162), [#5436](https://github.com/pytorch/torchtitan/pull/", "release_date": "2026-12-22T12:58:45Z", "release_url": "https://github.com/pytorch/torchtitan/releases/tag/v0.5.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 6133, "forks": 1178, "issues": 697, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

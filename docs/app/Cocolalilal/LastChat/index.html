@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>LastChat · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/109036699?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>LastChat</h1>
-        <div class="muted">Cocolalilal · Cocolalilal/LastChat</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/109036699?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>LastChat</h1>
+          <div class="muted">Cocolalilal · Cocolalilal/LastChat</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (1.4.9 · 125,7 MB)">⬇ APK</span><span class="release-tag">1.4.9</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/Cocolalilal/LastChat/releases/download/1.4.9/LastChat_1.4.9_stable-universal-release.apk" download rel="noopener" title="Baixar o APK de LastChat (1.4.9 · 125,7 MB)">⬇ Baixar APK (1.4.9 · 125,7 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Cocolalilal/LastChat" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Cocolalilal/LastChat" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/Cocolalilal/LastChat/releases/download/1.4.9/LastChat_1.4.9_stable-universal-release.apk" download rel="noopener" title="Baixar o APK de LastChat (1.4.9 · 125,7 MB)">⬇ Baixar APK (1.4.9 · 125,7 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Cocolalilal/LastChat" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn" id="detail-gh-btn" href="https://github.com/Cocolalilal/LastChat" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A Fork of Rikkahub with an overhauled UI and feature additions</p>
     <div class="metrics">
       <div class="metric"><b>★ 431</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 61</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>28/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=ai-roleplay">#ai-roleplay</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-application">#android-application</a><a class="tag" href="../../../index.html?q=api-client">#api-client</a><a class="tag" href="../../../index.html?q=byok">#byok</a><a class="tag" href="../../../index.html?q=chatbot-ui">#chatbot-ui</a><a class="tag" href="../../../index.html?q=chatgpt">#chatgpt</a><a class="tag" href="../../../index.html?q=conversational-memory">#conversational-memory</a><a class="tag" href="../../../index.html?q=llm-ui">#llm-ui</a><a class="tag" href="../../../index.html?q=material-3-expressive">#material-3-expressive</a><a class="tag" href="../../../index.html?q=material-design">#material-design</a><a class="tag" href="../../../index.html?q=material-you">#material-you</a><a class="tag" href="../../../index.html?q=multi-provider-ai-support">#multi-provider-ai-support</a><a class="tag" href="../../../index.html?q=openrouter">#openrouter</a><a class="tag" href="../../../index.html?q=rag">#rag</a><a class="tag" href="../../../index.html?q=rag-memory">#rag-memory</a><a class="tag" href="../../../index.html?q=retrieval-augmented-generation">#retrieval-augmented-generation</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -117,6 +111,20 @@ There may also be a lot of other changes I have forgotten by now (3 months is a 
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Cocolalilal/LastChat/releases/download/1.4.9/LastChat_1.4.9_stable-universal-release.apk" download rel="noopener">⬇ LastChat_1.4.9_stable-universal-release.apk</a><span class="muted">125,7 MB</span></li><li class="asset-item"><a href="https://github.com/Cocolalilal/LastChat/releases/download/1.4.9/LastChat_1.4.9_stable-arm64-v8a-release.apk" download rel="noopener">⬇ LastChat_1.4.9_stable-arm64-v8a-release.apk</a><span class="muted">82,6 MB</span></li><li class="asset-item"><a href="https://github.com/Cocolalilal/LastChat/releases/download/1.4.9/LastChat_1.4.9_stable-armeabi-v7a-release.apk" download rel="noopener">⬇ LastChat_1.4.9_stable-armeabi-v7a-release.apk</a><span class="muted">50,2 MB</span></li><li class="asset-item"><a href="https://github.com/Cocolalilal/LastChat/releases/download/1.4.9/LastChat_1.4.9_stable-x86_64-release.apk" download rel="noopener">⬇ LastChat_1.4.9_stable-x86_64-release.apk</a><span class="muted">68,0 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A Fork of Rikkahub with an overhauled UI and feature additions</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=ai-roleplay">#ai-roleplay</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-application">#android-application</a><a class="tag" href="../../../index.html?q=api-client">#api-client</a><a class="tag" href="../../../index.html?q=byok">#byok</a><a class="tag" href="../../../index.html?q=chatbot-ui">#chatbot-ui</a><a class="tag" href="../../../index.html?q=chatgpt">#chatgpt</a><a class="tag" href="../../../index.html?q=conversational-memory">#conversational-memory</a><a class="tag" href="../../../index.html?q=llm-ui">#llm-ui</a><a class="tag" href="../../../index.html?q=material-3-expressive">#material-3-expressive</a><a class="tag" href="../../../index.html?q=material-design">#material-design</a><a class="tag" href="../../../index.html?q=material-you">#material-you</a><a class="tag" href="../../../index.html?q=multi-provider-ai-support">#multi-provider-ai-support</a><a class="tag" href="../../../index.html?q=openrouter">#openrouter</a><a class="tag" href="../../../index.html?q=rag">#rag</a><a class="tag" href="../../../index.html?q=rag-memory">#rag-memory</a><a class="tag" href="../../../index.html?q=retrieval-augmented-generation">#retrieval-augmented-generation</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 431 agora</span></div>
@@ -124,13 +132,22 @@ There may also be a lot of other changes I have forgotten by now (3 months is a 
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Cocolalilal/LastChat" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/Cocolalilal/LastChat/releases/download/1.4.9/LastChat_1.4.9_stable-universal-release.apk" download rel="noopener" title="Baixar o APK de LastChat (1.4.9 · 125,7 MB)">⬇ Baixar APK (1.4.9 · 125,7 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "Cocolalilal/LastChat", "name": "LastChat", "owner": "Cocolalilal", "description": "A Fork of Rikkahub with an overhauled UI and feature additions", "html_url": "https://github.com/Cocolalilal/LastChat", "homepage": "", "stars": 431, "forks": 61, "language": "Kotlin", "topics": ["ai", "ai-assistant", "ai-roleplay", "android", "android-app", "android-application", "api-client", "byok", "chatbot-ui", "chatgpt", "conversational-memory", "llm-ui", "material-3-expressive", "material-design", "material-you", "multi-provider-ai-support", "openrouter", "rag", "rag-memory", "retrieval-augmented-generation"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/109036699?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:13Z", "last_synced": "2026-12-28T02:48:13Z", "last_pushed": "2026-12-27T21:51:50Z", "created_at": "2025-11-26T17:23:33Z", "updated_at": "2026-12-28T02:43:32Z", "apk_url": "https://github.com/Cocolalilal/LastChat/releases/download/1.4.9/LastChat_1.4.9_stable-universal-release.apk", "apk_name": "LastChat_1.4.9_stable-universal-release.apk", "apk_size": 131828108, "apk_version": "1.4.9", "apk_checked_at": "2026-12-28T02:48:20Z", "release_tag": "1.4.9", "release_name": "LastChat 1.4.9", "release_body": "Additions:\r\n\r\n- Added animated avatars and replaced Generical's default avatar with his new animated look\r\n- Added a ChatGPT-like generative UI based on the open-source [A2UI](https://github.com/a2ui-project/a2ui) protocol\r\n- Added phone use based on RikkaHub's implementation of the feature\r\n- Added OAuth sign-ins for the ChatGPT and Grok providers (You can find them in the usual add model provider menu)\r\n- Added Venice AI API as a provider with full end-to-end encryption, TEE attestation checks, model privacy tags, balances and Venice web search support\r\n- Added the Composio MCP preset and OAuth setup for custom MCP servers\r\n- Reworked skills: characters can now access and invoke skills on their own through a manage_skills tool, and you can invoke them manually with a / command picker in the composer\r\n- Added Additional Context, a new add-on category for always-on prompt snippets that can be assigned per character. Old always-enabled skills migrate into it automatically. This fixes the previously messy skill system LastChat had\r\n- Reworked conversation compression: recent messages stay verbatim and summaries are now proper continuation checkpoints instead of the previous recaps\r\n- Gemini TTS voices are now discovered from the live API\r\n- Added website favicons in the web search pill (toggleable)\r\n- Long messages are now collapsed by default and expand step by step\r\n- Added API key failover, so failed provider requests automatically retry with another key from the pool\r\n- Added {{variable}} support for prompt templates so you can write stuff like {{user}} in the chat without it always being replaced\r\n\r\nImprovements:\r\n\r\n- Added a lot of new models to the LastChat Catalog: Qwen 4, Claude 5.2, Gemini 4, Hunyuan 4, GLM-5/5.3, Grok 5, Kimi K3.1, MiniMax H3, Nex and more, with normalized reasoning effort levels\r\n- Removed the discontinued Poolside preset and split OpenCode into Go and Zen\r\n- Usage windows and remaining quota are now shown for OAuth and OpenCode Go providers\r\n- Assistant system prompt drafts survive navigation and new chats read live settings now\r\n- Local speech model installation is more reliable and models are published app-wide\r\n- Add-on editors (skills, lorebooks, prompts) share one consistent full-page style now\r\n- Smoother motion for reorderable lists and swipes\r\n\r\nThere may also be a lot of other changes I have forgotten by now (3 months is a lot of time). I hope the wait was worth it!\r\n\r\n\r\n*The new animated avatars are heavily inspired by Grok Bot*\r\n*The phone use feature is based on RikkaHub's implementation (as I already mentioned) but with a fresh coat of paint to fit in better with LastChat*\r\n*The ChatGPT sign-in flow was cross-checked against [RikkaHub](https://github.com/rikkahub/rikkahub) 3.1.0's Codex account flow*\r\n\r\n\r\n\r\n<img width=\"5900\" height=\"1076\" alt=\"Generical expressions\" src=\"https://github.com/user-attachments/assets/4e9fe8d6-4528-419d-bb61-4e1a825a7010\" />", "release_date": "2026-12-09T18:49:38Z", "release_url": "https://github.com/Cocolalilal/LastChat/releases/tag/1.4.9", "release_prerelease": 0, "release_assets": [{"name": "LastChat_1.4.9_stable-universal-release.apk", "size": 131828108, "url": "https://github.com/Cocolalilal/LastChat/releases/download/1.4.9/LastChat_1.4.9_stable-universal-release.apk"}, {"name": "LastChat_1.4.9_stable-arm64-v8a-release.apk", "size": 86567208, "url": "https://github.com/Cocolalilal/LastChat/releases/download/1.4.9/LastChat_1.4.9_stable-arm64-v8a-release.apk"}, {"name": "LastChat_1.4.9_stable-armeabi-v7a-release.apk", "size": 52648702, "url": "https://github.com/Cocolalilal/LastChat/releases/download/1.4.9/LastChat_1.4.9_stable-armeabi-v7a-release.apk"}, {"name": "LastChat_1.4.9_stable-x86_64-release.apk", "size": 71345786, "url": "https://github.com/Cocolalilal/LastChat/releases/download/1.4.9/LastChat_1.4.9_stable-x86_64-release.apk"}], "android_stores": [], "snapshots": [{"stars": 431, "forks": 61, "issues": 28, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

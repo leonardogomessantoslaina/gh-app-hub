@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>PaddleSpeech · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/23534030?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>PaddleSpeech</h1>
-        <div class="muted">PaddlePaddle · PaddlePaddle/PaddleSpeech</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/23534030?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>PaddleSpeech</h1>
+          <div class="muted">PaddlePaddle · PaddlePaddle/PaddleSpeech</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">r1.5.0</span><span class="tag">Áudio &amp; Voz</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="PaddlePaddle/PaddleSpeech" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://paddlespeech.readthedocs.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/PaddlePaddle/PaddleSpeech" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="PaddlePaddle/PaddleSpeech" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://paddlespeech.readthedocs.io" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/PaddlePaddle/PaddleSpeech" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Áudio &amp; Voz</span>
-    </div>
-    <p class="about-text">Easy-to-use Speech Toolkit including Self-Supervised Learning model, SOTA/Streaming ASR with punctuation, Streaming TTS with text frontend, Speaker Verification System, End-to-End Speech Translation and Keyword Spotting. Won NAACL2022 Best Demo Award.</p>
     <div class="metrics">
       <div class="metric"><b>★ 12.704</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.949</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>12/08/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>12/08/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=asr">#asr</a><a class="tag" href="../../../index.html?q=code-switch">#code-switch</a><a class="tag" href="../../../index.html?q=conformer">#conformer</a><a class="tag" href="../../../index.html?q=kws">#kws</a><a class="tag" href="../../../index.html?q=punctuation-restoration">#punctuation-restoration</a><a class="tag" href="../../../index.html?q=self-supervised-learning">#self-supervised-learning</a><a class="tag" href="../../../index.html?q=sound-classification">#sound-classification</a><a class="tag" href="../../../index.html?q=speech-alignment">#speech-alignment</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -158,6 +152,20 @@ Upgrade and adapt PaddleSpeech from Paddle 2.5.1 to Paddle 3.0.0-beta. Address i
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Áudio &amp; Voz</span>
+    </div>
+    <p class="about-text">Easy-to-use Speech Toolkit including Self-Supervised Learning model, SOTA/Streaming ASR with punctuation, Streaming TTS with text frontend, Speaker Verification System, End-to-End Speech Translation and Keyword Spotting. Won NAACL2022 Best Demo Award.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=asr">#asr</a><a class="tag" href="../../../index.html?q=code-switch">#code-switch</a><a class="tag" href="../../../index.html?q=conformer">#conformer</a><a class="tag" href="../../../index.html?q=kws">#kws</a><a class="tag" href="../../../index.html?q=punctuation-restoration">#punctuation-restoration</a><a class="tag" href="../../../index.html?q=self-supervised-learning">#self-supervised-learning</a><a class="tag" href="../../../index.html?q=sound-classification">#sound-classification</a><a class="tag" href="../../../index.html?q=speech-alignment">#speech-alignment</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">4 leituras · 12.704 agora</span></div>
@@ -165,13 +173,22 @@ Upgrade and adapt PaddleSpeech from Paddle 2.5.1 to Paddle 3.0.0-beta. Address i
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="PaddlePaddle/PaddleSpeech" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://paddlespeech.readthedocs.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "PaddlePaddle/PaddleSpeech", "name": "PaddleSpeech", "owner": "PaddlePaddle", "description": "Easy-to-use Speech Toolkit including Self-Supervised Learning model, SOTA/Streaming ASR with punctuation, Streaming TTS with text frontend, Speaker Verification System, End-to-End Speech Translation and Keyword Spotting. Won NAACL2022 Best Demo Award.", "html_url": "https://github.com/PaddlePaddle/PaddleSpeech", "homepage": "https://paddlespeech.readthedocs.io", "owner_avatar": "https://avatars.githubusercontent.com/u/23534030?v=4", "language": "Python", "license": "Apache-2.0", "topics": ["asr", "code-switch", "conformer", "kws", "punctuation-restoration", "self-supervised-learning", "sound-classification", "speech-alignment"], "stars": 12704, "forks": 1949, "open_issues": 278, "created_at": "2017-11-14T12:36:30Z", "pushed_at": "2026-08-12T01:07:51Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T13:57:24Z", "release_tag": "r1.5.0", "release_name": "PaddleSpeech r1.5.0", "release_body": "# Highlight\r\n## New Features\r\n- Add AudioTools toolkit support used in DAC (Descript-Audio-Codec) training and inference.\r\n- Reproduce the losses required for DAC model: MultiScaleSTFTLoss, GANLoss, and SISDRLoss.\r\n\r\n## Version Adaptation\r\nUpgrade and adapt PaddleSpeech from Paddle 2.5.1 to Paddle 3.0.0-beta. Address incompatibility issues caused by the new version upgrade of Paddle, perform adaptation development and regression testing on the models in PaddleSpeech, and ensure the suite operates normally without loss of model functionality or accuracy.\r\n \r\n- Ensure the adaptation of 80+ existing models in the demo and example directories.\r\n- Ensure the adaptation and accuracy alignment of 10+ core models in the example directory.\r\n- Support the re-export of 20+ dynamic-to-static models using the PIR + predictor approach and ensure successful inference.\r\n\r\n# More Detail\r\n## New Features\r\n- Add AudioTools toolkit #3900 (@DrRyanHuang)\r\n- Add FFT convolution layer implementation #3947 (@DrRyanHuang)\r\n- Implement loss functions required for DAC training #3988 (@cchenhaifeng)\r\n- Add quantifiers and unit symbols support #3837 (@undefined-ux)\r\n- Add multiple PIR models #3956, #3982 (@zxcd)\r\n- Add chunk configuration for tal_cs #3936 (@zxcd)\r\n\r\n## Version Adaptation\r\n- Enhance NumPy compatibility #3907 (@GreatV)\r\n- Fix Whisper model support under Paddle 3.0 #3880 (@yinfan98)\r\n- Remove dependency on paddlepaddle-gpu #3898 (@Liyulingyue)\r\n- Support new inference interface #3927 (@zxcd)\r\n- Modify inference to be compatible with Paddle 3.0 #3963 (@megemini)\r\n- Fix cls static model infer error #3856 (@zxcd)\r\n- Remove parser.add_argument #3878 (@Liyulingyue)\r\n- Add strtobool implementation #3877 (@Liyulingyue)\r\n- Fix view to shape for wav2vec2 #3904 (@Liyulingyue)\r\n- Fix 0D tensor to 1D issue #3913 (@megemini)\r\n- Fix type promotion issues #3817, #3883, #3944, #3943 (@megemini @GreatV)\r\n- Fix shape error in layer normalization #3884 (@Liyulingyue)\r\n- Resolve scipy import error #3874 (@GreatV)\r\n- Fix vits type promotion and 0D #3920 (@Liyulingyue)\r\n- Fix fastspeech2 0d issue #3951 (@megemini)\r\n- Fix emb initialization #3962 (@megemini)\r\n- Replace view with reshape #3887, #3939 (@GreatV, @megemini)\r\n- Fix max between int and value #3903 (@megemini)\r\n- Fix duplicated argument #3934 (@megemini)\r\n- Fix asr5 test.sh script path error #3941 (@megemini)\r\n- Fix vctk spk_emb dimension issue #3916 (@megemini)\r\n- Fix type promotion for aishell3/vctk vc0/ernie #3928 (@Liyulingyue)\r\n- Use numpy for transpose #3933 (@megemini)\r\n- Fix shape issues in opencopop svs1 #3912 (@enkilee)\r\n- Fix deepspeech2online export issue #3935 (@Liyulingyue)\r\n- Adapt whisper list for paddle 3.0 #4018 (@Liyulingyue)\r\n\r\n## Installation Adaptation\r\n- Optimize Python version compatibility #3965, #3967, #3969, #3970, #3972 (@Liyulingyue)\r\n- Add hints for installing with `-e` option #3979 (@Liyulingyue)\r\n- Move audiotools requirements to setup.py #3999 (@zxcd)\r\n- Lower installation requirements #3985 by @Liyulingyue\r\n- Remove paddleaudio from PaddleSpeech #3986 by @zxcd\r\n- Update install_openblas.sh #3876 (@GreatV)\r\n- Update setup.py #3964, #3995 (@Liyulingyue)\r\n- Adapt for librosa #3989 (@Liyulingyue)\r\n- Lower installation requirements #3985 (@Liyulingyue)\r\n- Remove paddleaudio from PaddleSpeech #3986 (@zxcd)\r\n- Define PythonDetermine in setup.py #3975 (@Liyulingyue)\r\n- Add paddle3.0 beta1 cpu docker #4000 (@Liyulingyue)\r\n\r\n## Hardware Support\r\n- Add GCU Backend support #3875 (@wanx7130)\r\n- SpeedySpeech code adaptation for NPU #3804 (@warrentdrew)\r\n- SpeedySpeech code adaptation for MLU #3828 (@warrentdrew)\r\n\r\n## Docs\r\n- Add Squeezeformer information to README #3860 (@zxcd)\r\n- Add README documentation for TIMIT/ASR1 #3930 (@enkilee)\r\n- Fix multiple examples and demos #3830, #3872 (@zxcd @Liyulingyue)\r\n- Fix tess readme #3882 (@megemini)\r\n- Update README.md #3890 (@Liyulingyue)\r\n- Fix Example/tiny documentation errors #3892 (@Liyulingyue)\r\n- Update tal_cs readme #3911 (@megemini)\r\n", "release_date": "2025-03-05T07:11:35Z", "release_url": "https://github.com/PaddlePaddle/PaddleSpeech/releases/tag/r1.5.0", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "audio", "history": [["2026-12-24T13:11:48Z", 12703], ["2026-12-25T19:27:59Z", 12704], ["2026-12-27T13:23:43Z", 12703], ["2026-12-27T19:55:47Z", 12704]], "last_pushed": "2026-08-12T01:07:51Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 12703}, {"at": "2026-12-25T19:27:59Z", "stars": 12704}, {"at": "2026-12-27T13:23:43Z", "stars": 12703}, {"at": "2026-12-27T19:55:47Z", "stars": 12704}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

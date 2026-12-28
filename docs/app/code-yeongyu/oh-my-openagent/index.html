@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>oh-my-openagent · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/11153873?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>oh-my-openagent</h1>
-        <div class="muted">code-yeongyu · code-yeongyu/oh-my-openagent</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/11153873?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>oh-my-openagent</h1>
+          <div class="muted">code-yeongyu · code-yeongyu/oh-my-openagent</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v5.1.199</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="code-yeongyu/oh-my-openagent" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://omo.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="code-yeongyu/oh-my-openagent" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://omo.dev" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">OmO: Just type &quot;mass ulw&quot; keyword with your prompt. Now you are the master of graph engineering.</p>
     <div class="metrics">
       <div class="metric"><b>★ 71.651</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 5.858</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=anthropic">#anthropic</a><a class="tag" href="../../../index.html?q=chatgpt">#chatgpt</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=claude-skills">#claude-skills</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=cursor">#cursor</a><a class="tag" href="../../../index.html?q=gemini">#gemini</a><a class="tag" href="../../../index.html?q=ide">#ide</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=orchestration">#orchestration</a><a class="tag" href="../../../index.html?q=tui">#tui</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -126,6 +120,20 @@ irm https://get.omo.dev/install.ps1 | iex
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-windows-arm64.exe" download rel="noopener">⬇ omo-windows-arm64.exe</a><span class="muted">243,5 MB</span></li><li class="asset-item"><a href="https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-windows-x64-baseline.exe" download rel="noopener">⬇ omo-windows-x64-baseline.exe</a><span class="muted">258,7 MB</span></li><li class="asset-item"><a href="https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-windows-x64.exe" download rel="noopener">⬇ omo-windows-x64.exe</a><span class="muted">258,7 MB</span></li><li class="asset-item"><a href="https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/senpi-desktop-engine-win32-arm64.exe" download rel="noopener">⬇ senpi-desktop-engine-win32-arm64.exe</a><span class="muted">5,1 MB</span></li><li class="asset-item"><a href="https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/senpi-desktop-engine-win32-x64.exe" download rel="noopener">⬇ senpi-desktop-engine-win32-x64.exe</a><span class="muted">6,2 MB</span></li><li class="asset-item"><a href="https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-darwin-arm64" download rel="noopener">⬇ omo-darwin-arm64</a><span class="muted">221,3 MB</span></li><li class="asset-item"><a href="https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-darwin-x64" download rel="noopener">⬇ omo-darwin-x64</a><span class="muted">231,4 MB</span></li><li class="asset-item"><a href="https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-darwin-x64-baseline" download rel="noopener">⬇ omo-darwin-x64-baseline</a><span class="muted">231,4 MB</span></li><li class="asset-item"><a href="https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-keychain-darwin-universal" download rel="noopener">⬇ omo-keychain-darwin-universal</a><span class="muted">189 KB</span></li><li class="asset-item"><a href="https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-linux-arm64" download rel="noopener">⬇ omo-linux-arm64</a><span class="muted">235,5 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">OmO: Just type &quot;mass ulw&quot; keyword with your prompt. Now you are the master of graph engineering.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=anthropic">#anthropic</a><a class="tag" href="../../../index.html?q=chatgpt">#chatgpt</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=claude-skills">#claude-skills</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=cursor">#cursor</a><a class="tag" href="../../../index.html?q=gemini">#gemini</a><a class="tag" href="../../../index.html?q=ide">#ide</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=opencode">#opencode</a><a class="tag" href="../../../index.html?q=orchestration">#orchestration</a><a class="tag" href="../../../index.html?q=tui">#tui</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 71.651 agora</span></div>
@@ -133,13 +141,22 @@ irm https://get.omo.dev/install.ps1 | iex
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="code-yeongyu/oh-my-openagent" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://omo.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "code-yeongyu/oh-my-openagent", "name": "oh-my-openagent", "owner": "code-yeongyu", "description": "OmO: Just type \"mass ulw\" keyword with your prompt. Now you are the master of graph engineering.", "html_url": "https://github.com/code-yeongyu/oh-my-openagent", "homepage": "https://omo.dev", "stars": 71651, "forks": 5858, "language": "TypeScript", "topics": ["ai", "ai-agents", "anthropic", "chatgpt", "claude", "claude-skills", "codex", "cursor", "gemini", "ide", "openai", "opencode", "orchestration", "tui", "typescript"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/11153873?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:49Z", "last_synced": "2026-12-27T22:51:49Z", "last_pushed": "2026-12-27T22:47:23Z", "created_at": "2025-12-03T01:40:05Z", "updated_at": "2026-12-27T22:50:59Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:48:31Z", "release_tag": "v5.1.199", "release_name": "v5.1.199", "release_body": "**Changing the size of a multiplexer pane no longer repeats your text.** In tmux and herdr-core, an answer could be in the scrollback twice or more after a pane had changed its size, for example when a phone opened it. Now every line stays there once ([#18077](https://github.com/code-yeongyu/oh-my-openagent/issues/18077)). Thank you, @devswha, for a report with exact measurements.\n\n**Also better**\n\n- Long sessions no longer slow down with every message.\n- A reply that brings only empty thinking is stopped after 100 empty blocks in a row and tried again ([#18035](https://github.com/code-yeongyu/oh-my-openagent/issues/18035)).\n- Keys you type while the settings reload are kept.\n- A terminal attached to a running session no longer shows messages that are meant for the model only.\n- A message that a model's safety rules refused is no longer sent again by itself, for example after a compaction.\n- An approval question always needs your answer, also when the model says otherwise.\n- Many sessions on one MCP server ask it once for its tool list, not once each ([#18050](https://github.com/code-yeongyu/oh-my-openagent/issues/18050)). Thank you, @lee98www.\n- Kimi K3 no longer calls the question tool without a question.\n- On Linux, setting the system clock no longer lets a second OmO open a session that is in use.\n\n**Good to know:** the `persistent` thinking level of GPT-6.3 Astra runs as `max` for now, and says so once per session.\n\n**Known issue, terminal:** if a pane changes its size quickly, again and again, while an answer is coming in, a block can still be there twice or a few words can be missing in the scrollback. The session itself keeps everything ([senpi#9898](https://github.com/code-yeongyu/senpi/issues/9898)).\n\n**Known issue, Windows with Git Bash:** a command longer than about 8,000 characters is cut off without an error, so a long file written that way can end up incomplete. For long files, let OmO use its file tools instead of a command ([senpi#9822](https://github.com/code-yeongyu/senpi/issues/9822)).\n\n**Known issue, background tasks:** if you call off a session switch, for example an import, a background task that finishes later may not report back until the session is started again ([#17927](https://github.com/code-yeongyu/oh-my-openagent/issues/17927)).\n\n**Known issue, memory rules:** an instruction meant for one task, such as \"don't merge this one yet\", can be stored as a lasting rule for every session. `/agreements drop <id>` removes it ([#18041](https://github.com/code-yeongyu/oh-my-openagent/issues/18041)).\n\n**Known issue, macOS:** opening `Bun.WebView` both in an eval cell and in a file it imports can end the session ([#18049](https://github.com/code-yeongyu/oh-my-openagent/issues/18049)).\n\n**Known issue, freezes:** if your memory holds one very large note that changes often, a session can still stand still for seconds after each change ([#17859](https://github.com/code-yeongyu/oh-my-openagent/issues/17859)).\n\n**Known issue, Windows:** updating from 5.1.188 or older may end with an EFAULT line about omo.exe.old; the update is done, check with `omo --version` ([#17778](https://github.com/code-yeongyu/oh-my-openagent/issues/17778)).\n\n**Installed from npm or Bun as `omo-ai`?** That package stays at 5.1.164 for now ([#17310](https://github.com/code-yeongyu/oh-my-openagent/issues/17310)). To get this version, use the installer:\n\n```text\n# macOS, Linux\ncurl -fsSL https://get.omo.dev/install.sh | bash\n\n# Windows PowerShell\nirm https://get.omo.dev/install.ps1 | iex\n```\n\n---\n### Changed\n\n- Senpi moves to 2026.12.27-15 ([#18080](https://github.com/code-yeongyu/oh-my-openagent/pull/18080)):\n  - Changing the size of a multiplexer pane no longer repeats text in the scrollback or tears it apart. Thanks to @devswha for the report ([#18077](https://github.com/code-yeongyu/oh-my-openagent/issues/18077)).\n  - A reply that brings only empty thinking is stopped after 100 empty blocks in a row and tried again ([#18035](https://github.c", "release_date": "2026-12-27T23:21:50Z", "release_url": "https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.199", "release_prerelease": 0, "release_assets": [{"name": "omo-windows-arm64.exe", "size": 255330304, "url": "https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-windows-arm64.exe"}, {"name": "omo-windows-x64-baseline.exe", "size": 271308800, "url": "https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-windows-x64-baseline.exe"}, {"name": "omo-windows-x64.exe", "size": 271308800, "url": "https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-windows-x64.exe"}, {"name": "senpi-desktop-engine-win32-arm64.exe", "size": 5398528, "url": "https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/senpi-desktop-engine-win32-arm64.exe"}, {"name": "senpi-desktop-engine-win32-x64.exe", "size": 6466048, "url": "https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/senpi-desktop-engine-win32-x64.exe"}, {"name": "omo-darwin-arm64", "size": 232097856, "url": "https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-darwin-arm64"}, {"name": "omo-darwin-x64", "size": 242638528, "url": "https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-darwin-x64"}, {"name": "omo-darwin-x64-baseline", "size": 242638528, "url": "https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-darwin-x64-baseline"}, {"name": "omo-keychain-darwin-universal", "size": 193376, "url": "https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-keychain-darwin-universal"}, {"name": "omo-linux-arm64", "size": 246926768, "url": "https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.199/omo-linux-arm64"}], "android_stores": [], "snapshots": [{"stars": 71651, "forks": 5858, "issues": 2402, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

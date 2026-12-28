@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>qwen-code · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/141221163?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>qwen-code</h1>
-        <div class="muted">QwenLM · QwenLM/qwen-code</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/141221163?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>qwen-code</h1>
+          <div class="muted">QwenLM · QwenLM/qwen-code</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.32.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="QwenLM/qwen-code" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://qwenlm.github.io/qwen-code-docs/en/users/overview" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/QwenLM/qwen-code" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="QwenLM/qwen-code" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://qwenlm.github.io/qwen-code-docs/en/users/overview" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/QwenLM/qwen-code" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Open-source AI coding agent for terminal, IDE, desktop, browser &amp; chat — MCP, subagents, skills, multi-model (OpenAI/Anthropic/Gemini/Qwen) &amp; SDK.</p>
     <div class="metrics">
       <div class="metric"><b>★ 31.627</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 3.680</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agentic">#agentic</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-coding">#ai-coding</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=coding-agent">#coding-agent</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=qwen">#qwen</a><a class="tag" href="../../../index.html?q=terminal">#terminal</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -114,6 +108,20 @@ _See the complete change list below._
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Open-source AI coding agent for terminal, IDE, desktop, browser &amp; chat — MCP, subagents, skills, multi-model (OpenAI/Anthropic/Gemini/Qwen) &amp; SDK.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agentic">#agentic</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-coding">#ai-coding</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=coding-agent">#coding-agent</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=qwen">#qwen</a><a class="tag" href="../../../index.html?q=terminal">#terminal</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">61 leituras · 31.627 agora</span></div>
@@ -121,13 +129,22 @@ _See the complete change list below._
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="QwenLM/qwen-code" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://qwenlm.github.io/qwen-code-docs/en/users/overview" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "QwenLM/qwen-code", "name": "qwen-code", "owner": "QwenLM", "description": "Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model (OpenAI/Anthropic/Gemini/Qwen) & SDK.", "html_url": "https://github.com/QwenLM/qwen-code", "homepage": "https://qwenlm.github.io/qwen-code-docs/en/users/overview", "stars": 31627, "forks": 3680, "language": "TypeScript", "topics": ["agentic", "ai", "ai-agent", "ai-coding", "cli", "coding-agent", "developer-tools", "llm", "mcp", "qwen", "terminal", "typescript"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/141221163?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:44Z", "last_synced": "2026-12-28T07:55:12Z", "last_pushed": "2026-12-28T07:52:35Z", "created_at": "2025-06-26T01:37:46Z", "updated_at": "2026-12-28T07:47:38Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T13:55:28Z", "release_tag": "v0.32.0", "release_name": "Release v0.32.0", "release_body": "<\!-- qwen-release-notes:v1 -->\n\n## Highlights\n\n_See the complete change list below._\n\n## Breaking Changes\n\n- Breaking: Serve no longer copies Skills per turn and runs them from installed paths, preserving relative imports and normal discovery, permissions, and hooks. ([#22323](https://github.com/QwenLM/qwen-code/pull/22323)) by @chiga0\n\n## Complete Change List\n\n### Features\n\n- feat(managed-agent): support session worktrees on SSH_LOCAL storage ([#21766](https://github.com/QwenLM/qwen-code/pull/21766)) by @wenshao\n- Adds isolated native restricted thread creation and cold restore to the inbox, keeping restricted threads separate from normal ones. ([#21960](https://github.com/QwenLM/qwen-code/pull/21960)) by @wenshao\n- Adds a global read-only Ask AI drawer to the Event Inbox with selectable context scope, model choice, starter prompts, and explicit-submit-only analysis. ([#21981](https://github.com/QwenLM/qwen-code/pull/21981)) by @wenshao\n- feat(serve): Send session bundles and recover transfer receipts ([#22231](https://github.com/QwenLM/qwen-code/pull/22231)) by @qqqys\n- Adds a quiet per-scope inbox briefing bar that stays hidden with no new decisions and otherwise shows a compact collapsible summary of verified new awaiting decisions. ([#21982](https://github.com/QwenLM/qwen-code/pull/21982)) by @wenshao\n- The Helm chart adds harness.drainTimeoutSeconds to set the Harness drain limit, with the Pod termination grace period kept 15 s longer and validation of the value. ([#22268](https://github.com/QwenLM/qwen-code/pull/22268)) by @doudouOUC\n- feat(qwen): Let qwen serve run the new CLI as its ACP child ([#22271](https://github.com/QwenLM/qwen-code/pull/22271)) by @sorrycc\n- Web Shell chat now supports table selections, and previews clarify that only the previewed rows are analyzed and formulas are not recalculated. ([#22155](https://github.com/QwenLM/qwen-code/pull/22155)) by @wenshao\n- In one-shot runs, tool calls needing approval are now offered to the PermissionRequest hook first, allowing the hook to approve, deny, or leave the call declined. ([#22109](https://github.com/QwenLM/qwen-code/pull/22109)) by @qqqys\n- Inbox now supports opt-in behavior records with a 0600 ledger and bounded history backfill that skips duplicate imports and requires consent. ([#22119](https://github.com/QwenLM/qwen-code/pull/22119)) by @wenshao\n- External fork PR reviews now route through a host-side multi-upstream OpenAI pool proxy without injecting real API keys into untrusted containers. ([#22265](https://github.com/QwenLM/qwen-code/pull/22265)) by @yiliang114\n- Web Shell adds a session-scoped live Agent Team panel opened from completed team creation results, with Overview and task progress, owners, and blockers. ([#22225](https://github.com/QwenLM/qwen-code/pull/22225)) by @yiliang114\n- Web Shell now previews structured tool results with field types and SQL, and stages spreadsheet pastes as TSV without replacing the user's question. ([#22156](https://github.com/QwenLM/qwen-code/pull/22156)) by @wenshao\n- CI verify pool now supports optional per-slot model routing with same-model-only 429 failover, preserving prefix cache and reasoning consistency. ([#22281](https://github.com/QwenLM/qwen-code/pull/22281)) by @yiliang114\n- Desktop release failures now file a GitHub issue, and earlier workflow-owned failure issues auto-close after a later successful release. ([#22311](https://github.com/QwenLM/qwen-code/pull/22311)) by @yiliang114\n- Lets Web Shell chart selected or filtered table rows locally, preserving original row numbers and showing gaps instead of invented zeros. ([#22167](https://github.com/QwenLM/qwen-code/pull/22167)) by @wenshao\n- Adds reader support for version 2 Sources snapshots so editing existing sources preserves stored session references while clients still see only files, attachments and links. ([#22310](https://github.com/QwenLM/qwen-code/pull/22310)) by @qqqys\n- In one-shot runs, subagents now always use the run's mode and eac", "release_date": "2026-12-26T07:10:05Z", "release_url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 31564, "forks": 3660, "issues": 2620, "at": "2026-12-24T19:46:37Z"}, {"stars": 31564, "forks": 3660, "issues": 2620, "at": "2026-12-24T19:47:03Z"}, {"stars": 31564, "forks": 3660, "issues": 2620, "at": "2026-12-24T19:47:28Z"}, {"stars": 31566, "forks": 3661, "issues": 2607, "at": "2026-12-25T00:05:29Z"}, {"stars": 31566, "forks": 3661, "issues": 2607, "at": "2026-12-25T00:05:53Z"}, {"stars": 31566, "forks": 3661, "issues": 2607, "at": "2026-12-25T00:06:18Z"}, {"stars": 31568, "forks": 3661, "issues": 2598, "at": "2026-12-25T05:50:47Z"}, {"stars": 31568, "forks": 3661, "issues": 2598, "at": "2026-12-25T05:51:11Z"}, {"stars": 31568, "forks": 3661, "issues": 2598, "at": "2026-12-25T05:51:35Z"}, {"stars": 31580, "forks": 3662, "issues": 2583, "at": "2026-12-25T13:33:23Z"}, {"stars": 31580, "forks": 3662, "issues": 2584, "at": "2026-12-25T13:33:48Z"}, {"stars": 31580, "forks": 3662, "issues": 2583, "at": "2026-12-25T13:34:13Z"}, {"stars": 31583, "forks": 3665, "issues": 2585, "at": "2026-12-25T19:26:51Z"}, {"stars": 31583, "forks": 3665, "issues": 2585, "at": "2026-12-25T19:27:15Z"}, {"stars": 31583, "forks": 3665, "issues": 2585, "at": "2026-12-25T19:27:38Z"}, {"stars": 31583, "forks": 3665, "issues": 2586, "at": "2026-12-25T19:36:22Z"}, {"stars": 31583, "forks": 3665, "issues": 2586, "at": "2026-12-25T19:36:49Z"}, {"stars": 31583, "forks": 3665, "issues": 2586, "at": "2026-12-25T19:37:15Z"}, {"stars": 31587, "forks": 3667, "issues": 2582, "at": "2026-12-25T23:32:59Z"}, {"stars": 31587, "forks": 3667, "issues": 2582, "at": "2026-12-25T23:33:25Z"}, {"stars": 31587, "forks": 3667, "issues": 2582, "at": "2026-12-25T23:33:50Z"}, {"stars": 31587, "forks": 3668, "issues": 2580, "at": "2026-12-26T03:20:08Z"}, {"stars": 31587, "forks": 3668, "issues": 2580, "at": "2026-12-26T03:20:34Z"}, {"stars": 31587, "forks": 3668, "issues": 2580, "at": "2026-12-26T03:20:59Z"}, {"stars": 31591, "forks": 3669, "issues": 2584, "at": "2026-12-26T10:33:50Z"}, {"stars": 31591, "forks": 3669, "issues": 2583, "at": "2026-12-26T10:34:18Z"}, {"stars": 31591, "forks": 3669, "issues": 2583, "at": "2026-12-26T10:34:45Z"}, {"stars": 31599, "forks": 3671, "issues": 2582, "at": "2026-12-26T16:38:02Z"}, {"stars": 31599, "forks": 3671, "issues": 2582, "at": "2026-12-26T16:38:29Z"}, {"stars": 31599, "forks": 3671, "issues": 2582, "at": "2026-12-26T16:38:56Z"}, {"stars": 31601, "forks": 3672, "issues": 2596, "at": "2026-12-26T20:47:17Z"}, {"stars": 31601, "forks": 3672, "issues": 2596, "at": "2026-12-26T20:47:45Z"}, {"stars": 31601, "forks": 3672, "issues": 2596, "at": "2026-12-26T20:48:10Z"}, {"stars": 31604, "forks": 3670, "issues": 2591, "at": "2026-12-27T00:36:18Z"}, {"stars": 31604, "forks": 3670, "issues": 2591, "at": "2026-12-27T00:36:46Z"}, {"stars": 31604, "forks": 3670, "issues": 2591, "at": "2026-12-27T00:37:12Z"}, {"stars": 31606, "forks": 3671, "issues": 2591, "at": "2026-12-27T06:32:33Z"}, {"stars": 31606, "forks": 3671, "issues": 2591, "at": "2026-12-27T06:32:59Z"}, {"stars": 31606, "forks": 3671, "issues": 2591, "at": "2026-12-27T06:33:26Z"}, {"stars": 31607, "forks": 3675, "issues": 2601, "at": "2026-12-27T13:22:27Z"}, {"stars": 31607, "forks": 3675, "issues": 2601, "at": "2026-12-27T13:22:54Z"}, {"stars": 31607, "forks": 3675, "issues": 2601, "at": "2026-12-27T13:23:20Z"}, {"stars": 31607, "forks": 3675, "issues": 2599, "at": "2026-12-27T13:55:05Z"}, {"stars": 31607, "forks": 3675, "issues": 2599, "at": "2026-12-27T13:55:31Z"}, {"stars": 31607, "forks": 3675, "issues": 2599, "at": "2026-12-27T13:55:57Z"}, {"stars": 31617, "forks": 3678, "issues": 2596, "at": "2026-12-27T18:49:56Z"}, {"stars": 31617, "forks": 3678, "issues": 2596, "at": "2026-12-27T18:50:22Z"}, {"stars": 31617, "forks": 3678, "issues": 2596, "at": "2026-12-27T18:50:50Z"}, {"stars": 31617, "forks": 3678, "issues": 2605, "at": "2026-12-27T19:52:50Z"}, {"stars": 31617, "forks": 3678, "issues": 2605, "at": "2026-12-27T19:53:58Z"}, {"stars": 31617, "forks": 3678, "issues": 2605, "at": "2026-12-27T19:54:56Z"}, {"stars": 31618, "forks": 3678, "issues": 2597, "at": "2026-12-27T21:49:23Z"}, {"stars": 31618, "forks": 3678, "issues": 2597, "at": "2026-12-27T21:50:16Z"}, {"stars": 31618, "forks": 3678, "issues": 2596, "at": "2026-12-27T21:51:07Z"}, {"stars": 31617, "forks": 3678, "issues": 2596, "at": "2026-12-27T22:07:40Z"}, {"stars": 31617, "forks": 3678, "issues": 2596, "at": "2026-12-27T22:08:30Z"}, {"stars": 31617, "forks": 3678, "issues": 2596, "at": "2026-12-27T22:09:17Z"}, {"stars": 31617, "forks": 3678, "issues": 2595, "at": "2026-12-27T22:50:41Z"}, {"stars": 31620, "forks": 3679, "issues": 2594, "at": "2026-12-28T02:46:53Z"}, {"stars": 31621, "forks": 3679, "issues": 2594, "at": "2026-12-28T02:47:59Z"}, {"stars": 31627, "forks": 3680, "issues": 2593, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

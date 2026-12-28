@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>hachineo · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/82378831?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>hachineo</h1>
-        <div class="muted">chenshi723 · chenshi723/hachineo</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/82378831?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>hachineo</h1>
+          <div class="muted">chenshi723 · chenshi723/hachineo</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v0.4.8 · 12,0 MB)">⬇ APK</span><span class="release-tag">v0.4.8</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/chenshi723/hachineo/releases/download/v0.4.8/hachineo-36.apk" download rel="noopener" title="Baixar o APK de hachineo (v0.4.8 · 12,0 MB)">⬇ Baixar APK (v0.4.8 · 12,0 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="chenshi723/hachineo" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://github.com/chenshi723/hachineo/releases/latest" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/chenshi723/hachineo" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/chenshi723/hachineo/releases/download/v0.4.8/hachineo-36.apk" download rel="noopener" title="Baixar o APK de hachineo (v0.4.8 · 12,0 MB)">⬇ Baixar APK (v0.4.8 · 12,0 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="chenshi723/hachineo" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://github.com/chenshi723/hachineo/releases/latest" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/chenshi723/hachineo" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">GNU AGPL-3.0 open-source local AI coding workstation for Android arm64 (non-root): HachiNeo (Antigravity CLI) + Codnexture (Codex CLI), 144Hz native UI, 329 Linux tools, Work Island.</p>
     <div class="metrics">
       <div class="metric"><b>★ 30</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1</b><span>forks</span></div>
-      <div class="metric"><b>JavaScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>JavaScript</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-coding-agent">#ai-coding-agent</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-16">#android-16</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=antigravity">#antigravity</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=coding-agent">#coding-agent</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=gemini">#gemini</a><a class="tag" href="../../../index.html?q=hachineo">#hachineo</a><a class="tag" href="../../../index.html?q=java">#java</a><a class="tag" href="../../../index.html?q=linux-on-android">#linux-on-android</a><a class="tag" href="../../../index.html?q=live-updates">#live-updates</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mobile-ide">#mobile-ide</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=shizuku">#shizuku</a><a class="tag" href="../../../index.html?q=termux">#termux</a><a class="tag" href="../../../index.html?q=zero-gradle">#zero-gradle</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -119,6 +113,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/chenshi723/hachineo/releases/download/v0.4.8/hachineo-36.apk" download rel="noopener">⬇ hachineo-36.apk</a><span class="muted">12,0 MB</span></li><li class="asset-item"><a href="https://github.com/chenshi723/hachineo/releases/download/v0.4.8/hachineo.apk" download rel="noopener">⬇ hachineo.apk</a><span class="muted">12,0 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">GNU AGPL-3.0 open-source local AI coding workstation for Android arm64 (non-root): HachiNeo (Antigravity CLI) + Codnexture (Codex CLI), 144Hz native UI, 329 Linux tools, Work Island.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-coding-agent">#ai-coding-agent</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-16">#android-16</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=antigravity">#antigravity</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=coding-agent">#coding-agent</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a><a class="tag" href="../../../index.html?q=gemini">#gemini</a><a class="tag" href="../../../index.html?q=hachineo">#hachineo</a><a class="tag" href="../../../index.html?q=java">#java</a><a class="tag" href="../../../index.html?q=linux-on-android">#linux-on-android</a><a class="tag" href="../../../index.html?q=live-updates">#live-updates</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mobile-ide">#mobile-ide</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=shizuku">#shizuku</a><a class="tag" href="../../../index.html?q=termux">#termux</a><a class="tag" href="../../../index.html?q=zero-gradle">#zero-gradle</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">5 leituras · 30 agora</span></div>
@@ -126,13 +134,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="chenshi723/hachineo" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/chenshi723/hachineo/releases/download/v0.4.8/hachineo-36.apk" download rel="noopener" title="Baixar o APK de hachineo (v0.4.8 · 12,0 MB)">⬇ Baixar APK (v0.4.8 · 12,0 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "chenshi723/hachineo", "name": "hachineo", "owner": "chenshi723", "description": "GNU AGPL-3.0 open-source local AI coding workstation for Android arm64 (non-root): HachiNeo (Antigravity CLI) + Codnexture (Codex CLI), 144Hz native UI, 329 Linux tools, Work Island.", "html_url": "https://github.com/chenshi723/hachineo", "homepage": "https://github.com/chenshi723/hachineo/releases/latest", "stars": 30, "forks": 1, "language": "JavaScript", "topics": ["ai-agent", "ai-coding-agent", "android", "android-16", "android-app", "antigravity", "cli", "coding-agent", "developer-tools", "gemini", "hachineo", "java", "linux-on-android", "live-updates", "mcp", "mobile-ide", "privacy", "shizuku", "termux", "zero-gradle"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/82378831?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-28T07:55:58Z", "last_pushed": "2026-12-27T19:25:56Z", "created_at": "2026-12-13T23:35:21Z", "updated_at": "2026-12-27T04:17:25Z", "apk_url": "https://github.com/chenshi723/hachineo/releases/download/v0.4.8/hachineo-36.apk", "apk_name": "hachineo-36.apk", "apk_size": 12555264, "apk_version": "v0.4.8", "apk_checked_at": "2026-12-28T02:47:52Z", "release_tag": "v0.4.8", "release_name": "HachiNeo v0.4.8", "release_body": "**简体中文** · [English](#english)\n\n### 安全与沙箱全面加固\n- **项目信任 `.git` 深度防护**：新增字符状态机扫描器，覆盖 `.git` 文件重定向、`.git/commondir`、`config.worktree`、行续行/引号/多节头/隐式布尔键绕过以及可执行 `.git/hooks`，同时正确识别并信任合法 Git worktree/submodule，避免重复弹窗。\n- **只读协作与系统命令边界收紧**：Peer Bridge 只读模式拦截 `find -L / -H` 与 `rg --follow` 软链逃逸；Git 只读子进程统一防自动拉取与凭据弹出；`PrivRules` 严格白名单校验 `dumpsys` 选项，堵住缩写参数绕过；Office 转换与 `Docs` 文件接口补齐 `O_NOFOLLOW` / `O_NONBLOCK` / `S_ISREG` 防软链掉包保护。\n- **内置网页与公式预览沙箱增强**：离线网页预览遮蔽 HTML 注释防注入绕过、剥离文档 `Range` 206 请求并收紧离线 SVG CSP；公式预览窗（`MathPreviewDialog`）启用每次随机 128-bit CSP nonce、渲染进程崩毁优雅降级纯文本，并在切会话或未展示时自动回收。\n- **流式压缩包重定位防 OOM**：`.jmod` 剥头与 ZIP 重建全面改写为两遍流式处理，内置 256 MiB 压缩炸弹上限、重名/撞名检测与损坏流安全收口，放通合法空归档。\n\n### 双引擎状态机、并发稳定性与 144Hz 丝滑度治理\n- **双引擎队列与状态机修复**：修复审批提前收口导致 Codex 审批计数卡死、握手期降权沿用旧权限、已中止对话因插话失败被意外复活、插话二次失败丢消息、Codex 分叉多带尾轮、并发 rollout 用量扫描串账，以及 `Updater` 在 Codnexture 环境校验失准等问题。\n- **安卓交互与生命周期精修**：修复切项目保存项目说明后按钮卡灰、空白新对话首轮 413 警告条丢失及切会话残留横幅、退出编辑器最后 800ms 草稿丢失与并发写冲突、慢返回远端界面设置覆盖本地新修改、侧边栏头像销毁顺序隐患、快速连点文件路径乱序回弹等竞态。\n- **144Hz 主线程去卡顿**：将自定义字体解包下载、头像图标缩放解码、字体导入查询及文件路径路由/另存为清理全面下沉后台线程。\n\n### 架构与可维护性债务清零\n- 彻底清零安卓历史遗留 `packedLines`（92 → 0）与 `ui/shell/` 21 类循环依赖（SCC 1 → 0），合理拆分文件归档面板与对话列表页，清零网关顶层写副作用与跨模块裸改，全部 10 道门禁 100% 绿灯通过。\n\n### 安装\n下载 `hachineo.apk` 安装（系统提示「与此版本的安卓不兼容」、装不上时，改装 `hachineo-36.apk`）。首次打开勾选要装的工具包模块（断点续传），再自动安装官方 Antigravity CLI (`agy`)。\n\n### 校验\n- `hachineo.apk` sha256：`032effe2771182c2069ceaee28e6481a831362ea1bbdec4cd88ba3e9aaaefb4f`\n- `hachineo-36.apk`（targetSdk 36）sha256：`e7c400c29aaad47b709d5fcbe0cc5f2168827a526e36af40f01bb185abed6be5`\n- 配套开发工具包：[devkit-2026.12.14](https://github.com/chenshi723/hachineo/releases/tag/devkit-2026.12.14)\n- 源码提交：063a1b04189197f6499aaefbdab5a454c2526174\n\n---\n\n## English\n\n### Security & Sandbox Hardening\n- **Comprehensive `.git` Project Trust Scanner**: Replaced regex scanning with a dedicated character state-machine parser covering `.git` file `gitdir:` redirects, `.git/commondir`, `config.worktree`, quoted/continued/multi-header/implicit-boolean INI edge cases, and executable `.git/hooks`, while accurately handling legitimate worktrees and submodules without repeated prompts.\n- **Read-Only Peer Bridge, Git & Host File Hardening**: Blocked symlink escape via `find -L / -H` and `rg --follow`; hardened read-only Git execution against lazy fetches and credential prompts; enforced strict option whitelisting for `dumpsys` in `PrivRules`; hardened Office conversion and `Docs` document access with `O_NOFOLLOW`, `O_NONBLOCK`, and `S_ISREG` checks.\n- **Offline WebView & Math Preview Hardening**: Masked HTML comments before offline stub injection, stripped `Range` headers on offline documents, tightened offline SVG CSP, and upgraded `MathPreviewDialog` with per-render 128-bit CSP nonces, `onRenderProcessGone` graceful plain-TeX fallback, and lifecycle cleanup.\n- **Streaming Archive Relocation (Anti-OOM)**: Rewrote `.jmod` stripping and ZIP rebuilding as a bounded two-pass stream with a 256 MiB decompressed cap, duplicate/collision detection, valid empty-archive support, and clean refusal handling for corrupt streams.\n\n### Dual-Engine Reliability & 144Hz Main-Thread Smoothness\n- **Gateway & Dual-Engine State-Machine Fixes**: Resolved Codex approval-counter deadlock on pre-settled requests, handshake permission drift, aborted-turn revival on failed steer injection, silent message drop on repeated steer failures, Codex fork truncation, concurrent rollout usage scan races, and Codnexture `Updater` readiness checks.\n- **Android UI Lifecycle & Concurrency Fixes**: Fixed stuck save buttons on context switch in project instructions, missing/stale 413 recovery banners on fresh/switched sessions, editor last-800ms draft loss and concurrent draft writes, stale remote UI sync overwriting fresh theme edits, unsafe bitmap recycling order in drawer popovers, and out-of-order async file routing.\n- **144Hz Main-Thread Offloading**: Moved custom font decoding/fetching, downsampled avatar/icon decoding, font import queries, and file-path stat/cleanup operations of", "release_date": "2026-12-27T19:24:15Z", "release_url": "https://github.com/chenshi723/hachineo/releases/tag/v0.4.8", "release_prerelease": 0, "release_assets": [{"name": "hachineo-36.apk", "size": 12555264, "url": "https://github.com/chenshi723/hachineo/releases/download/v0.4.8/hachineo-36.apk"}, {"name": "hachineo.apk", "size": 12555260, "url": "https://github.com/chenshi723/hachineo/releases/download/v0.4.8/hachineo.apk"}], "android_stores": [], "snapshots": [{"stars": 30, "forks": 1, "issues": 0, "at": "2026-12-27T22:51:33Z"}, {"stars": 30, "forks": 1, "issues": 0, "at": "2026-12-28T02:46:53Z"}, {"stars": 30, "forks": 1, "issues": 0, "at": "2026-12-28T02:48:50Z"}, {"stars": 30, "forks": 1, "issues": 0, "at": "2026-12-28T07:54:03Z"}, {"stars": 30, "forks": 1, "issues": 0, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

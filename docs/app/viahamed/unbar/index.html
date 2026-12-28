@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>unbar · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/328799463?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>unbar</h1>
-        <div class="muted">viahamed · viahamed/unbar</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/328799463?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>unbar</h1>
+          <div class="muted">viahamed · viahamed/unbar</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.0.9 · 11,5 MB)">⬇ APK</span><span class="release-tag">v1.0.9</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-universal.apk" download rel="noopener" title="Baixar o APK de unbar (v1.0.9 · 11,5 MB)">⬇ Baixar APK (v1.0.9 · 11,5 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="viahamed/unbar" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://unbar.cc" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/viahamed/unbar" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-universal.apk" download rel="noopener" title="Baixar o APK de unbar (v1.0.9 · 11,5 MB)">⬇ Baixar APK (v1.0.9 · 11,5 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="viahamed/unbar" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://unbar.cc" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/viahamed/unbar" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Unbar — DNS-tunnel VPN client for Android, built on Soar, for internet blackouts when only DNS still works. By Break The Barriers. iOS: viahamed/unbar-ios</p>
     <div class="metrics">
       <div class="metric"><b>★ 59</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 0</b><span>forks</span></div>
-      <div class="metric"><b>C</b><span>linguagem principal</span></div>
+      <div class="metric"><b>C</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=anti-censorship">#anti-censorship</a><a class="tag" href="../../../index.html?q=censorship-circumvention">#censorship-circumvention</a><a class="tag" href="../../../index.html?q=dns-tunnel">#dns-tunnel</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=internet-shutdown">#internet-shutdown</a><a class="tag" href="../../../index.html?q=iran">#iran</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=soar">#soar</a><a class="tag" href="../../../index.html?q=unbar">#unbar</a><a class="tag" href="../../../index.html?q=vpn">#vpn</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -113,6 +107,20 @@ Android only. Pick the APK for your device (arm64-v8a for most phones) or the un
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-universal.apk" download rel="noopener">⬇ Unbar-1.0.9-universal.apk</a><span class="muted">11,5 MB</span></li><li class="asset-item"><a href="https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-arm64-v8a.apk" download rel="noopener">⬇ Unbar-1.0.9-arm64-v8a.apk</a><span class="muted">8,0 MB</span></li><li class="asset-item"><a href="https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-armeabi-v7a.apk" download rel="noopener">⬇ Unbar-1.0.9-armeabi-v7a.apk</a><span class="muted">8,2 MB</span></li><li class="asset-item"><a href="https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-arm64-v8a.apk.sha256" download rel="noopener">⬇ Unbar-1.0.9-arm64-v8a.apk.sha256</a><span class="muted">92 B</span></li><li class="asset-item"><a href="https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-armeabi-v7a.apk.sha256" download rel="noopener">⬇ Unbar-1.0.9-armeabi-v7a.apk.sha256</a><span class="muted">94 B</span></li><li class="asset-item"><a href="https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-universal.apk.sha256" download rel="noopener">⬇ Unbar-1.0.9-universal.apk.sha256</a><span class="muted">92 B</span></li><li class="asset-item"><a href="https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-v1.0.9-sbom.spdx.json" download rel="noopener">⬇ Unbar-v1.0.9-sbom.spdx.json</a><span class="muted">918 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Unbar — DNS-tunnel VPN client for Android, built on Soar, for internet blackouts when only DNS still works. By Break The Barriers. iOS: viahamed/unbar-ios</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=anti-censorship">#anti-censorship</a><a class="tag" href="../../../index.html?q=censorship-circumvention">#censorship-circumvention</a><a class="tag" href="../../../index.html?q=dns-tunnel">#dns-tunnel</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=internet-shutdown">#internet-shutdown</a><a class="tag" href="../../../index.html?q=iran">#iran</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=soar">#soar</a><a class="tag" href="../../../index.html?q=unbar">#unbar</a><a class="tag" href="../../../index.html?q=vpn">#vpn</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">4 leituras · 59 agora</span></div>
@@ -120,13 +128,22 @@ Android only. Pick the APK for your device (arm64-v8a for most phones) or the un
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="viahamed/unbar" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-universal.apk" download rel="noopener" title="Baixar o APK de unbar (v1.0.9 · 11,5 MB)">⬇ Baixar APK (v1.0.9 · 11,5 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "viahamed/unbar", "name": "unbar", "owner": "viahamed", "description": "Unbar — DNS-tunnel VPN client for Android, built on Soar, for internet blackouts when only DNS still works. By Break The Barriers. iOS: viahamed/unbar-ios", "html_url": "https://github.com/viahamed/unbar", "homepage": "https://unbar.cc", "stars": 59, "forks": 0, "language": "C", "topics": ["android", "anti-censorship", "censorship-circumvention", "dns-tunnel", "f-droid", "golang", "internet-shutdown", "iran", "kotlin", "soar", "unbar", "vpn"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/328799463?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:38Z", "last_synced": "2026-12-28T07:55:54Z", "last_pushed": "2026-12-28T07:55:24Z", "created_at": "2026-11-22T23:03:02Z", "updated_at": "2026-12-27T10:02:06Z", "apk_url": "https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-universal.apk", "apk_name": "Unbar-1.0.9-universal.apk", "apk_size": 12009101, "apk_version": "v1.0.9", "apk_checked_at": "2026-12-28T02:47:41Z", "release_tag": "v1.0.9", "release_name": "v1.0.9", "release_body": "## What's new in 1.0.9\n\n- **Readable colours everywhere:** text on filled buttons and chips is now pure white or pure black, chosen by contrast. On orange and light blue it is black, so it stays easy to read.\n- **One colour language:** the main colour marks VPN, UDP, System, Auto, Unbar and normal confirmations; the accent colour marks Proxy, UDP + TCP, manual and custom choices, Scan, adding a server, warnings and delete actions. The switch thumb always stays white.\n- **Server actions in accent:** test, share, edit, delete and subscription refresh are single-layer accent icons and follow your custom accent colour.\n- **Dialogs and warnings:** every dialog has an accent frame; warning, error and delete dialogs also carry the two-layer warning icon.\n- **Home logo follows your theme:** the Home header logo is two-layer and follows your main and accent colours. The About and splash logos stay the fixed brand logo.\n- **Guide in Settings order:** the Guide topics now follow the same order as Settings.\n- **Fastest label fixed:** “Fastest” is no longer cut off on narrow screens with large fonts.\n\n### Under the hood\n\n- Dead code, strings and resources were removed, oversized files were split, and historical comments were pruned while keeping the security reasons.\n- CI now runs the Android unit tests and lint before building the APK, so layout and resource errors are caught before release.\n\n## تازه‌های 1.0.9\n\n- **رنگ خوانا در همه‌جا:** متن روی دکمه‌ها و چیپ‌های پرشده حالا فقط سفید خالص یا مشکی خالص است و بر اساس کنتراست انتخاب می‌شود. روی نارنجی و آبی روشن مشکی است تا خوانا بماند.\n- **یک زبان رنگی واحد:** رنگ اصلی برای VPN، ‏UDP، سیستم، خودکار، آنبار و تأییدهای عادی است؛ رنگ تأکیدی برای پراکسی، ‏UDP + TCP، انتخاب‌های دستی و سفارشی، اسکن، افزودن سرور، هشدار و حذف. دایرهٔ سوییچ همیشه سفید می‌ماند.\n- **اکشن‌های سرور با رنگ تأکیدی:** تست، اشتراک‌گذاری، ویرایش، حذف و به‌روزرسانی اشتراک تک‌لایه و با رنگ تأکیدی‌اند و رنگ سفارشی شما را دنبال می‌کنند.\n- **دیالوگ‌ها و هشدارها:** همهٔ دیالوگ‌ها قاب تأکیدی دارند؛ دیالوگ‌های هشدار، خطا و حذف آیکن اخطار دولایه هم دارند.\n- **لوگوی خانه تابع تم شما:** لوگوی بالای صفحهٔ خانه دولایه است و رنگ اصلی و تأکیدی شما را دنبال می‌کند. لوگوی صفحهٔ درباره و صفحهٔ شروع همان لوگوی ثابت برند می‌ماند.\n- **راهنما به ترتیب تنظیمات:** موضوع‌های راهنما حالا همان ترتیب تنظیمات را دارند.\n- **اصلاح برچسب «سریع‌ترین»:** در صفحهٔ باریک و فونت بزرگ دیگر بریده نمی‌شود.\n\n### زیر پوست برنامه\n\n- کد، رشته و منابع مرده حذف شدند، فایل‌های بزرگ تقسیم شدند و کامنت‌های تاریخی هرس شدند، ولی دلیل‌های امنیتی ماندند.\n- CI حالا پیش از ساخت APK تست‌های اندروید و lint را اجرا می‌کند تا خطاهای چیدمان و منابع پیش از انتشار پیدا شوند.\n\n---\n\nAndroid only. Pick the APK for your device (arm64-v8a for most phones) or the universal one. Verify a download with its .sha256 file; build provenance is attested (`gh attestation verify Unbar-1.0.9-universal.apk --repo viahamed/unbar`) and an SPDX SBOM is attached. 1.0.9 is signed with the same key as earlier releases and installs over them.", "release_date": "2026-12-25T16:39:10Z", "release_url": "https://github.com/viahamed/unbar/releases/tag/v1.0.9", "release_prerelease": 0, "release_assets": [{"name": "Unbar-1.0.9-universal.apk", "size": 12009101, "url": "https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-universal.apk"}, {"name": "Unbar-1.0.9-arm64-v8a.apk", "size": 8414349, "url": "https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-arm64-v8a.apk"}, {"name": "Unbar-1.0.9-armeabi-v7a.apk", "size": 8620621, "url": "https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-armeabi-v7a.apk"}, {"name": "Unbar-1.0.9-arm64-v8a.apk.sha256", "size": 92, "url": "https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-arm64-v8a.apk.sha256"}, {"name": "Unbar-1.0.9-armeabi-v7a.apk.sha256", "size": 94, "url": "https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-armeabi-v7a.apk.sha256"}, {"name": "Unbar-1.0.9-universal.apk.sha256", "size": 92, "url": "https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-1.0.9-universal.apk.sha256"}, {"name": "Unbar-v1.0.9-sbom.spdx.json", "size": 918, "url": "https://github.com/viahamed/unbar/releases/download/v1.0.9/Unbar-v1.0.9-sbom.spdx.json"}], "android_stores": [], "snapshots": [{"stars": 59, "forks": 0, "issues": 0, "at": "2026-12-27T22:51:33Z"}, {"stars": 59, "forks": 0, "issues": 0, "at": "2026-12-27T22:52:19Z"}, {"stars": 59, "forks": 0, "issues": 0, "at": "2026-12-28T02:47:59Z"}, {"stars": 59, "forks": 0, "issues": 0, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

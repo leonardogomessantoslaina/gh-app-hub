@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>nightingale · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/96813578?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>nightingale</h1>
-        <div class="muted">ccfos · ccfos/nightingale</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/96813578?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>nightingale</h1>
+          <div class="muted">ccfos · ccfos/nightingale</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v9.4.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ccfos/nightingale" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://n9e.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/ccfos/nightingale" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ccfos/nightingale" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://n9e.io" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/ccfos/nightingale" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Open-source, self-hosted alerting for metrics, logs, and databases. Includes a built-in AI agent and MCP server.</p>
     <div class="metrics">
       <div class="metric"><b>★ 13.613</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.821</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>26/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>26/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=aiops">#aiops</a><a class="tag" href="../../../index.html?q=alerting">#alerting</a><a class="tag" href="../../../index.html?q=alertmanager">#alertmanager</a><a class="tag" href="../../../index.html?q=clickhouse">#clickhouse</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=logs">#logs</a><a class="tag" href="../../../index.html?q=loki">#loki</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=metrics">#metrics</a><a class="tag" href="../../../index.html?q=monitoring">#monitoring</a><a class="tag" href="../../../index.html?q=nightingale">#nightingale</a><a class="tag" href="../../../index.html?q=observability">#observability</a><a class="tag" href="../../../index.html?q=on-call">#on-call</a><a class="tag" href="../../../index.html?q=prometheus">#prometheus</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=sre">#sre</a><a class="tag" href="../../../index.html?q=sre-agent">#sre-agent</a><a class="tag" href="../../../index.html?q=time-series">#time-series</a><a class="tag" href="../../../index.html?q=tsdb">#tsdb</a><a class="tag" href="../../../index.html?q=victoriametrics">#victoriametrics</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -110,6 +104,20 @@ Replace the binary and restart. This release widens `alert_rule.append_tags` fro
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/ccfos/nightingale/releases/download/v9.4.1/checksums.txt" download rel="noopener">⬇ checksums.txt</a><span class="muted">192 B</span></li><li class="asset-item"><a href="https://github.com/ccfos/nightingale/releases/download/v9.4.1/n9e-v9.4.1-linux-amd64.tar.gz" download rel="noopener">⬇ n9e-v9.4.1-linux-amd64.tar.gz</a><span class="muted">291,8 MB</span></li><li class="asset-item"><a href="https://github.com/ccfos/nightingale/releases/download/v9.4.1/n9e-v9.4.1-linux-arm64.tar.gz" download rel="noopener">⬇ n9e-v9.4.1-linux-arm64.tar.gz</a><span class="muted">285,7 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Open-source, self-hosted alerting for metrics, logs, and databases. Includes a built-in AI agent and MCP server.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=aiops">#aiops</a><a class="tag" href="../../../index.html?q=alerting">#alerting</a><a class="tag" href="../../../index.html?q=alertmanager">#alertmanager</a><a class="tag" href="../../../index.html?q=clickhouse">#clickhouse</a><a class="tag" href="../../../index.html?q=golang">#golang</a><a class="tag" href="../../../index.html?q=logs">#logs</a><a class="tag" href="../../../index.html?q=loki">#loki</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=metrics">#metrics</a><a class="tag" href="../../../index.html?q=monitoring">#monitoring</a><a class="tag" href="../../../index.html?q=nightingale">#nightingale</a><a class="tag" href="../../../index.html?q=observability">#observability</a><a class="tag" href="../../../index.html?q=on-call">#on-call</a><a class="tag" href="../../../index.html?q=prometheus">#prometheus</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=sre">#sre</a><a class="tag" href="../../../index.html?q=sre-agent">#sre-agent</a><a class="tag" href="../../../index.html?q=time-series">#time-series</a><a class="tag" href="../../../index.html?q=tsdb">#tsdb</a><a class="tag" href="../../../index.html?q=victoriametrics">#victoriametrics</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 13.613 agora</span></div>
@@ -117,13 +125,22 @@ Replace the binary and restart. This release widens `alert_rule.append_tags` fro
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="ccfos/nightingale" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://n9e.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "ccfos/nightingale", "name": "nightingale", "owner": "ccfos", "description": "Open-source, self-hosted alerting for metrics, logs, and databases. Includes a built-in AI agent and MCP server.", "html_url": "https://github.com/ccfos/nightingale", "homepage": "https://n9e.io", "stars": 13613, "forks": 1821, "language": "Go", "topics": ["aiops", "alerting", "alertmanager", "clickhouse", "golang", "logs", "loki", "mcp-server", "metrics", "monitoring", "nightingale", "observability", "on-call", "prometheus", "self-hosted", "sre", "sre-agent", "time-series", "tsdb", "victoriametrics"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/96813578?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T02:49:07Z", "last_pushed": "2026-12-26T06:14:10Z", "created_at": "2020-03-03T17:08:26Z", "updated_at": "2026-12-28T02:42:30Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:48:42Z", "release_tag": "v9.4.1", "release_name": "v9.4.1", "release_body": "## What's Changed\n- feat: alert rules now allow up to 768 characters for appended tags, including separators and `rulename=<name>`. The same limit applies to bulk edits (#3545)\n- feat: the alert rule list supports resizing columns and copying rule names\n- feat: OAuth2 SSO supports identity providers that require S256 PKCE. Set `UsePKCE = true` in the OAuth2 configuration to enable it (#3509)\n- feat: n9e and n9e-edge support optional Basic Auth for `GET /metrics` through `[HTTP.MetricsBasicAuth]` (#3526)\n- feat: dashboard AI button prompts can use `${__from_date_local}` and `${__to_date_local}` to pass the selected time range in the browser's time zone\n- perf: the AI assistant improves prompt cache reuse in multi-turn conversations (#3533)\n- fix: the center batches alert engine heartbeats to prevent slow access to `alerting_engines` from stopping rule evaluation across all instances (#3554)\n- fix: n9e-pushgw once again applies `IdentStatsThreshold` to the per-ident sample counter (#3563)\n- fix: Prometheus instant queries recalculate relative end times on each refresh\n- fix: log drill-down links preserve special characters in field values\n\n## v9 highlights\n- Nightingale AI includes a built-in AI assistant, a Skills marketplace, LLM configuration management, and page-aware prompt recommendations\n- A built-in time series database that works out of the box, so small-scale setups no longer need a separate Prometheus / VictoriaMetrics\n- Redesigned navigation menu, global layout and table UI\n- Fully rebuilt alert rule / mute rule / subscribe rule / notification rule forms\n- Reworked notification channel management\n- A new event pipeline execution tracking page that shows the processing in detail\n- A new generation of log explorer with unified support for Elasticsearch, Loki and VictoriaLogs\n\n## Upgrade steps\nReplace the binary and restart. This release widens `alert_rule.append_tags` from `varchar(255)` to `varchar(1024)` (#3545). On MySQL and PostgreSQL, the center attempts to widen the column automatically at startup. If the database account lacks `ALTER` privileges, have your DBA apply the [migration for your database](https://github.com/ccfos/nightingale/blob/d62bd97e68eaf0b1d9fcb4a7f6534d6340d79d4c/docker/migratesql/migrate.sql#L533-L539). Existing SQLite databases need no manual change.\n\n## Notes\n- If you run n9e-edge or n9e-pushgw, upgrade them together with n9e\n- If you enable Basic Auth for `/metrics`, update your scraper credentials at the same time\n- The AI assistant relies on Redis Streams and requires Redis 5.0 or later. Redis 7.0+ is recommended for Cluster users to enable sharded Pub/Sub\n\n**Full Changelog**: https://github.com/ccfos/nightingale/compare/v9.4.0...v9.4.1", "release_date": "2026-12-21T09:22:04Z", "release_url": "https://github.com/ccfos/nightingale/releases/tag/v9.4.1", "release_prerelease": 0, "release_assets": [{"name": "checksums.txt", "size": 192, "url": "https://github.com/ccfos/nightingale/releases/download/v9.4.1/checksums.txt"}, {"name": "n9e-v9.4.1-linux-amd64.tar.gz", "size": 305992663, "url": "https://github.com/ccfos/nightingale/releases/download/v9.4.1/n9e-v9.4.1-linux-amd64.tar.gz"}, {"name": "n9e-v9.4.1-linux-arm64.tar.gz", "size": 299576837, "url": "https://github.com/ccfos/nightingale/releases/download/v9.4.1/n9e-v9.4.1-linux-arm64.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 13612, "forks": 1821, "issues": 215, "at": "2026-12-27T22:52:19Z"}, {"stars": 13613, "forks": 1821, "issues": 215, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

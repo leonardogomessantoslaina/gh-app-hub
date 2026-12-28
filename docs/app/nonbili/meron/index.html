@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>meron · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/38356069?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>meron</h1>
-        <div class="muted">nonbili · nonbili/meron</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/38356069?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>meron</h1>
+          <div class="muted">nonbili · nonbili/meron</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (android/v0.7.0 · 93,7 MB)">⬇ APK</span><span class="release-tag">v0.7.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/nonbili/meron/releases/download/android/v0.7.0/meron-0.7.0-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de meron (android/v0.7.0 · 93,7 MB)">⬇ Baixar APK (android/v0.7.0 · 93,7 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="nonbili/meron" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://meron.im" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/nonbili/meron" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/nonbili/meron/releases/download/android/v0.7.0/meron-0.7.0-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de meron (android/v0.7.0 · 93,7 MB)">⬇ Baixar APK (android/v0.7.0 · 93,7 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="nonbili/meron" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://meron.im" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/nonbili/meron" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Fast, secure email client with chat and kanban views.</p>
     <div class="metrics">
       <div class="metric"><b>★ 187</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 24</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=email">#email</a><a class="tag" href="../../../index.html?q=ios-app">#ios-app</a><a class="tag" href="../../../index.html?q=kanban">#kanban</a><a class="tag" href="../../../index.html?q=linux-app">#linux-app</a><a class="tag" href="../../../index.html?q=macos-app">#macos-app</a><a class="tag" href="../../../index.html?q=windows-app">#windows-app</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -101,6 +95,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/nonbili/meron/releases/download/v0.7.0/meron-darwin-amd64.dmg" download rel="noopener">⬇ meron-darwin-amd64.dmg</a><span class="muted">54,2 MB</span></li><li class="asset-item"><a href="https://github.com/nonbili/meron/releases/download/v0.7.0/meron-darwin-arm64.dmg" download rel="noopener">⬇ meron-darwin-arm64.dmg</a><span class="muted">51,1 MB</span></li><li class="asset-item"><a href="https://github.com/nonbili/meron/releases/download/v0.7.0/meron-linux-amd64.AppImage" download rel="noopener">⬇ meron-linux-amd64.AppImage</a><span class="muted">45,6 MB</span></li><li class="asset-item"><a href="https://github.com/nonbili/meron/releases/download/v0.7.0/meron-windows-amd64.exe" download rel="noopener">⬇ meron-windows-amd64.exe</a><span class="muted">47,2 MB</span></li><li class="asset-item"><a href="https://github.com/nonbili/meron/releases/download/v0.7.0/latest.json" download rel="noopener">⬇ latest.json</a><span class="muted">2 KB</span></li><li class="asset-item"><a href="https://github.com/nonbili/meron/releases/download/v0.7.0/meron-linux-amd64.AppImage.zsync" download rel="noopener">⬇ meron-linux-amd64.AppImage.zsync</a><span class="muted">160 KB</span></li><li class="asset-item"><a href="https://github.com/nonbili/meron/releases/download/v0.7.0/meron-linux-amd64.snap" download rel="noopener">⬇ meron-linux-amd64.snap</a><span class="muted">115,2 MB</span></li><li class="asset-item"><a href="https://github.com/nonbili/meron/releases/download/v0.7.0/meron-linux-amd64.tar.gz" download rel="noopener">⬇ meron-linux-amd64.tar.gz</a><span class="muted">47,9 MB</span></li><li class="asset-item"><a href="https://github.com/nonbili/meron/releases/download/v0.7.0/meron-web-darwin-amd64.tar.gz" download rel="noopener">⬇ meron-web-darwin-amd64.tar.gz</a><span class="muted">44,7 MB</span></li><li class="asset-item"><a href="https://github.com/nonbili/meron/releases/download/v0.7.0/meron-web-darwin-arm64.tar.gz" download rel="noopener">⬇ meron-web-darwin-arm64.tar.gz</a><span class="muted">43,0 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Fast, secure email client with chat and kanban views.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=email">#email</a><a class="tag" href="../../../index.html?q=ios-app">#ios-app</a><a class="tag" href="../../../index.html?q=kanban">#kanban</a><a class="tag" href="../../../index.html?q=linux-app">#linux-app</a><a class="tag" href="../../../index.html?q=macos-app">#macos-app</a><a class="tag" href="../../../index.html?q=windows-app">#windows-app</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 187 agora</span></div>
@@ -108,13 +116,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="nonbili/meron" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/nonbili/meron/releases/download/android/v0.7.0/meron-0.7.0-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de meron (android/v0.7.0 · 93,7 MB)">⬇ Baixar APK (android/v0.7.0 · 93,7 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "nonbili/meron", "name": "meron", "owner": "nonbili", "description": "Fast, secure email client with chat and kanban views.", "html_url": "https://github.com/nonbili/meron", "homepage": "https://meron.im", "stars": 187, "forks": 24, "language": "Rust", "topics": ["android-app", "email", "ios-app", "kanban", "linux-app", "macos-app", "windows-app"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/38356069?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:36Z", "last_synced": "2026-12-28T02:48:13Z", "last_pushed": "2026-12-28T00:16:00Z", "created_at": "2026-06-14T12:54:25Z", "updated_at": "2026-12-27T19:15:24Z", "apk_url": "https://github.com/nonbili/meron/releases/download/android/v0.7.0/meron-0.7.0-arm64-v8a.apk", "apk_name": "meron-0.7.0-arm64-v8a.apk", "apk_size": 98236222, "apk_version": "android/v0.7.0", "apk_checked_at": "2026-12-27T22:52:06Z", "release_tag": "v0.7.0", "release_name": "v0.7.0", "release_body": "| Linux | macOS (x64) | macOS (arm64) | Windows |\n| - | - | - | - |\n| [Download](https://github.com/nonbili/meron/releases/download/v0.7.0/meron-linux-amd64.AppImage) | [Download](https://github.com/nonbili/meron/releases/download/v0.7.0/meron-darwin-amd64.dmg) | [Download](https://github.com/nonbili/meron/releases/download/v0.7.0/meron-darwin-arm64.dmg) | [Download](https://github.com/nonbili/meron/releases/download/v0.7.0/meron-windows-amd64.exe) |\n\n[Web version](https://github.com/nonbili/meron/blob/main/docs/web.md): Linux ([x64](https://github.com/nonbili/meron/releases/download/v0.7.0/meron-web-linux-amd64.tar.gz), [arm64](https://github.com/nonbili/meron/releases/download/v0.7.0/meron-web-linux-arm64.tar.gz)), macOS ([x64](https://github.com/nonbili/meron/releases/download/v0.7.0/meron-web-darwin-amd64.tar.gz), [arm64](https://github.com/nonbili/meron/releases/download/v0.7.0/meron-web-darwin-arm64.tar.gz))\n\n## Changelogs\n\n- Telegram, Signal and Matrix chats next to your mail, with attachments, voice messages, mentions and search, also on boards, in smart folders, tabs and windows.\n- Remind yourself of mail at a chosen time, mute conversations, schedule quick replies, and reply to a chosen message quoting only that one.\n- AI clients can write formatted drafts with attachments, choose the sender and signature, and create folders over MCP.\n- On a Meron server: send later, reminders, RSS feeds, Matrix chats and MCP access.\n- Older mail loads from the server at a list's end, errors are in plain words, and Meron recovers when its mail engine stops and finishes sending before quitting.\n\n\n## What's Changed\n* Keep newer chat search results when the same query is repeated by @Ishank307 in https://github.com/nonbili/meron/pull/345\n* Translation: Update hu.json // Merry Christmass! by @summoner001 in https://github.com/nonbili/meron/pull/343\n\n\n**Full Changelog**: https://github.com/nonbili/meron/compare/v0.6.9...v0.7.0", "release_date": "2026-12-26T08:40:24Z", "release_url": "https://github.com/nonbili/meron/releases/tag/v0.7.0", "release_prerelease": 0, "release_assets": [{"name": "meron-darwin-amd64.dmg", "size": 56843688, "url": "https://github.com/nonbili/meron/releases/download/v0.7.0/meron-darwin-amd64.dmg"}, {"name": "meron-darwin-arm64.dmg", "size": 53550495, "url": "https://github.com/nonbili/meron/releases/download/v0.7.0/meron-darwin-arm64.dmg"}, {"name": "meron-linux-amd64.AppImage", "size": 47827448, "url": "https://github.com/nonbili/meron/releases/download/v0.7.0/meron-linux-amd64.AppImage"}, {"name": "meron-windows-amd64.exe", "size": 49476350, "url": "https://github.com/nonbili/meron/releases/download/v0.7.0/meron-windows-amd64.exe"}, {"name": "latest.json", "size": 1631, "url": "https://github.com/nonbili/meron/releases/download/v0.7.0/latest.json"}, {"name": "meron-linux-amd64.AppImage.zsync", "size": 163701, "url": "https://github.com/nonbili/meron/releases/download/v0.7.0/meron-linux-amd64.AppImage.zsync"}, {"name": "meron-linux-amd64.snap", "size": 120836096, "url": "https://github.com/nonbili/meron/releases/download/v0.7.0/meron-linux-amd64.snap"}, {"name": "meron-linux-amd64.tar.gz", "size": 50240103, "url": "https://github.com/nonbili/meron/releases/download/v0.7.0/meron-linux-amd64.tar.gz"}, {"name": "meron-web-darwin-amd64.tar.gz", "size": 46850310, "url": "https://github.com/nonbili/meron/releases/download/v0.7.0/meron-web-darwin-amd64.tar.gz"}, {"name": "meron-web-darwin-arm64.tar.gz", "size": 45118876, "url": "https://github.com/nonbili/meron/releases/download/v0.7.0/meron-web-darwin-arm64.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 187, "forks": 24, "issues": 16, "at": "2026-12-27T22:51:33Z"}, {"stars": 187, "forks": 24, "issues": 16, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

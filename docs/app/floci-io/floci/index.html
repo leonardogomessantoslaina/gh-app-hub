@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>floci · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/271436837?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>floci</h1>
-        <div class="muted">floci-io · floci-io/floci</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/271436837?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>floci</h1>
+          <div class="muted">floci-io · floci-io/floci</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">2.7.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="floci-io/floci" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://floci.io/floci/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/floci-io/floci" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="floci-io/floci" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://floci.io/floci/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/floci-io/floci" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Light, fluffy, and always free - The AWS Local Emulator alternative</p>
     <div class="metrics">
       <div class="metric"><b>★ 32.733</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 3.689</b><span>forks</span></div>
-      <div class="metric"><b>Java</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Java</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=aws">#aws</a><a class="tag" href="../../../index.html?q=aws-emulation">#aws-emulation</a><a class="tag" href="../../../index.html?q=devops">#devops</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=ec2">#ec2</a><a class="tag" href="../../../index.html?q=ecs">#ecs</a><a class="tag" href="../../../index.html?q=localstack">#localstack</a><a class="tag" href="../../../index.html?q=s3">#s3</a><a class="tag" href="../../../index.html?q=sqs">#sqs</a><a class="tag" href="../../../index.html?q=testcontainers">#testcontainers</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -101,6 +95,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-windows-amd64.exe" download rel="noopener">⬇ floci-aws-windows-amd64.exe</a><span class="muted">295,5 MB</span></li><li class="asset-item"><a href="https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-darwin-amd64" download rel="noopener">⬇ floci-aws-darwin-amd64</a><span class="muted">394,3 MB</span></li><li class="asset-item"><a href="https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-darwin-amd64.sigstore.json" download rel="noopener">⬇ floci-aws-darwin-amd64.sigstore.json</a><span class="muted">10 KB</span></li><li class="asset-item"><a href="https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-darwin-arm64" download rel="noopener">⬇ floci-aws-darwin-arm64</a><span class="muted">310,3 MB</span></li><li class="asset-item"><a href="https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-darwin-arm64.sigstore.json" download rel="noopener">⬇ floci-aws-darwin-arm64.sigstore.json</a><span class="muted">10 KB</span></li><li class="asset-item"><a href="https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-linux-amd64" download rel="noopener">⬇ floci-aws-linux-amd64</a><span class="muted">393,6 MB</span></li><li class="asset-item"><a href="https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-linux-amd64.sigstore.json" download rel="noopener">⬇ floci-aws-linux-amd64.sigstore.json</a><span class="muted">10 KB</span></li><li class="asset-item"><a href="https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-linux-arm64" download rel="noopener">⬇ floci-aws-linux-arm64</a><span class="muted">384,6 MB</span></li><li class="asset-item"><a href="https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-linux-arm64-baseline" download rel="noopener">⬇ floci-aws-linux-arm64-baseline</a><span class="muted">384,7 MB</span></li><li class="asset-item"><a href="https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-linux-arm64-baseline.sigstore.json" download rel="noopener">⬇ floci-aws-linux-arm64-baseline.sigstore.json</a><span class="muted">10 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Light, fluffy, and always free - The AWS Local Emulator alternative</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=aws">#aws</a><a class="tag" href="../../../index.html?q=aws-emulation">#aws-emulation</a><a class="tag" href="../../../index.html?q=devops">#devops</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=ec2">#ec2</a><a class="tag" href="../../../index.html?q=ecs">#ecs</a><a class="tag" href="../../../index.html?q=localstack">#localstack</a><a class="tag" href="../../../index.html?q=s3">#s3</a><a class="tag" href="../../../index.html?q=sqs">#sqs</a><a class="tag" href="../../../index.html?q=testcontainers">#testcontainers</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 32.733 agora</span></div>
@@ -108,13 +116,22 @@
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="floci-io/floci" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://floci.io/floci/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "floci-io/floci", "name": "floci", "owner": "floci-io", "description": "Light, fluffy, and always free - The AWS Local Emulator alternative", "html_url": "https://github.com/floci-io/floci", "homepage": "https://floci.io/floci/", "stars": 32733, "forks": 3689, "language": "Java", "topics": ["aws", "aws-emulation", "devops", "docker", "ec2", "ecs", "localstack", "s3", "sqs", "testcontainers"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/271436837?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:49Z", "last_synced": "2026-12-27T22:51:49Z", "last_pushed": "2026-12-27T22:49:37Z", "created_at": "2026-02-18T02:28:29Z", "updated_at": "2026-12-27T22:24:44Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:48:35Z", "release_tag": "2.7.0", "release_name": "2.7.0", "release_body": "# [2.7.0](https://github.com/floci-io/floci/compare/2.6.0...2.7.0) (2026-12-15)\n\n### Features\n\n* **account:** implement SendPhoneNumberVerification and VerifyPhoneNumber ([#10315](https://github.com/floci-io/floci/issues/10315)) ([4948083](https://github.com/floci-io/floci/commit/4948083813f66ec4ca8fd29f5cc4a2a2cc2137f1))\n* **apigateway:** evaluate REST API resource policies on execute-api calls ([#10782](https://github.com/floci-io/floci/issues/10782)) ([196e1b2](https://github.com/floci-io/floci/commit/196e1b2f08a1cceebb7ec17d78ff975c49981a2b))\n* **appconfig:** persist and filter hosted configuration version labels ([#10860](https://github.com/floci-io/floci/issues/10860)) ([22f47e1](https://github.com/floci-io/floci/commit/22f47e16da31c0070b1bf004f75c1c3ee497749a))\n* **athena:** add to_iso8601 and with_timezone ([#10055](https://github.com/floci-io/floci/issues/10055)) ([295cce5](https://github.com/floci-io/floci/commit/295cce54971f26c5f21c38bcfc2feab7d6a97ab3))\n* **athena:** run on floci-duck 1.1.0 and name each statement's type ([#11161](https://github.com/floci-io/floci/issues/11161)) ([49a26a4](https://github.com/floci-io/floci/commit/49a26a44414ffc02886fd127f828e391762f7664))\n* **athena:** serve the REST-JSON protocol beside JSON 1.1 ([#10499](https://github.com/floci-io/floci/issues/10499)) ([b5787d3](https://github.com/floci-io/floci/commit/b5787d3e57ae7924bdc7b0d3724cff9c8896d8c9))\n* **bedrock-runtime:** add a cli backend that answers Converse with a local command ([#10593](https://github.com/floci-io/floci/issues/10593)) ([6ab00fb](https://github.com/floci-io/floci/commit/6ab00fb6d3d915926aaab40184f96c4b5f50e05f))\n* **bedrock-runtime:** answer InvokeModel with the cli backend ([#10763](https://github.com/floci-io/floci/issues/10763)) ([4273b44](https://github.com/floci-io/floci/commit/4273b440566d0fc0d701c9cb86faeed986fb3168))\n* **bedrock-runtime:** answer InvokeModelWithResponseStream with the cli backend ([#10948](https://github.com/floci-io/floci/issues/10948)) ([ceff642](https://github.com/floci-io/floci/commit/ceff642d20531d1451e621f118b4680b7b1250ec))\n* **bedrock-runtime:** pass an application inference profile's models to the cli command ([#11149](https://github.com/floci-io/floci/issues/11149)) ([8dc17b7](https://github.com/floci-io/floci/commit/8dc17b7a0e423fde175ba3e4f0392a288ec88fa0)), closes [#11053](https://github.com/floci-io/floci/issues/11053)\n* **bedrock-runtime:** send retry headers when a cli command throttles ([#10764](https://github.com/floci-io/floci/issues/10764)) ([34232e9](https://github.com/floci-io/floci/commit/34232e9b0bd114c6d72d5ca86f8ce98956f11e2b))\n* **bedrock-runtime:** support CountTokens endpoint ([#10791](https://github.com/floci-io/floci/issues/10791)) ([2d1b17e](https://github.com/floci-io/floci/commit/2d1b17e8bc85212f0fa40f7814b5e127478befbc))\n* **bedrock:** store model invocation logging configuration ([#11148](https://github.com/floci-io/floci/issues/11148)) ([b621922](https://github.com/floci-io/floci/commit/b621922c23f1356651c52c73ede73a90669db18b)), closes [#11054](https://github.com/floci-io/floci/issues/11054)\n* **cloudformation:** apply RecursiveLoop to Lambda functions ([#9935](https://github.com/floci-io/floci/issues/9935)) ([ec923a8](https://github.com/floci-io/floci/commit/ec923a86bdce9ef2c2536f48aef1fdc8396e0c85))\n* **cloudformation:** ContinueUpdateRollback restores by previous properties ([#10660](https://github.com/floci-io/floci/issues/10660)) ([a39c850](https://github.com/floci-io/floci/commit/a39c8506ab5101322d3511351ddb3c78986dde21))\n* **cloudformation:** name the properties Floci does not apply, and an option to fail them ([#10322](https://github.com/floci-io/floci/issues/10322)) ([47e3570](https://github.com/floci-io/floci/commit/47e357096ceb00019bf8526bad379918fd156efe)), closes [#9559](https://github.com/floci-io/floci/issues/9559)\n* **cloudformation:** pass a route's transit gateway, instance and network interface targets through to EC2 ([#10662](https", "release_date": "2026-12-15T06:48:25Z", "release_url": "https://github.com/floci-io/floci/releases/tag/2.7.0", "release_prerelease": 0, "release_assets": [{"name": "floci-aws-windows-amd64.exe", "size": 309813248, "url": "https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-windows-amd64.exe"}, {"name": "floci-aws-darwin-amd64", "size": 413430224, "url": "https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-darwin-amd64"}, {"name": "floci-aws-darwin-amd64.sigstore.json", "size": 9999, "url": "https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-darwin-amd64.sigstore.json"}, {"name": "floci-aws-darwin-arm64", "size": 325401056, "url": "https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-darwin-arm64"}, {"name": "floci-aws-darwin-arm64.sigstore.json", "size": 10046, "url": "https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-darwin-arm64.sigstore.json"}, {"name": "floci-aws-linux-amd64", "size": 412748112, "url": "https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-linux-amd64"}, {"name": "floci-aws-linux-amd64.sigstore.json", "size": 9821, "url": "https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-linux-amd64.sigstore.json"}, {"name": "floci-aws-linux-arm64", "size": 403310776, "url": "https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-linux-arm64"}, {"name": "floci-aws-linux-arm64-baseline", "size": 403376312, "url": "https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-linux-arm64-baseline"}, {"name": "floci-aws-linux-arm64-baseline.sigstore.json", "size": 9770, "url": "https://github.com/floci-io/floci/releases/download/2.7.0/floci-aws-linux-arm64-baseline.sigstore.json"}], "android_stores": [], "snapshots": [{"stars": 32733, "forks": 3689, "issues": 118, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>conduit · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/172976095?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>conduit</h1>
-        <div class="muted">cogwheel0 · cogwheel0/conduit</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/172976095?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>conduit</h1>
+          <div class="muted">cogwheel0 · cogwheel0/conduit</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v4.3.5 · 131,3 MB)">⬇ APK</span><span class="release-tag">desktop-v0.3.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/cogwheel0/conduit/releases/download/v4.3.5/app-arm64-v8a-release.apk" download rel="noopener" title="Baixar o APK de conduit (v4.3.5 · 131,3 MB)">⬇ Baixar APK (v4.3.5 · 131,3 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="cogwheel0/conduit" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://conduit.mobile" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/cogwheel0/conduit" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/cogwheel0/conduit/releases/download/v4.3.5/app-arm64-v8a-release.apk" download rel="noopener" title="Baixar o APK de conduit (v4.3.5 · 131,3 MB)">⬇ Baixar APK (v4.3.5 · 131,3 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="cogwheel0/conduit" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://conduit.mobile" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/cogwheel0/conduit" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Native iOS and Android client for Open WebUI, LibreChat, direct OpenAI-compatible and Ollama endpoints, and Hermes agents, with a desktop app for macOS, Windows and Linux.</p>
     <div class="metrics">
       <div class="metric"><b>★ 2.695</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 308</b><span>forks</span></div>
-      <div class="metric"><b>Dart</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Dart</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=chat">#chat</a><a class="tag" href="../../../index.html?q=chatbot">#chatbot</a><a class="tag" href="../../../index.html?q=cross-platform">#cross-platform</a><a class="tag" href="../../../index.html?q=dart">#dart</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=llm-client">#llm-client</a><a class="tag" href="../../../index.html?q=mobile-app">#mobile-app</a><a class="tag" href="../../../index.html?q=ollama">#ollama</a><a class="tag" href="../../../index.html?q=open-webui">#open-webui</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=openrouter">#openrouter</a><a class="tag" href="../../../index.html?q=openwebui">#openwebui</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=selfhosted">#selfhosted</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -130,6 +124,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/Conduit-0.3.0-windows-x64-setup.exe" download rel="noopener">⬇ Conduit-0.3.0-windows-x64-setup.exe</a><span class="muted">37,4 MB</span></li><li class="asset-item"><a href="https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/Conduit-0.3.0.dmg" download rel="noopener">⬇ Conduit-0.3.0.dmg</a><span class="muted">56,5 MB</span></li><li class="asset-item"><a href="https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/conduit-desktop_0.3.0-1_amd64.deb" download rel="noopener">⬇ conduit-desktop_0.3.0-1_amd64.deb</a><span class="muted">64,0 MB</span></li><li class="asset-item"><a href="https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/appcast-linux.xml" download rel="noopener">⬇ appcast-linux.xml</a><span class="muted">3 KB</span></li><li class="asset-item"><a href="https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/appcast-windows.xml" download rel="noopener">⬇ appcast-windows.xml</a><span class="muted">6 KB</span></li><li class="asset-item"><a href="https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/appcast.xml" download rel="noopener">⬇ appcast.xml</a><span class="muted">8 KB</span></li><li class="asset-item"><a href="https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/Conduit-0.3.0-dSYMs.zip" download rel="noopener">⬇ Conduit-0.3.0-dSYMs.zip</a><span class="muted">73,8 MB</span></li><li class="asset-item"><a href="https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/conduit-desktop-0.3.0-1.x86_64.rpm" download rel="noopener">⬇ conduit-desktop-0.3.0-1.x86_64.rpm</a><span class="muted">65,9 MB</span></li><li class="asset-item"><a href="https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/SHA256SUMS-linux.txt" download rel="noopener">⬇ SHA256SUMS-linux.txt</a><span class="muted">380 B</span></li><li class="asset-item"><a href="https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/SHA256SUMS-windows.txt" download rel="noopener">⬇ SHA256SUMS-windows.txt</a><span class="muted">285 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Native iOS and Android client for Open WebUI, LibreChat, direct OpenAI-compatible and Ollama endpoints, and Hermes agents, with a desktop app for macOS, Windows and Linux.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=chat">#chat</a><a class="tag" href="../../../index.html?q=chatbot">#chatbot</a><a class="tag" href="../../../index.html?q=cross-platform">#cross-platform</a><a class="tag" href="../../../index.html?q=dart">#dart</a><a class="tag" href="../../../index.html?q=flutter">#flutter</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=llm-client">#llm-client</a><a class="tag" href="../../../index.html?q=mobile-app">#mobile-app</a><a class="tag" href="../../../index.html?q=ollama">#ollama</a><a class="tag" href="../../../index.html?q=open-webui">#open-webui</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=openrouter">#openrouter</a><a class="tag" href="../../../index.html?q=openwebui">#openwebui</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=selfhosted">#selfhosted</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 2.695 agora</span></div>
@@ -137,13 +145,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="cogwheel0/conduit" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/cogwheel0/conduit/releases/download/v4.3.5/app-arm64-v8a-release.apk" download rel="noopener" title="Baixar o APK de conduit (v4.3.5 · 131,3 MB)">⬇ Baixar APK (v4.3.5 · 131,3 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "cogwheel0/conduit", "name": "conduit", "owner": "cogwheel0", "description": "Native iOS and Android client for Open WebUI, LibreChat, direct OpenAI-compatible and Ollama endpoints, and Hermes agents, with a desktop app for macOS, Windows and Linux.", "html_url": "https://github.com/cogwheel0/conduit", "homepage": "https://conduit.mobile", "stars": 2695, "forks": 308, "language": "Dart", "topics": ["ai-agents", "ai-assistant", "android", "chat", "chatbot", "cross-platform", "dart", "flutter", "ios", "llm", "llm-client", "mobile-app", "ollama", "open-webui", "openai", "openrouter", "openwebui", "privacy", "self-hosted", "selfhosted"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/172976095?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:33Z", "last_synced": "2026-12-28T07:55:17Z", "last_pushed": "2026-12-28T07:50:44Z", "created_at": "2025-08-09T19:46:53Z", "updated_at": "2026-12-28T07:40:49Z", "apk_url": "https://github.com/cogwheel0/conduit/releases/download/v4.3.5/app-arm64-v8a-release.apk", "apk_name": "app-arm64-v8a-release.apk", "apk_size": 137673029, "apk_version": "v4.3.5", "apk_checked_at": "2026-12-27T22:52:43Z", "release_tag": "desktop-v0.3.0", "release_name": "Conduit Desktop 0.3.0", "release_body": "Conduit Desktop 0.3.0 for macOS, Windows and Linux.\n\n**This release has a security fix. We recommend updating.**\n\n**New since 0.2.3**\n\n**Sidebar and window**\n\n- **A new look:** your account and search at the top of the sidebar, the backends and New Chat at the bottom, plainer answers, and a header that names the chat and its model. Text and rows are larger; Settings › Appearance has a Comfortable size, too.\n- **Settings** has a sidebar with its own search, and a Connections page for Open WebUI, Hermes and Direct connections. LibreChat servers are under Accounts.\n- **The Chats menu** shows active, archived or all chats and marks them all as read. Hermes's Conversations menu marks all as read, too.\n- **The chat list** shows which chats are being answered and which wait for you.\n- **Waiting for you:** Conduit tells you when a chat needs your approval or answer, with a banner in the app or a notification (macOS).\n- **Screen readers** find much more: whose message a button belongs to, dates and Pinned in lists, and why a list is empty.\n\n**Chats**\n\n- **Thinking, tool calls and code runs** in a row show as one line that opens to them, and each answer has one row of actions.\n- **A quiet line with the time** stands above the first message of a day, and after a pause of more than an hour.\n- **Typing during an answer** queues your message on every backend. After a failed answer the queue waits for Send. After Stop you can type on without a click.\n- **Compare Models:** each answer can be stopped on its own, a finished one can be copied at once, and a note says when only some of the models can search the web or make pictures.\n- **A new chat** shows your first question at once, and keeps your words when you pick another model.\n- **Failed answers and refused files** say why in clearer words, and a question nobody answered in time says so.\n- **Pages in answers (macOS)** can be read in dark mode, links in them work, and the chat scrolls on over them.\n- **Quick Ask (macOS)** shows a model's questions itself, and a Shortcut or a link no longer replaces your unsent draft.\n\n**Open WebUI**\n\n- **Open WebUI 0.14.3** is supported, and a newer server can be added, with a note that Conduit doesn't know it yet.\n- **What a model makes:** its pages, notes and canvases open from the answer. On macOS a page opens beside the chat and can save its changes once you agree; on Windows and Linux it opens in your browser.\n- **Offline:** a new chat that your server doesn't have yet can be renamed, moved, pinned or archived, and several messages you send go out in their order.\n- **Links** to a channel, a thread or a file on your own server open in Conduit.\n- **Terminal:** open the files a model shows, see which shells still run and return to one or end it, and keep your shell when the connection drops. HTML files open as pages, and PDFs in a window (macOS).\n- **Tools with a sign-in of their own:** sign in when you switch one on, and sign out in Settings (macOS).\n- **Temporary Chat** follows what your server allows. It asks before what was said in it goes to a server or provider that hasn't had it.\n- **Behind a proxy without live updates,** an answer comes as it is written, and Stop stops it.\n- **Sub-agents and background commands** show their reports as quiet rows. A sub-agent's row opens its own chat.\n- **Channels** keep what you were writing, and the day you are reading stays at the top. A folder's knowledge can be searched.\n\n**LibreChat**\n\n- **Files** for a LibreChat model go to that LibreChat server.\n- **A reply** keeps its Stop button until the server is done, and a lost connection no longer leaves it hanging.\n\n**Hermes**\n\n- **The pencil beside Hermes's list** starts a chat with Hermes, and a question Hermes writes into an answer reads as a question with its choices.\n- **Approvals** for a folder or a site say what Allow and Always Allow do there.\n- **An answer's Info** shows its tokens and speed, and Scheduled Agents says how many schedules are on.\n- **Lists tha", "release_date": "2026-12-27T19:51:42Z", "release_url": "https://github.com/cogwheel0/conduit/releases/tag/desktop-v0.3.0", "release_prerelease": 0, "release_assets": [{"name": "Conduit-0.3.0-windows-x64-setup.exe", "size": 39184544, "url": "https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/Conduit-0.3.0-windows-x64-setup.exe"}, {"name": "Conduit-0.3.0.dmg", "size": 59260646, "url": "https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/Conduit-0.3.0.dmg"}, {"name": "conduit-desktop_0.3.0-1_amd64.deb", "size": 67149616, "url": "https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/conduit-desktop_0.3.0-1_amd64.deb"}, {"name": "appcast-linux.xml", "size": 2833, "url": "https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/appcast-linux.xml"}, {"name": "appcast-windows.xml", "size": 6609, "url": "https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/appcast-windows.xml"}, {"name": "appcast.xml", "size": 8684, "url": "https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/appcast.xml"}, {"name": "Conduit-0.3.0-dSYMs.zip", "size": 77390553, "url": "https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/Conduit-0.3.0-dSYMs.zip"}, {"name": "conduit-desktop-0.3.0-1.x86_64.rpm", "size": 69133245, "url": "https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/conduit-desktop-0.3.0-1.x86_64.rpm"}, {"name": "SHA256SUMS-linux.txt", "size": 380, "url": "https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/SHA256SUMS-linux.txt"}, {"name": "SHA256SUMS-windows.txt", "size": 285, "url": "https://github.com/cogwheel0/conduit/releases/download/desktop-v0.3.0/SHA256SUMS-windows.txt"}], "android_stores": [], "snapshots": [{"stars": 2693, "forks": 308, "issues": 116, "at": "2026-12-27T22:52:19Z"}, {"stars": 2693, "forks": 308, "issues": 108, "at": "2026-12-28T02:47:59Z"}, {"stars": 2695, "forks": 308, "issues": 112, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

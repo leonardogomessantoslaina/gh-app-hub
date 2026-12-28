@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>PrivateBin · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/20367028?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>PrivateBin</h1>
-        <div class="muted">PrivateBin · PrivateBin/PrivateBin</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/20367028?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>PrivateBin</h1>
+          <div class="muted">PrivateBin · PrivateBin/PrivateBin</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">2.1.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="PrivateBin/PrivateBin" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://privatebin.info/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/PrivateBin/PrivateBin" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="PrivateBin/PrivateBin" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://privatebin.info/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/PrivateBin/PrivateBin" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A minimalist, open source online pastebin where the server has zero knowledge of pasted data. Data is encrypted/decrypted in the browser using 256 bits AES.</p>
     <div class="metrics">
       <div class="metric"><b>★ 8.820</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.076</b><span>forks</span></div>
-      <div class="metric"><b>PHP</b><span>linguagem principal</span></div>
+      <div class="metric"><b>PHP</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>26/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>26/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=crypto">#crypto</a><a class="tag" href="../../../index.html?q=cryptography">#cryptography</a><a class="tag" href="../../../index.html?q=encrypted">#encrypted</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=one-time">#one-time</a><a class="tag" href="../../../index.html?q=paste">#paste</a><a class="tag" href="../../../index.html?q=pastebin">#pastebin</a><a class="tag" href="../../../index.html?q=php">#php</a><a class="tag" href="../../../index.html?q=security">#security</a><a class="tag" href="../../../index.html?q=self-destroy">#self-destroy</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=self-hosting">#self-hosting</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -99,6 +93,20 @@ This release addresses issues with SVG attachment preview same-origin, `sizelimi
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/PrivateBin/PrivateBin/releases/download/2.1.1/multiple.intoto.jsonl" download rel="noopener">⬇ multiple.intoto.jsonl</a><span class="muted">22 KB</span></li><li class="asset-item"><a href="https://github.com/PrivateBin/PrivateBin/releases/download/2.1.1/PrivateBin-2.1.1.tar.gz.asc" download rel="noopener">⬇ PrivateBin-2.1.1.tar.gz.asc</a><span class="muted">833 B</span></li><li class="asset-item"><a href="https://github.com/PrivateBin/PrivateBin/releases/download/2.1.1/PrivateBin-2.1.1.zip.asc" download rel="noopener">⬇ PrivateBin-2.1.1.zip.asc</a><span class="muted">833 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A minimalist, open source online pastebin where the server has zero knowledge of pasted data. Data is encrypted/decrypted in the browser using 256 bits AES.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=crypto">#crypto</a><a class="tag" href="../../../index.html?q=cryptography">#cryptography</a><a class="tag" href="../../../index.html?q=encrypted">#encrypted</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=one-time">#one-time</a><a class="tag" href="../../../index.html?q=paste">#paste</a><a class="tag" href="../../../index.html?q=pastebin">#pastebin</a><a class="tag" href="../../../index.html?q=php">#php</a><a class="tag" href="../../../index.html?q=security">#security</a><a class="tag" href="../../../index.html?q=self-destroy">#self-destroy</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=self-hosting">#self-hosting</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 8.820 agora</span></div>
@@ -106,13 +114,22 @@ This release addresses issues with SVG attachment preview same-origin, `sizelimi
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="PrivateBin/PrivateBin" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://privatebin.info/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "PrivateBin/PrivateBin", "name": "PrivateBin", "owner": "PrivateBin", "description": "A minimalist, open source online pastebin where the server has zero knowledge of pasted data. Data is encrypted/decrypted in the browser using 256 bits AES.", "html_url": "https://github.com/PrivateBin/PrivateBin", "homepage": "https://privatebin.info/", "stars": 8820, "forks": 1076, "language": "PHP", "topics": ["crypto", "cryptography", "encrypted", "hacktoberfest", "one-time", "paste", "pastebin", "php", "security", "self-destroy", "self-hosted", "self-hosting"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/20367028?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T02:49:07Z", "last_pushed": "2026-12-26T20:49:56Z", "created_at": "2016-07-09T07:03:25Z", "updated_at": "2026-12-27T21:48:19Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:24Z", "release_tag": "2.1.1", "release_name": "Release v2.1.1 - Fix SVG attachment preview, sizelimit circumvention & Markdown attribute vulnerabilities", "release_body": "* ADDED: Translation for Korean (#2071)\r\n* ADDED: Comments authenticate the IDs of their document and parent comment if present. Older comments without these IDs are still accepted and shown, unless the new `discussionrequireauthenticatedids` option is enabled to validate these fields (#2101)\r\n* CHANGED: Check `sizelimit` over full request, before attempting decoding\r\n* CHANGED: Database backend now logs errors when reading comments, like it already did for comment existence checks (#2100)\r\n* FIXED: Creating a document failed with a JavaScript error when the `discussion`, `password`, e-mail or QR code option is disabled, as the top navigation accessed the omitted elements\r\n* FIXED: Slovenian plural forms were stored in the wrong order, i.e. \"1 uri\" instead of \"1 ura\" for one hour (#1951)\r\n* FIXED: Lithuanian plural formula selected the \"few\" form for numbers ending in 0 above 10, i.e. \"20 sekundės\" instead of \"20 sekundžių\" (#1956)\r\n* FIXED: new paste button resets it to default formatter/style instead of hardcoding 'plaintext' (#2026)\r\n* FIXED: Comments must now be unique in cipher text within a document, not reuse existing cipher texts (#2100)\r\n* FIXED: Password peek button next to the password input when creating a document had no effect\r\n* FIXED: E-mail button sent several e-mails after being shown again or after its confirmation dialog was dismissed\r\n* FIXED: SVG attachment previews could turn non-ASCII characters into markup after sanitization, enabling script execution when opening the preview in a new tab\r\n* FIXED: SVG attachment previews use a data URL, so they no longer run in the instance's origin when opened in a new tab\r\n* FIXED: Password characters above U+00FF got truncated before key derivation, now passwords get UTF-8 encoded and existing documents remain readable\r\n\r\nThis release addresses issues with SVG attachment preview same-origin, `sizelimit` circumvention allowing DoS attack filling disk & CSS classes and inline styles still not getting stripped from Markdown HTML. More details on these issues can be found in the security advisories:\r\n* [SVG attachment preview runs same-origin script in the PrivateBin client](https://github.com/PrivateBin/PrivateBin/security/advisories/GHSA-6vvp-q86m-cp8q)\r\n* [`sizelimit` circumvention allows DoS attack filling disk: Only `ct` is checked while the `adata` array is stored and served unbounded](https://github.com/PrivateBin/PrivateBin/security/advisories/GHSA-9rmv-j9gp-6vc5)\r\n* [GHSA-w873-3ghv-hmh6 fix in 2.1.0 is ineffective: USE_PROFILES discards the new ALLOWED_ATTR](https://github.com/PrivateBin/PrivateBin/security/advisories/GHSA-c4gc-8mcm-hh65)", "release_date": "2026-11-04T23:20:26Z", "release_url": "https://github.com/PrivateBin/PrivateBin/releases/tag/2.1.1", "release_prerelease": 0, "release_assets": [{"name": "multiple.intoto.jsonl", "size": 22823, "url": "https://github.com/PrivateBin/PrivateBin/releases/download/2.1.1/multiple.intoto.jsonl"}, {"name": "PrivateBin-2.1.1.tar.gz.asc", "size": 833, "url": "https://github.com/PrivateBin/PrivateBin/releases/download/2.1.1/PrivateBin-2.1.1.tar.gz.asc"}, {"name": "PrivateBin-2.1.1.zip.asc", "size": 833, "url": "https://github.com/PrivateBin/PrivateBin/releases/download/2.1.1/PrivateBin-2.1.1.zip.asc"}], "android_stores": [], "snapshots": [{"stars": 8820, "forks": 1076, "issues": 208, "at": "2026-12-27T22:52:19Z"}, {"stars": 8820, "forks": 1076, "issues": 208, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

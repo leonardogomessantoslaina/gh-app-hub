@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>rakazo · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/3090527?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>rakazo</h1>
-        <div class="muted">elie222 · elie222/rakazo</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/3090527?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>rakazo</h1>
+          <div class="muted">elie222 · elie222/rakazo</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (android · 130,5 MB)">⬇ APK</span><span class="release-tag">v0.46.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/elie222/rakazo/releases/download/android/rakazo.apk" download rel="noopener" title="Baixar o APK de rakazo (android · 130,5 MB)">⬇ Baixar APK (android · 130,5 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="elie222/rakazo" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://rakazo.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/elie222/rakazo" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/elie222/rakazo/releases/download/android/rakazo.apk" download rel="noopener" title="Baixar o APK de rakazo (android · 130,5 MB)">⬇ Baixar APK (android · 130,5 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="elie222/rakazo" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://rakazo.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/elie222/rakazo" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Open-source Grok Bot alternative. Choose your own model and sandbox.</p>
     <div class="metrics">
       <div class="metric"><b>★ 12.741</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 2.276</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=autonomous-agents">#autonomous-agents</a><a class="tag" href="../../../index.html?q=chatgpt">#chatgpt</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=electron">#electron</a><a class="tag" href="../../../index.html?q=exact">#exact</a><a class="tag" href="../../../index.html?q=expo">#expo</a><a class="tag" href="../../../index.html?q=grok">#grok</a><a class="tag" href="../../../index.html?q=grok-bot">#grok-bot</a><a class="tag" href="../../../index.html?q=grok-bot-alternative">#grok-bot-alternative</a><a class="tag" href="../../../index.html?q=hermes-agent">#hermes-agent</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=openclaw-alternative">#openclaw-alternative</a><a class="tag" href="../../../index.html?q=personal-assistant">#personal-assistant</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -117,6 +111,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/elie222/rakazo/releases/download/v0.46.0/Rakazo-0.46.0-universal.dmg" download rel="noopener">⬇ Rakazo-0.46.0-universal.dmg</a><span class="muted">257,9 MB</span></li><li class="asset-item"><a href="https://github.com/elie222/rakazo/releases/download/v0.46.0/Rakazo-0.46.0.AppImage" download rel="noopener">⬇ Rakazo-0.46.0.AppImage</a><span class="muted">161,3 MB</span></li><li class="asset-item"><a href="https://github.com/elie222/rakazo/releases/download/v0.46.0/Rakazo-Setup-0.46.0.exe" download rel="noopener">⬇ Rakazo-Setup-0.46.0.exe</a><span class="muted">145,3 MB</span></li><li class="asset-item"><a href="https://github.com/elie222/rakazo/releases/download/v0.46.0/latest-linux.yml" download rel="noopener">⬇ latest-linux.yml</a><span class="muted">367 B</span></li><li class="asset-item"><a href="https://github.com/elie222/rakazo/releases/download/v0.46.0/latest-mac.yml" download rel="noopener">⬇ latest-mac.yml</a><span class="muted">518 B</span></li><li class="asset-item"><a href="https://github.com/elie222/rakazo/releases/download/v0.46.0/latest.yml" download rel="noopener">⬇ latest.yml</a><span class="muted">344 B</span></li><li class="asset-item"><a href="https://github.com/elie222/rakazo/releases/download/v0.46.0/Rakazo-0.46.0-universal-mac.zip" download rel="noopener">⬇ Rakazo-0.46.0-universal-mac.zip</a><span class="muted">248,6 MB</span></li><li class="asset-item"><a href="https://github.com/elie222/rakazo/releases/download/v0.46.0/Rakazo-0.46.0-universal-mac.zip.blockmap" download rel="noopener">⬇ Rakazo-0.46.0-universal-mac.zip.blockmap</a><span class="muted">267 KB</span></li><li class="asset-item"><a href="https://github.com/elie222/rakazo/releases/download/v0.46.0/Rakazo-0.46.0-universal.dmg.blockmap" download rel="noopener">⬇ Rakazo-0.46.0-universal.dmg.blockmap</a><span class="muted">277 KB</span></li><li class="asset-item"><a href="https://github.com/elie222/rakazo/releases/download/v0.46.0/Rakazo-0.46.0.AppImage.sig" download rel="noopener">⬇ Rakazo-0.46.0.AppImage.sig</a><span class="muted">89 B</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Open-source Grok Bot alternative. Choose your own model and sandbox.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=autonomous-agents">#autonomous-agents</a><a class="tag" href="../../../index.html?q=chatgpt">#chatgpt</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=electron">#electron</a><a class="tag" href="../../../index.html?q=exact">#exact</a><a class="tag" href="../../../index.html?q=expo">#expo</a><a class="tag" href="../../../index.html?q=grok">#grok</a><a class="tag" href="../../../index.html?q=grok-bot">#grok-bot</a><a class="tag" href="../../../index.html?q=grok-bot-alternative">#grok-bot-alternative</a><a class="tag" href="../../../index.html?q=hermes-agent">#hermes-agent</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=openclaw-alternative">#openclaw-alternative</a><a class="tag" href="../../../index.html?q=personal-assistant">#personal-assistant</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">4 leituras · 12.741 agora</span></div>
@@ -124,13 +132,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="elie222/rakazo" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/elie222/rakazo/releases/download/android/rakazo.apk" download rel="noopener" title="Baixar o APK de rakazo (android · 130,5 MB)">⬇ Baixar APK (android · 130,5 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "elie222/rakazo", "name": "rakazo", "owner": "elie222", "description": "Open-source Grok Bot alternative. Choose your own model and sandbox.", "html_url": "https://github.com/elie222/rakazo", "homepage": "https://rakazo.com", "stars": 12741, "forks": 2276, "language": "TypeScript", "topics": ["ai-agents", "ai-assistant", "autonomous-agents", "chatgpt", "claude", "docker", "electron", "exact", "expo", "grok", "grok-bot", "grok-bot-alternative", "hermes-agent", "llm", "mcp", "open-source", "openclaw-alternative", "personal-assistant", "self-hosted", "typescript"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/3090527?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T07:55:10Z", "last_pushed": "2026-12-28T07:54:40Z", "created_at": "2026-08-13T06:28:56Z", "updated_at": "2026-12-28T07:47:32Z", "apk_url": "https://github.com/elie222/rakazo/releases/download/android/rakazo.apk", "apk_name": "rakazo.apk", "apk_size": 136831771, "apk_version": "android", "apk_checked_at": "2026-12-28T02:48:45Z", "release_tag": "v0.46.0", "release_name": "Rakazo v0.46.0", "release_body": "### Security\n\n- Shell, `browser_run` and `write_file` approvals now check exactly what runs. Hidden second commands, unlisted script attributes, flags that start programs or print secrets, and shell startup files no longer skip approval. An **Always allow** rule saved for the bot's own computer no longer applies to the owner's computer. See [approvals](docs/approvals.md).\n- Writes to git's config or hooks now go through approvals, and read-only shell commands run with git's file-system monitor turned off.\n- SMS, RCS and unknown carrier transports no longer prove who sent a message. Texts from the owner's linked number over these transports run under the **When you're away** approval mode, don't count as the owner's permission for Auto Review, and can't answer invites, redeem link codes or remove a bot with LEAVE. iMessage is unchanged, and STOP still works everywhere.\n- A link code sent from a chat that isn't linked yet now links only after the person there replies YES, so a shared link can't take over someone else's chat address.\n- On a Team Computer, only a Space owner can take control of the screen, open its terminal, reset it, or restore an earlier version. Plain members can still watch it and recover a broken computer.\n- Only a group's creator or a Space owner can delete a group or clear its history, and restoring an archived group no longer brings back bots the caller couldn't restore themselves.\n- A page shared by someone who left the Space or was deactivated stops opening for everyone else, and a reviewer's revision can no longer add abilities or live data sources to a page.\n- GitHub `check_suite` and `check_run` routines no longer wake on fork pull requests from a branch with a watched name.\n- Twelve more Space-owned tables are protected by Postgres row-level security.\n- **Desktop:** The app ignores debugger flags, checks its app archive against the signed hash, and can no longer be started as a Node interpreter.\n- **macOS:** The desktop app asks before a server's bots use Mail, Notes, Messages, Contacts, Calendar, Reminders or location, and confirms every text before it is sent. Access can be taken back.\n- **Mobile:** Single sign-on returns a one-time code instead of the session, so another app can't capture the sign-in.\n\n### Added\n\n- **When you're away** approval mode: choose a separate, equal or stricter approval level for routines, webhooks, bot messages and messages from other people. See [approvals](docs/approvals.md).\n- Organization admins can add custom HTTP headers to OpenAI-compatible model connections.\n- **Test model** checks whether a saved model on an OpenAI-compatible connection supports tools.\n- Settings → Voice → Self-hosted can use a saved OpenAI-compatible connection for speech.\n- ChatGPT Live can be connected in Voice settings without an OpenAI API key, GPT Live on ChatGPT sign-ins defaults to GPT Live 1.2, and realtime voice providers accept any call model ID.\n- ChatGPT connections support Daybreak, with a **Daybreak** toggle for accounts that have it.\n- Open a reply preview to read its conversation as a thread and keep chatting there.\n- Email approval cards are editable for every email, including connected Gmail, Outlook and other email apps, with **Cc**, **Bcc** and several **To** recipients.\n- Trial users who hit the media generation limit get a **Start plan now** card in chat.\n- **Android:** Google Play trial subscribers can tap **Start plan now** in Billing to start their paid plan right away.\n\n### Fixed\n\n- `browser_run` scripts now run in the tab the bot sees.\n- Computers whose filesystem turns read-only during setup are now treated as damaged and recover automatically.\n- **macOS:** Updates delete old bot computer images and download only the Apple silicon image, which frees many gigabytes on Macs without Docker.\n\n### Self-host upgrade notes\n\n- The source-checkout Compose stack (`infra/compose/docker-compose.yml`) now always runs with `NODE_ENV=production`. Placeholder secrets from `.env.exam", "release_date": "2026-12-27T09:40:32Z", "release_url": "https://github.com/elie222/rakazo/releases/tag/v0.46.0", "release_prerelease": 0, "release_assets": [{"name": "Rakazo-0.46.0-universal.dmg", "size": 270416284, "url": "https://github.com/elie222/rakazo/releases/download/v0.46.0/Rakazo-0.46.0-universal.dmg"}, {"name": "Rakazo-0.46.0.AppImage", "size": 169105072, "url": "https://github.com/elie222/rakazo/releases/download/v0.46.0/Rakazo-0.46.0.AppImage"}, {"name": "Rakazo-Setup-0.46.0.exe", "size": 152308056, "url": "https://github.com/elie222/rakazo/releases/download/v0.46.0/Rakazo-Setup-0.46.0.exe"}, {"name": "latest-linux.yml", "size": 367, "url": "https://github.com/elie222/rakazo/releases/download/v0.46.0/latest-linux.yml"}, {"name": "latest-mac.yml", "size": 518, "url": "https://github.com/elie222/rakazo/releases/download/v0.46.0/latest-mac.yml"}, {"name": "latest.yml", "size": 344, "url": "https://github.com/elie222/rakazo/releases/download/v0.46.0/latest.yml"}, {"name": "Rakazo-0.46.0-universal-mac.zip", "size": 260657961, "url": "https://github.com/elie222/rakazo/releases/download/v0.46.0/Rakazo-0.46.0-universal-mac.zip"}, {"name": "Rakazo-0.46.0-universal-mac.zip.blockmap", "size": 273497, "url": "https://github.com/elie222/rakazo/releases/download/v0.46.0/Rakazo-0.46.0-universal-mac.zip.blockmap"}, {"name": "Rakazo-0.46.0-universal.dmg.blockmap", "size": 283964, "url": "https://github.com/elie222/rakazo/releases/download/v0.46.0/Rakazo-0.46.0-universal.dmg.blockmap"}, {"name": "Rakazo-0.46.0.AppImage.sig", "size": 89, "url": "https://github.com/elie222/rakazo/releases/download/v0.46.0/Rakazo-0.46.0.AppImage.sig"}], "android_stores": [], "snapshots": [{"stars": 12715, "forks": 2271, "issues": 760, "at": "2026-12-27T22:52:19Z"}, {"stars": 12721, "forks": 2274, "issues": 776, "at": "2026-12-28T02:47:59Z"}, {"stars": 12721, "forks": 2274, "issues": 776, "at": "2026-12-28T02:48:50Z"}, {"stars": 12741, "forks": 2276, "issues": 780, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

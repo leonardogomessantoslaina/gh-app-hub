@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>piper1-gpl · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/168038120?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>piper1-gpl</h1>
-        <div class="muted">OHF-Voice · OHF-Voice/piper1-gpl</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/168038120?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>piper1-gpl</h1>
+          <div class="muted">OHF-Voice · OHF-Voice/piper1-gpl</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v1.9.2</span><span class="tag">Áudio &amp; Voz</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="OHF-Voice/piper1-gpl" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/OHF-Voice/piper1-gpl" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="OHF-Voice/piper1-gpl" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/OHF-Voice/piper1-gpl" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Áudio &amp; Voz</span>
-    </div>
-    <p class="about-text">Fast and local neural text-to-speech engine</p>
     <div class="metrics">
       <div class="metric"><b>★ 6.774</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 731</b><span>forks</span></div>
-      <div class="metric"><b>C++</b><span>linguagem principal</span></div>
+      <div class="metric"><b>C++</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>26/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>26/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -102,6 +96,20 @@ cd piper1-gpl</code></pre></div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/OHF-Voice/piper1-gpl/releases/download/v1.9.2/piper_tts-1.9.2-cp39-abi3-macosx_10_9_x86_64.whl" download rel="noopener">⬇ piper_tts-1.9.2-cp39-abi3-macosx_10_9_x86_64.whl</a><span class="muted">33,2 MB</span></li><li class="asset-item"><a href="https://github.com/OHF-Voice/piper1-gpl/releases/download/v1.9.2/piper_tts-1.9.2-cp39-abi3-macosx_11_0_arm64.whl" download rel="noopener">⬇ piper_tts-1.9.2-cp39-abi3-macosx_11_0_arm64.whl</a><span class="muted">33,2 MB</span></li><li class="asset-item"><a href="https://github.com/OHF-Voice/piper1-gpl/releases/download/v1.9.2/piper_tts-1.9.2-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.manylinux_2_28_aarch64.whl" download rel="noopener">⬇ piper_tts-1.9.2-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.manylinux_2_28_aarch64.whl</a><span class="muted">33,2 MB</span></li><li class="asset-item"><a href="https://github.com/OHF-Voice/piper1-gpl/releases/download/v1.9.2/piper_tts-1.9.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl" download rel="noopener">⬇ piper_tts-1.9.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl</a><span class="muted">33,2 MB</span></li><li class="asset-item"><a href="https://github.com/OHF-Voice/piper1-gpl/releases/download/v1.9.2/piper_tts-1.9.2-cp39-abi3-win_amd64.whl" download rel="noopener">⬇ piper_tts-1.9.2-cp39-abi3-win_amd64.whl</a><span class="muted">33,2 MB</span></li><li class="asset-item"><a href="https://github.com/OHF-Voice/piper1-gpl/releases/download/v1.9.2/piper_tts-1.9.2.tar.gz" download rel="noopener">⬇ piper_tts-1.9.2.tar.gz</a><span class="muted">23,8 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Áudio &amp; Voz</span>
+    </div>
+    <p class="about-text">Fast and local neural text-to-speech engine</p>
+    
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">8 leituras · 6.774 agora</span></div>
@@ -109,13 +117,22 @@ cd piper1-gpl</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="OHF-Voice/piper1-gpl" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/OHF-Voice/piper1-gpl" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "OHF-Voice/piper1-gpl", "name": "piper1-gpl", "owner": "OHF-Voice", "description": "Fast and local neural text-to-speech engine", "html_url": "https://github.com/OHF-Voice/piper1-gpl", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/168038120?v=4", "language": "C++", "license": "GPL-3.0", "topics": [], "stars": 6774, "forks": 731, "open_issues": 66, "created_at": "2025-03-28T21:47:10Z", "pushed_at": "2026-12-26T18:46:36Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T21:53:01Z", "release_tag": "v1.9.2", "release_name": "v1.9.2", "release_body": "- Give GPU memory back after each utterance when running on CUDA (#102)\n    - onnxruntime's CUDA memory arena grew to fit the longest utterance and kept that memory for as long as the voice was loaded, so after one long text `piper.http_server` and other long-running processes held gigabytes of GPU memory, and later runs could fail with CUDA out of memory\n    - Voices on CUDA now release the unused arena memory after every run; on an RTX 2080 Ti, a 163 s utterance left 4144 MiB in use before and 304 MiB now, with no change in synthesis time\n    - CPU inference is unchanged\n\n- Diacritize long Arabic text instead of failing\n    - Arabic voices raised `TashkeelError: Text length cannot exceed 12000` for any text over 12000 characters, so a long paragraph passed to `PiperVoice.synthesize` or `POST /synthesize` was not spoken\n    - Text over the limit is now diacritized in sentence chunks, as libtashkeel does; shorter text gives the same output as before\n\n- Put one word boundary between adjacent raw phoneme blocks\n    - `[[ a ]] [[ b ]]` gave two spaces between the blocks, so it did not produce the same phonemes as `[[ a b ]]`; it does now\n\n- Skip directories when looking for a voice model\n    - In the `piper` command and `piper.http_server`, a directory named like the voice (`-m voice` with a `voice/` directory in the current directory, or a `voice.onnx/` directory in an earlier `--data-dir`) was taken as the model and the voice failed to load; only files are considered now\n\n- Keep cached voices when a download comes back empty\n    - An empty response for the model or its config is now an error, so `piper.download_voices --force-redownload` no longer replaces a working voice with an empty file\n\n- Leave the model untouched when `piper.patch_voice_with_alignment --tensor-name` names a tensor that does not exist\n    - The model used to be saved anyway, and the patched file failed to load; the command now reports the missing tensor and exits with an error", "release_date": "2026-12-15T20:33:43Z", "release_url": "https://github.com/OHF-Voice/piper1-gpl/releases/tag/v1.9.2", "release_prerelease": false, "release_assets": [{"name": "piper_tts-1.9.2-cp39-abi3-macosx_10_9_x86_64.whl", "size": 34790544, "url": "https://github.com/OHF-Voice/piper1-gpl/releases/download/v1.9.2/piper_tts-1.9.2-cp39-abi3-macosx_10_9_x86_64.whl"}, {"name": "piper_tts-1.9.2-cp39-abi3-macosx_11_0_arm64.whl", "size": 34798340, "url": "https://github.com/OHF-Voice/piper1-gpl/releases/download/v1.9.2/piper_tts-1.9.2-cp39-abi3-macosx_11_0_arm64.whl"}, {"name": "piper_tts-1.9.2-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.manylinux_2_28_aarch64.whl", "size": 34810297, "url": "https://github.com/OHF-Voice/piper1-gpl/releases/download/v1.9.2/piper_tts-1.9.2-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.manylinux_2_28_aarch64.whl"}, {"name": "piper_tts-1.9.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl", "size": 34809967, "url": "https://github.com/OHF-Voice/piper1-gpl/releases/download/v1.9.2/piper_tts-1.9.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl"}, {"name": "piper_tts-1.9.2-cp39-abi3-win_amd64.whl", "size": 34802488, "url": "https://github.com/OHF-Voice/piper1-gpl/releases/download/v1.9.2/piper_tts-1.9.2-cp39-abi3-win_amd64.whl"}, {"name": "piper_tts-1.9.2.tar.gz", "size": 24986424, "url": "https://github.com/OHF-Voice/piper1-gpl/releases/download/v1.9.2/piper_tts-1.9.2.tar.gz"}], "android_stores": [], "group": "model", "category": "audio", "history": [["2026-12-24T13:11:48Z", 6737], ["2026-12-25T00:06:41Z", 6745], ["2026-12-25T19:27:59Z", 6752], ["2026-12-26T03:21:22Z", 6755], ["2026-12-26T20:48:32Z", 6760], ["2026-12-27T13:23:43Z", 6767], ["2026-12-27T19:55:47Z", 6773], ["2026-12-27T22:53:03Z", 6774]], "last_pushed": "2026-12-26T18:46:36Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 6737}, {"at": "2026-12-25T00:06:41Z", "stars": 6745}, {"at": "2026-12-25T19:27:59Z", "stars": 6752}, {"at": "2026-12-26T03:21:22Z", "stars": 6755}, {"at": "2026-12-26T20:48:32Z", "stars": 6760}, {"at": "2026-12-27T13:23:43Z", "stars": 6767}, {"at": "2026-12-27T19:55:47Z", "stars": 6773}, {"at": "2026-12-27T22:53:03Z", "stars": 6774}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

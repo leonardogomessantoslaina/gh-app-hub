@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>baserow · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/68540644?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>baserow</h1>
-        <div class="muted">baserow · baserow/baserow</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/68540644?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>baserow</h1>
+          <div class="muted">baserow · baserow/baserow</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">3.0.2</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="baserow/baserow" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://baserow.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/baserow/baserow" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="baserow/baserow" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://baserow.io" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/baserow/baserow" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Build databases, automations, apps &amp; agents with AI — no code.  Open source platform available on cloud and self-hosted. GDPR, HIPAA, SOC 2 compliant. Best Airtable alternative.</p>
     <div class="metrics">
       <div class="metric"><b>★ 6.613</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 814</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=airtable">#airtable</a><a class="tag" href="../../../index.html?q=airtable-alternative">#airtable-alternative</a><a class="tag" href="../../../index.html?q=airtable-replacement">#airtable-replacement</a><a class="tag" href="../../../index.html?q=application-builder">#application-builder</a><a class="tag" href="../../../index.html?q=automations">#automations</a><a class="tag" href="../../../index.html?q=dashboards">#dashboards</a><a class="tag" href="../../../index.html?q=database">#database</a><a class="tag" href="../../../index.html?q=low-code">#low-code</a><a class="tag" href="../../../index.html?q=no-code">#no-code</a><a class="tag" href="../../../index.html?q=no-code-database">#no-code-database</a><a class="tag" href="../../../index.html?q=no-code-platform">#no-code-platform</a><a class="tag" href="../../../index.html?q=online-database">#online-database</a><a class="tag" href="../../../index.html?q=postgresql">#postgresql</a><a class="tag" href="../../../index.html?q=restful-api">#restful-api</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=spreadsheet">#spreadsheet</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -109,6 +103,20 @@
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Build databases, automations, apps &amp; agents with AI — no code.  Open source platform available on cloud and self-hosted. GDPR, HIPAA, SOC 2 compliant. Best Airtable alternative.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=airtable">#airtable</a><a class="tag" href="../../../index.html?q=airtable-alternative">#airtable-alternative</a><a class="tag" href="../../../index.html?q=airtable-replacement">#airtable-replacement</a><a class="tag" href="../../../index.html?q=application-builder">#application-builder</a><a class="tag" href="../../../index.html?q=automations">#automations</a><a class="tag" href="../../../index.html?q=dashboards">#dashboards</a><a class="tag" href="../../../index.html?q=database">#database</a><a class="tag" href="../../../index.html?q=low-code">#low-code</a><a class="tag" href="../../../index.html?q=no-code">#no-code</a><a class="tag" href="../../../index.html?q=no-code-database">#no-code-database</a><a class="tag" href="../../../index.html?q=no-code-platform">#no-code-platform</a><a class="tag" href="../../../index.html?q=online-database">#online-database</a><a class="tag" href="../../../index.html?q=postgresql">#postgresql</a><a class="tag" href="../../../index.html?q=restful-api">#restful-api</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=spreadsheet">#spreadsheet</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 6.613 agora</span></div>
@@ -116,13 +124,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="baserow/baserow" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://baserow.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "baserow/baserow", "name": "baserow", "owner": "baserow", "description": "Build databases, automations, apps & agents with AI — no code.  Open source platform available on cloud and self-hosted. GDPR, HIPAA, SOC 2 compliant. Best Airtable alternative.", "html_url": "https://github.com/baserow/baserow", "homepage": "https://baserow.io", "stars": 6613, "forks": 814, "language": "Python", "topics": ["airtable", "airtable-alternative", "airtable-replacement", "application-builder", "automations", "dashboards", "database", "low-code", "no-code", "no-code-database", "no-code-platform", "online-database", "postgresql", "restful-api", "self-hosted", "spreadsheet"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/68540644?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T02:49:07Z", "last_pushed": "2026-12-28T00:41:39Z", "created_at": "2020-07-20T09:32:04Z", "updated_at": "2026-12-28T01:38:12Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:54:33Z", "release_tag": "3.0.2", "release_name": "3.0.2", "release_body": "### New features\r\n* [Integration] Send Microsoft Teams messages to channels and chats from Application Builder buttons and automations, as a connected Microsoft account. [#6588](https://github.com/baserow/baserow/issues/6588)\r\n* [Integration] Adds Gmail email actions to automations, applications and database buttons [#6589](https://github.com/baserow/baserow/issues/6589)\r\n* [Builder] Adds a duration input element to the application builder [#5325](https://github.com/baserow/baserow/issues/5325)\r\n* [Core] The MCP server settings now warn that key based endpoint URLs are deprecated and will be removed in a future release; connect MCP clients with OAuth instead.\r\n* [Core] Docker workers can run background tasks on threads [#6931](https://github.com/baserow/baserow/issues/6931)\r\n  * Docker workers can opt in with BASEROW_CELERY_POOL=threads. Prefork remains the default.\r\n* [Core] Edit an integration straight from its connection dropdown\r\n* [Builder] Make the application builder HTML element available on the Advanced plan, not only on Enterprise\r\n\r\n### Bug fixes\r\n* [Database] Fix emptying the trash failing on tables and single select fields [#7117](https://github.com/baserow/baserow/issues/7117)\r\n* [Database] Fix submitting a shared form that the browser translated while it loaded [#7121](https://github.com/baserow/baserow/issues/7121)\r\n* [Core] Fix error pages being reported as errors when the browser blocks the analytics script [#7127](https://github.com/baserow/baserow/issues/7127)\r\n* [Core] Fix trash purge runs failing when a new run starts while the previous one is still running [#7140](https://github.com/baserow/baserow/issues/7140)\r\n* [Database] Fix picking a date in an empty date and time cell filling in the wrong current time [#7145](https://github.com/baserow/baserow/issues/7145)\r\n* [Database] Fix grid column and row drags repeating the last move and throwing errors after switching tables [#7151](https://github.com/baserow/baserow/issues/7151)\r\n* [Database] Fix copying a database token or an invite link showing Copied! when the browser refused the copy [#7168](https://github.com/baserow/baserow/issues/7168)\r\n* [Core] Real-time connections no longer close when a row is opened after a field type change [#7170](https://github.com/baserow/baserow/issues/7170)\r\n* [Database] Fix the error shown when leaving the page while a field is still saving, and keep the page and a button field's action edits in line with the save. [#7172](https://github.com/baserow/baserow/issues/7172)\r\n* [Core] Fix a failed tracing context detach after a client disconnect being reported as an error [#7175](https://github.com/baserow/baserow/issues/7175)\r\n* [Database] Fix the form view's cover image and logo areas staying on \"Drop here\" after dragging a file over them and away, or dropping a file that is not an image [#7177](https://github.com/baserow/baserow/issues/7177)\r\n* [Database] Fix adding a row to a grid group filtered by its link to table field failing and not saving the row [#7181](https://github.com/baserow/baserow/issues/7181)\r\n* [Builder] Saving a builder or automation formula that calls an unknown function is now refused with a validation error naming the function instead of a server error [#7194](https://github.com/baserow/baserow/issues/7194)\r\n* [Database] Fix clicking a table in the database API docs menu while the page is still loading throwing an error [#7196](https://github.com/baserow/baserow/issues/7196)\r\n* [Core] MCP server no longer reports an error when an MCP client hangs up while sending a request, on both the /mcp and the older SSE message endpoint [#7198](https://github.com/baserow/baserow/issues/7198)\r\n* [Database] Fix copying cells in a shared grid view shown in a frame on another website [#7123](https://github.com/baserow/baserow/issues/7123)\r\n* [Database] Fix gallery views throwing an error on every click after a card release was lost [#7129](https://github.com/baserow/baserow/issues/7129)\r\n* [Core] Fixed the MCP server se", "release_date": "2026-12-17T20:36:12Z", "release_url": "https://github.com/baserow/baserow/releases/tag/3.0.2", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 6612, "forks": 814, "issues": 1240, "at": "2026-12-27T22:52:19Z"}, {"stars": 6613, "forks": 814, "issues": 1245, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

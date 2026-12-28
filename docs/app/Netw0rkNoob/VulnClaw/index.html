@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>VulnClaw · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/295836400?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>VulnClaw</h1>
-        <div class="muted">Netw0rkNoob · Netw0rkNoob/VulnClaw</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/295836400?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>VulnClaw</h1>
+          <div class="muted">Netw0rkNoob · Netw0rkNoob/VulnClaw</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.4.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Netw0rkNoob/VulnClaw" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://unclecheng-li.github.io/vulnclaw.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Netw0rkNoob/VulnClaw" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Netw0rkNoob/VulnClaw" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://unclecheng-li.github.io/vulnclaw.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/Netw0rkNoob/VulnClaw" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">基于 AI Agent + MCP 工具链 + 渗透 Skill 编排， 配合大语言模型， 自然语言输入 → 自动完成「信息收集 → 漏洞发现 → 漏洞利用 → 报告生成」全流程。</p>
     <div class="metrics">
       <div class="metric"><b>★ 4.126</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 587</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>30/10/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>30/10/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-tools">#ai-tools</a><a class="tag" href="../../../index.html?q=ctf">#ctf</a><a class="tag" href="../../../index.html?q=cybersecurity">#cybersecurity</a><a class="tag" href="../../../index.html?q=openclaw">#openclaw</a><a class="tag" href="../../../index.html?q=penetration-testing">#penetration-testing</a><a class="tag" href="../../../index.html?q=penetration-testing-tools">#penetration-testing-tools</a><a class="tag" href="../../../index.html?q=security-tools">#security-tools</a><a class="tag" href="../../../index.html?q=skill">#skill</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -103,6 +97,20 @@ pip install vulnclaw==0.4.1
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Netw0rkNoob/VulnClaw/releases/download/v0.4.1/vulnclaw-0.4.1-py3-none-any.whl" download rel="noopener">⬇ vulnclaw-0.4.1-py3-none-any.whl</a><span class="muted">1,6 MB</span></li><li class="asset-item"><a href="https://github.com/Netw0rkNoob/VulnClaw/releases/download/v0.4.1/vulnclaw-0.4.1.tar.gz" download rel="noopener">⬇ vulnclaw-0.4.1.tar.gz</a><span class="muted">1,8 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">基于 AI Agent + MCP 工具链 + 渗透 Skill 编排， 配合大语言模型， 自然语言输入 → 自动完成「信息收集 → 漏洞发现 → 漏洞利用 → 报告生成」全流程。</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-tools">#ai-tools</a><a class="tag" href="../../../index.html?q=ctf">#ctf</a><a class="tag" href="../../../index.html?q=cybersecurity">#cybersecurity</a><a class="tag" href="../../../index.html?q=openclaw">#openclaw</a><a class="tag" href="../../../index.html?q=penetration-testing">#penetration-testing</a><a class="tag" href="../../../index.html?q=penetration-testing-tools">#penetration-testing-tools</a><a class="tag" href="../../../index.html?q=security-tools">#security-tools</a><a class="tag" href="../../../index.html?q=skill">#skill</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 4.126 agora</span></div>
@@ -110,13 +118,22 @@ pip install vulnclaw==0.4.1
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Netw0rkNoob/VulnClaw" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://unclecheng-li.github.io/vulnclaw.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "Netw0rkNoob/VulnClaw", "name": "VulnClaw", "owner": "Netw0rkNoob", "description": "基于 AI Agent + MCP 工具链 + 渗透 Skill 编排， 配合大语言模型， 自然语言输入 → 自动完成「信息收集 → 漏洞发现 → 漏洞利用 → 报告生成」全流程。", "html_url": "https://github.com/Netw0rkNoob/VulnClaw", "homepage": "https://unclecheng-li.github.io/vulnclaw.com", "stars": 4126, "forks": 587, "language": "Python", "topics": ["ai", "ai-agent", "ai-tools", "ctf", "cybersecurity", "openclaw", "penetration-testing", "penetration-testing-tools", "security-tools", "skill"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/295836400?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:22Z", "last_synced": "2026-12-28T02:49:03Z", "last_pushed": "2026-10-30T02:50:40Z", "created_at": "2026-04-18T13:02:17Z", "updated_at": "2026-12-27T22:03:55Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:56:24Z", "release_tag": "v0.4.1", "release_name": "v0.4.1", "release_body": "# VulnClaw v0.4.1\n\nWindows TUI 粘贴/闪退修复 + REPL LLM 错误显示。\n\n## 修复与改进\n\n- **修复 Windows TUI 无法粘贴** — Windows 无 bracketed paste（crossterm 0.28 仅在 Unix 解析该序列），`Ctrl+V` 此前落入空分支被静默丢弃；现在 `Ctrl+V` / `Shift+Insert` / 鼠标右键三个触发器均直接读取系统剪贴板粘贴到输入框（#296）\n- **剪贴板访问改为 Win32 API 直调** — TUI 的复制/粘贴不再通过 powershell.exe 子进程（每次需 1-3 秒 .NET 冷启动），改为 FFI 直调 `OpenClipboard`/`GetClipboardData`/`SetClipboardData`，微秒级完成且零新增依赖；同时消除复制路径的临时文件落盘（#296）\n- **修复剪贴板子进程隐藏 TUI 窗口的问题** — 从 TUI 内 spawn powershell.exe 时 `-WindowStyle Hidden` 会隐藏 TUI 自身的共享控制台窗口（表现为按粘贴键整个窗口\"消失\"）；全部剪贴板子进程改用 `CREATE_NO_WINDOW` 创建标志（#296）\n- **修复 Windows 最大化/全屏切换闪退** — 控制台缓冲区重建/ConPTY 管道瞬断期间的 size/draw/poll/read 错误不再直接退出进程：瞬时错误按 75ms 退避重试（连续 40 次上限），单帧渲染 panic 仅跳过该帧；致命路径跳过 ratatui Terminal Drop 的 stderr 打印并改为写 `%TEMP%\\vulnclaw-tui-panic.log` 后干净退出；resize 后退避一帧避免与 conhost 内部重排竞态（#298）\n- **新增 TUI `/config` LLM 设置交互界面** — provider 模板、模型、API key 等字段可在 TUI 内直接编辑并保存（#291）\n- **修复单轮 REPL 聊天不显示 LLM 错误** — 单轮对话中 LLM 调用失败此前静默无输出，现在错误信息直接展示（#292）\n- **修复报告重放示例的请求字段** — fetch 重放示例保留完整请求字段，覆盖请求体同时同步更新 Content-Length（#283、#287）\n- **修复 docker 构建缺 `protocol/` 目录** — hatchling force-include 在镜像构建中可正确解析（#285）\n- **修复 openai<1.55.3 + httpx>=0.28 组合的 proxies TypeError** — 依赖组合守卫（#289）\n\n## 安装\n\n```bash\npip install vulnclaw==0.4.1\n```\n\n**Full Changelog**: https://github.com/Netw0rkNoob/VulnClaw/compare/v0.4.0...v0.4.1", "release_date": "2026-10-06T05:26:08Z", "release_url": "https://github.com/Netw0rkNoob/VulnClaw/releases/tag/v0.4.1", "release_prerelease": 0, "release_assets": [{"name": "vulnclaw-0.4.1-py3-none-any.whl", "size": 1686281, "url": "https://github.com/Netw0rkNoob/VulnClaw/releases/download/v0.4.1/vulnclaw-0.4.1-py3-none-any.whl"}, {"name": "vulnclaw-0.4.1.tar.gz", "size": 1851035, "url": "https://github.com/Netw0rkNoob/VulnClaw/releases/download/v0.4.1/vulnclaw-0.4.1.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 4126, "forks": 587, "issues": 18, "at": "2026-12-27T22:52:19Z"}, {"stars": 4126, "forks": 587, "issues": 18, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

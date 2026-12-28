@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>venom · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/1698434?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>venom</h1>
-        <div class="muted">ovh · ovh/venom</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/1698434?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>venom</h1>
+          <div class="muted">ovh · ovh/venom</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v1.3.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ovh/venom" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/ovh/venom" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ovh/venom" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/ovh/venom" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">🐍 Manage and run your integration tests with efficiency - Venom run executors (script, HTTP Request, web, imap, etc... ) and assertions</p>
     <div class="metrics">
       <div class="metric"><b>★ 1.237</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 181</b><span>forks</span></div>
-      <div class="metric"><b>Go</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>18/11/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>18/11/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=cli-app">#cli-app</a><a class="tag" href="../../../index.html?q=command">#command</a><a class="tag" href="../../../index.html?q=command-line">#command-line</a><a class="tag" href="../../../index.html?q=golang-application">#golang-application</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=integration-testing">#integration-testing</a><a class="tag" href="../../../index.html?q=test">#test</a><a class="tag" href="../../../index.html?q=testing">#testing</a><a class="tag" href="../../../index.html?q=xunit">#xunit</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -136,6 +130,20 @@ cd venom</code></pre></div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/ovh/venom/releases/download/v1.3.0/venom.windows-amd64.exe" download rel="noopener">⬇ venom.windows-amd64.exe</a><span class="muted">62,1 MB</span></li><li class="asset-item"><a href="https://github.com/ovh/venom/releases/download/v1.3.0/venom.darwin-amd64" download rel="noopener">⬇ venom.darwin-amd64</a><span class="muted">62,9 MB</span></li><li class="asset-item"><a href="https://github.com/ovh/venom/releases/download/v1.3.0/venom.darwin-arm64" download rel="noopener">⬇ venom.darwin-arm64</a><span class="muted">60,2 MB</span></li><li class="asset-item"><a href="https://github.com/ovh/venom/releases/download/v1.3.0/venom.freebsd-amd64" download rel="noopener">⬇ venom.freebsd-amd64</a><span class="muted">60,9 MB</span></li><li class="asset-item"><a href="https://github.com/ovh/venom/releases/download/v1.3.0/venom.linux-386" download rel="noopener">⬇ venom.linux-386</a><span class="muted">56,4 MB</span></li><li class="asset-item"><a href="https://github.com/ovh/venom/releases/download/v1.3.0/venom.linux-amd64" download rel="noopener">⬇ venom.linux-amd64</a><span class="muted">61,0 MB</span></li><li class="asset-item"><a href="https://github.com/ovh/venom/releases/download/v1.3.0/venom.linux-arm" download rel="noopener">⬇ venom.linux-arm</a><span class="muted">55,6 MB</span></li><li class="asset-item"><a href="https://github.com/ovh/venom/releases/download/v1.3.0/venom.linux-arm64" download rel="noopener">⬇ venom.linux-arm64</a><span class="muted">57,7 MB</span></li><li class="asset-item"><a href="https://github.com/ovh/venom/releases/download/v1.3.0/venom.linux-ppc64le" download rel="noopener">⬇ venom.linux-ppc64le</a><span class="muted">60,2 MB</span></li><li class="asset-item"><a href="https://github.com/ovh/venom/releases/download/v1.3.0/venom.openbsd-amd64" download rel="noopener">⬇ venom.openbsd-amd64</a><span class="muted">60,8 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">🐍 Manage and run your integration tests with efficiency - Venom run executors (script, HTTP Request, web, imap, etc... ) and assertions</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=cli-app">#cli-app</a><a class="tag" href="../../../index.html?q=command">#command</a><a class="tag" href="../../../index.html?q=command-line">#command-line</a><a class="tag" href="../../../index.html?q=golang-application">#golang-application</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=integration-testing">#integration-testing</a><a class="tag" href="../../../index.html?q=test">#test</a><a class="tag" href="../../../index.html?q=testing">#testing</a><a class="tag" href="../../../index.html?q=xunit">#xunit</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">60 leituras · 1.237 agora</span></div>
@@ -143,13 +151,22 @@ cd venom</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="ovh/venom" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/ovh/venom" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "ovh/venom", "name": "venom", "owner": "ovh", "description": "🐍 Manage and run your integration tests with efficiency - Venom run executors (script, HTTP Request, web, imap, etc... ) and assertions", "html_url": "https://github.com/ovh/venom", "homepage": "", "stars": 1237, "forks": 181, "language": "Go", "topics": ["cli", "cli-app", "command", "command-line", "golang-application", "hacktoberfest", "integration-testing", "test", "testing", "xunit"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/1698434?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:47Z", "last_synced": "2026-12-28T07:55:08Z", "last_pushed": "2026-11-18T14:34:25Z", "created_at": "2017-02-17T10:27:52Z", "updated_at": "2026-12-27T04:41:07Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:08:57Z", "release_tag": "v1.3.0", "release_name": "Venom v1.3.0", "release_body": "## What's Changed (Highlights)\r\n\r\n### New executors & protocol support\r\n- **Couchbase executor**: added a new Couchbase executor. https://github.com/ovh/venom/pull/852 https://github.com/ovh/venom/pull/853\r\n- **RabbitMQ**: added RPC support https://github.com/ovh/venom/pull/798 and fixed channel initialization for message publishing https://github.com/ovh/venom/pull/809\r\n- **Redis executor**: added ACL authentication support. https://github.com/ovh/venom/pull/784\r\n- **HTTP executor**: added cookies support on redirects. https://github.com/ovh/venom/pull/866\r\n- **OVH API**: added OAuth2 authentication support. https://github.com/ovh/venom/pull/873\r\n- **gRPC**: reflection support for both v1 and v1alpha. https://github.com/ovh/venom/pull/882\r\n\r\n### Assertions & test features\r\n- New assertion **`ShouldNotJSONEqual`**. https://github.com/ovh/venom/pull/863\r\n- Support for custom assertions. https://github.com/ovh/venom/pull/891\r\n- Added built-in variable **`totalSteps`** for test cases and test suites. https://github.com/ovh/venom/pull/812\r\n- Improved skip condition evaluation by including previous step variables. https://github.com/ovh/venom/pull/833\r\n- Fixed handling of already escaped quotes in test cases. https://github.com/ovh/venom/pull/872\r\n\r\n### Logs & reports\r\n- Log test step output variables on failure. https://github.com/ovh/venom/pull/837\r\n- Improved log levels in core execution. https://github.com/ovh/venom/pull/893\r\n- HTML report improvements: proper rendering of complex assertions https://github.com/ovh/venom/pull/857 and cross-platform path handling https://github.com/ovh/venom/pull/856\r\n\r\n### Performance & stability\r\n- Improved user executors performance. https://github.com/ovh/venom/pull/831\r\n- Fixed user executor variable checks and library path resolution issues. https://github.com/ovh/venom/pull/871 https://github.com/ovh/venom/pull/867\r\n- Fixed retry delay handling to start waiting from the first retry. https://github.com/ovh/venom/pull/878\r\n- Fixed `__Len__` and `__Type__` extract behavior. https://github.com/ovh/venom/pull/894\r\n\r\n### Build, packaging & distribution\r\n- Windows binaries are now generated with the `.exe` extension. https://github.com/ovh/venom/pull/792\r\n- Copy venom binary to a standard installation location. https://github.com/ovh/venom/pull/813\r\n- Docker image updated to Alpine 3.21. https://github.com/ovh/venom/pull/851\r\n\r\n### Refactoring & dependency updates\r\n- Removed dependency on `ovh/cds/sdk/interpolate`. https://github.com/ovh/venom/pull/849\r\n- Internal assertion refactoring (`ShouldNotExist`). https://github.com/ovh/venom/pull/805\r\n- Dependency updates, including `golang.org/x/oauth2`. https://github.com/ovh/venom/pull/879\r\n\r\n## New Contributors\r\n* @sbraz made their first contribution in https://github.com/ovh/venom/pull/789\r\n* @bastienwirtz made their first contribution in https://github.com/ovh/venom/pull/784\r\n* @zalgonoise made their first contribution in https://github.com/ovh/venom/pull/792\r\n* @docknight made their first contribution in https://github.com/ovh/venom/pull/798\r\n* @09bassOp made their first contribution in https://github.com/ovh/venom/pull/814\r\n* @ovh-cds made their first contribution in https://github.com/ovh/venom/pull/844\r\n* @c-roussel made their first contribution in https://github.com/ovh/venom/pull/836\r\n* @iisteev made their first contribution in https://github.com/ovh/venom/pull/833\r\n* @alexGNX made their first contribution in https://github.com/ovh/venom/pull/831\r\n* @peczenyj made their first contribution in https://github.com/ovh/venom/pull/848\r\n* @shanestillwell made their first contribution in https://github.com/ovh/venom/pull/850\r\n* @ncharaf made their first contribution in https://github.com/ovh/venom/pull/859\r\n* @Crocmagnon made their first contribution in https://github.com/ovh/venom/pull/866\r\n* @quangson137 made their first contribution in https://github.com/ovh/venom/pull/882\r\n* @Darya-Tolmeneva made their first contribution in https://github.com/ovh", "release_date": "2026-01-06T10:21:26Z", "release_url": "https://github.com/ovh/venom/releases/tag/v1.3.0", "release_prerelease": 0, "release_assets": [{"name": "venom.windows-amd64.exe", "size": 65077248, "url": "https://github.com/ovh/venom/releases/download/v1.3.0/venom.windows-amd64.exe"}, {"name": "venom.darwin-amd64", "size": 65979344, "url": "https://github.com/ovh/venom/releases/download/v1.3.0/venom.darwin-amd64"}, {"name": "venom.darwin-arm64", "size": 63090754, "url": "https://github.com/ovh/venom/releases/download/v1.3.0/venom.darwin-arm64"}, {"name": "venom.freebsd-amd64", "size": 63809341, "url": "https://github.com/ovh/venom/releases/download/v1.3.0/venom.freebsd-amd64"}, {"name": "venom.linux-386", "size": 59191515, "url": "https://github.com/ovh/venom/releases/download/v1.3.0/venom.linux-386"}, {"name": "venom.linux-amd64", "size": 63978022, "url": "https://github.com/ovh/venom/releases/download/v1.3.0/venom.linux-amd64"}, {"name": "venom.linux-arm", "size": 58306398, "url": "https://github.com/ovh/venom/releases/download/v1.3.0/venom.linux-arm"}, {"name": "venom.linux-arm64", "size": 60540780, "url": "https://github.com/ovh/venom/releases/download/v1.3.0/venom.linux-arm64"}, {"name": "venom.linux-ppc64le", "size": 63099914, "url": "https://github.com/ovh/venom/releases/download/v1.3.0/venom.linux-ppc64le"}, {"name": "venom.openbsd-amd64", "size": 63799648, "url": "https://github.com/ovh/venom/releases/download/v1.3.0/venom.openbsd-amd64"}], "android_stores": [], "snapshots": [{"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-24T19:46:37Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-24T19:47:03Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-24T19:47:28Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T00:05:29Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T00:05:53Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T00:06:18Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T05:50:47Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T05:51:11Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T05:51:35Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T13:33:23Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T13:33:48Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T13:34:13Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T19:26:51Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T19:27:15Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T19:27:38Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T19:36:22Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T19:36:49Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T19:37:15Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T23:32:59Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T23:33:25Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-25T23:33:50Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-26T03:20:08Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-26T03:20:34Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-26T03:20:59Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-26T10:33:50Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-26T10:34:18Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-26T10:34:45Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-26T16:38:02Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-26T16:38:29Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-26T16:38:56Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-26T20:47:17Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-26T20:47:45Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-26T20:48:10Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-27T00:36:18Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-27T00:36:46Z"}, {"stars": 1238, "forks": 181, "issues": 39, "at": "2026-12-27T00:37:12Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T06:32:33Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T06:32:59Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T06:33:26Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T13:22:27Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T13:22:54Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T13:23:20Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T13:55:05Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T13:55:31Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T13:55:57Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T18:49:56Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T18:50:22Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T18:50:50Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T19:52:50Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T19:53:58Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T19:54:56Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T21:49:23Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T21:50:16Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T21:51:07Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T22:07:40Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T22:08:30Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T22:09:17Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-27T22:50:41Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-28T02:46:53Z"}, {"stars": 1237, "forks": 181, "issues": 39, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

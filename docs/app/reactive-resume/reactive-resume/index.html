@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>reactive-resume · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/245328954?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>reactive-resume</h1>
-        <div class="muted">reactive-resume · reactive-resume/reactive-resume</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/245328954?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>reactive-resume</h1>
+          <div class="muted">reactive-resume · reactive-resume/reactive-resume</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (android-386 · 128,5 MB)">⬇ APK</span><span class="release-tag">v6.1.4</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/reactive-resume/reactive-resume/releases/download/android-386/reactive-resume-android-1.0.3-386.apk" download rel="noopener" title="Baixar o APK de reactive-resume (android-386 · 128,5 MB)">⬇ Baixar APK (android-386 · 128,5 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="reactive-resume/reactive-resume" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://rxresu.me" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/reactive-resume/reactive-resume" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/reactive-resume/reactive-resume/releases/download/android-386/reactive-resume-android-1.0.3-386.apk" download rel="noopener" title="Baixar o APK de reactive-resume (android-386 · 128,5 MB)">⬇ Baixar APK (android-386 · 128,5 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="reactive-resume/reactive-resume" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://rxresu.me" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/reactive-resume/reactive-resume" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out today!</p>
     <div class="metrics">
       <div class="metric"><b>★ 47.001</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 5.074</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent-skills">#agent-skills</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=dsh-plugin">#dsh-plugin</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=javascript">#javascript</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=react">#react</a><a class="tag" href="../../../index.html?q=resume-builder">#resume-builder</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -107,6 +101,20 @@
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out today!</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent-skills">#agent-skills</a><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=dsh-plugin">#dsh-plugin</a><a class="tag" href="../../../index.html?q=hacktoberfest">#hacktoberfest</a><a class="tag" href="../../../index.html?q=javascript">#javascript</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=react">#react</a><a class="tag" href="../../../index.html?q=resume-builder">#resume-builder</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 47.001 agora</span></div>
@@ -114,13 +122,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="reactive-resume/reactive-resume" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/reactive-resume/reactive-resume/releases/download/android-386/reactive-resume-android-1.0.3-386.apk" download rel="noopener" title="Baixar o APK de reactive-resume (android-386 · 128,5 MB)">⬇ Baixar APK (android-386 · 128,5 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "reactive-resume/reactive-resume", "name": "reactive-resume", "owner": "reactive-resume", "description": "A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out today!", "html_url": "https://github.com/reactive-resume/reactive-resume", "homepage": "https://rxresu.me", "stars": 47001, "forks": 5074, "language": "TypeScript", "topics": ["agent-skills", "ai", "dsh-plugin", "hacktoberfest", "javascript", "mcp-server", "react", "resume-builder", "self-hosted", "typescript"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/245328954?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:49Z", "last_synced": "2026-12-27T22:50:53Z", "last_pushed": "2026-12-27T16:49:30Z", "created_at": "2020-03-25T14:08:22Z", "updated_at": "2026-12-27T22:50:27Z", "apk_url": "https://github.com/reactive-resume/reactive-resume/releases/download/android-386/reactive-resume-android-1.0.3-386.apk", "apk_name": "reactive-resume-android-1.0.3-386.apk", "apk_size": 134740780, "apk_version": "android-386", "apk_checked_at": "2026-12-27T22:51:07Z", "release_tag": "v6.1.4", "release_name": "v6.1.4", "release_body": "## Highlights\n\n- **Set each page margin separately.** Choose **Set each side** in Page settings to adjust one edge without moving the others. PDF, Word and OpenDocument exports use the same margins. Thanks to @Ali-Mostaghimi. [7c3b7f1df](https://github.com/reactive-resume/reactive-resume/commit/7c3b7f1df)\n- **Choose when to approve sharing.** The assistant can ask every time, once per kind of data (the default) or once for all kinds of data on a connection. Voice models and web services need separate approval, and changes to the key, model or address trigger a new prompt. [73adefff9](https://github.com/reactive-resume/reactive-resume/commit/73adefff9) [f93cf6b00](https://github.com/reactive-resume/reactive-resume/commit/f93cf6b00)\n- **Review jobs as you browse.** Preview and correct a posting in the desktop extension before saving it to Applications. When filling an employer’s form, choose which fields to share. [acad54a0b](https://github.com/reactive-resume/reactive-resume/commit/acad54a0b)\n\n## Resume Builder\n\n- Added an optional line under each company name in Experience so you can explain what the company does. Thanks to @Ali-Mostaghimi. [1bc945a6c](https://github.com/reactive-resume/reactive-resume/commit/1bc945a6c)\n- Added the compact `MM/YY` date format and made Carlito and Arimo easier to find by searching for Calibri and Arial. [730f099a4](https://github.com/reactive-resume/reactive-resume/commit/730f099a4) [821fc2e52](https://github.com/reactive-resume/reactive-resume/commit/821fc2e52)\n- Fixed custom styles for header icon colors and alignment in PDFs. [ce5f89fa5](https://github.com/reactive-resume/reactive-resume/commit/ce5f89fa5)\n\n## Import & Export\n\n- Preserved custom fields and project descriptions from v4 resumes and treated `null` values as missing fields in JSON Resume files. Thanks to @Claniel. [ea4a101d6](https://github.com/reactive-resume/reactive-resume/commit/ea4a101d6) [0e6fe0713](https://github.com/reactive-resume/reactive-resume/commit/0e6fe0713)\n- Flagged missing Chinese text when reviewing PDF and Word imports, including sentences without spaces. Thanks to @mmy-001. [c881be666](https://github.com/reactive-resume/reactive-resume/commit/c881be666)\n- Kept draft entries out of Markdown, Word and OpenDocument downloads and restored sender details in Markdown cover letters. Thanks to @quatrecentdouze and @santhiprakash. [06d08b8f3](https://github.com/reactive-resume/reactive-resume/commit/06d08b8f3) [a418112da](https://github.com/reactive-resume/reactive-resume/commit/a418112da)\n- Included archived cover letters in account exports. Thanks to @wchuan-tech. [f642b44b4](https://github.com/reactive-resume/reactive-resume/commit/f642b44b4)\n\n## Applications & Career\n\n- Added an option to show salaries in the Applications list and fixed entry of amounts with thousands separators in languages such as Spanish and Polish. Thanks to @rafiferdos. [f9e51412b](https://github.com/reactive-resume/reactive-resume/commit/f9e51412b) [89f008028](https://github.com/reactive-resume/reactive-resume/commit/89f008028)\n- Used your account time zone for interview and application dates in the workspace header. Fixed closed jobs appearing as sent on mobile when you never applied. Thanks to @santhiprakash. [64be9cc9a](https://github.com/reactive-resume/reactive-resume/commit/64be9cc9a) [70dc65481](https://github.com/reactive-resume/reactive-resume/commit/70dc65481)\n- Started job discovery with one focused search and restored role suggestions for resumes with facts you asked the coach to forget. [76209ae78](https://github.com/reactive-resume/reactive-resume/commit/76209ae78) [6f74dd356](https://github.com/reactive-resume/reactive-resume/commit/6f74dd356)\n- Fixed scrolling in long coach conversations. Connected MCP clients can now save interview debriefs. [9aca22ed9](https://github.com/reactive-resume/reactive-resume/commit/9aca22ed9) [430887cdd](https://github.com/reactive-resume/reactive-resume/commit/430887cdd)\n\n## Performance & Self-H", "release_date": "2026-12-27T16:45:18Z", "release_url": "https://github.com/reactive-resume/reactive-resume/releases/tag/v6.1.4", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 46896, "forks": 5059, "issues": 34, "at": "2026-12-24T19:46:37Z"}, {"stars": 46896, "forks": 5059, "issues": 34, "at": "2026-12-24T19:47:03Z"}, {"stars": 46896, "forks": 5059, "issues": 34, "at": "2026-12-24T19:47:28Z"}, {"stars": 46906, "forks": 5060, "issues": 35, "at": "2026-12-25T00:05:29Z"}, {"stars": 46907, "forks": 5060, "issues": 35, "at": "2026-12-25T00:05:53Z"}, {"stars": 46907, "forks": 5060, "issues": 35, "at": "2026-12-25T00:06:18Z"}, {"stars": 46937, "forks": 5063, "issues": 37, "at": "2026-12-25T05:50:47Z"}, {"stars": 46937, "forks": 5063, "issues": 37, "at": "2026-12-25T05:51:11Z"}, {"stars": 46937, "forks": 5063, "issues": 37, "at": "2026-12-25T05:51:35Z"}, {"stars": 46958, "forks": 5068, "issues": 40, "at": "2026-12-25T13:33:23Z"}, {"stars": 46958, "forks": 5068, "issues": 40, "at": "2026-12-25T13:33:48Z"}, {"stars": 46958, "forks": 5068, "issues": 40, "at": "2026-12-25T13:34:13Z"}, {"stars": 46964, "forks": 5069, "issues": 40, "at": "2026-12-25T19:26:51Z"}, {"stars": 46964, "forks": 5069, "issues": 40, "at": "2026-12-25T19:27:15Z"}, {"stars": 46964, "forks": 5069, "issues": 40, "at": "2026-12-25T19:27:38Z"}, {"stars": 46964, "forks": 5069, "issues": 40, "at": "2026-12-25T19:36:22Z"}, {"stars": 46964, "forks": 5069, "issues": 40, "at": "2026-12-25T19:36:49Z"}, {"stars": 46964, "forks": 5069, "issues": 40, "at": "2026-12-25T19:37:15Z"}, {"stars": 46964, "forks": 5070, "issues": 40, "at": "2026-12-25T23:32:59Z"}, {"stars": 46964, "forks": 5070, "issues": 40, "at": "2026-12-25T23:33:25Z"}, {"stars": 46964, "forks": 5070, "issues": 40, "at": "2026-12-25T23:33:50Z"}, {"stars": 46964, "forks": 5070, "issues": 40, "at": "2026-12-26T03:20:08Z"}, {"stars": 46964, "forks": 5070, "issues": 40, "at": "2026-12-26T03:20:34Z"}, {"stars": 46964, "forks": 5070, "issues": 40, "at": "2026-12-26T03:20:59Z"}, {"stars": 46970, "forks": 5070, "issues": 22, "at": "2026-12-26T10:33:50Z"}, {"stars": 46970, "forks": 5070, "issues": 22, "at": "2026-12-26T10:34:18Z"}, {"stars": 46970, "forks": 5070, "issues": 22, "at": "2026-12-26T10:34:45Z"}, {"stars": 46976, "forks": 5071, "issues": 8, "at": "2026-12-26T16:38:02Z"}, {"stars": 46976, "forks": 5071, "issues": 8, "at": "2026-12-26T16:38:29Z"}, {"stars": 46976, "forks": 5071, "issues": 8, "at": "2026-12-26T16:38:56Z"}, {"stars": 46976, "forks": 5071, "issues": 8, "at": "2026-12-26T20:47:17Z"}, {"stars": 46976, "forks": 5071, "issues": 8, "at": "2026-12-26T20:47:45Z"}, {"stars": 46976, "forks": 5071, "issues": 8, "at": "2026-12-26T20:48:10Z"}, {"stars": 46979, "forks": 5071, "issues": 9, "at": "2026-12-27T00:36:18Z"}, {"stars": 46979, "forks": 5071, "issues": 9, "at": "2026-12-27T00:36:46Z"}, {"stars": 46979, "forks": 5071, "issues": 9, "at": "2026-12-27T00:37:12Z"}, {"stars": 46984, "forks": 5072, "issues": 9, "at": "2026-12-27T06:32:33Z"}, {"stars": 46984, "forks": 5072, "issues": 9, "at": "2026-12-27T06:32:59Z"}, {"stars": 46984, "forks": 5072, "issues": 9, "at": "2026-12-27T06:33:26Z"}, {"stars": 46992, "forks": 5072, "issues": 6, "at": "2026-12-27T13:22:27Z"}, {"stars": 46992, "forks": 5072, "issues": 6, "at": "2026-12-27T13:22:54Z"}, {"stars": 46992, "forks": 5072, "issues": 6, "at": "2026-12-27T13:23:20Z"}, {"stars": 46993, "forks": 5072, "issues": 6, "at": "2026-12-27T13:55:05Z"}, {"stars": 46993, "forks": 5072, "issues": 6, "at": "2026-12-27T13:55:31Z"}, {"stars": 46993, "forks": 5072, "issues": 6, "at": "2026-12-27T13:55:57Z"}, {"stars": 46992, "forks": 5073, "issues": 9, "at": "2026-12-27T18:49:56Z"}, {"stars": 46992, "forks": 5073, "issues": 9, "at": "2026-12-27T18:50:22Z"}, {"stars": 46992, "forks": 5073, "issues": 9, "at": "2026-12-27T18:50:50Z"}, {"stars": 46994, "forks": 5073, "issues": 9, "at": "2026-12-27T19:52:50Z"}, {"stars": 46994, "forks": 5073, "issues": 9, "at": "2026-12-27T19:53:58Z"}, {"stars": 46994, "forks": 5073, "issues": 9, "at": "2026-12-27T19:54:56Z"}, {"stars": 46995, "forks": 5074, "issues": 9, "at": "2026-12-27T21:49:23Z"}, {"stars": 46995, "forks": 5074, "issues": 9, "at": "2026-12-27T21:50:16Z"}, {"stars": 46995, "forks": 5074, "issues": 9, "at": "2026-12-27T21:51:07Z"}, {"stars": 46997, "forks": 5074, "issues": 9, "at": "2026-12-27T22:07:40Z"}, {"stars": 46997, "forks": 5074, "issues": 9, "at": "2026-12-27T22:08:30Z"}, {"stars": 46997, "forks": 5074, "issues": 9, "at": "2026-12-27T22:09:17Z"}, {"stars": 47001, "forks": 5074, "issues": 9, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

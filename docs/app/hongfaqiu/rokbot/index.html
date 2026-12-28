@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>rokbot · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/62411296?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>rokbot</h1>
-        <div class="muted">hongfaqiu · hongfaqiu/rokbot</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/62411296?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>rokbot</h1>
+          <div class="muted">hongfaqiu · hongfaqiu/rokbot</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v0.3.0 · 21,6 MB)">⬇ APK</span><span class="release-tag">v0.3.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-android-v0.3.0-release-signed.apk" download rel="noopener" title="Baixar o APK de rokbot (v0.3.0 · 21,6 MB)">⬇ Baixar APK (v0.3.0 · 21,6 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="hongfaqiu/rokbot" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://rokbot.cosfoc.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/hongfaqiu/rokbot" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-android-v0.3.0-release-signed.apk" download rel="noopener" title="Baixar o APK de rokbot (v0.3.0 · 21,6 MB)">⬇ Baixar APK (v0.3.0 · 21,6 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="hongfaqiu/rokbot" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://rokbot.cosfoc.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/hongfaqiu/rokbot" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Open-source self-hosted multi-bot AI workspace across 6 native platforms (macOS, Win, Linux, iOS, Android, Web): proactive bot calls, dual-brain non-blocking chat, talk+draw teach-by-demo, smart widgets &amp; Live Island, mobile Coding Workbench, MCP bridge, background CUA, 99% KV cache, Canvas pins, Point &amp; Ask &amp; boxd cloud PCs.</p>
     <div class="metrics">
       <div class="metric"><b>★ 397</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 99</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=computer-use">#computer-use</a><a class="tag" href="../../../index.html?q=desktop-assistant">#desktop-assistant</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=electron">#electron</a><a class="tag" href="../../../index.html?q=grokbot">#grokbot</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=multi-agent">#multi-agent</a><a class="tag" href="../../../index.html?q=rokbot">#rokbot</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=swiftui">#swiftui</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a><a class="tag" href="../../../index.html?q=voice-assistant">#voice-assistant</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -124,6 +118,20 @@ Complete self-hosted multi-platform release packages for RokBot (native rebuild)
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-android-v0.3.0-release-signed.apk" download rel="noopener">⬇ RokBot-android-v0.3.0-release-signed.apk</a><span class="muted">21,6 MB</span></li><li class="asset-item"><a href="https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-linux-arm64-v0.3.0.AppImage" download rel="noopener">⬇ RokBot-linux-arm64-v0.3.0.AppImage</a><span class="muted">128,2 MB</span></li><li class="asset-item"><a href="https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-linux-arm64-v0.3.0.deb" download rel="noopener">⬇ RokBot-linux-arm64-v0.3.0.deb</a><span class="muted">126,2 MB</span></li><li class="asset-item"><a href="https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-linux-x64-v0.3.0.AppImage" download rel="noopener">⬇ RokBot-linux-x64-v0.3.0.AppImage</a><span class="muted">127,2 MB</span></li><li class="asset-item"><a href="https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-linux-x64-v0.3.0.deb" download rel="noopener">⬇ RokBot-linux-x64-v0.3.0.deb</a><span class="muted">125,1 MB</span></li><li class="asset-item"><a href="https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-mac-arm64-v0.3.0-signed.dmg" download rel="noopener">⬇ RokBot-mac-arm64-v0.3.0-signed.dmg</a><span class="muted">131,6 MB</span></li><li class="asset-item"><a href="https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-mac-x64-v0.3.0-signed.dmg" download rel="noopener">⬇ RokBot-mac-x64-v0.3.0-signed.dmg</a><span class="muted">140,0 MB</span></li><li class="asset-item"><a href="https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-win-x64-v0.3.0-setup.exe" download rel="noopener">⬇ RokBot-win-x64-v0.3.0-setup.exe</a><span class="muted">113,9 MB</span></li><li class="asset-item"><a href="https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/rokbot-box-v0.3.0.tar.gz" download rel="noopener">⬇ rokbot-box-v0.3.0.tar.gz</a><span class="muted">71 KB</span></li><li class="asset-item"><a href="https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/rokbot-host-v0.3.0.tar.gz" download rel="noopener">⬇ rokbot-host-v0.3.0.tar.gz</a><span class="muted">6,6 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Open-source self-hosted multi-bot AI workspace across 6 native platforms (macOS, Win, Linux, iOS, Android, Web): proactive bot calls, dual-brain non-blocking chat, talk+draw teach-by-demo, smart widgets &amp; Live Island, mobile Coding Workbench, MCP bridge, background CUA, 99% KV cache, Canvas pins, Point &amp; Ask &amp; boxd cloud PCs.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-assistant">#ai-assistant</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=computer-use">#computer-use</a><a class="tag" href="../../../index.html?q=desktop-assistant">#desktop-assistant</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=electron">#electron</a><a class="tag" href="../../../index.html?q=grokbot">#grokbot</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=multi-agent">#multi-agent</a><a class="tag" href="../../../index.html?q=rokbot">#rokbot</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=swiftui">#swiftui</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a><a class="tag" href="../../../index.html?q=voice-assistant">#voice-assistant</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">5 leituras · 397 agora</span></div>
@@ -131,13 +139,22 @@ Complete self-hosted multi-platform release packages for RokBot (native rebuild)
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="hongfaqiu/rokbot" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-android-v0.3.0-release-signed.apk" download rel="noopener" title="Baixar o APK de rokbot (v0.3.0 · 21,6 MB)">⬇ Baixar APK (v0.3.0 · 21,6 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "hongfaqiu/rokbot", "name": "rokbot", "owner": "hongfaqiu", "description": "Open-source self-hosted multi-bot AI workspace across 6 native platforms (macOS, Win, Linux, iOS, Android, Web): proactive bot calls, dual-brain non-blocking chat, talk+draw teach-by-demo, smart widgets & Live Island, mobile Coding Workbench, MCP bridge, background CUA, 99% KV cache, Canvas pins, Point & Ask & boxd cloud PCs.", "html_url": "https://github.com/hongfaqiu/rokbot", "homepage": "https://rokbot.cosfoc.com", "stars": 397, "forks": 99, "language": "TypeScript", "topics": ["ai-agent", "ai-assistant", "android", "automation", "computer-use", "desktop-assistant", "docker", "electron", "grokbot", "ios", "kotlin", "macos", "multi-agent", "rokbot", "self-hosted", "swiftui", "typescript", "voice-assistant", "windows"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/62411296?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:46Z", "last_synced": "2026-12-28T07:56:02Z", "last_pushed": "2026-12-28T07:50:22Z", "created_at": "2026-11-19T17:44:14Z", "updated_at": "2026-12-28T07:33:47Z", "apk_url": "https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-android-v0.3.0-release-signed.apk", "apk_name": "RokBot-android-v0.3.0-release-signed.apk", "apk_size": 22630400, "apk_version": "v0.3.0", "apk_checked_at": "2026-12-27T22:52:01Z", "release_tag": "v0.3.0", "release_name": "RokBot v0.3.0", "release_body": "# RokBot v0.3.0\n\n[English](#english) · [简体中文](#简体中文)\n\n---\n\n## English\n\nComplete self-hosted multi-platform release packages for RokBot (native rebuild).\n\n### Release Notes\n\n### Component Versions\n\n| Platform / Component | Version |\n| :--- | :--- |\n| Host Server | `v0.3.0` |\n| Cloud Box (GHCR multi-arch) | `v0.3.0` (`linux/amd64` + `linux/arm64`) |\n| Desktop (macOS / Windows / Linux) | `v0.3.0` |\n| Web UI | `v0.3.0` |\n| Android Native | `v0.3.0` (`versionCode 70`) |\n| iOS Native | `v0.2.0` (`build 58`, marketing version preserved per TestFlight policy) |\n\n---\n\n#### Desktop & Web (`v0.3.0`)\n\n**New & Improved**\n- **Proactive Incoming Calls & Full-Stack Voice Upgrades (#443, #438, #434, #426, #451)**: Added opt-in Bot-initiated incoming voice calls with popups and background wake-up; added live voice screen freshness indicators, Watch-Along screen memory, and Teach-by-Demonstration recording with cursor tracking and annotation canvas; voice memo bubbles now stream before TTS completes and auto-play when synthesis is ready with a buffering state (no `speechSynthesis` fallback); aligned desktop voice memo controls with Android (#408); compacted the desktop call hero for inline transcripts (#425); and localized update notes & push notifications.\n- **Dual-Brain Background Progress & Flicker-Free UX (#427, #431, #433, #436, #437, #439, #450)**: Keeps the bottom-left living Bot visible while background tasks run, with a lightweight semantic Task Capsule popover (removed noisy badges, chevrons, stop buttons, and footer spinner flicker); added a multi-context worker inspector with independent compaction and reset; standardized Bot phrasing to natural first-person voice.\n- **Multi-Thread Context Window & Usage Analytics (#415, #435)**: Context window inspection and compaction now span main and worker threads; usage analytics separate frontdesk vs. worker roles and expose cache hit rate, TTFT, token speed, and compact token counts in request details.\n- **Rich Sidebar Previews, Coding Workbench & Settings Split (#414, #420, #430, #432)**: Upgraded sidebar previews with media and tone badges; unified the `coding-workbench` plugin (with `agy-remote` and official icons); added a unified MCP bridge panel, cross-tool handoff prefill, and multi-tool installer; split Settings into **Plugins** and **Connected Apps** with per-computer tool permissions and screenshot previews.\n- **RokBot 0.3 Website, Interactive Demo & Engineering Blog (#445, #453)**: Upgraded the website, interactive 0.3 demo, 1080p launch films, and all 5 localized READMEs (including the QQ community group), plus published the bilingual 7 Agent Runtime Patterns engineering blog.\n\n**Fixes**\n- **Inline Link Favicon Flicker & Caching (#425, #452)**: Fixed horizontal flicker and decoding issues for inline link favicons and cached failed probes.\n- **Markdown & Fullscreen Table Modals (#409, #410)**: Rendered bare `<br>` tags as line breaks without `rehype-raw`; fitted fullscreen table modals to window width, kept macOS Chromium table scrollbars visible, and bounded `AgentExchangeDrawer` tables.\n- **Chart Hover Jitter, Selection & Smooth Scrolling (#406, #448)**: Fixed `UsageStackedTrendChart` hover jitter and height shift; preserved chat text selection and smoothed image-heavy transcript scrolling.\n- **Windows Mic & CallBar State (#405, #428)**: Improved Windows desktop microphone pickup, AGC, device selection, and STT language handling; reset floating CallBar expanded state/height between calls; fixed voice-note echo bubbles (#432) and plugin markdown settings anchor links (#421).\n\n#### Host & Cloud Box (`v0.3.0`)\n\n**New & Improved**\n- **Dual-Brain Frontdesk Enabled by Default, Parallel Dispatch & Optional JEV Routing (#427, #442, #449)**: Dual-Brain Frontdesk orchestration (`dualBrainFrontdesk`) is now **enabled by default** and takes effect immediately after upgrading to `v0.3.0` (can be toggled off in Admin UI or tenant-settings API); keeps the frontdesk fast and responsive while dis", "release_date": "2026-12-27T21:26:32Z", "release_url": "https://github.com/hongfaqiu/rokbot/releases/tag/v0.3.0", "release_prerelease": 0, "release_assets": [{"name": "RokBot-android-v0.3.0-release-signed.apk", "size": 22630400, "url": "https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-android-v0.3.0-release-signed.apk"}, {"name": "RokBot-linux-arm64-v0.3.0.AppImage", "size": 134450793, "url": "https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-linux-arm64-v0.3.0.AppImage"}, {"name": "RokBot-linux-arm64-v0.3.0.deb", "size": 132285316, "url": "https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-linux-arm64-v0.3.0.deb"}, {"name": "RokBot-linux-x64-v0.3.0.AppImage", "size": 133330232, "url": "https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-linux-x64-v0.3.0.AppImage"}, {"name": "RokBot-linux-x64-v0.3.0.deb", "size": 131135304, "url": "https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-linux-x64-v0.3.0.deb"}, {"name": "RokBot-mac-arm64-v0.3.0-signed.dmg", "size": 138007415, "url": "https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-mac-arm64-v0.3.0-signed.dmg"}, {"name": "RokBot-mac-x64-v0.3.0-signed.dmg", "size": 146848493, "url": "https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-mac-x64-v0.3.0-signed.dmg"}, {"name": "RokBot-win-x64-v0.3.0-setup.exe", "size": 119473631, "url": "https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-win-x64-v0.3.0-setup.exe"}, {"name": "rokbot-box-v0.3.0.tar.gz", "size": 72587, "url": "https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/rokbot-box-v0.3.0.tar.gz"}, {"name": "rokbot-host-v0.3.0.tar.gz", "size": 6914424, "url": "https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/rokbot-host-v0.3.0.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 382, "forks": 95, "issues": 1, "at": "2026-12-27T22:51:33Z"}, {"stars": 392, "forks": 98, "issues": 3, "at": "2026-12-28T02:46:53Z"}, {"stars": 392, "forks": 98, "issues": 3, "at": "2026-12-28T02:48:50Z"}, {"stars": 397, "forks": 99, "issues": 4, "at": "2026-12-28T07:54:55Z"}, {"stars": 397, "forks": 99, "issues": 4, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

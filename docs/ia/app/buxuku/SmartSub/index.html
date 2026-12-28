@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>SmartSub · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/7866330?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>SmartSub</h1>
-        <div class="muted">buxuku · buxuku/SmartSub</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/7866330?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>SmartSub</h1>
+          <div class="muted">buxuku · buxuku/SmartSub</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v3.13.0</span><span class="tag">Áudio &amp; Voz</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="buxuku/SmartSub" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://smartsub.linxiaodong.com/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/buxuku/SmartSub" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="buxuku/SmartSub" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://smartsub.linxiaodong.com/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/buxuku/SmartSub" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Áudio &amp; Voz</span>
-    </div>
-    <p class="about-text">视频转字幕、字幕翻译、AI 配音与声音克隆、字幕烧录——免费开源的一站式桌面工具。基于 Whisper / FunASR 等本地模型离线语音转文字，批量处理 + 全平台 GPU 加速，跨 Windows / macOS / Linux。Free, open-source desktop app to generate, translate, dub &amp; burn video subtitles — local Whisper speech-to-text, AI dubbing &amp; voice cloning, offline, GPU-accelerated.</p>
     <div class="metrics">
       <div class="metric"><b>★ 6.441</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 531</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>23/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>23/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=deepseek">#deepseek</a><a class="tag" href="../../../index.html?q=faster-whisper">#faster-whisper</a><a class="tag" href="../../../index.html?q=fireredasr">#fireredasr</a><a class="tag" href="../../../index.html?q=funasr">#funasr</a><a class="tag" href="../../../index.html?q=ollama">#ollama</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=qwen3-asr">#qwen3-asr</a><a class="tag" href="../../../index.html?q=sherpa-onnx">#sherpa-onnx</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -114,6 +108,20 @@ cd SmartSub</code></pre></div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/buxuku/SmartSub/releases/download/v3.13.0/SmartSub_Linux_3.13.0_amd64.deb" download rel="noopener">⬇ SmartSub_Linux_3.13.0_amd64.deb</a><span class="muted">114,7 MB</span></li><li class="asset-item"><a href="https://github.com/buxuku/SmartSub/releases/download/v3.13.0/SmartSub_Linux_3.13.0_x86_64.AppImage" download rel="noopener">⬇ SmartSub_Linux_3.13.0_x86_64.AppImage</a><span class="muted">186,7 MB</span></li><li class="asset-item"><a href="https://github.com/buxuku/SmartSub/releases/download/v3.13.0/SmartSub_Mac_3.13.0_arm64.dmg" download rel="noopener">⬇ SmartSub_Mac_3.13.0_arm64.dmg</a><span class="muted">156,0 MB</span></li><li class="asset-item"><a href="https://github.com/buxuku/SmartSub/releases/download/v3.13.0/SmartSub_Mac_3.13.0_x64.dmg" download rel="noopener">⬇ SmartSub_Mac_3.13.0_x64.dmg</a><span class="muted">164,0 MB</span></li><li class="asset-item"><a href="https://github.com/buxuku/SmartSub/releases/download/v3.13.0/SmartSub_Windows_3.13.0_x64.exe" download rel="noopener">⬇ SmartSub_Windows_3.13.0_x64.exe</a><span class="muted">107,9 MB</span></li><li class="asset-item"><a href="https://github.com/buxuku/SmartSub/releases/download/v3.13.0/latest-linux.yml" download rel="noopener">⬇ latest-linux.yml</a><span class="muted">441 B</span></li><li class="asset-item"><a href="https://github.com/buxuku/SmartSub/releases/download/v3.13.0/latest-mac.yml" download rel="noopener">⬇ latest-mac.yml</a><span class="muted">720 B</span></li><li class="asset-item"><a href="https://github.com/buxuku/SmartSub/releases/download/v3.13.0/latest.yml" download rel="noopener">⬇ latest.yml</a><span class="muted">222 B</span></li><li class="asset-item"><a href="https://github.com/buxuku/SmartSub/releases/download/v3.13.0/SmartSub_Mac_3.13.0_arm64.zip" download rel="noopener">⬇ SmartSub_Mac_3.13.0_arm64.zip</a><span class="muted">149,6 MB</span></li><li class="asset-item"><a href="https://github.com/buxuku/SmartSub/releases/download/v3.13.0/SmartSub_Mac_3.13.0_x64.zip" download rel="noopener">⬇ SmartSub_Mac_3.13.0_x64.zip</a><span class="muted">157,7 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Áudio &amp; Voz</span>
+    </div>
+    <p class="about-text">视频转字幕、字幕翻译、AI 配音与声音克隆、字幕烧录——免费开源的一站式桌面工具。基于 Whisper / FunASR 等本地模型离线语音转文字，批量处理 + 全平台 GPU 加速，跨 Windows / macOS / Linux。Free, open-source desktop app to generate, translate, dub &amp; burn video subtitles — local Whisper speech-to-text, AI dubbing &amp; voice cloning, offline, GPU-accelerated.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=deepseek">#deepseek</a><a class="tag" href="../../../index.html?q=faster-whisper">#faster-whisper</a><a class="tag" href="../../../index.html?q=fireredasr">#fireredasr</a><a class="tag" href="../../../index.html?q=funasr">#funasr</a><a class="tag" href="../../../index.html?q=ollama">#ollama</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=qwen3-asr">#qwen3-asr</a><a class="tag" href="../../../index.html?q=sherpa-onnx">#sherpa-onnx</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">8 leituras · 6.441 agora</span></div>
@@ -121,13 +129,22 @@ cd SmartSub</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="buxuku/SmartSub" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://smartsub.linxiaodong.com/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "buxuku/SmartSub", "name": "SmartSub", "owner": "buxuku", "description": "视频转字幕、字幕翻译、AI 配音与声音克隆、字幕烧录——免费开源的一站式桌面工具。基于 Whisper / FunASR 等本地模型离线语音转文字，批量处理 + 全平台 GPU 加速，跨 Windows / macOS / Linux。Free, open-source desktop app to generate, translate, dub & burn video subtitles — local Whisper speech-to-text, AI dubbing & voice cloning, offline, GPU-accelerated.", "html_url": "https://github.com/buxuku/SmartSub", "homepage": "https://smartsub.linxiaodong.com/", "owner_avatar": "https://avatars.githubusercontent.com/u/7866330?v=4", "language": "TypeScript", "license": "MIT", "topics": ["deepseek", "faster-whisper", "fireredasr", "funasr", "ollama", "openai", "qwen3-asr", "sherpa-onnx"], "stars": 6441, "forks": 531, "open_issues": 88, "created_at": "2024-05-21T09:33:49Z", "pushed_at": "2026-12-23T07:33:18Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T21:53:03Z", "release_tag": "v3.13.0", "release_name": "v3.13.0 Linux 硬件加速合成，接入 Scribe v3，删除任务即刻释放空间", "release_body": "# v3.13.0 Linux 硬件加速合成，接入 Scribe v3，删除任务即刻释放空间\n\n## feat\n\n- Linux 硬字幕合成支持 NVIDIA NVENC 硬件编码：自动使用系统中已安装且支持 NVENC 的 FFmpeg，找不到时保持原有行为 ([#611](https://github.com/buxuku/SmartSub/issues/611))\n  Hard subtitle composing on Linux now supports NVIDIA NVENC hardware encoding by automatically using an installed system FFmpeg with NVENC support, falling back to the previous behavior when none is found ([#611](https://github.com/buxuku/SmartSub/issues/611))\n- ElevenLabs 云端听写新增 Scribe v3 模型，并设为新配置的默认模型；已有配置保持不变 (感谢 @senzyo [#602](https://github.com/buxuku/SmartSub/pull/602))\n  Add the ElevenLabs Scribe v3 model to cloud transcription as the default for new configurations; existing configurations are kept as they are (thanks @senzyo [#602](https://github.com/buxuku/SmartSub/pull/602))\n- 删除任务时立即清理它产生的全部数据：临时文件、校对草稿与质量审阅、中间字幕，以及自动化为它保留的回执和默认输出，磁盘空间不必等到下次启动才释放\n  Deleting a task now immediately cleans up everything it produced, including temporary files, proofreading drafts and quality reviews, intermediate subtitles, and the receipts and default outputs kept by automation, so disk space no longer waits until the next launch to be freed\n\n## perf\n\n- AI 精修的文本校正和校对页「全文 AI 优化」按服务商配置的批次并发数并行处理，不再逐批串行，长字幕精修更快\n  AI text correction in subtitle refinement and \"Optimize all with AI\" on the proofreading page now run at the provider's configured batch concurrency instead of one batch at a time, making long subtitles much faster to refine\n\n## fix\n\n- 修复 Windows 上视频或下载目录直接位于盘符根目录（如 `F:\\`）时，导出字幕、下载、诊断包导出和打开文件夹报 `EPERM` 错误的问题 ([#590](https://github.com/buxuku/SmartSub/issues/590))\n  Fix `EPERM` errors on Windows when exporting subtitles, downloading, exporting diagnostics, or opening folders directly in a drive root such as `F:\\` ([#590](https://github.com/buxuku/SmartSub/issues/590))\n- 修复下载角色分离模型时总在最后一步提示文件不完整的问题 ([#600](https://github.com/buxuku/SmartSub/issues/600)) (感谢 @Kurisu0306 [#601](https://github.com/buxuku/SmartSub/pull/601))\n  Fix the speaker diarization model download always failing at the last step with an incomplete files error ([#600](https://github.com/buxuku/SmartSub/issues/600)) (thanks @Kurisu0306 [#601](https://github.com/buxuku/SmartSub/pull/601))\n- 内置 Gemini 默认模型已被 Google 下线，新配置改用 `gemini-3.6-flash`，仍在使用旧默认模型的配置会自动迁移 (感谢 @pcbeingused33 [#610](https://github.com/buxuku/SmartSub/pull/610))\n  The built-in Gemini default model has been retired by Google; new configurations use `gemini-3.6-flash`, and configurations still on the old default are migrated automatically (thanks @pcbeingused33 [#610](https://github.com/buxuku/SmartSub/pull/610))\n- 修复 DeepSeek V4 模型关闭「思考模式」后仍在思考的问题 ([#578](https://github.com/buxuku/SmartSub/issues/578)) (感谢 @chengzuopeng [#609](https://github.com/buxuku/SmartSub/pull/609))\n  Fix DeepSeek V4 models still thinking after \"Thinking mode\" is turned off ([#578](https://github.com/buxuku/SmartSub/issues/578)) (thanks @chengzuopeng [#609](https://github.com/buxuku/SmartSub/pull/609))\n- 修复「测试翻译」和校对页 AI 操作（优化、缩短、重翻）未使用已保存的自定义参数，导致部分模型报错的问题 ([#605](https://github.com/buxuku/SmartSub/issues/605)) (感谢 @HappyQuQu [#608](https://github.com/buxuku/SmartSub/pull/608))\n  Fix \"Test translation\" and proofreading AI actions (optimize, shorten, retranslate) ignoring saved custom parameters, which caused errors with some models ([#605](https://github.com/buxuku/SmartSub/issues/605)) (thanks @HappyQuQu [#608](https://github.com/buxuku/SmartSub/pull/608))\n- 校对页拆分字幕时，拆分点默认定位到当前播放位置 ([#576](https://github.com/buxuku/SmartSub/issues/576)) (感谢 @chengzuopeng [#603](https://github.com/buxuku/SmartSub/pull/603))\n  When splitting a subtitle on the proofreading page, the split point now defaults to the current playback position ([#576](https://github.com/buxuku/SmartSub/issues/576)) (thanks @chengzuopeng [#603](https://github.com/buxuku/SmartSub/pull/603))\n- 工具箱「字幕时间同步」不再丢失 WebVTT 和 ASS/SSA 字幕的样式、位置等格式 (感谢 @chengzuopeng [#606](https://github.com/buxuku/SmartSub/pull/606))\n  The toolbox \"Subtitle time sync\" no longer loses styles, positioning, and ot", "release_date": "2026-12-10T06:57:36Z", "release_url": "https://github.com/buxuku/SmartSub/releases/tag/v3.13.0", "release_prerelease": false, "release_assets": [{"name": "SmartSub_Linux_3.13.0_amd64.deb", "size": 120281934, "url": "https://github.com/buxuku/SmartSub/releases/download/v3.13.0/SmartSub_Linux_3.13.0_amd64.deb"}, {"name": "SmartSub_Linux_3.13.0_x86_64.AppImage", "size": 195780655, "url": "https://github.com/buxuku/SmartSub/releases/download/v3.13.0/SmartSub_Linux_3.13.0_x86_64.AppImage"}, {"name": "SmartSub_Mac_3.13.0_arm64.dmg", "size": 163534041, "url": "https://github.com/buxuku/SmartSub/releases/download/v3.13.0/SmartSub_Mac_3.13.0_arm64.dmg"}, {"name": "SmartSub_Mac_3.13.0_x64.dmg", "size": 171950638, "url": "https://github.com/buxuku/SmartSub/releases/download/v3.13.0/SmartSub_Mac_3.13.0_x64.dmg"}, {"name": "SmartSub_Windows_3.13.0_x64.exe", "size": 113109632, "url": "https://github.com/buxuku/SmartSub/releases/download/v3.13.0/SmartSub_Windows_3.13.0_x64.exe"}, {"name": "latest-linux.yml", "size": 441, "url": "https://github.com/buxuku/SmartSub/releases/download/v3.13.0/latest-linux.yml"}, {"name": "latest-mac.yml", "size": 720, "url": "https://github.com/buxuku/SmartSub/releases/download/v3.13.0/latest-mac.yml"}, {"name": "latest.yml", "size": 222, "url": "https://github.com/buxuku/SmartSub/releases/download/v3.13.0/latest.yml"}, {"name": "SmartSub_Mac_3.13.0_arm64.zip", "size": 156860870, "url": "https://github.com/buxuku/SmartSub/releases/download/v3.13.0/SmartSub_Mac_3.13.0_arm64.zip"}, {"name": "SmartSub_Mac_3.13.0_x64.zip", "size": 165312868, "url": "https://github.com/buxuku/SmartSub/releases/download/v3.13.0/SmartSub_Mac_3.13.0_x64.zip"}], "android_stores": [], "group": "model", "category": "audio", "history": [["2026-12-24T13:11:48Z", 6418], ["2026-12-24T16:02:08Z", 6420], ["2026-12-25T00:06:41Z", 6423], ["2026-12-25T19:27:59Z", 6430], ["2026-12-26T03:21:22Z", 6433], ["2026-12-26T20:48:32Z", 6438], ["2026-12-27T13:23:43Z", 6440], ["2026-12-27T19:55:47Z", 6441]], "last_pushed": "2026-12-23T07:33:18Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 6418}, {"at": "2026-12-24T16:02:08Z", "stars": 6420}, {"at": "2026-12-25T00:06:41Z", "stars": 6423}, {"at": "2026-12-25T19:27:59Z", "stars": 6430}, {"at": "2026-12-26T03:21:22Z", "stars": 6433}, {"at": "2026-12-26T20:48:32Z", "stars": 6438}, {"at": "2026-12-27T13:23:43Z", "stars": 6440}, {"at": "2026-12-27T19:55:47Z", "stars": 6441}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

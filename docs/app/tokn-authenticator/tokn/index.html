@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>tokn · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/290804443?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>tokn</h1>
-        <div class="muted">tokn-authenticator · tokn-authenticator/tokn</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/290804443?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>tokn</h1>
+          <div class="muted">tokn-authenticator · tokn-authenticator/tokn</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.9.0 · 13,9 MB)">⬇ APK</span><span class="release-tag">v1.9.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/tokn-authenticator/tokn/releases/download/v1.9.0/tokn-1.9.0.release.apk" download rel="noopener" title="Baixar o APK de tokn (v1.9.0 · 13,9 MB)">⬇ Baixar APK (v1.9.0 · 13,9 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="tokn-authenticator/tokn" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://usetokn.app" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/tokn-authenticator/tokn" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/tokn-authenticator/tokn/releases/download/v1.9.0/tokn-1.9.0.release.apk" download rel="noopener" title="Baixar o APK de tokn (v1.9.0 · 13,9 MB)">⬇ Baixar APK (v1.9.0 · 13,9 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="tokn-authenticator/tokn" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://usetokn.app" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/tokn-authenticator/tokn" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A small, opinionated 2FA / MFA authenticator for Android.</p>
     <div class="metrics">
       <div class="metric"><b>★ 110</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 7</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>20/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>20/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=2fa">#2fa</a><a class="tag" href="../../../index.html?q=2fa-authentication">#2fa-authentication</a><a class="tag" href="../../../index.html?q=2fa-authenticator">#2fa-authenticator</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-jetpack-compose">#android-jetpack-compose</a><a class="tag" href="../../../index.html?q=auth">#auth</a><a class="tag" href="../../../index.html?q=authenticator">#authenticator</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=hotp">#hotp</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=material-3">#material-3</a><a class="tag" href="../../../index.html?q=mfa-authenticator">#mfa-authenticator</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=otp">#otp</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=totp">#totp</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -111,6 +105,20 @@
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/tokn-authenticator/tokn/releases/download/v1.9.0/tokn-1.9.0.release.apk" download rel="noopener">⬇ tokn-1.9.0.release.apk</a><span class="muted">13,9 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A small, opinionated 2FA / MFA authenticator for Android.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=2fa">#2fa</a><a class="tag" href="../../../index.html?q=2fa-authentication">#2fa-authentication</a><a class="tag" href="../../../index.html?q=2fa-authenticator">#2fa-authenticator</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-jetpack-compose">#android-jetpack-compose</a><a class="tag" href="../../../index.html?q=auth">#auth</a><a class="tag" href="../../../index.html?q=authenticator">#authenticator</a><a class="tag" href="../../../index.html?q=f-droid">#f-droid</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=hotp">#hotp</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=material-3">#material-3</a><a class="tag" href="../../../index.html?q=mfa-authenticator">#mfa-authenticator</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=otp">#otp</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=totp">#totp</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">12 leituras · 110 agora</span></div>
@@ -118,13 +126,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="tokn-authenticator/tokn" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/tokn-authenticator/tokn/releases/download/v1.9.0/tokn-1.9.0.release.apk" download rel="noopener" title="Baixar o APK de tokn (v1.9.0 · 13,9 MB)">⬇ Baixar APK (v1.9.0 · 13,9 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "tokn-authenticator/tokn", "name": "tokn", "owner": "tokn-authenticator", "description": "A small, opinionated 2FA / MFA authenticator for Android.", "html_url": "https://github.com/tokn-authenticator/tokn", "homepage": "https://usetokn.app", "stars": 110, "forks": 7, "language": "Kotlin", "topics": ["2fa", "2fa-authentication", "2fa-authenticator", "android", "android-jetpack-compose", "auth", "authenticator", "f-droid", "foss", "hotp", "jetpack-compose", "material-3", "mfa-authenticator", "open-source", "otp", "privacy", "totp"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/290804443?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:20Z", "last_synced": "2026-12-28T07:54:16Z", "last_pushed": "2026-12-20T06:58:41Z", "created_at": "2026-04-05T11:17:26Z", "updated_at": "2026-12-27T13:05:52Z", "apk_url": "https://github.com/tokn-authenticator/tokn/releases/download/v1.9.0/tokn-1.9.0.release.apk", "apk_name": "tokn-1.9.0.release.apk", "apk_size": 14607300, "apk_version": "v1.9.0", "apk_checked_at": "2026-12-27T21:51:39Z", "release_tag": "v1.9.0", "release_name": "1.9.0", "release_body": "## What's Changed\r\n\r\n* New: export your accounts as QR codes that Google Authenticator and compatible apps can scan in bulk (Settings > Backup & Restore).\r\n* Improved: QR codes in photos and screenshots are recognized more reliably, and transfer codes from more Google Authenticator-compatible apps can be imported.\r\n* Fixed: group names with an apostrophe or backslash that an older update had garbled are repaired.\r\n\r\n\r\n### Dependencies:\r\n* Update dependency androidx.compose.material3:material3 to v1.5.0-rc01 by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/101\r\n* Update Gradle to v9.9.1 by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/145\r\n* Update android gradle plugin to v9.5.3 by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/142\r\n* Update dependency org.bouncycastle:bcprov-jdk18on to v1.87 by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/146\r\n* Update dependency org.robolectric:robolectric to v4.18.1 by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/147\r\n* Update androidx camerax to v1.7.0 by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/149\r\n* Update androidx lifecycle to v2.11.1 by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/150\r\n* Update Gradle to v9.9.3 by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/152\r\n* Update dependency net.zetetic:sqlcipher-android to v4.21.0 by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/154\r\n* Update hilt to v2.61 by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/155\r\n* Improve compatible QR imports and account card readability by @killeryyl in https://github.com/tokn-authenticator/tokn/pull/156\r\n* Add Google Authenticator-compatible QR export by @killeryyl in https://github.com/tokn-authenticator/tokn/pull/158\r\n* Update Gradle to v9.9.4 by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/159\r\n* Update compose by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/151\r\n* Update coil to v3.7.0 by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/157\r\n* Update dependency net.zetetic:sqlcipher-android to v4.22.0 by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/160\r\n* Update dependency org.json:json to v20261213 by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/162\r\n* Update dependency androidx.core:core-ktx to v1.20.0 by @renovate[bot] in https://github.com/tokn-authenticator/tokn/pull/161\r\n\r\n## New Contributors\r\n* @killeryyl made their first contribution in https://github.com/tokn-authenticator/tokn/pull/156\r\n\r\n**Full Changelog**: https://github.com/tokn-authenticator/tokn/compare/v1.8.3...v1.9.0", "release_date": "2026-12-19T12:01:46Z", "release_url": "https://github.com/tokn-authenticator/tokn/releases/tag/v1.9.0", "release_prerelease": 0, "release_assets": [{"name": "tokn-1.9.0.release.apk", "size": 14607300, "url": "https://github.com/tokn-authenticator/tokn/releases/download/v1.9.0/tokn-1.9.0.release.apk"}], "android_stores": [], "snapshots": [{"stars": 110, "forks": 7, "issues": 6, "at": "2026-12-27T19:52:50Z"}, {"stars": 110, "forks": 7, "issues": 6, "at": "2026-12-27T19:53:58Z"}, {"stars": 110, "forks": 7, "issues": 6, "at": "2026-12-27T19:54:56Z"}, {"stars": 110, "forks": 7, "issues": 6, "at": "2026-12-27T21:49:23Z"}, {"stars": 110, "forks": 7, "issues": 6, "at": "2026-12-27T21:50:16Z"}, {"stars": 110, "forks": 7, "issues": 6, "at": "2026-12-27T21:51:07Z"}, {"stars": 110, "forks": 7, "issues": 6, "at": "2026-12-27T22:07:40Z"}, {"stars": 110, "forks": 7, "issues": 6, "at": "2026-12-27T22:08:30Z"}, {"stars": 110, "forks": 7, "issues": 6, "at": "2026-12-27T22:09:17Z"}, {"stars": 110, "forks": 7, "issues": 6, "at": "2026-12-27T22:51:33Z"}, {"stars": 110, "forks": 7, "issues": 6, "at": "2026-12-28T02:47:59Z"}, {"stars": 110, "forks": 7, "issues": 6, "at": "2026-12-28T07:54:03Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

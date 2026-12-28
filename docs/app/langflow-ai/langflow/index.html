@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>langflow · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/85702467?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>langflow</h1>
-        <div class="muted">langflow-ai · langflow-ai/langflow</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/85702467?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>langflow</h1>
+          <div class="muted">langflow-ai · langflow-ai/langflow</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.14.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="langflow-ai/langflow" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="http://www.langflow.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/langflow-ai/langflow" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="langflow-ai/langflow" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="http://www.langflow.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/langflow-ai/langflow" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Langflow is a powerful tool for building and deploying AI-powered agents and workflows.</p>
     <div class="metrics">
       <div class="metric"><b>★ 157.559</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 10.560</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agents">#agents</a><a class="tag" href="../../../index.html?q=chatgpt">#chatgpt</a><a class="tag" href="../../../index.html?q=generative-ai">#generative-ai</a><a class="tag" href="../../../index.html?q=large-language-models">#large-language-models</a><a class="tag" href="../../../index.html?q=multiagent">#multiagent</a><a class="tag" href="../../../index.html?q=react-flow">#react-flow</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -118,6 +112,20 @@ No acknowledged component contract breaks were found.
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/langflow-ai/langflow/releases/download/v1.14.1/langflow-1.14.1-py3-none-any.whl" download rel="noopener">⬇ langflow-1.14.1-py3-none-any.whl</a><span class="muted">6 KB</span></li><li class="asset-item"><a href="https://github.com/langflow-ai/langflow/releases/download/v1.14.1/langflow_base-1.14.1-py3-none-any.whl" download rel="noopener">⬇ langflow_base-1.14.1-py3-none-any.whl</a><span class="muted">19,1 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Langflow is a powerful tool for building and deploying AI-powered agents and workflows.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agents">#agents</a><a class="tag" href="../../../index.html?q=chatgpt">#chatgpt</a><a class="tag" href="../../../index.html?q=generative-ai">#generative-ai</a><a class="tag" href="../../../index.html?q=large-language-models">#large-language-models</a><a class="tag" href="../../../index.html?q=multiagent">#multiagent</a><a class="tag" href="../../../index.html?q=react-flow">#react-flow</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">61 leituras · 157.559 agora</span></div>
@@ -125,13 +133,22 @@ No acknowledged component contract breaks were found.
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="langflow-ai/langflow" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="http://www.langflow.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "langflow-ai/langflow", "name": "langflow", "owner": "langflow-ai", "description": "Langflow is a powerful tool for building and deploying AI-powered agents and workflows.", "html_url": "https://github.com/langflow-ai/langflow", "homepage": "http://www.langflow.org", "stars": 157559, "forks": 10560, "language": "Python", "topics": ["agents", "chatgpt", "generative-ai", "large-language-models", "multiagent", "react-flow"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/85702467?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:40Z", "last_synced": "2026-12-28T07:56:04Z", "last_pushed": "2026-12-28T00:24:03Z", "created_at": "2023-02-08T22:28:03Z", "updated_at": "2026-12-28T06:24:08Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:51:20Z", "release_tag": "v1.14.1", "release_name": "1.14.1", "release_body": "# Component compatibility changes\n\nNo acknowledged component contract breaks were found.\n\n<\!-- Release notes generated using configuration in .github/release.yml at v1.14.1 -->\n\n## What's Changed\n### ✨ New Features\n* feat(triggers): full-page events, simpler UI, scheduler fixes by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/17069\n### 🐛 Bug Fixes\n* fix(ci): tag nightlies with main's workflow files (main) by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16751\n* fix(deps): preserve cryptography bounds in Mend resolution by @erichare in https://github.com/langflow-ai/langflow/pull/16760\n* fix(ci): reconcile conventional labels from the live PR title by @erichare in https://github.com/langflow-ai/langflow/pull/16787\n* fix(ci): align main nightly Python tests with 1.14 by @erichare in https://github.com/langflow-ai/langflow/pull/16839\n* fix(tracing): preserve Langfuse context ownership during callback cleanup by @Adam-Aghili in https://github.com/langflow-ai/langflow/pull/16761\n* fix(agents): keep a LangChain system rule a system message in agent history by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16935\n* fix(mcp): reap WSL helper children on cancel by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16934\n* fix(frontend): canvas controls and provider order by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16718\n* fix(frontend): list FunASR under bundles by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16721\n* fix(openai): hide retiring GPT-5 models and warn saved flows by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16911\n* fix: pass request variables to a Run Flow child the caller owns by @erichare in https://github.com/langflow-ai/langflow/pull/16932\n* fix(models): use protected clients for provider checks by @erichare in https://github.com/langflow-ai/langflow/pull/16990\n* fix(git): pin HTTP clone destinations by @erichare in https://github.com/langflow-ai/langflow/pull/16993\n* fix(files): reap interrupted file processing workers by @erichare in https://github.com/langflow-ai/langflow/pull/16992\n* fix(build): keep component error details out of non-owner build streams by @erichare in https://github.com/langflow-ai/langflow/pull/16933\n* fix(plugins): run startup and shutdown handlers on the owning app by @erichare in https://github.com/langflow-ai/langflow/pull/16981\n* fix(upgrade-check): allow the event loop's local socket pair on Windows by @erichare in https://github.com/langflow-ai/langflow/pull/17009\n* fix(ci): restore release-1.14.1 backend tests and ty lint by @erichare in https://github.com/langflow-ai/langflow/pull/17025\n* fix(models): keep a server OpenAI key off user-chosen discovery endpoints by @erichare in https://github.com/langflow-ai/langflow/pull/17048\n* fix(tracing): restore Opik component spans on 1.14.1 by @erichare in https://github.com/langflow-ai/langflow/pull/17045\n* fix(frontend): customization seams for Desktop QA fixes by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/17007\n* fix(frontend): open flows on a plain click in the flow list by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/17011\n* fix(deps): consolidate remaining docs and frontend upgrades by @Adam-Aghili in https://github.com/langflow-ai/langflow/pull/16989\n* fix(agents): keep tool error details out of non-owner agent streams by @erichare in https://github.com/langflow-ai/langflow/pull/16966\n* fix(models): keep a saved deprecated model in the model picker by @erichare in https://github.com/langflow-ai/langflow/pull/16965\n* fix(mcp): skip startup server registration when the owner cannot hold an API key by @erichare in https://github.com/langflow-ai/langflow/pull/16929\n* fix(plugins): fail startup on plugin handler errors, bound shutdown by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16980\n* fix: replace pull_request_target with pull_request by @mendonk in https://github.com/langflow-ai/l", "release_date": "2026-12-15T23:06:13Z", "release_url": "https://github.com/langflow-ai/langflow/releases/tag/v1.14.1", "release_prerelease": 0, "release_assets": [{"name": "langflow-1.14.1-py3-none-any.whl", "size": 5970, "url": "https://github.com/langflow-ai/langflow/releases/download/v1.14.1/langflow-1.14.1-py3-none-any.whl"}, {"name": "langflow_base-1.14.1-py3-none-any.whl", "size": 20008193, "url": "https://github.com/langflow-ai/langflow/releases/download/v1.14.1/langflow_base-1.14.1-py3-none-any.whl"}], "android_stores": [], "snapshots": [{"stars": 157473, "forks": 10542, "issues": 1573, "at": "2026-12-24T19:46:37Z"}, {"stars": 157473, "forks": 10542, "issues": 1573, "at": "2026-12-24T19:47:03Z"}, {"stars": 157473, "forks": 10542, "issues": 1573, "at": "2026-12-24T19:47:28Z"}, {"stars": 157477, "forks": 10541, "issues": 1577, "at": "2026-12-25T00:05:29Z"}, {"stars": 157477, "forks": 10541, "issues": 1577, "at": "2026-12-25T00:05:53Z"}, {"stars": 157477, "forks": 10541, "issues": 1577, "at": "2026-12-25T00:06:18Z"}, {"stars": 157483, "forks": 10540, "issues": 1579, "at": "2026-12-25T05:50:47Z"}, {"stars": 157483, "forks": 10540, "issues": 1579, "at": "2026-12-25T05:51:11Z"}, {"stars": 157483, "forks": 10540, "issues": 1579, "at": "2026-12-25T05:51:35Z"}, {"stars": 157489, "forks": 10540, "issues": 1582, "at": "2026-12-25T13:33:23Z"}, {"stars": 157489, "forks": 10540, "issues": 1582, "at": "2026-12-25T13:33:48Z"}, {"stars": 157489, "forks": 10540, "issues": 1582, "at": "2026-12-25T13:34:13Z"}, {"stars": 157498, "forks": 10542, "issues": 1586, "at": "2026-12-25T19:26:51Z"}, {"stars": 157498, "forks": 10542, "issues": 1586, "at": "2026-12-25T19:27:15Z"}, {"stars": 157498, "forks": 10542, "issues": 1586, "at": "2026-12-25T19:27:38Z"}, {"stars": 157499, "forks": 10542, "issues": 1586, "at": "2026-12-25T19:36:22Z"}, {"stars": 157499, "forks": 10542, "issues": 1586, "at": "2026-12-25T19:36:49Z"}, {"stars": 157499, "forks": 10542, "issues": 1586, "at": "2026-12-25T19:37:15Z"}, {"stars": 157502, "forks": 10542, "issues": 1583, "at": "2026-12-25T23:32:59Z"}, {"stars": 157502, "forks": 10542, "issues": 1583, "at": "2026-12-25T23:33:25Z"}, {"stars": 157502, "forks": 10542, "issues": 1583, "at": "2026-12-25T23:33:50Z"}, {"stars": 157505, "forks": 10541, "issues": 1584, "at": "2026-12-26T03:20:08Z"}, {"stars": 157505, "forks": 10541, "issues": 1584, "at": "2026-12-26T03:20:34Z"}, {"stars": 157505, "forks": 10541, "issues": 1584, "at": "2026-12-26T03:20:59Z"}, {"stars": 157511, "forks": 10550, "issues": 1596, "at": "2026-12-26T10:33:50Z"}, {"stars": 157511, "forks": 10550, "issues": 1596, "at": "2026-12-26T10:34:18Z"}, {"stars": 157511, "forks": 10550, "issues": 1596, "at": "2026-12-26T10:34:45Z"}, {"stars": 157526, "forks": 10549, "issues": 1598, "at": "2026-12-26T16:38:02Z"}, {"stars": 157526, "forks": 10549, "issues": 1598, "at": "2026-12-26T16:38:29Z"}, {"stars": 157526, "forks": 10549, "issues": 1598, "at": "2026-12-26T16:38:56Z"}, {"stars": 157530, "forks": 10550, "issues": 1599, "at": "2026-12-26T20:47:17Z"}, {"stars": 157530, "forks": 10550, "issues": 1599, "at": "2026-12-26T20:47:45Z"}, {"stars": 157530, "forks": 10550, "issues": 1599, "at": "2026-12-26T20:48:10Z"}, {"stars": 157535, "forks": 10550, "issues": 1598, "at": "2026-12-27T00:36:18Z"}, {"stars": 157535, "forks": 10550, "issues": 1598, "at": "2026-12-27T00:36:46Z"}, {"stars": 157535, "forks": 10550, "issues": 1598, "at": "2026-12-27T00:37:12Z"}, {"stars": 157537, "forks": 10551, "issues": 1599, "at": "2026-12-27T06:32:33Z"}, {"stars": 157537, "forks": 10551, "issues": 1599, "at": "2026-12-27T06:32:59Z"}, {"stars": 157537, "forks": 10551, "issues": 1599, "at": "2026-12-27T06:33:26Z"}, {"stars": 157543, "forks": 10554, "issues": 1601, "at": "2026-12-27T13:22:27Z"}, {"stars": 157543, "forks": 10554, "issues": 1601, "at": "2026-12-27T13:22:54Z"}, {"stars": 157543, "forks": 10554, "issues": 1601, "at": "2026-12-27T13:23:20Z"}, {"stars": 157543, "forks": 10554, "issues": 1601, "at": "2026-12-27T13:55:05Z"}, {"stars": 157543, "forks": 10554, "issues": 1601, "at": "2026-12-27T13:55:31Z"}, {"stars": 157543, "forks": 10554, "issues": 1601, "at": "2026-12-27T13:55:57Z"}, {"stars": 157551, "forks": 10556, "issues": 1601, "at": "2026-12-27T18:49:56Z"}, {"stars": 157551, "forks": 10556, "issues": 1601, "at": "2026-12-27T18:50:22Z"}, {"stars": 157551, "forks": 10556, "issues": 1601, "at": "2026-12-27T18:50:50Z"}, {"stars": 157552, "forks": 10556, "issues": 1602, "at": "2026-12-27T19:52:50Z"}, {"stars": 157552, "forks": 10556, "issues": 1602, "at": "2026-12-27T19:53:58Z"}, {"stars": 157552, "forks": 10556, "issues": 1602, "at": "2026-12-27T19:54:56Z"}, {"stars": 157554, "forks": 10557, "issues": 1603, "at": "2026-12-27T21:49:23Z"}, {"stars": 157554, "forks": 10557, "issues": 1603, "at": "2026-12-27T21:50:16Z"}, {"stars": 157554, "forks": 10557, "issues": 1603, "at": "2026-12-27T21:51:07Z"}, {"stars": 157555, "forks": 10557, "issues": 1603, "at": "2026-12-27T22:07:40Z"}, {"stars": 157555, "forks": 10557, "issues": 1603, "at": "2026-12-27T22:08:30Z"}, {"stars": 157555, "forks": 10557, "issues": 1603, "at": "2026-12-27T22:09:17Z"}, {"stars": 157555, "forks": 10557, "issues": 1603, "at": "2026-12-27T22:50:41Z"}, {"stars": 157557, "forks": 10559, "issues": 1603, "at": "2026-12-28T02:46:53Z"}, {"stars": 157557, "forks": 10559, "issues": 1603, "at": "2026-12-28T02:48:50Z"}, {"stars": 157559, "forks": 10560, "issues": 1604, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

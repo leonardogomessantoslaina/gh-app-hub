@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>Trilium · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/160046342?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>Trilium</h1>
-        <div class="muted">TriliumNext · TriliumNext/Trilium</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/160046342?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Trilium</h1>
+          <div class="muted">TriliumNext · TriliumNext/Trilium</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v0.109.0 · 63,5 MB)">⬇ APK</span><span class="release-tag">v0.109.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-android.apk" download rel="noopener" title="Baixar o APK de Trilium (v0.109.0 · 63,5 MB)">⬇ Baixar APK (v0.109.0 · 63,5 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="TriliumNext/Trilium" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://triliumnotes.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/TriliumNext/Trilium" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-android.apk" download rel="noopener" title="Baixar o APK de Trilium (v0.109.0 · 63,5 MB)">⬇ Baixar APK (v0.109.0 · 63,5 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="TriliumNext/Trilium" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://triliumnotes.org" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/TriliumNext/Trilium" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Build your personal knowledge base with Trilium Notes</p>
     <div class="metrics">
       <div class="metric"><b>★ 39.724</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 2.718</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=electron">#electron</a><a class="tag" href="../../../index.html?q=electron-app">#electron-app</a><a class="tag" href="../../../index.html?q=knowledge-base">#knowledge-base</a><a class="tag" href="../../../index.html?q=knowledge-graph">#knowledge-graph</a><a class="tag" href="../../../index.html?q=knowledge-management">#knowledge-management</a><a class="tag" href="../../../index.html?q=knowledge-management-graph">#knowledge-management-graph</a><a class="tag" href="../../../index.html?q=local-first">#local-first</a><a class="tag" href="../../../index.html?q=note-managment">#note-managment</a><a class="tag" href="../../../index.html?q=note-taker">#note-taker</a><a class="tag" href="../../../index.html?q=note-taking">#note-taking</a><a class="tag" href="../../../index.html?q=notebook">#notebook</a><a class="tag" href="../../../index.html?q=notes">#notes</a><a class="tag" href="../../../index.html?q=notes-app">#notes-app</a><a class="tag" href="../../../index.html?q=personal-knowledge-base">#personal-knowledge-base</a><a class="tag" href="../../../index.html?q=personal-wiki">#personal-wiki</a><a class="tag" href="../../../index.html?q=scriptable">#scriptable</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=self-hosting">#self-hosting</a><a class="tag" href="../../../index.html?q=wiki">#wiki</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -123,6 +117,20 @@ On Onyx Boox tablets, the mobile app turns this mode on</div></div>
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-android.apk" download rel="noopener">⬇ TriliumNotes-v0.109.0-android.apk</a><span class="muted">63,5 MB</span></li><li class="asset-item"><a href="https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-linux-arm64.AppImage" download rel="noopener">⬇ TriliumNotes-v0.109.0-linux-arm64.AppImage</a><span class="muted">186,1 MB</span></li><li class="asset-item"><a href="https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-linux-arm64.deb" download rel="noopener">⬇ TriliumNotes-v0.109.0-linux-arm64.deb</a><span class="muted">145,8 MB</span></li><li class="asset-item"><a href="https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-linux-x64.AppImage" download rel="noopener">⬇ TriliumNotes-v0.109.0-linux-x64.AppImage</a><span class="muted">183,8 MB</span></li><li class="asset-item"><a href="https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-linux-x64.deb" download rel="noopener">⬇ TriliumNotes-v0.109.0-linux-x64.deb</a><span class="muted">149,6 MB</span></li><li class="asset-item"><a href="https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-macos-arm64.dmg" download rel="noopener">⬇ TriliumNotes-v0.109.0-macos-arm64.dmg</a><span class="muted">191,3 MB</span></li><li class="asset-item"><a href="https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-macos-x64.dmg" download rel="noopener">⬇ TriliumNotes-v0.109.0-macos-x64.dmg</a><span class="muted">199,8 MB</span></li><li class="asset-item"><a href="https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-windows-arm64.exe" download rel="noopener">⬇ TriliumNotes-v0.109.0-windows-arm64.exe</a><span class="muted">212,6 MB</span></li><li class="asset-item"><a href="https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-windows-x64.exe" download rel="noopener">⬇ TriliumNotes-v0.109.0-windows-x64.exe</a><span class="muted">215,5 MB</span></li><li class="asset-item"><a href="https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-Server-v0.109.0-linux-arm64.tar.xz" download rel="noopener">⬇ TriliumNotes-Server-v0.109.0-linux-arm64.tar.xz</a><span class="muted">83,1 MB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Build your personal knowledge base with Trilium Notes</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=electron">#electron</a><a class="tag" href="../../../index.html?q=electron-app">#electron-app</a><a class="tag" href="../../../index.html?q=knowledge-base">#knowledge-base</a><a class="tag" href="../../../index.html?q=knowledge-graph">#knowledge-graph</a><a class="tag" href="../../../index.html?q=knowledge-management">#knowledge-management</a><a class="tag" href="../../../index.html?q=knowledge-management-graph">#knowledge-management-graph</a><a class="tag" href="../../../index.html?q=local-first">#local-first</a><a class="tag" href="../../../index.html?q=note-managment">#note-managment</a><a class="tag" href="../../../index.html?q=note-taker">#note-taker</a><a class="tag" href="../../../index.html?q=note-taking">#note-taking</a><a class="tag" href="../../../index.html?q=notebook">#notebook</a><a class="tag" href="../../../index.html?q=notes">#notes</a><a class="tag" href="../../../index.html?q=notes-app">#notes-app</a><a class="tag" href="../../../index.html?q=personal-knowledge-base">#personal-knowledge-base</a><a class="tag" href="../../../index.html?q=personal-wiki">#personal-wiki</a><a class="tag" href="../../../index.html?q=scriptable">#scriptable</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=self-hosting">#self-hosting</a><a class="tag" href="../../../index.html?q=wiki">#wiki</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 39.724 agora</span></div>
@@ -130,13 +138,22 @@ On Onyx Boox tablets, the mobile app turns this mode on</div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="TriliumNext/Trilium" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-android.apk" download rel="noopener" title="Baixar o APK de Trilium (v0.109.0 · 63,5 MB)">⬇ Baixar APK (v0.109.0 · 63,5 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "TriliumNext/Trilium", "name": "Trilium", "owner": "TriliumNext", "description": "Build your personal knowledge base with Trilium Notes", "html_url": "https://github.com/TriliumNext/Trilium", "homepage": "https://triliumnotes.org", "stars": 39724, "forks": 2718, "language": "TypeScript", "topics": ["electron", "electron-app", "knowledge-base", "knowledge-graph", "knowledge-management", "knowledge-management-graph", "local-first", "note-managment", "note-taker", "note-taking", "notebook", "notes", "notes-app", "personal-knowledge-base", "personal-wiki", "scriptable", "self-hosted", "self-hosting", "wiki"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/160046342?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:49Z", "last_synced": "2026-12-27T22:50:53Z", "last_pushed": "2026-12-27T19:39:12Z", "created_at": "2017-05-23T00:30:20Z", "updated_at": "2026-12-27T21:44:32Z", "apk_url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-android.apk", "apk_name": "TriliumNotes-v0.109.0-android.apk", "apk_size": 66573911, "apk_version": "v0.109.0", "apk_checked_at": "2026-12-27T22:51:08Z", "release_tag": "v0.109.0", "release_name": "v0.109.0", "release_body": "# v0.109.0\n> [!NOTE]\n> If you enjoyed this release, consider showing a token of appreciation by:\n> \n> *   Pressing the “Star” button on [GitHub](https://github.com/TriliumNext/Trilium) (top-right).\n> *   Considering a one-time or recurrent donation to the [lead developer](https://github.com/eliandoran) via [GitHub Sponsors](https://github.com/sponsors/eliandoran) or [PayPal](https://paypal.me/eliandoran).\n\n> [!WARNING]\n> **Docker users: check your volume path before pulling this image.** If your volume is mounted at `/home/node/.local/share/trilium-data` and you have run v0.106 to v0.108, those versions did not use your volume: they stored the notes you wrote since that upgrade inside the container, and pulling a new image deletes them. Before pulling, stop the container (without removing it) and copy its whole data directory out with `docker stop <container>` and `docker cp <container>:/home/node/trilium-data ./trilium-data-recent`, then change the path after the colon in your volume mount to `/home/node/trilium-data`. Since v0.108.1, Trilium refuses to start when your notes are at the old path and there are none at the new one, instead of opening an empty document.\n\nYou can now manage tasks in Trilium, set reminders on your notes and get notifications. The new Task List collection, in beta, groups tasks by due date or by priority, and tasks can repeat. Trilium shows a notification for a reminder or a task that is due, and can also forward it by email or to your phone.\n\nCode blocks in text notes have the color schemes and code folding of code notes, and syntax highlighting for 48 more languages. Canvas notes have a new toolbar, which also fits on phones, and large note maps are much faster.\n\nFor e-paper screens, a new E-ink mode shows a plain white theme without animations. On Onyx Boox tablets, writing by hand has as little delay as in the tablet's own notes app. You can also import your notes from Samsung Notes, including the handwritten ones, and link to a note from other applications on the desktop.\n\nThis release also has many security fixes, in sync, sign-in, shared pages and the display of notes that come from others. Updating is recommended for everyone.\n\n## 💡 Key highlights\n\n### Notifications\n\nTrilium now has [notifications](https://docs.triliumnotes.org/user-guide/concepts/notifications), listed under a bell in the tab bar, or in the launch bar on a phone. They come from Trilium and from your scripts, and sync between your devices. Clicking one opens its note.\n\nImportant notifications can be forwarded by email, to a webhook (such as a push service for your phone) or to a script. Forwarding is set up on the new _Notifications_ page of the settings.\n\n### Reminders\n\nYou can now set [reminders](https://docs.triliumnotes.org/user-guide/concepts/notifications/reminders) on any note, with _Set reminder..._ in the note menu. Calendar events can have reminders before they start or when they end. Reminders can repeat.\n\nA reminder shows a notification that you can snooze or dismiss, and that can be forwarded to your phone. _Reminders_ in the global menu lists the reminders of all your notes.\n\nReminders also work offline. Dismissing or snoozing one on a device does the same on the others after a sync.\n\n### Import from Samsung Notes\n\nNotes saved from Samsung Notes as `.sdocx` files can now be [imported](https://docs.triliumnotes.org/user-guide/concepts/import-export/import-from-apps/samsung-notes), one at a time or many at once. Typed notes become text notes with their formatting, images and voice recordings. Notes with handwriting become handwriting notes, with their strokes and the PDF pages they were written on.\n\n### E-ink screens and Boox tablets\n\nThe [Appearance settings](https://docs.triliumnotes.org/user-guide/concepts/themes) have a new _E-ink mode_, with a plain white theme, black edges, and no animations or shadows. The setting applies only to the current device.\n\nOn Onyx Boox tablets, the mobile app turns this mode on ", "release_date": "2026-12-25T19:27:08Z", "release_url": "https://github.com/TriliumNext/Trilium/releases/tag/v0.109.0", "release_prerelease": 0, "release_assets": [{"name": "TriliumNotes-v0.109.0-android.apk", "size": 66573911, "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-android.apk"}, {"name": "TriliumNotes-v0.109.0-linux-arm64.AppImage", "size": 195176968, "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-linux-arm64.AppImage"}, {"name": "TriliumNotes-v0.109.0-linux-arm64.deb", "size": 152925280, "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-linux-arm64.deb"}, {"name": "TriliumNotes-v0.109.0-linux-x64.AppImage", "size": 192760312, "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-linux-x64.AppImage"}, {"name": "TriliumNotes-v0.109.0-linux-x64.deb", "size": 156848172, "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-linux-x64.deb"}, {"name": "TriliumNotes-v0.109.0-macos-arm64.dmg", "size": 200617545, "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-macos-arm64.dmg"}, {"name": "TriliumNotes-v0.109.0-macos-x64.dmg", "size": 209485378, "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-macos-x64.dmg"}, {"name": "TriliumNotes-v0.109.0-windows-arm64.exe", "size": 222967968, "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-windows-arm64.exe"}, {"name": "TriliumNotes-v0.109.0-windows-x64.exe", "size": 225989280, "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-windows-x64.exe"}, {"name": "TriliumNotes-Server-v0.109.0-linux-arm64.tar.xz", "size": 87153208, "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-Server-v0.109.0-linux-arm64.tar.xz"}], "android_stores": [], "snapshots": [{"stars": 39654, "forks": 2702, "issues": 640, "at": "2026-12-24T19:46:37Z"}, {"stars": 39654, "forks": 2702, "issues": 640, "at": "2026-12-24T19:47:03Z"}, {"stars": 39654, "forks": 2702, "issues": 640, "at": "2026-12-24T19:47:28Z"}, {"stars": 39657, "forks": 2703, "issues": 641, "at": "2026-12-25T00:05:29Z"}, {"stars": 39657, "forks": 2703, "issues": 641, "at": "2026-12-25T00:05:53Z"}, {"stars": 39657, "forks": 2703, "issues": 641, "at": "2026-12-25T00:06:18Z"}, {"stars": 39659, "forks": 2704, "issues": 645, "at": "2026-12-25T05:50:47Z"}, {"stars": 39659, "forks": 2704, "issues": 645, "at": "2026-12-25T05:51:11Z"}, {"stars": 39660, "forks": 2704, "issues": 645, "at": "2026-12-25T05:51:35Z"}, {"stars": 39664, "forks": 2707, "issues": 582, "at": "2026-12-25T13:33:23Z"}, {"stars": 39664, "forks": 2707, "issues": 582, "at": "2026-12-25T13:33:48Z"}, {"stars": 39664, "forks": 2707, "issues": 582, "at": "2026-12-25T13:34:13Z"}, {"stars": 39667, "forks": 2708, "issues": 583, "at": "2026-12-25T19:26:51Z"}, {"stars": 39667, "forks": 2708, "issues": 583, "at": "2026-12-25T19:27:15Z"}, {"stars": 39667, "forks": 2708, "issues": 583, "at": "2026-12-25T19:27:38Z"}, {"stars": 39667, "forks": 2708, "issues": 583, "at": "2026-12-25T19:36:22Z"}, {"stars": 39667, "forks": 2708, "issues": 583, "at": "2026-12-25T19:36:49Z"}, {"stars": 39667, "forks": 2708, "issues": 583, "at": "2026-12-25T19:37:15Z"}, {"stars": 39671, "forks": 2708, "issues": 585, "at": "2026-12-25T23:32:59Z"}, {"stars": 39671, "forks": 2708, "issues": 585, "at": "2026-12-25T23:33:25Z"}, {"stars": 39671, "forks": 2708, "issues": 585, "at": "2026-12-25T23:33:50Z"}, {"stars": 39672, "forks": 2708, "issues": 585, "at": "2026-12-26T03:20:08Z"}, {"stars": 39672, "forks": 2708, "issues": 585, "at": "2026-12-26T03:20:34Z"}, {"stars": 39672, "forks": 2708, "issues": 585, "at": "2026-12-26T03:20:59Z"}, {"stars": 39674, "forks": 2709, "issues": 589, "at": "2026-12-26T10:33:50Z"}, {"stars": 39674, "forks": 2709, "issues": 589, "at": "2026-12-26T10:34:18Z"}, {"stars": 39674, "forks": 2709, "issues": 589, "at": "2026-12-26T10:34:45Z"}, {"stars": 39686, "forks": 2709, "issues": 594, "at": "2026-12-26T16:38:02Z"}, {"stars": 39686, "forks": 2709, "issues": 594, "at": "2026-12-26T16:38:29Z"}, {"stars": 39686, "forks": 2709, "issues": 594, "at": "2026-12-26T16:38:56Z"}, {"stars": 39694, "forks": 2715, "issues": 595, "at": "2026-12-26T20:47:17Z"}, {"stars": 39694, "forks": 2715, "issues": 595, "at": "2026-12-26T20:47:45Z"}, {"stars": 39694, "forks": 2715, "issues": 595, "at": "2026-12-26T20:48:10Z"}, {"stars": 39699, "forks": 2715, "issues": 596, "at": "2026-12-27T00:36:18Z"}, {"stars": 39699, "forks": 2715, "issues": 596, "at": "2026-12-27T00:36:46Z"}, {"stars": 39699, "forks": 2715, "issues": 596, "at": "2026-12-27T00:37:12Z"}, {"stars": 39705, "forks": 2714, "issues": 596, "at": "2026-12-27T06:32:33Z"}, {"stars": 39705, "forks": 2714, "issues": 596, "at": "2026-12-27T06:32:59Z"}, {"stars": 39705, "forks": 2714, "issues": 596, "at": "2026-12-27T06:33:26Z"}, {"stars": 39714, "forks": 2715, "issues": 596, "at": "2026-12-27T13:22:27Z"}, {"stars": 39714, "forks": 2715, "issues": 596, "at": "2026-12-27T13:22:54Z"}, {"stars": 39714, "forks": 2715, "issues": 596, "at": "2026-12-27T13:23:20Z"}, {"stars": 39715, "forks": 2715, "issues": 596, "at": "2026-12-27T13:55:05Z"}, {"stars": 39715, "forks": 2715, "issues": 596, "at": "2026-12-27T13:55:31Z"}, {"stars": 39715, "forks": 2715, "issues": 596, "at": "2026-12-27T13:55:57Z"}, {"stars": 39721, "forks": 2717, "issues": 599, "at": "2026-12-27T18:49:56Z"}, {"stars": 39721, "forks": 2717, "issues": 599, "at": "2026-12-27T18:50:22Z"}, {"stars": 39721, "forks": 2717, "issues": 599, "at": "2026-12-27T18:50:50Z"}, {"stars": 39722, "forks": 2717, "issues": 600, "at": "2026-12-27T19:52:50Z"}, {"stars": 39722, "forks": 2717, "issues": 600, "at": "2026-12-27T19:53:58Z"}, {"stars": 39722, "forks": 2717, "issues": 600, "at": "2026-12-27T19:54:56Z"}, {"stars": 39724, "forks": 2718, "issues": 600, "at": "2026-12-27T21:49:23Z"}, {"stars": 39724, "forks": 2718, "issues": 600, "at": "2026-12-27T21:50:16Z"}, {"stars": 39724, "forks": 2718, "issues": 600, "at": "2026-12-27T21:51:07Z"}, {"stars": 39724, "forks": 2718, "issues": 600, "at": "2026-12-27T22:07:40Z"}, {"stars": 39724, "forks": 2718, "issues": 600, "at": "2026-12-27T22:08:30Z"}, {"stars": 39724, "forks": 2718, "issues": 600, "at": "2026-12-27T22:09:17Z"}, {"stars": 39724, "forks": 2718, "issues": 600, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>edge-tts · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/71077389?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>edge-tts</h1>
-        <div class="muted">rany2 · rany2/edge-tts</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/71077389?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>edge-tts</h1>
+          <div class="muted">rany2 · rany2/edge-tts</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">7.4.3</span><span class="tag">Áudio &amp; Voz</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="rany2/edge-tts" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://pypi.org/project/edge-tts/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/rany2/edge-tts" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="rany2/edge-tts" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://pypi.org/project/edge-tts/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/rany2/edge-tts" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Áudio &amp; Voz</span>
-    </div>
-    <p class="about-text">Python library and CLI for Microsoft Edge's online text-to-speech: neural voices, MP3 output, SRT subtitles. No Edge or API key needed.</p>
     <div class="metrics">
       <div class="metric"><b>★ 13.000</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.292</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=asyncio">#asyncio</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=microsoft-edge">#microsoft-edge</a><a class="tag" href="../../../index.html?q=neural-tts">#neural-tts</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=speech-synthesis">#speech-synthesis</a><a class="tag" href="../../../index.html?q=subtitles">#subtitles</a><a class="tag" href="../../../index.html?q=text-to-speech">#text-to-speech</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -119,6 +113,20 @@ cd edge-tts</code></pre></div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Áudio &amp; Voz</span>
+    </div>
+    <p class="about-text">Python library and CLI for Microsoft Edge's online text-to-speech: neural voices, MP3 output, SRT subtitles. No Edge or API key needed.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=asyncio">#asyncio</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=microsoft-edge">#microsoft-edge</a><a class="tag" href="../../../index.html?q=neural-tts">#neural-tts</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=speech-synthesis">#speech-synthesis</a><a class="tag" href="../../../index.html?q=subtitles">#subtitles</a><a class="tag" href="../../../index.html?q=text-to-speech">#text-to-speech</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">9 leituras · 13.000 agora</span></div>
@@ -126,13 +134,22 @@ cd edge-tts</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="rany2/edge-tts" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://pypi.org/project/edge-tts/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "rany2/edge-tts", "name": "edge-tts", "owner": "rany2", "description": "Python library and CLI for Microsoft Edge's online text-to-speech: neural voices, MP3 output, SRT subtitles. No Edge or API key needed.", "html_url": "https://github.com/rany2/edge-tts", "homepage": "https://pypi.org/project/edge-tts/", "owner_avatar": "https://avatars.githubusercontent.com/u/71077389?v=4", "language": "Python", "license": null, "topics": ["asyncio", "cli", "microsoft-edge", "neural-tts", "python", "speech-synthesis", "subtitles", "text-to-speech"], "stars": 13000, "forks": 1292, "open_issues": 4, "created_at": "2021-05-10T18:55:14Z", "pushed_at": "2026-12-27T11:19:37Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T13:24:41Z", "release_tag": "7.4.3", "release_name": "7.4.3", "release_body": "## Bug fixes\n\n### Library\n* **Blank text now raises `NoAudioReceived`.** Empty or whitespace-only text used to finish without an error, and `save()` and the CLI left a 0-byte file. By @Happ11quokka in https://github.com/rany2/edge-tts/pull/566. Fixes #487 (reported by @creatorliao).\n* **Leaving `stream_sync()` early no longer waits for the whole text.** After a `break`, an exception or Ctrl+C, the remaining requests are cancelled. `save_sync()` now stops on Ctrl+C in the same way. By @Yasine8710 in https://github.com/rany2/edge-tts/pull/533\n* Leaving `stream()` early closes the connection right away, instead of leaving an unclosed session behind. By @Yasine8710 in https://github.com/rany2/edge-tts/pull/541\n* **Long Chinese and Japanese text is split after punctuation.** Text without spaces used to be cut at the byte limit, usually in the middle of a sentence, which added a pause to the audio and broke a subtitle in two. By @sjw0328 in https://github.com/rany2/edge-tts/pull/563\n* Short names of voices with a script subtag, such as `iu-Latn-CA-TaqqiqNeural`, are now accepted. By @Yasine8710 in https://github.com/rany2/edge-tts/pull/538\n* WebSocket frame headers are parsed correctly, and malformed frames raise `UnexpectedResponse` instead of an unhandled `ValueError`. By @TranHoaiPhu in https://github.com/rany2/edge-tts/pull/544\n* The `X-Timestamp` header no longer depends on the process locale. By @CharoenwitKunna in https://github.com/rany2/edge-tts/pull/545\n* Subtitle text with CRLF line endings or whitespace-only lines no longer leaves blank lines inside a cue. By @TranHoaiPhu in https://github.com/rany2/edge-tts/pull/543\n* `connect_timeout` and `receive_timeout` must be positive integers. Before, `receive_timeout=0` turned the timeout off, so a stalled read could hang forever. By @adityajai119 in https://github.com/rany2/edge-tts/pull/537\n* `retry_delay` rejects NaN and infinity. By @vefose in https://github.com/rany2/edge-tts/pull/564\n* An invalid `boundary` raises an error instead of silently falling back to `SentenceBoundary`. By @TranHoaiPhu in https://github.com/rany2/edge-tts/pull/542\n\n### `edge-tts`\n* Text piped in with `--file -` is read as UTF-8 instead of the locale encoding, which garbled it or crashed on Windows. By @Yasine8710 in https://github.com/rany2/edge-tts/pull/536\n* `--write-subtitles -` writes UTF-8 to stderr, so non-Latin subtitles are no longer escaped on Windows. By @SrCortez in https://github.com/rany2/edge-tts/pull/553\n* The first Ctrl+C now cancels the CLI on Python 3.11 and later while it waits for input. By @sjw0328 in https://github.com/rany2/edge-tts/pull/562\n* The progress bar is sized to the terminal it is drawn on, even when stdout is piped or redirected. By @Gaja1595 in https://github.com/rany2/edge-tts/pull/554\n* The progress bar keeps moving through text that contains control characters. By @1AbdullahButt in https://github.com/rany2/edge-tts/pull/540\n\n### `edge-playback`\n* It prefers the `edge-tts` installed in the same environment over the one on PATH, doesn't start the player when there is no audio, and exits with status 1 when mpv fails. By @sjw0328 in https://github.com/rany2/edge-tts/pull/561\n* Ctrl+C stops playback on Windows. By @Yasine8710 in https://github.com/rany2/edge-tts/pull/535\n\n## Performance\n* Splitting long text no longer copies all the remaining text for each chunk. By @Chorispora in https://github.com/rany2/edge-tts/pull/557\n* Cleaning long text uses less memory. By @Chorispora in https://github.com/rany2/edge-tts/pull/558\n* The CLI only collects subtitle cues when it is writing subtitles. By @Chorispora in https://github.com/rany2/edge-tts/pull/556\n\n## ⚠️ Behaviour change\n* Code that passes blank text now gets `NoAudioReceived` instead of no audio and no error.\n* `Communicate` now raises `TypeError` for zero, negative or boolean timeouts, and raises an error for a non-finite `retry_delay` or an invalid `boundary`.\n* Text piped to `edge-tts` must be UTF-8.\n\n## Typing\n", "release_date": "2026-12-26T08:35:31Z", "release_url": "https://github.com/rany2/edge-tts/releases/tag/7.4.3", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "audio", "history": [["2026-12-24T13:11:48Z", 12923], ["2026-12-24T16:02:08Z", 12925], ["2026-12-25T00:06:41Z", 12928], ["2026-12-25T19:27:59Z", 12949], ["2026-12-26T03:21:22Z", 12954], ["2026-12-26T20:48:32Z", 12974], ["2026-12-27T13:23:43Z", 12988], ["2026-12-27T19:55:47Z", 12999], ["2026-12-27T22:53:03Z", 13000]], "last_pushed": "2026-12-27T11:19:37Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 12923}, {"at": "2026-12-24T16:02:08Z", "stars": 12925}, {"at": "2026-12-25T00:06:41Z", "stars": 12928}, {"at": "2026-12-25T19:27:59Z", "stars": 12949}, {"at": "2026-12-26T03:21:22Z", "stars": 12954}, {"at": "2026-12-26T20:48:32Z", "stars": 12974}, {"at": "2026-12-27T13:23:43Z", "stars": 12988}, {"at": "2026-12-27T19:55:47Z", "stars": 12999}, {"at": "2026-12-27T22:53:03Z", "stars": 13000}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>SimpMusic · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/113747128?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>SimpMusic</h1>
-        <div class="muted">maxrave-dev · maxrave-dev/SimpMusic</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/113747128?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>SimpMusic</h1>
+          <div class="muted">maxrave-dev · maxrave-dev/SimpMusic</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v2.9.0 · 57,0 MB)">⬇ APK</span><span class="release-tag">v2.9.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/maxrave-dev/SimpMusic/releases/download/v2.9.0/SimpMusic-full-universal-release.apk" download rel="noopener" title="Baixar o APK de SimpMusic (v2.9.0 · 57,0 MB)">⬇ Baixar APK (v2.9.0 · 57,0 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="maxrave-dev/SimpMusic" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://simpmusic.org/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/maxrave-dev/SimpMusic" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/maxrave-dev/SimpMusic/releases/download/v2.9.0/SimpMusic-full-universal-release.apk" download rel="noopener" title="Baixar o APK de SimpMusic (v2.9.0 · 57,0 MB)">⬇ Baixar APK (v2.9.0 · 57,0 MB)</a>
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="maxrave-dev/SimpMusic" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://simpmusic.org/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn" id="detail-gh-btn" href="https://github.com/maxrave-dev/SimpMusic" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A cross-platform music app using YouTube Music for backend</p>
     <div class="metrics">
       <div class="metric"><b>★ 15.258</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 940</b><span>forks</span></div>
-      <div class="metric"><b>Kotlin</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-16">#android-16</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-application">#android-application</a><a class="tag" href="../../../index.html?q=android-auto">#android-auto</a><a class="tag" href="../../../index.html?q=compose-multiplatform">#compose-multiplatform</a><a class="tag" href="../../../index.html?q=exoplayer">#exoplayer</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=media3">#media3</a><a class="tag" href="../../../index.html?q=mp3">#mp3</a><a class="tag" href="../../../index.html?q=music">#music</a><a class="tag" href="../../../index.html?q=spotify">#spotify</a><a class="tag" href="../../../index.html?q=video-streaming">#video-streaming</a><a class="tag" href="../../../index.html?q=windows">#windows</a><a class="tag" href="../../../index.html?q=youtube">#youtube</a><a class="tag" href="../../../index.html?q=youtube-music">#youtube-music</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -97,6 +91,20 @@
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A cross-platform music app using YouTube Music for backend</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=android-16">#android-16</a><a class="tag" href="../../../index.html?q=android-app">#android-app</a><a class="tag" href="../../../index.html?q=android-application">#android-application</a><a class="tag" href="../../../index.html?q=android-auto">#android-auto</a><a class="tag" href="../../../index.html?q=compose-multiplatform">#compose-multiplatform</a><a class="tag" href="../../../index.html?q=exoplayer">#exoplayer</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=media3">#media3</a><a class="tag" href="../../../index.html?q=mp3">#mp3</a><a class="tag" href="../../../index.html?q=music">#music</a><a class="tag" href="../../../index.html?q=spotify">#spotify</a><a class="tag" href="../../../index.html?q=video-streaming">#video-streaming</a><a class="tag" href="../../../index.html?q=windows">#windows</a><a class="tag" href="../../../index.html?q=youtube">#youtube</a><a class="tag" href="../../../index.html?q=youtube-music">#youtube-music</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">13 leituras · 15.258 agora</span></div>
@@ -104,13 +112,22 @@
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="maxrave-dev/SimpMusic" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/maxrave-dev/SimpMusic/releases/download/v2.9.0/SimpMusic-full-universal-release.apk" download rel="noopener" title="Baixar o APK de SimpMusic (v2.9.0 · 57,0 MB)">⬇ Baixar APK (v2.9.0 · 57,0 MB)</a>
+</div>
 <script>window.__APP__ = {"full_name": "maxrave-dev/SimpMusic", "name": "SimpMusic", "owner": "maxrave-dev", "description": "A cross-platform music app using YouTube Music for backend", "html_url": "https://github.com/maxrave-dev/SimpMusic", "homepage": "https://simpmusic.org/", "stars": 15258, "forks": 940, "language": "Kotlin", "topics": ["android", "android-16", "android-app", "android-application", "android-auto", "compose-multiplatform", "exoplayer", "kotlin", "linux", "macos", "media3", "mp3", "music", "spotify", "video-streaming", "windows", "youtube", "youtube-music"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/113747128?v=4", "source": "auto", "first_seen": "2026-12-27T19:53:17Z", "last_synced": "2026-12-28T07:56:00Z", "last_pushed": "2026-12-28T07:55:00Z", "created_at": "2023-04-15T04:53:33Z", "updated_at": "2026-12-28T06:36:36Z", "apk_url": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.9.0/SimpMusic-full-universal-release.apk", "apk_name": "SimpMusic-full-universal-release.apk", "apk_size": 59809654, "apk_version": "v2.9.0", "apk_checked_at": "2026-12-27T19:54:35Z", "release_tag": "v2.9.0", "release_name": "2.9.0", "release_body": "### Full changelogs here: https://www.simpmusic.org/blogs/new-update-simpmusic-v290\r\n### Read the user guide: https://www.simpmusic.org/docs\r\n\r\n## New\r\n\r\n- **Lyrics sources in your order**: Reorder your providers in Settings → Lyrics → Lyrics sources. Prefer word by word lets a word-timed version from further down the list take priority. Open **Find other lyrics** in the song menu to choose a version and keep it for that song. ([#2957](https://github.com/maxrave-dev/SimpMusic/issues/2957), [#2691](https://github.com/maxrave-dev/SimpMusic/issues/2691), [#3088](https://github.com/maxrave-dev/SimpMusic/issues/3088))\r\n- **More lyrics sources**: KuGou and NetEase bring word-by-word lyrics, and lrc.red is now available too. Romanization adds Bengali, Gujarati, Tamil, Telugu, Kannada, Malayalam, Greek and Georgian. ([#3087](https://github.com/maxrave-dev/SimpMusic/issues/3087), [#3089](https://github.com/maxrave-dev/SimpMusic/issues/3089))\r\n- **Block songs and artists**: Keep them out of Home, radio and Endless queue from the song menu. You can also skip songs you've disliked on YouTube when they come up in the queue. Songs you pick yourself still play. ([#2915](https://github.com/maxrave-dev/SimpMusic/issues/2915), [#3093](https://github.com/maxrave-dev/SimpMusic/issues/3093))\r\n- **Equalizer presets per output**: Save your own presets and set a separate curve for your headphones, speakers or Bluetooth devices. Playback settings also add chorus, flanger, distortion, headphone crossfeed, night mode, mono and left/right balance. ([#2885](https://github.com/maxrave-dev/SimpMusic/issues/2885), [#3100](https://github.com/maxrave-dev/SimpMusic/issues/3100))\r\n- **Secure DNS and Media quality**: Choose a Secure DNS provider or enter your own. On phones, set separate audio and video quality for Wi-Fi, mobile data and downloads, and opt for smaller artwork on mobile data. ([#3101](https://github.com/maxrave-dev/SimpMusic/issues/3101), [#3035](https://github.com/maxrave-dev/SimpMusic/issues/3035), [#2757](https://github.com/maxrave-dev/SimpMusic/issues/2757))\r\n- **More control over downloads**: Turn on **Downloaded music only** to play songs you've already saved. Downloaded playlists can pick up new tracks automatically, and Library → Downloaded lets you pause all downloads, resume them or retry failed ones. ([#3102](https://github.com/maxrave-dev/SimpMusic/issues/3102), [#3103](https://github.com/maxrave-dev/SimpMusic/issues/3103), [#3104](https://github.com/maxrave-dev/SimpMusic/issues/3104))\r\n- **More ways to explore your listening**: Analytics shows top genres and listening sessions, and lets you pick a custom date range. Artist pages show when you first listened, how much you've listened and your most-played song by that artist. ([#3106](https://github.com/maxrave-dev/SimpMusic/issues/3106), [#3107](https://github.com/maxrave-dev/SimpMusic/issues/3107), [#3108](https://github.com/maxrave-dev/SimpMusic/issues/3108), [#3109](https://github.com/maxrave-dev/SimpMusic/issues/3109))\r\n- **Share as image**: Share a song, album, playlist or artist as an image card from its menu. ([#3110](https://github.com/maxrave-dev/SimpMusic/issues/3110))\r\n- **Playback controls**: Resume podcasts and tracks of 10 minutes or longer where you left off, pause automatically when the device is muted, or set the sleep timer to stop after a number of songs or at the end of an album or queue. ([#3016](https://github.com/maxrave-dev/SimpMusic/issues/3016), [#3094](https://github.com/maxrave-dev/SimpMusic/issues/3094), [#3095](https://github.com/maxrave-dev/SimpMusic/issues/3095))\r\n- **Song recognition history**: Revisit the last 200 songs SimpMusic recognized on Android or iOS. ([#3096](https://github.com/maxrave-dev/SimpMusic/issues/3096))\r\n- **Text size**: Choose Small, Default or Large in Settings → Interface. ([#3090](https://github.com/maxrave-dev/SimpMusic/issues/3090))\r\n- **YouTube captions for videos**: Prefer the YouTube transcript while watching a video and opt", "release_date": "2026-12-19T06:24:45Z", "release_url": "https://github.com/maxrave-dev/SimpMusic/releases/tag/v2.9.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 15247, "forks": 939, "issues": 520, "at": "2026-12-27T19:52:50Z"}, {"stars": 15247, "forks": 939, "issues": 520, "at": "2026-12-27T19:53:58Z"}, {"stars": 15247, "forks": 939, "issues": 520, "at": "2026-12-27T19:54:56Z"}, {"stars": 15247, "forks": 940, "issues": 520, "at": "2026-12-27T21:49:23Z"}, {"stars": 15247, "forks": 940, "issues": 520, "at": "2026-12-27T21:50:16Z"}, {"stars": 15247, "forks": 940, "issues": 520, "at": "2026-12-27T21:51:07Z"}, {"stars": 15248, "forks": 940, "issues": 520, "at": "2026-12-27T22:07:40Z"}, {"stars": 15248, "forks": 940, "issues": 520, "at": "2026-12-27T22:08:30Z"}, {"stars": 15248, "forks": 940, "issues": 520, "at": "2026-12-27T22:09:17Z"}, {"stars": 15252, "forks": 940, "issues": 522, "at": "2026-12-28T02:46:53Z"}, {"stars": 15252, "forks": 940, "issues": 522, "at": "2026-12-28T02:48:50Z"}, {"stars": 15258, "forks": 940, "issues": 523, "at": "2026-12-28T07:54:03Z"}, {"stars": 15258, "forks": 940, "issues": 523, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

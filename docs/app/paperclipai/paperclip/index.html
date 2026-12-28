@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>paperclip · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/264498616?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>paperclip</h1>
-        <div class="muted">paperclipai · paperclipai/paperclip</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/264498616?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>paperclip</h1>
+          <div class="muted">paperclipai · paperclipai/paperclip</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2026.1221.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="paperclipai/paperclip" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://paperclip.ing" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/paperclipai/paperclip" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="paperclipai/paperclip" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://paperclip.ing" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/paperclipai/paperclip" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The open-source app everyone uses to manage agents at work</p>
     <div class="metrics">
       <div class="metric"><b>★ 124.872</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 20.835</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=acpx">#acpx</a><a class="tag" href="../../../index.html?q=agent-orchestration">#agent-orchestration</a><a class="tag" href="../../../index.html?q=agent-skills">#agent-skills</a><a class="tag" href="../../../index.html?q=agentic-ai">#agentic-ai</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-engineering">#ai-engineering</a><a class="tag" href="../../../index.html?q=ai-governance">#ai-governance</a><a class="tag" href="../../../index.html?q=ai-tools">#ai-tools</a><a class="tag" href="../../../index.html?q=autonomous-agents">#autonomous-agents</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=claude-skills">#claude-skills</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=hermes">#hermes</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=multi-agent">#multi-agent</a><a class="tag" href="../../../index.html?q=openclaw">#openclaw</a><a class="tag" href="../../../index.html?q=project-management">#project-management</a><a class="tag" href="../../../index.html?q=workflow-automation">#workflow-automation</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -94,6 +88,20 @@ Paperclip v2026.1221.0 carries 292 commits on top of v2026.1214.0. Companies get
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/paperclipai/paperclip/releases/download/v2026.1221.0/feature-catalog.json" download rel="noopener">⬇ feature-catalog.json</a><span class="muted">4 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The open-source app everyone uses to manage agents at work</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=acpx">#acpx</a><a class="tag" href="../../../index.html?q=agent-orchestration">#agent-orchestration</a><a class="tag" href="../../../index.html?q=agent-skills">#agent-skills</a><a class="tag" href="../../../index.html?q=agentic-ai">#agentic-ai</a><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-engineering">#ai-engineering</a><a class="tag" href="../../../index.html?q=ai-governance">#ai-governance</a><a class="tag" href="../../../index.html?q=ai-tools">#ai-tools</a><a class="tag" href="../../../index.html?q=autonomous-agents">#autonomous-agents</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=claude-skills">#claude-skills</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=hermes">#hermes</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=multi-agent">#multi-agent</a><a class="tag" href="../../../index.html?q=openclaw">#openclaw</a><a class="tag" href="../../../index.html?q=project-management">#project-management</a><a class="tag" href="../../../index.html?q=workflow-automation">#workflow-automation</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">62 leituras · 124.872 agora</span></div>
@@ -101,13 +109,22 @@ Paperclip v2026.1221.0 carries 292 commits on top of v2026.1214.0. Companies get
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="paperclipai/paperclip" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://paperclip.ing" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "paperclipai/paperclip", "name": "paperclip", "owner": "paperclipai", "description": "The open-source app everyone uses to manage agents at work", "html_url": "https://github.com/paperclipai/paperclip", "homepage": "https://paperclip.ing", "stars": 124872, "forks": 20835, "language": "TypeScript", "topics": ["acpx", "agent-orchestration", "agent-skills", "agentic-ai", "ai-agents", "ai-engineering", "ai-governance", "ai-tools", "autonomous-agents", "claude", "claude-code", "claude-skills", "codex", "hermes", "llm", "mcp", "multi-agent", "openclaw", "project-management", "workflow-automation"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/264498616?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:40Z", "last_synced": "2026-12-28T07:56:04Z", "last_pushed": "2026-12-28T07:03:06Z", "created_at": "2026-03-02T15:01:51Z", "updated_at": "2026-12-28T07:51:59Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:51:26Z", "release_tag": "v2026.1221.0", "release_name": "v2026.1221.0", "release_body": "# Paperclip v2026.1221.0\n\n> Released: 2026-12-21\n\nPaperclip v2026.1221.0 carries 292 commits on top of v2026.1214.0. Companies get hard execution guardrails: a cap on attempted runs, an Emergency STOP that verifies everything actually stopped, and a subscription-only AI billing policy. Tags and key-value labels merge into one color-coded Labels control, question cards accept a written answer and screenshots on every choice, and ten more native connectors join the catalog, among them HubSpot, Figma, Dropbox, Trello, Attio, and Canva. Speko voice calls leave the experimental list. Underneath, the Mine inbox, task detail, sidebar badges, and dashboard do less database work per request.\n\n## Highlights\n\n- **Execution guardrails for a company.** Budget policies can now cap *attempted runs* over a rolling 24-hour, 72-hour, or 7-day window, alongside the existing spend budgets; the count survives restarts and a hit cap opens a budget incident like a spend overrun. Company settings gain an **Emergency STOP** that blocks new starts and retries, cancels queued and running work, terminates active Daytona sandboxes, and keeps the board online so you can see the stop proof (zero active runs, leases, and sandboxes, or which sandbox terminations are still unconfirmed); the stop persists across restarts. A new **AI billing policy** can be set to subscription-only, which refuses metered API-key connections when an agent binds or a run is admitted, with no paid fallback; the default stays \"paid allowed\". ([#24666](https://github.com/paperclipai/paperclip/pull/24666))\n- **One Labels control, with colors.** Tags and `key=value` labels are now a single Labels surface across the properties pane, task rows, filters, and comments, and both tags and individual `key=value` options can take a color from a 16-swatch palette. Existing tags keep working, including `?labelId` filters and the label REST API; if a tag and a valued label share a key, the valued label wins. New labels show up right away without a reload. ([#24564](https://github.com/paperclipai/paperclip/pull/24564), [#24600](https://github.com/paperclipai/paperclip/pull/24600))\n- **Answer questions in your own words.** Single- and multiple-choice review questions offer a written **Other** answer by default (an agent can still require a listed option), open answers accept formatting and pasted or dropped screenshots that stay with their question until you submit, and each saved answer renders under its question. A partly answered form keeps its answers when you move between the inbox and the task. ([#24469](https://github.com/paperclipai/paperclip/pull/24469), [#24468](https://github.com/paperclipai/paperclip/pull/24468))\n- **New connectors.** HubSpot, Figma, Dropbox, and Trello arrive as native REST connectors, and Apollo, Attio, Canva, Customer.io, Otter.ai, and Kitful as remote MCP connectors ([#24687](https://github.com/paperclipai/paperclip/pull/24687), [#24688](https://github.com/paperclipai/paperclip/pull/24688), [#24689](https://github.com/paperclipai/paperclip/pull/24689), [#24686](https://github.com/paperclipai/paperclip/pull/24686), [#24695](https://github.com/paperclipai/paperclip/pull/24695), [#24690](https://github.com/paperclipai/paperclip/pull/24690), [#24691](https://github.com/paperclipai/paperclip/pull/24691), [#24694](https://github.com/paperclipai/paperclip/pull/24694), [#24693](https://github.com/paperclipai/paperclip/pull/24693), [#23640](https://github.com/paperclipai/paperclip/pull/23640)). 21st Dev is a built-in MCP connector ([#15056](https://github.com/paperclipai/paperclip/pull/15056)), and Buffer becomes a native remote MCP connector set up with an API key ([#24210](https://github.com/paperclipai/paperclip/pull/24210), [#24456](https://github.com/paperclipai/paperclip/pull/24456)). Slack is split into **Slack** (the MCP tool connection) and **Slackbot** (the chat bot), with no choice screen inside the connector ([#24258](https://github.com/paperclipai/paperclip/pull", "release_date": "2026-12-22T17:37:02Z", "release_url": "https://github.com/paperclipai/paperclip/releases/tag/v2026.1221.0", "release_prerelease": 0, "release_assets": [{"name": "feature-catalog.json", "size": 3592, "url": "https://github.com/paperclipai/paperclip/releases/download/v2026.1221.0/feature-catalog.json"}], "android_stores": [], "snapshots": [{"stars": 124147, "forks": 20733, "issues": 6943, "at": "2026-12-24T19:46:37Z"}, {"stars": 124147, "forks": 20733, "issues": 6943, "at": "2026-12-24T19:47:03Z"}, {"stars": 124147, "forks": 20733, "issues": 6943, "at": "2026-12-24T19:47:28Z"}, {"stars": 124170, "forks": 20741, "issues": 6946, "at": "2026-12-25T00:05:29Z"}, {"stars": 124170, "forks": 20741, "issues": 6946, "at": "2026-12-25T00:05:53Z"}, {"stars": 124170, "forks": 20741, "issues": 6946, "at": "2026-12-25T00:06:18Z"}, {"stars": 124211, "forks": 20749, "issues": 6938, "at": "2026-12-25T05:50:47Z"}, {"stars": 124212, "forks": 20749, "issues": 6938, "at": "2026-12-25T05:51:11Z"}, {"stars": 124212, "forks": 20749, "issues": 6938, "at": "2026-12-25T05:51:35Z"}, {"stars": 124295, "forks": 20755, "issues": 6945, "at": "2026-12-25T13:33:23Z"}, {"stars": 124296, "forks": 20755, "issues": 6945, "at": "2026-12-25T13:33:48Z"}, {"stars": 124296, "forks": 20755, "issues": 6945, "at": "2026-12-25T13:34:13Z"}, {"stars": 124349, "forks": 20759, "issues": 6958, "at": "2026-12-25T19:26:51Z"}, {"stars": 124350, "forks": 20759, "issues": 6958, "at": "2026-12-25T19:27:15Z"}, {"stars": 124350, "forks": 20759, "issues": 6958, "at": "2026-12-25T19:27:38Z"}, {"stars": 124351, "forks": 20759, "issues": 6958, "at": "2026-12-25T19:36:22Z"}, {"stars": 124351, "forks": 20759, "issues": 6958, "at": "2026-12-25T19:36:49Z"}, {"stars": 124352, "forks": 20759, "issues": 6958, "at": "2026-12-25T19:37:15Z"}, {"stars": 124378, "forks": 20764, "issues": 6958, "at": "2026-12-25T23:32:59Z"}, {"stars": 124378, "forks": 20764, "issues": 6958, "at": "2026-12-25T23:33:25Z"}, {"stars": 124378, "forks": 20764, "issues": 6958, "at": "2026-12-25T23:33:50Z"}, {"stars": 124405, "forks": 20772, "issues": 6960, "at": "2026-12-26T03:20:08Z"}, {"stars": 124405, "forks": 20772, "issues": 6960, "at": "2026-12-26T03:20:34Z"}, {"stars": 124405, "forks": 20772, "issues": 6960, "at": "2026-12-26T03:20:59Z"}, {"stars": 124478, "forks": 20788, "issues": 6959, "at": "2026-12-26T10:33:50Z"}, {"stars": 124478, "forks": 20788, "issues": 6959, "at": "2026-12-26T10:34:18Z"}, {"stars": 124478, "forks": 20788, "issues": 6959, "at": "2026-12-26T10:34:45Z"}, {"stars": 124535, "forks": 20796, "issues": 6982, "at": "2026-12-26T16:38:02Z"}, {"stars": 124535, "forks": 20796, "issues": 6982, "at": "2026-12-26T16:38:29Z"}, {"stars": 124535, "forks": 20796, "issues": 6982, "at": "2026-12-26T16:38:56Z"}, {"stars": 124570, "forks": 20799, "issues": 6989, "at": "2026-12-26T20:47:17Z"}, {"stars": 124570, "forks": 20799, "issues": 6989, "at": "2026-12-26T20:47:45Z"}, {"stars": 124570, "forks": 20799, "issues": 6989, "at": "2026-12-26T20:48:10Z"}, {"stars": 124592, "forks": 20799, "issues": 6995, "at": "2026-12-27T00:36:18Z"}, {"stars": 124592, "forks": 20799, "issues": 6995, "at": "2026-12-27T00:36:46Z"}, {"stars": 124592, "forks": 20799, "issues": 6995, "at": "2026-12-27T00:37:12Z"}, {"stars": 124635, "forks": 20807, "issues": 6995, "at": "2026-12-27T06:32:33Z"}, {"stars": 124635, "forks": 20807, "issues": 6995, "at": "2026-12-27T06:32:59Z"}, {"stars": 124636, "forks": 20807, "issues": 6995, "at": "2026-12-27T06:33:26Z"}, {"stars": 124695, "forks": 20811, "issues": 7027, "at": "2026-12-27T13:22:27Z"}, {"stars": 124695, "forks": 20811, "issues": 7027, "at": "2026-12-27T13:22:54Z"}, {"stars": 124696, "forks": 20812, "issues": 7027, "at": "2026-12-27T13:23:20Z"}, {"stars": 124701, "forks": 20812, "issues": 7028, "at": "2026-12-27T13:55:05Z"}, {"stars": 124701, "forks": 20812, "issues": 7028, "at": "2026-12-27T13:55:31Z"}, {"stars": 124701, "forks": 20812, "issues": 7028, "at": "2026-12-27T13:55:57Z"}, {"stars": 124751, "forks": 20818, "issues": 7017, "at": "2026-12-27T18:49:56Z"}, {"stars": 124751, "forks": 20818, "issues": 7017, "at": "2026-12-27T18:50:22Z"}, {"stars": 124751, "forks": 20818, "issues": 7017, "at": "2026-12-27T18:50:50Z"}, {"stars": 124761, "forks": 20822, "issues": 7018, "at": "2026-12-27T19:52:50Z"}, {"stars": 124761, "forks": 20822, "issues": 7018, "at": "2026-12-27T19:53:58Z"}, {"stars": 124761, "forks": 20822, "issues": 7018, "at": "2026-12-27T19:54:56Z"}, {"stars": 124787, "forks": 20824, "issues": 7033, "at": "2026-12-27T21:49:23Z"}, {"stars": 124787, "forks": 20824, "issues": 7033, "at": "2026-12-27T21:50:16Z"}, {"stars": 124787, "forks": 20824, "issues": 7033, "at": "2026-12-27T21:51:07Z"}, {"stars": 124790, "forks": 20824, "issues": 7031, "at": "2026-12-27T22:07:40Z"}, {"stars": 124790, "forks": 20824, "issues": 7031, "at": "2026-12-27T22:08:30Z"}, {"stars": 124790, "forks": 20824, "issues": 7031, "at": "2026-12-27T22:09:17Z"}, {"stars": 124793, "forks": 20823, "issues": 7038, "at": "2026-12-27T22:50:41Z"}, {"stars": 124794, "forks": 20823, "issues": 7038, "at": "2026-12-27T22:51:33Z"}, {"stars": 124829, "forks": 20827, "issues": 6967, "at": "2026-12-28T02:46:53Z"}, {"stars": 124829, "forks": 20827, "issues": 6967, "at": "2026-12-28T02:48:50Z"}, {"stars": 124872, "forks": 20835, "issues": 6974, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

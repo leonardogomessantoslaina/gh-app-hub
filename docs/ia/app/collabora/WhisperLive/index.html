@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>WhisperLive · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/4499761?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>WhisperLive</h1>
-        <div class="muted">collabora · collabora/WhisperLive</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/4499761?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>WhisperLive</h1>
+          <div class="muted">collabora · collabora/WhisperLive</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.11.0</span><span class="tag">Áudio &amp; Voz</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="collabora/WhisperLive" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/collabora/WhisperLive" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="collabora/WhisperLive" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/collabora/WhisperLive" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Áudio &amp; Voz</span>
-    </div>
-    <p class="about-text">A nearly-live implementation of OpenAI's Whisper.</p>
     <div class="metrics">
       <div class="metric"><b>★ 4.386</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 628</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=dictation">#dictation</a><a class="tag" href="../../../index.html?q=obs">#obs</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=openvino">#openvino</a><a class="tag" href="../../../index.html?q=openvino-intel">#openvino-intel</a><a class="tag" href="../../../index.html?q=rocm">#rocm</a><a class="tag" href="../../../index.html?q=tensorrt">#tensorrt</a><a class="tag" href="../../../index.html?q=tensorrt-llm">#tensorrt-llm</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -119,6 +113,20 @@ cd WhisperLive</code></pre></div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Áudio &amp; Voz</span>
+    </div>
+    <p class="about-text">A nearly-live implementation of OpenAI's Whisper.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=dictation">#dictation</a><a class="tag" href="../../../index.html?q=obs">#obs</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=openvino">#openvino</a><a class="tag" href="../../../index.html?q=openvino-intel">#openvino-intel</a><a class="tag" href="../../../index.html?q=rocm">#rocm</a><a class="tag" href="../../../index.html?q=tensorrt">#tensorrt</a><a class="tag" href="../../../index.html?q=tensorrt-llm">#tensorrt-llm</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 4.386 agora</span></div>
@@ -126,13 +134,22 @@ cd WhisperLive</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="collabora/WhisperLive" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/collabora/WhisperLive" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "collabora/WhisperLive", "name": "WhisperLive", "owner": "collabora", "description": "A nearly-live implementation of OpenAI's Whisper.", "html_url": "https://github.com/collabora/WhisperLive", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/4499761?v=4", "language": "Python", "license": "MIT", "topics": ["dictation", "obs", "openai", "openvino", "openvino-intel", "rocm", "tensorrt", "tensorrt-llm"], "stars": 4386, "forks": 628, "open_issues": 19, "created_at": "2023-05-04T16:36:09Z", "pushed_at": "2026-12-28T01:30:10Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:10:54Z", "release_tag": "v0.11.0", "release_name": "v0.11.0", "release_body": "## What's Changed\r\n* fix(backend): ServeClientBase.transcribe_audio stub omits the argument its own call site passes by @Anai-Guo in https://github.com/collabora/WhisperLive/pull/537\r\n* docs: fix backend comment spelling by @nightcityblade in https://github.com/collabora/WhisperLive/pull/554\r\n* fix(openvino): wire initial_prompt and hotwords through to generate() by @avanish-garg in https://github.com/collabora/WhisperLive/pull/545\r\n* docs: fix extension README spelling by @nightcityblade in https://github.com/collabora/WhisperLive/pull/551\r\n* pin av below 19, faster-whisper needs it by @boxerab in https://github.com/collabora/WhisperLive/pull/556\r\n* fix: relax tokenizers version constraint by @nightcityblade in https://github.com/collabora/WhisperLive/pull/514\r\n* fix: retain only final word audio for reprocessing by @nightcityblade in https://github.com/collabora/WhisperLive/pull/534\r\n* fix: skip batched decoding when VAD finds no speech by @ANDROIDHASSAN in https://github.com/collabora/WhisperLive/pull/555\r\n* fix: start REST vtt output with the WEBVTT header by @ANDROIDHASSAN in https://github.com/collabora/WhisperLive/pull/562\r\n* fix: keep new speakers off names already enrolled by @ANDROIDHASSAN in https://github.com/collabora/WhisperLive/pull/560\r\n* client: resample mic when 16 khz is rejected by @boxerab in https://github.com/collabora/WhisperLive/pull/558\r\n* vad: download model without wget by @boxerab in https://github.com/collabora/WhisperLive/pull/561\r\n* rest: carry rounded ms into srt/vtt minutes by @boxerab in https://github.com/collabora/WhisperLive/pull/564\r\n* feat: reset the transcript on a live websocket connection (#559) by @Goldloli in https://github.com/collabora/WhisperLive/pull/565\r\n* fix: keep integer audio payloads in float32 by @tridev-tej in https://github.com/collabora/WhisperLive/pull/566\r\n* fix: pass hotwords to the REST transcriber when stream=true by @ANDROIDHASSAN in https://github.com/collabora/WhisperLive/pull/567\r\n* fix: isolate and clean up resampled audio files by @abaichuan1017 in https://github.com/collabora/WhisperLive/pull/557\r\n* server: complete last segment at end of audio by @boxerab in https://github.com/collabora/WhisperLive/pull/569\r\n* server: send translations queued at end of audio by @boxerab in https://github.com/collabora/WhisperLive/pull/570\r\n* rest: run segment_post_processor on responses by @boxerab in https://github.com/collabora/WhisperLive/pull/568\r\n* feat(openvino): enable speaker diarization and translation by @avanish-garg in https://github.com/collabora/WhisperLive/pull/547\r\n* send client error when diarizer fails to load by @boxerab in https://github.com/collabora/WhisperLive/pull/572\r\n* remove torch from vad, drop unused deps by @boxerab in https://github.com/collabora/WhisperLive/pull/575\r\n* fix: read timestamp_granularities[] sent by the OpenAI SDK by @ANDROIDHASSAN in https://github.com/collabora/WhisperLive/pull/574\r\n* server: keep last segment when vad skips audio by @boxerab in https://github.com/collabora/WhisperLive/pull/577\r\n* server: complete segments the same with word timestamps by @boxerab in https://github.com/collabora/WhisperLive/pull/578\r\n* fix(client): clear stale partial segment once it is completed by @1AbdullahButt in https://github.com/collabora/WhisperLive/pull/576\r\n* server: skip empty segment message on completion by @boxerab in https://github.com/collabora/WhisperLive/pull/579\r\n\r\n## New Contributors\r\n* @Anai-Guo made their first contribution in https://github.com/collabora/WhisperLive/pull/537\r\n* @avanish-garg made their first contribution in https://github.com/collabora/WhisperLive/pull/545\r\n* @ANDROIDHASSAN made their first contribution in https://github.com/collabora/WhisperLive/pull/555\r\n* @Goldloli made their first contribution in https://github.com/collabora/WhisperLive/pull/565\r\n* @tridev-tej made their first contribution in https://github.com/collabora/WhisperLive/pull/566\r\n* @abaichuan1017 made their first contribution in https://", "release_date": "2026-11-30T12:29:35Z", "release_url": "https://github.com/collabora/WhisperLive/releases/tag/v0.11.0", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "audio", "history": [["2026-12-24T13:11:48Z", 4386], ["2026-12-26T16:39:19Z", 4387], ["2026-12-28T07:56:30Z", 4386]], "last_pushed": "2026-12-28T01:30:10Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 4386}, {"at": "2026-12-26T16:39:19Z", "stars": 4387}, {"at": "2026-12-28T07:56:30Z", "stars": 4386}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

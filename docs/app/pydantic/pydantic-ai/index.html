@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>pydantic-ai · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/110818415?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>pydantic-ai</h1>
-        <div class="muted">pydantic · pydantic/pydantic-ai</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/110818415?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>pydantic-ai</h1>
+          <div class="muted">pydantic · pydantic/pydantic-ai</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2.84.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="pydantic/pydantic-ai" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://pydantic.dev/pydantic-ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/pydantic/pydantic-ai" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="pydantic/pydantic-ai" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://pydantic.dev/pydantic-ai" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/pydantic/pydantic-ai" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end.</p>
     <div class="metrics">
       <div class="metric"><b>★ 21.982</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 3.625</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=agent-framework">#agent-framework</a><a class="tag" href="../../../index.html?q=genai">#genai</a><a class="tag" href="../../../index.html?q=harness">#harness</a><a class="tag" href="../../../index.html?q=harness-engineering">#harness-engineering</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=pydantic">#pydantic</a><a class="tag" href="../../../index.html?q=python">#python</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -108,6 +102,20 @@ cd pydantic-ai</code></pre></div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent-framework">#agent-framework</a><a class="tag" href="../../../index.html?q=genai">#genai</a><a class="tag" href="../../../index.html?q=harness">#harness</a><a class="tag" href="../../../index.html?q=harness-engineering">#harness-engineering</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=pydantic">#pydantic</a><a class="tag" href="../../../index.html?q=python">#python</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 21.982 agora</span></div>
@@ -115,13 +123,22 @@ cd pydantic-ai</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="pydantic/pydantic-ai" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://pydantic.dev/pydantic-ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "pydantic/pydantic-ai", "name": "pydantic-ai", "owner": "pydantic", "description": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end.", "html_url": "https://github.com/pydantic/pydantic-ai", "homepage": "https://pydantic.dev/pydantic-ai", "stars": 21982, "forks": 3625, "language": "Python", "topics": ["agent-framework", "genai", "harness", "harness-engineering", "llm", "pydantic", "python"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/110818415?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:49Z", "last_synced": "2026-12-28T07:55:02Z", "last_pushed": "2026-12-28T07:52:17Z", "created_at": "2024-06-21T15:55:04Z", "updated_at": "2026-12-28T06:39:07Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:48:38Z", "release_tag": "v2.84.0", "release_name": "v2.84.0 (2026-12-22)", "release_body": "<\!-- Release notes generated using configuration in .github/release.yml at 8876392c1b3e1273c4b419e5977ad89dcd98826d -->\n\n## What's Changed\n### 🚀 Features\n* Record tools that leave a run in `ToolAvailabilityDeltaPart.tools_removed`, tell every model, refuse calls to them, and keep an unloaded capability's tool withdrawn after a compaction by @DouweM in https://github.com/pydantic/pydantic-ai/pull/16804\n* Let a capability part kind keep its latest part across any compaction with `compaction_survival=CompactionSurvival(keep_latest_by=...)` by @DouweM in https://github.com/pydantic/pydantic-ai/pull/18146\n* Record state before the user's prompt by default, with `placement='append'` as the option by @DouweM in https://github.com/pydantic/pydantic-ai/pull/18692\n* Lower a stored `SystemPromptPart` above `sanitize_messages(max_authority=...)` to framed data by @DouweM in https://github.com/pydantic/pydantic-ai/pull/16263\n* Support `/keys` in connection `/model settings`, `Dialogs.text` server URL prompts, and Logfire `variables_key`, and show the key menu for Pax compatible servers when `/keys` is empty by @mpfaffenberger in https://github.com/pydantic/pydantic-ai/pull/18750\n* Lower a capability's tool definitions with `with_authority()`, offering its tools through a gate tool by @DouweM in https://github.com/pydantic/pydantic-ai/pull/18471\n* Send a nested instruction file in the voice its own authority gives it in `RepoContext`, and skip `vendor`, `third_party` and submodules, recognised from `.gitmodules` as well as a `.git` file by @DouweM in https://github.com/pydantic/pydantic-ai/pull/15946\n* Add minimal `Freehand` coding capability and opt-in Pax `freehand` plugin by @mpfaffenberger in https://github.com/pydantic/pydantic-ai/pull/18887\n* Print live Pax session status as a versioned JSON record with `pax sessions --json` by @adtyavrdhn in https://github.com/pydantic/pydantic-ai/pull/18517\n* Search every saved Pax session through the step store's search index, scanning this repository's sessions (for at most 30 seconds, saying when older messages were not searched) until the index is built by @DouweM in https://github.com/pydantic/pydantic-ai/pull/18614\n* Show auto-compaction events and `CompactionPart` summaries in Pax terminal and web transcripts by @mpfaffenberger in https://github.com/pydantic/pydantic-ai/pull/18978\n* Switch Pax composer into visible shell mode on `!` input by @mpfaffenberger in https://github.com/pydantic/pydantic-ai/pull/18976\n* Pax: run `!` lines beside the live composer instead of taking over the interface, and show what a `!` line sends to the model and where its output is cut by @mpfaffenberger in https://github.com/pydantic/pydantic-ai/pull/19077\n* Show live foreground tool elapsed time, output tail, and nested `run_code` calls in the Pax panel by @mpfaffenberger in https://github.com/pydantic/pydantic-ai/pull/18986\n* Release Pydantic AI Harness and Pax 1.0 with a fixed minor offset from Pydantic AI by @DouweM in https://github.com/pydantic/pydantic-ai/pull/15059\n* Hold off every context-shaping plugin while Pax freehand is on by @mpfaffenberger in https://github.com/pydantic/pydantic-ai/pull/19134\n* Search one Pax conversation through the search index before the full build finishes by @DouweM in https://github.com/pydantic/pydantic-ai/pull/18959\n* Add Fish Audio Hosted Voice Agents realtime support (`FishAudioProvider`, `FishAudioAgentsRealtimeModel`) by @dsfaccini in https://github.com/pydantic/pydantic-ai/pull/16387\n* Redesign Peers around PeerNetwork, PeerEndpoint, SqlitePeerNetwork, and durable execution by @adtyavrdhn in https://github.com/pydantic/pydantic-ai/pull/19261\n* Add `WorkspaceSource.lowered()` to lower a workspace source's authority without asking the workspace again by @DouweM in https://github.com/pydantic/pydantic-ai/pull/19535\n* Return `Planning`'s plan in its tool results without a `<plan_reminder>` frame by @DouweM in https://github.com/pydantic/pydantic-ai/pull/19393\n* Add Claude ", "release_date": "2026-12-22T23:46:34Z", "release_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 21972, "forks": 3619, "issues": 3190, "at": "2026-12-27T22:51:33Z"}, {"stars": 21982, "forks": 3625, "issues": 3220, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

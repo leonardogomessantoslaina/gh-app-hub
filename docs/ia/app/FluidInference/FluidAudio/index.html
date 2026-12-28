@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>FluidAudio · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../../index.html" class="">Catálogo</a>
-    <a href="../../../../ia/index.html" class="active">Compilado de IA</a>
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/216957621?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>FluidAudio</h1>
-        <div class="muted">FluidInference · FluidInference/FluidAudio</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/216957621?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>FluidAudio</h1>
+          <div class="muted">FluidInference · FluidInference/FluidAudio</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.18.8</span><span class="tag">Áudio &amp; Voz</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="FluidInference/FluidAudio" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://docs.fluidinference.com/introduction" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/FluidInference/FluidAudio" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="FluidInference/FluidAudio" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://docs.fluidinference.com/introduction" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/FluidInference/FluidAudio" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      <span class="tag">Áudio &amp; Voz</span>
-    </div>
-    <p class="about-text">Frontier CoreML audio models in your apps — text-to-speech, speech-to-text, voice activity detection, and speaker diarization. In Swift, powered by SOTA open source.</p>
     <div class="metrics">
       <div class="metric"><b>★ 3.478</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 588</b><span>forks</span></div>
-      <div class="metric"><b>Swift</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Swift</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>20/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>20/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ane">#ane</a><a class="tag" href="../../../index.html?q=asr">#asr</a><a class="tag" href="../../../index.html?q=audio">#audio</a><a class="tag" href="../../../index.html?q=automatic-speech-recognition">#automatic-speech-recognition</a><a class="tag" href="../../../index.html?q=avfoundation">#avfoundation</a><a class="tag" href="../../../index.html?q=coreml">#coreml</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=macos">#macos</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -117,6 +111,20 @@ cd FluidAudio</code></pre></div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">Áudio &amp; Voz</span>
+    </div>
+    <p class="about-text">Frontier CoreML audio models in your apps — text-to-speech, speech-to-text, voice activity detection, and speaker diarization. In Swift, powered by SOTA open source.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ane">#ane</a><a class="tag" href="../../../index.html?q=asr">#asr</a><a class="tag" href="../../../index.html?q=audio">#audio</a><a class="tag" href="../../../index.html?q=automatic-speech-recognition">#automatic-speech-recognition</a><a class="tag" href="../../../index.html?q=avfoundation">#avfoundation</a><a class="tag" href="../../../index.html?q=coreml">#coreml</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=macos">#macos</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">7 leituras · 3.478 agora</span></div>
@@ -124,13 +132,22 @@ cd FluidAudio</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="FluidInference/FluidAudio" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://docs.fluidinference.com/introduction" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "FluidInference/FluidAudio", "name": "FluidAudio", "owner": "FluidInference", "description": "Frontier CoreML audio models in your apps — text-to-speech, speech-to-text, voice activity detection, and speaker diarization. In Swift, powered by SOTA open source. ", "html_url": "https://github.com/FluidInference/FluidAudio", "homepage": "https://docs.fluidinference.com/introduction", "owner_avatar": "https://avatars.githubusercontent.com/u/216957621?v=4", "language": "Swift", "license": "Apache-2.0", "topics": ["ane", "asr", "audio", "automatic-speech-recognition", "avfoundation", "coreml", "ios", "macos"], "stars": 3478, "forks": 588, "open_issues": 23, "created_at": "2025-06-21T21:09:30Z", "pushed_at": "2026-12-20T15:14:59Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T22:54:06Z", "release_tag": "v0.18.8", "release_name": "v0.18.8 — Cohere 2.0 cross-attention cache and INT8 Nano decoder, Unified beam search, vocabulary and download fixes", "release_body": "**Cohere Transcribe 2.0**\n- The decoder takes the cross-attention K/V from a new `cohere_cross_kv` model that runs once per window (`DecoderVariant.v5`, the new default for 2.0). Decoder step on an M5 Pro: Nano 2.25 → 1.87 ms on the Neural Engine and 4.14 → 1.48 ms on the CPU (#1262, part of #1237).\n- 2.0 Nano q8 downloads an INT8 v5 decoder (`DecoderVariant.v5Int8`, 144 → 72 MB). LibriSpeech test-clean WER stays at 2.17% (#1281, part of #1237).\n- `transcribeLong(..., reuse: CohereWindowReuseContext)` returns the unchanged windows of a growing recording without inference: a final call on 58 s after one at 35 s takes about 450 ms instead of 1.0 s (#1290, #1268).\n- Word alignment normalizes its CTC logits in place, which cuts the peak footprint by 17% on a 15-minute recording (@mazzzystar, #1266).\n- The 2.0 \"base\" download keeps the #1242 encoder and the default decoder (#1285, fixes #1272). Thanks to @kremnyi, who opened the same fix first in #1283.\n- `Documentation/ASR/Cohere.md` shows how to download and load the v4 decoder, which the #1265 report found faster than v5 on an A14 (#1293).\n\n**Parakeet**\n- Parakeet Unified batch decoding projects the encoder frames and the decoder output once, with Accelerate (`UnifiedCpuJoint`), instead of on every joint call: about 11% faster on LibriSpeech test-clean at the same WER (@keshavr7, #1280).\n- Opt-in four-hypothesis beam search for streaming Parakeet Unified: `StreamingUnifiedAsrManager(config: config, decoding: .beamSearch)`. On the #1194 recording WER falls from 11.11% to 8.38%, at about twice the wall time. Greedy stays the default (@ydbdyds, #1279, fixes #1194).\n- Parakeet Unified keeps the final token when a recording ends late in an encoder frame (#1288, fixes #1269).\n- When audio ends in digital silence, the final window is still treated as the last one and keeps its final punctuation. Across 75 clips, the v3 texts missing it fell from 13–18 to 2–5 per tail length (#1289, fixes #1270).\n- `ParakeetEncoderPrecision.int8` is documented as the 6-bit LUT encoder it loads (@drakulavich, #1282).\n\n**Custom vocabulary**\n- `CustomVocabularyTerm.neverReplace` lists words a term must never replace, and `fluidaudiocli transcribe --vocab-report <path>` writes every rescoring candidate with its scores as JSON (#1292, part of #1193).\n- The acoustic spotter rescue needs a spotter hit of at least −6.5 per token, the floor at which a session lists a term as detected. With 8 unspoken terms on LibriSpeech test-clean, false insertions fell from 353 to 162; on earnings22, terms written in the wrong place fell from 66 to 38 (#1294).\n\n**Offline diarizer**\n- `OfflineDiarizerConfig.Embedding.minActiveRatio` (default 0.2, unchanged) sets how much of a window a local speaker needs to get an embedding (@negi1232, #1264). Prepared features are keyed by it (#1284).\n- `warmStartFa` defaults to 0.1, as does the CLI's `--fa`. AMI DER is unchanged at 20.30% on 16 meetings (#1286, fixes #1277).\n\n**Paraformer**: the preprocessor runs on `.cpuAndGPU` on macOS (`.cpuOnly` elsewhere). On an M4 Pro with macOS 15.8.1 the CPU path gave different features on consecutive calls (@uaih3k9x, #1274, #1273).\n\n**Downloads**\n- `DownloadConfig(maxFileBytes:maxTotalBytes:)` refuses a listing over either cap before anything is written, and stops a transfer that runs past its listed size or the cap (#1291, fixes #1255).\n- `ModelHub.offlineMode` also covers TTS assets: `AssetDownloader` and Kokoro voice packs no longer fetch while it is on (@drakulavich, #1275).\n\n**Other**: new showcase entries: Airkept, Ramble, Biscotti, Alopo, Meeting Me and ThinkScribe.\n\n## What's Changed\n* perf(asr/cohere): compute the 2.0 cross-attention K/V once per window (#1237) by @Alex-Wengg in https://github.com/FluidInference/FluidAudio/pull/1262\n* perf(asr/cohere): normalize the alignment CTC logits in place by @mazzzystar in https://github.com/FluidInference/FluidAudio/pull/1266\n* feat(asr/cohere): INT8 v5 decoder weights for 2.0 Nano q8 (#1237) by @Al", "release_date": "2026-12-20T15:15:00Z", "release_url": "https://github.com/FluidInference/FluidAudio/releases/tag/v0.18.8", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "audio", "history": [["2026-12-24T13:11:48Z", 3457], ["2026-12-25T00:06:41Z", 3459], ["2026-12-25T19:27:59Z", 3466], ["2026-12-26T20:48:32Z", 3468], ["2026-12-27T13:23:43Z", 3470], ["2026-12-27T19:55:47Z", 3477], ["2026-12-27T22:53:03Z", 3478]], "last_pushed": "2026-12-20T15:14:59Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 3457}, {"at": "2026-12-25T00:06:41Z", "stars": 3459}, {"at": "2026-12-25T19:27:59Z", "stars": 3466}, {"at": "2026-12-26T20:48:32Z", "stars": 3468}, {"at": "2026-12-27T13:23:43Z", "stars": 3470}, {"at": "2026-12-27T19:55:47Z", "stars": 3477}, {"at": "2026-12-27T22:53:03Z", "stars": 3478}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

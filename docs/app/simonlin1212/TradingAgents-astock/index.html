@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>TradingAgents-astock · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/166034225?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>TradingAgents-astock</h1>
-        <div class="muted">simonlin1212 · simonlin1212/TradingAgents-astock</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/166034225?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>TradingAgents-astock</h1>
+          <div class="muted">simonlin1212 · simonlin1212/TradingAgents-astock</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.5.25</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="simonlin1212/TradingAgents-astock" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://arxiv.org/pdf/2412.20138" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/simonlin1212/TradingAgents-astock" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="simonlin1212/TradingAgents-astock" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://arxiv.org/pdf/2412.20138" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/simonlin1212/TradingAgents-astock" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">A股多Agent投研框架 — 适配A股数据源(龙虎榜/游资/解禁等)，7位分析师基于A股规则的辩论决策，基于TradingAgents深度改造，适配大A。A-share multi-agent investment research framework — 7 AI analysts, bull/bear debate, risk assessment。</p>
     <div class="metrics">
       <div class="metric"><b>★ 4.277</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.054</b><span>forks</span></div>
-      <div class="metric"><b>Python</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>19/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>19/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=a-share">#a-share</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=china-stocks">#china-stocks</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=fintech">#fintech</a><a class="tag" href="../../../index.html?q=investment-research">#investment-research</a><a class="tag" href="../../../index.html?q=langgraph">#langgraph</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=multi-agent">#multi-agent</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=quantitative-finance">#quantitative-finance</a><a class="tag" href="../../../index.html?q=trading-agents">#trading-agents</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -95,6 +89,20 @@ cd TradingAgents-astock</code></pre></div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">A股多Agent投研框架 — 适配A股数据源(龙虎榜/游资/解禁等)，7位分析师基于A股规则的辩论决策，基于TradingAgents深度改造，适配大A。A-share multi-agent investment research framework — 7 AI analysts, bull/bear debate, risk assessment。</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=a-share">#a-share</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=china-stocks">#china-stocks</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=fintech">#fintech</a><a class="tag" href="../../../index.html?q=investment-research">#investment-research</a><a class="tag" href="../../../index.html?q=langgraph">#langgraph</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=multi-agent">#multi-agent</a><a class="tag" href="../../../index.html?q=python">#python</a><a class="tag" href="../../../index.html?q=quantitative-finance">#quantitative-finance</a><a class="tag" href="../../../index.html?q=trading-agents">#trading-agents</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 4.277 agora</span></div>
@@ -102,13 +110,22 @@ cd TradingAgents-astock</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="simonlin1212/TradingAgents-astock" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://arxiv.org/pdf/2412.20138" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "simonlin1212/TradingAgents-astock", "name": "TradingAgents-astock", "owner": "simonlin1212", "description": "A股多Agent投研框架 — 适配A股数据源(龙虎榜/游资/解禁等)，7位分析师基于A股规则的辩论决策，基于TradingAgents深度改造，适配大A。A-share multi-agent investment research framework — 7 AI analysts, bull/bear debate, risk assessment。", "html_url": "https://github.com/simonlin1212/TradingAgents-astock", "homepage": "https://arxiv.org/pdf/2412.20138", "stars": 4277, "forks": 1054, "language": "Python", "topics": ["a-share", "ai-agent", "china-stocks", "claude", "fintech", "investment-research", "langgraph", "llm", "multi-agent", "python", "quantitative-finance", "trading-agents"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/166034225?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:22Z", "last_synced": "2026-12-28T02:49:03Z", "last_pushed": "2026-12-19T08:32:29Z", "created_at": "2026-05-13T00:22:30Z", "updated_at": "2026-12-27T17:34:23Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:56:18Z", "release_tag": "v0.5.25", "release_name": "v0.5.25", "release_body": "**取不到新闻时，新闻报告不再用模型编的内容；通达信连不上时少等一两分钟；股东和内部人数据多了东财备用源。**\n\n建议升级，尤其是所在网络拦了通达信（TCP 7709）的。后两项来自 @ontheway06 的贡献，感谢。\n\n- fix: 新闻接口返回空或报错时，以前模型可能编出事件写进新闻报告，再传给多空辩论。现在个股新闻和宏观新闻都没取到，报告固定写「历史新闻不可用」；只取到一个，就直接列出取到的原始新闻记录，另一个标「数据缺失」；两个都取到时保留模型的报告，不逐条核对（#124）\n- improve: 通达信服务器全都不可用时，结论会存下来，默认 300 秒内新启动的程序先试 3 台，能取到数就直接用，都不通就跳过整表；本机实测从约 130 秒降到约 1.3 秒。第一次仍要筛查整张候选表。确认网络封了端口的，可在启动前设环境变量 `TRADINGAGENTS_MOOTDX_RETRY_AFTER_S=3600`，单位秒（#119，@ontheway06）\n- feat: 通达信 F10 取不到时，实际控制人、股东户数、十大股东、十大流通股东、高管和股东增减持改从东财取；F10「股东研究」取得到时输出不变（#118，@ontheway06）\n\n已知没改：`get_insider_transactions` 没有日期参数，复盘历史日期时给的是当前数据；宏观新闻（`get_global_news`）仍来自当前滚动快讯，可能晚于分析日。\n\n**English:** The news report no longer uses model-written text when news is missing. If either news tool returns no usable records, the report shows the available tool results and marks the missing category. If both are missing, it shows a fixed notice. If both are available, the model's report is retained (#124). When every Tongdaxin server is unusable, that result is saved, and for 300 seconds by default a newly started program tries only 3 servers before skipping the full list: about 1.3 s instead of about 130 s on our machine. The first run still screens the full list, and the environment variable `TRADINGAGENTS_MOOTDX_RETRY_AFTER_S` (in seconds) sets the interval (#119, thanks @ontheway06). Shareholder and insider data now falls back to East Money when Tongdaxin F10 is unavailable; output is unchanged when F10 works (#118, thanks @ontheway06). Known limits: `get_insider_transactions` takes no date parameter, so a past-date run gets current data. Macro news still comes from the current feeds and may include items published after the analysis date.\n\n详见 [CHANGELOG.md](https://github.com/simonlin1212/TradingAgents-astock/blob/main/CHANGELOG.md)。", "release_date": "2026-12-19T08:32:31Z", "release_url": "https://github.com/simonlin1212/TradingAgents-astock/releases/tag/v0.5.25", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 4277, "forks": 1054, "issues": 1, "at": "2026-12-27T22:52:19Z"}, {"stars": 4277, "forks": 1054, "issues": 1, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

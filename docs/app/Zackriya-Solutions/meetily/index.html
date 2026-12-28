@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>meetily · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/82556810?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>meetily</h1>
-        <div class="muted">Zackriya-Solutions · Zackriya-Solutions/meetily</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/82556810?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>meetily</h1>
+          <div class="muted">Zackriya-Solutions · Zackriya-Solutions/meetily</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.5.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Zackriya-Solutions/meetily" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://meetily.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Zackriya-Solutions/meetily" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Zackriya-Solutions/meetily" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://meetily.ai" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/Zackriya-Solutions/meetily" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">Privacy-first AI meeting note taker for Windows, macOS and Linux. Free, open source (MIT). On-device Whisper/Parakeet transcription and speaker diarization, no meeting bot. Open-source alternative to Granola, Otter and Fireflies. https://meetily.ai</p>
     <div class="metrics">
       <div class="metric"><b>★ 33.782</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 3.730</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>25/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>25/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-meeting-assistant">#ai-meeting-assistant</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=local-ai">#local-ai</a><a class="tag" href="../../../index.html?q=mac">#mac</a><a class="tag" href="../../../index.html?q=meeting-minutes">#meeting-minutes</a><a class="tag" href="../../../index.html?q=meeting-notes">#meeting-notes</a><a class="tag" href="../../../index.html?q=offline-first">#offline-first</a><a class="tag" href="../../../index.html?q=ollama">#ollama</a><a class="tag" href="../../../index.html?q=parakeet">#parakeet</a><a class="tag" href="../../../index.html?q=privacy-focused">#privacy-focused</a><a class="tag" href="../../../index.html?q=privacy-tools">#privacy-tools</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=sortformer">#sortformer</a><a class="tag" href="../../../index.html?q=speech-to-text">#speech-to-text</a><a class="tag" href="../../../index.html?q=transcription">#transcription</a><a class="tag" href="../../../index.html?q=whisper">#whisper</a><a class="tag" href="../../../index.html?q=whisper-cpp">#whisper-cpp</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -129,6 +123,20 @@ Run it with `--help` to see all options.
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Privacy-first AI meeting note taker for Windows, macOS and Linux. Free, open source (MIT). On-device Whisper/Parakeet transcription and speaker diarization, no meeting bot. Open-source alternative to Granola, Otter and Fireflies. https://meetily.ai</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-meeting-assistant">#ai-meeting-assistant</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=local-ai">#local-ai</a><a class="tag" href="../../../index.html?q=mac">#mac</a><a class="tag" href="../../../index.html?q=meeting-minutes">#meeting-minutes</a><a class="tag" href="../../../index.html?q=meeting-notes">#meeting-notes</a><a class="tag" href="../../../index.html?q=offline-first">#offline-first</a><a class="tag" href="../../../index.html?q=ollama">#ollama</a><a class="tag" href="../../../index.html?q=parakeet">#parakeet</a><a class="tag" href="../../../index.html?q=privacy-focused">#privacy-focused</a><a class="tag" href="../../../index.html?q=privacy-tools">#privacy-tools</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=sortformer">#sortformer</a><a class="tag" href="../../../index.html?q=speech-to-text">#speech-to-text</a><a class="tag" href="../../../index.html?q=transcription">#transcription</a><a class="tag" href="../../../index.html?q=whisper">#whisper</a><a class="tag" href="../../../index.html?q=whisper-cpp">#whisper-cpp</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 33.782 agora</span></div>
@@ -136,13 +144,22 @@ Run it with `--help` to see all options.
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Zackriya-Solutions/meetily" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://meetily.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "Zackriya-Solutions/meetily", "name": "meetily", "owner": "Zackriya-Solutions", "description": "Privacy-first AI meeting note taker for Windows, macOS and Linux. Free, open source (MIT). On-device Whisper/Parakeet transcription and speaker diarization, no meeting bot. Open-source alternative to Granola, Otter and Fireflies. https://meetily.ai", "html_url": "https://github.com/Zackriya-Solutions/meetily", "homepage": "https://meetily.ai", "stars": 33782, "forks": 3730, "language": "Rust", "topics": ["ai", "ai-meeting-assistant", "llm", "local-ai", "mac", "meeting-minutes", "meeting-notes", "offline-first", "ollama", "parakeet", "privacy-focused", "privacy-tools", "rust", "self-hosted", "sortformer", "speech-to-text", "transcription", "whisper", "whisper-cpp", "windows"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/82556810?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:49Z", "last_synced": "2026-12-27T22:50:53Z", "last_pushed": "2026-12-25T13:48:38Z", "created_at": "2024-12-26T12:52:14Z", "updated_at": "2026-12-27T21:55:47Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T13:23:42Z", "release_tag": "v0.5.1", "release_name": "Meetily v0.5.1", "release_body": "## What's Fixed\r\n- **Restored Parakeet onboarding & model downloads (#996, fixes #995):** Moved Parakeet Lightning (v3 INT8) and Compact (v2 INT8) downloads to Zackriya-hosted Hugging Face buckets after the previously pinned upstream revision returned HTTP 404.\r\n\r\nPaste this before **Full Changelog**. It follows the v0.5.0 format, with all installer links verified against the published v0.5.1 assets.\r\n\r\n## Installation\r\n\r\n### Windows and macOS\r\n\r\n| Platform | Download Link | Instructions |\r\n|---|---|---|\r\n| **Windows (x64)** | [.exe installer](https://github.com/Zackriya-Solutions/meetily/releases/download/v0.5.1/meetily_0.5.1_x64-setup.exe) | Download and run the installer |\r\n| **macOS (Apple Silicon)** | [.dmg installer](https://github.com/Zackriya-Solutions/meetily/releases/download/v0.5.1/meetily_0.5.1_aarch64.dmg) | Open the installer, drag **Meetily** to Applications, then open it from Applications |\r\n\r\n### Linux (recommended): one-line install\r\n\r\nRequires x86_64 Linux with glibc 2.35 or newer (.deb preferred, otherwise AppImage installed).\r\n\r\n```sh\r\ncurl -fsSL https://raw.githubusercontent.com/Zackriya-Solutions/meetily/main/scripts/install-linux.sh | sh\r\n```\r\n\r\n<details>\r\n<summary><b>Linux: installer options and manual installation<\/b><\/summary>\r\n\r\nPass options after `sh -s --`:\r\n\r\n```sh\r\n# Install the AppImage instead of the .deb\r\ncurl -fsSL https://raw.githubusercontent.com/Zackriya-Solutions/meetily/main/scripts/install-linux.sh | sh -s -- --appimage\r\n\r\n# Uninstall (keeps your meetings and settings unless you add --purge)\r\ncurl -fsSL https://raw.githubusercontent.com/Zackriya-Solutions/meetily/main/scripts/install-linux.sh | sh -s -- --uninstall\r\n```\r\n\r\nRun it with `--help` to see all options.\r\n\r\n#### Manual install (.deb / AppImage)\r\n\r\n| Package | Download Link | Instructions |\r\n|---|---|---|\r\n| **.deb** (x64, Debian/Ubuntu-compatible) | [.deb package](https://github.com/Zackriya-Solutions/meetily/releases/download/v0.5.1/meetily_0.5.1_amd64.deb) | `sudo apt install ./meetily_0.5.1_amd64.deb`, or alternatively `sudo dpkg -i meetily_0.5.1_amd64.deb` |\r\n| **AppImage** (x64) | [AppImage](https://github.com/Zackriya-Solutions/meetily/releases/download/v0.5.1/meetily_0.5.1_amd64.AppImage) | `chmod +x meetily_0.5.1_amd64.AppImage`, then `./meetily_0.5.1_amd64.AppImage`. System dependencies still apply; see the [Linux guide](https://github.com/Zackriya-Solutions/meetily/blob/main/docs/building_in_linux.md) |\r\n\r\n<\/details>\r\n\r\n**Full Changelog**: https://github.com/Zackriya-Solutions/meetily/compare/v0.5.0...v0.5.1", "release_date": "2026-12-17T15:11:25Z", "release_url": "https://github.com/Zackriya-Solutions/meetily/releases/tag/v0.5.1", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 33694, "forks": 3717, "issues": 452, "at": "2026-12-24T19:46:37Z"}, {"stars": 33694, "forks": 3717, "issues": 452, "at": "2026-12-24T19:47:03Z"}, {"stars": 33694, "forks": 3717, "issues": 452, "at": "2026-12-24T19:47:28Z"}, {"stars": 33700, "forks": 3718, "issues": 452, "at": "2026-12-25T00:05:29Z"}, {"stars": 33700, "forks": 3718, "issues": 452, "at": "2026-12-25T00:05:53Z"}, {"stars": 33700, "forks": 3718, "issues": 452, "at": "2026-12-25T00:06:18Z"}, {"stars": 33708, "forks": 3718, "issues": 452, "at": "2026-12-25T05:50:47Z"}, {"stars": 33708, "forks": 3718, "issues": 452, "at": "2026-12-25T05:51:11Z"}, {"stars": 33708, "forks": 3718, "issues": 452, "at": "2026-12-25T05:51:35Z"}, {"stars": 33714, "forks": 3719, "issues": 452, "at": "2026-12-25T13:33:23Z"}, {"stars": 33714, "forks": 3719, "issues": 452, "at": "2026-12-25T13:33:48Z"}, {"stars": 33714, "forks": 3719, "issues": 452, "at": "2026-12-25T13:34:13Z"}, {"stars": 33723, "forks": 3720, "issues": 452, "at": "2026-12-25T19:26:51Z"}, {"stars": 33723, "forks": 3720, "issues": 452, "at": "2026-12-25T19:27:15Z"}, {"stars": 33723, "forks": 3720, "issues": 452, "at": "2026-12-25T19:27:38Z"}, {"stars": 33723, "forks": 3720, "issues": 452, "at": "2026-12-25T19:36:22Z"}, {"stars": 33723, "forks": 3720, "issues": 452, "at": "2026-12-25T19:36:49Z"}, {"stars": 33723, "forks": 3720, "issues": 452, "at": "2026-12-25T19:37:15Z"}, {"stars": 33726, "forks": 3722, "issues": 452, "at": "2026-12-25T23:32:59Z"}, {"stars": 33726, "forks": 3722, "issues": 452, "at": "2026-12-25T23:33:25Z"}, {"stars": 33726, "forks": 3722, "issues": 452, "at": "2026-12-25T23:33:50Z"}, {"stars": 33727, "forks": 3722, "issues": 452, "at": "2026-12-26T03:20:08Z"}, {"stars": 33727, "forks": 3722, "issues": 452, "at": "2026-12-26T03:20:34Z"}, {"stars": 33727, "forks": 3722, "issues": 452, "at": "2026-12-26T03:20:59Z"}, {"stars": 33736, "forks": 3723, "issues": 452, "at": "2026-12-26T10:33:50Z"}, {"stars": 33736, "forks": 3723, "issues": 452, "at": "2026-12-26T10:34:18Z"}, {"stars": 33736, "forks": 3723, "issues": 452, "at": "2026-12-26T10:34:45Z"}, {"stars": 33747, "forks": 3726, "issues": 452, "at": "2026-12-26T16:38:02Z"}, {"stars": 33747, "forks": 3726, "issues": 452, "at": "2026-12-26T16:38:29Z"}, {"stars": 33747, "forks": 3726, "issues": 452, "at": "2026-12-26T16:38:56Z"}, {"stars": 33753, "forks": 3728, "issues": 452, "at": "2026-12-26T20:47:17Z"}, {"stars": 33753, "forks": 3728, "issues": 452, "at": "2026-12-26T20:47:45Z"}, {"stars": 33753, "forks": 3728, "issues": 452, "at": "2026-12-26T20:48:10Z"}, {"stars": 33759, "forks": 3727, "issues": 452, "at": "2026-12-27T00:36:18Z"}, {"stars": 33759, "forks": 3727, "issues": 452, "at": "2026-12-27T00:36:46Z"}, {"stars": 33759, "forks": 3727, "issues": 452, "at": "2026-12-27T00:37:12Z"}, {"stars": 33763, "forks": 3727, "issues": 453, "at": "2026-12-27T06:32:33Z"}, {"stars": 33763, "forks": 3727, "issues": 453, "at": "2026-12-27T06:32:59Z"}, {"stars": 33763, "forks": 3727, "issues": 453, "at": "2026-12-27T06:33:26Z"}, {"stars": 33769, "forks": 3727, "issues": 453, "at": "2026-12-27T13:22:27Z"}, {"stars": 33769, "forks": 3727, "issues": 453, "at": "2026-12-27T13:22:54Z"}, {"stars": 33769, "forks": 3727, "issues": 453, "at": "2026-12-27T13:23:20Z"}, {"stars": 33770, "forks": 3727, "issues": 453, "at": "2026-12-27T13:55:05Z"}, {"stars": 33770, "forks": 3727, "issues": 453, "at": "2026-12-27T13:55:31Z"}, {"stars": 33770, "forks": 3727, "issues": 453, "at": "2026-12-27T13:55:57Z"}, {"stars": 33777, "forks": 3728, "issues": 453, "at": "2026-12-27T18:49:56Z"}, {"stars": 33777, "forks": 3728, "issues": 453, "at": "2026-12-27T18:50:22Z"}, {"stars": 33777, "forks": 3728, "issues": 453, "at": "2026-12-27T18:50:50Z"}, {"stars": 33778, "forks": 3728, "issues": 453, "at": "2026-12-27T19:52:50Z"}, {"stars": 33778, "forks": 3728, "issues": 453, "at": "2026-12-27T19:53:58Z"}, {"stars": 33778, "forks": 3728, "issues": 453, "at": "2026-12-27T19:54:56Z"}, {"stars": 33781, "forks": 3730, "issues": 454, "at": "2026-12-27T21:49:23Z"}, {"stars": 33781, "forks": 3730, "issues": 454, "at": "2026-12-27T21:50:16Z"}, {"stars": 33781, "forks": 3730, "issues": 454, "at": "2026-12-27T21:51:07Z"}, {"stars": 33782, "forks": 3730, "issues": 454, "at": "2026-12-27T22:07:40Z"}, {"stars": 33782, "forks": 3730, "issues": 454, "at": "2026-12-27T22:08:30Z"}, {"stars": 33782, "forks": 3730, "issues": 454, "at": "2026-12-27T22:09:17Z"}, {"stars": 33782, "forks": 3730, "issues": 454, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>zword · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/87082093?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>zword</h1>
-        <div class="muted">sai2fast · sai2fast/zword</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/87082093?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>zword</h1>
+          <div class="muted">sai2fast · sai2fast/zword</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.2.6</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="sai2fast/zword" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://zword.to/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/sai2fast/zword" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="sai2fast/zword" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://zword.to/" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/sai2fast/zword" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.</p>
     <div class="metrics">
       <div class="metric"><b>★ 6.976</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 885</b><span>forks</span></div>
-      <div class="metric"><b>Rust</b><span>linguagem principal</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
-      <div class="metric"><b>26/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>28/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>26/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
-    
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -103,6 +97,20 @@ Keep your store and binary IDs. A sweep started with 0.2.5 or earlier is not con
     <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/sai2fast/zword/releases/download/v0.2.6/baseline-provenance.json" download rel="noopener">⬇ baseline-provenance.json</a><span class="muted">1 KB</span></li><li class="asset-item"><a href="https://github.com/sai2fast/zword/releases/download/v0.2.6/linux-runtime-aarch64-unknown-linux-gnu.json" download rel="noopener">⬇ linux-runtime-aarch64-unknown-linux-gnu.json</a><span class="muted">552 B</span></li><li class="asset-item"><a href="https://github.com/sai2fast/zword/releases/download/v0.2.6/linux-runtime-x86_64-unknown-linux-gnu.json" download rel="noopener">⬇ linux-runtime-x86_64-unknown-linux-gnu.json</a><span class="muted">550 B</span></li><li class="asset-item"><a href="https://github.com/sai2fast/zword/releases/download/v0.2.6/qualification-aarch64-apple-darwin.json" download rel="noopener">⬇ qualification-aarch64-apple-darwin.json</a><span class="muted">6 KB</span></li><li class="asset-item"><a href="https://github.com/sai2fast/zword/releases/download/v0.2.6/qualification-aarch64-pc-windows-msvc.json" download rel="noopener">⬇ qualification-aarch64-pc-windows-msvc.json</a><span class="muted">12 KB</span></li><li class="asset-item"><a href="https://github.com/sai2fast/zword/releases/download/v0.2.6/qualification-aarch64-unknown-linux-gnu.json" download rel="noopener">⬇ qualification-aarch64-unknown-linux-gnu.json</a><span class="muted">5 KB</span></li><li class="asset-item"><a href="https://github.com/sai2fast/zword/releases/download/v0.2.6/qualification-status.json" download rel="noopener">⬇ qualification-status.json</a><span class="muted">18 KB</span></li><li class="asset-item"><a href="https://github.com/sai2fast/zword/releases/download/v0.2.6/qualification-x86_64-pc-windows-msvc.json" download rel="noopener">⬇ qualification-x86_64-pc-windows-msvc.json</a><span class="muted">12 KB</span></li><li class="asset-item"><a href="https://github.com/sai2fast/zword/releases/download/v0.2.6/qualification-x86_64-unknown-linux-gnu.json" download rel="noopener">⬇ qualification-x86_64-unknown-linux-gnu.json</a><span class="muted">5 KB</span></li><li class="asset-item"><a href="https://github.com/sai2fast/zword/releases/download/v0.2.6/SHA256SUMS" download rel="noopener">⬇ SHA256SUMS</a><span class="muted">2 KB</span></li></ul></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.</p>
+    
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 6.976 agora</span></div>
@@ -110,13 +118,22 @@ Keep your store and binary IDs. A sweep started with 0.2.5 or earlier is not con
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="sai2fast/zword" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://zword.to/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "sai2fast/zword", "name": "zword", "owner": "sai2fast", "description": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.", "html_url": "https://github.com/sai2fast/zword", "homepage": "https://zword.to/", "stars": 6976, "forks": 885, "language": "Rust", "topics": [], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/87082093?v=4", "source": "auto", "first_seen": "2026-12-28T02:46:57Z", "last_synced": "2026-12-28T07:55:56Z", "last_pushed": "2026-12-26T19:05:48Z", "created_at": "2026-12-07T06:58:03Z", "updated_at": "2026-12-28T07:48:39Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T07:54:29Z", "release_tag": "v0.2.6", "release_name": "zword v0.2.6", "release_body": "# Zword 0.2.6\n\nA correction release for 0.2.5: full analyses of Intel Mac programs, Apple shared caches and some other files no longer hide missing floating-point values, every run gives the same output, every recovered `switch` of x86-64 code we checked tests the right variable, and very large programs are analyzed much faster.\n\n## Highlights\n\n- **A full analysis no longer hides missing floating-point values.** In a sweep of some kinds of files, functions that calculate with floating-point values came out empty, or without the value they return or pass on, and were still marked `complete`. `decompile` on the same function was right, or said what was missing. Now a sweep of these files reads them by the rules of `decompile`. In ripgrep 14.1.1 for Intel Macs, 360 of 7,274 functions are now `partial` instead of `complete`. 0.2.4 and 0.2.5 have the fault too.\n  - **Affected:** Intel Mac programs of up to 8 MiB with the compiler's stack check and in the newer link format, such as jq and ripgrep; the Intel part of universal Mac files; images from a dyld shared cache; members of kernel collections and split arm64 kernelcaches; watchOS programs (arm64_32); PlayStation 4 programs; and ELF files for big-endian AArch64, AArch64 ILP32 and x32. The ordinary Windows, Linux and Apple silicon programs we compared are not affected.\n  - **What to do:** analyze such a file again with 0.2.6. Analyses made before keep the text they have.\n  - We tested this on jq, ripgrep, a scientific library and files built for the purpose, not on a real shared cache, kernel, watchOS or PlayStation 4 program.\n- **The same program gives the same text in every run.** In 0.2.5 a few functions of a very large program could change between runs: 7 of 106,813 in `librustc_driver`. That fault was new in 0.2.5. Now one and eight workers give the same export. An Intel Mac program analyzed in pieces now also ends as one analyzed in one go; in jq 1.7.1, 135 of 1,544 functions differed in 0.2.5.\n- **A `switch` tests its index again.** In some x86-64 functions the text tested the address of the jump, so that read as C it reached none of its cases. In `librustc_driver` this was so in 84 functions, 30 of them called `complete`. Now it is in none of them. 0.2.4 has the fault too.\n- **Intel Mac functions end where they end.** After a call that never returns, such as `abort`, the text could run on with code that cannot run, and was still called `complete`. In ripgrep 14.1.1 this was so in 768 `complete` functions, in jq 1.7.1 in 89. Now it is in none of them.\n- **Very large programs** (#173). A generated program of 379,892 functions is analyzed in 268 s on eight workers. 0.2.5 took 1,919 s in one earlier run on a busier machine. On Linux such a sweep no longer stops at the usual limit of 1,024 open files.\n- **`sweep-export` writes a large program while it is analyzed** instead of reading everything back afterwards. `librustc_driver`, with 106,813 functions, is analyzed and exported in 63 s instead of 91 s on eight workers.\n\n**Speed otherwise is that of 0.2.5.** Eight binaries take 57.2 s against 56.9 s, run in turn, with 0.7% less memory. For these programs, and for all of DecBench's, 0.2.6 writes the same C as 0.2.5, so the published benchmark results hold. It is still about 10% slower than 0.2.4; winning that back is planned for the next version.\n\n**Known limits.** A floating-point result that a compiler keeps in its register over a second call can be missing where it is used, in a function marked `complete` (#174). The same holds for the second of two floating-point results when it is an unchanged parameter (#167). In the Intel part of a universal Mac file, a few `switch` statements stay unresolved that the thin file shows. Fixes are planned for the next version. More limits are in `docs/release-0.2.6.md`.\n\n## Upgrading\n\nKeep your store and binary IDs. A sweep started with 0.2.5 or earlier is not continued: run `zword sweep-prepare` (`prepare_sweep`) for a new one, and build a ", "release_date": "2026-12-26T21:04:44Z", "release_url": "https://github.com/sai2fast/zword/releases/tag/v0.2.6", "release_prerelease": 0, "release_assets": [{"name": "baseline-provenance.json", "size": 1375, "url": "https://github.com/sai2fast/zword/releases/download/v0.2.6/baseline-provenance.json"}, {"name": "linux-runtime-aarch64-unknown-linux-gnu.json", "size": 552, "url": "https://github.com/sai2fast/zword/releases/download/v0.2.6/linux-runtime-aarch64-unknown-linux-gnu.json"}, {"name": "linux-runtime-x86_64-unknown-linux-gnu.json", "size": 550, "url": "https://github.com/sai2fast/zword/releases/download/v0.2.6/linux-runtime-x86_64-unknown-linux-gnu.json"}, {"name": "qualification-aarch64-apple-darwin.json", "size": 6256, "url": "https://github.com/sai2fast/zword/releases/download/v0.2.6/qualification-aarch64-apple-darwin.json"}, {"name": "qualification-aarch64-pc-windows-msvc.json", "size": 12738, "url": "https://github.com/sai2fast/zword/releases/download/v0.2.6/qualification-aarch64-pc-windows-msvc.json"}, {"name": "qualification-aarch64-unknown-linux-gnu.json", "size": 5538, "url": "https://github.com/sai2fast/zword/releases/download/v0.2.6/qualification-aarch64-unknown-linux-gnu.json"}, {"name": "qualification-status.json", "size": 18742, "url": "https://github.com/sai2fast/zword/releases/download/v0.2.6/qualification-status.json"}, {"name": "qualification-x86_64-pc-windows-msvc.json", "size": 12733, "url": "https://github.com/sai2fast/zword/releases/download/v0.2.6/qualification-x86_64-pc-windows-msvc.json"}, {"name": "qualification-x86_64-unknown-linux-gnu.json", "size": 5533, "url": "https://github.com/sai2fast/zword/releases/download/v0.2.6/qualification-x86_64-unknown-linux-gnu.json"}, {"name": "SHA256SUMS", "size": 2544, "url": "https://github.com/sai2fast/zword/releases/download/v0.2.6/SHA256SUMS"}], "android_stores": [], "snapshots": [{"stars": 6927, "forks": 875, "issues": 81, "at": "2026-12-28T02:46:53Z"}, {"stars": 6976, "forks": 885, "issues": 81, "at": "2026-12-28T07:54:03Z"}, {"stars": 6976, "forks": 885, "issues": 81, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;

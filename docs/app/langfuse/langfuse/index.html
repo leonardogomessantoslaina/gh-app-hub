@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
 <title>langfuse · GitHub App Hub</title>
 <link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
@@ -15,15 +17,18 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../../../index.html"><span class="logo">◈</span> GitHub App Hub</a>
-  <nav>
-    <a href="../../../index.html" class="active">Catálogo</a>
-    <a href="../../../ia/index.html" class="">Compilado de IA</a>
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
   </nav>
   <div class="topbar-right">
-    <span class="pill" title="Site gerado estaticamente, sem servidor">● site estático</span>
-    <a class="btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App Hub (APK)</a>
-    <button id="btn-install" class="btn" hidden title="Instalar este site como aplicativo">Instalar como app</button>
+    
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
 <main>
@@ -31,44 +36,33 @@
 
 <a class="back" href="../../../index.html">← Voltar ao catálogo</a>
 <section class="detail">
-  <div class="detail-head">
-    <div class="detail-title">
-      <img src="https://avatars.githubusercontent.com/u/134601687?v=4" alt="" width="58" height="58" class="avatar">
-      <div>
-        <h1>langfuse</h1>
-        <div class="muted">langfuse · langfuse/langfuse</div>
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/134601687?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>langfuse</h1>
+          <div class="muted">langfuse · langfuse/langfuse</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v4.106.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="langfuse/langfuse" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://langfuse.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/langfuse/langfuse" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="detail-actions" id="detail-actions">
-      
-      <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="langfuse/langfuse" aria-pressed="false">☆ Favoritar</button>
-      <button type="button" class="btn" id="btn-share">Compartilhar</button>
-      <a class="btn" href="https://langfuse.com" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/langfuse/langfuse" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
-    </div>
-  </div>
-
-  <section class="panel" aria-labelledby="about-heading">
-    <div class="panel-head">
-      <h2 id="about-heading">Sobre a aplicação</h2>
-      
-    </div>
-    <p class="about-text">🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.</p>
     <div class="metrics">
       <div class="metric"><b>★ 39.114</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 4.538</b><span>forks</span></div>
-      <div class="metric"><b>TypeScript</b><span>linguagem principal</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
-      <div class="metric"><b>24/12/2026</b><span>no catálogo desde</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>24/12/2026</b><span>no hub desde</span></div>
     </div>
-    <div class="tags"><a class="tag" href="../../../index.html?q=ai-gateway">#ai-gateway</a><a class="tag" href="../../../index.html?q=analytics">#analytics</a><a class="tag" href="../../../index.html?q=evaluation">#evaluation</a><a class="tag" href="../../../index.html?q=gateway">#gateway</a><a class="tag" href="../../../index.html?q=langchain">#langchain</a><a class="tag" href="../../../index.html?q=large-language-models">#large-language-models</a><a class="tag" href="../../../index.html?q=llama-index">#llama-index</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=llm-evaluation">#llm-evaluation</a><a class="tag" href="../../../index.html?q=llm-gateway">#llm-gateway</a><a class="tag" href="../../../index.html?q=llm-observability">#llm-observability</a><a class="tag" href="../../../index.html?q=llmops">#llmops</a><a class="tag" href="../../../index.html?q=monitoring">#monitoring</a><a class="tag" href="../../../index.html?q=observability">#observability</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=playground">#playground</a><a class="tag" href="../../../index.html?q=prompt-engineering">#prompt-engineering</a><a class="tag" href="../../../index.html?q=prompt-management">#prompt-management</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a></div>
-    <details class="readme-details" id="readme-box" hidden>
-      <summary>Ler documentação (README) do projeto</summary>
-      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
-      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
-    </details>
-  </section>
+  </div>
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
@@ -114,6 +108,20 @@ cd langfuse</code></pre></div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-gateway">#ai-gateway</a><a class="tag" href="../../../index.html?q=analytics">#analytics</a><a class="tag" href="../../../index.html?q=evaluation">#evaluation</a><a class="tag" href="../../../index.html?q=gateway">#gateway</a><a class="tag" href="../../../index.html?q=langchain">#langchain</a><a class="tag" href="../../../index.html?q=large-language-models">#large-language-models</a><a class="tag" href="../../../index.html?q=llama-index">#llama-index</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=llm-evaluation">#llm-evaluation</a><a class="tag" href="../../../index.html?q=llm-gateway">#llm-gateway</a><a class="tag" href="../../../index.html?q=llm-observability">#llm-observability</a><a class="tag" href="../../../index.html?q=llmops">#llmops</a><a class="tag" href="../../../index.html?q=monitoring">#monitoring</a><a class="tag" href="../../../index.html?q=observability">#observability</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=openai">#openai</a><a class="tag" href="../../../index.html?q=playground">#playground</a><a class="tag" href="../../../index.html?q=prompt-engineering">#prompt-engineering</a><a class="tag" href="../../../index.html?q=prompt-management">#prompt-management</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
   
   <section class="panel">
     <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">58 leituras · 39.114 agora</span></div>
@@ -121,13 +129,22 @@ cd langfuse</code></pre></div></div>
     
   </section>
 </section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="langfuse/langfuse" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://langfuse.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
 <script>window.__APP__ = {"full_name": "langfuse/langfuse", "name": "langfuse", "owner": "langfuse", "description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.", "html_url": "https://github.com/langfuse/langfuse", "homepage": "https://langfuse.com", "stars": 39114, "forks": 4538, "language": "TypeScript", "topics": ["ai-gateway", "analytics", "evaluation", "gateway", "langchain", "large-language-models", "llama-index", "llm", "llm-evaluation", "llm-gateway", "llm-observability", "llmops", "monitoring", "observability", "open-source", "openai", "playground", "prompt-engineering", "prompt-management", "self-hosted"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/134601687?v=4", "source": "auto", "first_seen": "2026-12-24T19:46:49Z", "last_synced": "2026-12-27T22:50:53Z", "last_pushed": "2026-12-27T10:42:45Z", "created_at": "2023-05-18T17:47:09Z", "updated_at": "2026-12-27T21:58:12Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T13:22:49Z", "release_tag": "v4.106.0", "release_name": "v4.106.0", "release_body": "## What's Changed\n* refactor(datasets): decouple web router and tests from dataset service strategy flags by @marliessophie in https://github.com/langfuse/langfuse/pull/22892\n* feat(worker): match session rules and buffer session activity at ingestion by @marliessophie in https://github.com/langfuse/langfuse/pull/22404\n* test(mcp): cover missing-scope and cross-project denials for task reads by @wochinge in https://github.com/langfuse/langfuse/pull/22940\n* test(llm-connections): cover foreign connections and private endpoints in model discovery by @wochinge in https://github.com/langfuse/langfuse/pull/22941\n* test(topics): cover cross-organization access to organization Topics settings by @wochinge in https://github.com/langfuse/langfuse/pull/22939\n* test(evals): add cross-project denial tests for session transcript consumers by @marliessophie in https://github.com/langfuse/langfuse/pull/22921\n* fix(topics): remove the glow behind the scatter dots by @nmtrang29 in https://github.com/langfuse/langfuse/pull/22942\n* fix(topics): faint grain behind the scatter map by @nmtrang29 in https://github.com/langfuse/langfuse/pull/22947\n* feat(topics): add an admin endpoint to roll out built-in facet updates by @LysanderKie in https://github.com/langfuse/langfuse/pull/22904\n* feat(topics): replace the facet update dialog with a one-click button by @LysanderKie in https://github.com/langfuse/langfuse/pull/22946\n* refactor(shared): remove stateful dataset items implementation and strategy helper by @marliessophie in https://github.com/langfuse/langfuse/pull/22893\n* feat(native): return OTel session IDs and weigh rows of sampled sessions by @marliessophie in https://github.com/langfuse/langfuse/pull/22821\n* fix(topics): add facet button opens an empty facet by @nmtrang29 in https://github.com/langfuse/langfuse/pull/22948\n* fix(dashboards): use the Tracing field names in dashboard and widget filters by @nkabardin in https://github.com/langfuse/langfuse/pull/22908\n* test(worker): drop redundant invalid URL encoding test by @nkabardin in https://github.com/langfuse/langfuse/pull/22858\n* fix(ai-gateway): skip Sentry for duplicate guardrail names (LANGFUSE-5NY) by @cursor[bot] in https://github.com/langfuse/langfuse/pull/22847\n* fix(ai-gateway): rebuild tracing interest before debug capture logs by @nkabardin in https://github.com/langfuse/langfuse/pull/22936\n* chore(ci): up security maintainer to Opus 5.6, lower effort andtracing3 by @nimarb in https://github.com/langfuse/langfuse/pull/22945\n* chore(pricing): add gpt-6.2-cyber pricing entry by @langfuse-pr-automation[bot] in https://github.com/langfuse/langfuse/pull/22780\n* ci(model-price-audit): cite only approved sources fetched in the run by @wochinge in https://github.com/langfuse/langfuse/pull/22951\n* perf(shared): remove in-place media replacement from dataset item writes by @marliessophie in https://github.com/langfuse/langfuse/pull/22895\n* feat(worker): record session dispatch activity in Redis by @marliessophie in https://github.com/langfuse/langfuse/pull/22836\n* feat(worker): dispatch idle sessions as session jobs on the events dispatch queue by @marliessophie in https://github.com/langfuse/langfuse/pull/22837\n* chore(deps): bump the rust-dependencies group in /ai-gateway with 5 updates by @dependabot[bot] in https://github.com/langfuse/langfuse/pull/22960\n* test(web): run all client tests on Bun and remove test manifests by @nimarb in https://github.com/langfuse/langfuse/pull/22922\n* perf(shared): avoid loading the full server barrel in query modules by @nimarb in https://github.com/langfuse/langfuse/pull/22964\n* perf(web): reduce tRPC test startup time by loading only required routers by @nimarb in https://github.com/langfuse/langfuse/pull/22965\n* chore: update field mapping by @Steffen911 in https://github.com/langfuse/langfuse/pull/22972\n\n\n**Full Changelog**: https://github.com/langfuse/langfuse/compare/v4.105.0...v4.106.0", "release_date": "2026-12-27T07:14:49Z", "release_url": "https://github.com/langfuse/langfuse/releases/tag/v4.106.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 39021, "forks": 4526, "issues": 1475, "at": "2026-12-24T19:46:37Z"}, {"stars": 39021, "forks": 4526, "issues": 1475, "at": "2026-12-24T19:47:03Z"}, {"stars": 39021, "forks": 4526, "issues": 1475, "at": "2026-12-24T19:47:28Z"}, {"stars": 39025, "forks": 4526, "issues": 1476, "at": "2026-12-25T00:05:29Z"}, {"stars": 39025, "forks": 4526, "issues": 1476, "at": "2026-12-25T00:05:53Z"}, {"stars": 39025, "forks": 4526, "issues": 1476, "at": "2026-12-25T00:06:18Z"}, {"stars": 39038, "forks": 4528, "issues": 1477, "at": "2026-12-25T05:50:47Z"}, {"stars": 39038, "forks": 4528, "issues": 1477, "at": "2026-12-25T05:51:11Z"}, {"stars": 39038, "forks": 4528, "issues": 1477, "at": "2026-12-25T05:51:35Z"}, {"stars": 39047, "forks": 4531, "issues": 1477, "at": "2026-12-25T13:33:23Z"}, {"stars": 39047, "forks": 4531, "issues": 1477, "at": "2026-12-25T13:33:48Z"}, {"stars": 39047, "forks": 4531, "issues": 1477, "at": "2026-12-25T13:34:13Z"}, {"stars": 39055, "forks": 4531, "issues": 1476, "at": "2026-12-25T19:26:51Z"}, {"stars": 39055, "forks": 4531, "issues": 1476, "at": "2026-12-25T19:27:15Z"}, {"stars": 39055, "forks": 4531, "issues": 1476, "at": "2026-12-25T19:27:38Z"}, {"stars": 39055, "forks": 4531, "issues": 1476, "at": "2026-12-25T19:36:22Z"}, {"stars": 39055, "forks": 4531, "issues": 1476, "at": "2026-12-25T19:36:49Z"}, {"stars": 39055, "forks": 4532, "issues": 1476, "at": "2026-12-25T19:37:15Z"}, {"stars": 39057, "forks": 4532, "issues": 1475, "at": "2026-12-25T23:32:59Z"}, {"stars": 39057, "forks": 4532, "issues": 1475, "at": "2026-12-25T23:33:25Z"}, {"stars": 39057, "forks": 4532, "issues": 1475, "at": "2026-12-25T23:33:50Z"}, {"stars": 39061, "forks": 4532, "issues": 1475, "at": "2026-12-26T03:20:08Z"}, {"stars": 39061, "forks": 4532, "issues": 1475, "at": "2026-12-26T03:20:34Z"}, {"stars": 39061, "forks": 4532, "issues": 1475, "at": "2026-12-26T03:20:59Z"}, {"stars": 39069, "forks": 4530, "issues": 1473, "at": "2026-12-26T10:33:50Z"}, {"stars": 39069, "forks": 4530, "issues": 1473, "at": "2026-12-26T10:34:18Z"}, {"stars": 39069, "forks": 4530, "issues": 1473, "at": "2026-12-26T10:34:45Z"}, {"stars": 39076, "forks": 4529, "issues": 1474, "at": "2026-12-26T16:38:02Z"}, {"stars": 39076, "forks": 4529, "issues": 1474, "at": "2026-12-26T16:38:29Z"}, {"stars": 39076, "forks": 4529, "issues": 1474, "at": "2026-12-26T16:38:56Z"}, {"stars": 39081, "forks": 4529, "issues": 1475, "at": "2026-12-26T20:47:17Z"}, {"stars": 39081, "forks": 4529, "issues": 1475, "at": "2026-12-26T20:47:45Z"}, {"stars": 39081, "forks": 4529, "issues": 1475, "at": "2026-12-26T20:48:10Z"}, {"stars": 39085, "forks": 4531, "issues": 1477, "at": "2026-12-27T00:36:18Z"}, {"stars": 39085, "forks": 4531, "issues": 1477, "at": "2026-12-27T00:36:46Z"}, {"stars": 39085, "forks": 4531, "issues": 1477, "at": "2026-12-27T00:37:12Z"}, {"stars": 39092, "forks": 4533, "issues": 1479, "at": "2026-12-27T06:32:33Z"}, {"stars": 39092, "forks": 4533, "issues": 1479, "at": "2026-12-27T06:32:59Z"}, {"stars": 39092, "forks": 4533, "issues": 1479, "at": "2026-12-27T06:33:26Z"}, {"stars": 39101, "forks": 4533, "issues": 1478, "at": "2026-12-27T13:22:27Z"}, {"stars": 39101, "forks": 4533, "issues": 1478, "at": "2026-12-27T13:22:54Z"}, {"stars": 39101, "forks": 4533, "issues": 1478, "at": "2026-12-27T13:23:20Z"}, {"stars": 39102, "forks": 4533, "issues": 1478, "at": "2026-12-27T13:55:05Z"}, {"stars": 39103, "forks": 4533, "issues": 1478, "at": "2026-12-27T13:55:31Z"}, {"stars": 39103, "forks": 4533, "issues": 1478, "at": "2026-12-27T13:55:57Z"}, {"stars": 39111, "forks": 4533, "issues": 1478, "at": "2026-12-27T18:49:56Z"}, {"stars": 39111, "forks": 4533, "issues": 1478, "at": "2026-12-27T18:50:22Z"}, {"stars": 39111, "forks": 4533, "issues": 1478, "at": "2026-12-27T18:50:50Z"}, {"stars": 39112, "forks": 4535, "issues": 1479, "at": "2026-12-27T19:52:50Z"}, {"stars": 39112, "forks": 4535, "issues": 1479, "at": "2026-12-27T19:53:58Z"}, {"stars": 39112, "forks": 4535, "issues": 1479, "at": "2026-12-27T19:54:56Z"}, {"stars": 39112, "forks": 4536, "issues": 1481, "at": "2026-12-27T21:49:23Z"}, {"stars": 39112, "forks": 4536, "issues": 1481, "at": "2026-12-27T21:50:16Z"}, {"stars": 39112, "forks": 4536, "issues": 1481, "at": "2026-12-27T21:51:07Z"}, {"stars": 39114, "forks": 4537, "issues": 1481, "at": "2026-12-27T22:07:40Z"}, {"stars": 39114, "forks": 4537, "issues": 1481, "at": "2026-12-27T22:08:30Z"}, {"stars": 39114, "forks": 4537, "issues": 1481, "at": "2026-12-27T22:09:17Z"}, {"stars": 39114, "forks": 4538, "issues": 1481, "at": "2026-12-27T22:50:41Z"}], "langs": []};</script>
 
 </main>
 <footer>
-  <span>Dados públicos da API do GitHub · site estático, sem servidor</span>
+  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
   <span id="gen-at"></span>
 </footer>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
 <script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
 <script>
 (function(){var n=0,healing=false;
