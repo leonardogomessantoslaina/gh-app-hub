@@ -315,6 +315,9 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
       <span class="theme-light-label" aria-hidden="true">☀️</span>
       <span class="theme-dark-label" aria-hidden="true">🌙</span>
     </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
     <a class="btn tiny tonal apk-topbar-btn" href="{root}downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
     <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
@@ -385,7 +388,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
     <ul class="about-features">
       <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
       <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
-      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos e receba alertas de novos releases e novos APKs no app Android.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
     </ul>
   </div>
   <div class="about-foot">
@@ -394,12 +397,71 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
     <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
   </div>
 </dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="auth-dialog-title">Conta do App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <p class="muted auth-lead">Entre para sincronizar automaticamente sua <strong>Biblioteca</strong> entre PC, navegador e Android. O login é opcional.</p>
+      <div class="auth-providers">
+        <button type="button" class="btn auth-provider-btn auth-google" id="btn-auth-google">
+          <span class="auth-ico" aria-hidden="true">G</span> Continuar com Google
+        </button>
+        <button type="button" class="btn auth-provider-btn auth-github" id="btn-auth-github">
+          <span class="auth-ico" aria-hidden="true">⌘</span> Continuar com GitHub
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou com e-mail e senha</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Seu nome">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span>Senha</span>
+          <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="Mínimo 6 caracteres">
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+        <button type="button" class="footer-link auth-reset-link" id="btn-auth-reset">Esqueci minha senha</button>
+      </form>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
 <nav class="bottom-nav" aria-label="Menu inferior">
   {nav_bottom}
 </nav>
 <script>window.__ROOT__ = "{root}";window.LANG_COLORS = {json.dumps(LANG_COLORS, ensure_ascii=False)};</script>
 <script>{_SELF_HEAL_JS}</script>
 <script src="{root}static_site.js"></script>
+<script type="module" src="{root}auth.js"></script>
 {extra_script}
 </body>
 </html>"""
@@ -560,7 +622,7 @@ def build_index(out, stats, apps):
   </div>
 
   <div class="library-tools" id="library-tools" role="region" aria-label="Backup e sincronização da Biblioteca" hidden>
-    <span class="muted">Sincronize sua Biblioteca entre PC e Android:</span>
+    <span class="muted" id="library-sync-status">Sincronize sua Biblioteca entre PC e Android (faça login ou use backup .json):</span>
     <div class="library-tools-actions">
       <button type="button" class="btn tiny tonal" id="btn-fav-export">⬇ Exportar (.json)</button>
       <button type="button" class="btn tiny tonal" id="btn-fav-import">⬆ Importar (.json)</button>
@@ -1142,8 +1204,8 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker (fast 3G/4G/5G) */
-const CACHE = "gh-hub-static-v18";
-const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
+const CACHE = "gh-hub-static-v19";
+const SHELL = ["./index.html", "./style.css", "./static_site.js", "./auth.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
@@ -1159,7 +1221,7 @@ self.addEventListener("fetch", (e) => {
   const p = url.pathname;
   // Stale-while-revalidate para ativos estáticos e índices compactos (instantâneo no 3G/4G/5G)
   const swr = p.endsWith("apps-index.json") || p.endsWith("ai-index.json") || p.endsWith("stats.json")
-    || p.endsWith(".css") || p.endsWith(".js") || p.endsWith(".png");
+    || p.endsWith("firebase-config.json") || p.endsWith(".css") || p.endsWith(".js") || p.endsWith(".png");
   if (swr) {
     e.respondWith(
       caches.open(CACHE).then((cache) => cache.match(req, { ignoreSearch: true }).then((cached) => {
@@ -1194,6 +1256,13 @@ def build_assets(out):
     static_src = os.path.join(BASE, "static")
     for name in ("style.css", "icon-192.png", "icon-512.png", "apple-touch-icon.png"):
         shutil.copyfile(os.path.join(static_src, name), os.path.join(out, name))
+    auth_js = os.path.join(static_src, "auth.js")
+    if os.path.isfile(auth_js):
+        shutil.copyfile(auth_js, os.path.join(out, "auth.js"))
+    fb_cfg = os.path.join(BASE, "firebase-applet-config.json")
+    if os.path.isfile(fb_cfg):
+        os.makedirs(os.path.join(out, "data"), exist_ok=True)
+        shutil.copyfile(fb_cfg, os.path.join(out, "data", "firebase-config.json"))
     shutil.copyfile(os.path.join(static_src, "sw.js"), os.path.join(out, "sw.js"))
     # static manifest: relative paths so it works under /<repo>/ on GitHub Pages
     manifest = {

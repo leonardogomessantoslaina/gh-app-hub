@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Synced GitHub App Hub user library and profile preferences",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth user UID matching document ID",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Optional display name shown in header menu",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address",
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional HTTPS avatar URL",
+          "maxLength": 512
+        },
+        "favorites": {
+          "type": "array",
+          "description": "List of saved GitHub repositories in owner/repo format (max 500 items)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO-8601 UTC timestamp of the last sync",
+          "maxLength": 40
+        }
+      },
+      "required": ["uid", "favorites", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Per-user synced library and profile document owned exclusively by userId"
+    }
+  }
+}

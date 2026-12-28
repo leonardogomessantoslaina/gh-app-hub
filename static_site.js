@@ -38,6 +38,9 @@ function loadFavs() {
 }
 function saveFavs(set) {
   try { localStorage.setItem(FAV_KEY, JSON.stringify([...set])); } catch (e) { /* ignore */ }
+  try {
+    window.dispatchEvent(new CustomEvent("hub:favs-changed", { detail: { favorites: [...set] } }));
+  } catch (e) { /* ignore */ }
 }
 function toggleFav(fn) {
   if (!fn) return false;
@@ -74,6 +77,11 @@ function syncFavButtons(favs = loadFavs()) {
   }
 }
 window.__HUB_FAVS__ = { load: loadFavs, toggle: toggleFav, sync: syncFavButtons };
+window.addEventListener("hub:favs-synced", () => {
+  if ($("#grid") && (state.mode === "fav" || state.tab === "library")) {
+    render();
+  }
+});
 
 /* ---------------- copy button (Invoker Commands + fallback) ---------------- */
 function legacyCopy(text) {
@@ -2010,6 +2018,7 @@ function showHubToast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { el.hidden = true; }, 4500);
 }
+window.showHubToast = showHubToast;
 
 function isApkHref(href) {
   if (!href) return false;

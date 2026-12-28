@@ -797,6 +797,22 @@ class MultiPlatformDesktop(unittest.TestCase):
             self.assertIn('id="similar-section"', det)
             self.assertIn('id="similar-grid"', det)
 
+    def test_auth_dialog_and_assets(self):
+        with tempfile.TemporaryDirectory() as out:
+            stats = {"apps": 1, "stars": 320, "new_7d": 1, "langs": []}
+            bs.build_index(out, stats, [self.DESKTOP_APP])
+            bs.build_assets(out)
+            with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
+                idx = f.read()
+            self.assertIn('id="btn-auth"', idx)
+            self.assertIn('id="auth-dialog"', idx)
+            self.assertIn('id="btn-auth-google"', idx)
+            self.assertIn('id="btn-auth-github"', idx)
+            self.assertIn('id="auth-email-form"', idx)
+            self.assertIn('<script type="module" src="./auth.js"></script>', idx)
+            self.assertTrue(os.path.isfile(os.path.join(out, "auth.js")))
+            self.assertTrue(os.path.isfile(os.path.join(out, "data", "firebase-config.json")))
+
 
 if __name__ == "__main__":
     unittest.main()

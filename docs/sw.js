@@ -1,6 +1,6 @@
 /* GitHub App Hub – static PWA service worker (fast 3G/4G/5G) */
-const CACHE = "gh-hub-static-v18";
-const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
+const CACHE = "gh-hub-static-v19";
+const SHELL = ["./index.html", "./style.css", "./static_site.js", "./auth.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
@@ -16,7 +16,7 @@ self.addEventListener("fetch", (e) => {
   const p = url.pathname;
   // Stale-while-revalidate para ativos estáticos e índices compactos (instantâneo no 3G/4G/5G)
   const swr = p.endsWith("apps-index.json") || p.endsWith("ai-index.json") || p.endsWith("stats.json")
-    || p.endsWith(".css") || p.endsWith(".js") || p.endsWith(".png");
+    || p.endsWith("firebase-config.json") || p.endsWith(".css") || p.endsWith(".js") || p.endsWith(".png");
   if (swr) {
     e.respondWith(
       caches.open(CACHE).then((cache) => cache.match(req, { ignoreSearch: true }).then((cached) => {
