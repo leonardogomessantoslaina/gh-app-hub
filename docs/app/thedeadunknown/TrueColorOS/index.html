@@ -40,11 +40,11 @@
       </div>
     </div>
     <div class="detail-actions" id="detail-actions">
-      
+      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/thedeadunknown/TrueColorOS/releases/download/v1.3.0/TrueColorOS-1.3.0.apk" download rel="noopener" title="Baixar o APK de TrueColorOS (v1.3.0 · 4,5 MB)">⬇ Baixar APK (v1.3.0 · 4,5 MB)</a>
       <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="thedeadunknown/TrueColorOS" aria-pressed="false">☆ Favoritar</button>
       <button type="button" class="btn" id="btn-share">Compartilhar</button>
       <a class="btn" href="https://t.me/thedeadunknown" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/thedeadunknown/TrueColorOS" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+      <a class="btn" id="detail-gh-btn" href="https://github.com/thedeadunknown/TrueColorOS" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
     </div>
   </div>
 
@@ -73,22 +73,42 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.3.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
-    <div class="android-guide" id="android-guide"><h3>Como instalar TrueColorOS no Android (sem APK pronto nas releases)</h3><p>Este projeto tem relação com Android, mas ainda não traz um arquivo .apk anexado diretamente nas releases recentes do GitHub (pode estar em loja como F-Droid/Google Play ou disponível apenas em código-fonte).</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://t.me/thedeadunknown" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Se houver botão da F-Droid ou Google Play abaixo, baixe diretamente pela loja oficial.</li><li>Instale o app Obtainium no Android (open source) e adicione o link deste repositório (https://github.com/thedeadunknown/TrueColorOS) para baixar e atualizar automaticamente quando um APK for publicado.</li><li>Abra a aba Releases (ou Actions) no GitHub para conferir se existe um pacote .apk, .aab ou .zip de teste.</li><li>Para gerar o APK manualmente, clone o projeto no PC e compile com Android Studio ou Gradle (./gradlew assembleRelease).</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/thedeadunknown/TrueColorOS/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="apk-download-box" class="apk-download-box"><div><strong>Baixar TrueColorOS para Android (.apk)</strong><div class="muted">TrueColorOS-1.3.0.apk · v1.3.0 · 4,5 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/thedeadunknown/TrueColorOS/releases/download/v1.3.0/TrueColorOS-1.3.0.apk" download rel="noopener" title="Baixar o APK de TrueColorOS (v1.3.0 · 4,5 MB)">⬇ Baixar APK de TrueColorOS</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de TrueColorOS no Android</summary><ol><li>Toque em Baixar APK de TrueColorOS acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de TrueColorOS ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.3.0</span><span class="muted">Publicado em 21/12/2026</span></div><a class="btn tiny" href="https://github.com/thedeadunknown/TrueColorOS/releases/tag/v1.3.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">TrueColorOS 1.3.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## TrueColorOS v1.3.0
+
+### New
+- **Smallest width (DPI)** slider (`300–600 dp`) and quick presets (**Default 360**, **Compact 420**, **Dense 480**) in **Tweaks** — change DPI without opening Developer options after every reboot.
+- **Wallpaper blur** toggle in **Tweaks** (`animationBlurrySwitch`, may not work on all devices).
+- **Workshop AOD support** (`oplus_keyguard_workshop_aod_support`) — keeps your seamless partial AOD style when changing wallpapers instead of reverting to the default style.
+
+### Improved
+- **Smaller APK (59.3 MB → 4.5 MB)** via R8 shrinking and trimmed unused dependencies/resources.
+- **Tweaks tab** (renamed from Blurs): added **ADB / Shizuku** badges and **press-and-hold** on any row to view the exact keys/commands it modifies.
+- **README**: added Google Play Protect sideloading note and workaround.
+
+### Fixes
+- **Auto access priority**: uses **Root** first when available, prompts/uses **Shizuku** when running, and only asks for **Wireless ADB** pairing when Shizuku is off.
+
+Requires ColorOS / OxygenOS. Wireless ADB pairing needs Android 11+; Shizuku or root still works on Android 10.
+Tested on ColorOS 17 / Android 17 and ColorOS 16 / Android 16
+
+**SHA-256** `8a5bcdabc3eec8139ff2726b3c690e87ca631f5d9d497b6af8b5d3a4cf3989c8`
+
+Not affiliated with OPPO, OnePlus, or ColorOS. Use at your own risk.</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/thedeadunknown/TrueColorOS/releases/download/v1.3.0/TrueColorOS-1.3.0.apk" download rel="noopener">⬇ TrueColorOS-1.3.0.apk</a><span class="muted">4,5 MB</span></li></ul></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 22 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 22 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "thedeadunknown/TrueColorOS", "name": "TrueColorOS", "owner": "thedeadunknown", "description": "Flagship ColorOS features, unlocked on every OnePlus/Oppo/Realme device", "html_url": "https://github.com/thedeadunknown/TrueColorOS", "homepage": "https://t.me/thedeadunknown", "stars": 22, "forks": 1, "language": "Kotlin", "topics": ["android-app", "aod", "blur", "coloros", "oneplus", "oppo", "root", "shizuku", "systemui"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/220838614?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-27T22:51:42Z", "last_pushed": "2026-12-26T15:57:16Z", "created_at": "2026-12-07T06:10:35Z", "updated_at": "2026-12-27T21:51:47Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 22, "forks": 1, "issues": 0, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "thedeadunknown/TrueColorOS", "name": "TrueColorOS", "owner": "thedeadunknown", "description": "Flagship ColorOS features, unlocked on every OnePlus/Oppo/Realme device", "html_url": "https://github.com/thedeadunknown/TrueColorOS", "homepage": "https://t.me/thedeadunknown", "stars": 22, "forks": 1, "language": "Kotlin", "topics": ["android-app", "aod", "blur", "coloros", "oneplus", "oppo", "root", "shizuku", "systemui"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/220838614?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-28T02:48:52Z", "last_pushed": "2026-12-26T15:57:16Z", "created_at": "2026-12-07T06:10:35Z", "updated_at": "2026-12-27T23:38:53Z", "apk_url": "https://github.com/thedeadunknown/TrueColorOS/releases/download/v1.3.0/TrueColorOS-1.3.0.apk", "apk_name": "TrueColorOS-1.3.0.apk", "apk_size": 4692857, "apk_version": "v1.3.0", "apk_checked_at": "2026-12-28T02:47:55Z", "release_tag": "v1.3.0", "release_name": "TrueColorOS 1.3.0", "release_body": "## TrueColorOS v1.3.0\r\n\r\n### New\r\n- **Smallest width (DPI)** slider (`300–600 dp`) and quick presets (**Default 360**, **Compact 420**, **Dense 480**) in **Tweaks** — change DPI without opening Developer options after every reboot.\r\n- **Wallpaper blur** toggle in **Tweaks** (`animationBlurrySwitch`, may not work on all devices).\r\n- **Workshop AOD support** (`oplus_keyguard_workshop_aod_support`) — keeps your seamless partial AOD style when changing wallpapers instead of reverting to the default style.\r\n\r\n### Improved\r\n- **Smaller APK (59.3 MB → 4.5 MB)** via R8 shrinking and trimmed unused dependencies/resources.\r\n- **Tweaks tab** (renamed from Blurs): added **ADB / Shizuku** badges and **press-and-hold** on any row to view the exact keys/commands it modifies.\r\n- **README**: added Google Play Protect sideloading note and workaround.\r\n\r\n### Fixes\r\n- **Auto access priority**: uses **Root** first when available, prompts/uses **Shizuku** when running, and only asks for **Wireless ADB** pairing when Shizuku is off.\r\n\r\nRequires ColorOS / OxygenOS. Wireless ADB pairing needs Android 11+; Shizuku or root still works on Android 10.\r\nTested on ColorOS 17 / Android 17 and ColorOS 16 / Android 16\r\n\r\n**SHA-256** `8a5bcdabc3eec8139ff2726b3c690e87ca631f5d9d497b6af8b5d3a4cf3989c8`\r\n\r\nNot affiliated with OPPO, OnePlus, or ColorOS. Use at your own risk.", "release_date": "2026-12-21T09:45:01Z", "release_url": "https://github.com/thedeadunknown/TrueColorOS/releases/tag/v1.3.0", "release_prerelease": 0, "release_assets": [{"name": "TrueColorOS-1.3.0.apk", "size": 4692857, "url": "https://github.com/thedeadunknown/TrueColorOS/releases/download/v1.3.0/TrueColorOS-1.3.0.apk"}], "android_stores": [], "snapshots": [{"stars": 22, "forks": 1, "issues": 0, "at": "2026-12-27T22:51:33Z"}, {"stars": 22, "forks": 1, "issues": 0, "at": "2026-12-28T02:46:53Z"}, {"stars": 22, "forks": 1, "issues": 0, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>

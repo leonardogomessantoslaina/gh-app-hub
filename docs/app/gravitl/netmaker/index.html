@@ -73,22 +73,84 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.8.5</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/gravitl/netmaker/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar netmaker como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://netmaker.io" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir netmaker no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de netmaker aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/gravitl/netmaker/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.8.5</span><span class="muted">Publicado em 23/12/2026</span></div><a class="btn tiny" href="https://github.com/gravitl/netmaker/releases/tag/v1.8.5" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># Netmaker v1.8.5 Release Notes 🚀
+
+## 🚀 What’s New
+
+### 🔐 Post-Quantum Protection (Experimental)
+
+Opt-in **Post-Quantum Protection** adds ML-KEM based WireGuard preshared-key negotiation between netclients. This feature is **experimental** in v1.8.5.
+
+- Enable it tenant-wide (`enable_pqc`) or per host. New hosts follow the tenant setting when the client version supports PQC.
+- **Force** on the tenant setting enables PQC on every supported host; turning the tenant setting off disables it everywhere.
+- WireGuard PSKs rotate automatically while Post-Quantum Protection is enabled.
+- The server relays the PQC handshake between peers. Host-to-host PSK and KEM material stay on the clients.
+- **Compatibility** — Post-Quantum Protection requires **netclient v1.8.5 or later**. Older clients keep standard WireGuard peering.
+- Defaults to **off**. Existing meshes keep classical WireGuard until you enable it.
+
+### 🔑 WireGuard Preshared Keys for Config Files
+
+Configuration and QR **ExtClients** can opt in to a server-managed **WireGuard Preshared Key (PSK)**.
+
+- Enable per client (`enable_static_pqc`). Existing clients stay without a PSK until you turn it on.
+- The PSK is written into the downloaded config / QR and installed on the ingress gateway.
+- Requires **Post-Quantum Protection** on the ingress gateway host.
+- Regenerating a PSK drops the live session; the client must use the updated config.
+- After enabling, **re-download** the config so the client and gateway share the same PSK.
+- In the UI this is labeled **WireGuard Preshared Key**. Config-file PSKs use classical entropy. Host-to-host Post-Quantum Protection is a separate setting.
+
+### 🛡️ Hybrid Post-Quantum Control Plane
+
+v1.8.5 hardens the paths clients use to talk to the server.
+
+- **MQTT / traffic keys** — Server and netclient **v1.8.5+** use hybrid **X25519 + ML-KEM-768** keys for encrypted control messages. Older clients keep the previous traffic-key scheme, so mixed-version meshes stay connected.
+- **HTTPS / WSS** — Self-hosted compose now ships **Caddy 2.11.9**, which enables **X25519MLKEM768** by default and still falls back to classical TLS.
+- Update the Caddy image with the rest of the stack so browsers and clients can negotiate hybrid TLS.
+
+### 📊 Traffic Session Aggregation &amp; User Activity Analytics
+
+Netmaker now turns raw traffic logs into **activity sessions**, so administrators can see who accessed which resources, for how long, and how much data moved — without reading every individual connection log.
+
+- **Sessions instead of raw noise** — Related TCP/UDP connections from the same user or device to the same destination are grouped into one session.
+- **What a session shows** — Source, destination, first and last activity, activity duration, number of connections, and uploaded/downloaded bytes.
+- **Drill down when needed** — Raw connection logs are kept. Open a session to inspect the underlying flows.
+- **Search and filter** — Sessions can be listed by user, device, network, destination, time range, and active/inactive status.
+- **When a new session starts** — If the same user or device stays quiet toward that destination for **5 minutes**, the next connection starts a new session. Ongoing traffic, such as a long download, keeps the current session open.
+
+- **Requirements** — Flow logs must be enabled, and ClickHouse must be configured. Session data is built from traffic collected after upgrade.
+
+**Note:** Activity duration is the window of observed network traffic. It is not the time a user spent looking at a website or app. HTTPS page-level activity cannot be determined from these logs.
+
+### 📄 Paginated List APIs
+
+Large inventories can be listed in pages, with search and filters.
+
+These endpoints return `{ data, page, per_page, total, total_pages }`:
+
+- `GET /api/v2/tags` (Pro)
+- `GET /api/v2/nameserver`
+- `GET /api/v2/dns`
+- `GET /api/v2/egress`
+- `GET /api/v2/pending_hosts`
+- `GET /api/v2/posture_check` (Pro)
+- `GET /api/v1/tenants/{tenant_id}/users` (MSP)
+
+The</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/gravitl/netmaker/releases/download/v1.8.5/nmctl-windows-amd64.exe" download rel="noopener">⬇ nmctl-windows-amd64.exe</a><span class="muted">8,7 MB</span></li><li class="asset-item"><a href="https://github.com/gravitl/netmaker/releases/download/v1.8.5/netmaker-linux-amd64" download rel="noopener">⬇ netmaker-linux-amd64</a><span class="muted">33,2 MB</span></li><li class="asset-item"><a href="https://github.com/gravitl/netmaker/releases/download/v1.8.5/netmaker_1.8.5_checksums.txt" download rel="noopener">⬇ netmaker_1.8.5_checksums.txt</a><span class="muted">515 B</span></li><li class="asset-item"><a href="https://github.com/gravitl/netmaker/releases/download/v1.8.5/nmctl-darwin-amd64" download rel="noopener">⬇ nmctl-darwin-amd64</a><span class="muted">8,6 MB</span></li><li class="asset-item"><a href="https://github.com/gravitl/netmaker/releases/download/v1.8.5/nmctl-darwin-arm64" download rel="noopener">⬇ nmctl-darwin-arm64</a><span class="muted">8,1 MB</span></li><li class="asset-item"><a href="https://github.com/gravitl/netmaker/releases/download/v1.8.5/nmctl-linux-amd64" download rel="noopener">⬇ nmctl-linux-amd64</a><span class="muted">8,5 MB</span></li><li class="asset-item"><a href="https://github.com/gravitl/netmaker/releases/download/v1.8.5/nmctl-linux-arm64" download rel="noopener">⬇ nmctl-linux-arm64</a><span class="muted">7,9 MB</span></li></ul></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 11.919 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 11.919 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "gravitl/netmaker", "name": "netmaker", "owner": "gravitl", "description": "Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.", "html_url": "https://github.com/gravitl/netmaker", "homepage": "https://netmaker.io", "stars": 11919, "forks": 672, "language": "Go", "topics": ["cloud", "devsecops", "ipv6-support", "k8s", "kubernetes", "mesh", "mesh-network", "overlay-network", "secure-remote-access", "security", "self-hosted", "site-to-site", "virtual-networking", "vpn", "vpn-server", "wg-quick", "wireguard", "wireguard-ui", "wireguard-vpn", "zero-trust"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/81370672?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-27T22:52:26Z", "last_pushed": "2026-12-25T23:41:51Z", "created_at": "2021-03-25T15:33:08Z", "updated_at": "2026-12-27T22:18:29Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 11919, "forks": 672, "issues": 248, "at": "2026-12-27T22:52:19Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "gravitl/netmaker", "name": "netmaker", "owner": "gravitl", "description": "Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.", "html_url": "https://github.com/gravitl/netmaker", "homepage": "https://netmaker.io", "stars": 11919, "forks": 672, "language": "Go", "topics": ["cloud", "devsecops", "ipv6-support", "k8s", "kubernetes", "mesh", "mesh-network", "overlay-network", "secure-remote-access", "security", "self-hosted", "site-to-site", "virtual-networking", "vpn", "vpn-server", "wg-quick", "wireguard", "wireguard-ui", "wireguard-vpn", "zero-trust"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/81370672?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T02:49:07Z", "last_pushed": "2026-12-25T23:41:51Z", "created_at": "2021-03-25T15:33:08Z", "updated_at": "2026-12-27T22:18:29Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:48:47Z", "release_tag": "v1.8.5", "release_name": "v1.8.5", "release_body": "# Netmaker v1.8.5 Release Notes 🚀\n\n## 🚀 What’s New\n\n### 🔐 Post-Quantum Protection (Experimental)\n\nOpt-in **Post-Quantum Protection** adds ML-KEM based WireGuard preshared-key negotiation between netclients. This feature is **experimental** in v1.8.5.\n\n- Enable it tenant-wide (`enable_pqc`) or per host. New hosts follow the tenant setting when the client version supports PQC.\n- **Force** on the tenant setting enables PQC on every supported host; turning the tenant setting off disables it everywhere.\n- WireGuard PSKs rotate automatically while Post-Quantum Protection is enabled.\n- The server relays the PQC handshake between peers. Host-to-host PSK and KEM material stay on the clients.\n- **Compatibility** — Post-Quantum Protection requires **netclient v1.8.5 or later**. Older clients keep standard WireGuard peering.\n- Defaults to **off**. Existing meshes keep classical WireGuard until you enable it.\n\n### 🔑 WireGuard Preshared Keys for Config Files\n\nConfiguration and QR **ExtClients** can opt in to a server-managed **WireGuard Preshared Key (PSK)**.\n\n- Enable per client (`enable_static_pqc`). Existing clients stay without a PSK until you turn it on.\n- The PSK is written into the downloaded config / QR and installed on the ingress gateway.\n- Requires **Post-Quantum Protection** on the ingress gateway host.\n- Regenerating a PSK drops the live session; the client must use the updated config.\n- After enabling, **re-download** the config so the client and gateway share the same PSK.\n- In the UI this is labeled **WireGuard Preshared Key**. Config-file PSKs use classical entropy. Host-to-host Post-Quantum Protection is a separate setting.\n\n### 🛡️ Hybrid Post-Quantum Control Plane\n\nv1.8.5 hardens the paths clients use to talk to the server.\n\n- **MQTT / traffic keys** — Server and netclient **v1.8.5+** use hybrid **X25519 + ML-KEM-768** keys for encrypted control messages. Older clients keep the previous traffic-key scheme, so mixed-version meshes stay connected.\n- **HTTPS / WSS** — Self-hosted compose now ships **Caddy 2.11.9**, which enables **X25519MLKEM768** by default and still falls back to classical TLS.\n- Update the Caddy image with the rest of the stack so browsers and clients can negotiate hybrid TLS.\n\n### 📊 Traffic Session Aggregation & User Activity Analytics\n\nNetmaker now turns raw traffic logs into **activity sessions**, so administrators can see who accessed which resources, for how long, and how much data moved — without reading every individual connection log.\n\n- **Sessions instead of raw noise** — Related TCP/UDP connections from the same user or device to the same destination are grouped into one session.\n- **What a session shows** — Source, destination, first and last activity, activity duration, number of connections, and uploaded/downloaded bytes.\n- **Drill down when needed** — Raw connection logs are kept. Open a session to inspect the underlying flows.\n- **Search and filter** — Sessions can be listed by user, device, network, destination, time range, and active/inactive status.\n- **When a new session starts** — If the same user or device stays quiet toward that destination for **5 minutes**, the next connection starts a new session. Ongoing traffic, such as a long download, keeps the current session open.\n\n- **Requirements** — Flow logs must be enabled, and ClickHouse must be configured. Session data is built from traffic collected after upgrade.\n\n**Note:** Activity duration is the window of observed network traffic. It is not the time a user spent looking at a website or app. HTTPS page-level activity cannot be determined from these logs.\n\n### 📄 Paginated List APIs\n\nLarge inventories can be listed in pages, with search and filters.\n\nThese endpoints return `{ data, page, per_page, total, total_pages }`:\n\n- `GET /api/v2/tags` (Pro)\n- `GET /api/v2/nameserver`\n- `GET /api/v2/dns`\n- `GET /api/v2/egress`\n- `GET /api/v2/pending_hosts`\n- `GET /api/v2/posture_check` (Pro)\n- `GET /api/v1/tenants/{tenant_id}/users` (MSP)\n\nThe", "release_date": "2026-12-23T15:35:13Z", "release_url": "https://github.com/gravitl/netmaker/releases/tag/v1.8.5", "release_prerelease": 0, "release_assets": [{"name": "nmctl-windows-amd64.exe", "size": 9134592, "url": "https://github.com/gravitl/netmaker/releases/download/v1.8.5/nmctl-windows-amd64.exe"}, {"name": "netmaker-linux-amd64", "size": 34805936, "url": "https://github.com/gravitl/netmaker/releases/download/v1.8.5/netmaker-linux-amd64"}, {"name": "netmaker_1.8.5_checksums.txt", "size": 515, "url": "https://github.com/gravitl/netmaker/releases/download/v1.8.5/netmaker_1.8.5_checksums.txt"}, {"name": "nmctl-darwin-amd64", "size": 9068928, "url": "https://github.com/gravitl/netmaker/releases/download/v1.8.5/nmctl-darwin-amd64"}, {"name": "nmctl-darwin-arm64", "size": 8454162, "url": "https://github.com/gravitl/netmaker/releases/download/v1.8.5/nmctl-darwin-arm64"}, {"name": "nmctl-linux-amd64", "size": 8872098, "url": "https://github.com/gravitl/netmaker/releases/download/v1.8.5/nmctl-linux-amd64"}, {"name": "nmctl-linux-arm64", "size": 8257698, "url": "https://github.com/gravitl/netmaker/releases/download/v1.8.5/nmctl-linux-arm64"}], "android_stores": [], "snapshots": [{"stars": 11919, "forks": 672, "issues": 248, "at": "2026-12-27T22:52:19Z"}, {"stars": 11919, "forks": 672, "issues": 248, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>

@@ -40,11 +40,11 @@
       </div>
     </div>
     <div class="detail-actions" id="detail-actions">
-      
+      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/monsterbag293-cloud/Antigravity-Android/releases/download/v1.5.1/antigravity-unofficial-v1.5.1-release.apk" download rel="noopener" title="Baixar o APK de Antigravity-Android (v1.5.1 · 42,2 MB)">⬇ Baixar APK (v1.5.1 · 42,2 MB)</a>
       <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="monsterbag293-cloud/Antigravity-Android" aria-pressed="false">☆ Favoritar</button>
       <button type="button" class="btn" id="btn-share">Compartilhar</button>
       <a class="btn" href="https://github.com/monsterbag293-cloud/Antigravity-Android/releases" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/monsterbag293-cloud/Antigravity-Android" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+      <a class="btn" id="detail-gh-btn" href="https://github.com/monsterbag293-cloud/Antigravity-Android" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
     </div>
   </div>
 
@@ -73,22 +73,52 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.5.1</span>
     </div>
-    <div id="apk-download-box" hidden></div>
-    <div class="android-guide" id="android-guide"><h3>Como instalar Antigravity-Android no Android (sem APK pronto nas releases)</h3><p>Este projeto tem relação com Android, mas ainda não traz um arquivo .apk anexado diretamente nas releases recentes do GitHub (pode estar em loja como F-Droid/Google Play ou disponível apenas em código-fonte).</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Se houver botão da F-Droid ou Google Play abaixo, baixe diretamente pela loja oficial.</li><li>Instale o app Obtainium no Android (open source) e adicione o link deste repositório (https://github.com/monsterbag293-cloud/Antigravity-Android) para baixar e atualizar automaticamente quando um APK for publicado.</li><li>Abra a aba Releases (ou Actions) no GitHub para conferir se existe um pacote .apk, .aab ou .zip de teste.</li><li>Para gerar o APK manualmente, clone o projeto no PC e compile com Android Studio ou Gradle (./gradlew assembleRelease).</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/monsterbag293-cloud/Antigravity-Android/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="apk-download-box" class="apk-download-box"><div><strong>Baixar Antigravity-Android para Android (.apk)</strong><div class="muted">antigravity-unofficial-v1.5.1-release.apk · v1.5.1 · 42,2 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/monsterbag293-cloud/Antigravity-Android/releases/download/v1.5.1/antigravity-unofficial-v1.5.1-release.apk" download rel="noopener" title="Baixar o APK de Antigravity-Android (v1.5.1 · 42,2 MB)">⬇ Baixar APK de Antigravity-Android</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de Antigravity-Android no Android</summary><ol><li>Toque em Baixar APK de Antigravity-Android acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de Antigravity-Android ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.5.1</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/monsterbag293-cloud/Antigravity-Android/releases/tag/v1.5.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Antigravity for Android (Unofficial) v1.5.1</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># Antigravity for Android (Unofficial) — v1.5.1
+
+**Version:** `1.5.1` (`versionCode = 9`)  
+**Target Upstream Runtime:** Antigravity `2.43.1` (`2.43.1-4643048328658944`)  
+**Release Artifact:** `antigravity-unofficial-v1.5.1-release.apk`  
+**Size:** `44,250,981` bytes (~42.20 MB)  
+**SHA-256:** `1a7288255b21cc31a213d685e64e5ea39aa29dfd935f31473330fcf56441b1aa`
+
+&gt; **Unofficial Notice:** This is an **unofficial community port** of Google Antigravity and is **not affiliated with, endorsed by, or sponsored by Google**. All APKs are signed by this project's CI release pipeline (`Antigravity (Unofficial)`).
+&gt;
+&gt; **Maintenance Mode:** Following `v1.5.0`, this repository is in maintenance mode — receiving critical hot fixes and minor polish only.
+
+---
+
+## What's Fixed &amp; Updated in v1.5.1
+
+- **Fixed Fresh-Launch Black Screen:**
+  - Previously, on a fresh install after downloading the runtime, `patchMainJsForMobile()` took ~33 seconds on first run while the loading overlay timed out after 24 seconds and forcibly dismissed itself — leaving a blank black WebView until React finished mounting.
+  - The loading splash now stays visible until `#root` actually mounts (while still surfacing genuine WebView errors immediately via the error/reload card if one occurs).
+  - First-boot dialogs (**Device Theme**, **Update Available**, and **Git Login**) now wait until the workspace UI is loaded instead of popping up over the loading screen.
+  - Guarded the `hideThinkingEffort` runtime regex with a fast `contains(...)` check to avoid unnecessary full-bundle regex scans on first run.
+- **New Year 2027 Seasonal Theme (Automatic Date Schedule):**
+  - **Dec 1 – Dec 28:** Christmas theme (Santa-hat logo, falling snow, bottom presents, holiday launcher icon).
+  - **Dec 29 – Jan 4:** New Year 2027 theme (gold party-hat logo, subtle twinkling starfield, occasional sleek gold/silver fireworks framing the upper sky, no snow/presents, standard launcher icon).
+  - **Jan 5 – Nov 30:** Standard theme (normal logo, no seasonal animations, standard launcher icon).
+- **Version Consistency:**
+  - Bumped `appVersion` override and bundle cache prefix to `1.5.1` (`patched_v151_p1_`).
+
+---
+
+&gt; **Install Note:** Signed CI release build (`versionCode = 9`, `versionName = &quot;1.5.1&quot;`). Built and SHA-256 verified automatically by GitHub Actions. If upgrading from an older debug-signed build, uninstall the debug APK first.</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/monsterbag293-cloud/Antigravity-Android/releases/download/v1.5.1/antigravity-unofficial-v1.5.1-release.apk" download rel="noopener">⬇ antigravity-unofficial-v1.5.1-release.apk</a><span class="muted">42,2 MB</span></li></ul></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 44 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 44 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "monsterbag293-cloud/Antigravity-Android", "name": "Antigravity-Android", "owner": "monsterbag293-cloud", "description": "Unofficial Android port of Google Antigravity — run the full Jetski Web agent workspace natively on Android with local project storage, speech input, and sandboxed Linux code execution.", "html_url": "https://github.com/monsterbag293-cloud/Antigravity-Android", "homepage": "https://github.com/monsterbag293-cloud/Antigravity-Android/releases", "stars": 44, "forks": 6, "language": "Kotlin", "topics": ["ai", "ai-agents", "android", "android-app", "antigravity", "antigravity-ai", "autonomous-agents", "coding-agents", "gemini", "google-antigravity", "jetpack-compose", "jetski", "kotlin", "linux-sandbox", "llm", "local-first", "material3", "mobile-ai", "proot", "vibe-coding"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/264528078?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-27T22:51:42Z", "last_pushed": "2026-12-27T04:24:17Z", "created_at": "2026-11-13T06:44:01Z", "updated_at": "2026-12-27T11:59:04Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 44, "forks": 6, "issues": 3, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "monsterbag293-cloud/Antigravity-Android", "name": "Antigravity-Android", "owner": "monsterbag293-cloud", "description": "Unofficial Android port of Google Antigravity — run the full Jetski Web agent workspace natively on Android with local project storage, speech input, and sandboxed Linux code execution.", "html_url": "https://github.com/monsterbag293-cloud/Antigravity-Android", "homepage": "https://github.com/monsterbag293-cloud/Antigravity-Android/releases", "stars": 44, "forks": 6, "language": "Kotlin", "topics": ["ai", "ai-agents", "android", "android-app", "antigravity", "antigravity-ai", "autonomous-agents", "coding-agents", "gemini", "google-antigravity", "jetpack-compose", "jetski", "kotlin", "linux-sandbox", "llm", "local-first", "material3", "mobile-ai", "proot", "vibe-coding"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/264528078?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-28T02:48:52Z", "last_pushed": "2026-12-27T04:24:17Z", "created_at": "2026-11-13T06:44:01Z", "updated_at": "2026-12-27T11:59:04Z", "apk_url": "https://github.com/monsterbag293-cloud/Antigravity-Android/releases/download/v1.5.1/antigravity-unofficial-v1.5.1-release.apk", "apk_name": "antigravity-unofficial-v1.5.1-release.apk", "apk_size": 44250981, "apk_version": "v1.5.1", "apk_checked_at": "2026-12-28T02:47:49Z", "release_tag": "v1.5.1", "release_name": "Antigravity for Android (Unofficial) v1.5.1", "release_body": "# Antigravity for Android (Unofficial) — v1.5.1\n\n**Version:** `1.5.1` (`versionCode = 9`)  \n**Target Upstream Runtime:** Antigravity `2.43.1` (`2.43.1-4643048328658944`)  \n**Release Artifact:** `antigravity-unofficial-v1.5.1-release.apk`  \n**Size:** `44,250,981` bytes (~42.20 MB)  \n**SHA-256:** `1a7288255b21cc31a213d685e64e5ea39aa29dfd935f31473330fcf56441b1aa`\n\n> **Unofficial Notice:** This is an **unofficial community port** of Google Antigravity and is **not affiliated with, endorsed by, or sponsored by Google**. All APKs are signed by this project's CI release pipeline (`Antigravity (Unofficial)`).\n>\n> **Maintenance Mode:** Following `v1.5.0`, this repository is in maintenance mode — receiving critical hot fixes and minor polish only.\n\n---\n\n## What's Fixed & Updated in v1.5.1\n\n- **Fixed Fresh-Launch Black Screen:**\n  - Previously, on a fresh install after downloading the runtime, `patchMainJsForMobile()` took ~33 seconds on first run while the loading overlay timed out after 24 seconds and forcibly dismissed itself — leaving a blank black WebView until React finished mounting.\n  - The loading splash now stays visible until `#root` actually mounts (while still surfacing genuine WebView errors immediately via the error/reload card if one occurs).\n  - First-boot dialogs (**Device Theme**, **Update Available**, and **Git Login**) now wait until the workspace UI is loaded instead of popping up over the loading screen.\n  - Guarded the `hideThinkingEffort` runtime regex with a fast `contains(...)` check to avoid unnecessary full-bundle regex scans on first run.\n- **New Year 2027 Seasonal Theme (Automatic Date Schedule):**\n  - **Dec 1 – Dec 28:** Christmas theme (Santa-hat logo, falling snow, bottom presents, holiday launcher icon).\n  - **Dec 29 – Jan 4:** New Year 2027 theme (gold party-hat logo, subtle twinkling starfield, occasional sleek gold/silver fireworks framing the upper sky, no snow/presents, standard launcher icon).\n  - **Jan 5 – Nov 30:** Standard theme (normal logo, no seasonal animations, standard launcher icon).\n- **Version Consistency:**\n  - Bumped `appVersion` override and bundle cache prefix to `1.5.1` (`patched_v151_p1_`).\n\n---\n\n> **Install Note:** Signed CI release build (`versionCode = 9`, `versionName = \"1.5.1\"`). Built and SHA-256 verified automatically by GitHub Actions. If upgrading from an older debug-signed build, uninstall the debug APK first.", "release_date": "2026-12-27T04:23:23Z", "release_url": "https://github.com/monsterbag293-cloud/Antigravity-Android/releases/tag/v1.5.1", "release_prerelease": 0, "release_assets": [{"name": "antigravity-unofficial-v1.5.1-release.apk", "size": 44250981, "url": "https://github.com/monsterbag293-cloud/Antigravity-Android/releases/download/v1.5.1/antigravity-unofficial-v1.5.1-release.apk"}], "android_stores": [], "snapshots": [{"stars": 44, "forks": 6, "issues": 3, "at": "2026-12-27T22:51:33Z"}, {"stars": 44, "forks": 6, "issues": 3, "at": "2026-12-28T02:46:53Z"}, {"stars": 44, "forks": 6, "issues": 3, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>

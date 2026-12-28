@@ -55,11 +55,11 @@
     </div>
     <p class="about-text">Open-source AI Security Operations Center: alert fusion, LLM-agent triage, MITRE ATT&amp;CK investigation, and a replayable decision ledger for every agent step. Self-hostable, runs with no API keys, AGPL-3.0 licensed. Ships an MCP server for Claude, Cursor and Continue.</p>
     <div class="metrics">
-      <div class="metric"><b>★ 9.707</b><span>estrelas</span></div>
+      <div class="metric"><b>★ 9.710</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.127</b><span>forks</span></div>
       <div class="metric"><b>Python</b><span>linguagem principal</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
+      <div class="metric"><b>28/12/2026</b><span>último commit</span></div>
       <div class="metric"><b>27/12/2026</b><span>no catálogo desde</span></div>
     </div>
     <div class="tags"><a class="tag" href="../../../index.html?q=agentic-ai">#agentic-ai</a><a class="tag" href="../../../index.html?q=ai-security">#ai-security</a><a class="tag" href="../../../index.html?q=alert-triage">#alert-triage</a><a class="tag" href="../../../index.html?q=blue-team">#blue-team</a><a class="tag" href="../../../index.html?q=cybersecurity">#cybersecurity</a><a class="tag" href="../../../index.html?q=detection-engineering">#detection-engineering</a><a class="tag" href="../../../index.html?q=incident-response">#incident-response</a><a class="tag" href="../../../index.html?q=langgraph">#langgraph</a><a class="tag" href="../../../index.html?q=llm-agents">#llm-agents</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mitre-attack">#mitre-attack</a><a class="tag" href="../../../index.html?q=model-context-protocol">#model-context-protocol</a><a class="tag" href="../../../index.html?q=purple-team">#purple-team</a><a class="tag" href="../../../index.html?q=security-operations">#security-operations</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=siem">#siem</a><a class="tag" href="../../../index.html?q=soar">#soar</a><a class="tag" href="../../../index.html?q=soc">#soc</a><a class="tag" href="../../../index.html?q=threat-detection">#threat-detection</a><a class="tag" href="../../../index.html?q=threat-intelligence">#threat-intelligence</a></div>
@@ -73,22 +73,83 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v25.1.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/beenuar/AiSOC/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar AiSOC como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://beenuar.github.io/AiSOC/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir AiSOC no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de AiSOC aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/beenuar/AiSOC/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v25.1.0</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/beenuar/AiSOC/releases/tag/v25.1.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">AiSOC v25.1.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">### Added
+
+- **Both SDKs reach rule exceptions and expected activity.** The Python
+  client gains `rule_exceptions` and `expected_activity`, the TypeScript
+  client `ruleExceptions` and `expectedActivity`, covering list, create,
+  delete, the exception field list and both previews, with expected-activity
+  update as a `PUT`. `packages/sdk-surface.json` declares both namespaces, so
+  `scripts/check_sdk_surface.py` holds each path to `docs/openapi.yaml`.
+- **Three read-only MCP tools**: `aisoc_list_rule_exceptions` (`rules:read`),
+  `aisoc_list_expected_activity` and `aisoc_preview_expected_activity`
+  (`settings:read`), mapped to the scopes the REST routes require. The server
+  now advertises 45 tools. Writing either stays a console or REST action with
+  an author and a reason; `services/mcp/tests/tuning.test.ts` asserts the tool
+  file calls no writing method.
+- **Documentation for the v25.0.0 surfaces**: new pages for workload
+  identities, connector credential roles and detection exceptions; Slack
+  threshold alerts in the notifications guide; upgrade rows for v23, v24 and
+  v25; and the encrypted transport page, which existed but was missing from
+  the sidebar.
+- **The GitHub Action can read secret scanning** (#1518). A new optional
+  `secret-scanning-token` input takes a GitHub App or fine-grained personal
+  access token with only &quot;Secret scanning alerts: read&quot; and uses it for that
+  source alone; `GITHUB_TOKEN` has no route to those alerts. This
+  repository's weekly self-scan passes `secrets.AISOC_SECRET_SCANNING_TOKEN`,
+  so the digest covers all three sources once that secret is set, and still
+  reports itself incomplete when it is not.
+- **CrowdSec connector** (requested in #356). Reads Security Engine alerts
+  from the Local API with a machine login, since a bouncer key can read only
+  decisions: the scenario that matched, the source address with country and
+  ASN, and the remediation taken, which sets severity (ban high, other
+  decisions medium, none low, simulation info). Community blocklist pulls are
+  left out. LAPI has no cursor, so a full page narrows the window to the oldest
+  alert it held and reads again until a page comes back short. Registered,
+  classified for ingest as vendor-judged, documented, and in the marketplace;
+  the registry now holds 101 connectors.
+- **Jamf Pro connector** (requested in #356). Device context for Mac fleets,
+  on the same contract as Microsoft Intune: Jamf Pro's computer inventory
+  (`/api/v4/computers-inventory`, OAuth client credentials, Read Computers
+  only) becomes `workforce_devices` rows with owner, OS, serial, last contact
+  and a three-state FileVault reading of the boot volume. It reads every page
+  of the fleet and invents no compliance verdict Jamf Pro does not publish.
+  The registry now holds 102 connectors.
+
+### Fixed
+
+- **Triage no longer fails on an alert with no vendor risk score** (#2620,
+  [@DudiPeretz-Orca](https://github.com/DudiPeretz-Orca)). Fusion sends
+  `risk_score: null` when the vendor published none, and the triage node read
+  it with a default that never applies to a present key, then compared `None`
+  with a float. A missing or non-numeric score is now treated as absent.
+- **Specialist verdicts survive a reply cut at the token cap** (#2621,
+  [@DudiPeretz-Orca](https://github.com/DudiPeretz-Orca)). The cloud,
+  phishing, identity and insider-threat specialists lost their verdict when
+  the model's JSON was cut mid-string at `max_tokens`, and the response cache
+  replayed the cut reply. A truncated reply is now closed only where it was
+  opened and accepted only if `verdict` and `confidence` survived; a cut reply
+  is no longer cached.
+- **Enrichment presents threatintel's own service token** (#2622,
+  [@DudiPeretz-Orca](https://github.com/DudiPeretz-Orca)). Every feed lookup
+  answered 401 on installs where the installer generated a per-service token
+  for threatintel; enrichment now reads `AISOC_THREATINTEL_SERVICE_TOKEN`
+  ahead of the shared</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/beenuar/AiSOC/releases/download/v25.1.0/aisoc-sbom-v25.1.0.spdx.json" download rel="noopener">⬇ aisoc-sbom-v25.1.0.spdx.json</a><span class="muted">9,8 MB</span></li><li class="asset-item"><a href="https://github.com/beenuar/AiSOC/releases/download/v25.1.0/aisoc-v25.1.0-source.tar.gz" download rel="noopener">⬇ aisoc-v25.1.0-source.tar.gz</a><span class="muted">45,6 MB</span></li><li class="asset-item"><a href="https://github.com/beenuar/AiSOC/releases/download/v25.1.0/checksums.txt" download rel="noopener">⬇ checksums.txt</a><span class="muted">506 B</span></li></ul></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 9.707 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 9.710 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "beenuar/AiSOC", "name": "AiSOC", "owner": "beenuar", "description": "Open-source AI Security Operations Center: alert fusion, LLM-agent triage, MITRE ATT&CK investigation, and a replayable decision ledger for every agent step. Self-hostable, runs with no API keys, AGPL-3.0 licensed. Ships an MCP server for Claude, Cursor and Continue.", "html_url": "https://github.com/beenuar/AiSOC", "homepage": "https://beenuar.github.io/AiSOC/", "stars": 9707, "forks": 1127, "language": "Python", "topics": ["agentic-ai", "ai-security", "alert-triage", "blue-team", "cybersecurity", "detection-engineering", "incident-response", "langgraph", "llm-agents", "mcp", "mitre-attack", "model-context-protocol", "purple-team", "security-operations", "self-hosted", "siem", "soar", "soc", "threat-detection", "threat-intelligence"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/19245630?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-27T22:52:26Z", "last_pushed": "2026-12-27T17:43:14Z", "created_at": "2026-05-02T03:30:19Z", "updated_at": "2026-12-27T22:19:17Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 9707, "forks": 1127, "issues": 2, "at": "2026-12-27T22:52:19Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "beenuar/AiSOC", "name": "AiSOC", "owner": "beenuar", "description": "Open-source AI Security Operations Center: alert fusion, LLM-agent triage, MITRE ATT&CK investigation, and a replayable decision ledger for every agent step. Self-hostable, runs with no API keys, AGPL-3.0 licensed. Ships an MCP server for Claude, Cursor and Continue.", "html_url": "https://github.com/beenuar/AiSOC", "homepage": "https://beenuar.github.io/AiSOC/", "stars": 9710, "forks": 1127, "language": "Python", "topics": ["agentic-ai", "ai-security", "alert-triage", "blue-team", "cybersecurity", "detection-engineering", "incident-response", "langgraph", "llm-agents", "mcp", "mitre-attack", "model-context-protocol", "purple-team", "security-operations", "self-hosted", "siem", "soar", "soc", "threat-detection", "threat-intelligence"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/19245630?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T02:49:07Z", "last_pushed": "2026-12-28T02:32:03Z", "created_at": "2026-05-02T03:30:19Z", "updated_at": "2026-12-28T02:18:42Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:19Z", "release_tag": "v25.1.0", "release_name": "AiSOC v25.1.0", "release_body": "### Added\n\n- **Both SDKs reach rule exceptions and expected activity.** The Python\n  client gains `rule_exceptions` and `expected_activity`, the TypeScript\n  client `ruleExceptions` and `expectedActivity`, covering list, create,\n  delete, the exception field list and both previews, with expected-activity\n  update as a `PUT`. `packages/sdk-surface.json` declares both namespaces, so\n  `scripts/check_sdk_surface.py` holds each path to `docs/openapi.yaml`.\n- **Three read-only MCP tools**: `aisoc_list_rule_exceptions` (`rules:read`),\n  `aisoc_list_expected_activity` and `aisoc_preview_expected_activity`\n  (`settings:read`), mapped to the scopes the REST routes require. The server\n  now advertises 45 tools. Writing either stays a console or REST action with\n  an author and a reason; `services/mcp/tests/tuning.test.ts` asserts the tool\n  file calls no writing method.\n- **Documentation for the v25.0.0 surfaces**: new pages for workload\n  identities, connector credential roles and detection exceptions; Slack\n  threshold alerts in the notifications guide; upgrade rows for v23, v24 and\n  v25; and the encrypted transport page, which existed but was missing from\n  the sidebar.\n- **The GitHub Action can read secret scanning** (#1518). A new optional\n  `secret-scanning-token` input takes a GitHub App or fine-grained personal\n  access token with only \"Secret scanning alerts: read\" and uses it for that\n  source alone; `GITHUB_TOKEN` has no route to those alerts. This\n  repository's weekly self-scan passes `secrets.AISOC_SECRET_SCANNING_TOKEN`,\n  so the digest covers all three sources once that secret is set, and still\n  reports itself incomplete when it is not.\n- **CrowdSec connector** (requested in #356). Reads Security Engine alerts\n  from the Local API with a machine login, since a bouncer key can read only\n  decisions: the scenario that matched, the source address with country and\n  ASN, and the remediation taken, which sets severity (ban high, other\n  decisions medium, none low, simulation info). Community blocklist pulls are\n  left out. LAPI has no cursor, so a full page narrows the window to the oldest\n  alert it held and reads again until a page comes back short. Registered,\n  classified for ingest as vendor-judged, documented, and in the marketplace;\n  the registry now holds 101 connectors.\n- **Jamf Pro connector** (requested in #356). Device context for Mac fleets,\n  on the same contract as Microsoft Intune: Jamf Pro's computer inventory\n  (`/api/v4/computers-inventory`, OAuth client credentials, Read Computers\n  only) becomes `workforce_devices` rows with owner, OS, serial, last contact\n  and a three-state FileVault reading of the boot volume. It reads every page\n  of the fleet and invents no compliance verdict Jamf Pro does not publish.\n  The registry now holds 102 connectors.\n\n### Fixed\n\n- **Triage no longer fails on an alert with no vendor risk score** (#2620,\n  [@DudiPeretz-Orca](https://github.com/DudiPeretz-Orca)). Fusion sends\n  `risk_score: null` when the vendor published none, and the triage node read\n  it with a default that never applies to a present key, then compared `None`\n  with a float. A missing or non-numeric score is now treated as absent.\n- **Specialist verdicts survive a reply cut at the token cap** (#2621,\n  [@DudiPeretz-Orca](https://github.com/DudiPeretz-Orca)). The cloud,\n  phishing, identity and insider-threat specialists lost their verdict when\n  the model's JSON was cut mid-string at `max_tokens`, and the response cache\n  replayed the cut reply. A truncated reply is now closed only where it was\n  opened and accepted only if `verdict` and `confidence` survived; a cut reply\n  is no longer cached.\n- **Enrichment presents threatintel's own service token** (#2622,\n  [@DudiPeretz-Orca](https://github.com/DudiPeretz-Orca)). Every feed lookup\n  answered 401 on installs where the installer generated a per-service token\n  for threatintel; enrichment now reads `AISOC_THREATINTEL_SERVICE_TOKEN`\n  ahead of the shared ", "release_date": "2026-12-27T17:43:14Z", "release_url": "https://github.com/beenuar/AiSOC/releases/tag/v25.1.0", "release_prerelease": 0, "release_assets": [{"name": "aisoc-sbom-v25.1.0.spdx.json", "size": 10294494, "url": "https://github.com/beenuar/AiSOC/releases/download/v25.1.0/aisoc-sbom-v25.1.0.spdx.json"}, {"name": "aisoc-v25.1.0-source.tar.gz", "size": 47814230, "url": "https://github.com/beenuar/AiSOC/releases/download/v25.1.0/aisoc-v25.1.0-source.tar.gz"}, {"name": "checksums.txt", "size": 506, "url": "https://github.com/beenuar/AiSOC/releases/download/v25.1.0/checksums.txt"}], "android_stores": [], "snapshots": [{"stars": 9707, "forks": 1127, "issues": 2, "at": "2026-12-27T22:52:19Z"}, {"stars": 9710, "forks": 1127, "issues": 3, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>

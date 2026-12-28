@@ -40,11 +40,11 @@
       </div>
     </div>
     <div class="detail-actions" id="detail-actions">
-      
+      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/adithyanlabs/WhatsGo/releases/download/v0.10.0-alpha/WhatsGo.apk" download rel="noopener" title="Baixar o APK de WhatsGo (v0.10.0-alpha · 28,8 MB)">⬇ Baixar APK (v0.10.0-alpha · 28,8 MB)</a>
       <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="adithyanlabs/WhatsGo" aria-pressed="false">☆ Favoritar</button>
       <button type="button" class="btn" id="btn-share">Compartilhar</button>
       <a class="btn" href="https://whatsgo.itsadithyan.info" target="_blank" rel="noopener">Site oficial ↗</a>
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/adithyanlabs/WhatsGo" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+      <a class="btn" id="detail-gh-btn" href="https://github.com/adithyanlabs/WhatsGo" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
     </div>
   </div>
 
@@ -73,22 +73,50 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.10.0-alpha</span>
     </div>
-    <div id="apk-download-box" hidden></div>
-    <div class="android-guide" id="android-guide"><h3>Como instalar WhatsGo no Android (sem APK pronto nas releases)</h3><p>Este projeto tem relação com Android, mas ainda não traz um arquivo .apk anexado diretamente nas releases recentes do GitHub (pode estar em loja como F-Droid/Google Play ou disponível apenas em código-fonte).</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://whatsgo.itsadithyan.info" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Se houver botão da F-Droid ou Google Play abaixo, baixe diretamente pela loja oficial.</li><li>Instale o app Obtainium no Android (open source) e adicione o link deste repositório (https://github.com/adithyanlabs/WhatsGo) para baixar e atualizar automaticamente quando um APK for publicado.</li><li>Abra a aba Releases (ou Actions) no GitHub para conferir se existe um pacote .apk, .aab ou .zip de teste.</li><li>Para gerar o APK manualmente, clone o projeto no PC e compile com Android Studio ou Gradle (./gradlew assembleRelease).</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/adithyanlabs/WhatsGo/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="apk-download-box" class="apk-download-box"><div><strong>Baixar WhatsGo para Android (.apk)</strong><div class="muted">WhatsGo.apk · v0.10.0-alpha · 28,8 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/adithyanlabs/WhatsGo/releases/download/v0.10.0-alpha/WhatsGo.apk" download rel="noopener" title="Baixar o APK de WhatsGo (v0.10.0-alpha · 28,8 MB)">⬇ Baixar APK de WhatsGo</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de WhatsGo no Android</summary><ol><li>Toque em Baixar APK de WhatsGo acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de WhatsGo ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.10.0-alpha</span><span class="muted">Publicado em 09/12/2026</span></div><a class="btn tiny" href="https://github.com/adithyanlabs/WhatsGo/releases/tag/v0.10.0-alpha" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">WhatsGo v0.10.0-alpha</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">**Alpha release.** Expect bugs and missing features.
+
+## New
+- Calls no longer need the browser login: place and receive calls with your Android login
+- Voicemail: WhatsGo can answer for you with a greeting (spoken text, your own recording or an audio file), leave a beep, and save the caller's message. Choose who it answers for, the delay (0 to 40 seconds), the maximum length, and whether to play a beep
+- Take over a voicemail call at any time, from the call screen or the notification
+- Record calls from the call screen. Recordings are listed under Calls, Recordings, with play, call back, download and delete. The section only appears once you have recorded something
+- Audio trimmer for voice messages
+- A ringing tone while an outgoing call rings
+- Push notifications through Google Play Services, so calls, voicemail and messages can reach WhatsGo when it is closed. Calls and voicemail turn it on for you. A new Chat notifications switch turns message alerts off while push stays on
+- Notification pictures, reply and mark as read from notifications, and archived chats can be muted
+- A link to the website in About
+
+## Changed
+- The Background notifications setting is removed; push replaces it
+- Outgoing calls connect through two relays and pick the faster one, which fixes calls where you could not hear the other person
+- The Calls screen has its settings in the top bar, and the Experimental tag is gone
+- Calls use a build of the calls library from our own fork
+
+## Fixed
+- Audio from WhatsApp users that was sent in a redundancy format was decoded as silence on outgoing calls
+- Higher quality profile pictures
+
+## Known limits
+- Call recording does not tell the other person. Check the rules where you live before recording
+- Voicemail greetings from a file are cut at 30 seconds
+
+## Warning
+WhatsGo is unofficial and not affiliated with WhatsApp or Meta. Using it can get your account restricted or banned.</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/adithyanlabs/WhatsGo/releases/download/v0.10.0-alpha/WhatsGo.apk" download rel="noopener">⬇ WhatsGo.apk</a><span class="muted">28,8 MB</span></li><li class="asset-item"><a href="https://github.com/adithyanlabs/WhatsGo/releases/download/v0.10.0-alpha/WhatsGo_armv7.apk" download rel="noopener">⬇ WhatsGo_armv7.apk</a><span class="muted">28,7 MB</span></li><li class="asset-item"><a href="https://github.com/adithyanlabs/WhatsGo/releases/download/v0.10.0-alpha/SHA256SUMS" download rel="noopener">⬇ SHA256SUMS</a><span class="muted">162 B</span></li></ul></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 16 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 16 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "adithyanlabs/WhatsGo", "name": "WhatsGo", "owner": "adithyanlabs", "description": "An open-source, unofficial WhatsApp client for Android with advanced privacy controls, messaging tools and Material 3 design.", "html_url": "https://github.com/adithyanlabs/WhatsGo", "homepage": "https://whatsgo.itsadithyan.info", "stars": 16, "forks": 3, "language": "Kotlin", "topics": ["android", "android-app", "chat-app", "golang", "gomobile", "hypermeow", "jetpack-compose", "kotlin", "material-design", "material3", "material3-expressive", "messaging", "open-source", "privacy", "whatsapp", "whatsapp-client", "whatsmeow"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/93932522?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-27T22:51:42Z", "last_pushed": "2026-12-26T17:13:01Z", "created_at": "2026-12-03T15:34:52Z", "updated_at": "2026-12-25T23:04:01Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 16, "forks": 3, "issues": 1, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "adithyanlabs/WhatsGo", "name": "WhatsGo", "owner": "adithyanlabs", "description": "An open-source, unofficial WhatsApp client for Android with advanced privacy controls, messaging tools and Material 3 design.", "html_url": "https://github.com/adithyanlabs/WhatsGo", "homepage": "https://whatsgo.itsadithyan.info", "stars": 16, "forks": 3, "language": "Kotlin", "topics": ["android", "android-app", "chat-app", "golang", "gomobile", "hypermeow", "jetpack-compose", "kotlin", "material-design", "material3", "material3-expressive", "messaging", "open-source", "privacy", "whatsapp", "whatsapp-client", "whatsmeow"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/93932522?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-28T02:48:52Z", "last_pushed": "2026-12-26T17:13:01Z", "created_at": "2026-12-03T15:34:52Z", "updated_at": "2026-12-25T23:04:01Z", "apk_url": "https://github.com/adithyanlabs/WhatsGo/releases/download/v0.10.0-alpha/WhatsGo.apk", "apk_name": "WhatsGo.apk", "apk_size": 30201872, "apk_version": "v0.10.0-alpha", "apk_checked_at": "2026-12-28T02:48:29Z", "release_tag": "v0.10.0-alpha", "release_name": "WhatsGo v0.10.0-alpha", "release_body": "**Alpha release.** Expect bugs and missing features.\n\n## New\n- Calls no longer need the browser login: place and receive calls with your Android login\n- Voicemail: WhatsGo can answer for you with a greeting (spoken text, your own recording or an audio file), leave a beep, and save the caller's message. Choose who it answers for, the delay (0 to 40 seconds), the maximum length, and whether to play a beep\n- Take over a voicemail call at any time, from the call screen or the notification\n- Record calls from the call screen. Recordings are listed under Calls, Recordings, with play, call back, download and delete. The section only appears once you have recorded something\n- Audio trimmer for voice messages\n- A ringing tone while an outgoing call rings\n- Push notifications through Google Play Services, so calls, voicemail and messages can reach WhatsGo when it is closed. Calls and voicemail turn it on for you. A new Chat notifications switch turns message alerts off while push stays on\n- Notification pictures, reply and mark as read from notifications, and archived chats can be muted\n- A link to the website in About\n\n## Changed\n- The Background notifications setting is removed; push replaces it\n- Outgoing calls connect through two relays and pick the faster one, which fixes calls where you could not hear the other person\n- The Calls screen has its settings in the top bar, and the Experimental tag is gone\n- Calls use a build of the calls library from our own fork\n\n## Fixed\n- Audio from WhatsApp users that was sent in a redundancy format was decoded as silence on outgoing calls\n- Higher quality profile pictures\n\n## Known limits\n- Call recording does not tell the other person. Check the rules where you live before recording\n- Voicemail greetings from a file are cut at 30 seconds\n\n## Warning\nWhatsGo is unofficial and not affiliated with WhatsApp or Meta. Using it can get your account restricted or banned.", "release_date": "2026-12-09T20:08:43Z", "release_url": "https://github.com/adithyanlabs/WhatsGo/releases/tag/v0.10.0-alpha", "release_prerelease": 0, "release_assets": [{"name": "WhatsGo.apk", "size": 30201872, "url": "https://github.com/adithyanlabs/WhatsGo/releases/download/v0.10.0-alpha/WhatsGo.apk"}, {"name": "WhatsGo_armv7.apk", "size": 30053034, "url": "https://github.com/adithyanlabs/WhatsGo/releases/download/v0.10.0-alpha/WhatsGo_armv7.apk"}, {"name": "SHA256SUMS", "size": 162, "url": "https://github.com/adithyanlabs/WhatsGo/releases/download/v0.10.0-alpha/SHA256SUMS"}], "android_stores": [], "snapshots": [{"stars": 16, "forks": 3, "issues": 1, "at": "2026-12-27T22:51:33Z"}, {"stars": 16, "forks": 3, "issues": 1, "at": "2026-12-28T02:46:53Z"}, {"stars": 16, "forks": 3, "issues": 1, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>

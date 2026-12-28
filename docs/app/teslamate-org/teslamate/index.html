@@ -56,7 +56,7 @@
     <p class="about-text">A self-hosted data logger for your Tesla  🚘 [main maintainer=@JakobLichterfeld]</p>
     <div class="metrics">
       <div class="metric"><b>★ 9.456</b><span>estrelas</span></div>
-      <div class="metric"><b>⑂ 1.062</b><span>forks</span></div>
+      <div class="metric"><b>⑂ 1.063</b><span>forks</span></div>
       <div class="metric"><b>Elixir</b><span>linguagem principal</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
       <div class="metric"><b>27/12/2026</b><span>último commit</span></div>
@@ -73,22 +73,58 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v4.6.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/teslamate-org/teslamate/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar teslamate como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://docs.teslamate.org" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir teslamate no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de teslamate aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/teslamate-org/teslamate/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v4.6.0</span><span class="muted">Publicado em 23/12/2026</span></div><a class="btn tiny" href="https://github.com/teslamate-org/teslamate/releases/tag/v4.6.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">One of your most requested features is here: TeslaMate now saves the battery capacity your car had when new, for each car. Enter it once on the settings page, and Battery Health always shows the degradation against it. It is the only value you need: the range when new is calculated from it. Until you enter it, the dashboard estimates both from your charges as before.
+
+TeslaMate stores the data point at which a drive or charge starts or ends as one position. This reduces database writes and makes the speed histogram on Drive Stats, the elevation summary on Drive Details and the consumption on Charging Stats, Efficiency, Statistics and Trip correct.
+
+Incomplete Charges, Battery Health, Charge Details and the charging values on Overview load much faster, especially with a large database or several cars.
+
+The Efficiency dashboard now shows how your consumption develops over time, how it depends on your speed and how much you have charged. We use the latest Grafana (13.4.1) with its security fixes.
+PostgreSQL 19 is officially supported ([upgrade guide](https://docs.teslamate.org/docs/maintenance/upgrading_postgres)).
+An import no longer stops at data TeslaMate cannot save, but skips and lists it.
+
+**Note for Home Assistant users:** Home Assistant now names newly discovered entities after your car, for example `sensor.&lt;car name&gt;_state` instead of `sensor.tesla_state`. Entities it already knows keep their IDs. If you set up discovery anew, check the IDs in your dashboards, automations and scripts.
+
+**Note for NixOS users:** With Grafana 13.2 or later, the [NixOS module](https://docs.teslamate.org/docs/installation/nixos) now makes Grafana load only the plugins listed in `services.grafana.declarativePlugins`. If you installed plugins by hand, add them there.
+
+To make your TeslaMate experience even better, we have made 120 improvements.
+
+Enjoy, and happy holidays!
+
+### New features
+
+- feat: show the commit next to the version in the settings and the log, for example 4.5.0 (abcd123), so a build of a branch is recognizable without a version change (#5994 - @JakobLichterfeld)
+- feat(nix): default new installations to the PostgreSQL version NixOS picks for their stateVersion, while existing installations keep PostgreSQL 17 (#6024 - @JakobLichterfeld)
+- feat(geocoder): look up addresses on your own Nominatim server with NOMINATIM_API_HOST (#6026 - @gridpin-reserve)
+- feat: store the usable battery capacity when new per car on the settings page, so the Battery Health dashboard no longer shares it between all cars and calculates the range when new from it (#6059, #6126 - @jmtatsch, @JakobLichterfeld)
+
+### Improvements and bug fixes
+
+- feat: officially support PostgreSQL 19 (#5982 - @swiffer)
+- fix(vehicle): broadcast the summary on every poll while an update is installing, so the installation progress on MQTT no longer stays stale (#5985 - @JakobLichterfeld, @luvs01)
+- feat: use Grafana 13.3.2 (#6001 - @swiffer)
+- fix(mqtt): let Home Assistant name the discovered entities (#6000 - @nebhale)
+- fix(nix): install Grafana's PostgreSQL data source plugin declaratively, as Grafana no longer bundles it since 13.2 and every dashboard failed with &quot;Datasource TeslaMate was not found&quot; on NixOS 26.11 (#6044 - @JakobLichterfeld)
+- fix(import): keep the first data point of an import and after every wake-up, so imported drives and states no longer start late (#6060 - @JakobLichterfeld)
+- fix(import): skip and list a row, drive or charge with a value TeslaMate cannot save instead of stopping the import (#6062 - @JakobLichterfeld)
+- fix(import): no longer skip rows whose text looks like a number, such as a trim badging of 85 (#6062 - @JakobLichterfeld)
+- fix(import): close a drive and complete a charge that is still running when the import completes, fails or is interrupted, so they carry the dates of their first and last data point (#6068 - @JakobLichterfeld)
+- fix(import): remove a drive or charge still running when the i</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 9.456 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 9.456 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "teslamate-org/teslamate", "name": "teslamate", "owner": "teslamate-org", "description": "A self-hosted data logger for your Tesla  🚘 [main maintainer=@JakobLichterfeld]", "html_url": "https://github.com/teslamate-org/teslamate", "homepage": "https://docs.teslamate.org", "stars": 9456, "forks": 1062, "language": "Elixir", "topics": ["dashboard", "datalogger", "docker", "elixir-lang", "grafana", "hacktoberfest", "home-automation", "mqtt", "nix", "nix-flake", "openstreetmap", "phoenix-liveview", "raspberry-pi", "self-hosted", "srtm", "tesla", "tesla-api"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/150616486?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-27T22:52:26Z", "last_pushed": "2026-12-27T14:00:09Z", "created_at": "2019-03-31T20:27:26Z", "updated_at": "2026-12-27T20:46:27Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 9456, "forks": 1062, "issues": 89, "at": "2026-12-27T22:52:19Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "teslamate-org/teslamate", "name": "teslamate", "owner": "teslamate-org", "description": "A self-hosted data logger for your Tesla  🚘 [main maintainer=@JakobLichterfeld]", "html_url": "https://github.com/teslamate-org/teslamate", "homepage": "https://docs.teslamate.org", "stars": 9456, "forks": 1063, "language": "Elixir", "topics": ["dashboard", "datalogger", "docker", "elixir-lang", "grafana", "hacktoberfest", "home-automation", "mqtt", "nix", "nix-flake", "openstreetmap", "phoenix-liveview", "raspberry-pi", "self-hosted", "srtm", "tesla", "tesla-api"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/150616486?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T02:49:07Z", "last_pushed": "2026-12-27T14:00:09Z", "created_at": "2019-03-31T20:27:26Z", "updated_at": "2026-12-27T20:46:27Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:21Z", "release_tag": "v4.6.0", "release_name": "v4.6.0", "release_body": "One of your most requested features is here: TeslaMate now saves the battery capacity your car had when new, for each car. Enter it once on the settings page, and Battery Health always shows the degradation against it. It is the only value you need: the range when new is calculated from it. Until you enter it, the dashboard estimates both from your charges as before.\r\n\r\nTeslaMate stores the data point at which a drive or charge starts or ends as one position. This reduces database writes and makes the speed histogram on Drive Stats, the elevation summary on Drive Details and the consumption on Charging Stats, Efficiency, Statistics and Trip correct.\r\n\r\nIncomplete Charges, Battery Health, Charge Details and the charging values on Overview load much faster, especially with a large database or several cars.\r\n\r\nThe Efficiency dashboard now shows how your consumption develops over time, how it depends on your speed and how much you have charged. We use the latest Grafana (13.4.1) with its security fixes.\r\nPostgreSQL 19 is officially supported ([upgrade guide](https://docs.teslamate.org/docs/maintenance/upgrading_postgres)).\r\nAn import no longer stops at data TeslaMate cannot save, but skips and lists it.\r\n\r\n**Note for Home Assistant users:** Home Assistant now names newly discovered entities after your car, for example `sensor.<car name>_state` instead of `sensor.tesla_state`. Entities it already knows keep their IDs. If you set up discovery anew, check the IDs in your dashboards, automations and scripts.\r\n\r\n**Note for NixOS users:** With Grafana 13.2 or later, the [NixOS module](https://docs.teslamate.org/docs/installation/nixos) now makes Grafana load only the plugins listed in `services.grafana.declarativePlugins`. If you installed plugins by hand, add them there.\r\n\r\nTo make your TeslaMate experience even better, we have made 120 improvements.\r\n\r\nEnjoy, and happy holidays!\r\n\r\n### New features\r\n\r\n- feat: show the commit next to the version in the settings and the log, for example 4.5.0 (abcd123), so a build of a branch is recognizable without a version change (#5994 - @JakobLichterfeld)\r\n- feat(nix): default new installations to the PostgreSQL version NixOS picks for their stateVersion, while existing installations keep PostgreSQL 17 (#6024 - @JakobLichterfeld)\r\n- feat(geocoder): look up addresses on your own Nominatim server with NOMINATIM_API_HOST (#6026 - @gridpin-reserve)\r\n- feat: store the usable battery capacity when new per car on the settings page, so the Battery Health dashboard no longer shares it between all cars and calculates the range when new from it (#6059, #6126 - @jmtatsch, @JakobLichterfeld)\r\n\r\n### Improvements and bug fixes\r\n\r\n- feat: officially support PostgreSQL 19 (#5982 - @swiffer)\r\n- fix(vehicle): broadcast the summary on every poll while an update is installing, so the installation progress on MQTT no longer stays stale (#5985 - @JakobLichterfeld, @luvs01)\r\n- feat: use Grafana 13.3.2 (#6001 - @swiffer)\r\n- fix(mqtt): let Home Assistant name the discovered entities (#6000 - @nebhale)\r\n- fix(nix): install Grafana's PostgreSQL data source plugin declaratively, as Grafana no longer bundles it since 13.2 and every dashboard failed with \"Datasource TeslaMate was not found\" on NixOS 26.11 (#6044 - @JakobLichterfeld)\r\n- fix(import): keep the first data point of an import and after every wake-up, so imported drives and states no longer start late (#6060 - @JakobLichterfeld)\r\n- fix(import): skip and list a row, drive or charge with a value TeslaMate cannot save instead of stopping the import (#6062 - @JakobLichterfeld)\r\n- fix(import): no longer skip rows whose text looks like a number, such as a trim badging of 85 (#6062 - @JakobLichterfeld)\r\n- fix(import): close a drive and complete a charge that is still running when the import completes, fails or is interrupted, so they carry the dates of their first and last data point (#6068 - @JakobLichterfeld)\r\n- fix(import): remove a drive or charge still running when the i", "release_date": "2026-12-23T12:33:50Z", "release_url": "https://github.com/teslamate-org/teslamate/releases/tag/v4.6.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 9456, "forks": 1062, "issues": 89, "at": "2026-12-27T22:52:19Z"}, {"stars": 9456, "forks": 1063, "issues": 89, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>

@@ -55,7 +55,7 @@
     </div>
     <p class="about-text">A very simple static homepage for your server.</p>
     <div class="metrics">
-      <div class="metric"><b>★ 11.809</b><span>estrelas</span></div>
+      <div class="metric"><b>★ 11.810</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 938</b><span>forks</span></div>
       <div class="metric"><b>Vue</b><span>linguagem principal</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
@@ -73,22 +73,61 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v26.12.3</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/homer-dashboard/homer/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar homer como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://homer-demo.netlify.app/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir homer no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de homer aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/homer-dashboard/homer/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v26.12.3</span><span class="muted">Publicado em 21/12/2026</span></div><a class="btn tiny" href="https://github.com/homer-dashboard/homer/releases/tag/v26.12.3" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## Highlights
+
+- **SVG icons**: every `icon` setting also takes the URL or path of an SVG. Homer draws it in the text colour, so it follows the theme and hover like a Font Awesome icon, which stays built in. See [Icons](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/configuration.md#icons).
+  ```yaml
+  icon: &quot;https://api.iconify.design/simple-icons/proxmox.svg&quot;
+  ```
+- **A JSON card**: shows values from any API that answers with JSON, in the subtitle, the badges and the status. It can count the list items that match, and format sizes, durations or temperatures. See [JSON](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/customservices.md#json) and [some examples](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/tips-and-tricks.md#show-any-json-api-in-a-card).
+- **Three new cards**:
+  - [EVCC](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/customservices.md#evcc): solar, home, battery and grid power, the grid's CO₂ intensity, and the battery's charge.
+  - [Bazarr](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/customservices.md#bazarr): missing subtitles, health issues and throttled providers.
+  - [UniFi](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/customservices.md#unifi): the UniFi Network version and internet status, connected clients, and devices online, offline or in another state.
+- **A single Uptime Kuma monitor**: with `monitorId`, a service's own card shows the status and 24-hour uptime of the monitor watching it. Maintenance gets its own pulsing blue status, themable with `status-maintenance`. See [Uptime Kuma](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/customservices.md#uptime-kuma).
+- **The message can read values like the JSON card**: its `mapping` takes `{field}` placeholders, counting with `where`, and `format`. See [mapping fields](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/tips-and-tricks.md#mapping-fields).
+  ```yaml
+  message:
+    url: &quot;https://www.cloudflarestatus.com/api/v2/summary.json&quot;
+    updateIntervalMs: 60000
+    mapping:
+      title: &quot;Cloudflare: {status.description}&quot;
+  ```
+- **Search keeps group names**: results show under their own group headings, and searching for a group's name shows all of its services.
+- **Longer subtitles**: on cards with badges, the subtitle runs on under the badges instead of stopping at them.
+
+## Fixes
+
+- Copy to clipboard works when Homer is served over plain HTTP.
+- Uptime Kuma: paused monitors, and any without a heartbeat, no longer count against the status page. Incidents show again on Uptime Kuma 2.2 and later.
+- With the search open, the layout and dark mode buttons work on the first click.
+- Troubleshooting covers [cards that are offline when Homer is served over HTTPS](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/troubleshooting.md#my-service-card-is-offline-when-homer-is-served-over-https).
+
+## Behaviour changes
+
+- **Message refresh**: `refreshInterval` is now `updateIntervalMs`. The old name still works, with a `[LEGACY]` note in the console. A message with an interval pauses while the tab is hidden, and refreshes when you come back if it's due. Intervals count in whole seconds, with a minimum of 1 second. `true`, negative values and text turn refreshing off, instead of refreshing nonstop. All of this matches how the cards refresh, except that, as before, the global `updateIntervalMs` doesn't apply to the message.
+- **Uptime Kuma wording**: a status page with a monitor in maintenance shows &quot;Under Maintenance&quot;, as Uptime Kuma does, instead of &quot;Partially Degraded Service&quot;. One where no monitor has a heartbeat shows &quot;Unknown service status&quot; instead of &quot;Degraded Service&quot;.
+
+## For developers
+
+- **A `maintenance` status**: cards can set it, next to `online`, `offline`, `warning`, `busy` and `unknown`.
+- **`src/utils/json.js`**: the JSON card's reader, shared with the message. `readJsonField` moved there.
+- **`format.js` names are part of the conf</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/homer-dashboard/homer/releases/download/v26.12.3/homer.zip" download rel="noopener">⬇ homer.zip</a><span class="muted">745 KB</span></li></ul></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 11.809 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 11.810 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "homer-dashboard/homer", "name": "homer", "owner": "homer-dashboard", "description": "A very simple static homepage for your server.", "html_url": "https://github.com/homer-dashboard/homer", "homepage": "https://homer-demo.netlify.app/", "stars": 11809, "forks": 938, "language": "Vue", "topics": ["dashboard", "hacktoberfest", "homepage", "self-hosted", "toolbox", "vuejs"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/356633053?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-27T22:52:26Z", "last_pushed": "2026-12-27T21:05:38Z", "created_at": "2018-06-14T04:57:54Z", "updated_at": "2026-12-27T22:34:12Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 11809, "forks": 938, "issues": 62, "at": "2026-12-27T22:52:19Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "homer-dashboard/homer", "name": "homer", "owner": "homer-dashboard", "description": "A very simple static homepage for your server.", "html_url": "https://github.com/homer-dashboard/homer", "homepage": "https://homer-demo.netlify.app/", "stars": 11810, "forks": 938, "language": "Vue", "topics": ["dashboard", "hacktoberfest", "homepage", "self-hosted", "toolbox", "vuejs"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/356633053?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T02:49:07Z", "last_pushed": "2026-12-27T23:45:54Z", "created_at": "2018-06-14T04:57:54Z", "updated_at": "2026-12-28T00:54:24Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:11Z", "release_tag": "v26.12.3", "release_name": "v26.12.3", "release_body": "## Highlights\n\n- **SVG icons**: every `icon` setting also takes the URL or path of an SVG. Homer draws it in the text colour, so it follows the theme and hover like a Font Awesome icon, which stays built in. See [Icons](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/configuration.md#icons).\n  ```yaml\n  icon: \"https://api.iconify.design/simple-icons/proxmox.svg\"\n  ```\n- **A JSON card**: shows values from any API that answers with JSON, in the subtitle, the badges and the status. It can count the list items that match, and format sizes, durations or temperatures. See [JSON](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/customservices.md#json) and [some examples](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/tips-and-tricks.md#show-any-json-api-in-a-card).\n- **Three new cards**:\n  - [EVCC](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/customservices.md#evcc): solar, home, battery and grid power, the grid's CO₂ intensity, and the battery's charge.\n  - [Bazarr](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/customservices.md#bazarr): missing subtitles, health issues and throttled providers.\n  - [UniFi](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/customservices.md#unifi): the UniFi Network version and internet status, connected clients, and devices online, offline or in another state.\n- **A single Uptime Kuma monitor**: with `monitorId`, a service's own card shows the status and 24-hour uptime of the monitor watching it. Maintenance gets its own pulsing blue status, themable with `status-maintenance`. See [Uptime Kuma](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/customservices.md#uptime-kuma).\n- **The message can read values like the JSON card**: its `mapping` takes `{field}` placeholders, counting with `where`, and `format`. See [mapping fields](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/tips-and-tricks.md#mapping-fields).\n  ```yaml\n  message:\n    url: \"https://www.cloudflarestatus.com/api/v2/summary.json\"\n    updateIntervalMs: 60000\n    mapping:\n      title: \"Cloudflare: {status.description}\"\n  ```\n- **Search keeps group names**: results show under their own group headings, and searching for a group's name shows all of its services.\n- **Longer subtitles**: on cards with badges, the subtitle runs on under the badges instead of stopping at them.\n\n## Fixes\n\n- Copy to clipboard works when Homer is served over plain HTTP.\n- Uptime Kuma: paused monitors, and any without a heartbeat, no longer count against the status page. Incidents show again on Uptime Kuma 2.2 and later.\n- With the search open, the layout and dark mode buttons work on the first click.\n- Troubleshooting covers [cards that are offline when Homer is served over HTTPS](https://github.com/homer-dashboard/homer/blob/v26.12.3/docs/troubleshooting.md#my-service-card-is-offline-when-homer-is-served-over-https).\n\n## Behaviour changes\n\n- **Message refresh**: `refreshInterval` is now `updateIntervalMs`. The old name still works, with a `[LEGACY]` note in the console. A message with an interval pauses while the tab is hidden, and refreshes when you come back if it's due. Intervals count in whole seconds, with a minimum of 1 second. `true`, negative values and text turn refreshing off, instead of refreshing nonstop. All of this matches how the cards refresh, except that, as before, the global `updateIntervalMs` doesn't apply to the message.\n- **Uptime Kuma wording**: a status page with a monitor in maintenance shows \"Under Maintenance\", as Uptime Kuma does, instead of \"Partially Degraded Service\". One where no monitor has a heartbeat shows \"Unknown service status\" instead of \"Degraded Service\".\n\n## For developers\n\n- **A `maintenance` status**: cards can set it, next to `online`, `offline`, `warning`, `busy` and `unknown`.\n- **`src/utils/json.js`**: the JSON card's reader, shared with the message. `readJsonField` moved there.\n- **`format.js` names are part of the conf", "release_date": "2026-12-21T11:49:41Z", "release_url": "https://github.com/homer-dashboard/homer/releases/tag/v26.12.3", "release_prerelease": 0, "release_assets": [{"name": "homer.zip", "size": 763081, "url": "https://github.com/homer-dashboard/homer/releases/download/v26.12.3/homer.zip"}], "android_stores": [], "snapshots": [{"stars": 11809, "forks": 938, "issues": 62, "at": "2026-12-27T22:52:19Z"}, {"stars": 11810, "forks": 938, "issues": 62, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>

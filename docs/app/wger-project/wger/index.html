@@ -55,7 +55,7 @@
     </div>
     <p class="about-text">Self hosted FLOSS fitness/workout, nutrition and weight tracker</p>
     <div class="metrics">
-      <div class="metric"><b>★ 7.467</b><span>estrelas</span></div>
+      <div class="metric"><b>★ 7.470</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.113</b><span>forks</span></div>
       <div class="metric"><b>Python</b><span>linguagem principal</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
@@ -73,22 +73,86 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão 2.7</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/wger-project/wger/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar wger como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://wger.de" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir wger no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de wger aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/wger-project/wger/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">2.7</span><span class="muted">Publicado em 03/09/2026</span></div><a class="btn tiny" href="https://github.com/wger-project/wger/releases/tag/2.7" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">&gt; [!IMPORTANT]
+&gt; This release comes with some breaking changes for self-hoster. Please read carefully.
+
+# New features
+
+## Sync with Apple Health and Health Connect
+The mobile app can now import your body metrics from Apple Health (iOS) and Health Connect (Android). Once enabled in the settings, the data your smart scale, blood pressure monitor, smartwatch or what other health apps record is imported automatically and shows up alongside your manually entered entries. At the moment we support these:
+
+- body weight
+- body fat
+- lean body mass
+- height
+- blood pressure
+- heart rate, summarised as one entry per day with the daily average, minimum and maximum
+- resting heart rate
+- blood oxygen, summarised as the daily average
+- sleep, with the total per night plus the light, deep, REM and awake phases
+- steps, distance and active energy, each as the daily total
+
+Imported entries are marked as such and can only be changed or deleted in the app they came from, otherwise they could be overwritten in a future import. You can however still add entries by hand in every category, e.g. your blood pressure taken from a non-connected device.
+
+## Improvements to the Measurements
+To support the data from the health sync, we have revamped the measurements. Each category can now have a type (body fat, heart rate, etc.), so that we can e.g. show the correct chart type. Additionally, the category list can be reordered.
+
+It's also possible to save multi-value entries, such as the blood pressure.
+
+Added a range selector for the period you want to look at. This should make loading measurements be considerably faster, which is noticeable with histories of several thousand entries.
+
+We have also updated the available charts:
+- the line chart now shows a moving average and a trend line besides the measured value
+- the chart for body weight, body fat now shows when the different nutrition plans were active
+- new bar chart, used for values such as the blood pressure
+- heatmap, used for categories such as daily steps
+- new change chart, one bar per week showing how far the value moved in it
+- new distribution chart, showing how often each value occurred, with the median and the newest reading marked
+
+Which chart a category gets follows from its type, but you can also pick it yourself when you edit the category. Only the charts that suit the type are offered, and a group is always drawn from what its components are.
+
+## Calculated categories
+A measurement category can now be calculated by wger instead of typed in by you. At the moment there's available:
+
+- BMI, from your body weight entries and the height
+- waist to height ratio, from a category you measure your waist in
+- the one-rep max of an exercise, estimated from your logged sets
+- the total of two to five exercises, the classic being bench press, squat and deadlift added up
+
+## OAuth2 provider
+wger can now act as an OAuth2 provider itself, so that other applications can let their users log in with their wger account and access the API on their behalf. This is switched off by default unless configured, see the docs for the setup.
+
+* &lt;https://wger.readthedocs.io/en/latest/administration/oauth2_provider.html&gt;
+
+## Python client for the API
+There is now an official Python client, generated from the openAPI spec, for anyone writing scripts or tools against a wger instance. For non-python users, the openAPI spec was cleaned up and expanded, so you can use it to generate clients for your language.
+
+```bash
+pip install wger-api-client
+```
+
+* &lt;https://github.com/wger-project/api-client&gt;
+
+
+## Others
+* Reworked internal structure for workout sessions. This now allows sessions to span midnight, and to log more than one session per day, e.g. morning  cardio and evening gym.
+* New exercise names are checked against the existing ones during submission. A name too similar to an existing exercise is rejected with an error
+* Improved openAPI spec. The spe</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 7.467 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 7.470 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "wger-project/wger", "name": "wger", "owner": "wger-project", "description": "Self hosted FLOSS fitness/workout, nutrition and weight tracker", "html_url": "https://github.com/wger-project/wger", "homepage": "https://wger.de", "stars": 7467, "forks": 1113, "language": "Python", "topics": ["django", "fitness", "gym", "hacktoberfest", "python", "self-hosted", "workout"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/17430347?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-27T22:52:26Z", "last_pushed": "2026-12-26T22:58:24Z", "created_at": "2013-01-19T16:34:38Z", "updated_at": "2026-12-27T21:19:08Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 7467, "forks": 1113, "issues": 258, "at": "2026-12-27T22:52:19Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "wger-project/wger", "name": "wger", "owner": "wger-project", "description": "Self hosted FLOSS fitness/workout, nutrition and weight tracker", "html_url": "https://github.com/wger-project/wger", "homepage": "https://wger.de", "stars": 7470, "forks": 1113, "language": "Python", "topics": ["django", "fitness", "gym", "hacktoberfest", "python", "self-hosted", "workout"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/17430347?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:26Z", "last_synced": "2026-12-28T02:49:07Z", "last_pushed": "2026-12-26T22:58:24Z", "created_at": "2013-01-19T16:34:38Z", "updated_at": "2026-12-28T02:32:53Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:49:34Z", "release_tag": "2.7", "release_name": "2.7", "release_body": "> [!IMPORTANT]\r\n> This release comes with some breaking changes for self-hoster. Please read carefully.\r\n\r\n# New features\r\n\r\n## Sync with Apple Health and Health Connect\r\nThe mobile app can now import your body metrics from Apple Health (iOS) and Health Connect (Android). Once enabled in the settings, the data your smart scale, blood pressure monitor, smartwatch or what other health apps record is imported automatically and shows up alongside your manually entered entries. At the moment we support these:\r\n\r\n- body weight\r\n- body fat\r\n- lean body mass\r\n- height\r\n- blood pressure\r\n- heart rate, summarised as one entry per day with the daily average, minimum and maximum\r\n- resting heart rate\r\n- blood oxygen, summarised as the daily average\r\n- sleep, with the total per night plus the light, deep, REM and awake phases\r\n- steps, distance and active energy, each as the daily total\r\n\r\nImported entries are marked as such and can only be changed or deleted in the app they came from, otherwise they could be overwritten in a future import. You can however still add entries by hand in every category, e.g. your blood pressure taken from a non-connected device.\r\n\r\n## Improvements to the Measurements\r\nTo support the data from the health sync, we have revamped the measurements. Each category can now have a type (body fat, heart rate, etc.), so that we can e.g. show the correct chart type. Additionally, the category list can be reordered.\r\n\r\nIt's also possible to save multi-value entries, such as the blood pressure.\r\n\r\nAdded a range selector for the period you want to look at. This should make loading measurements be considerably faster, which is noticeable with histories of several thousand entries.\r\n\r\nWe have also updated the available charts:\r\n- the line chart now shows a moving average and a trend line besides the measured value\r\n- the chart for body weight, body fat now shows when the different nutrition plans were active\r\n- new bar chart, used for values such as the blood pressure\r\n- heatmap, used for categories such as daily steps\r\n- new change chart, one bar per week showing how far the value moved in it\r\n- new distribution chart, showing how often each value occurred, with the median and the newest reading marked\r\n\r\nWhich chart a category gets follows from its type, but you can also pick it yourself when you edit the category. Only the charts that suit the type are offered, and a group is always drawn from what its components are.\r\n\r\n## Calculated categories\r\nA measurement category can now be calculated by wger instead of typed in by you. At the moment there's available:\r\n\r\n- BMI, from your body weight entries and the height\r\n- waist to height ratio, from a category you measure your waist in\r\n- the one-rep max of an exercise, estimated from your logged sets\r\n- the total of two to five exercises, the classic being bench press, squat and deadlift added up\r\n\r\n## OAuth2 provider\r\nwger can now act as an OAuth2 provider itself, so that other applications can let their users log in with their wger account and access the API on their behalf. This is switched off by default unless configured, see the docs for the setup.\r\n\r\n* <https://wger.readthedocs.io/en/latest/administration/oauth2_provider.html>\r\n\r\n## Python client for the API\r\nThere is now an official Python client, generated from the openAPI spec, for anyone writing scripts or tools against a wger instance. For non-python users, the openAPI spec was cleaned up and expanded, so you can use it to generate clients for your language.\r\n\r\n```bash\r\npip install wger-api-client\r\n```\r\n\r\n* <https://github.com/wger-project/api-client>\r\n\r\n\r\n## Others\r\n* Reworked internal structure for workout sessions. This now allows sessions to span midnight, and to log more than one session per day, e.g. morning  cardio and evening gym.\r\n* New exercise names are checked against the existing ones during submission. A name too similar to an existing exercise is rejected with an error\r\n* Improved openAPI spec. The spe", "release_date": "2026-09-03T09:33:59Z", "release_url": "https://github.com/wger-project/wger/releases/tag/2.7", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 7467, "forks": 1113, "issues": 258, "at": "2026-12-27T22:52:19Z"}, {"stars": 7470, "forks": 1113, "issues": 258, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>

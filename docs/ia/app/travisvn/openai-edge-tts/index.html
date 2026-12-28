@@ -73,13 +73,74 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v2.0.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/travisvn/openai-edge-tts/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar openai-edge-tts no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://tts.travisvn.com" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de openai-edge-tts pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute openai-edge-tts no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/travisvn/openai-edge-tts.git
 cd openai-edge-tts</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/travisvn/openai-edge-tts/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.0.0</span><span class="muted">Publicado em 28/12/2024</span></div><a class="btn tiny" href="https://github.com/travisvn/openai-edge-tts/releases/tag/v2.0.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">v2.0.0 - Markdown Filtering, Expanded API Support, &amp; Simplified Setup 🚀</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># 🚀 **v2.0.0 - Markdown Filtering, Expanded API Support, &amp; Simplified Setup** 🌟
+
+🔥 **Biggest update yet!** We’ve been hard at work to bring you powerful new features and make the setup process smoother than ever. Here’s what’s new:
+
+## ✨ **What's New?**  
+1. **📝 Markdown Filtering (Optional!)**  
+   - You can now filter markdown output effortlessly!  
+   - Want to disable it? Just add this to your `.env` file:  
+     ```env
+     REMOVE_FILTER=True
+     ```
+
+2. **🌐 ElevenLabs &amp; Azure AI Speech (Beta)**  
+   - Drop-in replacement support for ElevenLabs and Azure AI Speech API endpoints just like OpenAI's Text-to-Speech
+   - Prefer to keep things simple? Disable these with:  
+     ```env
+     EXPAND_API=False
+     ```
+
+3. **🔗 Simplified API Endpoint Setup**  
+   - No more `/v1` confusion! The `/v1` route prefix is now optional. This makes your setup **cleaner** and **easier**. 🚀  
+
+## 🛠 **How to Update?**  
+
+### For Git Users:  
+1. Pull the latest changes with rebase to avoid conflicts:  
+   ```bash
+   git pull --rebase origin main
+   ```
+2. Update your environment variables in `.env` if needed.
+
+### For Docker Users:  
+1. Pull the latest Docker image from Docker Hub:  
+   ```bash
+   docker pull travisvn/openai-edge-tts:latest
+   ```
+2. Restart your container to apply the changes:  
+   ```bash
+   docker run -d -p 5050:5050 -e API_KEY=your_api_key_here -e PORT=5050 travisvn/openai-edge-tts:latest
+   ```
+
+## 🎉 **Join the Community on Discord!**  
+We’ve launched a **Discord server** where you can:  
+- 💬 Discuss anything TTS-related.  
+- 🛠 Get support for your setup.  
+- 🚀 Share ideas or feedback.  
+
+**[Join here](https://tts.travisvn.com/discord)** and be part of the conversation! We’d love to see you there. 🤝  
+
+## 💡 **Notes**  
+- The ElevenLabs and Azure AI Speech endpoints are in **beta**. We’d love your feedback to make them even better!  
+- Be sure to check out the updated README for detailed instructions.
+
+---
+
+⭐ **Like the update?** Don’t forget to [star the repository](https://github.com/travisvn/openai-edge-tts) and share it with your network! Your support means the world. 🌍✨  
+
+Got questions or ideas? Drop them in the Issues or Discussions tabs—or [chat with us on Discord](https://tts.travisvn.com/discord)! 👂💬
+
+---
+
+# **🎉 Happy TTS-ing!** 🚀</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -90,7 +151,7 @@ cd openai-edge-tts</code></pre></div></div>
     
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "travisvn/openai-edge-tts", "name": "openai-edge-tts", "owner": "travisvn", "description": "Free, high-quality text-to-speech API endpoint to replace OpenAI, Azure, or ElevenLabs", "html_url": "https://github.com/travisvn/openai-edge-tts", "homepage": "https://tts.travisvn.com", "owner_avatar": "https://avatars.githubusercontent.com/u/2686415?v=4", "language": "Python", "license": "GPL-3.0", "topics": ["ai", "azure", "chatgpt", "claude", "edge-tts", "elevenlabs", "gpt", "llm"], "stars": 2211, "forks": 350, "open_issues": 16, "created_at": "2024-10-09T23:31:11Z", "pushed_at": "2025-07-01T23:56:27Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "audio", "history": [["2026-12-24T13:11:48Z", 2207], ["2026-12-25T19:27:59Z", 2208], ["2026-12-27T13:23:43Z", 2210], ["2026-12-27T22:53:03Z", 2211]], "last_pushed": "2025-07-01T23:56:27Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 2207}, {"at": "2026-12-25T19:27:59Z", "stars": 2208}, {"at": "2026-12-27T13:23:43Z", "stars": 2210}, {"at": "2026-12-27T22:53:03Z", "stars": 2211}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "travisvn/openai-edge-tts", "name": "openai-edge-tts", "owner": "travisvn", "description": "Free, high-quality text-to-speech API endpoint to replace OpenAI, Azure, or ElevenLabs", "html_url": "https://github.com/travisvn/openai-edge-tts", "homepage": "https://tts.travisvn.com", "owner_avatar": "https://avatars.githubusercontent.com/u/2686415?v=4", "language": "Python", "license": "GPL-3.0", "topics": ["ai", "azure", "chatgpt", "claude", "edge-tts", "elevenlabs", "gpt", "llm"], "stars": 2211, "forks": 350, "open_issues": 16, "created_at": "2024-10-09T23:31:11Z", "pushed_at": "2025-07-01T23:56:27Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:50:45Z", "release_tag": "v2.0.0", "release_name": "v2.0.0 - Markdown Filtering, Expanded API Support, & Simplified Setup 🚀", "release_body": "# 🚀 **v2.0.0 - Markdown Filtering, Expanded API Support, & Simplified Setup** 🌟\r\n\r\n🔥 **Biggest update yet!** We’ve been hard at work to bring you powerful new features and make the setup process smoother than ever. Here’s what’s new:\r\n\r\n## ✨ **What's New?**  \r\n1. **📝 Markdown Filtering (Optional!)**  \r\n   - You can now filter markdown output effortlessly!  \r\n   - Want to disable it? Just add this to your `.env` file:  \r\n     ```env\r\n     REMOVE_FILTER=True\r\n     ```\r\n\r\n2. **🌐 ElevenLabs & Azure AI Speech (Beta)**  \r\n   - Drop-in replacement support for ElevenLabs and Azure AI Speech API endpoints just like OpenAI's Text-to-Speech\r\n   - Prefer to keep things simple? Disable these with:  \r\n     ```env\r\n     EXPAND_API=False\r\n     ```\r\n\r\n3. **🔗 Simplified API Endpoint Setup**  \r\n   - No more `/v1` confusion! The `/v1` route prefix is now optional. This makes your setup **cleaner** and **easier**. 🚀  \r\n\r\n## 🛠 **How to Update?**  \r\n\r\n### For Git Users:  \r\n1. Pull the latest changes with rebase to avoid conflicts:  \r\n   ```bash\r\n   git pull --rebase origin main\r\n   ```\r\n2. Update your environment variables in `.env` if needed.\r\n\r\n### For Docker Users:  \r\n1. Pull the latest Docker image from Docker Hub:  \r\n   ```bash\r\n   docker pull travisvn/openai-edge-tts:latest\r\n   ```\r\n2. Restart your container to apply the changes:  \r\n   ```bash\r\n   docker run -d -p 5050:5050 -e API_KEY=your_api_key_here -e PORT=5050 travisvn/openai-edge-tts:latest\r\n   ```\r\n\r\n## 🎉 **Join the Community on Discord!**  \r\nWe’ve launched a **Discord server** where you can:  \r\n- 💬 Discuss anything TTS-related.  \r\n- 🛠 Get support for your setup.  \r\n- 🚀 Share ideas or feedback.  \r\n\r\n**[Join here](https://tts.travisvn.com/discord)** and be part of the conversation! We’d love to see you there. 🤝  \r\n\r\n## 💡 **Notes**  \r\n- The ElevenLabs and Azure AI Speech endpoints are in **beta**. We’d love your feedback to make them even better!  \r\n- Be sure to check out the updated README for detailed instructions.\r\n\r\n---\r\n\r\n⭐ **Like the update?** Don’t forget to [star the repository](https://github.com/travisvn/openai-edge-tts) and share it with your network! Your support means the world. 🌍✨  \r\n\r\nGot questions or ideas? Drop them in the Issues or Discussions tabs—or [chat with us on Discord](https://tts.travisvn.com/discord)! 👂💬\r\n\r\n---\r\n\r\n# **🎉 Happy TTS-ing!** 🚀", "release_date": "2024-12-28T23:01:19Z", "release_url": "https://github.com/travisvn/openai-edge-tts/releases/tag/v2.0.0", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "audio", "history": [["2026-12-24T13:11:48Z", 2207], ["2026-12-25T19:27:59Z", 2208], ["2026-12-27T13:23:43Z", 2210], ["2026-12-27T22:53:03Z", 2211]], "last_pushed": "2025-07-01T23:56:27Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 2207}, {"at": "2026-12-25T19:27:59Z", "stars": 2208}, {"at": "2026-12-27T13:23:43Z", "stars": 2210}, {"at": "2026-12-27T22:53:03Z", "stars": 2211}], "langs": []};</script>
 
 </main>
 <footer>

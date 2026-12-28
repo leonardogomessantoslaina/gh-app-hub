@@ -40,11 +40,11 @@
       </div>
     </div>
     <div class="detail-actions" id="detail-actions">
-      
+      <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-universal-release.apk" download rel="noopener" title="Baixar o APK de Unlatch (v1.0.30 · 26,1 MB)">⬇ Baixar APK (v1.0.30 · 26,1 MB)</a>
       <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="leonmarcel-dev/Unlatch" aria-pressed="false">☆ Favoritar</button>
       <button type="button" class="btn" id="btn-share">Compartilhar</button>
       
-      <a class="btn primary" id="detail-gh-btn" href="https://github.com/leonmarcel-dev/Unlatch" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+      <a class="btn" id="detail-gh-btn" href="https://github.com/leonmarcel-dev/Unlatch" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
     </div>
   </div>
 
@@ -73,22 +73,42 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.0.30</span>
     </div>
-    <div id="apk-download-box" hidden></div>
-    <div class="android-guide" id="android-guide"><h3>Como instalar Unlatch no Android (sem APK pronto nas releases)</h3><p>Este projeto tem relação com Android, mas ainda não traz um arquivo .apk anexado diretamente nas releases recentes do GitHub (pode estar em loja como F-Droid/Google Play ou disponível apenas em código-fonte).</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Se houver botão da F-Droid ou Google Play abaixo, baixe diretamente pela loja oficial.</li><li>Instale o app Obtainium no Android (open source) e adicione o link deste repositório (https://github.com/leonmarcel-dev/Unlatch) para baixar e atualizar automaticamente quando um APK for publicado.</li><li>Abra a aba Releases (ou Actions) no GitHub para conferir se existe um pacote .apk, .aab ou .zip de teste.</li><li>Para gerar o APK manualmente, clone o projeto no PC e compile com Android Studio ou Gradle (./gradlew assembleRelease).</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/leonmarcel-dev/Unlatch/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="apk-download-box" class="apk-download-box"><div><strong>Baixar Unlatch para Android (.apk)</strong><div class="muted">app-universal-release.apk · v1.0.30 · 26,1 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-universal-release.apk" download rel="noopener" title="Baixar o APK de Unlatch (v1.0.30 · 26,1 MB)">⬇ Baixar APK de Unlatch</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de Unlatch no Android</summary><ol><li>Toque em Baixar APK de Unlatch acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de Unlatch ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.0.30</span><span class="muted">Publicado em 25/11/2026</span></div><a class="btn tiny" href="https://github.com/leonmarcel-dev/Unlatch/releases/tag/v1.0.30" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">Bootloader Studio **1.0.30** is a bug-fix release for the unlock approval stage.
+
+### Fixed
+
+- **`10005 Invalid nonce param`:** Xiaomi made `/api/v2/nonce` single-use. The app previously reused the nonce consumed by `/api/v2/unlock/device/clear` for `/api/v3/ahaUnlock`, so the server rejected the unlock request.
+- **Fresh nonce for every unlock attempt:** a new nonce is requested immediately before each `ahaUnlock` call instead of reusing the preflight nonce.
+- **Nonce retry:** a `10004`/`10005` rejection now retries once with a fresh nonce and does not repeat `clearDevice`, because that would consume the new nonce before it can be used.
+- **Eligibility cache:** the `clearDevice` result (`notice`, `cleanOrNot`) is still reused briefly for the same device, but its nonce is never reused.
+- **Authentication retry:** when unlock returns `10001`, the account is refreshed and the next attempt receives its own fresh nonce.
+
+### Verification
+
+- 115 unit tests pass, including a simulated `10005` rejection and retry.
+- Version: `1.0.30` (`versionCode 31`).
+
+### Notes
+
+- No re-login is required. Existing Xiaomi sessions remain valid.
+- Use the universal APK if you are unsure which ABI your device needs.
+
+**Full Changelog**: https://github.com/nexarioneo/BootloaderS/compare/v1.0.29...v1.0.30</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-universal-release.apk" download rel="noopener">⬇ app-universal-release.apk</a><span class="muted">26,1 MB</span></li><li class="asset-item"><a href="https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-arm64-v8a-release.apk" download rel="noopener">⬇ app-arm64-v8a-release.apk</a><span class="muted">26,0 MB</span></li><li class="asset-item"><a href="https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-armeabi-v7a-release.apk" download rel="noopener">⬇ app-armeabi-v7a-release.apk</a><span class="muted">26,0 MB</span></li><li class="asset-item"><a href="https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-x86_64-release.apk" download rel="noopener">⬇ app-x86_64-release.apk</a><span class="muted">26,0 MB</span></li><li class="asset-item"><a href="https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-x86-release.apk" download rel="noopener">⬇ app-x86-release.apk</a><span class="muted">26,0 MB</span></li></ul></div>
   </section>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 20 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 20 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "leonmarcel-dev/Unlatch", "name": "Unlatch", "owner": "leonmarcel-dev", "description": "Open-source Android app that unlocks Xiaomi, Redmi and POCO bootloaders without a PC. Runs the official server-authorized Mi Unlock flow over USB OTG fastboot — no root, Termux or Windows needed.", "html_url": "https://github.com/leonmarcel-dev/Unlatch", "homepage": "", "stars": 20, "forks": 0, "language": "Kotlin", "topics": ["android", "android-app", "bootloader", "bootloader-unlock", "fastboot", "hyperos", "jetpack-compose", "kotlin", "mi-unlock", "miui", "no-root", "open-source", "poco", "redmi", "usb-host", "usb-otg", "xiaomi", "xiaomi-tools"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/371369073?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-27T22:51:42Z", "last_pushed": "2026-12-23T06:17:34Z", "created_at": "2026-11-19T09:03:50Z", "updated_at": "2026-12-26T06:32:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 20, "forks": 0, "issues": 0, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "leonmarcel-dev/Unlatch", "name": "Unlatch", "owner": "leonmarcel-dev", "description": "Open-source Android app that unlocks Xiaomi, Redmi and POCO bootloaders without a PC. Runs the official server-authorized Mi Unlock flow over USB OTG fastboot — no root, Termux or Windows needed.", "html_url": "https://github.com/leonmarcel-dev/Unlatch", "homepage": "", "stars": 20, "forks": 0, "language": "Kotlin", "topics": ["android", "android-app", "bootloader", "bootloader-unlock", "fastboot", "hyperos", "jetpack-compose", "kotlin", "mi-unlock", "miui", "no-root", "open-source", "poco", "redmi", "usb-host", "usb-otg", "xiaomi", "xiaomi-tools"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/371369073?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:42Z", "last_synced": "2026-12-28T02:48:52Z", "last_pushed": "2026-12-23T06:17:34Z", "created_at": "2026-11-19T09:03:50Z", "updated_at": "2026-12-26T06:32:48Z", "apk_url": "https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-universal-release.apk", "apk_name": "app-universal-release.apk", "apk_size": 27363919, "apk_version": "v1.0.30", "apk_checked_at": "2026-12-28T02:48:26Z", "release_tag": "v1.0.30", "release_name": "v1.0.30", "release_body": "Bootloader Studio **1.0.30** is a bug-fix release for the unlock approval stage.\n\n### Fixed\n\n- **`10005 Invalid nonce param`:** Xiaomi made `/api/v2/nonce` single-use. The app previously reused the nonce consumed by `/api/v2/unlock/device/clear` for `/api/v3/ahaUnlock`, so the server rejected the unlock request.\n- **Fresh nonce for every unlock attempt:** a new nonce is requested immediately before each `ahaUnlock` call instead of reusing the preflight nonce.\n- **Nonce retry:** a `10004`/`10005` rejection now retries once with a fresh nonce and does not repeat `clearDevice`, because that would consume the new nonce before it can be used.\n- **Eligibility cache:** the `clearDevice` result (`notice`, `cleanOrNot`) is still reused briefly for the same device, but its nonce is never reused.\n- **Authentication retry:** when unlock returns `10001`, the account is refreshed and the next attempt receives its own fresh nonce.\n\n### Verification\n\n- 115 unit tests pass, including a simulated `10005` rejection and retry.\n- Version: `1.0.30` (`versionCode 31`).\n\n### Notes\n\n- No re-login is required. Existing Xiaomi sessions remain valid.\n- Use the universal APK if you are unsure which ABI your device needs.\n\n**Full Changelog**: https://github.com/nexarioneo/BootloaderS/compare/v1.0.29...v1.0.30", "release_date": "2026-11-25T04:14:41Z", "release_url": "https://github.com/leonmarcel-dev/Unlatch/releases/tag/v1.0.30", "release_prerelease": 0, "release_assets": [{"name": "app-universal-release.apk", "size": 27363919, "url": "https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-universal-release.apk"}, {"name": "app-arm64-v8a-release.apk", "size": 27313846, "url": "https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-arm64-v8a-release.apk"}, {"name": "app-armeabi-v7a-release.apk", "size": 27311004, "url": "https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-armeabi-v7a-release.apk"}, {"name": "app-x86_64-release.apk", "size": 27314507, "url": "https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-x86_64-release.apk"}, {"name": "app-x86-release.apk", "size": 27313028, "url": "https://github.com/leonmarcel-dev/Unlatch/releases/download/v1.0.30/app-x86-release.apk"}], "android_stores": [], "snapshots": [{"stars": 20, "forks": 0, "issues": 0, "at": "2026-12-27T22:51:33Z"}, {"stars": 20, "forks": 0, "issues": 0, "at": "2026-12-28T02:46:53Z"}, {"stars": 20, "forks": 0, "issues": 0, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>

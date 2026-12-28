@@ -73,13 +73,57 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.1</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/mattmireles/gemma-tuner-multimodal/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar gemma-tuner-multimodal no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute gemma-tuner-multimodal no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/mattmireles/gemma-tuner-multimodal.git
 cd gemma-tuner-multimodal</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/mattmireles/gemma-tuner-multimodal/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.1</span><span class="muted">Publicado em 08/04/2026</span></div><a class="btn tiny" href="https://github.com/mattmireles/gemma-tuner-multimodal/releases/tag/v1.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">v0.2.0-alpha — Watch Your Model Train</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">&lt;img width=&quot;1647&quot; height=&quot;1634&quot; alt=&quot;Screenshot 2026-04-08 at 12 09 51 PM&quot; src=&quot;https://github.com/user-attachments/assets/64e73480-95ea-482a-81ed-0e4ba30e4343&quot; /&gt;
+What's New
+### **A Real-Time Training Visualizer**
+You can now watch your model train. Open a browser. A 3D amber galaxy rotates in sync with your model's own layer structure, updating every step. Loss, learning rate, gradient norm, and memory pressure stream live via Socket.IO. Nothing to install: the visualizer auto-installs Flask and its dependencies on first run.
+
+Fourteen commits went into this. It was redesigned from scratch halfway through — the first version worked, the final version is a quiet instrument. Toggle panels on and off. Dock it to idle. The galaxy changes shape when you change models.
+
+### Gemma 4 Instruction-Tuning: Label Masking Fixed
+A silent bug was training the model on padding tokens during instruction-tuning. Labels are now masked correctly. If you fine-tuned Gemma 4 in instruction mode before this release, retrain. The LoRA learning rate has also been bumped to compensate for the corrected gradient signal.
+
+### Try It Without Bringing Your Own Data
+A sample-text dataset is now bundled in the repo. Clone, install, run the wizard — it works on the first try without a CSV, a GCS bucket, or a BigQuery table.
+
+### **What Changed (Full List)**
+
+- Training visualizer: wired callback into Gemma Trainer, Socket.IO live metrics, 3D galaxy, per-step logging
+- Visualizer: amber galaxy, working toggles, idle dock, accessibility pass
+- Visualizer: fixed Socket.IO emit, fixed DOMContentLoaded boot race, hardened JS, modularized dashboard
+- Visualizer: auto-installs on first run; stopped the transformers downgrade loop that broke it
+- CI: visualizer contract tests skipped on Gemma 4 jobs that run without Flask
+- Gemma 4: fixed instruction-tuning label masking; bumped LoRA LR
+- Gemma 4: aligned transformers pins with pyproject; hardened wizard dependency policy
+- Sample dataset: bundled sample-text CSV; wizard now bootstraps config.ini on first run
+- Root cleanup: configs, docs, requirements, entrypoints reorganized out of the top level
+
+Why It's Still Alpha
+The core caveats from v0.1.0-alpha stand. APIs and config schema will change. Image and audio paths have lighter test coverage than text. The vision memory estimator is a heuristic. Gemma 4 requires its own requirements-gemma4.txt stack.
+
+The visualizer is new and has had one week of testing on one machine. It will surface bugs on yours.
+
+Install &amp; Upgrade
+
+```
+git pull
+pip install -e &quot;.[viz]&quot;   # or: uv pip install -e &quot;.[viz]&quot;
+```
+The wizard will auto-install visualizer dependencies if you haven't. Or install them explicitly:
+
+
+`pip install flask flask-socketio`
+Then run:
+
+
+`python train.py`
+The visualizer URL prints to the console when training starts. Open it in any browser.</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -90,7 +134,7 @@ cd gemma-tuner-multimodal</code></pre></div></div>
     <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
   </section>
 </section>
-<script>window.__APP__ = {"full_name": "mattmireles/gemma-tuner-multimodal", "name": "gemma-tuner-multimodal", "owner": "mattmireles", "description": "Fine-tune Gemma 4 and 3n with audio, images and text on Apple Silicon, using PyTorch and Metal Performance Shaders.", "html_url": "https://github.com/mattmireles/gemma-tuner-multimodal", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/4949789?v=4", "language": "Python", "license": "MIT", "topics": [], "stars": 1519, "forks": 100, "open_issues": 4, "created_at": "2026-04-07T05:14:58Z", "pushed_at": "2026-12-26T22:38:46Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "vlm", "history": [["2026-12-24T13:11:48Z", 1519]], "last_pushed": "2026-12-26T22:38:46Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 1519}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "mattmireles/gemma-tuner-multimodal", "name": "gemma-tuner-multimodal", "owner": "mattmireles", "description": "Fine-tune Gemma 4 and 3n with audio, images and text on Apple Silicon, using PyTorch and Metal Performance Shaders.", "html_url": "https://github.com/mattmireles/gemma-tuner-multimodal", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/4949789?v=4", "language": "Python", "license": "MIT", "topics": [], "stars": 1519, "forks": 100, "open_issues": 4, "created_at": "2026-04-07T05:14:58Z", "pushed_at": "2026-12-26T22:38:46Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T02:50:54Z", "release_tag": "v1.1", "release_name": "v0.2.0-alpha — Watch Your Model Train", "release_body": "<img width=\"1647\" height=\"1634\" alt=\"Screenshot 2026-04-08 at 12 09 51 PM\" src=\"https://github.com/user-attachments/assets/64e73480-95ea-482a-81ed-0e4ba30e4343\" />\r\nWhat's New\r\n### **A Real-Time Training Visualizer**\r\nYou can now watch your model train. Open a browser. A 3D amber galaxy rotates in sync with your model's own layer structure, updating every step. Loss, learning rate, gradient norm, and memory pressure stream live via Socket.IO. Nothing to install: the visualizer auto-installs Flask and its dependencies on first run.\r\n\r\nFourteen commits went into this. It was redesigned from scratch halfway through — the first version worked, the final version is a quiet instrument. Toggle panels on and off. Dock it to idle. The galaxy changes shape when you change models.\r\n\r\n### Gemma 4 Instruction-Tuning: Label Masking Fixed\r\nA silent bug was training the model on padding tokens during instruction-tuning. Labels are now masked correctly. If you fine-tuned Gemma 4 in instruction mode before this release, retrain. The LoRA learning rate has also been bumped to compensate for the corrected gradient signal.\r\n\r\n### Try It Without Bringing Your Own Data\r\nA sample-text dataset is now bundled in the repo. Clone, install, run the wizard — it works on the first try without a CSV, a GCS bucket, or a BigQuery table.\r\n\r\n### **What Changed (Full List)**\r\n\r\n- Training visualizer: wired callback into Gemma Trainer, Socket.IO live metrics, 3D galaxy, per-step logging\r\n- Visualizer: amber galaxy, working toggles, idle dock, accessibility pass\r\n- Visualizer: fixed Socket.IO emit, fixed DOMContentLoaded boot race, hardened JS, modularized dashboard\r\n- Visualizer: auto-installs on first run; stopped the transformers downgrade loop that broke it\r\n- CI: visualizer contract tests skipped on Gemma 4 jobs that run without Flask\r\n- Gemma 4: fixed instruction-tuning label masking; bumped LoRA LR\r\n- Gemma 4: aligned transformers pins with pyproject; hardened wizard dependency policy\r\n- Sample dataset: bundled sample-text CSV; wizard now bootstraps config.ini on first run\r\n- Root cleanup: configs, docs, requirements, entrypoints reorganized out of the top level\r\n\r\nWhy It's Still Alpha\r\nThe core caveats from v0.1.0-alpha stand. APIs and config schema will change. Image and audio paths have lighter test coverage than text. The vision memory estimator is a heuristic. Gemma 4 requires its own requirements-gemma4.txt stack.\r\n\r\nThe visualizer is new and has had one week of testing on one machine. It will surface bugs on yours.\r\n\r\nInstall & Upgrade\r\n\r\n```\r\ngit pull\r\npip install -e \".[viz]\"   # or: uv pip install -e \".[viz]\"\r\n```\r\nThe wizard will auto-install visualizer dependencies if you haven't. Or install them explicitly:\r\n\r\n\r\n`pip install flask flask-socketio`\r\nThen run:\r\n\r\n\r\n`python train.py`\r\nThe visualizer URL prints to the console when training starts. Open it in any browser.", "release_date": "2026-04-08T19:25:04Z", "release_url": "https://github.com/mattmireles/gemma-tuner-multimodal/releases/tag/v1.1", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "vlm", "history": [["2026-12-24T13:11:48Z", 1519]], "last_pushed": "2026-12-26T22:38:46Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 1519}], "langs": []};</script>
 
 </main>
 <footer>
