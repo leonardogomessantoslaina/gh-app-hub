@@ -405,6 +405,17 @@ function setupAuthDialog() {
   const submitBtn = $("#auth-email-submit");
   const resetBtn = $("#btn-auth-reset");
   const signOutBtn = $("#btn-auth-signout");
+  const togglePassBtn = $("#btn-auth-toggle-pass");
+  const passInput = $("#auth-password");
+
+  if (togglePassBtn && passInput) {
+    togglePassBtn.addEventListener("click", () => {
+      const show = passInput.type === "password";
+      passInput.type = show ? "text" : "password";
+      togglePassBtn.setAttribute("aria-pressed", show ? "true" : "false");
+      togglePassBtn.title = show ? "Ocultar senha" : "Mostrar senha";
+    });
+  }
 
   let emailMode = "signin"; // "signin" | "signup"
 
