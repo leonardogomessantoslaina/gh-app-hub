@@ -59,7 +59,7 @@
         <div>
           <h1>claude-unlimited</h1>
           <div class="muted">DevDock-AI · DevDock-AI/claude-unlimited</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.8.2</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,14 +83,48 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.8.2</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/DevDock-AI/claude-unlimited/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar claude-unlimited no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute claude-unlimited no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/DevDock-AI/claude-unlimited.git
 cd claude-unlimited</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/DevDock-AI/claude-unlimited/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.8.2</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/DevDock-AI/claude-unlimited/releases/tag/v1.8.2" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">**This is a security release. Please update.** Xza85hrf found these problems, reported them privately and wrote the fixes. Thank you!
+
+## Security
+
+- **Your login only goes to its own provider.** A program holding the local token could craft a request that sent an account's real login to another server. Those requests are now refused.
+- **Starting in a cloned project no longer runs its code.** If the daemon wasn't running, `claude-unlimited code` could run Python files from the folder you started it in.
+- **Account and admin pages are no longer reachable through the proxy.** The local token is only meant for model requests.
+- **The `claude.unlimited` address only works if it's in your hosts file.** If you open the dashboard that way and it stops working, add the line shown in the error message, or use `http://127.0.0.1:4317/`.
+- **The dashboard's security token is no longer written to the log.**
+- **Malformed requests are handled cleanly.** One bad request can no longer pause every account, and a malformed token gets a proper error.
+
+If you run Claude Unlimited as a login service, run `claude-unlimited install` once after updating so the service uses the safer start command.
+
+**Still open:** other user accounts on the same computer can reach the daemon. Until that is fixed, avoid running it on a computer you share with people you don't trust. More fixes from the same report will follow.
+
+## New
+
+- **Linux without a keyring:** you can choose to keep credentials in an encrypted file. It's off by default, and the README explains the trade-off.
+- **Context window for API profiles:** tell Claude Unlimited how much your server can handle.
+- **Why this account?** Usage records now include why each request went to its account.
+- **`x-api-key` works for the local token**, for tools that can't send an `Authorization` header.
+
+## Fixes
+
+- **Smoother rotation.** Anthropic overloads and cooldowns of a few seconds are waited out, new agents avoid Claude accounts whose week is full, and a broken request no longer puts an account on cooldown.
+- **More reliable Codex answers.** Failed or cut-off answers are reported as such, and each answer has its own message ID.
+- **A broken `config.json` no longer stops the daemon.** It keeps running on the last good settings, and `doctor` tells you what's wrong.
+- **More accurate usage and costs.** Fixed hours and chart days in some time zones, 1-hour cache prices, tool tokens in local counts, and missing prices shown as $0.00.
+- **Sessions survive a move to a Claude account** when they contain thinking from another provider.
+- **Windows:** installing works when your user name has letters like é.
+- **ECO** names every line it leaves out of a tool's output.
+
+## HUD
+
+Rebuilt for this release with no visible changes.</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/DevDock-AI/claude-unlimited/releases/download/v1.8.2/HUD-1.8.2-macos.zip" download rel="noopener">⬇ HUD-1.8.2-macos.zip</a><span class="muted">1,3 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -109,9 +143,9 @@ cd claude-unlimited</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 434 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 434 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -120,7 +154,7 @@ cd claude-unlimited</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://github.com/DevDock-AI/claude-unlimited#readme" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "DevDock-AI/claude-unlimited", "name": "claude-unlimited", "owner": "DevDock-AI", "description": "Rotate Claude and GPT subscriptions and API keys seamlessly inside the Claude Code CLI — switch on usage limits without interrupting your session, all from a local dashboard. 100% local.", "html_url": "https://github.com/DevDock-AI/claude-unlimited", "homepage": "https://github.com/DevDock-AI/claude-unlimited#readme", "stars": 434, "forks": 90, "language": "Python", "topics": ["ai-tools", "anthropic", "chatgpt", "claude", "claude-code", "codex", "dashboard", "developer-tools", "llm", "openai", "proxy", "python", "rate-limiting", "self-hosted"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/319159979?v=4", "source": "auto", "first_seen": "2026-12-28T07:55:12Z", "last_synced": "2026-12-28T07:55:12Z", "last_pushed": "2026-12-28T07:05:59Z", "created_at": "2026-08-21T16:16:37Z", "updated_at": "2026-12-28T06:41:40Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 434, "forks": 90, "issues": 28, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "DevDock-AI/claude-unlimited", "name": "claude-unlimited", "owner": "DevDock-AI", "description": "Rotate Claude and GPT subscriptions and API keys seamlessly inside the Claude Code CLI — switch on usage limits without interrupting your session, all from a local dashboard. 100% local.", "html_url": "https://github.com/DevDock-AI/claude-unlimited", "homepage": "https://github.com/DevDock-AI/claude-unlimited#readme", "stars": 434, "forks": 90, "language": "Python", "topics": ["ai-tools", "anthropic", "chatgpt", "claude", "claude-code", "codex", "dashboard", "developer-tools", "llm", "openai", "proxy", "python", "rate-limiting", "self-hosted"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/319159979?v=4", "source": "auto", "first_seen": "2026-12-28T07:55:12Z", "last_synced": "2026-12-28T10:46:33Z", "last_pushed": "2026-12-28T10:12:43Z", "created_at": "2026-08-21T16:16:37Z", "updated_at": "2026-12-28T06:41:40Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:47:32Z", "release_tag": "v1.8.2", "release_name": "v1.8.2", "release_body": "**This is a security release. Please update.** Xza85hrf found these problems, reported them privately and wrote the fixes. Thank you!\n\n## Security\n\n- **Your login only goes to its own provider.** A program holding the local token could craft a request that sent an account's real login to another server. Those requests are now refused.\n- **Starting in a cloned project no longer runs its code.** If the daemon wasn't running, `claude-unlimited code` could run Python files from the folder you started it in.\n- **Account and admin pages are no longer reachable through the proxy.** The local token is only meant for model requests.\n- **The `claude.unlimited` address only works if it's in your hosts file.** If you open the dashboard that way and it stops working, add the line shown in the error message, or use `http://127.0.0.1:4317/`.\n- **The dashboard's security token is no longer written to the log.**\n- **Malformed requests are handled cleanly.** One bad request can no longer pause every account, and a malformed token gets a proper error.\n\nIf you run Claude Unlimited as a login service, run `claude-unlimited install` once after updating so the service uses the safer start command.\n\n**Still open:** other user accounts on the same computer can reach the daemon. Until that is fixed, avoid running it on a computer you share with people you don't trust. More fixes from the same report will follow.\n\n## New\n\n- **Linux without a keyring:** you can choose to keep credentials in an encrypted file. It's off by default, and the README explains the trade-off.\n- **Context window for API profiles:** tell Claude Unlimited how much your server can handle.\n- **Why this account?** Usage records now include why each request went to its account.\n- **`x-api-key` works for the local token**, for tools that can't send an `Authorization` header.\n\n## Fixes\n\n- **Smoother rotation.** Anthropic overloads and cooldowns of a few seconds are waited out, new agents avoid Claude accounts whose week is full, and a broken request no longer puts an account on cooldown.\n- **More reliable Codex answers.** Failed or cut-off answers are reported as such, and each answer has its own message ID.\n- **A broken `config.json` no longer stops the daemon.** It keeps running on the last good settings, and `doctor` tells you what's wrong.\n- **More accurate usage and costs.** Fixed hours and chart days in some time zones, 1-hour cache prices, tool tokens in local counts, and missing prices shown as $0.00.\n- **Sessions survive a move to a Claude account** when they contain thinking from another provider.\n- **Windows:** installing works when your user name has letters like é.\n- **ECO** names every line it leaves out of a tool's output.\n\n## HUD\n\nRebuilt for this release with no visible changes.", "release_date": "2026-12-28T07:58:41Z", "release_url": "https://github.com/DevDock-AI/claude-unlimited/releases/tag/v1.8.2", "release_prerelease": 0, "release_assets": [{"name": "HUD-1.8.2-macos.zip", "size": 1319173, "url": "https://github.com/DevDock-AI/claude-unlimited/releases/download/v1.8.2/HUD-1.8.2-macos.zip"}], "android_stores": [], "snapshots": [{"stars": 434, "forks": 90, "issues": 28, "at": "2026-12-28T07:54:55Z"}, {"stars": 434, "forks": 90, "issues": 25, "at": "2026-12-28T10:46:18Z"}], "langs": []};</script>
 
 </main>
 <footer>

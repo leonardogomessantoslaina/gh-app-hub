@@ -59,7 +59,7 @@
         <div>
           <h1>orbit</h1>
           <div class="muted">schmitech · schmitech/orbit</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2.4.2</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,14 +83,23 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v2.4.2</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/schmitech/orbit/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar orbit no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://schmitech.ai" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de orbit pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute orbit no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/schmitech/orbit.git
 cd orbit</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/schmitech/orbit/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.4.2</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/schmitech/orbit/releases/tag/v2.4.2" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## [2.4.2] - 2026-12-26
+
+### Security
+- **Missing protections**: starting with `python server/main.py` skipped the admin IP allowlist, rate limiting, throttling and admin audit logging. They now load however ORBIT is started.
+- **Startup fails if an enabled protection can't run**, instead of only logging a warning. **May need action:** rate limiting and throttling need a cache (`internal_services.cache`), and with throttling on, Redis or Memcached must be running before ORBIT starts.
+- **Security on/off settings are checked**: typos such as `ture` stop startup, and text values such as `&quot;false&quot;` now count as off. **May need action:** an admin IP allowlist set to the text `&quot;false&quot;` was enforced before and is now off.
+- **Rate limiting on cache errors**: requests are now limited in memory if the cache can't be set up, instead of not at all.
+
+### Bug Fixes
+- **Workers killed while starting**: with `performance.workers` above 1, workers now have 30 seconds to load instead of 5.</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/schmitech/orbit/releases/download/v2.4.2/orbit-2.4.2.tar.gz" download rel="noopener">⬇ orbit-2.4.2.tar.gz</a><span class="muted">2,7 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -109,7 +118,7 @@ cd orbit</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 381 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">4 leituras · 381 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -120,7 +129,7 @@ cd orbit</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://schmitech.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "schmitech/orbit", "name": "orbit", "owner": "schmitech", "description": "Self-hosted AI gateway for private RAG, natural-language data access, and tool-calling agents.", "html_url": "https://github.com/schmitech/orbit", "homepage": "https://schmitech.ai", "stars": 381, "forks": 88, "language": "Python", "topics": ["ai-assistant", "ai-gateway", "ai-safety", "anthropic", "chatbot", "developer-tools", "elasticsearch", "llm", "mongodb", "natural-language-to-sql", "ollama-client", "openai", "python", "rag", "retrieval-augmented-generation", "self-hosted", "speech-to-text", "text-to-speech", "vector-database"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/22355528?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:09Z", "last_synced": "2026-12-28T10:08:43Z", "last_pushed": "2026-12-27T22:06:45Z", "created_at": "2025-03-10T02:30:21Z", "updated_at": "2026-12-23T00:51:17Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 381, "forks": 88, "issues": 0, "at": "2026-12-28T02:47:59Z"}, {"stars": 381, "forks": 88, "issues": 0, "at": "2026-12-28T07:54:55Z"}, {"stars": 381, "forks": 88, "issues": 1, "at": "2026-12-28T10:08:36Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "schmitech/orbit", "name": "orbit", "owner": "schmitech", "description": "Self-hosted AI gateway for private RAG, natural-language data access, and tool-calling agents.", "html_url": "https://github.com/schmitech/orbit", "homepage": "https://schmitech.ai", "stars": 381, "forks": 88, "language": "Python", "topics": ["ai-assistant", "ai-gateway", "ai-safety", "anthropic", "chatbot", "developer-tools", "elasticsearch", "llm", "mongodb", "natural-language-to-sql", "ollama-client", "openai", "python", "rag", "retrieval-augmented-generation", "self-hosted", "speech-to-text", "text-to-speech", "vector-database"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/22355528?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:09Z", "last_synced": "2026-12-28T10:46:38Z", "last_pushed": "2026-12-27T22:06:45Z", "created_at": "2025-03-10T02:30:21Z", "updated_at": "2026-12-23T00:51:17Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:47:43Z", "release_tag": "v2.4.2", "release_name": "v2.4.2", "release_body": "## [2.4.2] - 2026-12-26\r\n\r\n### Security\r\n- **Missing protections**: starting with `python server/main.py` skipped the admin IP allowlist, rate limiting, throttling and admin audit logging. They now load however ORBIT is started.\r\n- **Startup fails if an enabled protection can't run**, instead of only logging a warning. **May need action:** rate limiting and throttling need a cache (`internal_services.cache`), and with throttling on, Redis or Memcached must be running before ORBIT starts.\r\n- **Security on/off settings are checked**: typos such as `ture` stop startup, and text values such as `\"false\"` now count as off. **May need action:** an admin IP allowlist set to the text `\"false\"` was enforced before and is now off.\r\n- **Rate limiting on cache errors**: requests are now limited in memory if the cache can't be set up, instead of not at all.\r\n\r\n### Bug Fixes\r\n- **Workers killed while starting**: with `performance.workers` above 1, workers now have 30 seconds to load instead of 5.", "release_date": "2026-12-27T00:47:54Z", "release_url": "https://github.com/schmitech/orbit/releases/tag/v2.4.2", "release_prerelease": 0, "release_assets": [{"name": "orbit-2.4.2.tar.gz", "size": 2781931, "url": "https://github.com/schmitech/orbit/releases/download/v2.4.2/orbit-2.4.2.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 381, "forks": 88, "issues": 0, "at": "2026-12-28T02:47:59Z"}, {"stars": 381, "forks": 88, "issues": 0, "at": "2026-12-28T07:54:55Z"}, {"stars": 381, "forks": 88, "issues": 1, "at": "2026-12-28T10:08:36Z"}, {"stars": 381, "forks": 88, "issues": 1, "at": "2026-12-28T10:46:18Z"}], "langs": []};</script>
 
 </main>
 <footer>

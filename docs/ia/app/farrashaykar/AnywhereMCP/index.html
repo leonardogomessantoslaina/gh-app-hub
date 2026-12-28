@@ -59,7 +59,7 @@
         <div>
           <h1>AnywhereMCP</h1>
           <div class="muted">farrashaykar · farrashaykar/AnywhereMCP</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag">Texto &amp; Chat</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v1.0.0</span><span class="tag">Texto &amp; Chat</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,14 +83,74 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.0.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/farrashaykar/AnywhereMCP/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar AnywhereMCP no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute AnywhereMCP no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git rust
 git clone https://github.com/farrashaykar/AnywhereMCP.git
 cd AnywhereMCP</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/farrashaykar/AnywhereMCP/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.0.0</span><span class="muted">Publicado em 26/12/2026</span></div><a class="btn tiny" href="https://github.com/farrashaykar/AnywhereMCP/releases/tag/v1.0.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">AnywhereMCP 1.0.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">First public release of AnywhereMCP: a lightweight, self-hosted MCP gateway in Rust. Run it on the machine that holds your checkout, connect web or desktop AI clients through scoped tokens, and keep every sensitive action under human review.
+
+## Highlights
+
+- Streamable HTTP and local stdio MCP access with per-agent tokens, leases (or no-lease mode), tool rules and one-time approvals.
+- Persistent emergency lock and kill switch with recovery; single-agent mode and configurable concurrency across local clients, chat and registered tunnel hostnames.
+- OAuth resource-server route (RFC 9728 discovery, RFC 7662 introspection) for operator-managed authorization servers.
+- Shared persistent memory with semantic and hybrid search, configurable retention, handoffs and an embedding manager (Ollama or OpenAI-compatible servers).
+- Approval channels: Telegram, WhatsApp Business Platform, signed webhooks and ntfy. Channels start disabled; the first decision wins.
+- Read-only Git history, SQLite view and GitHub metadata connectors with encrypted credential storage.
+- Jobs and workflows: registered executables, ordered workflows, intervals, Docker isolation and a Rust job SDK with Python adapters.
+- Supervised virtual desktop (Xvfb) with manual takeover and PNG downloads; installable local console with optional tray shortcut.
+- Offline installation bundle for Linux x86-64 with rollback, plus Supervisor and systemd user-service examples.
+
+See [CHANGELOG.md](https://github.com/farrashaykar/AnywhereMCP/blob/main/CHANGELOG.md) for the full history and upgrade notes.
+
+## Install
+
+### Linux x86-64 offline bundle
+
+Requires glibc 2.39 or newer. Verify the download first (see below), extract it, then:
+
+```sh
+./install.sh
+anywheremcp init &quot;$HOME/anywheremcp-trial&quot;
+anywheremcp doctor
+anywheremcp start
+```
+
+Fetch the owner key in a second terminal with `anywheremcp admin-key` and sign in to `http://127.0.0.1:8932`. Full guide: [docs/linux.md](https://github.com/farrashaykar/AnywhereMCP/blob/main/docs/linux.md).
+
+### From source
+
+Use current stable Rust, a C compiler (bundled SQLite) and Node.js 24:
+
+```sh
+npm ci --prefix web
+npm run build --prefix web
+cargo build --locked --release
+```
+
+Then follow [Try a read request](https://github.com/farrashaykar/AnywhereMCP#try-a-read-request) in the README.
+
+## Supported platforms
+
+| Platform | Status |
+| --- | --- |
+| Linux x86-64 | Packaged offline bundle; source build and tests verified in CI |
+| Linux ARM64 | Source build and tests verified in CI (emulated runner) |
+| macOS (Apple Silicon and Intel) | Source build and tests verified in CI |
+| Windows | Source build and tests verified in CI |
+
+The virtual desktop requires Linux with Xvfb. The tray needs a desktop with a supported system tray. Model servers, Git, Docker and Chromium are optional separate programs.
+
+## Verification
+
+- CI: [Checks run](https://github.com/farrashaykar/AnywhereMCP/actions/runs/51841851277) builds from a fresh checkout and runs the Rust workspace tests plus the Python integration suites on all five OS targets. The [Audit workflow](https://github.com/farrashaykar/AnywhereMCP/actions/workflows/audit.yml) runs cargo-audit, npm audit and pip-audit.
+- The attached source ZIP is the verified 1.0.0 snapshot. The repository tag additionally contains publication scaffolding and two Windows test-harness fixes; neither changes the gateway, console or SDK sources, and CI rebuilt the release executable from the tagged source on every target.
+- Rust workspace: 21 tests (19 gateway, 2 SDK). Python suites cover access, approvals, channels, connectors, console, desktop, emergency controls, install/rollback, limits, models, OAuth, proxy, webhooks and workflows; see CONTRIBUTING.md for the exact list per platform.
+- Release kit: the SHA-256 manifest is Ed25519-signed; all four listed archives verify, and the 373 files inside the Linux bundle match its internal checksum list.
+- Live Telegram acceptance (2026-12-26): [run 51916222736](https://github.com/</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/farrashaykar/AnywhereMCP/releases/download/v1.0.0/AnywhereMCP-1.0.0-linux-x86_64.tar.gz" download rel="noopener">⬇ AnywhereMCP-1.0.0-linux-x86_64.tar.gz</a><span class="muted">4,6 MB</span></li><li class="asset-item"><a href="https://github.com/farrashaykar/AnywhereMCP/releases/download/v1.0.0/AnywhereMCP-1.0.0-public.pem" download rel="noopener">⬇ AnywhereMCP-1.0.0-public.pem</a><span class="muted">113 B</span></li><li class="asset-item"><a href="https://github.com/farrashaykar/AnywhereMCP/releases/download/v1.0.0/AnywhereMCP-1.0.0-SHA256SUMS.sig" download rel="noopener">⬇ AnywhereMCP-1.0.0-SHA256SUMS.sig</a><span class="muted">64 B</span></li><li class="asset-item"><a href="https://github.com/farrashaykar/AnywhereMCP/releases/download/v1.0.0/AnywhereMCP-1.0.0-SHA256SUMS.txt" download rel="noopener">⬇ AnywhereMCP-1.0.0-SHA256SUMS.txt</a><span class="muted">387 B</span></li><li class="asset-item"><a href="https://github.com/farrashaykar/AnywhereMCP/releases/download/v1.0.0/AnywhereMCP-1.0.0-Verification.md" download rel="noopener">⬇ AnywhereMCP-1.0.0-Verification.md</a><span class="muted">7 KB</span></li><li class="asset-item"><a href="https://github.com/farrashaykar/AnywhereMCP/releases/download/v1.0.0/AnywhereMCP-1.0.0.zip" download rel="noopener">⬇ AnywhereMCP-1.0.0.zip</a><span class="muted">633 KB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -120,7 +180,7 @@ cd AnywhereMCP</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/farrashaykar/AnywhereMCP" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "farrashaykar/AnywhereMCP", "name": "AnywhereMCP", "owner": "farrashaykar", "description": "Self-hosted MCP gateway in Rust. Give AI assistants scoped access to your dev machine or server, with human approvals and audit logs.", "html_url": "https://github.com/farrashaykar/AnywhereMCP", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/278965131?v=4", "language": "Rust", "license": "MIT", "topics": ["ai-agents", "ai-tools", "automation", "browser-automation", "desktop-automation", "developer-tools", "human-in-the-loop", "llm"], "stars": 107, "forks": 14, "open_issues": 8, "created_at": "2026-12-25T19:17:23Z", "pushed_at": "2026-12-28T09:00:11Z", "first_seen": "2026-12-28T09:49:09Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-28T09:49:09Z", 107]], "last_pushed": "2026-12-28T09:00:11Z", "snapshots": [{"at": "2026-12-28T09:49:09Z", "stars": 107}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "farrashaykar/AnywhereMCP", "name": "AnywhereMCP", "owner": "farrashaykar", "description": "Self-hosted MCP gateway in Rust. Give AI assistants scoped access to your dev machine or server, with human approvals and audit logs.", "html_url": "https://github.com/farrashaykar/AnywhereMCP", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/278965131?v=4", "language": "Rust", "license": "MIT", "topics": ["ai-agents", "ai-tools", "automation", "browser-automation", "desktop-automation", "developer-tools", "human-in-the-loop", "llm"], "stars": 107, "forks": 14, "open_issues": 8, "created_at": "2026-12-25T19:17:23Z", "pushed_at": "2026-12-28T09:00:11Z", "first_seen": "2026-12-28T09:49:09Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:49:00Z", "release_tag": "v1.0.0", "release_name": "AnywhereMCP 1.0.0", "release_body": "First public release of AnywhereMCP: a lightweight, self-hosted MCP gateway in Rust. Run it on the machine that holds your checkout, connect web or desktop AI clients through scoped tokens, and keep every sensitive action under human review.\n\n## Highlights\n\n- Streamable HTTP and local stdio MCP access with per-agent tokens, leases (or no-lease mode), tool rules and one-time approvals.\n- Persistent emergency lock and kill switch with recovery; single-agent mode and configurable concurrency across local clients, chat and registered tunnel hostnames.\n- OAuth resource-server route (RFC 9728 discovery, RFC 7662 introspection) for operator-managed authorization servers.\n- Shared persistent memory with semantic and hybrid search, configurable retention, handoffs and an embedding manager (Ollama or OpenAI-compatible servers).\n- Approval channels: Telegram, WhatsApp Business Platform, signed webhooks and ntfy. Channels start disabled; the first decision wins.\n- Read-only Git history, SQLite view and GitHub metadata connectors with encrypted credential storage.\n- Jobs and workflows: registered executables, ordered workflows, intervals, Docker isolation and a Rust job SDK with Python adapters.\n- Supervised virtual desktop (Xvfb) with manual takeover and PNG downloads; installable local console with optional tray shortcut.\n- Offline installation bundle for Linux x86-64 with rollback, plus Supervisor and systemd user-service examples.\n\nSee [CHANGELOG.md](https://github.com/farrashaykar/AnywhereMCP/blob/main/CHANGELOG.md) for the full history and upgrade notes.\n\n## Install\n\n### Linux x86-64 offline bundle\n\nRequires glibc 2.39 or newer. Verify the download first (see below), extract it, then:\n\n```sh\n./install.sh\nanywheremcp init \"$HOME/anywheremcp-trial\"\nanywheremcp doctor\nanywheremcp start\n```\n\nFetch the owner key in a second terminal with `anywheremcp admin-key` and sign in to `http://127.0.0.1:8932`. Full guide: [docs/linux.md](https://github.com/farrashaykar/AnywhereMCP/blob/main/docs/linux.md).\n\n### From source\n\nUse current stable Rust, a C compiler (bundled SQLite) and Node.js 24:\n\n```sh\nnpm ci --prefix web\nnpm run build --prefix web\ncargo build --locked --release\n```\n\nThen follow [Try a read request](https://github.com/farrashaykar/AnywhereMCP#try-a-read-request) in the README.\n\n## Supported platforms\n\n| Platform | Status |\n| --- | --- |\n| Linux x86-64 | Packaged offline bundle; source build and tests verified in CI |\n| Linux ARM64 | Source build and tests verified in CI (emulated runner) |\n| macOS (Apple Silicon and Intel) | Source build and tests verified in CI |\n| Windows | Source build and tests verified in CI |\n\nThe virtual desktop requires Linux with Xvfb. The tray needs a desktop with a supported system tray. Model servers, Git, Docker and Chromium are optional separate programs.\n\n## Verification\n\n- CI: [Checks run](https://github.com/farrashaykar/AnywhereMCP/actions/runs/51841851277) builds from a fresh checkout and runs the Rust workspace tests plus the Python integration suites on all five OS targets. The [Audit workflow](https://github.com/farrashaykar/AnywhereMCP/actions/workflows/audit.yml) runs cargo-audit, npm audit and pip-audit.\n- The attached source ZIP is the verified 1.0.0 snapshot. The repository tag additionally contains publication scaffolding and two Windows test-harness fixes; neither changes the gateway, console or SDK sources, and CI rebuilt the release executable from the tagged source on every target.\n- Rust workspace: 21 tests (19 gateway, 2 SDK). Python suites cover access, approvals, channels, connectors, console, desktop, emergency controls, install/rollback, limits, models, OAuth, proxy, webhooks and workflows; see CONTRIBUTING.md for the exact list per platform.\n- Release kit: the SHA-256 manifest is Ed25519-signed; all four listed archives verify, and the 373 files inside the Linux bundle match its internal checksum list.\n- Live Telegram acceptance (2026-12-26): [run 51916222736](https://github.com/", "release_date": "2026-12-26T04:56:20Z", "release_url": "https://github.com/farrashaykar/AnywhereMCP/releases/tag/v1.0.0", "release_prerelease": false, "release_assets": [{"name": "AnywhereMCP-1.0.0-linux-x86_64.tar.gz", "size": 4811632, "url": "https://github.com/farrashaykar/AnywhereMCP/releases/download/v1.0.0/AnywhereMCP-1.0.0-linux-x86_64.tar.gz"}, {"name": "AnywhereMCP-1.0.0-public.pem", "size": 113, "url": "https://github.com/farrashaykar/AnywhereMCP/releases/download/v1.0.0/AnywhereMCP-1.0.0-public.pem"}, {"name": "AnywhereMCP-1.0.0-SHA256SUMS.sig", "size": 64, "url": "https://github.com/farrashaykar/AnywhereMCP/releases/download/v1.0.0/AnywhereMCP-1.0.0-SHA256SUMS.sig"}, {"name": "AnywhereMCP-1.0.0-SHA256SUMS.txt", "size": 387, "url": "https://github.com/farrashaykar/AnywhereMCP/releases/download/v1.0.0/AnywhereMCP-1.0.0-SHA256SUMS.txt"}, {"name": "AnywhereMCP-1.0.0-Verification.md", "size": 6875, "url": "https://github.com/farrashaykar/AnywhereMCP/releases/download/v1.0.0/AnywhereMCP-1.0.0-Verification.md"}, {"name": "AnywhereMCP-1.0.0.zip", "size": 648268, "url": "https://github.com/farrashaykar/AnywhereMCP/releases/download/v1.0.0/AnywhereMCP-1.0.0.zip"}], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-28T09:49:09Z", 107]], "last_pushed": "2026-12-28T09:00:11Z", "snapshots": [{"at": "2026-12-28T09:49:09Z", "stars": 107}], "langs": []};</script>
 
 </main>
 <footer>

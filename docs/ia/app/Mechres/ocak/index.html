@@ -59,7 +59,7 @@
         <div>
           <h1>ocak</h1>
           <div class="muted">Mechres · Mechres/ocak</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag">Texto &amp; Chat</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.20.0</span><span class="tag">Texto &amp; Chat</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,14 +83,72 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.20.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/Mechres/ocak/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar ocak no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://ocak.mechres.dev/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de ocak pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute ocak no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git rust
 git clone https://github.com/Mechres/ocak.git
 cd ocak</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/Mechres/ocak/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.20.0</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/Mechres/ocak/releases/tag/v0.20.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## Highlights
+
+### Important fix: some models only wrote `!!!!`
+- **Token embeddings in Q3_K, NVFP4 or most 1- to 3-bit IQ formats** (APEX packages, for example) were read as zeros on Vulkan, so the model wrote nonsense. If you saw this, please update. Found and fixed by @xshell1994 in their first pull request (#47)!
+
+### Pictures for the Qwen3.5 family
+Qwen3.5, Qwopus, Ornith, RVN and Ternary-Bonsai 27B can now read pictures, on Vulkan and the CPU. Put the model's `mmproj` file into the same folder. RVN has none of its own; the one of Qwen3.8 27B works.
+
+### The CPU is much faster
+Prompts are read 2.5 to 4.5 times as fast, and the chat memory takes half the RAM. Ryzen 5 5600, v0.19.0 -&gt; v0.20.0:
+
+| Model | Prompt, tok/s | Answer, tok/s |
+| :--- | ---: | ---: |
+| Qwen3 1.7B | 69 -&gt; **213** | 20 -&gt; **31** |
+| Qwen3.5 4B | 20 -&gt; **92** | 10 -&gt; **13** |
+| LFM2.5 8B-A1B | 71 -&gt; **181** | 27 -&gt; **35** |
+
+### JSON answers: faster and more reliable
+- **Drafts now also work in JSON mode and with a reasoning limit.** Thanks to @sonjek for the first part (#42)! Returning an edited JSON file, RX 6700 XT 12 GB:
+
+| Model | tok/s |
+| :--- | ---: |
+| Qwen3.5 4B | 105 -&gt; **255** |
+| Gemma 4 E4B | 91 -&gt; **246** |
+| Gemma 4 12B | 44 -&gt; **162** |
+| Qwopus 9B | 62 -&gt; **159** |
+| Ornith 35B | 67 -&gt; **96** |
+| Ternary-Bonsai 27B | 26 -&gt; **55** |
+
+- **Ornith and similar models** gave empty or invented answers in JSON mode, because it blocked their reasoning. Now they answer directly.
+- Small models no longer get stuck writing spaces (#43), and Gemma 4 finishes its reasoning before the JSON starts (#35).
+- Reasoning limits now work on Gemma 4 (#38), and asking for a tool that was not declared is an error (#41).
+
+### Faster large models on 12 GB
+- **Muse Glimmer 30B in IQ3_XXS** (new: `Q2_0` weights) fits a 12 GB card: 32 tok/s, where the Q4_K file makes 9. With its drafter next to it, predictable text runs up to twice as fast.
+- **Ornith 35B and GigaChat 4** use their own draft heads: Ornith 89 -&gt; 96 tok/s on a story and up to 20% on code, GigaChat 6-26%.
+- **GLM-4.7-Flash and Xing 4.0** draft on 12 GB cards too: 50 -&gt; about 70 tok/s when copying text.
+- **8 chats at once** on MoE models: LFM2.5 8B-A1B 405 -&gt; 494 tok/s, MiniCPM5 15B 278 -&gt; 322.
+- `ocak pull &lt;model&gt; --drafter` and the download page now offer a model's drafter.
+
+### For RDNA3, RDNA4 and Intel
+- **RDNA4, opt-in:** `OCAK_QMM_COOPMAT=1` runs prompts on the matrix units, 17-33% faster at 2048 tokens on an RX 9060 XT, and `OCAK_ATTN_COOPMAT=1` adds another 4-12% on long prompts. Linux with Mesa only. By @sonjek (#45, #46).
+- **RDNA3 and later** are recognized by the driver and not by name (#36), and short prompts are faster (#37).
+- **Intel Xe, opt-in:** `OCAK_VK_ATTN_SG16=1` tries a faster prompt attention. We have no Intel card, so please tell us how it does.
+
+### Other fixes
+- **Drafts could change the text** of MoE models that fit in video memory, and of GLM and Xing. They now give exactly the same answer as without drafts.
+- A model that computes nonsense numbers now reports an error and does not go on with random words, on Vulkan, HIP and the CPU (#39, #48). One such case, in the Qwen3.5 family, is fixed (#40).
+- Sliding-window models: drafted tokens are counted correctly in the chat memory (#33).
+- `ocak-cpu` builds on ARM (#29), and Ocak builds without a GPU backend again (#31).
+
+### Good to know
+- With a picture in the chat, the Qwen3.5 family reads the whole chat again on every turn (1 to 2.5 seconds on a 27B model). These models read pictures on Vulkan and the CPU, not on HIP.
+- Greedy answers can be worded differently than in v0.19.0 on models that run partly on the CPU.
+- `OCAK_CPU_SPIN=1` can make answers on the CPU 4-10% faster on an idle laptop. Leave it off when other programs are busy.
+- **Known issue:** gpt-oss gives poor answers in JSON mode (`response_format`), as in v0.19.0. Until this is fixed, ask for JSON in the prompt without that option.
+
+### Not tested
+- We compa</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Mechres/ocak/releases/download/v0.20.0/ocak-v0.20.0-x86_64-linux.tar.gz" download rel="noopener">⬇ ocak-v0.20.0-x86_64-linux.tar.gz</a><span class="muted">18,7 MB</span></li><li class="asset-item"><a href="https://github.com/Mechres/ocak/releases/download/v0.20.0/ocak-v0.20.0-x86_64-windows.zip" download rel="noopener">⬇ ocak-v0.20.0-x86_64-windows.zip</a><span class="muted">22,1 MB</span></li><li class="asset-item"><a href="https://github.com/Mechres/ocak/releases/download/v0.20.0/SHA256SUMS.txt" download rel="noopener">⬇ SHA256SUMS.txt</a><span class="muted">197 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -120,7 +178,7 @@ cd ocak</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://ocak.mechres.dev/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "Mechres/ocak", "name": "ocak", "owner": "Mechres", "description": "LLM inference engine and OpenAI/Anthropic-compatible server written from scratch in Rust, with its own Vulkan compute kernels (optional HIP backend). Runs GGUF models - Inkling 2 Mini, Qwen3.5/3.8/4 hybrids, LFM, 29B MoE - on consumer GPUs with speculative decoding and long contexts.", "html_url": "https://github.com/Mechres/ocak", "homepage": "https://ocak.mechres.dev/", "owner_avatar": "https://avatars.githubusercontent.com/u/164776284?v=4", "language": "Rust", "license": "MIT", "topics": ["amd", "anthropic-api", "gguf", "glsl", "gpu-compute", "inference-engine", "inkling-2-mini", "llm"], "stars": 143, "forks": 16, "open_issues": 7, "created_at": "2026-11-26T15:25:24Z", "pushed_at": "2026-12-28T08:30:27Z", "first_seen": "2026-12-28T09:49:09Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-28T09:49:09Z", 143]], "last_pushed": "2026-12-28T08:30:27Z", "snapshots": [{"at": "2026-12-28T09:49:09Z", "stars": 143}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "Mechres/ocak", "name": "ocak", "owner": "Mechres", "description": "LLM inference engine and OpenAI/Anthropic-compatible server written from scratch in Rust, with its own Vulkan compute kernels (optional HIP backend). Runs GGUF models - Inkling 2 Mini, Qwen3.5/3.8/4 hybrids, LFM, 29B MoE - on consumer GPUs with speculative decoding and long contexts.", "html_url": "https://github.com/Mechres/ocak", "homepage": "https://ocak.mechres.dev/", "owner_avatar": "https://avatars.githubusercontent.com/u/164776284?v=4", "language": "Rust", "license": "MIT", "topics": ["amd", "anthropic-api", "gguf", "glsl", "gpu-compute", "inference-engine", "inkling-2-mini", "llm"], "stars": 143, "forks": 16, "open_issues": 7, "created_at": "2026-11-26T15:25:24Z", "pushed_at": "2026-12-28T08:30:27Z", "first_seen": "2026-12-28T09:49:09Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:48:56Z", "release_tag": "v0.20.0", "release_name": "v0.20.0", "release_body": "## Highlights\n\n### Important fix: some models only wrote `!!!!`\n- **Token embeddings in Q3_K, NVFP4 or most 1- to 3-bit IQ formats** (APEX packages, for example) were read as zeros on Vulkan, so the model wrote nonsense. If you saw this, please update. Found and fixed by @xshell1994 in their first pull request (#47)!\n\n### Pictures for the Qwen3.5 family\nQwen3.5, Qwopus, Ornith, RVN and Ternary-Bonsai 27B can now read pictures, on Vulkan and the CPU. Put the model's `mmproj` file into the same folder. RVN has none of its own; the one of Qwen3.8 27B works.\n\n### The CPU is much faster\nPrompts are read 2.5 to 4.5 times as fast, and the chat memory takes half the RAM. Ryzen 5 5600, v0.19.0 -> v0.20.0:\n\n| Model | Prompt, tok/s | Answer, tok/s |\n| :--- | ---: | ---: |\n| Qwen3 1.7B | 69 -> **213** | 20 -> **31** |\n| Qwen3.5 4B | 20 -> **92** | 10 -> **13** |\n| LFM2.5 8B-A1B | 71 -> **181** | 27 -> **35** |\n\n### JSON answers: faster and more reliable\n- **Drafts now also work in JSON mode and with a reasoning limit.** Thanks to @sonjek for the first part (#42)! Returning an edited JSON file, RX 6700 XT 12 GB:\n\n| Model | tok/s |\n| :--- | ---: |\n| Qwen3.5 4B | 105 -> **255** |\n| Gemma 4 E4B | 91 -> **246** |\n| Gemma 4 12B | 44 -> **162** |\n| Qwopus 9B | 62 -> **159** |\n| Ornith 35B | 67 -> **96** |\n| Ternary-Bonsai 27B | 26 -> **55** |\n\n- **Ornith and similar models** gave empty or invented answers in JSON mode, because it blocked their reasoning. Now they answer directly.\n- Small models no longer get stuck writing spaces (#43), and Gemma 4 finishes its reasoning before the JSON starts (#35).\n- Reasoning limits now work on Gemma 4 (#38), and asking for a tool that was not declared is an error (#41).\n\n### Faster large models on 12 GB\n- **Muse Glimmer 30B in IQ3_XXS** (new: `Q2_0` weights) fits a 12 GB card: 32 tok/s, where the Q4_K file makes 9. With its drafter next to it, predictable text runs up to twice as fast.\n- **Ornith 35B and GigaChat 4** use their own draft heads: Ornith 89 -> 96 tok/s on a story and up to 20% on code, GigaChat 6-26%.\n- **GLM-4.7-Flash and Xing 4.0** draft on 12 GB cards too: 50 -> about 70 tok/s when copying text.\n- **8 chats at once** on MoE models: LFM2.5 8B-A1B 405 -> 494 tok/s, MiniCPM5 15B 278 -> 322.\n- `ocak pull <model> --drafter` and the download page now offer a model's drafter.\n\n### For RDNA3, RDNA4 and Intel\n- **RDNA4, opt-in:** `OCAK_QMM_COOPMAT=1` runs prompts on the matrix units, 17-33% faster at 2048 tokens on an RX 9060 XT, and `OCAK_ATTN_COOPMAT=1` adds another 4-12% on long prompts. Linux with Mesa only. By @sonjek (#45, #46).\n- **RDNA3 and later** are recognized by the driver and not by name (#36), and short prompts are faster (#37).\n- **Intel Xe, opt-in:** `OCAK_VK_ATTN_SG16=1` tries a faster prompt attention. We have no Intel card, so please tell us how it does.\n\n### Other fixes\n- **Drafts could change the text** of MoE models that fit in video memory, and of GLM and Xing. They now give exactly the same answer as without drafts.\n- A model that computes nonsense numbers now reports an error and does not go on with random words, on Vulkan, HIP and the CPU (#39, #48). One such case, in the Qwen3.5 family, is fixed (#40).\n- Sliding-window models: drafted tokens are counted correctly in the chat memory (#33).\n- `ocak-cpu` builds on ARM (#29), and Ocak builds without a GPU backend again (#31).\n\n### Good to know\n- With a picture in the chat, the Qwen3.5 family reads the whole chat again on every turn (1 to 2.5 seconds on a 27B model). These models read pictures on Vulkan and the CPU, not on HIP.\n- Greedy answers can be worded differently than in v0.19.0 on models that run partly on the CPU.\n- `OCAK_CPU_SPIN=1` can make answers on the CPU 4-10% faster on an idle laptop. Leave it off when other programs are busy.\n- **Known issue:** gpt-oss gives poor answers in JSON mode (`response_format`), as in v0.19.0. Until this is fixed, ask for JSON in the prompt without that option.\n\n### Not tested\n- We compa", "release_date": "2026-12-27T10:28:49Z", "release_url": "https://github.com/Mechres/ocak/releases/tag/v0.20.0", "release_prerelease": false, "release_assets": [{"name": "ocak-v0.20.0-x86_64-linux.tar.gz", "size": 19560734, "url": "https://github.com/Mechres/ocak/releases/download/v0.20.0/ocak-v0.20.0-x86_64-linux.tar.gz"}, {"name": "ocak-v0.20.0-x86_64-windows.zip", "size": 23153101, "url": "https://github.com/Mechres/ocak/releases/download/v0.20.0/ocak-v0.20.0-x86_64-windows.zip"}, {"name": "SHA256SUMS.txt", "size": 197, "url": "https://github.com/Mechres/ocak/releases/download/v0.20.0/SHA256SUMS.txt"}], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-28T09:49:09Z", 143]], "last_pushed": "2026-12-28T08:30:27Z", "snapshots": [{"at": "2026-12-28T09:49:09Z", "stars": 143}], "langs": []};</script>
 
 </main>
 <footer>

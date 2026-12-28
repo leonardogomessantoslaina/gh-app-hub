@@ -59,7 +59,7 @@
         <div>
           <h1>AutoAR</h1>
           <div class="muted">h0tak88r · h0tak88r/AutoAR</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v7.22.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,14 +83,31 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v7.22.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/h0tak88r/AutoAR/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar AutoAR no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Go), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Go e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git golang
 git clone https://github.com/h0tak88r/AutoAR.git
 cd AutoAR</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/h0tak88r/AutoAR/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v7.22.0</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/h0tak88r/AutoAR/releases/tag/v7.22.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">AutoAR v7.22.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## Summary
+
+- **Scan Nodes** (Settings ▸ Scans &amp; Timeouts, MCP `scan_nodes`, admin only): other servers run the scans, so that the main server sends no scan traffic. A node needs SSH with a key and Docker.
+- **Every scan type** of the Scans page runs there: AutoAR starts its own image on the node, sends the job over SSH and gets logs, live hits and result files back while the scan runs. Nuclei sweeps send one batch after the other, so checkpoints, Pause and Resume stay as they are.
+- **No fallback**: while a node is on, a scan that no node can take fails and says why. With all nodes off, scans run on the main server as before.
+- **Limited database access**: one login per scan through the SSH connection, dropped afterwards. It reaches targets, subdomains, ports and the progress of scans. It cannot read settings, users, findings, platform accounts or money.
+- Replaces the first draft of this pull request, which ran only nuclei and lost results. SSH host keys are checked, remote commands are fixed texts, and files from a node can only land in the folders of its own scan.
+
+Hunts, the monitors, the fingerprinting of live hosts and re-checks of findings still run on the main server.
+
+Also: the Claude Plans and Anthropic Keys lists in Settings used styles that do not exist; they look like the rest of the page now.
+
+## Test plan
+
+- End-to-end tests with an SSH server and real worker processes: a whole scan, failure, panic, crash, killed process, cancel, no usable node, changed host key, files and settings a node may not write, sweeps in batches, every scan type
+- Tests of the database login: what it may do, what it may not, and that it is gone afterwards
+- The real image started by a real Docker: a nuclei hit and a scan that writes through the restricted login; no container stays behind
+- Page tests of the Settings section</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/h0tak88r/AutoAR/releases/download/v7.22.0/autoar-v7.22.0-linux-amd64.tar.gz" download rel="noopener">⬇ autoar-v7.22.0-linux-amd64.tar.gz</a><span class="muted">106,1 MB</span></li><li class="asset-item"><a href="https://github.com/h0tak88r/AutoAR/releases/download/v7.22.0/autoar-v7.22.0-linux-amd64.zip" download rel="noopener">⬇ autoar-v7.22.0-linux-amd64.zip</a><span class="muted">106,1 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -109,7 +126,7 @@ cd AutoAR</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 399 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 399 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -120,7 +137,7 @@ cd AutoAR</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/h0tak88r/AutoAR" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "h0tak88r/AutoAR", "name": "AutoAR", "owner": "h0tak88r", "description": "Reconnaissance, vulnerability scanning, findings, Ai Bug Hunting and reporting for authorized security testing.", "html_url": "https://github.com/h0tak88r/AutoAR", "homepage": "", "stars": 399, "forks": 80, "language": "Go", "topics": ["ai-bug-finder", "ai-pentest-agent", "ai-pentesting-tool", "asm", "attack-surface-managment", "automation", "bash", "bughunting", "cybersecurity", "pentesting", "scanning"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/108616378?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:11Z", "last_synced": "2026-12-28T10:08:45Z", "last_pushed": "2026-12-28T09:01:22Z", "created_at": "2024-06-24T18:40:23Z", "updated_at": "2026-12-26T08:19:39Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 399, "forks": 80, "issues": 3, "at": "2026-12-28T02:47:59Z"}, {"stars": 399, "forks": 80, "issues": 3, "at": "2026-12-28T10:08:36Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "h0tak88r/AutoAR", "name": "AutoAR", "owner": "h0tak88r", "description": "Reconnaissance, vulnerability scanning, findings, Ai Bug Hunting and reporting for authorized security testing.", "html_url": "https://github.com/h0tak88r/AutoAR", "homepage": "", "stars": 399, "forks": 80, "language": "Go", "topics": ["ai-bug-finder", "ai-pentest-agent", "ai-pentesting-tool", "asm", "attack-surface-managment", "automation", "bash", "bughunting", "cybersecurity", "pentesting", "scanning"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/108616378?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:11Z", "last_synced": "2026-12-28T10:46:40Z", "last_pushed": "2026-12-28T09:01:22Z", "created_at": "2024-06-24T18:40:23Z", "updated_at": "2026-12-26T08:19:39Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:47:40Z", "release_tag": "v7.22.0", "release_name": "AutoAR v7.22.0", "release_body": "## Summary\n\n- **Scan Nodes** (Settings ▸ Scans & Timeouts, MCP `scan_nodes`, admin only): other servers run the scans, so that the main server sends no scan traffic. A node needs SSH with a key and Docker.\n- **Every scan type** of the Scans page runs there: AutoAR starts its own image on the node, sends the job over SSH and gets logs, live hits and result files back while the scan runs. Nuclei sweeps send one batch after the other, so checkpoints, Pause and Resume stay as they are.\n- **No fallback**: while a node is on, a scan that no node can take fails and says why. With all nodes off, scans run on the main server as before.\n- **Limited database access**: one login per scan through the SSH connection, dropped afterwards. It reaches targets, subdomains, ports and the progress of scans. It cannot read settings, users, findings, platform accounts or money.\n- Replaces the first draft of this pull request, which ran only nuclei and lost results. SSH host keys are checked, remote commands are fixed texts, and files from a node can only land in the folders of its own scan.\n\nHunts, the monitors, the fingerprinting of live hosts and re-checks of findings still run on the main server.\n\nAlso: the Claude Plans and Anthropic Keys lists in Settings used styles that do not exist; they look like the rest of the page now.\n\n## Test plan\n\n- End-to-end tests with an SSH server and real worker processes: a whole scan, failure, panic, crash, killed process, cancel, no usable node, changed host key, files and settings a node may not write, sweeps in batches, every scan type\n- Tests of the database login: what it may do, what it may not, and that it is gone afterwards\n- The real image started by a real Docker: a nuclei hit and a scan that writes through the restricted login; no container stays behind\n- Page tests of the Settings section", "release_date": "2026-12-28T09:02:59Z", "release_url": "https://github.com/h0tak88r/AutoAR/releases/tag/v7.22.0", "release_prerelease": 0, "release_assets": [{"name": "autoar-v7.22.0-linux-amd64.tar.gz", "size": 111293655, "url": "https://github.com/h0tak88r/AutoAR/releases/download/v7.22.0/autoar-v7.22.0-linux-amd64.tar.gz"}, {"name": "autoar-v7.22.0-linux-amd64.zip", "size": 111295685, "url": "https://github.com/h0tak88r/AutoAR/releases/download/v7.22.0/autoar-v7.22.0-linux-amd64.zip"}], "android_stores": [], "snapshots": [{"stars": 399, "forks": 80, "issues": 3, "at": "2026-12-28T02:47:59Z"}, {"stars": 399, "forks": 80, "issues": 3, "at": "2026-12-28T10:08:36Z"}, {"stars": 399, "forks": 80, "issues": 3, "at": "2026-12-28T10:46:18Z"}], "langs": []};</script>
 
 </main>
 <footer>
