@@ -37,6 +37,7 @@ def rebuild(out):
 
     # 1) detalhes: reescreve só as páginas que já existem, a partir do JSON de cada app
     n_detail = 0
+    growth_map = {}
     for a in items:
         full = a["full_name"]
         jp = os.path.join(docs, "data", "apps", f"{full}.json")
@@ -46,6 +47,10 @@ def rebuild(out):
         with open(jp, encoding="utf-8") as f:
             detail = json.load(f)
         detail.pop("status", None)
+        sg = bs.compute_star_growth(detail.get("snapshots") or [])
+        if sg > 0:
+            growth_map[full] = sg
+            a["sg"] = sg
         # dados antigos podem não ter os campos de APK/release no JSON de detalhe:
         # completa a partir do item do catálogo, sem quebrar a reconstrução
         for k in ("apk_url", "apk_name", "apk_size", "apk_version", "apk_checked_at",
@@ -57,7 +62,8 @@ def rebuild(out):
         bs.build_detail(docs, detail)
         n_detail += 1
 
-    # 2) listagem + assets + IA + feed de notificações + pré-render
+    # 2) índice compacto (3G/4G/5G) + listagem + assets + IA + feed + pré-render
+    bs.build_compact_index(docs, items, growth_map=growth_map)
     bs.build_index(docs, stats, items)
     bs.build_assets(docs)
     bs.build_ai(docs, apk_map={a["full_name"]: a for a in items if a.get("apk_url") or a.get("release_tag")})

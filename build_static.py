@@ -279,6 +279,8 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
         if (is_home or page == "ai") else ""
     )
 
+    preload_home = '<link rel="preload" as="fetch" href="./data/apps-index.json" crossorigin>\n' if is_home else ""
+
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -287,7 +289,8 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 <meta name="color-scheme" content="light dark">
 <script>try{{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}}catch(e){{}}</script>
 <title>{esc(title)}</title>
-<link rel="stylesheet" href="{root}style.css" onerror="this.onerror=null;this.href='{abs_root}style.css'">
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+{preload_home}<link rel="stylesheet" href="{root}style.css" onerror="this.onerror=null;this.href='{abs_root}style.css'">
 <link rel="manifest" href="{root}manifest.json">
 <meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -329,6 +332,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
   </div>
 </section>
 <main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
 {_apk_banner(root) if banner else ""}
 {body}
 </main>
@@ -413,16 +417,21 @@ def _card(a):
     name = a.get("name") or ""
     fn = a.get("full_name") or ""
     initial = esc((name or fn or "A")[:1].upper())
-    avatar = (f'<img src="{esc(a["owner_avatar"])}" alt="" width="46" height="46" loading="lazy">'
-              if a.get("owner_avatar") else f'<span class="app-monogram" aria-hidden="true">{initial}</span>')
+    av_url = a.get("owner_avatar") or ""
+    if av_url and "avatars.githubusercontent.com" in av_url and "s=" not in av_url:
+        av_url += ("&s=96" if "?" in av_url else "?s=96")
+    avatar = (f'<img src="{esc(av_url)}" alt="" width="46" height="46" loading="lazy" decoding="async">'
+              if av_url else f'<span class="app-monogram" aria-hidden="true">{initial}</span>')
     detail_href = f"app/{esc(fn)}/index.html"
+    sg = int(a.get("sg") or 0)
+    sg_html = f'<span class="tag trend-tag" title="Crescimento recente de estrelas">🔥 +{fmt(sg)}</span>' if sg > 0 else ""
     return f"""<article class="card">
     <a class="card-top" href="{detail_href}" title="Abrir página de {esc(name)} (detalhes, último release e APK)">
       {avatar}
       <div><h3>{esc(name)}</h3><div class="muted">{esc(owner)}</div></div>
     </a>
     <p class="desc">{d}</p>
-    <div class="tags">{install_mode_badge(a)}{lang}{topics}</div>
+    <div class="tags">{install_mode_badge(a)}{sg_html}{lang}{topics}</div>
     <div class="card-foot">
       <span title="estrelas">★ {fmt(a.get("stars"))}</span>
       <span title="forks">⑂ {fmt(a.get("forks"))}</span>
@@ -517,7 +526,8 @@ def build_index(out, stats, apps):
     </div>
 
     <div class="seg" id="sort-seg" role="group" aria-label="Ordenar por">
-      <button type="button" data-sort="stars" class="active">Em alta</button>
+      <button type="button" data-sort="stars" class="active">Estrelas</button>
+      <button type="button" data-sort="trending">🔥 Em alta</button>
       <button type="button" data-sort="updated">Atualizados</button>
       <button type="button" data-sort="new">Novos</button>
       <button type="button" data-sort="forks">Forks</button>
@@ -547,6 +557,16 @@ def build_index(out, stats, apps):
     </select>
     <label class="meta-check"><input type="checkbox" id="only-release"> 🏷️ Com release</label>
     <button type="button" class="btn tiny" id="btn-clear-filters" hidden>✕ Limpar filtros</button>
+  </div>
+
+  <div class="library-tools" id="library-tools" role="region" aria-label="Backup e sincronização da Biblioteca" hidden>
+    <span class="muted">Sincronize sua Biblioteca entre PC e Android:</span>
+    <div class="library-tools-actions">
+      <button type="button" class="btn tiny tonal" id="btn-fav-export">⬇ Exportar (.json)</button>
+      <button type="button" class="btn tiny tonal" id="btn-fav-import">⬆ Importar (.json)</button>
+      <input type="file" id="fav-import-file" accept=".json,application/json" hidden>
+      <button type="button" class="btn tiny" id="btn-fav-share">🔗 Compartilhar lista</button>
+    </div>
   </div>
 
   <div class="result-bar">
@@ -1093,6 +1113,14 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
     </details>
   </section>
 
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
   {langbar}
   {chart}
 </section>
@@ -1113,8 +1141,8 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 
 # ---------------------------------------------------------------- assets
-SW_JS = """/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v17";
+SW_JS = """/* GitHub App Hub – static PWA service worker (fast 3G/4G/5G) */
+const CACHE = "gh-hub-static-v18";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -1128,8 +1156,23 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  // rede primeiro, sem cache HTTP, para uma visita nunca ver catálogo velho
-  const fresh = req.mode === "navigate" || url.pathname.endsWith(".json") || url.pathname.endsWith(".html");
+  const p = url.pathname;
+  // Stale-while-revalidate para ativos estáticos e índices compactos (instantâneo no 3G/4G/5G)
+  const swr = p.endsWith("apps-index.json") || p.endsWith("ai-index.json") || p.endsWith("stats.json")
+    || p.endsWith(".css") || p.endsWith(".js") || p.endsWith(".png");
+  if (swr) {
+    e.respondWith(
+      caches.open(CACHE).then((cache) => cache.match(req, { ignoreSearch: true }).then((cached) => {
+        const net = fetch(req).then((res) => {
+          if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
+          return res;
+        }).catch(() => cached || new Response("", { status: 504, statusText: "offline" }));
+        return cached || net;
+      }))
+    );
+    return;
+  }
+  const fresh = req.mode === "navigate" || p.endsWith(".json") || p.endsWith(".html");
   e.respondWith(
     fetch(req, fresh ? { cache: "no-store" } : undefined).then((res) => {
       if (res && res.ok) {
@@ -1302,7 +1345,47 @@ def build_ai(out, apk_map=None):
 .ai-chip .n{color:var(--muted);font-size:11px;margin-left:2px}
 </style>
 """
-    data_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")
+    compact_ai = []
+    for x in items:
+        inst = platform_installers(x)
+        pl = {k: {"fmt": v["fmt"], "size": v.get("size") or 0}
+              for k, v in inst.items() if k in ("windows", "linux", "macos")}
+        av = x.get("owner_avatar") or ""
+        if av and "avatars.githubusercontent.com" in av and "s=" not in av:
+            av += ("&s=96" if "?" in av else "?s=96")
+        row = {
+            "full_name": x.get("full_name"),
+            "name": x.get("name"),
+            "owner": x.get("owner"),
+            "description": (x.get("description") or "")[:190],
+            "html_url": x.get("html_url"),
+            "homepage": x.get("homepage") or "",
+            "owner_avatar": av,
+            "language": x.get("language"),
+            "topics": (x.get("topics") or [])[:5],
+            "stars": x.get("stars") or 0,
+            "forks": x.get("forks") or 0,
+            "created_at": x.get("created_at"),
+            "pushed_at": x.get("pushed_at"),
+            "group": x.get("group") or "model",
+            "category": x.get("category") or "texto",
+        }
+        if x.get("apk_url"):
+            row["apk_url"] = x["apk_url"]
+            if x.get("apk_size"):
+                row["apk_size"] = x["apk_size"]
+            if x.get("apk_version"):
+                row["apk_version"] = x["apk_version"]
+        if pl:
+            row["pl"] = pl
+        compact_ai.append(row)
+
+    compact_payload = {
+        "updated_at": state.get("updated_at"),
+        "categories": CATEGORIES,
+        "items": compact_ai,
+    }
+    data_json = json.dumps(compact_payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")
     body = f"<script>window.__AI_DATA__ = {data_json};</script>\n" + body
     html = _base_html("../", "Compilado de IA — LLMs e Modelos de IA · GitHub App Hub", body,
                       extra_head=extra_css, page="ai")
@@ -1313,6 +1396,8 @@ def build_ai(out, apk_map=None):
     os.makedirs(os.path.join(out, "data"), exist_ok=True)
     with open(os.path.join(out, "data", "ai.json"), "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(out, "data", "ai-index.json"), "w", encoding="utf-8") as f:
+        json.dump(compact_payload, f, ensure_ascii=False, separators=(",", ":"))
 
     # a página já tem o payload inline (data_tag); só falta o script da interface
     script = '<script src="../ai_site.js"></script>'
@@ -1417,6 +1502,11 @@ def build_feed(out, apps, generated_at=None):
     ]
     feed = {
         "generated_at": gen_at,
+        "app_hub": {
+            "version": APP_VERSION,
+            "code": int(APP_VERSION_CODE),
+            "apk_url": "https://leonardogomessantoslaina.github.io/gh-app-hub/downloads/app-hub.apk",
+        },
         "total_apps": len(apps),
         "total_apk": len(apk_apps),
         "total_windows": win_n,
@@ -1430,6 +1520,88 @@ def build_feed(out, apps, generated_at=None):
     with open(os.path.join(out, "data", "feed.json"), "w", encoding="utf-8") as f:
         json.dump(feed, f, ensure_ascii=False, separators=(",", ":"))
     return feed
+
+
+def compute_star_growth(snapshots):
+    """Return positive star growth over the last ~7 days (or available snapshot span)."""
+    if not snapshots or len(snapshots) < 2:
+        return 0
+    latest = snapshots[-1]
+    latest_stars = int(latest.get("stars") or 0)
+    if latest_stars <= 0:
+        return 0
+    from datetime import timedelta
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    base_stars = None
+    for s in snapshots:
+        at = s.get("at") or ""
+        if at >= cutoff:
+            base_stars = int(s.get("stars") or 0)
+            break
+    if base_stars is None:
+        base_stars = int(snapshots[0].get("stars") or 0)
+    return max(0, latest_stars - base_stars)
+
+
+def compact_app_entry(a, star_growth=0):
+    """Build an ultra-light listing record for data/apps-index.json (fast on 3G/4G/5G)."""
+    inst = platform_installers(a)
+    pl = {k: {"fmt": v["fmt"], "size": v.get("size") or 0}
+          for k, v in inst.items() if k in ("windows", "linux", "macos")}
+    av = a.get("owner_avatar") or ""
+    if av and "avatars.githubusercontent.com" in av and "s=" not in av:
+        av += ("&s=96" if "?" in av else "?s=96")
+    row = {
+        "full_name": a.get("full_name") or "",
+        "name": a.get("name") or "",
+        "owner": a.get("owner") or "",
+        "description": (a.get("description") or "")[:190],
+        "html_url": a.get("html_url") or "",
+        "stars": int(a.get("stars") or 0),
+        "forks": int(a.get("forks") or 0),
+    }
+    if a.get("homepage"):
+        row["homepage"] = a["homepage"]
+    if av:
+        row["owner_avatar"] = av
+    if a.get("language"):
+        row["language"] = a["language"]
+    if a.get("license"):
+        row["license"] = a["license"]
+    topics = (a.get("topics") or [])[:6]
+    if topics:
+        row["topics"] = topics
+    if a.get("first_seen"):
+        row["first_seen"] = a["first_seen"]
+    if a.get("last_pushed"):
+        row["last_pushed"] = a["last_pushed"]
+    if a.get("apk_url"):
+        row["apk_url"] = a["apk_url"]
+        if a.get("apk_size"):
+            row["apk_size"] = a["apk_size"]
+        if a.get("apk_version"):
+            row["apk_version"] = a["apk_version"]
+    if a.get("release_tag"):
+        row["release_tag"] = a["release_tag"]
+    if pl:
+        row["pl"] = pl
+    sg = int(star_growth if star_growth is not None else (a.get("sg") or 0))
+    if sg > 0:
+        row["sg"] = sg
+    return row
+
+
+def build_compact_index(out, apps, growth_map=None):
+    """Write lightweight data/apps-index.json (~85% smaller than apps.json) for 3G/4G/5G."""
+    out = os.path.abspath(out)
+    os.makedirs(os.path.join(out, "data"), exist_ok=True)
+    gm = growth_map or {}
+    sorted_apps = sorted(apps, key=lambda a: -(a.get("stars") or 0))
+    compact = [compact_app_entry(a, gm.get(a.get("full_name"), a.get("sg") or 0)) for a in sorted_apps]
+    payload = {"total": len(compact), "items": compact}
+    with open(os.path.join(out, "data", "apps-index.json"), "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+    return payload
 
 
 # ---------------------------------------------------------------- main
@@ -1468,22 +1640,28 @@ def build(out):
     for a in apps:
         a.pop("status", None)
 
-    with open(os.path.join(out, "data", "apps.json"), "w", encoding="utf-8") as f:
-        json.dump({"total": len(apps), "items": apps}, f, ensure_ascii=False)
-    with open(os.path.join(out, "data", "stats.json"), "w", encoding="utf-8") as f:
-        json.dump(stats, f, ensure_ascii=False)
-
+    growth_map = {}
     for a in apps:
         detail = db.get_app(a["full_name"])
         if not detail:
             continue
         detail.pop("status", None)
+        sg = compute_star_growth(detail.get("snapshots") or [])
+        if sg > 0:
+            growth_map[a["full_name"]] = sg
+            a["sg"] = sg
         build_detail(out, detail)
         p = os.path.join(out, "data", "apps", f"{a['full_name']}.json")
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8") as f:
             json.dump(detail, f, ensure_ascii=False)
 
+    with open(os.path.join(out, "data", "apps.json"), "w", encoding="utf-8") as f:
+        json.dump({"total": len(apps), "items": apps}, f, ensure_ascii=False)
+    with open(os.path.join(out, "data", "stats.json"), "w", encoding="utf-8") as f:
+        json.dump(stats, f, ensure_ascii=False)
+
+    build_compact_index(out, apps, growth_map=growth_map)
     build_index(out, stats, apps)
     build_assets(out)
     build_ai(out, apk_map={a["full_name"]: a for a in apps if a.get("apk_url") or a.get("release_tag")})
@@ -1497,60 +1675,44 @@ def build(out):
 
 # ---------------------------------------------------------------- render sem JS + auto-recuperação de CSS
 _RENDER_GRID_JS = r"""
-(function(){var R=window.__APPS__;if(!R)return;var A=Array.isArray(R)?R:(R.items||[]);var ROOT=window.__ROOT__||"./";
-var WT={webapp:1,"web-app":1,pwa:1,"self-hosted":1,selfhosted:1,dashboard:1,web:1,website:1,frontend:1,nextjs:1,react:1,vue:1,svelte:1};
-function f(n){return Number(n||0).toLocaleString("pt-BR");}
-function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];});}
-function isW(a){var hp=(a.homepage||"").trim().toLowerCase();if(hp.indexOf("http")===0&&!(hp.indexOf("github.com/")>-1&&hp.indexOf("github.io")<0))return true;return (a.topics||[]).some(function(t){return !!WT[String(t).toLowerCase()];});}
-function mb(a){if(a.apk_url)return '<span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar">⬇ APK</span>';if(isW(a))return '<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span>';return '<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span>';}
-function card(a){var l=a.language?'<span class="tag lang" style="--c:'+((window.LANG_COLORS||{})[a.language]||"#888")+'">'+e(a.language)+'</span>':"";
-var li=a.license?'<span class="muted">'+e(a.license)+'</span>':"";
-var t=(a.topics||[]).slice(0,3).map(function(x){return '<span class="tag">#'+e(x)+'</span>';}).join("");
-var d=(a.description||"");var dd=e(d.slice(0,160))+(d.length>160?"…":"");
-var href=ROOT+'app/'+e(a.full_name)+'/index.html';
-return '<article class="card"><a class="card-top" href="'+href+'" title="Abrir página de '+e(a.name)+' (detalhes, último release e APK)">'+(a.owner_avatar?'<img src="'+e(a.owner_avatar)+'" alt="" width="38" height="38" loading="lazy">':"")+'<div><h3>'+e(a.name)+'</h3><div class="muted">'+e(a.owner)+'/'+e(a.name)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags">'+mb(a)+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(a.stars)+'</span><span title="forks">⑂ '+f(a.forks)+'</span>'+li+'<span class="spacer"></span><button type="button" class="btn tiny fav-btn" data-fav="'+e(a.full_name)+'" aria-pressed="false" title="Salvar nos favoritos">☆</button><a class="btn tiny" href="'+href+'">Ver detalhes</a><a class="btn tiny" href="'+e(a.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
-var s=(A.slice().sort(function(x,y){return (y.stars||0)-(x.stars||0);}));var g=document.getElementById("grid");
-if(g&&!g.children.length){g.innerHTML=s.slice(0,60).map(card).join("");}
-var rc=document.getElementById("result-count");if(rc&&!rc.textContent)rc.textContent=f(s.length)+" aplicações no catálogo";
-})();"""
+(function(){var R=window.__APPS_TOP__||window.__APPS__;if(!R)return;var A=Array.isArray(R)?R:(R.items||[]);var g=document.getElementById("grid");
+var rc=document.getElementById("result-count");if(rc&&!rc.textContent&&A.length)rc.textContent=Number(R.total||A.length).toLocaleString("pt-BR")+" aplicativos no catálogo";})();"""
 
 _RENDER_MODEL_JS = r"""
-(function(){try{var D=window.__AI_DATA__;if(!D||!D.items)return;var ROOT=window.__ROOT__||"../";var CC={texto:"#2f81f7",codigo:"#3fb950",vlm:"#bc8cff",slm:"#39c5cf",imagem:"#f778ba",visao:"#58a6ff",audio:"#d29922",video:"#ff7b72",embeddings:"#a5d6ff",rl:"#56d364"};
-var WT={webapp:1,"web-app":1,pwa:1,"self-hosted":1,selfhosted:1,dashboard:1,web:1,website:1,frontend:1,nextjs:1,react:1,vue:1,svelte:1};
-function f(n){return Number(n||0).toLocaleString("pt-BR");}
-function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];});}
-function isW(a){var hp=(a.homepage||"").trim().toLowerCase();if(hp.indexOf("http")===0&&!(hp.indexOf("github.com/")>-1&&hp.indexOf("github.io")<0))return true;return (a.topics||[]).some(function(t){return !!WT[String(t).toLowerCase()];});}
-function mb(a){if(a.apk_url)return '<span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar">⬇ APK</span>';if(isW(a))return '<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span>';return '<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span>';}
-var items=D.items.filter(function(x){return x.group==="llm";}).sort(function(a,b){return (b.stars||0)-(a.stars||0);});
-function card(x){var l=x.language?'<span class="tag lang" style="--c:'+((window.LANG_COLORS||{})[x.language]||"#888")+'">'+e(x.language)+'</span>':"";
-var lab=(D.categories[x.category]||{}).label||x.category;var col=CC[x.category]||"#2f81f7";
-var t=(x.topics||[]).slice(0,3).map(function(z){return '<span class="tag">#'+e(z)+'</span>';}).join("");
-var d=(x.description||"");var dd=e(d.slice(0,170))+(d.length>170?"…":"");
-var href=ROOT+'ia/app/'+e(x.full_name)+'/index.html';
-return '<article class="card" data-fn="'+e(x.full_name)+'"><a class="card-top" href="'+href+'" title="Abrir página de '+e(x.name)+' (detalhes, último release e APK)">'+(x.owner_avatar?'<img src="'+e(x.owner_avatar)+'" alt="" width="38" height="38" loading="lazy">':"")+'<div><h3>'+e(x.name)+'</h3><div class="muted">'+e(x.owner)+'</div></div></a><p class="desc">'+dd+'</p><div class="tags"><span class="tag" style="color:'+col+';border-color:'+col+'">'+e(lab)+'</span>'+mb(x)+l+t+'</div><div class="card-foot"><span title="estrelas">★ '+f(x.stars)+'</span><span title="forks">⑂ '+f(x.forks)+'</span><span class="spacer"></span><button type="button" class="btn tiny fav-btn" data-fav="'+e(x.full_name)+'" aria-pressed="false" title="Salvar nos favoritos">☆</button><a class="btn tiny" href="'+href+'">Ver detalhes</a><a class="btn tiny" href="'+e(x.html_url)+'" target="_blank" rel="noopener">Ver no GitHub ↗</a></div></article>';}
-var g=document.getElementById("ai-grid");if(g&&!g.children.length)g.innerHTML=items.slice(0,60).map(card).join("");
-var c=document.getElementById("ai-count");if(c&&!c.textContent)c.textContent=f(items.length)+" LLMs encontrados";
-}catch(__e){console.error(__e);}})();"""
+(function(){var D=window.__AI_DATA__;if(!D||!D.items)return;var c=document.getElementById("ai-count");
+if(c&&!c.textContent){var n=D.items.filter(function(x){return x.group==="llm";}).length;c.textContent=Number(n).toLocaleString("pt-BR")+" LLMs encontrados";}})();"""
 
 
 def prerender(out):
-    """Pré-renderiza os primeiros cartões no HTML para carregamento rápido mesmo sem JS.
+    """Pré-renderiza os primeiros 60 cartões no HTML para abertura instantânea no 3G/4G/5G.
 
-    Lê data/apps.json e data/ai.json (mesmos dados do front-end) e gera os
-    primeiros 60 cartões em Python; o restante carrega progressivamente no front.
+    Mantém index.html e ia/index.html abaixo de ~100 KB (sem embutir 15 MB de JSON no HTML):
+    os primeiros 60 cartões já aparecem prontos no HTML e o restante vem de data/apps-index.json.
     """
     out = os.path.abspath(out)
     home_cards = ai_cards = ""
-    dp = os.path.join(out, "data", "apps.json")
-    if os.path.isfile(dp):
-        with open(dp, encoding="utf-8") as f:
+    top_compact = {"total": 0, "items": []}
+
+    idx_path = os.path.join(out, "data", "apps-index.json")
+    full_path = os.path.join(out, "data", "apps.json")
+    src_path = idx_path if os.path.isfile(idx_path) else full_path
+    if os.path.isfile(src_path):
+        with open(src_path, encoding="utf-8") as f:
             d = json.load(f)
         items = d.get("items", []) if isinstance(d, dict) else d
         items = sorted(items, key=lambda a: -(a.get("stars") or 0))
-        home_cards = "".join(_card(a) for a in items[:60])
+        top60 = items[:60]
+        home_cards = "".join(_card(a) for a in top60)
         if not home_cards:
             home_cards = '<p class="empty">Nenhuma aplicação ainda.</p>'
-    ap = os.path.join(out, "data", "ai.json")
+        top_compact = {
+            "total": len(items),
+            "items": [compact_app_entry(a) if "pl" not in a else a for a in top60],
+        }
+
+    ap = os.path.join(out, "data", "ai-index.json")
+    if not os.path.isfile(ap):
+        ap = os.path.join(out, "data", "ai.json")
     if os.path.isfile(ap):
         with open(ap, encoding="utf-8") as f:
             d = json.load(f)
@@ -1558,34 +1720,33 @@ def prerender(out):
         items = sorted(items, key=lambda x: -(x.get("stars") or 0))
         ai_cards = "".join(_ai_card(x, d.get("categories", {})) for x in items[:60])
 
-    targets = (
-        ("index.html", "<!--PRERENDER_GRID-->", "data/apps.json", "__APPS__", _RENDER_GRID_JS, home_cards),
-        ("ia/index.html", "<!--PRERENDER_AI-->", "data/ai.json", "__AI_DATA__", _RENDER_MODEL_JS, ai_cards),
-    )
-    for page, marker, data_file, key, renderer, cards in targets:
-        fp = os.path.join(out, page)
-        if not os.path.isfile(fp):
-            continue
-        with open(fp, encoding="utf-8") as f:
+    # Home: injeta os 60 cartões pré-renderizados + apenas top 60 compactos (~25 KB) para interatividade imediata
+    home_fp = os.path.join(out, "index.html")
+    if os.path.isfile(home_fp):
+        with open(home_fp, encoding="utf-8") as f:
             h = f.read()
-        if marker in h:
-            h = h.replace(marker, cards, 1)
-        dp = os.path.join(out, data_file)
-        if os.path.isfile(dp):
-            with open(dp, encoding="utf-8") as f:
-                data = json.load(f)
-        else:
-            data = {"items": []}
-        payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-        payload = payload.replace("</", "<\\/").replace("<!--", "<\\!--")
+        if "<!--PRERENDER_GRID-->" in h:
+            h = h.replace("<!--PRERENDER_GRID-->", home_cards, 1)
+        payload = json.dumps(top_compact, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")
         close = h.rfind("</body>")
-        if close < 0:
-            continue
-        pre = ("window." + key + "=window." + key + "||" + payload + ";" if key == "__APPS__" else
-               "if(!window." + key + "){window." + key + "=" + payload + ";}")
-        snip = "<script>" + pre + renderer + "</script>"
-        h = h[:close] + snip + "\n" + h[close:]
-        with open(fp, "w", encoding="utf-8") as f:
+        if close >= 0:
+            snip = f"<script>window.__APPS_TOP__={payload};{_RENDER_GRID_JS}</script>"
+            h = h[:close] + snip + "\n" + h[close:]
+        with open(home_fp, "w", encoding="utf-8") as f:
+            f.write(h)
+
+    # IA: injeta os 60 cartões pré-renderizados sem duplicar window.__AI_DATA__ (que já vem compacto de build_ai)
+    ai_fp = os.path.join(out, "ia", "index.html")
+    if os.path.isfile(ai_fp):
+        with open(ai_fp, encoding="utf-8") as f:
+            h = f.read()
+        if "<!--PRERENDER_AI-->" in h:
+            h = h.replace("<!--PRERENDER_AI-->", ai_cards, 1)
+        close = h.rfind("</body>")
+        if close >= 0:
+            snip = f"<script>{_RENDER_MODEL_JS}</script>"
+            h = h[:close] + snip + "\n" + h[close:]
+        with open(ai_fp, "w", encoding="utf-8") as f:
             f.write(h)
 
 
@@ -1602,8 +1763,11 @@ def _ai_card(x, cats):
     desc = x.get("description") or ""
     dd = esc(desc[:170]) + ("…" if len(desc) > 170 else "")
     initial = esc(((x.get("name") or x.get("full_name") or "I")[:1]).upper())
-    av = (f'<img src="{esc(x["owner_avatar"])}" alt="" width="46" height="46" loading="lazy">'
-          if x.get("owner_avatar") else f'<span class="app-monogram" aria-hidden="true">{initial}</span>')
+    av_url = x.get("owner_avatar") or ""
+    if av_url and "avatars.githubusercontent.com" in av_url and "s=" not in av_url:
+        av_url += ("&s=96" if "?" in av_url else "?s=96")
+    av = (f'<img src="{esc(av_url)}" alt="" width="46" height="46" loading="lazy" decoding="async">'
+          if av_url else f'<span class="app-monogram" aria-hidden="true">{initial}</span>')
     fn = x.get("full_name") or ""
     detail_href = f'../ia/app/{esc(fn)}/index.html'
     return (f'<article class="card" data-fn="{esc(fn)}">'

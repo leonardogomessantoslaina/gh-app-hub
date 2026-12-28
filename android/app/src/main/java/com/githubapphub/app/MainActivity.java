@@ -8,6 +8,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.net.ConnectivityManager;
@@ -157,7 +158,7 @@ public class MainActivity extends AppCompatActivity {
         s.setBuiltInZoomControls(false);
         s.setDisplayZoomControls(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
-        s.setUserAgentString(s.getUserAgentString() + " GitHubAppHub/1.3 Android");
+        s.setUserAgentString(s.getUserAgentString() + " GitHubAppHub/1.4 Android");
 
         web.addJavascriptInterface(new HubBridge(), "AndroidHub");
 
@@ -641,6 +642,22 @@ public class MainActivity extends AppCompatActivity {
         @JavascriptInterface
         public void requestNotificationPermission() {
             runOnUiThread(() -> maybeRequestNotificationPermission(true));
+        }
+
+        @JavascriptInterface
+        public String getAppVersionInfo() {
+            try {
+                PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+                long code = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                        ? pi.getLongVersionCode()
+                        : pi.versionCode;
+                JSONObject obj = new JSONObject();
+                obj.put("version", pi.versionName == null ? "" : pi.versionName);
+                obj.put("code", code);
+                return obj.toString();
+            } catch (Exception e) {
+                return "{\"version\":\"\",\"code\":0}";
+            }
         }
     }
 

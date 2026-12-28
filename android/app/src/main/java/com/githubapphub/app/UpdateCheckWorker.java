@@ -7,6 +7,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
@@ -59,6 +60,7 @@ public class UpdateCheckWorker extends Worker {
     public static final String KEY_LAST_CHECK = "last_check_at";
     public static final String KEY_LAST_RESULT = "last_result";
     public static final String KEY_PERM_ASKED = "notif_perm_asked";
+    public static final String KEY_NOTIFIED_APP_CODE = "notified_app_code";
 
     public static final String CHANNEL_RELEASES = "hub_releases";
     public static final String CHANNEL_NEW_APPS = "hub_new_apps";
@@ -69,6 +71,7 @@ public class UpdateCheckWorker extends Worker {
 
     private static final int NOTIF_ID_RELEASES = 1001;
     private static final int NOTIF_ID_NEW_APPS = 1002;
+    private static final int NOTIF_ID_SELF_UPDATE = 1003;
     private static final int MAX_FEED_BYTES = 2 * 1024 * 1024;
     private static final String FEED_URL = MainActivity.HOME_URL + "data/feed.json";
 
@@ -177,7 +180,7 @@ public class UpdateCheckWorker extends Worker {
             conn.setRequestMethod("GET");
             conn.setConnectTimeout(15000);
             conn.setReadTimeout(20000);
-            conn.setRequestProperty("User-Agent", "GitHubAppHub/1.3 Android");
+            conn.setRequestProperty("User-Agent", "GitHubAppHub/1.4 Android");
             conn.setRequestProperty("Accept", "application/json");
             String prevEtag = sp.getString(KEY_ETAG, "");
             if (!force && prevEtag != null && !prevEtag.isEmpty()) {
@@ -199,6 +202,8 @@ public class UpdateCheckWorker extends Worker {
             String newEtag = conn.getHeaderField("ETag");
             String body = readStream(conn.getInputStream());
             JSONObject feed = new JSONObject(body);
+
+            checkSelfUpdate(ctx, sp, feed.optJSONObject("app_hub"));
 
             JSONArray apkApps = feed.optJSONArray("apk_apps");
             if (apkApps == null) apkApps = new JSONArray();
@@ -304,6 +309,32 @@ public class UpdateCheckWorker extends Worker {
             return Result.retry();
         } finally {
             if (conn != null) conn.disconnect();
+        }
+    }
+
+    private void checkSelfUpdate(Context ctx, SharedPreferences sp, JSONObject appHub) {
+        if (appHub == null) return;
+        int remoteCode = appHub.optInt("code", 0);
+        if (remoteCode <= 0) return;
+        long localCode = 0L;
+        try {
+            PackageInfo pi = ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0);
+            localCode = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                    ? pi.getLongVersionCode()
+                    : pi.versionCode;
+        } catch (Exception ignored) { }
+        int notifiedCode = sp.getInt(KEY_NOTIFIED_APP_CODE, 0);
+        if (localCode > 0 && remoteCode > localCode && remoteCode > notifiedCode) {
+            sp.edit().putInt(KEY_NOTIFIED_APP_CODE, remoteCode).apply();
+            if (hasNotificationPermission(ctx)) {
+                String remoteVer = appHub.optString("version", "").trim();
+                String title = remoteVer.isEmpty()
+                        ? "Nova versão do GitHub App Hub disponível"
+                        : "Atualização do App Hub disponível (v" + remoteVer + ")";
+                String text = "Toque para abrir o App Hub e instalar a nova versão com 1 toque.";
+                postNotification(ctx, CHANNEL_RELEASES, NOTIF_ID_SELF_UPDATE,
+                        title, text, MainActivity.HOME_URL + "?update_app=1");
+            }
         }
     }
 

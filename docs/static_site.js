@@ -470,10 +470,25 @@ function pickPlatformAssets(assets) {
 function getAppPlatforms(a) {
   if (!a) return {};
   if (a.__platforms) return a.__platforms;
-  const p = pickPlatformAssets(a.release_assets || []);
+  let p = {};
+  if (a.pl && typeof a.pl === "object") {
+    for (const k of ["windows", "linux", "macos"]) {
+      if (a.pl[k]) p[k] = { fmt: a.pl[k].fmt || "", size: a.pl[k].size || 0 };
+    }
+  } else {
+    p = pickPlatformAssets(a.release_assets || []);
+  }
   if (a.apk_url) p.android = { name: a.apk_name || "app.apk", size: a.apk_size || 0, url: a.apk_url, fmt: "APK" };
   a.__platforms = p;
   return p;
+}
+
+function avatarSrc(url) {
+  if (!url) return "";
+  if (url.includes("avatars.githubusercontent.com") && !url.includes("s=")) {
+    return url + (url.includes("?") ? "&s=96" : "?s=96");
+  }
+  return url;
 }
 
 function detectUserOS() {
@@ -543,13 +558,15 @@ function cardHTML(a, favs, rank) {
     ? `<span class="tag lang" style="--c:${(window.LANG_COLORS || {})[a.language] || "#888"}">${esc(a.language)}</span>` : "";
   const license = a.license ? `<span class="muted">${esc(a.license)}</span>` : "";
   const topics = (a.topics || []).slice(0, 2).map((t) => `<span class="tag">#${esc(t)}</span>`).join("");
+  const trendBadge = (Number(a.sg) || 0) > 0
+    ? `<span class="tag trend-tag" title="Ganhou +${fmt(a.sg)} estrelas nos últimos 7 dias">🔥 +${fmt(a.sg)}</span>` : "";
   const rawDesc = a.description || "";
   const desc = esc(rawDesc.slice(0, 160)) + (rawDesc.length > 160 ? "…" : "");
   const detailHref = `${ROOT}app/${esc(a.full_name)}/index.html`;
   const on = favs.has(a.full_name);
   const initial = esc((a.name || a.full_name || "A").slice(0, 1).toUpperCase());
   const avatar = a.owner_avatar
-    ? `<img src="${esc(a.owner_avatar)}" alt="" width="46" height="46" loading="lazy">`
+    ? `<img src="${esc(avatarSrc(a.owner_avatar))}" alt="" width="46" height="46" loading="lazy" decoding="async">`
     : `<span class="app-monogram" aria-hidden="true">${initial}</span>`;
   const rankBadge = rank
     ? `<span class="chart-rank${rank <= 3 ? ` r${rank}` : ""}" aria-label="Posição ${rank}">#${rank}</span>` : "";
@@ -559,7 +576,7 @@ function cardHTML(a, favs, rank) {
       <div><h3>${esc(a.name)}</h3><div class="muted">${esc(a.owner)}</div></div>
     </a>
     <p class="desc">${desc}</p>
-    <div class="tags">${installModeBadge(a)}${lang}${topics}</div>
+    <div class="tags">${installModeBadge(a)}${trendBadge}${lang}${topics}</div>
     <div class="card-foot">
       <span title="estrelas">★ ${fmt(a.stars)}</span>
       <span title="forks">⑂ ${fmt(a.forks)}</span>
@@ -809,6 +826,9 @@ function render() {
   });
   const sorters = {
     stars: (x, y) => (y.stars || 0) - (x.stars || 0),
+    trending: (x, y) => ((Number(y.sg) || 0) - (Number(x.sg) || 0))
+      || (y.last_pushed || "").localeCompare(x.last_pushed || "")
+      || ((y.stars || 0) - (x.stars || 0)),
     updated: (x, y) => (y.last_pushed || "").localeCompare(x.last_pushed || ""),
     new: (x, y) => (y.first_seen || "").localeCompare(x.first_seen || ""),
     forks: (x, y) => (y.forks || 0) - (x.forks || 0),
@@ -822,6 +842,9 @@ function render() {
     : `<p class="empty">${inLibrary
       ? "Sua Biblioteca ainda está vazia. Toque em ☆ em qualquer aplicativo para salvá-lo aqui."
       : "Nenhum aplicativo encontrado com essa combinação de filtros. Tente reduzir o mínimo de estrelas ou limpar os filtros."}</p>`;
+
+  const libTools = $("#library-tools");
+  if (libTools) libTools.hidden = !inLibrary;
 
   const rc = $("#result-count");
   if (rc) {
@@ -886,18 +909,102 @@ function setStoreTab(tab) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-async function setupHome() {
-  const grid = $("#grid");
-  if (!grid) return;
-  try {
-    const r = await fetch(`${ROOT}data/apps.json`);
-    const d = await r.json();
-    ALL = d.items || [];
-  } catch (e) {
-    const pre = window.__APPS__;
-    ALL = Array.isArray(pre) ? pre : (pre && pre.items ? pre.items : []);
+function mergeImportedFavs(rawList) {
+  const favs = loadFavs();
+  let added = 0;
+  for (const entry of (rawList || [])) {
+    const fn = String(entry || "").trim();
+    if (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(fn) && fn.length <= 160) {
+      if (!favs.has(fn)) {
+        favs.add(fn);
+        added += 1;
+      }
+    }
+  }
+  saveFavs(favs);
+  syncFavButtons(favs);
+  return { added, total: favs.size };
+}
+
+function setupLibraryTools() {
+  const exportBtn = $("#btn-fav-export");
+  const importBtn = $("#btn-fav-import");
+  const fileInput = $("#fav-import-file");
+  const shareBtn = $("#btn-fav-share");
+
+  if (exportBtn) {
+    exportBtn.addEventListener("click", () => {
+      const favs = [...loadFavs()].sort();
+      const payload = {
+        app: "GitHub App Hub",
+        exported_at: new Date().toISOString(),
+        favorites: favs,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `gh-app-hub-biblioteca-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showHubToast(`Backup exportado com ${fmt(favs.length)} app(s) salvos.`);
+    });
   }
 
+  if (importBtn && fileInput) {
+    importBtn.addEventListener("click", () => {
+      fileInput.value = "";
+      fileInput.click();
+    });
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const list = Array.isArray(parsed) ? parsed
+          : (parsed && Array.isArray(parsed.favorites) ? parsed.favorites : null);
+        if (!list) throw new Error("invalid");
+        const { added, total } = mergeImportedFavs(list);
+        render();
+        showHubToast(added > 0
+          ? `Biblioteca sincronizada: +${fmt(added)} app(s) importados (${fmt(total)} no total).`
+          : `Todos os apps do arquivo já estavam na sua Biblioteca (${fmt(total)} no total).`);
+      } catch (e) {
+        showHubToast("Arquivo inválido. Selecione um backup .json exportado pelo GitHub App Hub.");
+      }
+    });
+  }
+
+  if (shareBtn) {
+    shareBtn.addEventListener("click", async () => {
+      const favs = [...loadFavs()];
+      if (!favs.length) {
+        showHubToast("Salve pelo menos um app (☆) antes de compartilhar sua Biblioteca.");
+        return;
+      }
+      const shareUrl = `${location.origin}${location.pathname}?tab=library&import=${encodeURIComponent(favs.slice(0, 80).join(","))}`;
+      const title = "Minha Biblioteca · GitHub App Hub";
+      const text = `Confira minha lista com ${favs.length} app(s) no GitHub App Hub:`;
+      if (window.AndroidHub && typeof window.AndroidHub.share === "function") {
+        try { window.AndroidHub.share(title, text, shareUrl); return; } catch (e) { /* fall through */ }
+      }
+      if (navigator.share) {
+        try { await navigator.share({ title, text, url: shareUrl }); return; } catch (e) {
+          if (e && e.name === "AbortError") return;
+        }
+      }
+      const ok = await writeClipboard(shareUrl);
+      showHubToast(ok
+        ? `Link da Biblioteca copiado (${fmt(Math.min(favs.length, 80))} apps)! Abra no outro aparelho para sincronizar.`
+        : "Não foi possível copiar o link da Biblioteca.");
+    });
+  }
+}
+
+function refreshHomeMetadata() {
   let apkCount = 0, winCount = 0, linuxCount = 0, macCount = 0, desktopCount = 0, webCount = 0, cliCount = 0;
   const licCounts = {};
   for (const a of ALL) {
@@ -930,9 +1037,12 @@ async function setupHome() {
     if (el) el.textContent = fmt(val);
   }
 
-  // Popula dropdown de licenças com as principais licenças reais do catálogo
   const licEl = $("#license-filter");
   if (licEl) {
+    const curVal = state.license || licEl.value || "";
+    const firstOpt = licEl.querySelector("option");
+    licEl.replaceChildren();
+    if (firstOpt) licEl.append(firstOpt);
     const topLics = Object.entries(licCounts).sort((a, b) => b[1] - a[1]).slice(0, 18);
     for (const [lic, cnt] of topLics) {
       const opt = document.createElement("option");
@@ -940,20 +1050,49 @@ async function setupHome() {
       opt.textContent = `⚖️ ${lic} (${fmt(cnt)})`;
       licEl.append(opt);
     }
+    licEl.value = curVal;
   }
 
-  // Atualiza contadores das categorias da loja
   $$("#cat-rail .cat-chip[data-cat]").forEach((chip) => {
     const cat = chip.dataset.cat || "";
     if (!cat) return;
     const count = ALL.filter((a) => matchesCategory(a, cat)).length;
-    const span = document.createElement("span");
-    span.className = "n";
+    let span = chip.querySelector("span.n");
+    if (!span) {
+      span = document.createElement("span");
+      span.className = "n";
+      chip.append(" ", span);
+    }
     span.textContent = fmt(count);
-    chip.append(" ", span);
   });
+}
+
+async function setupHome() {
+  const grid = $("#grid");
+  if (!grid) return;
+
+  // Boot instantâneo para 3G/4G/5G: usa o top 60 embutido enquanto o índice compacto carrega
+  const pre = window.__APPS_TOP__ || window.__APPS__;
+  const preItems = Array.isArray(pre) ? pre : (pre && Array.isArray(pre.items) ? pre.items : []);
+  if (preItems.length) {
+    ALL = preItems;
+  }
 
   const params = new URLSearchParams(location.search);
+  const rawImport = params.get("import") || "";
+  if (rawImport) {
+    const list = rawImport.split(",").map((s) => s.trim()).filter(Boolean);
+    const { added, total } = mergeImportedFavs(list);
+    state.tab = "library";
+    state.mode = "fav";
+    showHubToast(added > 0
+      ? `Lista importada: +${fmt(added)} app(s) adicionados à sua Biblioteca (${fmt(total)} no total).`
+      : `Todos os apps do link já estavam na sua Biblioteca (${fmt(total)} no total).`);
+    params.delete("import");
+    const nextUrl = location.pathname + (params.toString() ? `?${params.toString()}` : "");
+    try { history.replaceState(null, "", nextUrl); } catch (e) { /* ignore */ }
+  }
+
   state.q = params.get("q") || "";
   const initTab = params.get("tab") || "";
   if (["explore", "charts", "library"].includes(initTab)) {
@@ -964,7 +1103,7 @@ async function setupHome() {
     state.cat = params.get("cat");
   }
   const initSort = params.get("sort") || "";
-  if (["stars", "updated", "new", "forks", "name"].includes(initSort)) {
+  if (["stars", "trending", "updated", "new", "forks", "name"].includes(initSort)) {
     state.sort = initSort;
   }
   if (params.get("apk") === "1") {
@@ -1015,6 +1154,7 @@ async function setupHome() {
       render();
     });
   }
+  const licEl = $("#license-filter");
   if (licEl) {
     licEl.addEventListener("change", (e) => {
       state.license = e.target.value || "";
@@ -1105,6 +1245,25 @@ async function setupHome() {
   const more = $("#btn-more-home");
   if (more) more.addEventListener("click", () => { state.limit += PAGE_SIZE; render(); });
 
+  setupLibraryTools();
+
+  if (ALL.length) {
+    render();
+  }
+
+  // Carrega o índice leve (~85% menor que apps.json) em segundo plano sem travar o 3G
+  try {
+    let r = await fetch(`${ROOT}data/apps-index.json`);
+    if (!r.ok) r = await fetch(`${ROOT}data/apps.json`);
+    if (r.ok) {
+      const d = await r.json();
+      if (d && Array.isArray(d.items) && d.items.length) {
+        ALL = d.items;
+      }
+    }
+  } catch (e) { /* mantém __APPS_TOP__ em modo offline */ }
+
+  refreshHomeMetadata();
   render();
 }
 
@@ -1697,12 +1856,135 @@ function drawStarsChart(app) {
   ctx.textAlign = "center";
 }
 
+async function setupSimilarApps(app) {
+  const sec = $("#similar-section");
+  const grid = $("#similar-grid");
+  if (!sec || !grid || !app || !app.full_name) return;
+
+  let pool = [];
+  try {
+    let r = await fetch(`${ROOT}data/apps-index.json`);
+    if (!r.ok) r = await fetch(`${ROOT}data/apps.json`);
+    if (!r.ok) return;
+    const d = await r.json();
+    pool = Array.isArray(d && d.items) ? d.items : [];
+  } catch (e) {
+    return;
+  }
+  if (!pool.length) return;
+
+  const baseFn = String(app.full_name || "").toLowerCase();
+  const baseTopics = new Set((app.topics || []).map((t) => String(t).toLowerCase()));
+  const baseLang = String(app.language || "").toLowerCase();
+  const basePlats = getAppPlatforms(app);
+
+  const scored = [];
+  for (const cand of pool) {
+    if (!cand || !cand.full_name) continue;
+    if (String(cand.full_name).toLowerCase() === baseFn) continue;
+    let score = 0;
+    const cTopics = (cand.topics || []).map((t) => String(t).toLowerCase());
+    let sharedTopics = 0;
+    for (const t of cTopics) {
+      if (baseTopics.has(t)) sharedTopics += 1;
+    }
+    score += sharedTopics * 5;
+    if (baseLang && String(cand.language || "").toLowerCase() === baseLang) {
+      score += 3;
+    }
+    const cPlats = getAppPlatforms(cand);
+    if (app.apk_url && cand.apk_url) score += 2;
+    if (basePlats.windows && cPlats.windows) score += 1.5;
+    if (basePlats.linux && cPlats.linux) score += 1.5;
+    if (basePlats.macos && cPlats.macos) score += 1.5;
+    if (score >= 4) {
+      scored.push({ cand, score });
+    }
+  }
+
+  scored.sort((a, b) => (b.score - a.score) || ((b.cand.stars || 0) - (a.cand.stars || 0)));
+  const picks = scored.slice(0, 6).map((x) => x.cand);
+  if (!picks.length) return;
+
+  grid.replaceChildren();
+  for (const item of picks) {
+    const a = document.createElement("a");
+    a.className = "similar-card";
+    a.href = `${ROOT}app/${item.full_name}/index.html`;
+
+    const top = document.createElement("div");
+    top.className = "similar-card-top";
+    if (item.owner_avatar) {
+      const img = document.createElement("img");
+      img.src = avatarSrc(item.owner_avatar);
+      img.alt = "";
+      img.width = 38;
+      img.height = 38;
+      img.loading = "lazy";
+      img.decoding = "async";
+      top.append(img);
+    } else {
+      const mono = document.createElement("span");
+      mono.className = "app-monogram";
+      mono.setAttribute("aria-hidden", "true");
+      mono.textContent = (item.name || item.full_name || "A").slice(0, 1).toUpperCase();
+      top.append(mono);
+    }
+
+    const headTxt = document.createElement("div");
+    headTxt.style.minInlineSize = "0";
+    const title = document.createElement("div");
+    title.className = "similar-card-title";
+    title.textContent = item.name || item.full_name;
+    const owner = document.createElement("div");
+    owner.className = "similar-card-owner";
+    owner.textContent = item.owner || "";
+    headTxt.append(title, owner);
+    top.append(headTxt);
+
+    const desc = document.createElement("p");
+    desc.className = "similar-card-desc";
+    desc.textContent = item.description || "Projeto open source no GitHub.";
+
+    const foot = document.createElement("div");
+    foot.className = "similar-card-foot";
+    const st = document.createElement("span");
+    st.textContent = `★ ${fmt(item.stars)}`;
+    foot.append(st);
+
+    const cPlats = getAppPlatforms(item);
+    const osIcons = [];
+    if (item.apk_url) osIcons.push("⬇ APK");
+    if (cPlats.windows) osIcons.push("🪟");
+    if (cPlats.linux) osIcons.push("🐧");
+    if (cPlats.macos) osIcons.push("🍎");
+    if (osIcons.length) {
+      const osSpan = document.createElement("span");
+      osSpan.textContent = osIcons.join(" ");
+      foot.append(osSpan);
+    }
+    if (item.language) {
+      const lg = document.createElement("span");
+      lg.textContent = item.language;
+      foot.append(lg);
+    }
+
+    a.append(top, desc, foot);
+    grid.append(a);
+  }
+
+  const sub = $("#similar-sub");
+  if (sub) sub.textContent = `${picks.length} sugestões parecidas`;
+  sec.hidden = false;
+}
+
 function setupDetail() {
   const app = window.__APP__;
   if (!app) return;
   syncFavButtons();
   setupShareButton(app);
   hydrateDetail(app);
+  setupSimilarApps(app);
   drawStarsChart(app);
   let resizeTimer = null;
   window.addEventListener("resize", () => {
@@ -2236,6 +2518,7 @@ function setupNotifications() {
       currentFeed = feed;
       renderPanel();
       updateAboutCatalogStats(feed);
+      checkAppHubSelfUpdate(feed);
     })
     .catch(() => {
       body.replaceChildren();
@@ -2244,6 +2527,80 @@ function setupNotifications() {
       p.textContent = "Conecte-se à internet para verificar novos releases e novos APKs.";
       body.append(p, buildSettingsBlock());
     });
+}
+
+function checkAppHubSelfUpdate(feed) {
+  const banner = $("#app-update-banner");
+  if (!banner || !feed || !feed.app_hub || !window.AndroidHub) return;
+  const remote = feed.app_hub;
+  const remoteCode = Number(remote.code || 0);
+  const remoteVer = String(remote.version || "").trim();
+  const apkUrl = String(remote.apk_url || `${ROOT}downloads/app-hub.apk`).trim();
+  if (!remoteCode || !apkUrl) return;
+
+  let localCode = 0;
+  let localVer = "";
+  if (typeof window.AndroidHub.getAppVersionInfo === "function") {
+    try {
+      const info = JSON.parse(window.AndroidHub.getAppVersionInfo() || "{}");
+      localCode = Number(info.code || 0);
+      localVer = String(info.version || "").trim();
+    } catch (e) { /* ignore */ }
+  } else {
+    // Versões anteriores do APK (v1.3 ou menor) ainda não expõem getAppVersionInfo()
+    localCode = 1;
+  }
+
+  if (localCode <= 0 || remoteCode <= localCode) return;
+
+  const dismissKey = `gh_hub_dismiss_upd_${remoteCode}`;
+  const forceShow = new URLSearchParams(location.search).get("update_app") === "1";
+  try {
+    if (!forceShow && sessionStorage.getItem(dismissKey) === "1") return;
+  } catch (e) { /* ignore */ }
+
+  banner.replaceChildren();
+  const textWrap = document.createElement("div");
+  textWrap.className = "app-update-banner-text";
+  const strong = document.createElement("strong");
+  strong.textContent = remoteVer
+    ? `✨ Nova versão do App Hub disponível (v${remoteVer})`
+    : "✨ Nova versão do App Hub disponível";
+  const sub = document.createElement("span");
+  sub.className = "muted";
+  sub.textContent = localVer
+    ? `Você está na v${localVer}. Atualize com 1 toque.`
+    : "Atualize o aplicativo com 1 toque para receber as melhorias.";
+  textWrap.append(strong, sub);
+
+  const actions = document.createElement("div");
+  actions.className = "app-update-banner-actions";
+
+  const updBtn = document.createElement("button");
+  updBtn.type = "button";
+  updBtn.className = "btn primary tiny apk-btn";
+  updBtn.id = "btn-self-update";
+  updBtn.textContent = "⬇ Atualizar App Hub agora";
+  updBtn.addEventListener("click", () => {
+    const absUrl = new URL(apkUrl, location.href).href;
+    if (typeof window.AndroidHub.installApk === "function") {
+      try { window.AndroidHub.installApk(absUrl, "app-hub.apk"); return; } catch (e) { /* fall through */ }
+    }
+    location.href = absUrl;
+  });
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "btn tiny";
+  closeBtn.textContent = "Depois";
+  closeBtn.addEventListener("click", () => {
+    banner.hidden = true;
+    try { sessionStorage.setItem(dismissKey, "1"); } catch (e) { /* ignore */ }
+  });
+
+  actions.append(updBtn, closeBtn);
+  banner.append(textWrap, actions);
+  banner.hidden = false;
 }
 
 /* ---------------- About Dialog (<dialog> + fallbacks) ---------------- */

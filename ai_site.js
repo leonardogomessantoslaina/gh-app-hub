@@ -8,7 +8,10 @@
   // os cartões pré-renderizados permanecem na página.
   const D = window.__AI_DATA__ || { categories: {}, items: [], updated_at: null };
   if (!window.__AI_DATA__) {
-    fetch(`${ROOT}data/ai.json`).then((r) => r.json()).then((d) => { window.__AI_DATA__ = d; }).catch(() => {});
+    fetch(`${ROOT}data/ai-index.json`)
+      .then((r) => (r.ok ? r.json() : fetch(`${ROOT}data/ai.json`).then((r2) => r2.json())))
+      .then((d) => { window.__AI_DATA__ = d; })
+      .catch(() => {});
   }
   const CAT_COLORS = {
     texto: "#2f81f7", codigo: "#3fb950", vlm: "#bc8cff", slm: "#39c5cf",
@@ -99,10 +102,16 @@
   }
 
   function detectDesktopBadges(x) {
+    let out = "";
+    if (x && x.pl && typeof x.pl === "object") {
+      if (x.pl.windows) out += '<span class="tag win-tag" title="Possui instalador para Microsoft Windows — abra a página para baixar">🪟 Windows</span>';
+      if (x.pl.linux) out += '<span class="tag linux-tag" title="Possui instalador para Linux — abra a página para baixar">🐧 Linux</span>';
+      if (x.pl.macos) out += '<span class="tag mac-tag" title="Possui instalador para macOS — abra a página para baixar">🍎 macOS</span>';
+      return out;
+    }
     const assets = Array.isArray(x.release_assets) ? x.release_assets : [];
     const names = assets.map((a) => String((a && a.name) || "").toLowerCase())
       .filter((n) => n && !/\.(sha256|sha512|md5|sig|asc|blockmap|yml|yaml|txt|json)$/.test(n));
-    let out = "";
     if (names.some((n) => !/(macos|darwin|linux|android)/.test(n) && (/\.(exe|msi|msix|appx)$/.test(n) || (/\.(zip|7z)$/.test(n) && /(windows|win64|win32|-win|_win|\.win|msvc)/.test(n))))) {
       out += '<span class="tag win-tag" title="Possui instalador para Microsoft Windows — abra a página para baixar">🪟 Windows</span>';
     }
@@ -133,6 +142,14 @@
     return parts;
   }
 
+  function avatarSrc(url) {
+    if (!url) return "";
+    if (url.includes("avatars.githubusercontent.com") && !url.includes("s=")) {
+      return url + (url.includes("?") ? "&s=96" : "?s=96");
+    }
+    return url;
+  }
+
   function cardHTML(x, favs) {
     const lang = x.language
       ? `<span class="tag lang" style="--c:${(window.LANG_COLORS || {})[x.language] || "#888"}">${esc(x.language)}</span>` : "";
@@ -144,7 +161,7 @@
     const on = favs.has(x.full_name);
     const initial = esc((x.name || x.full_name || "I").slice(0, 1).toUpperCase());
     const avatar = x.owner_avatar
-      ? `<img src="${esc(x.owner_avatar)}" alt="" width="46" height="46" loading="lazy">`
+      ? `<img src="${esc(avatarSrc(x.owner_avatar))}" alt="" width="46" height="46" loading="lazy" decoding="async">`
       : `<span class="app-monogram" aria-hidden="true">${initial}</span>`;
     return `<article class="card" data-fn="${esc(x.full_name)}">
       <a class="card-top" href="${detailHref}" title="Abrir página de ${esc(x.name)} (detalhes, último release e APK)">

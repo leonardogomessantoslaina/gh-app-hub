@@ -725,6 +725,78 @@ class MultiPlatformDesktop(unittest.TestCase):
         finally:
             db.DB_PATH = old
 
+    def test_compute_star_growth_and_compact_index(self):
+        from datetime import datetime, timedelta, timezone
+        now = datetime.now(timezone.utc)
+        snaps = [
+            {"at": (now - timedelta(days=5)).isoformat(), "stars": 100},
+            {"at": (now - timedelta(days=1)).isoformat(), "stars": 145},
+        ]
+        self.assertEqual(bs.compute_star_growth(snaps), 45)
+        self.assertEqual(bs.compute_star_growth([]), 0)
+
+        with tempfile.TemporaryDirectory() as out:
+            app = dict(self.DESKTOP_APP)
+            app["owner_avatar"] = "https://avatars.githubusercontent.com/u/1?v=4"
+            payload = bs.build_compact_index(out, [app], growth_map={app["full_name"]: 42})
+            self.assertEqual(payload["total"], 1)
+            row = payload["items"][0]
+            self.assertEqual(row["sg"], 42)
+            self.assertIn("s=96", row["owner_avatar"])
+            self.assertNotIn("release_assets", row)
+            self.assertIn("windows", row["pl"])
+            self.assertIn("linux", row["pl"])
+            self.assertIn("macos", row["pl"])
+            self.assertTrue(os.path.isfile(os.path.join(out, "data", "apps-index.json")))
+
+    def test_prerender_keeps_index_html_lean(self):
+        with tempfile.TemporaryDirectory() as out:
+            apps = []
+            for i in range(85):
+                a = dict(self.DESKTOP_APP)
+                a["full_name"] = f"org/app-{i}"
+                a["name"] = f"app-{i}"
+                a["stars"] = 1000 - i
+                apps.append(a)
+            stats = {"apps": len(apps), "stars": 50000, "new_7d": 5, "langs": []}
+            bs.build_compact_index(out, apps)
+            bs.build_index(out, stats, apps)
+            bs.prerender(out)
+            with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
+                html = f.read()
+            self.assertIn("window.__APPS_TOP__=", html)
+            self.assertNotIn("window.__APPS__=", html)
+            self.assertIn("org/app-0", html)
+            self.assertNotIn("org/app-84", html)
+
+    def test_feed_includes_app_hub_self_update_metadata(self):
+        with tempfile.TemporaryDirectory() as out:
+            feed = bs.build_feed(out, [self.DESKTOP_APP])
+            self.assertIn("app_hub", feed)
+            self.assertEqual(feed["app_hub"]["version"], bs.APP_VERSION)
+            self.assertEqual(feed["app_hub"]["code"], int(bs.APP_VERSION_CODE))
+            self.assertTrue(feed["app_hub"]["apk_url"].endswith("/downloads/app-hub.apk"))
+
+    def test_index_and_detail_have_trending_library_tools_and_similar_section(self):
+        with tempfile.TemporaryDirectory() as out:
+            stats = {"apps": 1, "stars": 320, "new_7d": 1, "langs": []}
+            bs.build_index(out, stats, [self.DESKTOP_APP])
+            with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
+                idx = f.read()
+            self.assertIn('data-sort="trending"', idx)
+            self.assertIn('id="library-tools"', idx)
+            self.assertIn('id="btn-fav-export"', idx)
+            self.assertIn('id="btn-fav-import"', idx)
+            self.assertIn('id="btn-fav-share"', idx)
+            self.assertIn('id="app-update-banner"', idx)
+            self.assertIn('href="./data/apps-index.json"', idx)
+
+            bs.build_detail(out, self.DESKTOP_APP)
+            with open(os.path.join(out, "app/org/cross-app/index.html"), encoding="utf-8") as f:
+                det = f.read()
+            self.assertIn('id="similar-section"', det)
+            self.assertIn('id="similar-grid"', det)
+
 
 if __name__ == "__main__":
     unittest.main()
