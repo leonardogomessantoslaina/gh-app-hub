@@ -59,7 +59,7 @@
         <div>
           <h1>ZhiMing</h1>
           <div class="muted">stanGSA · stanGSA/ZhiMing</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.2.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,15 +83,79 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.2.0</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/stanGSA/ZhiMing/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar ZhiMing no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://zhiming.mom" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de ZhiMing pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute ZhiMing no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/stanGSA/ZhiMing.git
 cd ZhiMing</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar ZhiMing no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search ZhiMing) ou clonar via PowerShell/Git: git clone https://github.com/stanGSA/ZhiMing.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/stanGSA/ZhiMing.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search ZhiMing) ou rode via Terminal: git clone https://github.com/stanGSA/ZhiMing.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/stanGSA/ZhiMing/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.2.0</span><span class="muted">Publicado em 27/11/2026</span></div><a class="btn tiny" href="https://github.com/stanGSA/ZhiMing/releases/tag/v0.2.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">v0.2.0 · Web Redesign, Accounts, Self-Repair &amp; AGPL-3.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## ✨ Highlights · 版本亮点
+
+**知命（ZhiMing）`v0.2.0`** 是继 `v0.1.0` 之后的首次里程碑版本（累计 37 个提交），聚焦 **Web 体验全面升级、账号与云端记录体系、Agent Harness 事实核验自修复机制，以及正式采用 AGPL-3.0 开源许可**。
+
+**ZhiMing `v0.2.0`** is a major milestone release since `v0.1.0` (37 commits), featuring a redesigned editorial Web UI, account &amp; cloud history management, targeted self-repair in the framework-free agent harness, and formal **AGPL-3.0** open-source licensing.
+
+- 🌐 **Live Demo / 在线体验**：https://zhiming.mom
+- 📜 **License / 开源协议**：GNU AGPL-3.0-or-later（见 `LICENSE` 与 `NOTICE`）
+
+---
+
+## 🎨 Web UI &amp; Accounts · 网页重构与账号体系
+
+- **登录页与问道页重设计**（`039f975`）：全新高定素石画册风格，支持西式星历展示、农历生辰输入与实时排盘预览。
+- **交互与推理可见化**（PR #86、`57a8a5a`）：各功能页新增终局动效、主题加载态、可见推理步骤与分层出生时段选择。
+- **账号与云端记录**（PR #27、`9aff170`）：支持邮箱注册/登录、生辰档案与历史解读云端保存、足迹筛选/搜索/分页/单条安全删除与 JSON 导出、访客记录原子并入与 `/privacy` 隐私说明页。
+
+- **Redesigned Login &amp; Ask Pages**: Editorial stone-and-bronze aesthetic with Western sky almanac, lunar calendar input, and live chart preview.
+- **Visible Reasoning &amp; Rich Feedback**: Themed loaders, finale animations, visible reasoning steps, and stratified birth time period selection.
+- **Accounts &amp; Cloud History**: Email registration/login, persistent birth profiles &amp; readings, searchable/filterable history with atomic guest handover, safe deletion, JSON export, and `/privacy` notice.
+
+---
+
+## ⚙️ Agent Harness &amp; Deterministic Verification · 引擎与事实校验加固
+
+- **定向局部自修复**（PR #88）：在严格事实校验触发时支持针对性局部修复，显著提升主解读链路稳定性。
+- **范围证据与边界护栏**（PR #89、`4f95420`、`9b1a2be`）：支持省略年份的日期区间解析、本土化校验器、来源提示、夏令时计算门控，以及连续 3 次相同工具失败熔断。
+- **性能与会话隔离**（`ca9b32a`、`2d828a7`、`ecfc748`）：默认地名库改为共享单例并采用轻量级地理记录查询；按功能隔离会话状态，生辰资料版本化并自动失效旧排盘缓存。
+
+- **Targeted Partial Self-Repair**: Stabilizes reading output validation without discarding valid deterministic calculations.
+- **Tighter Fact &amp; Temporal Guardrails**: Year-omitted date ranges, localized validators, provenance hints, DST calculation gate, strict citation allow-lists, and 3-strike repeated tool-failure breaker.
+- **Performance &amp; Session Isolation**: Shared default Gazetteer singleton for faster location lookups, per-feature session isolation, and versioned birth data invalidation.
+
+---
+
+## 📦 Open Source Compliance &amp; Operations · 开源合规与运维
+
+- **正式开源许可与第三方署名**（`c66b88c`）：新增标准 GNU AGPL-3.0 `LICENSE`、第三方组件与数据署名 `NOTICE`（Swiss Ephemeris、GeoNames CC BY 4.0、Unicode Unihan 18.0、NASA/JPL DE440s），全站网页页脚与 `/privacy` 补齐开源源码链接。
+- **外网可用性监控**（PR #29）：新增 `.github/workflows/uptime.yml`，定时巡检线上站点健康接口、入口页与 TLS 证书。
+- **GitHub 门面完善**：补全仓库 About 简介、20 个检索 Topics 与定制 1280×640 Social Preview 封面图。
+
+---
+
+## 🚀 Quick Start · 快速开始
+
+```bash
+git clone https://github.com/stanGSA/ZhiMing.git &amp;&amp; cd ZhiMing
+uv sync --locked --extra llm --extra web
+uv run python -m scripts.fetch_data   # 下载并校验星历、地名与 Unihan 数据 (~70 MB)
+uv run python -m knowledge.build      # 构建只读知识库
+uv run python web.py                  # 访问 http://127.0.0.1:8765（支持离线演示模式）
+```
+
+**MCP Server（Claude Desktop 等客户端直连 10 个确定性工具）**：
+
+```bash
+uv sync --locked --extra mcp
+uv run python -m mcp_server
+```
+
+详见 [使用指南](https://github.com/stanGSA/ZhiMing/blob/main/docs/usage.md#mcp-server确定性插件)。
+
+---
+
+**Full Changelog**: https://github.com/stanGSA/ZhiMing/compare/v0.1.0...v0.2.0</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -122,7 +186,7 @@ cd ZhiMing</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://zhiming.mom" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "stanGSA/ZhiMing", "name": "ZhiMing", "owner": "stanGSA", "description": "事实可核验的多 Agent 命理咨询与 MCP Server｜无 LangChain 手写 Harness，确定性排盘 + 逐项事实校验。Framework-free Python multi-agent harness & MCP server with deterministic verification (Bazi, Astrology, Tarot).", "html_url": "https://github.com/stanGSA/ZhiMing", "homepage": "https://zhiming.mom", "stars": 265, "forks": 47, "language": "Python", "topics": ["agent-harness", "agentic-ai", "ai-agent", "ai-agents", "astrology", "bazi", "claude-desktop", "deepseek", "fact-checking", "fastapi", "from-scratch", "guardrails", "hallucination", "llm", "mcp", "mcp-server", "model-context-protocol", "multi-agent", "python", "tarot"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/225717802?v=4", "source": "auto", "first_seen": "2026-12-28T09:47:48Z", "last_synced": "2026-12-28T09:47:48Z", "last_pushed": "2026-12-28T08:23:43Z", "created_at": "2026-10-12T17:59:38Z", "updated_at": "2026-12-28T09:22:06Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 265, "forks": 47, "issues": 3, "at": "2026-12-28T09:47:29Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "stanGSA/ZhiMing", "name": "ZhiMing", "owner": "stanGSA", "description": "事实可核验的多 Agent 命理咨询与 MCP Server｜无 LangChain 手写 Harness，确定性排盘 + 逐项事实校验。Framework-free Python multi-agent harness & MCP server with deterministic verification (Bazi, Astrology, Tarot).", "html_url": "https://github.com/stanGSA/ZhiMing", "homepage": "https://zhiming.mom", "stars": 265, "forks": 47, "language": "Python", "topics": ["agent-harness", "agentic-ai", "ai-agent", "ai-agents", "astrology", "bazi", "claude-desktop", "deepseek", "fact-checking", "fastapi", "from-scratch", "guardrails", "hallucination", "llm", "mcp", "mcp-server", "model-context-protocol", "multi-agent", "python", "tarot"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/225717802?v=4", "source": "auto", "first_seen": "2026-12-28T09:47:48Z", "last_synced": "2026-12-28T09:47:48Z", "last_pushed": "2026-12-28T08:23:43Z", "created_at": "2026-10-12T17:59:38Z", "updated_at": "2026-12-28T09:22:06Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T15:01:43Z", "release_tag": "v0.2.0", "release_name": "v0.2.0 · Web Redesign, Accounts, Self-Repair & AGPL-3.0", "release_body": "## ✨ Highlights · 版本亮点\n\n**知命（ZhiMing）`v0.2.0`** 是继 `v0.1.0` 之后的首次里程碑版本（累计 37 个提交），聚焦 **Web 体验全面升级、账号与云端记录体系、Agent Harness 事实核验自修复机制，以及正式采用 AGPL-3.0 开源许可**。\n\n**ZhiMing `v0.2.0`** is a major milestone release since `v0.1.0` (37 commits), featuring a redesigned editorial Web UI, account & cloud history management, targeted self-repair in the framework-free agent harness, and formal **AGPL-3.0** open-source licensing.\n\n- 🌐 **Live Demo / 在线体验**：https://zhiming.mom\n- 📜 **License / 开源协议**：GNU AGPL-3.0-or-later（见 `LICENSE` 与 `NOTICE`）\n\n---\n\n## 🎨 Web UI & Accounts · 网页重构与账号体系\n\n- **登录页与问道页重设计**（`039f975`）：全新高定素石画册风格，支持西式星历展示、农历生辰输入与实时排盘预览。\n- **交互与推理可见化**（PR #86、`57a8a5a`）：各功能页新增终局动效、主题加载态、可见推理步骤与分层出生时段选择。\n- **账号与云端记录**（PR #27、`9aff170`）：支持邮箱注册/登录、生辰档案与历史解读云端保存、足迹筛选/搜索/分页/单条安全删除与 JSON 导出、访客记录原子并入与 `/privacy` 隐私说明页。\n\n- **Redesigned Login & Ask Pages**: Editorial stone-and-bronze aesthetic with Western sky almanac, lunar calendar input, and live chart preview.\n- **Visible Reasoning & Rich Feedback**: Themed loaders, finale animations, visible reasoning steps, and stratified birth time period selection.\n- **Accounts & Cloud History**: Email registration/login, persistent birth profiles & readings, searchable/filterable history with atomic guest handover, safe deletion, JSON export, and `/privacy` notice.\n\n---\n\n## ⚙️ Agent Harness & Deterministic Verification · 引擎与事实校验加固\n\n- **定向局部自修复**（PR #88）：在严格事实校验触发时支持针对性局部修复，显著提升主解读链路稳定性。\n- **范围证据与边界护栏**（PR #89、`4f95420`、`9b1a2be`）：支持省略年份的日期区间解析、本土化校验器、来源提示、夏令时计算门控，以及连续 3 次相同工具失败熔断。\n- **性能与会话隔离**（`ca9b32a`、`2d828a7`、`ecfc748`）：默认地名库改为共享单例并采用轻量级地理记录查询；按功能隔离会话状态，生辰资料版本化并自动失效旧排盘缓存。\n\n- **Targeted Partial Self-Repair**: Stabilizes reading output validation without discarding valid deterministic calculations.\n- **Tighter Fact & Temporal Guardrails**: Year-omitted date ranges, localized validators, provenance hints, DST calculation gate, strict citation allow-lists, and 3-strike repeated tool-failure breaker.\n- **Performance & Session Isolation**: Shared default Gazetteer singleton for faster location lookups, per-feature session isolation, and versioned birth data invalidation.\n\n---\n\n## 📦 Open Source Compliance & Operations · 开源合规与运维\n\n- **正式开源许可与第三方署名**（`c66b88c`）：新增标准 GNU AGPL-3.0 `LICENSE`、第三方组件与数据署名 `NOTICE`（Swiss Ephemeris、GeoNames CC BY 4.0、Unicode Unihan 18.0、NASA/JPL DE440s），全站网页页脚与 `/privacy` 补齐开源源码链接。\n- **外网可用性监控**（PR #29）：新增 `.github/workflows/uptime.yml`，定时巡检线上站点健康接口、入口页与 TLS 证书。\n- **GitHub 门面完善**：补全仓库 About 简介、20 个检索 Topics 与定制 1280×640 Social Preview 封面图。\n\n---\n\n## 🚀 Quick Start · 快速开始\n\n```bash\ngit clone https://github.com/stanGSA/ZhiMing.git && cd ZhiMing\nuv sync --locked --extra llm --extra web\nuv run python -m scripts.fetch_data   # 下载并校验星历、地名与 Unihan 数据 (~70 MB)\nuv run python -m knowledge.build      # 构建只读知识库\nuv run python web.py                  # 访问 http://127.0.0.1:8765（支持离线演示模式）\n```\n\n**MCP Server（Claude Desktop 等客户端直连 10 个确定性工具）**：\n\n```bash\nuv sync --locked --extra mcp\nuv run python -m mcp_server\n```\n\n详见 [使用指南](https://github.com/stanGSA/ZhiMing/blob/main/docs/usage.md#mcp-server确定性插件)。\n\n---\n\n**Full Changelog**: https://github.com/stanGSA/ZhiMing/compare/v0.1.0...v0.2.0", "release_date": "2026-11-27T12:15:38Z", "release_url": "https://github.com/stanGSA/ZhiMing/releases/tag/v0.2.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 265, "forks": 47, "issues": 3, "at": "2026-12-28T09:47:29Z"}], "langs": []};</script>
 
 </main>
 <footer>

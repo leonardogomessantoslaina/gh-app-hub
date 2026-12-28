@@ -59,7 +59,7 @@
         <div>
           <h1>WhisperLiveKit</h1>
           <div class="muted">QuentinFuxa · QuentinFuxa/WhisperLiveKit</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.2.29</span><span class="tag">Áudio &amp; Voz</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.2.30</span><span class="tag">Áudio &amp; Voz</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -71,7 +71,7 @@
       </div>
     </div>
     <div class="metrics">
-      <div class="metric"><b>★ 11.504</b><span>estrelas</span></div>
+      <div class="metric"><b>★ 11.503</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 1.192</b><span>forks</span></div>
       <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
@@ -83,7 +83,7 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta">Versão v0.2.29</span>
+      <span class="muted" id="release-meta">Versão v0.2.30</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
     <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/QuentinFuxa/WhisperLiveKit/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
@@ -91,48 +91,47 @@
 git clone https://github.com/QuentinFuxa/WhisperLiveKit.git
 cd WhisperLiveKit</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar WhisperLiveKit no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search WhisperLiveKit) ou clonar via PowerShell/Git: git clone https://github.com/QuentinFuxa/WhisperLiveKit.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/QuentinFuxa/WhisperLiveKit.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search WhisperLiveKit) ou rode via Terminal: git clone https://github.com/QuentinFuxa/WhisperLiveKit.git</li></ul></details>
-    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.2.29</span><span class="muted">Publicado em 22/12/2026</span></div><a class="btn tiny" href="https://github.com/QuentinFuxa/WhisperLiveKit/releases/tag/v0.2.29" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">OpenAI Realtime, Wyoming (Home Assistant) and MCP interfaces, a Deepgram endpoint that works with stock voice-agent plugins, Cohere Transcribe 2, and Qwen3 and Sortformer running natively in MLX.
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.2.30</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/QuentinFuxa/WhisperLiveKit/releases/tag/v0.2.30" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">A bug-fix release: transcripts keep their last words, word timings return whole words, and timestamps no longer drift after long pauses.
 
 ## Upgrade notes
-- **API token in logs.** Up to 0.2.28, a token sent as `?token=` was written to the server log by Uvicorn. It is now masked. Rotate the token if those logs were shared or shipped elsewhere. (#527)
-- **WebSocket refusals.** An invalid token now gets HTTP 401 and a full worker 503. Both used to be 403. A client over the new per-client limit gets 429. (#526)
-- **Backend names are checked.** An unknown ASR backend used to load Whisper silently. The CLIs now reject it, and `WhisperLiveKitConfig` and `TranscriptionEngine` raise a `ValueError` that lists the valid names. Unknown translation backends are rejected too. (#540, #483)
-- **Diff mode clients.** The reconstruction algorithm in `docs/API.md` kept the old copy of a line that changed. Clients written from it need the same small fix. The server messages did not change. (#515, thanks @imeerkhurram)
-- **MLX and NeMo extras.** `nemotron-mlx-asr` now needs mlx-audio 0.6.10, which cannot share an environment with `canary` or `diarization-sortformer`. Use `diarization-mlx-sortformer` next to it. (#517, thanks @clkao)
-- The Diart diarization backend is deprecated and emits a warning. Use Sortformer. (#499)
-
-## Added
-
-**Protocols and integrations**
-- `WS /v1/realtime`, compatible with OpenAI Realtime transcription sessions, so existing clients can point at a local server. (#507)
-- `--wyoming-uri` serves the Wyoming speech-to-text protocol for Home Assistant. It is tested with the `wyoming` client library, not yet with a Home Assistant install. (#508)
-- `wlk mcp` lets LLM agents transcribe files and follow live audio (`mcp` extra). (#509, #538; #532, thanks @alialrikabi313)
-- `/v1/listen` works with the stock Deepgram plugins of Pipecat and LiveKit Agents: region-tagged and `multi` languages, `Finalize` without closing the session, whole words, word confidence and detected languages. See `docs/integrations.md`. (#493, #494, #495, #496, #497)
-- 8 kHz telephony audio on `/v1/listen`: mu-law (#504, thanks @joenarvaez) and A-law (#507).
-
-**Models**
-- Cohere Transcribe 2 and Nano through Transformers (`cohere` extra). (#514, thanks @marcelfromdeployhouse)
-- Qwen3-ASR streaming in MLX on Apple Silicon (`mlx-qwen3-asr` extra). (#425, thanks @clkao)
-- One `mlx-audio-asr` backend for the mlx-audio models, Nemotron and Cohere included. `nemotron-mlx-asr` keeps working as an alias, and `cohere-mlx` selects Cohere. (#529, thanks @clkao)
-- Sortformer diarization in MLX, without NeMo (`diarization-mlx-sortformer` extra). (#511, building on #450, thanks @clkao)
-
-**Server and display**
-- `--max-sessions-per-client` limits the WebSocket sessions of one address. (#505)
-- `--event-log` records typed caption events, and `CaptionDisplay` turns them into stable captions, with a terminal view in the `tui` extra. (#449, #533, thanks @clkao)
-- `transcribe`, `listen` and `diagnose` accept `--diarization-backend` and `--sortformer-model-path`. (#500, #511)
+- **Whole words in `verbose_json`.** With SimulStreaming and other backends that split words into tokens, `words` now holds whole words with their punctuation (`Hello,`, `$3.50`). Punctuation used to be a separate entry. The JSON of `wlk mcp` changes the same way. (#555, thanks @anganger)
+- **Several files with `wlk transcribe --format verbose_json`.** The output is now one JSON array in input order. It used to be objects one after the other, which JSON parsers reject. A single file still gives one object. (#547, thanks @indra622)
+- **Segments without a speaker.** With `--diarization`, `wlk transcribe --format verbose_json` can end with a segment whose `speaker` is `null`. (#554)
+- **Uploads without audio.** `/v1/audio/transcriptions` answers HTTP 400 when ffmpeg finds no audio in the file. It used to return an empty transcript. (#549, thanks @tanmaythanvi)
 
 ## Fixed
-- SimulStreaming keeps the last word when the audio stops without a pause. (#510, #512)
-- Diarization assigns whole words to speakers instead of cutting them. (#525)
-- Translations into Japanese, Chinese and other languages written without spaces no longer contain extra spaces. (#506)
-- Norwegian works as a source language with NLLW. (#485, thanks @serpro69)
-- `wlk pull` downloads the weights the Whisper backends load, and every backend is listed in the CLI tables. (#491, #492)
-- `wlk run --lan fr` no longer reads `fr` as a model name. (#535, thanks @nurlanmnn)
-- SRT and VTT output keeps text that was still buffered at the end. (#519, thanks @Chorispora)
-- The Python client keeps the error detail in diff mode. (#523, thanks @Chorispora)
-- The `mlx-llm-mt` translation backend accepts the dotted Hy-MT2 model names. (#528, thanks @clkao)
 
-## Ben</div></div>
+**Missing words**
+- The last words of a diarized file are kept in the REST endpoint (#545, thanks @imeerkhurram), the Wyoming server (#553) and `wlk transcribe` (#554).
+- M4A, MP4 and MOV recordings with the index at the end of the file are transcribed. (#549, thanks @tanmaythanvi)
+
+**Spacing**
+- Transcripts no longer contain doubled spaces after a pause, or spaces inside Japanese and Chinese text. (#558, thanks @codemaster844)
+- `--backend openai-api` keeps the spaces between words. (#559, thanks @hassaanch23)
+- The Wyoming server no longer glues sentences together. (#553)
+
+**Timestamps and language**
+- Timestamps stay on the stream clock after pauses of 5 s or more. Each long pause used to shift the later ones. (#550, thanks @anganger)
+- JSON transcripts report the language that was requested or detected, instead of `unknown` or `auto`. (#557, thanks @fluffydans)
+
+**Startup**
+- `wlk` starts on machines with an NVIDIA GPU and a CPU-only PyTorch, the usual result of a pip install on Windows. (#548, thanks @tanmaythanvi)
+
+## Benchmarks
+- `wlk bench` accepts `mlx-audio-asr` and `cohere-mlx`. (#552, thanks @indra622)
+- WER ignores straight single quotes around words, as it already did for curly ones. (#560, thanks @Honorllq)
+
+## Maintenance
+- `mlx-llm-mt` accepts mlx 0.33. Eight other dependencies are updated. (#561)
+- Documentation typo. (#542, thanks @ToBeUnkn0wn)
+
+## Known limitation
+- On some macOS versions, `qwen3-streaming` with the published `qwen3-asr-causal` 0.1.0 can repeat a single token. Pass `--qwen3-streaming-dtype float32`. The fix will reach PyPI with the next `qwen3-asr-causal` release.
+
+## New contributors
+@ToBeUnkn0wn (#542), @indra622 (#547), @tanmaythanvi (#548), @anganger (#550), @fluffydans (#557), @codemaster844 (#558), @hassaanch23 (#559) and @Honorllq (#560) made their first contributions.
+
+**Full changelog**: https://github.com/QuentinFuxa/WhisperLiveKit/compare/v0.2.29...v0.2.30</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -152,7 +151,7 @@ cd WhisperLiveKit</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">11 leituras · 11.504 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">12 leituras · 11.503 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -163,7 +162,7 @@ cd WhisperLiveKit</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/QuentinFuxa/WhisperLiveKit" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "QuentinFuxa/WhisperLiveKit", "name": "WhisperLiveKit", "owner": "QuentinFuxa", "description": "Real-time, local speech-to-text with streaming ASR, speaker diarization, translation, and OpenAI/Deepgram-compatible APIs.", "html_url": "https://github.com/QuentinFuxa/WhisperLiveKit", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/38427957?v=4", "language": "Python", "license": "Apache-2.0", "topics": ["automatic-speech-recognition", "fastapi", "python", "pytorch", "real-time", "speaker-diarization", "speech-recognition", "speech-to-text"], "stars": 11504, "forks": 1192, "open_issues": 1, "created_at": "2024-12-19T10:49:09Z", "pushed_at": "2026-12-28T10:43:15Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-27T18:52:11Z", "release_tag": "v0.2.29", "release_name": "v0.2.29", "release_body": "OpenAI Realtime, Wyoming (Home Assistant) and MCP interfaces, a Deepgram endpoint that works with stock voice-agent plugins, Cohere Transcribe 2, and Qwen3 and Sortformer running natively in MLX.\n\n## Upgrade notes\n- **API token in logs.** Up to 0.2.28, a token sent as `?token=` was written to the server log by Uvicorn. It is now masked. Rotate the token if those logs were shared or shipped elsewhere. (#527)\n- **WebSocket refusals.** An invalid token now gets HTTP 401 and a full worker 503. Both used to be 403. A client over the new per-client limit gets 429. (#526)\n- **Backend names are checked.** An unknown ASR backend used to load Whisper silently. The CLIs now reject it, and `WhisperLiveKitConfig` and `TranscriptionEngine` raise a `ValueError` that lists the valid names. Unknown translation backends are rejected too. (#540, #483)\n- **Diff mode clients.** The reconstruction algorithm in `docs/API.md` kept the old copy of a line that changed. Clients written from it need the same small fix. The server messages did not change. (#515, thanks @imeerkhurram)\n- **MLX and NeMo extras.** `nemotron-mlx-asr` now needs mlx-audio 0.6.10, which cannot share an environment with `canary` or `diarization-sortformer`. Use `diarization-mlx-sortformer` next to it. (#517, thanks @clkao)\n- The Diart diarization backend is deprecated and emits a warning. Use Sortformer. (#499)\n\n## Added\n\n**Protocols and integrations**\n- `WS /v1/realtime`, compatible with OpenAI Realtime transcription sessions, so existing clients can point at a local server. (#507)\n- `--wyoming-uri` serves the Wyoming speech-to-text protocol for Home Assistant. It is tested with the `wyoming` client library, not yet with a Home Assistant install. (#508)\n- `wlk mcp` lets LLM agents transcribe files and follow live audio (`mcp` extra). (#509, #538; #532, thanks @alialrikabi313)\n- `/v1/listen` works with the stock Deepgram plugins of Pipecat and LiveKit Agents: region-tagged and `multi` languages, `Finalize` without closing the session, whole words, word confidence and detected languages. See `docs/integrations.md`. (#493, #494, #495, #496, #497)\n- 8 kHz telephony audio on `/v1/listen`: mu-law (#504, thanks @joenarvaez) and A-law (#507).\n\n**Models**\n- Cohere Transcribe 2 and Nano through Transformers (`cohere` extra). (#514, thanks @marcelfromdeployhouse)\n- Qwen3-ASR streaming in MLX on Apple Silicon (`mlx-qwen3-asr` extra). (#425, thanks @clkao)\n- One `mlx-audio-asr` backend for the mlx-audio models, Nemotron and Cohere included. `nemotron-mlx-asr` keeps working as an alias, and `cohere-mlx` selects Cohere. (#529, thanks @clkao)\n- Sortformer diarization in MLX, without NeMo (`diarization-mlx-sortformer` extra). (#511, building on #450, thanks @clkao)\n\n**Server and display**\n- `--max-sessions-per-client` limits the WebSocket sessions of one address. (#505)\n- `--event-log` records typed caption events, and `CaptionDisplay` turns them into stable captions, with a terminal view in the `tui` extra. (#449, #533, thanks @clkao)\n- `transcribe`, `listen` and `diagnose` accept `--diarization-backend` and `--sortformer-model-path`. (#500, #511)\n\n## Fixed\n- SimulStreaming keeps the last word when the audio stops without a pause. (#510, #512)\n- Diarization assigns whole words to speakers instead of cutting them. (#525)\n- Translations into Japanese, Chinese and other languages written without spaces no longer contain extra spaces. (#506)\n- Norwegian works as a source language with NLLW. (#485, thanks @serpro69)\n- `wlk pull` downloads the weights the Whisper backends load, and every backend is listed in the CLI tables. (#491, #492)\n- `wlk run --lan fr` no longer reads `fr` as a model name. (#535, thanks @nurlanmnn)\n- SRT and VTT output keeps text that was still buffered at the end. (#519, thanks @Chorispora)\n- The Python client keeps the error detail in diff mode. (#523, thanks @Chorispora)\n- The `mlx-llm-mt` translation backend accepts the dotted Hy-MT2 model names. (#528, thanks @clkao)\n\n## Ben", "release_date": "2026-12-22T08:21:32Z", "release_url": "https://github.com/QuentinFuxa/WhisperLiveKit/releases/tag/v0.2.29", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "audio", "history": [["2026-12-24T13:11:48Z", 11488], ["2026-12-24T15:18:44Z", 11489], ["2026-12-24T19:47:49Z", 11490], ["2026-12-25T00:06:41Z", 11489], ["2026-12-25T19:27:59Z", 11491], ["2026-12-26T03:21:22Z", 11493], ["2026-12-26T16:39:19Z", 11498], ["2026-12-27T06:33:49Z", 11502], ["2026-12-27T13:23:43Z", 11503], ["2026-12-27T18:51:13Z", 11505], ["2026-12-28T07:56:30Z", 11504]], "last_pushed": "2026-12-28T10:43:15Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 11488}, {"at": "2026-12-24T15:18:44Z", "stars": 11489}, {"at": "2026-12-24T19:47:49Z", "stars": 11490}, {"at": "2026-12-25T00:06:41Z", "stars": 11489}, {"at": "2026-12-25T19:27:59Z", "stars": 11491}, {"at": "2026-12-26T03:21:22Z", "stars": 11493}, {"at": "2026-12-26T16:39:19Z", "stars": 11498}, {"at": "2026-12-27T06:33:49Z", "stars": 11502}, {"at": "2026-12-27T13:23:43Z", "stars": 11503}, {"at": "2026-12-27T18:51:13Z", "stars": 11505}, {"at": "2026-12-28T07:56:30Z", "stars": 11504}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "QuentinFuxa/WhisperLiveKit", "name": "WhisperLiveKit", "owner": "QuentinFuxa", "description": "Real-time, local speech-to-text with streaming ASR, speaker diarization, translation, and OpenAI/Deepgram-compatible APIs.", "html_url": "https://github.com/QuentinFuxa/WhisperLiveKit", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/38427957?v=4", "language": "Python", "license": "Apache-2.0", "topics": ["automatic-speech-recognition", "fastapi", "python", "pytorch", "real-time", "speaker-diarization", "speech-recognition", "speech-to-text"], "stars": 11503, "forks": 1192, "open_issues": 1, "created_at": "2024-12-19T10:49:09Z", "pushed_at": "2026-12-28T10:43:15Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T15:04:55Z", "release_tag": "v0.2.30", "release_name": "v0.2.30", "release_body": "A bug-fix release: transcripts keep their last words, word timings return whole words, and timestamps no longer drift after long pauses.\n\n## Upgrade notes\n- **Whole words in `verbose_json`.** With SimulStreaming and other backends that split words into tokens, `words` now holds whole words with their punctuation (`Hello,`, `$3.50`). Punctuation used to be a separate entry. The JSON of `wlk mcp` changes the same way. (#555, thanks @anganger)\n- **Several files with `wlk transcribe --format verbose_json`.** The output is now one JSON array in input order. It used to be objects one after the other, which JSON parsers reject. A single file still gives one object. (#547, thanks @indra622)\n- **Segments without a speaker.** With `--diarization`, `wlk transcribe --format verbose_json` can end with a segment whose `speaker` is `null`. (#554)\n- **Uploads without audio.** `/v1/audio/transcriptions` answers HTTP 400 when ffmpeg finds no audio in the file. It used to return an empty transcript. (#549, thanks @tanmaythanvi)\n\n## Fixed\n\n**Missing words**\n- The last words of a diarized file are kept in the REST endpoint (#545, thanks @imeerkhurram), the Wyoming server (#553) and `wlk transcribe` (#554).\n- M4A, MP4 and MOV recordings with the index at the end of the file are transcribed. (#549, thanks @tanmaythanvi)\n\n**Spacing**\n- Transcripts no longer contain doubled spaces after a pause, or spaces inside Japanese and Chinese text. (#558, thanks @codemaster844)\n- `--backend openai-api` keeps the spaces between words. (#559, thanks @hassaanch23)\n- The Wyoming server no longer glues sentences together. (#553)\n\n**Timestamps and language**\n- Timestamps stay on the stream clock after pauses of 5 s or more. Each long pause used to shift the later ones. (#550, thanks @anganger)\n- JSON transcripts report the language that was requested or detected, instead of `unknown` or `auto`. (#557, thanks @fluffydans)\n\n**Startup**\n- `wlk` starts on machines with an NVIDIA GPU and a CPU-only PyTorch, the usual result of a pip install on Windows. (#548, thanks @tanmaythanvi)\n\n## Benchmarks\n- `wlk bench` accepts `mlx-audio-asr` and `cohere-mlx`. (#552, thanks @indra622)\n- WER ignores straight single quotes around words, as it already did for curly ones. (#560, thanks @Honorllq)\n\n## Maintenance\n- `mlx-llm-mt` accepts mlx 0.33. Eight other dependencies are updated. (#561)\n- Documentation typo. (#542, thanks @ToBeUnkn0wn)\n\n## Known limitation\n- On some macOS versions, `qwen3-streaming` with the published `qwen3-asr-causal` 0.1.0 can repeat a single token. Pass `--qwen3-streaming-dtype float32`. The fix will reach PyPI with the next `qwen3-asr-causal` release.\n\n## New contributors\n@ToBeUnkn0wn (#542), @indra622 (#547), @tanmaythanvi (#548), @anganger (#550), @fluffydans (#557), @codemaster844 (#558), @hassaanch23 (#559) and @Honorllq (#560) made their first contributions.\n\n**Full changelog**: https://github.com/QuentinFuxa/WhisperLiveKit/compare/v0.2.29...v0.2.30", "release_date": "2026-12-28T10:29:08Z", "release_url": "https://github.com/QuentinFuxa/WhisperLiveKit/releases/tag/v0.2.30", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "audio", "history": [["2026-12-24T13:11:48Z", 11488], ["2026-12-24T15:18:44Z", 11489], ["2026-12-24T19:47:49Z", 11490], ["2026-12-25T00:06:41Z", 11489], ["2026-12-25T19:27:59Z", 11491], ["2026-12-26T03:21:22Z", 11493], ["2026-12-26T16:39:19Z", 11498], ["2026-12-27T06:33:49Z", 11502], ["2026-12-27T13:23:43Z", 11503], ["2026-12-27T18:51:13Z", 11505], ["2026-12-28T07:56:30Z", 11504], ["2026-12-28T15:03:49Z", 11503]], "last_pushed": "2026-12-28T10:43:15Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 11488}, {"at": "2026-12-24T15:18:44Z", "stars": 11489}, {"at": "2026-12-24T19:47:49Z", "stars": 11490}, {"at": "2026-12-25T00:06:41Z", "stars": 11489}, {"at": "2026-12-25T19:27:59Z", "stars": 11491}, {"at": "2026-12-26T03:21:22Z", "stars": 11493}, {"at": "2026-12-26T16:39:19Z", "stars": 11498}, {"at": "2026-12-27T06:33:49Z", "stars": 11502}, {"at": "2026-12-27T13:23:43Z", "stars": 11503}, {"at": "2026-12-27T18:51:13Z", "stars": 11505}, {"at": "2026-12-28T07:56:30Z", "stars": 11504}, {"at": "2026-12-28T15:03:49Z", "stars": 11503}], "langs": []};</script>
 
 </main>
 <footer>

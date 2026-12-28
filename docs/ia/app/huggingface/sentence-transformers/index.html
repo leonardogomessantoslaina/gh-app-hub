@@ -59,7 +59,7 @@
         <div>
           <h1>sentence-transformers</h1>
           <div class="muted">huggingface · huggingface/sentence-transformers</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="tag">Embeddings</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v6.3.0</span><span class="tag">Embeddings</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,7 +83,7 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v6.3.0</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
     <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/huggingface/sentence-transformers/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
@@ -91,7 +91,86 @@
 git clone https://github.com/huggingface/sentence-transformers.git
 cd sentence-transformers</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar sentence-transformers no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search sentence-transformers) ou clonar via PowerShell/Git: git clone https://github.com/huggingface/sentence-transformers.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/huggingface/sentence-transformers.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search sentence-transformers) ou rode via Terminal: git clone https://github.com/huggingface/sentence-transformers.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/huggingface/sentence-transformers/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v6.3.0</span><span class="muted">Publicado em 11/11/2026</span></div><a class="btn tiny" href="https://github.com/huggingface/sentence-transformers/releases/tag/v6.3.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">v6.3.0 - Token-pooling-aware training and `kernels` support</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">Train multi-vector models for smaller document representations with token-pooling-aware and Matryoshka training. This release also adds optional kernels for MaxSim, Ward clustering, and transformer backbones, native AWS Neuron inference, faster utilities, and fixes across encoding, training, and evaluation.
+
+&gt; [!TIP]
+&gt; I share much more about training multi-vector models with token-pooling-aware losses in my new [Token Pooling-Aware Training for Multi-Vector Embedding Models](https://huggingface.co/blog/token-pooling) blogpost. Give it a read!
+
+Install with:
+
+```bash
+# Inference only, use one of:
+pip install &quot;sentence-transformers==6.3.0&quot;
+pip install &quot;sentence-transformers[kernels]==6.3.0&quot;
+pip install &quot;sentence-transformers[openvino]==6.3.0&quot;
+
+# Multimodal dependencies:
+pip install &quot;sentence-transformers[image]==6.3.0&quot;
+pip install &quot;sentence-transformers[audio]==6.3.0&quot;
+pip install &quot;sentence-transformers[video]==6.3.0&quot;
+
+# Training and merging support:
+pip install &quot;sentence-transformers[train]==6.3.0&quot;
+pip install &quot;sentence-transformers[merge]==6.3.0&quot;
+
+# Or combine as needed:
+pip install &quot;sentence-transformers[train,image,kernels]==6.3.0&quot;
+```
+
+## Token-pooling-aware training (#4286)
+
+### Train for fewer document embeddings
+
+Token pooling for multi-vector models merges similar document token embeddings to reduce the embeddings stored and scored during retrieval. With `MultiVectorTokenPoolingLoss`, you can now train the encoder for this compression so its document embeddings retain more useful information after pooling.
+
+Wrap a retrieval loss with the pooling configurations you intend to deploy:
+
+```python
+from sentence_transformers import MultiVectorEncoder
+from sentence_transformers.multi_vector_encoder.losses import (
+    CachedMultiVectorMultipleNegativesRankingLoss,
+    MultiVectorTokenPoolingLoss,
+)
+from sentence_transformers.multi_vector_encoder.modules import HierarchicalTokenPooling
+
+model = MultiVectorEncoder(&quot;answerdotai/ModernBERT-base&quot;)
+pooling = HierarchicalTokenPooling(pool_factor=4)
+base_loss = CachedMultiVectorMultipleNegativesRankingLoss(model, mini_batch_size=64)
+loss = MultiVectorTokenPoolingLoss(
+    model,
+    base_loss,
+    token_poolings=[None, pooling],
+    weights=[0.5, 0.5],
+)
+```
+
+Pass `loss` to `MultiVectorEncoderTrainer` to train on the average of the unpooled and factor-4 retrieval losses. Because both variants reuse the same encoder embeddings, training adds clustering and scoring work without another encoder pass.
+
+A matched experiment compared two ModernBERT-base models with fresh 128-dimensional projections, trained on the same 120,000 MS MARCO triplets with seed 42:
+
+| Training | Unpooled nDCG@10 | Factor-4 nDCG@10 | Unpooled score retained |
+| --- | ---: | ---: | ---: |
+| Ordinary | 51.84 | 49.03 | 94.6% |
+| Pooling-aware | 52.39 | 51.23 | 97.8% |
+
+Factor-4 pooling reduces the average document representation from 193.22 to 48.68 embeddings, while the pooling-aware model retains 97.8% of its unpooled score.
+
+To compress documents with the trained example model, pass a pooler to `encode_document` or set the runtime default with `MultiVectorEncoder(..., token_pooling=...)`. By default, pooling leaves query embeddings unchanged:
+
+```python
+from sentence_transformers import MultiVectorEncoder
+from sentence_transformers.multi_vector_encoder.modules import HierarchicalTokenPooling
+
+model = MultiVectorEncoder(&quot;tomaarsen/mve-ModernBERT-base-token-pooling&quot;)
+queries = model.encode_query([&quot;Which planet is known as the Red Planet?&quot;])
+documents = model.encode_document(
+    [&quot;Mars has a reddish surface.&quot;, &quot;Jupiter is the largest planet.&quot;],
+    token_pooling=HierarchicalTokenPooling(pool_factor=4),
+)
+scores = model.similarity(queries, documents)
+```
+
+See the [blogpost](https://huggingface.co/blog/token-pooling) for the method and experiments, and the [training guide](https://sbert.net/examples/multi_vector_encoder/training/token_poolin</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -122,7 +201,7 @@ cd sentence-transformers</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.sbert.net" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "huggingface/sentence-transformers", "name": "sentence-transformers", "owner": "huggingface", "description": "State-of-the-Art Embeddings, Retrieval, and Reranking", "html_url": "https://github.com/huggingface/sentence-transformers", "homepage": "https://www.sbert.net", "owner_avatar": "https://avatars.githubusercontent.com/u/25720743?v=4", "language": "Python", "license": "Apache-2.0", "topics": [], "stars": 19437, "forks": 3204, "open_issues": 1448, "created_at": "2019-07-24T10:53:51Z", "pushed_at": "2026-12-28T10:42:01Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-26T20:49:31Z", "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "embeddings", "history": [["2026-12-24T13:11:48Z", 19423], ["2026-12-25T05:51:55Z", 19425], ["2026-12-25T13:34:33Z", 19427], ["2026-12-26T03:21:22Z", 19428], ["2026-12-26T10:35:08Z", 19427], ["2026-12-26T16:39:19Z", 19429], ["2026-12-26T20:48:32Z", 19430], ["2026-12-27T18:51:13Z", 19435], ["2026-12-27T19:55:47Z", 19436], ["2026-12-28T02:49:39Z", 19435], ["2026-12-28T07:56:30Z", 19437]], "last_pushed": "2026-12-28T10:42:01Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 19423}, {"at": "2026-12-25T05:51:55Z", "stars": 19425}, {"at": "2026-12-25T13:34:33Z", "stars": 19427}, {"at": "2026-12-26T03:21:22Z", "stars": 19428}, {"at": "2026-12-26T10:35:08Z", "stars": 19427}, {"at": "2026-12-26T16:39:19Z", "stars": 19429}, {"at": "2026-12-26T20:48:32Z", "stars": 19430}, {"at": "2026-12-27T18:51:13Z", "stars": 19435}, {"at": "2026-12-27T19:55:47Z", "stars": 19436}, {"at": "2026-12-28T02:49:39Z", "stars": 19435}, {"at": "2026-12-28T07:56:30Z", "stars": 19437}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "huggingface/sentence-transformers", "name": "sentence-transformers", "owner": "huggingface", "description": "State-of-the-Art Embeddings, Retrieval, and Reranking", "html_url": "https://github.com/huggingface/sentence-transformers", "homepage": "https://www.sbert.net", "owner_avatar": "https://avatars.githubusercontent.com/u/25720743?v=4", "language": "Python", "license": "Apache-2.0", "topics": [], "stars": 19437, "forks": 3204, "open_issues": 1423, "created_at": "2019-07-24T10:53:51Z", "pushed_at": "2026-12-28T14:36:24Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T15:04:54Z", "release_tag": "v6.3.0", "release_name": "v6.3.0 - Token-pooling-aware training and `kernels` support", "release_body": "Train multi-vector models for smaller document representations with token-pooling-aware and Matryoshka training. This release also adds optional kernels for MaxSim, Ward clustering, and transformer backbones, native AWS Neuron inference, faster utilities, and fixes across encoding, training, and evaluation.\r\n\r\n> [!TIP]\r\n> I share much more about training multi-vector models with token-pooling-aware losses in my new [Token Pooling-Aware Training for Multi-Vector Embedding Models](https://huggingface.co/blog/token-pooling) blogpost. Give it a read!\r\n\r\nInstall with:\r\n\r\n```bash\r\n# Inference only, use one of:\r\npip install \"sentence-transformers==6.3.0\"\r\npip install \"sentence-transformers[kernels]==6.3.0\"\r\npip install \"sentence-transformers[openvino]==6.3.0\"\r\n\r\n# Multimodal dependencies:\r\npip install \"sentence-transformers[image]==6.3.0\"\r\npip install \"sentence-transformers[audio]==6.3.0\"\r\npip install \"sentence-transformers[video]==6.3.0\"\r\n\r\n# Training and merging support:\r\npip install \"sentence-transformers[train]==6.3.0\"\r\npip install \"sentence-transformers[merge]==6.3.0\"\r\n\r\n# Or combine as needed:\r\npip install \"sentence-transformers[train,image,kernels]==6.3.0\"\r\n```\r\n\r\n## Token-pooling-aware training (#4286)\r\n\r\n### Train for fewer document embeddings\r\n\r\nToken pooling for multi-vector models merges similar document token embeddings to reduce the embeddings stored and scored during retrieval. With `MultiVectorTokenPoolingLoss`, you can now train the encoder for this compression so its document embeddings retain more useful information after pooling.\r\n\r\nWrap a retrieval loss with the pooling configurations you intend to deploy:\r\n\r\n```python\r\nfrom sentence_transformers import MultiVectorEncoder\r\nfrom sentence_transformers.multi_vector_encoder.losses import (\r\n    CachedMultiVectorMultipleNegativesRankingLoss,\r\n    MultiVectorTokenPoolingLoss,\r\n)\r\nfrom sentence_transformers.multi_vector_encoder.modules import HierarchicalTokenPooling\r\n\r\nmodel = MultiVectorEncoder(\"answerdotai/ModernBERT-base\")\r\npooling = HierarchicalTokenPooling(pool_factor=4)\r\nbase_loss = CachedMultiVectorMultipleNegativesRankingLoss(model, mini_batch_size=64)\r\nloss = MultiVectorTokenPoolingLoss(\r\n    model,\r\n    base_loss,\r\n    token_poolings=[None, pooling],\r\n    weights=[0.5, 0.5],\r\n)\r\n```\r\n\r\nPass `loss` to `MultiVectorEncoderTrainer` to train on the average of the unpooled and factor-4 retrieval losses. Because both variants reuse the same encoder embeddings, training adds clustering and scoring work without another encoder pass.\r\n\r\nA matched experiment compared two ModernBERT-base models with fresh 128-dimensional projections, trained on the same 120,000 MS MARCO triplets with seed 42:\r\n\r\n| Training | Unpooled nDCG@10 | Factor-4 nDCG@10 | Unpooled score retained |\r\n| --- | ---: | ---: | ---: |\r\n| Ordinary | 51.84 | 49.03 | 94.6% |\r\n| Pooling-aware | 52.39 | 51.23 | 97.8% |\r\n\r\nFactor-4 pooling reduces the average document representation from 193.22 to 48.68 embeddings, while the pooling-aware model retains 97.8% of its unpooled score.\r\n\r\nTo compress documents with the trained example model, pass a pooler to `encode_document` or set the runtime default with `MultiVectorEncoder(..., token_pooling=...)`. By default, pooling leaves query embeddings unchanged:\r\n\r\n```python\r\nfrom sentence_transformers import MultiVectorEncoder\r\nfrom sentence_transformers.multi_vector_encoder.modules import HierarchicalTokenPooling\r\n\r\nmodel = MultiVectorEncoder(\"tomaarsen/mve-ModernBERT-base-token-pooling\")\r\nqueries = model.encode_query([\"Which planet is known as the Red Planet?\"])\r\ndocuments = model.encode_document(\r\n    [\"Mars has a reddish surface.\", \"Jupiter is the largest planet.\"],\r\n    token_pooling=HierarchicalTokenPooling(pool_factor=4),\r\n)\r\nscores = model.similarity(queries, documents)\r\n```\r\n\r\nSee the [blogpost](https://huggingface.co/blog/token-pooling) for the method and experiments, and the [training guide](https://sbert.net/examples/multi_vector_encoder/training/token_poolin", "release_date": "2026-11-11T14:45:45Z", "release_url": "https://github.com/huggingface/sentence-transformers/releases/tag/v6.3.0", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "embeddings", "history": [["2026-12-24T13:11:48Z", 19423], ["2026-12-25T05:51:55Z", 19425], ["2026-12-25T13:34:33Z", 19427], ["2026-12-26T03:21:22Z", 19428], ["2026-12-26T10:35:08Z", 19427], ["2026-12-26T16:39:19Z", 19429], ["2026-12-26T20:48:32Z", 19430], ["2026-12-27T18:51:13Z", 19435], ["2026-12-27T19:55:47Z", 19436], ["2026-12-28T02:49:39Z", 19435], ["2026-12-28T07:56:30Z", 19437]], "last_pushed": "2026-12-28T14:36:24Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 19423}, {"at": "2026-12-25T05:51:55Z", "stars": 19425}, {"at": "2026-12-25T13:34:33Z", "stars": 19427}, {"at": "2026-12-26T03:21:22Z", "stars": 19428}, {"at": "2026-12-26T10:35:08Z", "stars": 19427}, {"at": "2026-12-26T16:39:19Z", "stars": 19429}, {"at": "2026-12-26T20:48:32Z", "stars": 19430}, {"at": "2026-12-27T18:51:13Z", "stars": 19435}, {"at": "2026-12-27T19:55:47Z", "stars": 19436}, {"at": "2026-12-28T02:49:39Z", "stars": 19435}, {"at": "2026-12-28T07:56:30Z", "stars": 19437}], "langs": []};</script>
 
 </main>
 <footer>

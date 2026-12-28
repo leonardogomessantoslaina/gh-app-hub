@@ -59,7 +59,7 @@
         <div>
           <h1>base</h1>
           <div class="muted">basefoundry · basefoundry/base</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v1.12.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,16 +83,94 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.12.0</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/basefoundry/base/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar base no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Python), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Python e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/basefoundry/base.git
 cd base</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar base no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search base) ou clonar via PowerShell/Git: git clone https://github.com/basefoundry/base.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/basefoundry/base.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search base) ou rode via Terminal: git clone https://github.com/basefoundry/base.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/basefoundry/base/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.12.0</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/basefoundry/base/releases/tag/v1.12.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Base v1.12.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">### Release process
+
+- Base 1.12.0 selects base-bash-libs 2.3.0, an immutable release. base-cli
+  0.5.1, base-demo 0.2.1, base-cli-demo 0.2.0 and base-bash-libs-demo 0.1.2 are
+  unchanged under a [1.12.0-only exception](docs/release-train.md#base-1120-legacy-carry-28-december-2026).
+  Breaking / action required: no.
+
+- Release preparation now advances `DEVELOPMENT_VERSION` together with `VERSION`.
+  See the [version policy](docs/release-process.md#version-policy).
+  Breaking / action required: no.
+
+- Base 1.12.0 delivers the foundations of governance Stage 1. Both attended
+  pilots remain required before v1.13.0 ships. See the
+  [implementation plan](docs/governance/IMPLEMENTATION-PLAN.md).
+  Breaking / action required: no.
+
+- Base suspends its minimum bake times through the publication of v1.16.0. Validation
+  and review requirements stay the same. See the
+  [timing exception](docs/release-stabilization-policy.md#base-timing-exception).
+  Breaking / action required: no.
+
+### Added
+
+- Accept repeatable canonical release assets on release check, plan and publish;
+  stage before tagging, upload and byte-verify the exact draft asset set before
+  immutable publication, and support bounded unchanged-main no-BOM recovery.
+  Breaking / action required: no for existing callers; asset input is opt-in.
+
+- `basectl gh branch prune` and `basectl gh worktree prune` accept `--pr` to limit
+  cleanup to one verified pull request. Breaking / action required: no.
+
+- Base publishes [versioned reviewer rules and prompts](governance/rules/README.md)
+  for attended issue and pull request reviews. Breaking / action required: no.
+
+- Base records durable decisions in [docs/decisions](docs/decisions/README.md).
+  Breaking / action required: yes, for Base contributors. Use the template for
+  each new durable decision and add it to the index.
+
+- Contributors can [compare generated workflows](docs/testing.md#comparing-generated-workflows)
+  with their templates without running submitted code.
+  Breaking / action required: no.
+
+- The documentation index maps contributor and agent tasks to their
+  [current sources](docs/README.md#contributor-and-agent-map).
+  Breaking / action required: no.
+
+- `basectl gh pr protected-paths` checks whether a Base pull request changes a path
+  that always needs the maintainer. See the
+  [protected paths check](docs/github-workflow.md#protected-paths-check).
+  Breaking / action required: no.
+
+- Base's governance rules now define when an agent may set Ready or merge for
+  issues that the maintainer names. See the
+  [human approval gates](docs/governance/DESIGN.md#147-human-approval-gates).
+  Both actions stay with the maintainer until a repository setting changes that,
+  except for the issues named in a temporary v1.12.0 decision that ends by
+  29 December 2026.
+  Breaking / action required: no.
+
+- The release checklist and `basectl prompt product-self-review` now include a
+  [post-rollout relevance review](docs/product-assessment.md#post-rollout-relevance-review).
+  Breaking / action required: no.
+
+- Check Base issue contracts before review and enforce the
+  [start preflight](docs/github-workflow.md#base-issue-preflight) before
+  changing Project status. Other repositories keep their previous behavior.
+  Breaking / action required: yes. Resolve reported evidence gaps before
+  starting Base work. Project bypass flags no longer apply to Base.
+
+- Stability compatibility: added `basectl gh watch`. Existing `gh pr checks` calls need no migration.
+- `basectl gh watch` bounds GitHub Actions waits and reports stops without
+  cancelling jobs. Retries require separate authorization. Breaking / action required: no.
+
+- `basectl gh review fetch` warns when a pull request changes agent
+  configuration or Base cannot verify the comparison. See
+  [review precautions](docs/github-workflow.md#agent-configuration-in-review-checkouts).
+  Breaking / action required: no.
+- Compare supported issue contracts with the shared Python
+  [v1 fingerprint]</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/basefoundry/base/releases/download/v1.12.0/release-bom.json" download rel="noopener">⬇ release-bom.json</a><span class="muted">2 KB</span></li><li class="asset-item"><a href="https://github.com/basefoundry/base/releases/download/v1.12.0/release-bom.sha256" download rel="noopener">⬇ release-bom.sha256</a><span class="muted">83 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -122,7 +200,7 @@ cd base</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/basefoundry/base" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "basefoundry/base", "name": "base", "owner": "basefoundry", "description": "A local, GitHub-centric operating contract that makes a collection of independent repositories behave like one understandable, verifiably ready workspace for humans and coding agents.", "html_url": "https://github.com/basefoundry/base", "homepage": "", "stars": 121, "forks": 18, "language": "Python", "topics": ["automation", "bash", "bash-scripts", "bootstrap", "cli", "dev-environment", "developer-tools", "dotfiles", "dotfiles-macos", "homebrew", "macos", "multi-repo", "project-orchestration", "shell", "workspace", "workspace-management", "zsh"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/295026282?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:11Z", "last_synced": "2026-12-28T10:46:40Z", "last_pushed": "2026-12-28T10:42:43Z", "created_at": "2019-03-09T23:26:24Z", "updated_at": "2026-12-22T03:03:22Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 121, "forks": 18, "issues": 205, "at": "2026-12-28T02:47:59Z"}, {"stars": 121, "forks": 18, "issues": 207, "at": "2026-12-28T07:54:55Z"}, {"stars": 121, "forks": 18, "issues": 208, "at": "2026-12-28T10:46:18Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "basefoundry/base", "name": "base", "owner": "basefoundry", "description": "A local, GitHub-centric operating contract that makes a collection of independent repositories behave like one understandable, verifiably ready workspace for humans and coding agents.", "html_url": "https://github.com/basefoundry/base", "homepage": "", "stars": 121, "forks": 18, "language": "Python", "topics": ["automation", "bash", "bash-scripts", "bootstrap", "cli", "dev-environment", "developer-tools", "dotfiles", "dotfiles-macos", "homebrew", "macos", "multi-repo", "project-orchestration", "shell", "workspace", "workspace-management", "zsh"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/295026282?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:11Z", "last_synced": "2026-12-28T10:46:40Z", "last_pushed": "2026-12-28T10:42:43Z", "created_at": "2019-03-09T23:26:24Z", "updated_at": "2026-12-22T03:03:22Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T15:02:01Z", "release_tag": "v1.12.0", "release_name": "Base v1.12.0", "release_body": "### Release process\n\n- Base 1.12.0 selects base-bash-libs 2.3.0, an immutable release. base-cli\n  0.5.1, base-demo 0.2.1, base-cli-demo 0.2.0 and base-bash-libs-demo 0.1.2 are\n  unchanged under a [1.12.0-only exception](docs/release-train.md#base-1120-legacy-carry-28-december-2026).\n  Breaking / action required: no.\n\n- Release preparation now advances `DEVELOPMENT_VERSION` together with `VERSION`.\n  See the [version policy](docs/release-process.md#version-policy).\n  Breaking / action required: no.\n\n- Base 1.12.0 delivers the foundations of governance Stage 1. Both attended\n  pilots remain required before v1.13.0 ships. See the\n  [implementation plan](docs/governance/IMPLEMENTATION-PLAN.md).\n  Breaking / action required: no.\n\n- Base suspends its minimum bake times through the publication of v1.16.0. Validation\n  and review requirements stay the same. See the\n  [timing exception](docs/release-stabilization-policy.md#base-timing-exception).\n  Breaking / action required: no.\n\n### Added\n\n- Accept repeatable canonical release assets on release check, plan and publish;\n  stage before tagging, upload and byte-verify the exact draft asset set before\n  immutable publication, and support bounded unchanged-main no-BOM recovery.\n  Breaking / action required: no for existing callers; asset input is opt-in.\n\n- `basectl gh branch prune` and `basectl gh worktree prune` accept `--pr` to limit\n  cleanup to one verified pull request. Breaking / action required: no.\n\n- Base publishes [versioned reviewer rules and prompts](governance/rules/README.md)\n  for attended issue and pull request reviews. Breaking / action required: no.\n\n- Base records durable decisions in [docs/decisions](docs/decisions/README.md).\n  Breaking / action required: yes, for Base contributors. Use the template for\n  each new durable decision and add it to the index.\n\n- Contributors can [compare generated workflows](docs/testing.md#comparing-generated-workflows)\n  with their templates without running submitted code.\n  Breaking / action required: no.\n\n- The documentation index maps contributor and agent tasks to their\n  [current sources](docs/README.md#contributor-and-agent-map).\n  Breaking / action required: no.\n\n- `basectl gh pr protected-paths` checks whether a Base pull request changes a path\n  that always needs the maintainer. See the\n  [protected paths check](docs/github-workflow.md#protected-paths-check).\n  Breaking / action required: no.\n\n- Base's governance rules now define when an agent may set Ready or merge for\n  issues that the maintainer names. See the\n  [human approval gates](docs/governance/DESIGN.md#147-human-approval-gates).\n  Both actions stay with the maintainer until a repository setting changes that,\n  except for the issues named in a temporary v1.12.0 decision that ends by\n  29 December 2026.\n  Breaking / action required: no.\n\n- The release checklist and `basectl prompt product-self-review` now include a\n  [post-rollout relevance review](docs/product-assessment.md#post-rollout-relevance-review).\n  Breaking / action required: no.\n\n- Check Base issue contracts before review and enforce the\n  [start preflight](docs/github-workflow.md#base-issue-preflight) before\n  changing Project status. Other repositories keep their previous behavior.\n  Breaking / action required: yes. Resolve reported evidence gaps before\n  starting Base work. Project bypass flags no longer apply to Base.\n\n- Stability compatibility: added `basectl gh watch`. Existing `gh pr checks` calls need no migration.\n- `basectl gh watch` bounds GitHub Actions waits and reports stops without\n  cancelling jobs. Retries require separate authorization. Breaking / action required: no.\n\n- `basectl gh review fetch` warns when a pull request changes agent\n  configuration or Base cannot verify the comparison. See\n  [review precautions](docs/github-workflow.md#agent-configuration-in-review-checkouts).\n  Breaking / action required: no.\n- Compare supported issue contracts with the shared Python\n  [v1 fingerprint]", "release_date": "2026-12-28T14:30:54Z", "release_url": "https://github.com/basefoundry/base/releases/tag/v1.12.0", "release_prerelease": 0, "release_assets": [{"name": "release-bom.json", "size": 2110, "url": "https://github.com/basefoundry/base/releases/download/v1.12.0/release-bom.json"}, {"name": "release-bom.sha256", "size": 83, "url": "https://github.com/basefoundry/base/releases/download/v1.12.0/release-bom.sha256"}], "android_stores": [], "snapshots": [{"stars": 121, "forks": 18, "issues": 205, "at": "2026-12-28T02:47:59Z"}, {"stars": 121, "forks": 18, "issues": 207, "at": "2026-12-28T07:54:55Z"}, {"stars": 121, "forks": 18, "issues": 208, "at": "2026-12-28T10:46:18Z"}], "langs": []};</script>
 
 </main>
 <footer>
