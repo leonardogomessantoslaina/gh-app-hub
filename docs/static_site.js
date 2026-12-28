@@ -318,6 +318,11 @@ const CAT_RULES = {
     langs: ["Kotlin", "Dart"],
     rx: /\b(android|apk|f-droid|fdroid)\b/i,
   },
+  desktop: {
+    topics: ["desktop", "desktop-app", "windows", "windows-app", "linux", "linux-app", "linux-desktop", "macos", "macos-app", "tauri", "electron", "electron-app", "qt", "gtk", "wpf", "winui"],
+    langs: ["Swift", "C#"],
+    rx: /\b(desktop|windows|macos|linux app|appimage|tauri|electron)\b/i,
+  },
   ai: {
     topics: ["ai", "ai-agent", "llm", "llms", "chatbot", "gpt", "mcp", "rag", "ollama", "machine-learning", "deep-learning", "agent", "openai", "claude", "gemini"],
     langs: [],
@@ -352,6 +357,116 @@ const CAT_RULES = {
 
 let state = { tab: "explore", cat: "", sort: "stars", q: "", lang: "", onlyApk: false, mode: "", limit: PAGE_SIZE };
 
+const NOISE_EXT_RX = /\.(sha256|sha512|sha1|md5|sig|asc|minisig|blockmap|yml|yaml|txt|json|zsync|pdb|map|sbom|spdx|checksum|checksums|sum|sums)$/i;
+
+function isNoiseAsset(name) {
+  const n = String(name || "").trim().toLowerCase();
+  if (!n || NOISE_EXT_RX.test(n)) return true;
+  return /(sha256sum|checksums|dsym|debuginfo|source-code)/.test(n);
+}
+
+function desktopArchRank(name, preferAppleSilicon = false) {
+  const n = String(name || "").toLowerCase();
+  if (/(universal|fat|all-arch|all_arch)/.test(n)) return 0;
+  if (preferAppleSilicon) {
+    if (/(arm64|aarch64|apple-silicon|apple_silicon)/.test(n)) return 1;
+    if (/(x86_64|x86-64|amd64|x64|intel)/.test(n)) return 3;
+    return 2;
+  }
+  if (/(x86_64|x86-64|amd64|x64|win64)/.test(n)) return 0;
+  if (/(arm64|aarch64)/.test(n)) return 2;
+  if (/(x86|ia32|i386|i686|armv7|armhf|32bit)/.test(n)) return 3;
+  return 1;
+}
+
+function rankWindowsAsset(name) {
+  const n = String(name || "").toLowerCase();
+  if (isNoiseAsset(n) || /(macos|darwin|osx|linux|android|\.apk|\.dmg|\.appimage|\.deb|\.rpm)/.test(n)) return null;
+  let fmtRank = null, fmt = "";
+  if (n.endsWith(".msi")) { fmtRank = 0; fmt = "MSI"; }
+  else if (n.endsWith(".exe")) { fmtRank = /(setup|installer|install)/.test(n) ? 0 : 1; fmt = "EXE"; }
+  else if (/\.(msix|appx|msixbundle)$/.test(n)) { fmtRank = 1; fmt = "MSIX"; }
+  else if (/\.(zip|7z)$/.test(n) && /(windows|win64|win32|-win|_win|\.win|msvc)/.test(n)) { fmtRank = 2; fmt = "ZIP"; }
+  if (fmtRank === null) return null;
+  const pen = (n.includes("debug") ? 10 : 0) + (n.includes("unsigned") ? 5 : 0);
+  return [fmtRank, desktopArchRank(n) + pen, fmt];
+}
+
+function rankLinuxAsset(name) {
+  const n = String(name || "").toLowerCase();
+  if (isNoiseAsset(n) || /(windows|win64|win32|macos|darwin|osx|android|\.apk|\.exe|\.msi|\.dmg)/.test(n)) return null;
+  let fmtRank = null, fmt = "";
+  if (n.endsWith(".appimage")) { fmtRank = 0; fmt = "AppImage"; }
+  else if (n.endsWith(".deb")) { fmtRank = 1; fmt = "DEB"; }
+  else if (n.endsWith(".rpm")) { fmtRank = 2; fmt = "RPM"; }
+  else if (n.endsWith(".flatpak")) { fmtRank = 3; fmt = "Flatpak"; }
+  else if (n.endsWith(".snap")) { fmtRank = 4; fmt = "Snap"; }
+  else if (/\.(tar\.gz|tar\.xz|tgz|tar\.bz2|zip)$/.test(n) && /(linux|ubuntu|debian|fedora|archlinux|unknown-linux)/.test(n)) {
+    fmtRank = 5; fmt = n.endsWith(".zip") ? "ZIP" : "TAR";
+  }
+  if (fmtRank === null) return null;
+  const pen = (n.includes("debug") ? 10 : 0) + (n.includes("musl") ? 5 : 0);
+  return [fmtRank, desktopArchRank(n) + pen, fmt];
+}
+
+function rankMacosAsset(name) {
+  const n = String(name || "").toLowerCase();
+  if (isNoiseAsset(n) || /(windows|win64|win32|linux|android|\.apk|\.exe|\.msi|\.appimage|\.deb|\.rpm)/.test(n)) return null;
+  let fmtRank = null, fmt = "";
+  if (n.endsWith(".dmg")) { fmtRank = 0; fmt = "DMG"; }
+  else if (n.endsWith(".pkg")) { fmtRank = 1; fmt = "PKG"; }
+  else if (/\.(zip|tar\.gz|tgz)$/.test(n) && /(macos|darwin|osx|apple-darwin|-mac|_mac|\.mac)/.test(n)) {
+    fmtRank = 2; fmt = n.endsWith(".zip") ? "ZIP" : "TAR";
+  }
+  if (fmtRank === null) return null;
+  const pen = (n.includes("debug") ? 10 : 0) + (n.includes("unsigned") ? 5 : 0);
+  return [fmtRank, desktopArchRank(n, true) + pen, fmt];
+}
+
+function pickPlatformAssets(assets) {
+  const result = {};
+  const rankers = [
+    ["windows", rankWindowsAsset],
+    ["linux", rankLinuxAsset],
+    ["macos", rankMacosAsset],
+  ];
+  for (const [key, fn] of rankers) {
+    const cands = [];
+    for (const a of (assets || [])) {
+      if (!a || !a.name) continue;
+      const url = a.url || a.browser_download_url || "";
+      if (!url) continue;
+      const r = fn(a.name);
+      if (r) cands.push({ f: r[0], ar: r[1], sz: -(a.size || 0), lo: a.name.toLowerCase(), item: { name: a.name, size: a.size || 0, url, fmt: r[2] } });
+    }
+    if (cands.length) {
+      cands.sort((x, y) => (x.f - y.f) || (x.ar - y.ar) || (x.sz - y.sz) || x.lo.localeCompare(y.lo));
+      result[key] = cands[0].item;
+    }
+  }
+  return result;
+}
+
+function getAppPlatforms(a) {
+  if (!a) return {};
+  if (a.__platforms) return a.__platforms;
+  const p = pickPlatformAssets(a.release_assets || []);
+  if (a.apk_url) p.android = { name: a.apk_name || "app.apk", size: a.apk_size || 0, url: a.apk_url, fmt: "APK" };
+  a.__platforms = p;
+  return p;
+}
+
+function detectUserOS() {
+  if (window.AndroidHub) return "android";
+  const ua = (navigator.userAgent || "").toLowerCase();
+  const plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "").toLowerCase();
+  if (ua.includes("android")) return "android";
+  if (plat.includes("win") || ua.includes("windows")) return "windows";
+  if (plat.includes("mac") || ua.includes("macintosh") || ua.includes("mac os")) return "macos";
+  if (plat.includes("linux") || ua.includes("linux")) return "linux";
+  return "";
+}
+
 function isWebApp(a) {
   const hp = (a.homepage || "").trim().toLowerCase();
   if (hp.startsWith("http") && !(hp.includes("github.com/") && !hp.includes("github.io"))) return true;
@@ -362,7 +477,9 @@ function matchesCategory(a, cat) {
   if (!cat) return true;
   const rule = CAT_RULES[cat];
   if (!rule) return true;
+  const plats = getAppPlatforms(a);
   if (cat === "android" && a.apk_url) return true;
+  if (cat === "desktop" && (plats.windows || plats.linux || plats.macos)) return true;
   if (cat === "web" && !a.apk_url && isWebApp(a)) return true;
   const topics = (a.topics || []).map((t) => String(t).toLowerCase());
   if (rule.topics.some((k) => topics.includes(k))) return true;
@@ -372,15 +489,32 @@ function matchesCategory(a, cat) {
 }
 
 function installModeBadge(a) {
+  const plats = getAppPlatforms(a);
+  let parts = "";
   if (a.apk_url) {
     const bits = [a.apk_version, fmtSize(a.apk_size)].filter(Boolean).join(" · ");
     const tip = `Possui instalador Android (APK) — abra a página para baixar${bits ? ` (${bits})` : ""}`;
-    return `<span class="tag apk-tag" title="${esc(tip)}">⬇ APK</span>`;
+    parts += `<span class="tag apk-tag" title="${esc(tip)}">⬇ APK</span>`;
   }
-  if (isWebApp(a)) {
-    return `<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span>`;
+  if (plats.windows) {
+    const bits = [plats.windows.fmt, fmtSize(plats.windows.size)].filter(Boolean).join(" · ");
+    parts += `<span class="tag win-tag" title="${esc(`Instalador Microsoft Windows${bits ? ` (${bits})` : ""}`)}">🪟 Windows</span>`;
   }
-  return `<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span>`;
+  if (plats.linux) {
+    const bits = [plats.linux.fmt, fmtSize(plats.linux.size)].filter(Boolean).join(" · ");
+    parts += `<span class="tag linux-tag" title="${esc(`Instalador Linux${bits ? ` (${bits})` : ""}`)}">🐧 Linux</span>`;
+  }
+  if (plats.macos) {
+    const bits = [plats.macos.fmt, fmtSize(plats.macos.size)].filter(Boolean).join(" · ");
+    parts += `<span class="tag mac-tag" title="${esc(`Instalador macOS${bits ? ` (${bits})` : ""}`)}">🍎 macOS</span>`;
+  }
+  if (!a.apk_url && isWebApp(a)) {
+    parts += `<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span>`;
+  }
+  if (!parts) {
+    parts = `<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span>`;
+  }
+  return parts;
 }
 
 function cardHTML(a, favs, rank) {
@@ -399,7 +533,7 @@ function cardHTML(a, favs, rank) {
   const rankBadge = rank
     ? `<span class="chart-rank${rank <= 3 ? ` r${rank}` : ""}" aria-label="Posição ${rank}">#${rank}</span>` : "";
   return `<article class="card">
-    <a class="card-top" href="${detailHref}" title="Abrir página de ${esc(a.name)} (detalhes, último release e APK)">
+    <a class="card-top" href="${detailHref}" title="Abrir página de ${esc(a.name)} (detalhes, último release e downloads)">
       ${rankBadge}${avatar}
       <div><h3>${esc(a.name)}</h3><div class="muted">${esc(a.owner)}</div></div>
     </a>
@@ -418,7 +552,7 @@ function cardHTML(a, favs, rank) {
 
 function syncStoreHeaderUI() {
   const titles = {
-    explore: ["Explorar aplicativos", "Descubra, instale APKs e acompanhe releases open source direto do GitHub."],
+    explore: ["Explorar aplicativos", "Descubra e baixe instaladores para Android, Windows, Linux e macOS direto do GitHub."],
     charts: ["Top Charts", "Os projetos mais populares e em destaque no momento, classificados por estrelas."],
     library: ["Minha Biblioteca", "Seus aplicativos salvos para acompanhar releases e instalar quando quiser."],
   };
@@ -463,9 +597,13 @@ function render() {
   const q = state.q.trim().toLowerCase();
   const inLibrary = state.tab === "library" || state.mode === "fav";
   const list = ALL.filter((a) => {
+    const plats = getAppPlatforms(a);
     if (inLibrary && !favs.has(a.full_name)) return false;
     if (state.onlyApk && !a.apk_url) return false;
     if (state.mode === "apk" && !a.apk_url) return false;
+    if (state.mode === "windows" && !plats.windows) return false;
+    if (state.mode === "linux" && !plats.linux) return false;
+    if (state.mode === "macos" && !plats.macos) return false;
     if (state.mode === "web" && (a.apk_url || !isWebApp(a))) return false;
     if (state.mode === "termux" && (a.apk_url || isWebApp(a))) return false;
     if (!inLibrary && state.cat && !matchesCategory(a, state.cat)) return false;
@@ -487,11 +625,19 @@ function render() {
     ? shown.map((a, idx) => cardHTML(a, favs, isCharts ? idx + 1 : 0)).join("")
     : `<p class="empty">${inLibrary
       ? "Sua Biblioteca ainda está vazia. Toque em ☆ em qualquer aplicativo para salvá-lo aqui."
-      : "Nenhum aplicativo encontrado com esse filtro. Tente outro termo, categoria ou formato."}</p>`;
+      : "Nenhum aplicativo encontrado com esse filtro. Tente outro termo, sistema ou categoria."}</p>`;
 
   const rc = $("#result-count");
   if (rc) {
-    const modeNames = { apk: "com APK", web: "Web (Navegador)", termux: "Linha de comando", fav: "Biblioteca" };
+    const modeNames = {
+      apk: "Android (APK)",
+      windows: "Microsoft Windows",
+      linux: "Linux",
+      macos: "macOS",
+      web: "Web (Navegador)",
+      termux: "Linha de comando",
+      fav: "Biblioteca",
+    };
     const filtro = (state.lang ? ` em ${state.lang}` : "")
       + (state.mode ? ` · ${modeNames[state.mode] || state.mode}` : (state.onlyApk ? " · só com APK" : ""));
     const extra = list.length > shown.length ? ` — exibindo ${fmt(shown.length)}` : "";
@@ -537,17 +683,35 @@ async function setupHome() {
     ALL = Array.isArray(pre) ? pre : (pre && pre.items ? pre.items : []);
   }
 
-  const apkCount = ALL.filter((a) => a.apk_url).length;
-  const webCount = ALL.filter((a) => !a.apk_url && isWebApp(a)).length;
-  const cliCount = ALL.length - apkCount - webCount;
+  let apkCount = 0, winCount = 0, linuxCount = 0, macCount = 0, desktopCount = 0, webCount = 0, cliCount = 0;
+  for (const a of ALL) {
+    const plats = getAppPlatforms(a);
+    if (a.apk_url) apkCount += 1;
+    if (plats.windows) winCount += 1;
+    if (plats.linux) linuxCount += 1;
+    if (plats.macos) macCount += 1;
+    if (plats.windows || plats.linux || plats.macos) desktopCount += 1;
+    if (!a.apk_url) {
+      if (isWebApp(a)) webCount += 1;
+      else cliCount += 1;
+    }
+  }
   for (const id of ["#apk-count", "#mode-apk-count", "#st-apk"]) {
     const el = $(id);
     if (el) el.textContent = fmt(apkCount);
   }
-  const wc = $("#mode-web-count");
-  if (wc) wc.textContent = fmt(webCount);
-  const cc = $("#mode-cli-count");
-  if (cc) cc.textContent = fmt(cliCount);
+  const countsMap = [
+    ["#mode-win-count", winCount],
+    ["#mode-linux-count", linuxCount],
+    ["#mode-mac-count", macCount],
+    ["#st-desktop", desktopCount],
+    ["#mode-web-count", webCount],
+    ["#mode-cli-count", cliCount],
+  ];
+  for (const [id, val] of countsMap) {
+    const el = $(id);
+    if (el) el.textContent = fmt(val);
+  }
 
   // Atualiza contadores das categorias da loja
   $$("#cat-rail .cat-chip[data-cat]").forEach((chip) => {
@@ -577,7 +741,7 @@ async function setupHome() {
   if (params.get("apk") === "1") {
     state.onlyApk = true;
     state.mode = "apk";
-  } else if (["apk", "web", "termux", "fav"].includes(params.get("modo") || "")) {
+  } else if (["apk", "windows", "linux", "macos", "web", "termux", "fav"].includes(params.get("modo") || "")) {
     state.mode = params.get("modo");
     state.onlyApk = state.mode === "apk";
     if (state.mode === "fav") state.tab = "library";
@@ -974,10 +1138,107 @@ function renderReleaseContent(rel, releasesUrl) {
   }
 }
 
+const OS_CARD_META = [
+  ["windows", "🪟", "Microsoft Windows", "Windows", "win-card"],
+  ["linux", "🐧", "Linux", "Linux", "linux-card"],
+  ["macos", "🍎", "macOS", "macOS", "mac-card"],
+];
+
+function highlightUserOS(app, desktopPlatforms) {
+  const userOs = detectUserOS();
+  if (!userOs) return;
+  const grid = $("#desktop-downloads");
+  if (grid && (userOs === "windows" || userOs === "linux" || userOs === "macos")) {
+    const card = grid.querySelector(`.os-card[data-os="${userOs}"]`);
+    if (card) {
+      card.classList.add("os-current");
+      if (!card.querySelector(".os-you-badge")) {
+        const head = card.querySelector(".os-card-head");
+        if (head) {
+          const badge = document.createElement("span");
+          badge.className = "os-you-badge";
+          badge.textContent = "Seu sistema";
+          head.append(badge);
+        }
+      }
+      grid.prepend(card);
+    }
+    const chosen = (desktopPlatforms && desktopPlatforms[userOs]) || (app && getAppPlatforms(app)[userOs]);
+    const actions = $("#detail-actions");
+    if (chosen && chosen.url && actions && !$("#detail-os-top") && !$("#detail-apk-top")) {
+      const meta = OS_CARD_META.find((m) => m[0] === userOs);
+      const topBtn = document.createElement("a");
+      topBtn.id = "detail-os-top";
+      topBtn.className = "btn primary";
+      topBtn.href = chosen.url;
+      topBtn.download = "";
+      topBtn.rel = "noopener";
+      const bits = [chosen.fmt, fmtSize(chosen.size)].filter(Boolean).join(" · ");
+      topBtn.textContent = `${meta ? meta[1] : "⬇"} Baixar para ${meta ? meta[3] : userOs}${bits ? ` (${bits})` : ""}`;
+      actions.prepend(topBtn);
+      const ghBtn = $("#detail-gh-btn");
+      if (ghBtn) ghBtn.classList.remove("primary");
+    }
+  }
+  if (userOs === "android") {
+    const apkBox = $("#apk-download-box[data-os='android']");
+    if (apkBox) apkBox.classList.add("os-current");
+  }
+}
+
+function renderDesktopDownloads(app, platforms, versionTag) {
+  const grid = $("#desktop-downloads");
+  if (!grid) return;
+  const keys = OS_CARD_META.filter(([k]) => platforms && platforms[k] && platforms[k].url);
+  if (!keys.length) return;
+  grid.replaceChildren();
+  for (const [key, ico, fullLabel, shortLabel, cls] of keys) {
+    const item = platforms[key];
+    const card = document.createElement("div");
+    card.className = `os-card ${cls}`;
+    card.dataset.os = key;
+
+    const head = document.createElement("div");
+    head.className = "os-card-head";
+    const title = document.createElement("span");
+    title.className = "os-card-title";
+    title.append(document.createTextNode(`${ico} `));
+    const strong = document.createElement("strong");
+    strong.textContent = fullLabel;
+    title.append(strong);
+    head.append(title);
+    if (item.fmt) {
+      const fmtTag = document.createElement("span");
+      fmtTag.className = "tag";
+      fmtTag.textContent = item.fmt;
+      head.append(fmtTag);
+    }
+
+    const meta = document.createElement("div");
+    meta.className = "muted os-card-meta";
+    meta.textContent = [item.name, versionTag || item.version, fmtSize(item.size)].filter(Boolean).join(" · ");
+
+    const btn = document.createElement("a");
+    btn.className = "btn primary tiny os-dl-btn";
+    btn.href = item.url;
+    btn.download = "";
+    btn.rel = "noopener";
+    btn.textContent = `⬇ Baixar para ${shortLabel}`;
+
+    card.append(head, meta, btn);
+    grid.append(card);
+  }
+  grid.hidden = false;
+  highlightUserOS(app, platforms);
+}
+
 async function hydrateDetail(app) {
   if (!app || !app.full_name) return;
   const ghUrl = (app.html_url || `https://github.com/${app.full_name}`).replace(/\/+$/, "");
   const releasesUrl = `${ghUrl}/releases`;
+
+  // Destaca imediatamente o instalador compatível com o sistema operacional do usuário
+  highlightUserOS(app, getAppPlatforms(app));
 
   // formata notas pré-renderizadas em Markdown seguro imediatamente
   const existingNotes = $("#release-notes");
@@ -998,6 +1259,10 @@ async function hydrateDetail(app) {
             apk_url: app.apk_url, apk_name: app.apk_name,
             apk_size: app.apk_size, apk_version: app.apk_version,
           } : null);
+          const desktopPlats = pickPlatformAssets(assets);
+          if (Object.keys(desktopPlats).length) {
+            renderDesktopDownloads(app, desktopPlats, release ? release.tag : app.release_tag);
+          }
           renderApkDownloadBox(app, effectiveApk, releasesUrl);
           if (release || !app.release_tag) {
             renderReleaseContent(release, releasesUrl);

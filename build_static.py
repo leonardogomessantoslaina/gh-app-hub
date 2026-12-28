@@ -92,6 +92,27 @@ def _is_web_app(a):
     return bool(topics & _WEB_TOPICS)
 
 
+def platform_installers(a):
+    """Return dict of best detected installers per OS: android, windows, linux, macos."""
+    import github_api as gh_mod
+    out = {}
+    if a.get("apk_url"):
+        out["android"] = {
+            "name": a.get("apk_name") or "app.apk",
+            "size": a.get("apk_size") or 0,
+            "url": a.get("apk_url"),
+            "fmt": "APK",
+            "version": a.get("apk_version") or a.get("release_tag") or "",
+        }
+    desktop = gh_mod.pick_platform_assets(a.get("release_assets") or [])
+    ver = a.get("release_tag") or a.get("apk_version") or ""
+    for os_key, asset in desktop.items():
+        item = dict(asset)
+        item["version"] = ver
+        out[os_key] = item
+    return out
+
+
 def install_mode(a):
     """Primary access/install mode for card badges: 'apk' | 'web' | 'cli'."""
     if a.get("apk_url"):
@@ -110,14 +131,40 @@ def apk_badge(a):
     return f'<span class="tag apk-tag" title="{esc(tip)}">⬇ APK</span>'
 
 
+_DESKTOP_BADGE_META = (
+    ("windows", "win-tag", "🪟 Windows", "Possui instalador para Microsoft Windows"),
+    ("linux", "linux-tag", "🐧 Linux", "Possui instalador para Linux"),
+    ("macos", "mac-tag", "🍎 macOS", "Possui instalador para macOS"),
+)
+
+
+def desktop_badges_html(a):
+    """OS badges for Microsoft Windows, Linux, and macOS when release installers exist."""
+    inst = platform_installers(a)
+    parts = []
+    for key, cls, label, tip_base in _DESKTOP_BADGE_META:
+        item = inst.get(key)
+        if not item:
+            continue
+        bits = [b for b in (item.get("fmt"), fmt_size(item.get("size"))) if b]
+        tip = f"{tip_base} ({' · '.join(bits)}) — abra a página para baixar" if bits else tip_base
+        parts.append(f'<span class="tag {cls}" title="{esc(tip)}">{label}</span>')
+    return "".join(parts)
+
+
 def install_mode_badge(a):
-    """Clear badge on every card indicating APK, Web (Navegador), or Linha de comando."""
-    mode = install_mode(a)
-    if mode == "apk":
-        return apk_badge(a)
-    if mode == "web":
-        return '<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span>'
-    return '<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span>'
+    """Clear badges on every card indicating Android APK, Windows, Linux, macOS, Web, or CLI."""
+    parts = []
+    if a.get("apk_url"):
+        parts.append(apk_badge(a))
+    desk = desktop_badges_html(a)
+    if desk:
+        parts.append(desk)
+    if not a.get("apk_url") and _is_web_app(a):
+        parts.append('<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span>')
+    if not parts:
+        parts.append('<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span>')
+    return "".join(parts)
 
 
 def apk_button(a, cls="btn primary apk-btn", elem_id="", with_name=False):
@@ -312,9 +359,34 @@ def _card(a):
 
 
 def build_index(out, stats, apps):
-    apk_count = sum(1 for a in apps if install_mode(a) == "apk")
-    web_count = sum(1 for a in apps if install_mode(a) == "web")
-    cli_count = sum(1 for a in apps if install_mode(a) == "cli")
+    apk_count = 0
+    win_count = 0
+    linux_count = 0
+    mac_count = 0
+    desktop_count = 0
+    web_count = 0
+    cli_count = 0
+    for a in apps:
+        inst = platform_installers(a)
+        has_apk = bool(inst.get("android"))
+        has_win = bool(inst.get("windows"))
+        has_lin = bool(inst.get("linux"))
+        has_mac = bool(inst.get("macos"))
+        if has_apk:
+            apk_count += 1
+        if has_win:
+            win_count += 1
+        if has_lin:
+            linux_count += 1
+        if has_mac:
+            mac_count += 1
+        if has_win or has_lin or has_mac:
+            desktop_count += 1
+        m = install_mode(a)
+        if m == "web":
+            web_count += 1
+        elif m == "cli":
+            cli_count += 1
     langs = "".join(
         f'<span class="tag lang" style="--c:{LANG_COLORS.get(l["l"], "#888")}" '
         f'data-lang="{esc(l["l"])}">{esc(l["l"])} <b>{l["c"]}</b></span>'
@@ -324,11 +396,12 @@ def build_index(out, stats, apps):
   <div class="store-head-top">
     <div>
       <h1 id="store-title">Explorar aplicativos</h1>
-      <p class="muted" id="store-subtitle" style="margin:0">Descubra, instale APKs e acompanhe releases open source direto do GitHub.</p>
+      <p class="muted" id="store-subtitle" style="margin:0">Descubra e baixe instaladores para Android, Windows, Linux e macOS direto do GitHub.</p>
     </div>
     <div class="store-kpis">
       <span class="store-kpi"><b id="st-apps">{fmt(stats.get("apps"))}</b> apps</span>
       <span class="store-kpi"><b id="st-apk">{fmt(apk_count)}</b> APKs</span>
+      <span class="store-kpi"><b id="st-desktop">{fmt(desktop_count)}</b> PC/Mac</span>
       <span class="store-kpi"><b id="st-stars">{fmt(stats.get("stars"))}</b> ★</span>
     </div>
   </div>
@@ -345,6 +418,7 @@ def build_index(out, stats, apps):
   <div class="cat-rail" id="cat-rail" role="group" aria-label="Categorias da loja">
     <button type="button" class="cat-chip active" data-cat="">✨ Todos</button>
     <button type="button" class="cat-chip" data-cat="android">📱 Android</button>
+    <button type="button" class="cat-chip" data-cat="desktop">🖥️ Desktop</button>
     <button type="button" class="cat-chip" data-cat="ai">🤖 IA &amp; Agentes</button>
     <button type="button" class="cat-chip" data-cat="tools">🛠️ Ferramentas</button>
     <button type="button" class="cat-chip" data-cat="media">🎵 Mídia &amp; Leitura</button>
@@ -354,9 +428,12 @@ def build_index(out, stats, apps):
   </div>
 
   <div class="store-controls">
-    <div class="quick-filters" id="mode-filter" role="group" aria-label="Filtrar por formato de uso">
+    <div class="quick-filters" id="mode-filter" role="group" aria-label="Filtrar por sistema ou formato">
       <button type="button" class="q-chip active" data-mode="">Todos</button>
-      <button type="button" class="q-chip" data-mode="apk">⬇ Com APK <span class="n" id="mode-apk-count">{fmt(apk_count)}</span></button>
+      <button type="button" class="q-chip" data-mode="apk">⬇ Android (APK) <span class="n" id="mode-apk-count">{fmt(apk_count)}</span></button>
+      <button type="button" class="q-chip" data-mode="windows">🪟 Windows <span class="n" id="mode-win-count">{fmt(win_count)}</span></button>
+      <button type="button" class="q-chip" data-mode="linux">🐧 Linux <span class="n" id="mode-linux-count">{fmt(linux_count)}</span></button>
+      <button type="button" class="q-chip" data-mode="macos">🍎 macOS <span class="n" id="mode-mac-count">{fmt(mac_count)}</span></button>
       <button type="button" class="q-chip" data-mode="web">🌐 Web (Navegador) <span class="n" id="mode-web-count">{fmt(web_count)}</span></button>
       <button type="button" class="q-chip" data-mode="termux">&gt;_ Linha de comando <span class="n" id="mode-cli-count">{fmt(cli_count)}</span></button>
       <button type="button" class="q-chip" data-mode="fav">★ Biblioteca <span class="n" id="fav-count">0</span></button>
@@ -614,6 +691,103 @@ def _android_guide_html(a, releases_url, *, is_ai=False, readme=""):
             f'</div>')
 
 
+_OS_CARD_META = (
+    ("windows", "🪟", "Microsoft Windows", "Windows", "win-card"),
+    ("linux", "🐧", "Linux", "Linux", "linux-card"),
+    ("macos", "🍎", "macOS", "macOS", "mac-card"),
+)
+
+
+def _desktop_downloads_html(a):
+    """Download cards for Microsoft Windows, Linux, and macOS installers."""
+    inst = platform_installers(a)
+    cards = []
+    for key, ico, full_label, short_label, cls in _OS_CARD_META:
+        item = inst.get(key)
+        if not item:
+            continue
+        url = safe_http_url(item.get("url"))
+        if not url:
+            continue
+        fmt_lbl = item.get("fmt") or ""
+        meta_parts = [p for p in (item.get("name"), item.get("version"), fmt_size(item.get("size"))) if p]
+        meta = " · ".join(meta_parts)
+        cards.append(
+            f'<div class="os-card {cls}" data-os="{key}">'
+            f'<div class="os-card-head">'
+            f'<span class="os-card-title">{ico} <strong>{full_label}</strong></span>'
+            f'{f"<span class=\"tag\">{esc(fmt_lbl)}</span>" if fmt_lbl else ""}'
+            f'</div>'
+            f'<div class="muted os-card-meta">{esc(meta)}</div>'
+            f'<a class="btn primary tiny os-dl-btn" href="{esc(url)}" download rel="noopener">⬇ Baixar para {short_label}</a>'
+            f'</div>'
+        )
+    if not cards:
+        return '<div id="desktop-downloads" class="platform-grid" hidden></div>'
+    return f'<div id="desktop-downloads" class="platform-grid">{"".join(cards)}</div>'
+
+
+def _desktop_guides_html(a):
+    """Collapsible installation instructions tailored for Windows, Linux, and macOS."""
+    inst = platform_installers(a)
+    name = (a.get("name") or a.get("full_name") or "este programa").strip()
+    html_url = safe_http_url(a.get("html_url")) or f"https://github.com/{a.get('full_name', '')}"
+    lang = (a.get("language") or "").strip()
+
+    win = inst.get("windows")
+    if win:
+        wfmt = win.get("fmt") or "EXE"
+        if wfmt == "ZIP":
+            win_txt = f"Extraia o arquivo {win['name']} e execute o executável principal dentro da pasta. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo."
+        else:
+            win_txt = f"Baixe {win['name']} ({wfmt}) acima e clique duas vezes para instalar. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo."
+    else:
+        win_txt = f"Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search {name}) ou clonar via PowerShell/Git: git clone {html_url}.git"
+
+    lin = inst.get("linux")
+    if lin:
+        lfmt = lin.get("fmt") or ""
+        lname = lin["name"]
+        if lfmt == "AppImage":
+            lin_txt = f"Baixe {lname} e dê permissão de execução: chmod +x {lname} && ./{lname}"
+        elif lfmt == "DEB":
+            lin_txt = f"No Ubuntu/Debian/Mint, baixe {lname} e instale com: sudo apt install ./{lname}"
+        elif lfmt == "RPM":
+            lin_txt = f"No Fedora/openSUSE, baixe {lname} e instale com: sudo dnf install ./{lname}"
+        elif lfmt == "Flatpak":
+            lin_txt = f"Baixe {lname} e instale com: flatpak install {lname}"
+        elif lfmt == "Snap":
+            lin_txt = f"Baixe {lname} e instale com: sudo snap install --dangerous {lname}"
+        else:
+            lin_txt = f"Baixe {lname}, extraia (tar -xf {lname}) e execute o binário no terminal."
+    else:
+        lin_txt = f"Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone {html_url}.git{f' ({lang})' if lang else ''}"
+
+    mac = inst.get("macos")
+    if mac:
+        mfmt = mac.get("fmt") or "DMG"
+        mname = mac["name"]
+        if mfmt == "DMG":
+            mac_txt = f"Abra {mname} e arraste {name} para a pasta Aplicativos. Se o macOS bloquear por ser open source não assinado na App Store, clique com botão direito → Abrir (ou Ajustes → Privacidade e Segurança)."
+        elif mfmt == "PKG":
+            mac_txt = f"Baixe {mname} e siga o assistente de instalação do macOS."
+        else:
+            mac_txt = f"Descompacte {mname} e mova o aplicativo (.app) para a pasta Aplicativos."
+    else:
+        mac_txt = f"Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search {name}) ou rode via Terminal: git clone {html_url}.git"
+
+    return (
+        f'<details class="install-help desktop-guides" id="desktop-guide">'
+        f'<summary>Como instalar {esc(name)} no Windows, Linux e macOS</summary>'
+        f'<ul class="os-guide-list">'
+        f'<li><strong>🪟 Microsoft Windows:</strong> {esc(win_txt)}</li>'
+        f'<li><strong>🐧 Linux:</strong> {esc(lin_txt)}</li>'
+        f'<li><strong>🍎 macOS:</strong> {esc(mac_txt)}</li>'
+        f'</ul>'
+        f'</details>'
+    )
+
+
 def _release_assets_html(a):
     """Render cached release assets offline/statically when available."""
     assets = [x for x in (a.get("release_assets") or [])
@@ -625,7 +799,7 @@ def _release_assets_html(a):
         f'<a href="{esc(x["url"])}" download rel="noopener">⬇ {esc(x["name"])}</a>'
         f'<span class="muted">{esc(fmt_size(x.get("size")) or "download")}</span>'
         f'</li>'
-        for x in assets[:10]
+        for x in assets[:16]
     )
     return (f'<div id="release-assets" class="release-assets">'
             f'<h3>Arquivos disponíveis para download neste release</h3>'
@@ -639,14 +813,21 @@ def _apk_download_box(a, releases_url):
         name = a.get("name") or a.get("full_name") or "este programa"
         meta_parts = [p for p in (a.get("apk_name"), a.get("apk_version"), fmt_size(a.get("apk_size"))) if p]
         meta = " · ".join(meta_parts) if meta_parts else "Instalador Android oficial publicado no GitHub"
-        return (f'<div id="apk-download-box" class="apk-download-box">'
-                f'<div><strong>Baixar {esc(name)} para Android (.apk)</strong>'
+        return (f'<div id="apk-download-box" class="apk-download-box" data-os="android">'
+                f'<div><strong>📱 Baixar {esc(name)} para Android (.apk)</strong>'
                 f'<div class="muted">{esc(meta)}</div></div>'
                 f'{apk_button(a, cls="btn primary apk-btn apk-cta", with_name=True)}'
                 f'</div>')
     if a.get("release_tag") or a.get("apk_checked_at"):
+        inst = platform_installers(a)
+        has_desk = any(k in inst for k in ("windows", "linux", "macos"))
+        note = (
+            "Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android."
+            if has_desk else
+            "Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador."
+        )
         return (f'<div id="apk-download-box" class="apk-unavailable">'
-                f'<span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span>'
+                f'<span>{esc(note)}</span>'
                 f'<a class="btn tiny" href="{esc(releases_url)}" target="_blank" rel="noopener">Ver releases no GitHub ↗</a>'
                 f'</div>')
     return '<div id="apk-download-box" hidden></div>'
@@ -784,11 +965,13 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
-      <h2 id="release-heading">Último release e instalação no Android</h2>
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
       <span class="muted" id="release-meta">{rel_meta}</span>
     </div>
+    {_desktop_downloads_html(a)}
     {_apk_download_box(a, releases_url)}
     {_android_guide_html(a, releases_url, is_ai=(page == "ai"))}
+    {_desktop_guides_html(a)}
     {_release_content_html(a, releases_url)}
     {_release_assets_html(a)}
   </section>
@@ -828,7 +1011,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v13";
+const CACHE = "gh-hub-static-v14";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -1066,6 +1249,7 @@ def build_feed(out, apps, generated_at=None):
     gen_at = generated_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     apk_apps = []
+    win_n = lin_n = mac_n = 0
     versions = {}
     catalog_fns = set()
     for a in apps:
@@ -1073,6 +1257,13 @@ def build_feed(out, apps, generated_at=None):
         if not fn:
             continue
         catalog_fns.add(fn)
+        inst = platform_installers(a)
+        if inst.get("windows"):
+            win_n += 1
+        if inst.get("linux"):
+            lin_n += 1
+        if inst.get("macos"):
+            mac_n += 1
         ver = (a.get("release_tag") or a.get("apk_version") or "").strip()
         if ver:
             versions[fn] = ver
@@ -1115,6 +1306,7 @@ def build_feed(out, apps, generated_at=None):
             "fn": a["full_name"],
             "n": a.get("name") or a["full_name"].split("/")[-1],
             "m": install_mode(a),
+            "p": list(platform_installers(a).keys()),
             "v": (a.get("release_tag") or a.get("apk_version") or "").strip(),
             "fs": a.get("first_seen") or a.get("created_at") or "",
         }
@@ -1124,6 +1316,9 @@ def build_feed(out, apps, generated_at=None):
         "generated_at": gen_at,
         "total_apps": len(apps),
         "total_apk": len(apk_apps),
+        "total_windows": win_n,
+        "total_linux": lin_n,
+        "total_macos": mac_n,
         "apk_apps": apk_apps,
         "recent_apps": recent_apps,
         "versions": versions,

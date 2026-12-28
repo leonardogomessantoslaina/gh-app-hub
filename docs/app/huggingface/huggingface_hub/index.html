@@ -59,7 +59,7 @@
         <div>
           <h1>huggingface_hub</h1>
           <div class="muted">huggingface · huggingface/huggingface_hub</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2.8.0</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v2.8.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -82,13 +82,15 @@
 
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
-      <h2 id="release-heading">Último release e instalação no Android</h2>
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
       <span class="muted" id="release-meta">Versão v2.8.0</span>
     </div>
-    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/huggingface/huggingface_hub/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="desktop-downloads" class="platform-grid" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/huggingface/huggingface_hub/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar huggingface_hub no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://huggingface.co/docs/huggingface_hub" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de huggingface_hub pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute huggingface_hub no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/huggingface/huggingface_hub.git
 cd huggingface_hub</code></pre></div></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar huggingface_hub no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search huggingface_hub) ou clonar via PowerShell/Git: git clone https://github.com/huggingface/huggingface_hub.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/huggingface/huggingface_hub.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search huggingface_hub) ou rode via Terminal: git clone https://github.com/huggingface/huggingface_hub.git</li></ul></details>
     <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.8.0</span><span class="muted">Publicado em 17/12/2026</span></div><a class="btn tiny" href="https://github.com/huggingface/huggingface_hub/releases/tag/v2.8.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">[v2.8.0] Resilient downloads, paginated CLI output and safer test reports</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## ⬇️ More resilient downloads and uploads
 
 Downloads now survive flaky connections. When a non-Xet download breaks mid-stream (e.g. an SSL record layer failure), `http_get` resumes from where it stopped with a `Range` request instead of failing. And when the connection to the Hub is dropped or reset entirely, `hf_hub_download` and `snapshot_download` fall back to files already in your cache, a behavior that regressed in the move to `httpx` in 1.0. If the file is not cached, you get the usual `LocalEntryNotFoundError` with the network error as its cause.

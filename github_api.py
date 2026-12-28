@@ -189,15 +189,161 @@ def find_apk(releases):
     return None
 
 
+_NOISE_SUFFIXES = (
+    ".sha256", ".sha512", ".sha1", ".md5", ".sig", ".asc", ".minisig",
+    ".blockmap", ".yml", ".yaml", ".txt", ".json", ".zsync", ".pdb",
+    ".map", ".sbom", ".spdx", ".checksum", ".checksums", ".sum", ".sums",
+)
+
+
+def _is_noise_asset(name):
+    n = (name or "").strip().lower()
+    if not n:
+        return True
+    if n.endswith(_NOISE_SUFFIXES):
+        return True
+    if any(k in n for k in ("sha256sum", "checksums", "dsym", "debuginfo", "source-code")):
+        return True
+    return False
+
+
+def _desktop_arch_rank(name, prefer_apple_silicon=False):
+    n = (name or "").lower()
+    if any(m in n for m in ("universal", "fat", "all-arch", "all_arch")):
+        return 0
+    if prefer_apple_silicon:
+        if any(m in n for m in ("arm64", "aarch64", "apple-silicon", "apple_silicon")):
+            return 1
+        if any(m in n for m in ("x86_64", "x86-64", "amd64", "x64", "intel")):
+            return 3
+        return 2
+    if any(m in n for m in ("x86_64", "x86-64", "amd64", "x64", "win64")):
+        return 0
+    if any(m in n for m in ("arm64", "aarch64")):
+        return 2
+    if any(m in n for m in ("x86", "ia32", "i386", "i686", "armv7", "armhf", "32bit")):
+        return 3
+    return 1
+
+
+def _windows_rank(name):
+    n = (name or "").lower()
+    if _is_noise_asset(n):
+        return None
+    if any(x in n for x in ("macos", "darwin", "osx", "linux", "android", ".apk", ".dmg", ".appimage", ".deb", ".rpm")):
+        return None
+    fmt_rank = None
+    fmt_label = ""
+    if n.endswith(".msi"):
+        fmt_rank, fmt_label = 0, "MSI"
+    elif n.endswith(".exe"):
+        is_setup = any(k in n for k in ("setup", "installer", "install"))
+        fmt_rank, fmt_label = (0 if is_setup else 1), "EXE"
+    elif n.endswith((".msix", ".appx", ".msixbundle")):
+        fmt_rank, fmt_label = 1, "MSIX"
+    elif n.endswith((".zip", ".7z")) and any(k in n for k in ("windows", "win64", "win32", "-win", "_win", ".win", "msvc")):
+        fmt_rank, fmt_label = 2, "ZIP"
+    if fmt_rank is None:
+        return None
+    pen = (10 if "debug" in n else 0) + (5 if "unsigned" in n else 0)
+    return (fmt_rank, _desktop_arch_rank(n) + pen, fmt_label)
+
+
+def _linux_rank(name):
+    n = (name or "").lower()
+    if _is_noise_asset(n):
+        return None
+    if any(x in n for x in ("windows", "win64", "win32", "macos", "darwin", "osx", "android", ".apk", ".exe", ".msi", ".dmg")):
+        return None
+    fmt_rank = None
+    fmt_label = ""
+    if n.endswith(".appimage"):
+        fmt_rank, fmt_label = 0, "AppImage"
+    elif n.endswith(".deb"):
+        fmt_rank, fmt_label = 1, "DEB"
+    elif n.endswith(".rpm"):
+        fmt_rank, fmt_label = 2, "RPM"
+    elif n.endswith(".flatpak"):
+        fmt_rank, fmt_label = 3, "Flatpak"
+    elif n.endswith(".snap"):
+        fmt_rank, fmt_label = 4, "Snap"
+    elif n.endswith((".tar.gz", ".tar.xz", ".tgz", ".tar.bz2", ".zip")) and any(
+        k in n for k in ("linux", "ubuntu", "debian", "fedora", "archlinux", "unknown-linux")
+    ):
+        fmt_rank, fmt_label = 5, "TAR" if not n.endswith(".zip") else "ZIP"
+    if fmt_rank is None:
+        return None
+    pen = (10 if "debug" in n else 0) + (5 if "musl" in n else 0)
+    return (fmt_rank, _desktop_arch_rank(n) + pen, fmt_label)
+
+
+def _macos_rank(name):
+    n = (name or "").lower()
+    if _is_noise_asset(n):
+        return None
+    if any(x in n for x in ("windows", "win64", "win32", "linux", "android", ".apk", ".exe", ".msi", ".appimage", ".deb", ".rpm")):
+        return None
+    fmt_rank = None
+    fmt_label = ""
+    if n.endswith(".dmg"):
+        fmt_rank, fmt_label = 0, "DMG"
+    elif n.endswith(".pkg"):
+        fmt_rank, fmt_label = 1, "PKG"
+    elif n.endswith((".zip", ".tar.gz", ".tgz")) and any(
+        k in n for k in ("macos", "darwin", "osx", "apple-darwin", "-mac", "_mac", ".mac")
+    ):
+        fmt_rank, fmt_label = 2, "ZIP" if n.endswith(".zip") else "TAR"
+    if fmt_rank is None:
+        return None
+    pen = (10 if "debug" in n else 0) + (5 if "unsigned" in n else 0)
+    return (fmt_rank, _desktop_arch_rank(n, prefer_apple_silicon=True) + pen, fmt_label)
+
+
+def pick_platform_assets(assets):
+    """Pick the best installer asset per desktop OS (windows, linux, macos)."""
+    result = {}
+    rankers = (("windows", _windows_rank), ("linux", _linux_rank), ("macos", _macos_rank))
+    for os_key, rank_fn in rankers:
+        candidates = []
+        for a in (assets or []):
+            if not isinstance(a, dict):
+                continue
+            name = a.get("name") or ""
+            url = a.get("url") or a.get("browser_download_url") or ""
+            if not name or not url:
+                continue
+            r = rank_fn(name)
+            if r is not None:
+                candidates.append((r[0], r[1], -(a.get("size") or 0), name.lower(), r[2], {
+                    "name": name,
+                    "size": a.get("size") or 0,
+                    "url": url,
+                    "fmt": r[2],
+                }))
+        if candidates:
+            candidates.sort(key=lambda t: (t[0], t[1], t[2], t[3]))
+            result[os_key] = candidates[0][5]
+    return result
+
+
 def _asset_sort_key(name):
     n = (name or "").lower()
     if n.endswith(".apk"):
         return (0, _apk_rank(n), n)
     if n.endswith(".aab"):
         return (1, 0, n)
-    if n.endswith((".appimage", ".deb", ".exe", ".msi", ".dmg")):
-        return (2, 0, n)
-    return (3, 0, n)
+    w = _windows_rank(n)
+    if w is not None:
+        return (2, w[0] * 10 + w[1], n)
+    l = _linux_rank(n)
+    if l is not None:
+        return (3, l[0] * 10 + l[1], n)
+    m = _macos_rank(n)
+    if m is not None:
+        return (4, m[0] * 10 + m[1], n)
+    if _is_noise_asset(n):
+        return (6, 0, n)
+    return (5, 0, n)
 
 
 def find_latest_release(releases):
@@ -226,7 +372,7 @@ def find_latest_release(releases):
                 "release_date": rel.get("published_at") or rel.get("created_at") or "",
                 "release_url": rel.get("html_url") or "",
                 "release_prerelease": bool(rel.get("prerelease", False)),
-                "release_assets": assets[:10],
+                "release_assets": assets[:24],
             }
     return None
 

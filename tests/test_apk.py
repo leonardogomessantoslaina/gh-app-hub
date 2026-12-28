@@ -604,5 +604,81 @@ class ContinuousDiscoveryAndReleaseRecheck(unittest.TestCase):
             self.assertIn('id="notif-mark-read"', html)
 
 
+class MultiPlatformDesktop(unittest.TestCase):
+    DESKTOP_APP = {
+        "full_name": "org/cross-app", "name": "CrossApp", "owner": "org",
+        "description": "App desktop multiplataforma", "html_url": "https://github.com/org/cross-app",
+        "stars": 320, "forks": 40, "language": "Rust", "topics": ["desktop-app", "tauri"],
+        "license": "MIT", "owner_avatar": None, "snapshots": [], "langs": [],
+        "release_tag": "v2.4.0",
+        "release_assets": [
+            {"name": "CrossApp-2.4.0-x64-setup.exe.sha256", "size": 64, "url": "https://example.test/win.sha256"},
+            {"name": "CrossApp-2.4.0-x86.exe", "size": 20_000_000, "url": "https://example.test/win-x86.exe"},
+            {"name": "CrossApp-2.4.0-x64-setup.exe", "size": 25_000_000, "url": "https://example.test/win-x64.exe"},
+            {"name": "CrossApp-2.4.0-amd64.deb", "size": 21_000_000, "url": "https://example.test/linux.deb"},
+            {"name": "CrossApp-2.4.0-x86_64.AppImage", "size": 28_000_000, "url": "https://example.test/linux.AppImage"},
+            {"name": "CrossApp-2.4.0-x64.dmg", "size": 24_000_000, "url": "https://example.test/mac-x64.dmg"},
+            {"name": "CrossApp-2.4.0-universal.dmg", "size": 30_000_000, "url": "https://example.test/mac-uni.dmg"},
+        ],
+    }
+
+    def test_pick_platform_assets_ranks_best_installers_and_skips_noise(self):
+        picked = gh.pick_platform_assets(self.DESKTOP_APP["release_assets"])
+        self.assertEqual(picked["windows"]["name"], "CrossApp-2.4.0-x64-setup.exe")
+        self.assertEqual(picked["windows"]["fmt"], "EXE")
+        self.assertEqual(picked["linux"]["name"], "CrossApp-2.4.0-x86_64.AppImage")
+        self.assertEqual(picked["linux"]["fmt"], "AppImage")
+        self.assertEqual(picked["macos"]["name"], "CrossApp-2.4.0-universal.dmg")
+        self.assertEqual(picked["macos"]["fmt"], "DMG")
+
+    def test_card_index_and_detail_render_windows_linux_macos(self):
+        card = bs._card(self.DESKTOP_APP)
+        self.assertIn('class="tag win-tag"', card)
+        self.assertIn('class="tag linux-tag"', card)
+        self.assertIn('class="tag mac-tag"', card)
+
+        with tempfile.TemporaryDirectory() as out:
+            stats = {"apps": 1, "stars": 320, "new_7d": 1, "langs": []}
+            bs.build_index(out, stats, [self.DESKTOP_APP])
+            with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
+                idx = f.read()
+            self.assertIn('data-cat="desktop"', idx)
+            self.assertIn('id="mode-win-count">1<', idx)
+            self.assertIn('id="mode-linux-count">1<', idx)
+            self.assertIn('id="mode-mac-count">1<', idx)
+            self.assertIn('id="st-desktop">1<', idx)
+
+            bs.build_detail(out, self.DESKTOP_APP)
+            with open(os.path.join(out, "app/org/cross-app/index.html"), encoding="utf-8") as f:
+                det = f.read()
+            self.assertIn('id="desktop-downloads"', det)
+            self.assertIn('data-os="windows"', det)
+            self.assertIn('data-os="linux"', det)
+            self.assertIn('data-os="macos"', det)
+            self.assertIn("https://example.test/win-x64.exe", det)
+            self.assertIn("https://example.test/linux.AppImage", det)
+            self.assertIn("https://example.test/mac-uni.dmg", det)
+            self.assertIn('id="desktop-guide"', det)
+            self.assertIn("chmod +x CrossApp-2.4.0-x86_64.AppImage", det)
+
+    def test_bootstrap_adds_desktop_watches_v3_to_existing_db(self):
+        import ingest
+        tmp = tempfile.mkdtemp()
+        old = db.DB_PATH
+        db.DB_PATH = os.path.join(tmp, "hub.db")
+        db._migrated_for.discard(db.DB_PATH)
+        try:
+            db.init()
+            db.set_setting("bootstrapped", True)
+            db.set_setting("android_watches_v1", True)
+            db.set_setting("discovery_watches_v2", True)
+            ingest.bootstrap()
+            values = {w["value"] for w in db.list_watch()}
+            for _, v in ingest.DESKTOP_WATCHES_V3:
+                self.assertIn(v, values)
+        finally:
+            db.DB_PATH = old
+
+
 if __name__ == "__main__":
     unittest.main()

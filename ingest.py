@@ -38,6 +38,19 @@ DISCOVERY_WATCHES_V2 = [
     ("query", "topic:self-hosted stars:>50 created:>{days_ago:45}"),
 ]
 
+DESKTOP_WATCHES_V3 = [
+    ("topic", "desktop-app"),
+    ("topic", "windows-app"),
+    ("topic", "linux-app"),
+    ("topic", "macos-app"),
+    ("topic", "tauri"),
+    ("topic", "electron-app"),
+    ("query", "topic:windows stars:>30 created:>{days_ago:60}"),
+    ("query", "topic:linux-desktop stars:>20 pushed:>{days_ago:30}"),
+    ("query", "topic:macos stars:>30 created:>{days_ago:60}"),
+    ("query", "topic:desktop stars:>30 created:>{days_ago:60}"),
+]
+
 CONFIG = {
     "interval_min": int(os.environ.get("HUB_INTERVAL_MIN", "10")),
     "seed_queries": [
@@ -56,6 +69,7 @@ CONFIG = {
         ("topic", "foss-android"),
         ("query", "stars:>1000 pushed:>{days_ago:90}"),
         *DISCOVERY_WATCHES_V2,
+        *DESKTOP_WATCHES_V3,
     ],
 }
 
@@ -280,14 +294,28 @@ class Ingestor:
                                     OR lower(COALESCE(topics, '')) LIKE '%flutter%'
                                     OR lower(COALESCE(topics, '')) LIKE '%apk%'
                                   ) THEN 0
-                                  WHEN apk_checked_at IS NULL THEN 1
+                                  WHEN apk_checked_at IS NULL AND (
+                                    language IN ('Swift', 'C#')
+                                    OR lower(COALESCE(topics, '')) LIKE '%desktop%'
+                                    OR lower(COALESCE(topics, '')) LIKE '%windows%'
+                                    OR lower(COALESCE(topics, '')) LIKE '%macos%'
+                                    OR lower(COALESCE(topics, '')) LIKE '%linux-app%'
+                                    OR lower(COALESCE(topics, '')) LIKE '%tauri%'
+                                    OR lower(COALESCE(topics, '')) LIKE '%electron%'
+                                  ) THEN 1
+                                  WHEN apk_checked_at IS NULL THEN 2
                                   WHEN last_pushed IS NOT NULL AND last_pushed > apk_checked_at AND (
                                     (apk_url IS NOT NULL AND apk_url <> '')
-                                    OR language IN ('Kotlin', 'Dart')
+                                    OR language IN ('Kotlin', 'Dart', 'Swift', 'C#')
                                     OR lower(COALESCE(topics, '')) LIKE '%android%'
-                                  ) THEN 2
-                                  WHEN last_pushed IS NOT NULL AND last_pushed > apk_checked_at THEN 3
-                                  ELSE 4
+                                    OR lower(COALESCE(topics, '')) LIKE '%desktop%'
+                                    OR lower(COALESCE(topics, '')) LIKE '%windows%'
+                                    OR lower(COALESCE(topics, '')) LIKE '%macos%'
+                                    OR lower(COALESCE(topics, '')) LIKE '%tauri%'
+                                    OR lower(COALESCE(topics, '')) LIKE '%electron%'
+                                  ) THEN 3
+                                  WHEN last_pushed IS NOT NULL AND last_pushed > apk_checked_at THEN 4
+                                  ELSE 5
                                 END,
                                 apk_checked_at ASC, stars DESC
                        LIMIT ?""",
@@ -354,6 +382,7 @@ def bootstrap():
         db.set_setting("bootstrapped", True)
         db.set_setting("android_watches_v1", True)
         db.set_setting("discovery_watches_v2", True)
+        db.set_setting("desktop_watches_v3", True)
         return
     if not db.get_setting("android_watches_v1"):
         for kind, value in (("topic", "android-app"), ("topic", "f-droid"),
@@ -364,6 +393,10 @@ def bootstrap():
         for kind, value in DISCOVERY_WATCHES_V2:
             db.add_watch(kind, value)
         db.set_setting("discovery_watches_v2", True)
+    if not db.get_setting("desktop_watches_v3"):
+        for kind, value in DESKTOP_WATCHES_V3:
+            db.add_watch(kind, value)
+        db.set_setting("desktop_watches_v3", True)
 
 
 if __name__ == "__main__":

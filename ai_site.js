@@ -98,17 +98,39 @@
     return (x.topics || []).some((t) => WEB_TOPICS.has(String(t).toLowerCase()));
   }
 
+  function detectDesktopBadges(x) {
+    const assets = Array.isArray(x.release_assets) ? x.release_assets : [];
+    const names = assets.map((a) => String((a && a.name) || "").toLowerCase())
+      .filter((n) => n && !/\.(sha256|sha512|md5|sig|asc|blockmap|yml|yaml|txt|json)$/.test(n));
+    let out = "";
+    if (names.some((n) => !/(macos|darwin|linux|android)/.test(n) && (/\.(exe|msi|msix|appx)$/.test(n) || (/\.(zip|7z)$/.test(n) && /(windows|win64|win32|-win|_win|\.win|msvc)/.test(n))))) {
+      out += '<span class="tag win-tag" title="Possui instalador para Microsoft Windows — abra a página para baixar">🪟 Windows</span>';
+    }
+    if (names.some((n) => !/(windows|win64|win32|macos|darwin|android)/.test(n) && (/\.(appimage|deb|rpm|flatpak|snap)$/.test(n) || (/\.(tar\.gz|tar\.xz|tgz|zip)$/.test(n) && /(linux|ubuntu|debian|fedora)/.test(n))))) {
+      out += '<span class="tag linux-tag" title="Possui instalador para Linux — abra a página para baixar">🐧 Linux</span>';
+    }
+    if (names.some((n) => !/(windows|win64|win32|linux|android)/.test(n) && (/\.(dmg|pkg)$/.test(n) || (/\.(zip|tar\.gz|tgz)$/.test(n) && /(macos|darwin|osx|apple-darwin|-mac|_mac)/.test(n))))) {
+      out += '<span class="tag mac-tag" title="Possui instalador para macOS — abra a página para baixar">🍎 macOS</span>';
+    }
+    return out;
+  }
+
   function installModeBadge(x) {
+    let parts = "";
     if (x.apk_url) {
       const size = x.apk_size ? `${(x.apk_size / 1048576).toFixed(1).replace(".", ",")} MB` : "";
       const bits = [x.apk_version, size].filter(Boolean).join(" · ");
       const tip = `Possui instalador Android (APK) — abra a página para baixar${bits ? ` (${bits})` : ""}`;
-      return `<span class="tag apk-tag" title="${esc(tip)}">⬇ APK</span>`;
+      parts += `<span class="tag apk-tag" title="${esc(tip)}">⬇ APK</span>`;
     }
-    if (isWebApp(x)) {
-      return `<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span>`;
+    parts += detectDesktopBadges(x);
+    if (!x.apk_url && isWebApp(x)) {
+      parts += `<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span>`;
     }
-    return `<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span>`;
+    if (!parts) {
+      parts = `<span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span>`;
+    }
+    return parts;
   }
 
   function cardHTML(x, favs) {
