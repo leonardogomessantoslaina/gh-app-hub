@@ -563,5 +563,46 @@ class ContinuousDiscoveryAndReleaseRecheck(unittest.TestCase):
             db.DB_PATH = old
 
 
+    def test_build_feed_includes_apks_versions_and_ai_items(self):
+        with tempfile.TemporaryDirectory() as out:
+            os.makedirs(os.path.join(out, "data"), exist_ok=True)
+            with open(os.path.join(out, "data", "ai.json"), "w", encoding="utf-8") as f:
+                json.dump({"items": [
+                    {"full_name": "ai/model", "name": "model", "release_tag": "v0.9"},
+                    {"full_name": "dono/com-apk", "name": "com-apk", "release_tag": "v0.1"},
+                ]}, f)
+            apps = [
+                dict(Rendering.APP, first_seen="2026-12-27T10:00:00Z", release_tag="v1.0.0"),
+                {"full_name": "dono/cli-only", "name": "cli-only", "owner": "dono",
+                 "html_url": "https://github.com/dono/cli-only", "stars": 5, "forks": 0,
+                 "release_tag": "v2.5", "first_seen": "2026-12-28T00:00:00Z"},
+            ]
+            feed = bs.build_feed(out, apps, generated_at="2026-12-28T01:00:00Z")
+            feed_path = os.path.join(out, "data", "feed.json")
+            self.assertTrue(os.path.isfile(feed_path))
+            with open(feed_path, encoding="utf-8") as f:
+                disk = json.load(f)
+            self.assertEqual(disk["total_apps"], 2)
+            self.assertEqual(disk["total_apk"], 1)
+            self.assertEqual(disk["apk_apps"][0]["fn"], "dono/com-apk")
+            self.assertEqual(disk["versions"]["dono/com-apk"], "v1.0.0")
+            self.assertEqual(disk["versions"]["dono/cli-only"], "v2.5")
+            self.assertEqual(disk["versions"]["ai/model"], "v0.9")
+            self.assertEqual(disk["ai_only"], ["ai/model"])
+            self.assertEqual(feed["generated_at"], "2026-12-28T01:00:00Z")
+
+    def test_index_renders_notifications_bell_and_panel(self):
+        with tempfile.TemporaryDirectory() as out:
+            stats = {"apps": 1, "stars": 10, "new_7d": 1, "langs": []}
+            bs.build_index(out, stats, [Rendering.APP])
+            with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
+                html = f.read()
+            self.assertIn('id="btn-notif"', html)
+            self.assertIn('id="notif-badge"', html)
+            self.assertIn('id="notif-panel"', html)
+            self.assertIn('popover="auto"', html)
+            self.assertIn('id="notif-mark-read"', html)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -69,6 +69,9 @@ function syncFavButtons(favs = loadFavs()) {
     badge.hidden = favs.size === 0;
     badge.textContent = favs.size > 0 ? (favs.size > 99 ? "99+" : String(favs.size)) : "";
   }
+  if (window.AndroidHub && typeof window.AndroidHub.syncFavorites === "function") {
+    try { window.AndroidHub.syncFavorites(JSON.stringify([...favs])); } catch (e) { /* ignore */ }
+  }
 }
 window.__HUB_FAVS__ = { load: loadFavs, toggle: toggleFav, sync: syncFavButtons };
 
@@ -566,6 +569,10 @@ async function setupHome() {
   }
   if (params.get("cat") && CAT_RULES[params.get("cat")]) {
     state.cat = params.get("cat");
+  }
+  const initSort = params.get("sort") || "";
+  if (["stars", "updated", "new", "name"].includes(initSort)) {
+    state.sort = initSort;
   }
   if (params.get("apk") === "1") {
     state.onlyApk = true;
@@ -1302,6 +1309,390 @@ function setupPWA() {
   window.addEventListener("appinstalled", () => { btn.hidden = true; });
 }
 
+/* ---------------- Notifications Bell & Android Background Settings ---------------- */
+const NOTIF_KEY = "gh_hub_notif_v1";
+
+function loadNotifState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(NOTIF_KEY) || "null");
+    if (raw && typeof raw === "object") {
+      return {
+        seeded: Boolean(raw.seeded),
+        seenApks: Array.isArray(raw.seenApks) ? raw.seenApks.filter((x) => typeof x === "string") : [],
+        seenVersions: (raw.seenVersions && typeof raw.seenVersions === "object") ? raw.seenVersions : {},
+      };
+    }
+  } catch (e) { /* ignore */ }
+  return { seeded: false, seenApks: [], seenVersions: {} };
+}
+
+function saveNotifState(st) {
+  try { localStorage.setItem(NOTIF_KEY, JSON.stringify(st)); } catch (e) { /* ignore */ }
+}
+
+function readAndroidNotifySettings() {
+  if (!window.AndroidHub || typeof window.AndroidHub.getNotifySettings !== "function") return null;
+  try {
+    const parsed = JSON.parse(window.AndroidHub.getNotifySettings() || "{}");
+    return {
+      enabled: parsed.enabled !== false,
+      intervalMin: Number(parsed.intervalMin) || 60,
+      permissionGranted: parsed.permissionGranted !== false,
+      lastCheckAt: Number(parsed.lastCheckAt) || 0,
+      lastResult: String(parsed.lastResult || ""),
+      trackedCount: Number(parsed.trackedCount) || 0,
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
+function setupNotifications() {
+  const btn = $("#btn-notif");
+  const panel = $("#notif-panel");
+  const body = $("#notif-body");
+  const badge = $("#notif-badge");
+  const markBtn = $("#notif-mark-read");
+  const closeBtn = $("#notif-close");
+  if (!btn || !panel || !body) return;
+
+  let currentFeed = null;
+
+  const hasNativePopover = typeof panel.showPopover === "function";
+  const setOpenFallback = (open) => {
+    if (open) panel.setAttribute("data-open", "true");
+    else panel.removeAttribute("data-open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && currentFeed) renderPanel();
+  };
+
+  if (hasNativePopover) {
+    panel.addEventListener("toggle", (e) => {
+      const open = e.newState === "open";
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open && currentFeed) renderPanel();
+    });
+  } else {
+    btn.removeAttribute("popovertarget");
+    if (closeBtn) closeBtn.removeAttribute("popovertarget");
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setOpenFallback(panel.getAttribute("data-open") !== "true");
+    });
+    if (closeBtn) closeBtn.addEventListener("click", () => setOpenFallback(false));
+    document.addEventListener("click", (e) => {
+      if (panel.getAttribute("data-open") === "true" && !panel.contains(e.target) && e.target !== btn) {
+        setOpenFallback(false);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && panel.getAttribute("data-open") === "true") setOpenFallback(false);
+    });
+  }
+
+  function detailUrlFor(fn, aiOnlySet) {
+    return `${ROOT}${aiOnlySet.has(fn) ? "ia/app" : "app"}/${fn}/index.html`;
+  }
+
+  function makeNotifRow(title, sub, pillText, href, isUnread, isNewPill) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.className = `notif-item${isUnread ? " unread" : ""}`;
+    a.href = href;
+    const main = document.createElement("span");
+    main.className = "notif-item-main";
+    const t = document.createElement("span");
+    t.className = "notif-item-title";
+    t.textContent = title;
+    const s = document.createElement("span");
+    s.className = "notif-item-sub";
+    s.textContent = sub;
+    main.append(t, s);
+    a.append(main);
+    if (pillText) {
+      const pill = document.createElement("span");
+      pill.className = `notif-pill${isNewPill ? " new" : ""}`;
+      pill.textContent = pillText;
+      a.append(pill);
+    }
+    li.append(a);
+    return li;
+  }
+
+  function computeDiff(feed) {
+    const st = loadNotifState();
+    const apkApps = Array.isArray(feed.apk_apps) ? feed.apk_apps : [];
+    const versions = (feed.versions && typeof feed.versions === "object") ? feed.versions : {};
+    const aiOnlySet = new Set(Array.isArray(feed.ai_only) ? feed.ai_only : []);
+
+    // Primeira visita: cria linha de base para não disparar centenas de avisos antigos
+    if (!st.seeded) {
+      saveNotifState({
+        seeded: true,
+        seenApks: apkApps.map((x) => x.fn).filter(Boolean),
+        seenVersions: versions,
+      });
+      return { releaseUpdates: [], newApks: [], apkApps, aiOnlySet };
+    }
+
+    const seenApkSet = new Set(st.seenApks);
+    const favs = loadFavs();
+    const releaseUpdates = [];
+    for (const fn of favs) {
+      const latest = String(versions[fn] || "").trim();
+      const prev = String(st.seenVersions[fn] || "").trim();
+      if (latest && prev && latest !== prev) {
+        const shortName = fn.includes("/") ? fn.split("/").pop() : fn;
+        releaseUpdates.push({
+          fn,
+          name: shortName,
+          oldVer: prev,
+          newVer: latest,
+          href: detailUrlFor(fn, aiOnlySet),
+        });
+      }
+    }
+
+    const newApks = [];
+    for (const item of apkApps) {
+      if (item && item.fn && !seenApkSet.has(item.fn)) {
+        newApks.push({
+          fn: item.fn,
+          name: item.n || item.fn.split("/").pop(),
+          ver: item.v || "",
+          href: detailUrlFor(item.fn, aiOnlySet),
+        });
+      }
+    }
+    return { releaseUpdates, newApks, apkApps, aiOnlySet };
+  }
+
+  function buildSettingsBlock() {
+    const box = document.createElement("div");
+    box.className = "notif-settings";
+    const androidCfg = readAndroidNotifySettings();
+
+    if (androidCfg) {
+      const head = document.createElement("div");
+      head.className = "notif-sec-title";
+      head.textContent = "Alertas automáticos no Android";
+      box.append(head);
+
+      if (!androidCfg.permissionGranted) {
+        const warn = document.createElement("div");
+        warn.className = "notif-warn";
+        const msg = document.createElement("span");
+        msg.textContent = "Permita notificações no Android para receber avisos com o app fechado.";
+        const permBtn = document.createElement("button");
+        permBtn.type = "button";
+        permBtn.className = "btn tiny primary";
+        permBtn.textContent = "Permitir";
+        permBtn.addEventListener("click", () => {
+          try { window.AndroidHub.requestNotificationPermission(); } catch (e) { /* ignore */ }
+        });
+        warn.append(msg, permBtn);
+        box.append(warn);
+      }
+
+      const row1 = document.createElement("div");
+      row1.className = "notif-row";
+      const lbl = document.createElement("label");
+      lbl.className = "notif-toggle";
+      const chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.id = "notif-android-enabled";
+      chk.checked = androidCfg.enabled;
+      const lblTxt = document.createElement("span");
+      lblTxt.textContent = "Notificar em segundo plano";
+      lbl.append(chk, lblTxt);
+      row1.append(lbl);
+      box.append(row1);
+
+      const row2 = document.createElement("div");
+      row2.className = "notif-row";
+      const sel = document.createElement("select");
+      sel.className = "notif-select";
+      sel.id = "notif-android-interval";
+      sel.setAttribute("aria-label", "Frequência de verificação");
+      const opts = [
+        [30, "Verificar a cada 30 min"],
+        [60, "Verificar a cada 1 hora"],
+        [120, "Verificar a cada 2 horas"],
+        [360, "Verificar a cada 6 horas"],
+      ];
+      for (const [val, label] of opts) {
+        const o = document.createElement("option");
+        o.value = String(val);
+        o.textContent = label;
+        if (androidCfg.intervalMin === val) o.selected = true;
+        sel.append(o);
+      }
+      sel.disabled = !androidCfg.enabled;
+
+      const checkNowBtn = document.createElement("button");
+      checkNowBtn.type = "button";
+      checkNowBtn.className = "btn tiny tonal";
+      checkNowBtn.id = "notif-check-now";
+      checkNowBtn.textContent = "Verificar agora";
+      checkNowBtn.addEventListener("click", () => {
+        try { window.AndroidHub.checkUpdatesNow(); } catch (e) { /* ignore */ }
+      });
+
+      const saveAndroid = () => {
+        sel.disabled = !chk.checked;
+        try {
+          window.AndroidHub.setNotifySettings(chk.checked, Number(sel.value) || 60);
+          renderPanel();
+        } catch (e) { /* ignore */ }
+      };
+      chk.addEventListener("change", saveAndroid);
+      sel.addEventListener("change", saveAndroid);
+
+      row2.append(sel, checkNowBtn);
+      box.append(row2);
+
+      const meta = document.createElement("p");
+      meta.className = "notif-meta";
+      const bits = [];
+      bits.push(`${fmt(androidCfg.trackedCount)} app(s) monitorados na Biblioteca/downloads`);
+      if (androidCfg.lastCheckAt > 0) {
+        const dt = new Date(androidCfg.lastCheckAt);
+        if (!isNaN(dt)) bits.push(`Última checagem: ${dt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`);
+      }
+      if (androidCfg.lastResult) bits.push(androidCfg.lastResult);
+      meta.textContent = bits.join(" · ");
+      box.append(meta);
+    } else {
+      const tip = document.createElement("p");
+      tip.className = "notif-meta";
+      tip.textContent = "No app Android, o App Hub verifica automaticamente em segundo plano (padrão: a cada 1 hora) e avisa na barra de notificações quando sair novo release ou novo APK.";
+      const dl = document.createElement("a");
+      dl.className = "btn tiny tonal";
+      dl.href = `${ROOT}downloads/app-hub.apk`;
+      dl.setAttribute("download", "");
+      dl.textContent = "⬇ Instalar App Android (APK)";
+      box.append(tip, dl);
+    }
+    return box;
+  }
+
+  function renderPanel() {
+    if (!currentFeed) return;
+    const { releaseUpdates, newApks, apkApps, aiOnlySet } = computeDiff(currentFeed);
+    const unreadTotal = releaseUpdates.length + newApks.length;
+
+    if (badge) {
+      badge.hidden = unreadTotal === 0;
+      badge.textContent = unreadTotal > 0 ? (unreadTotal > 99 ? "99+" : String(unreadTotal)) : "";
+    }
+    btn.title = unreadTotal > 0
+      ? `${unreadTotal} novidade(s) no App Hub`
+      : "Notificações e novidades";
+    btn.setAttribute("aria-label", btn.title);
+    if (markBtn) markBtn.hidden = unreadTotal === 0;
+
+    body.replaceChildren();
+
+    if (releaseUpdates.length > 0) {
+      const sec = document.createElement("div");
+      sec.className = "notif-section";
+      const h = document.createElement("div");
+      h.className = "notif-sec-title";
+      h.textContent = `Atualizações da sua Biblioteca (${releaseUpdates.length})`;
+      const ul = document.createElement("ul");
+      ul.className = "notif-list";
+      for (const u of releaseUpdates.slice(0, 8)) {
+        ul.append(makeNotifRow(u.name, `${u.oldVer} → ${u.newVer}`, u.newVer, u.href, true, false));
+      }
+      sec.append(h, ul);
+      body.append(sec);
+    }
+
+    const apkSec = document.createElement("div");
+    apkSec.className = "notif-section";
+    const apkHead = document.createElement("div");
+    apkHead.className = "notif-sec-title";
+    const apkList = document.createElement("ul");
+    apkList.className = "notif-list";
+
+    if (newApks.length > 0) {
+      apkHead.textContent = `Novos apps com APK (${newApks.length})`;
+      for (const item of newApks.slice(0, 6)) {
+        apkList.append(makeNotifRow(
+          item.name,
+          item.ver ? `Versão ${item.ver} · pronto para instalar` : "Novo aplicativo com instalador APK",
+          "Novo",
+          item.href,
+          true,
+          true
+        ));
+      }
+    } else {
+      apkHead.textContent = "Recém-chegados com APK";
+      for (const item of apkApps.slice(0, 5)) {
+        if (!item || !item.fn) continue;
+        apkList.append(makeNotifRow(
+          item.n || item.fn.split("/").pop(),
+          item.v ? `Release ${item.v}` : "Instalador Android (.apk)",
+          "APK",
+          detailUrlFor(item.fn, aiOnlySet),
+          false,
+          false
+        ));
+      }
+    }
+    apkSec.append(apkHead, apkList);
+
+    const moreLink = document.createElement("a");
+    moreLink.className = "notif-foot-link";
+    moreLink.href = `${ROOT}index.html?modo=apk&sort=new`;
+    moreLink.textContent = "Ver todos os novos apps com APK →";
+    apkSec.append(moreLink);
+    body.append(apkSec);
+
+    if (currentFeed.generated_at) {
+      const gen = document.createElement("p");
+      gen.className = "notif-meta";
+      const dt = new Date(currentFeed.generated_at);
+      gen.textContent = isNaN(dt)
+        ? `Catálogo: ${fmt(currentFeed.total_apps)} apps · ${fmt(currentFeed.total_apk)} com APK`
+        : `Catálogo sincronizado em ${dt.toLocaleString("pt-BR")} (atualização a cada 30 min)`;
+      body.append(gen);
+    }
+
+    body.append(buildSettingsBlock());
+  }
+
+  if (markBtn) {
+    markBtn.addEventListener("click", () => {
+      if (!currentFeed) return;
+      const apkApps = Array.isArray(currentFeed.apk_apps) ? currentFeed.apk_apps : [];
+      const versions = (currentFeed.versions && typeof currentFeed.versions === "object") ? currentFeed.versions : {};
+      saveNotifState({
+        seeded: true,
+        seenApks: apkApps.map((x) => x.fn).filter(Boolean),
+        seenVersions: versions,
+      });
+      renderPanel();
+    });
+  }
+
+  fetch(`${ROOT}data/feed.json`, { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((feed) => {
+      if (!feed) throw new Error("feed unavailable");
+      currentFeed = feed;
+      renderPanel();
+    })
+    .catch(() => {
+      body.replaceChildren();
+      const p = document.createElement("p");
+      p.className = "muted notif-loading";
+      p.textContent = "Conecte-se à internet para verificar novos releases e novos APKs.";
+      body.append(p, buildSettingsBlock());
+    });
+}
+
 /* ---------------- boot ---------------- */
 window.LANG_COLORS = window.LANG_COLORS || {};
 if (window.AndroidHub) {
@@ -1316,6 +1707,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupCopyButtons();
   setupApkClickHandler();
   syncFavButtons();
+  setupNotifications();
   document.addEventListener("click", (e) => {
     const fb = e.target.closest(".fav-btn[data-fav]");
     if (!fb) return;

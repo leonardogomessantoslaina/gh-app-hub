@@ -1,11 +1,13 @@
 package com.githubapphub.app;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.DownloadManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.net.ConnectivityManager;
@@ -34,6 +36,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
@@ -41,8 +44,13 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.io.File;
+import java.util.HashSet;
 import java.util.Locale;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -55,13 +63,16 @@ import java.util.regex.Pattern;
  *  - pull-to-refresh & back navigation
  *  - deep link support for leonardogomessantoslaina.github.io/gh-app-hub
  *  - in-app APK download bar with progress, cancel, and automatic Android installer launch
- *  - native Android share & APK install bridge (window.AndroidHub)
+ *  - periodic background notifications for new releases and new APK apps (WorkManager)
+ *  - native Android share, notifications & APK install bridge (window.AndroidHub)
  */
 public class MainActivity extends AppCompatActivity {
 
     /** Public site. Change this if you host the catalogue under another URL. */
     public static final String HOME_URL = "https://leonardogomessantoslaina.github.io/gh-app-hub/";
+    private static final int REQ_NOTIFICATIONS = 2001;
     private static final Pattern CD_FILENAME = Pattern.compile("filename\\*?=(?:UTF-8''|\"?)([^\";\\r\\n]+)", Pattern.CASE_INSENSITIVE);
+    private static final Pattern GITHUB_REPO_URL = Pattern.compile("^https?://github\\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)(?:/|$)", Pattern.CASE_INSENSITIVE);
 
     private WebView web;
     private SwipeRefreshLayout refresh;
@@ -146,7 +157,7 @@ public class MainActivity extends AppCompatActivity {
         s.setBuiltInZoomControls(false);
         s.setDisplayZoomControls(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
-        s.setUserAgentString(s.getUserAgentString() + " GitHubAppHub/1.2 Android");
+        s.setUserAgentString(s.getUserAgentString() + " GitHubAppHub/1.3 Android");
 
         web.addJavascriptInterface(new HubBridge(), "AndroidHub");
 
@@ -242,6 +253,10 @@ public class MainActivity extends AppCompatActivity {
         );
         receiverRegistered = true;
 
+        UpdateCheckWorker.ensureChannels(this);
+        UpdateCheckWorker.schedule(this, false);
+        maybeRequestNotificationPermission(false);
+
         String initialUrl = resolveStartUrl(getIntent());
         web.loadUrl(initialUrl);
     }
@@ -325,6 +340,7 @@ public class MainActivity extends AppCompatActivity {
     private void downloadApk(String url, String suggestedName) {
         try {
             cancelActiveDownload();
+            recordDownloadedRepo(url);
             String raw = (suggestedName != null && !suggestedName.trim().isEmpty())
                     ? suggestedName
                     : Uri.parse(url).getLastPathSegment();
@@ -364,6 +380,84 @@ public class MainActivity extends AppCompatActivity {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
             } catch (Exception ignored) { }
+        }
+    }
+
+    private void recordDownloadedRepo(String url) {
+        if (url == null) return;
+        Matcher m = GITHUB_REPO_URL.matcher(url.trim());
+        if (!m.find()) return;
+        String fullName = m.group(1);
+        if (fullName == null || fullName.isEmpty()) return;
+        try {
+            SharedPreferences sp = UpdateCheckWorker.prefs(this);
+            JSONArray cur = new JSONArray(sp.getString(UpdateCheckWorker.KEY_DOWNLOADED, "[]"));
+            Set<String> set = new HashSet<>();
+            for (int i = 0; i < cur.length(); i++) {
+                String s = cur.optString(i, "").trim();
+                if (!s.isEmpty()) set.add(s);
+            }
+            if (set.add(fullName)) {
+                JSONArray next = new JSONArray();
+                for (String s : set) next.put(s);
+                sp.edit().putString(UpdateCheckWorker.KEY_DOWNLOADED, next.toString()).apply();
+            }
+        } catch (Exception ignored) { }
+    }
+
+    private void maybeRequestNotificationPermission(boolean userTriggered) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return;
+        if (UpdateCheckWorker.hasNotificationPermission(this)) return;
+        SharedPreferences sp = UpdateCheckWorker.prefs(this);
+        if (!userTriggered) {
+            if (!sp.getBoolean(UpdateCheckWorker.KEY_ENABLED, true)) return;
+            if (sp.getBoolean(UpdateCheckWorker.KEY_PERM_ASKED, false)) return;
+            sp.edit().putBoolean(UpdateCheckWorker.KEY_PERM_ASKED, true).apply();
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIFICATIONS);
+            return;
+        }
+        boolean askedBefore = sp.getBoolean(UpdateCheckWorker.KEY_PERM_ASKED, false);
+        if (askedBefore && !ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.POST_NOTIFICATIONS)) {
+            try {
+                Intent intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+                intent.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+                startActivity(intent);
+                return;
+            } catch (Exception ignored) { }
+        }
+        sp.edit().putBoolean(UpdateCheckWorker.KEY_PERM_ASKED, true).apply();
+        ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIFICATIONS);
+    }
+
+    private String buildNotifySettingsJson() {
+        try {
+            SharedPreferences sp = UpdateCheckWorker.prefs(this);
+            Set<String> tracked = new HashSet<>();
+            try {
+                JSONArray favs = new JSONArray(sp.getString(UpdateCheckWorker.KEY_FAVORITES, "[]"));
+                for (int i = 0; i < favs.length(); i++) {
+                    String s = favs.optString(i, "").trim();
+                    if (!s.isEmpty()) tracked.add(s);
+                }
+            } catch (Exception ignored) { }
+            try {
+                JSONArray dls = new JSONArray(sp.getString(UpdateCheckWorker.KEY_DOWNLOADED, "[]"));
+                for (int i = 0; i < dls.length(); i++) {
+                    String s = dls.optString(i, "").trim();
+                    if (!s.isEmpty()) tracked.add(s);
+                }
+            } catch (Exception ignored) { }
+
+            JSONObject obj = new JSONObject();
+            obj.put("enabled", sp.getBoolean(UpdateCheckWorker.KEY_ENABLED, true));
+            obj.put("intervalMin", sp.getInt(UpdateCheckWorker.KEY_INTERVAL_MIN, UpdateCheckWorker.DEFAULT_INTERVAL_MIN));
+            obj.put("permissionGranted", UpdateCheckWorker.hasNotificationPermission(this));
+            obj.put("lastCheckAt", sp.getLong(UpdateCheckWorker.KEY_LAST_CHECK, 0L));
+            obj.put("lastResult", sp.getString(UpdateCheckWorker.KEY_LAST_RESULT, ""));
+            obj.put("trackedCount", tracked.size());
+            return obj.toString();
+        } catch (Exception e) {
+            return "{\"enabled\":true,\"intervalMin\":60,\"permissionGranted\":true,\"lastCheckAt\":0,\"lastResult\":\"\",\"trackedCount\":0}";
         }
     }
 
@@ -467,7 +561,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /** Ponte JS para compartilhamento e instalação nativa de APKs no Android (window.AndroidHub). */
+    /** Ponte JS para compartilhamento, notificações e instalação nativa de APKs no Android (window.AndroidHub). */
     public class HubBridge {
         @JavascriptInterface
         public void installApk(final String url, final String filename) {
@@ -497,6 +591,56 @@ public class MainActivity extends AppCompatActivity {
                     startActivity(Intent.createChooser(send, "Compartilhar aplicativo"));
                 } catch (Exception ignored) { }
             });
+        }
+
+        @JavascriptInterface
+        public void syncFavorites(final String jsonArray) {
+            if (jsonArray == null) return;
+            try {
+                JSONArray raw = new JSONArray(jsonArray);
+                JSONArray clean = new JSONArray();
+                for (int i = 0; i < raw.length(); i++) {
+                    String fn = raw.optString(i, "").trim();
+                    if (!fn.isEmpty() && fn.contains("/") && fn.length() <= 160) {
+                        clean.put(fn);
+                    }
+                }
+                UpdateCheckWorker.prefs(MainActivity.this)
+                        .edit()
+                        .putString(UpdateCheckWorker.KEY_FAVORITES, clean.toString())
+                        .apply();
+            } catch (Exception ignored) { }
+        }
+
+        @JavascriptInterface
+        public String getNotifySettings() {
+            return buildNotifySettingsJson();
+        }
+
+        @JavascriptInterface
+        public String setNotifySettings(final boolean enabled, final int intervalMin) {
+            int clamped = UpdateCheckWorker.clampInterval(intervalMin);
+            UpdateCheckWorker.prefs(MainActivity.this)
+                    .edit()
+                    .putBoolean(UpdateCheckWorker.KEY_ENABLED, enabled)
+                    .putInt(UpdateCheckWorker.KEY_INTERVAL_MIN, clamped)
+                    .apply();
+            UpdateCheckWorker.schedule(MainActivity.this, true);
+            if (enabled) {
+                runOnUiThread(() -> maybeRequestNotificationPermission(true));
+            }
+            return buildNotifySettingsJson();
+        }
+
+        @JavascriptInterface
+        public void checkUpdatesNow() {
+            UpdateCheckWorker.checkNow(MainActivity.this);
+            runOnUiThread(() -> toast("Verificando novidades em segundo plano…"));
+        }
+
+        @JavascriptInterface
+        public void requestNotificationPermission() {
+            runOnUiThread(() -> maybeRequestNotificationPermission(true));
         }
     }
 

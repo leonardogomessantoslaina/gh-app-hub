@@ -57,10 +57,11 @@ def rebuild(out):
         bs.build_detail(docs, detail)
         n_detail += 1
 
-    # 2) listagem + assets + IA + pré-render
+    # 2) listagem + assets + IA + feed de notificações + pré-render
     bs.build_index(docs, stats, items)
     bs.build_assets(docs)
     bs.build_ai(docs, apk_map={a["full_name"]: a for a in items if a.get("apk_url") or a.get("release_tag")})
+    bs.build_feed(docs, items, generated_at=stats.get("generated_at"))
     bs.prerender(docs)
     open(os.path.join(docs, ".nojekyll"), "w").close()
 

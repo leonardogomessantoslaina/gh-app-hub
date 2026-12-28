@@ -235,6 +235,10 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
   </nav>
   <div class="topbar-right">
     {layout_btn}
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
     <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
       <span class="theme-light-label" aria-hidden="true">☀️</span>
       <span class="theme-dark-label" aria-hidden="true">🌙</span>
@@ -243,6 +247,18 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
     <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
 <main>
 {_apk_banner(root) if banner else ""}
 {body}
@@ -812,7 +828,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v11";
+const CACHE = "gh-hub-static-v12";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -1043,6 +1059,81 @@ def build_ai(out, apk_map=None):
     print(f"compilado de IA em {out}/ia/index.html: {len(items)} itens (LLMs={llm_n}, modelos={model_n})")
 
 
+def build_feed(out, apps, generated_at=None):
+    """Gera um data/feed.json leve para notificações nativas Android e o sininho na web."""
+    out = os.path.abspath(out)
+    os.makedirs(os.path.join(out, "data"), exist_ok=True)
+    gen_at = generated_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    apk_apps = []
+    versions = {}
+    catalog_fns = set()
+    for a in apps:
+        fn = a.get("full_name") or ""
+        if not fn:
+            continue
+        catalog_fns.add(fn)
+        ver = (a.get("release_tag") or a.get("apk_version") or "").strip()
+        if ver:
+            versions[fn] = ver
+        if a.get("apk_url"):
+            apk_apps.append({
+                "fn": fn,
+                "n": a.get("name") or fn.split("/")[-1],
+                "v": ver,
+                "fs": a.get("first_seen") or a.get("created_at") or "",
+                "rd": a.get("release_date") or a.get("last_pushed") or "",
+            })
+
+    # Inclui versões dos itens de /ia/ para que favoritos de IA também recebam alertas de release
+    ai_only = []
+    ai_json = os.path.join(out, "data", "ai.json")
+    if os.path.isfile(ai_json):
+        try:
+            with open(ai_json, encoding="utf-8") as f:
+                ai_items = json.load(f).get("items") or []
+            for x in ai_items:
+                fn = x.get("full_name") or ""
+                if not fn:
+                    continue
+                if fn not in catalog_fns:
+                    ai_only.append(fn)
+                ver = (x.get("release_tag") or x.get("apk_version") or "").strip()
+                if ver and fn not in versions:
+                    versions[fn] = ver
+        except Exception:
+            pass
+
+    apk_apps.sort(key=lambda x: (x.get("fs") or "", x.get("rd") or ""), reverse=True)
+    recent_sorted = sorted(
+        apps,
+        key=lambda a: (a.get("first_seen") or a.get("created_at") or ""),
+        reverse=True,
+    )[:40]
+    recent_apps = [
+        {
+            "fn": a["full_name"],
+            "n": a.get("name") or a["full_name"].split("/")[-1],
+            "m": install_mode(a),
+            "v": (a.get("release_tag") or a.get("apk_version") or "").strip(),
+            "fs": a.get("first_seen") or a.get("created_at") or "",
+        }
+        for a in recent_sorted if a.get("full_name")
+    ]
+    feed = {
+        "generated_at": gen_at,
+        "total_apps": len(apps),
+        "total_apk": len(apk_apps),
+        "apk_apps": apk_apps,
+        "recent_apps": recent_apps,
+        "versions": versions,
+        "ai_only": ai_only,
+    }
+    with open(os.path.join(out, "data", "feed.json"), "w", encoding="utf-8") as f:
+        json.dump(feed, f, ensure_ascii=False, separators=(",", ":"))
+    return feed
+
+
 # ---------------------------------------------------------------- main
 def build(out):
     db.init()
@@ -1098,12 +1189,12 @@ def build(out):
     build_index(out, stats, apps)
     build_assets(out)
     build_ai(out, apk_map={a["full_name"]: a for a in apps if a.get("apk_url") or a.get("release_tag")})
+    build_feed(out, apps, generated_at=stats.get("generated_at"))
     prerender(out)
     # Jekyll must not process the site on GitHub Pages
     open(os.path.join(out, ".nojekyll"), "w").close()
-    print(f"site estático em {out}: {len(apps)} apps, {stats.get('stars', 0)} estrelas")
+    print(f"site estático gerado em {out} ({len(apps)} apps)")
     return out
-
 
 
 # ---------------------------------------------------------------- render sem JS + auto-recuperação de CSS
