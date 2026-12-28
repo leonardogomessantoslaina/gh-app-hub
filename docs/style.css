@@ -263,17 +263,30 @@ footer{
 .q-chip.active .n{color:var(--accent-ink)}
 
 .seg{
-  display:inline-flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-  max-inline-size:100%;gap:2px;background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--pill);padding:3px;
+  display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:4px;
+  width:100%;background:var(--surface-2);border:1px solid var(--border);
+  border-radius:14px;padding:4px;
 }
-.seg::-webkit-scrollbar{display:none}
 .seg button{
-  background:none;border:0;border-radius:var(--pill);color:var(--muted);
-  padding:5px 11px;cursor:pointer;font-size:12.5px;font-weight:600;white-space:nowrap;flex:none;
+  background:transparent;border:1px solid transparent;border-radius:10px;color:var(--muted);
+  padding:6px 6px;min-block-size:34px;cursor:pointer;font-size:12px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  transition:background .15s, color .15s, border-color .15s, box-shadow .15s;
 }
-.seg button:hover{color:var(--text)}
-.seg button.active{background:var(--accent-soft);color:var(--accent-ink)}
+.seg button:hover{color:var(--text);background:color-mix(in srgb, var(--surface) 60%, transparent)}
+.seg button.active{
+  background:var(--surface);color:var(--accent-ink);
+  border-color:color-mix(in srgb, var(--accent) 35%, var(--border));
+  box-shadow:0 1px 3px rgba(15,23,42,.08);
+}
+@media (min-width:641px){
+  .seg{
+    display:inline-flex;width:auto;flex-wrap:nowrap;gap:3px;
+    border-radius:14px;padding:3px;
+  }
+  .seg button{padding:5px 12px;font-size:12.5px;min-block-size:32px}
+}
 
 .lang-drawer{margin-bottom:12px}
 .lang-drawer summary{
