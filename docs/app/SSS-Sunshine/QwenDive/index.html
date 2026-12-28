@@ -59,7 +59,7 @@
         <div>
           <h1>QwenDive</h1>
           <div class="muted">SSS-Sunshine · SSS-Sunshine/QwenDive</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.3.1</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,15 +83,41 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.3.1</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/SSS-Sunshine/QwenDive/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar QwenDive no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Python), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Python e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/SSS-Sunshine/QwenDive.git
 cd QwenDive</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar QwenDive no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search QwenDive) ou clonar via PowerShell/Git: git clone https://github.com/SSS-Sunshine/QwenDive.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/SSS-Sunshine/QwenDive.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search QwenDive) ou rode via Terminal: git clone https://github.com/SSS-Sunshine/QwenDive.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/SSS-Sunshine/QwenDive/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.3.1</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/SSS-Sunshine/QwenDive/releases/tag/v0.3.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">v0.3.1 — Save-As &amp; Long-Horizon Reliability, macOS Local Mode &amp; Ubuntu X11</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## QwenDive v0.3.1 — 长程任务与「另存为」全链路可靠性加固 + 三端生态扩展
+
+本版本重点攻克社区 [Issue #7](https://github.com/SSS-Sunshine/QwenDive/issues/7) 反馈的长程保存任务 5 大瓶颈，同时合入 macOS 本地离线一体模式（[PR #4](https://github.com/SSS-Sunshine/QwenDive/pull/4)）与 Ubuntu X11 桌面客户端支持（[PR #9](https://github.com/SSS-Sunshine/QwenDive/pull/9)）。
+
+### 1. 标准系统对话框 UIA 优先定位 &amp; `click_text` 可恢复重试
+- **`client/uia_inspector.py`**：补齐 `TreeItem`（`50024`，覆盖「另存为」左侧栏「桌面/文档/下载」）与 `SplitBtn`（`50031`）；优化扫描优先级，防止长文件列表将底部的「文件名(N):」「保存(S)」「取消」等核心控件挤出上限。
+- **Win32 加速键归一化**：`match_uia_by_text`、`desktop_policy` 与 WinRT OCR 回退链路统一归一化 `保存(S)` / `保存(&amp;S)` / `保存`，精准命中按钮而不再误匹配「保存类型(T):」。
+- **可恢复重试**：`click_text` 未命中时不再直接致命中止整轮任务，改为带最新截图与 UIA 树的可恢复重试（最多 2 轮）。
+
+### 2. 高危操作后强制再观察 &amp; 记事本旧标签页防覆盖
+- **`server/desktop_policy.py` &amp; `server/gateway.py`**：在 `Ctrl+S` / `Ctrl+Shift+S` / `Alt+F4` / `Delete` / `window_op(close)` 等高危状态切换动作后强制截断同批后续推测动作并要求重新观测画面（`HIGH_RISK_REOBSERVE`）；当 `exec_result` 自带最新截图时立刻更新 `canvas_ts`，省去多步任务每步 1.5–2s 的多余等待。
+- **`server/windows_skills.py`**：新增 `[WIN_SKILL:EDITOR]` 与 `[WIN_SKILL:FILE_DIALOG]` 场景技能卡，指导记事本先新建空白标签页（`Ctrl+N` / UIA 添加新标签页）再输入，防止静默覆盖恢复出来的旧文件。
+
+### 3. 确定性文件落盘核验 + 保存框环境变量自动展开
+- **`client/win_os_interface.py` &amp; `server/gateway.py`**：新增纯只读 `system_op(check_file)`；对显式指定文件名与目录的保存类任务，在 `done=True` 前自动核验真实磁盘落盘，未找到目标文件时拦截虚报完成并触发 `ARTIFACT_VERIFY_FAILED` 自动纠偏。
+- **保存框路径展开**：在系统文件对话框内输入 `%USERPROFILE%` / `%DESKTOP%` / `~/Desktop` 时，客户端自动通过 `SHGetFolderPathW` 展开为真实桌面绝对路径（兼容 OneDrive 重定向桌面）。
+
+### 4. 可配置推理/思考档位（`.env`）
+- 新增 `QWENDIVE_REASONING_EFFORT=none|auto|low|medium|high`（默认 `none` 保持极速；`auto` 模式下简单指令保持 `none`，复杂保存/多步纠偏自动升档至 `QWENDIVE_COMPLEX_REASONING_EFFORT` 默认 `low`），并配套 `QWENDIVE_THINKING_MAX_TOKENS`（默认 `1800`）防止开启思考时 JSON 被截断。
+
+### 5. 三端生态扩展（社区 PR 合并）
+- **macOS 本地模型一体模式（[PR #4](https://github.com/SSS-Sunshine/QwenDive/pull/4)，@ZiHao256）**：Apple Silicon 支持 `--local` 直接拉起本地 `llama.cpp` + 网关，零远端 GPU 服务器独立运行（详见 `macos/qt/README_zh.md`）。
+- **Ubuntu X11 客户端（[PR #9](https://github.com/SSS-Sunshine/QwenDive/pull/9)，@ZiwenZhuang）**：新增 `client/linux_x11.py`、AT-SPI2 控件感知（含密码框脱敏与 `bbox` 透出）、`bwrap` 子任务隔离与 `client/start_qwendive_ubuntu.sh`。
+
+### 6. 实机与自动化测试验证
+- **Windows 11 真机端到端实测（复现 Issue #7 记事本另存为桌面任务，默认 `reasoning_effort=none`）**：**PASS** — 首动作 `2.40s`、零覆盖已有旧文件、`click_text(&quot;保存(S)&quot;)` 经 UIA 0ms 精准命中，最终磁盘核验确认 `Desktop\qd_complex_test.txt`（33 字节 UTF-8）真实落盘。
+- **自动化测试**：Windows 11 全量 **`207 tests OK`**、macOS `LocalSessionTests` **`10/10 OK`**、Ubuntu Linux **`30 tests OK`**。</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -122,7 +148,7 @@ cd QwenDive</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/SSS-Sunshine/QwenDive" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "SSS-Sunshine/QwenDive", "name": "QwenDive", "owner": "SSS-Sunshine", "description": "Full-duplex edge-speech + vision + Windows UIA desktop co-pilot powered by Qwen4-35B-A3B-FP8", "html_url": "https://github.com/SSS-Sunshine/QwenDive", "homepage": "", "stars": 351, "forks": 54, "language": "Python", "topics": ["computer-use-agent", "desktop-agent", "desktop-copilot", "full-duplex", "multimodal", "qwen", "sensevoice", "speech-to-speech", "vllm", "voice-assistant", "windows-uia"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/94780512?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:11Z", "last_synced": "2026-12-28T15:16:41Z", "last_pushed": "2026-12-28T15:01:32Z", "created_at": "2026-12-26T10:37:48Z", "updated_at": "2026-12-28T15:16:06Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 350, "forks": 54, "issues": 3, "at": "2026-12-28T15:02:09Z"}, {"stars": 351, "forks": 54, "issues": 3, "at": "2026-12-28T15:16:39Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "SSS-Sunshine/QwenDive", "name": "QwenDive", "owner": "SSS-Sunshine", "description": "Full-duplex edge-speech + vision + Windows UIA desktop co-pilot powered by Qwen4-35B-A3B-FP8", "html_url": "https://github.com/SSS-Sunshine/QwenDive", "homepage": "", "stars": 351, "forks": 54, "language": "Python", "topics": ["computer-use-agent", "desktop-agent", "desktop-copilot", "full-duplex", "multimodal", "qwen", "sensevoice", "speech-to-speech", "vllm", "voice-assistant", "windows-uia"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/94780512?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:11Z", "last_synced": "2026-12-28T15:16:41Z", "last_pushed": "2026-12-28T15:01:32Z", "created_at": "2026-12-26T10:37:48Z", "updated_at": "2026-12-28T15:16:06Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T16:03:04Z", "release_tag": "v0.3.1", "release_name": "v0.3.1 — Save-As & Long-Horizon Reliability, macOS Local Mode & Ubuntu X11", "release_body": "## QwenDive v0.3.1 — 长程任务与「另存为」全链路可靠性加固 + 三端生态扩展\n\n本版本重点攻克社区 [Issue #7](https://github.com/SSS-Sunshine/QwenDive/issues/7) 反馈的长程保存任务 5 大瓶颈，同时合入 macOS 本地离线一体模式（[PR #4](https://github.com/SSS-Sunshine/QwenDive/pull/4)）与 Ubuntu X11 桌面客户端支持（[PR #9](https://github.com/SSS-Sunshine/QwenDive/pull/9)）。\n\n### 1. 标准系统对话框 UIA 优先定位 & `click_text` 可恢复重试\n- **`client/uia_inspector.py`**：补齐 `TreeItem`（`50024`，覆盖「另存为」左侧栏「桌面/文档/下载」）与 `SplitBtn`（`50031`）；优化扫描优先级，防止长文件列表将底部的「文件名(N):」「保存(S)」「取消」等核心控件挤出上限。\n- **Win32 加速键归一化**：`match_uia_by_text`、`desktop_policy` 与 WinRT OCR 回退链路统一归一化 `保存(S)` / `保存(&S)` / `保存`，精准命中按钮而不再误匹配「保存类型(T):」。\n- **可恢复重试**：`click_text` 未命中时不再直接致命中止整轮任务，改为带最新截图与 UIA 树的可恢复重试（最多 2 轮）。\n\n### 2. 高危操作后强制再观察 & 记事本旧标签页防覆盖\n- **`server/desktop_policy.py` & `server/gateway.py`**：在 `Ctrl+S` / `Ctrl+Shift+S` / `Alt+F4` / `Delete` / `window_op(close)` 等高危状态切换动作后强制截断同批后续推测动作并要求重新观测画面（`HIGH_RISK_REOBSERVE`）；当 `exec_result` 自带最新截图时立刻更新 `canvas_ts`，省去多步任务每步 1.5–2s 的多余等待。\n- **`server/windows_skills.py`**：新增 `[WIN_SKILL:EDITOR]` 与 `[WIN_SKILL:FILE_DIALOG]` 场景技能卡，指导记事本先新建空白标签页（`Ctrl+N` / UIA 添加新标签页）再输入，防止静默覆盖恢复出来的旧文件。\n\n### 3. 确定性文件落盘核验 + 保存框环境变量自动展开\n- **`client/win_os_interface.py` & `server/gateway.py`**：新增纯只读 `system_op(check_file)`；对显式指定文件名与目录的保存类任务，在 `done=True` 前自动核验真实磁盘落盘，未找到目标文件时拦截虚报完成并触发 `ARTIFACT_VERIFY_FAILED` 自动纠偏。\n- **保存框路径展开**：在系统文件对话框内输入 `%USERPROFILE%` / `%DESKTOP%` / `~/Desktop` 时，客户端自动通过 `SHGetFolderPathW` 展开为真实桌面绝对路径（兼容 OneDrive 重定向桌面）。\n\n### 4. 可配置推理/思考档位（`.env`）\n- 新增 `QWENDIVE_REASONING_EFFORT=none|auto|low|medium|high`（默认 `none` 保持极速；`auto` 模式下简单指令保持 `none`，复杂保存/多步纠偏自动升档至 `QWENDIVE_COMPLEX_REASONING_EFFORT` 默认 `low`），并配套 `QWENDIVE_THINKING_MAX_TOKENS`（默认 `1800`）防止开启思考时 JSON 被截断。\n\n### 5. 三端生态扩展（社区 PR 合并）\n- **macOS 本地模型一体模式（[PR #4](https://github.com/SSS-Sunshine/QwenDive/pull/4)，@ZiHao256）**：Apple Silicon 支持 `--local` 直接拉起本地 `llama.cpp` + 网关，零远端 GPU 服务器独立运行（详见 `macos/qt/README_zh.md`）。\n- **Ubuntu X11 客户端（[PR #9](https://github.com/SSS-Sunshine/QwenDive/pull/9)，@ZiwenZhuang）**：新增 `client/linux_x11.py`、AT-SPI2 控件感知（含密码框脱敏与 `bbox` 透出）、`bwrap` 子任务隔离与 `client/start_qwendive_ubuntu.sh`。\n\n### 6. 实机与自动化测试验证\n- **Windows 11 真机端到端实测（复现 Issue #7 记事本另存为桌面任务，默认 `reasoning_effort=none`）**：**PASS** — 首动作 `2.40s`、零覆盖已有旧文件、`click_text(\"保存(S)\")` 经 UIA 0ms 精准命中，最终磁盘核验确认 `Desktop\\qd_complex_test.txt`（33 字节 UTF-8）真实落盘。\n- **自动化测试**：Windows 11 全量 **`207 tests OK`**、macOS `LocalSessionTests` **`10/10 OK`**、Ubuntu Linux **`30 tests OK`**。", "release_date": "2026-12-28T15:01:34Z", "release_url": "https://github.com/SSS-Sunshine/QwenDive/releases/tag/v0.3.1", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 350, "forks": 54, "issues": 3, "at": "2026-12-28T15:02:09Z"}, {"stars": 351, "forks": 54, "issues": 3, "at": "2026-12-28T15:16:39Z"}], "langs": []};</script>
 
 </main>
 <footer>

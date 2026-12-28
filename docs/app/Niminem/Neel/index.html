@@ -59,7 +59,7 @@
         <div>
           <h1>Neel</h1>
           <div class="muted">Niminem · Niminem/Neel</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v2.2.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,15 +83,59 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v2.2.0</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/Niminem/Neel/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar Neel no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Nim), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Nim e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git
 git clone https://github.com/Niminem/Neel.git
 cd Neel</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar Neel no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search Neel) ou clonar via PowerShell/Git: git clone https://github.com/Niminem/Neel.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/Niminem/Neel.git (Nim)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search Neel) ou rode via Terminal: git clone https://github.com/Niminem/Neel.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/Niminem/Neel/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.2.0</span><span class="muted">Publicado em 23/11/2026</span></div><a class="btn tiny" href="https://github.com/Niminem/Neel/releases/tag/v2.2.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Neel - 2.2.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># Neel 2.2.0
+
+Neel 2.2 adds **custom routes**: answer HTTP requests with your own Nim procs, next to the web folder or instead of it. Nothing is removed or renamed; existing 2.1 apps compile and behave as before, apart from the small differences listed below. Verified on macOS, Windows, and Linux (Ubuntu) with Nim 2.2.12.
+
+## Custom routes
+
+```nim
+proc home(req: HttpRequest): HttpResponse =
+  htmlResponse(&quot;&lt;!doctype html&gt;&lt;script src=\&quot;/neel.js\&quot;&gt;&lt;/script&gt;&lt;h1&gt;Hello&lt;/h1&gt;&quot;)
+
+proc user(req: HttpRequest): HttpResponse =
+  textResponse(&quot;user &quot; &amp; req.param(&quot;id&quot;))
+
+proc slackHook(req: HttpRequest): HttpResponse =
+  let event = parseJson(req.body)   # verify the sender's signature first
+  try:
+    js.showEvent(event)             # push it into the open page
+  except NeelNoWindowError:
+    discard                         # no page is open right now
+  textResponse(&quot;ok&quot;)
+
+startApp(routes = @[
+  get(&quot;/&quot;, home),
+  get(&quot;/users/@id&quot;, user),
+  post(&quot;/hooks/slack&quot;, slackHook)])
+```
+
+**Any method, with bodies.** Build routes with `get`, `post`, `put`, `patch`, `delete`, or `route({hmGet, hmPost}, ...)`. In a pattern, `@name` captures one path segment and a trailing `*name` captures the rest. Read them with `req.param(&quot;name&quot;)`, a query value with `req.queryParam(&quot;x&quot;)`, and the body with `req.body`. Answer with `htmlResponse`, `textResponse`, `jsonResponse`, `redirectResponse`, or `initResponse(status, body, contentType)` for anything else.
+
+**Same model as exposed procs.** Handlers are plain top-level procs that run on the worker pool: they may block, and shared state needs a `Lock`. Inside one, `js` and `currentWindow()` refer to the window the request came from, or to the only open window when the request names none, so a webhook can push straight into the page. A handler that raises becomes a 500 and the app carries on.
+
+**Files first, routes for the rest.** For `GET` and `HEAD`, a file in the web folder is served when one exists, and routes answer everything else in the order you list them. A catch-all like `get(&quot;/*&quot;, ...)` therefore never hides your CSS and JS. A path that matches a route only for other methods gets a 405 with the right `Allow` header. Mistakes in the route list, such as a route on `/ws` or `/neel.js` or one that an earlier route makes unreachable, raise `ValueError` at startup, before anything is bound.
+
+**No web folder needed.** An app with routes runs without one: if there is no `web` folder next to your source file, the app is served from its routes alone, in debug and release builds. `webDir = &quot;&quot;` says so explicitly. A folder you name yourself must still exist, and an app with neither a folder nor routes fails at start, as before.
+
+**Both modes.** Routes work the same in local mode and serve mode. In serve mode a route for `/` answers it in place of the redirect to `startPath`, and webhooks reach your handlers through your tunnel or proxy.
+
+**Safe by default against other websites.** A `POST`, `PUT`, `PATCH`, or `DELETE` that a browser sends from another origin is refused with a 403. Other websites, pages served by other programs on your machine, and sibling subdomains behind your proxy cannot submit to your routes; your own pages can, with nothing to configure. Requests without browser headers, such as webhooks and `curl`, pass. Neel authenticates no one: verify a webhook's signature in its handler, and keep state changes out of `GET` routes.
+
+Everything is in the guide's [Custom routes](https://github.com/Niminem/Neel/blob/master/docs/GUIDE.md#custom-routes) section. [`examples/routes`](https://github.com/Niminem/Neel/tree/master/examples/routes) is a runnable app with no web folder: pages rendered in Nim, a form that posts to a route, and a webhook you can call with `curl` that pushes into the open page.
+
+## Limits
+
+- Request bodies are capped by the new `maxBodySize` parameter (default 1 MiB, the same limit as before); a larger body gets a 400.
+- Bodies must be sent with `</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -111,7 +155,7 @@ cd Neel</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 267 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 267 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -122,7 +166,7 @@ cd Neel</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/Niminem/Neel" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "Niminem/Neel", "name": "Neel", "owner": "Niminem", "description": "A Nim library for making Electron-like HTML/JS GUI apps, with full access to Nim capabilities.", "html_url": "https://github.com/Niminem/Neel", "homepage": "", "stars": 267, "forks": 9, "language": "Nim", "topics": ["desktop-app", "desktop-application", "electron", "electron-app", "gui", "gui-application", "nim", "nim-gui", "nim-lang", "nim-language", "nim-library"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/50979153?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:09Z", "last_synced": "2026-12-28T15:17:41Z", "last_pushed": "2026-11-23T21:52:18Z", "created_at": "2020-09-28T15:36:21Z", "updated_at": "2026-12-25T21:14:54Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 267, "forks": 9, "issues": 2, "at": "2026-12-28T15:02:59Z"}, {"stars": 267, "forks": 9, "issues": 2, "at": "2026-12-28T15:17:33Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "Niminem/Neel", "name": "Neel", "owner": "Niminem", "description": "A Nim library for making Electron-like HTML/JS GUI apps, with full access to Nim capabilities.", "html_url": "https://github.com/Niminem/Neel", "homepage": "", "stars": 267, "forks": 9, "language": "Nim", "topics": ["desktop-app", "desktop-application", "electron", "electron-app", "gui", "gui-application", "nim", "nim-gui", "nim-lang", "nim-language", "nim-library"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/50979153?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:09Z", "last_synced": "2026-12-28T16:04:13Z", "last_pushed": "2026-11-23T21:52:18Z", "created_at": "2020-09-28T15:36:21Z", "updated_at": "2026-12-25T21:14:54Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T16:03:57Z", "release_tag": "v2.2.0", "release_name": "Neel - 2.2.0", "release_body": "# Neel 2.2.0\r\n\r\nNeel 2.2 adds **custom routes**: answer HTTP requests with your own Nim procs, next to the web folder or instead of it. Nothing is removed or renamed; existing 2.1 apps compile and behave as before, apart from the small differences listed below. Verified on macOS, Windows, and Linux (Ubuntu) with Nim 2.2.12.\r\n\r\n## Custom routes\r\n\r\n```nim\r\nproc home(req: HttpRequest): HttpResponse =\r\n  htmlResponse(\"<!doctype html><script src=\\\"/neel.js\\\"><\/script><h1>Hello<\/h1>\")\r\n\r\nproc user(req: HttpRequest): HttpResponse =\r\n  textResponse(\"user \" & req.param(\"id\"))\r\n\r\nproc slackHook(req: HttpRequest): HttpResponse =\r\n  let event = parseJson(req.body)   # verify the sender's signature first\r\n  try:\r\n    js.showEvent(event)             # push it into the open page\r\n  except NeelNoWindowError:\r\n    discard                         # no page is open right now\r\n  textResponse(\"ok\")\r\n\r\nstartApp(routes = @[\r\n  get(\"/\", home),\r\n  get(\"/users/@id\", user),\r\n  post(\"/hooks/slack\", slackHook)])\r\n```\r\n\r\n**Any method, with bodies.** Build routes with `get`, `post`, `put`, `patch`, `delete`, or `route({hmGet, hmPost}, ...)`. In a pattern, `@name` captures one path segment and a trailing `*name` captures the rest. Read them with `req.param(\"name\")`, a query value with `req.queryParam(\"x\")`, and the body with `req.body`. Answer with `htmlResponse`, `textResponse`, `jsonResponse`, `redirectResponse`, or `initResponse(status, body, contentType)` for anything else.\r\n\r\n**Same model as exposed procs.** Handlers are plain top-level procs that run on the worker pool: they may block, and shared state needs a `Lock`. Inside one, `js` and `currentWindow()` refer to the window the request came from, or to the only open window when the request names none, so a webhook can push straight into the page. A handler that raises becomes a 500 and the app carries on.\r\n\r\n**Files first, routes for the rest.** For `GET` and `HEAD`, a file in the web folder is served when one exists, and routes answer everything else in the order you list them. A catch-all like `get(\"/*\", ...)` therefore never hides your CSS and JS. A path that matches a route only for other methods gets a 405 with the right `Allow` header. Mistakes in the route list, such as a route on `/ws` or `/neel.js` or one that an earlier route makes unreachable, raise `ValueError` at startup, before anything is bound.\r\n\r\n**No web folder needed.** An app with routes runs without one: if there is no `web` folder next to your source file, the app is served from its routes alone, in debug and release builds. `webDir = \"\"` says so explicitly. A folder you name yourself must still exist, and an app with neither a folder nor routes fails at start, as before.\r\n\r\n**Both modes.** Routes work the same in local mode and serve mode. In serve mode a route for `/` answers it in place of the redirect to `startPath`, and webhooks reach your handlers through your tunnel or proxy.\r\n\r\n**Safe by default against other websites.** A `POST`, `PUT`, `PATCH`, or `DELETE` that a browser sends from another origin is refused with a 403. Other websites, pages served by other programs on your machine, and sibling subdomains behind your proxy cannot submit to your routes; your own pages can, with nothing to configure. Requests without browser headers, such as webhooks and `curl`, pass. Neel authenticates no one: verify a webhook's signature in its handler, and keep state changes out of `GET` routes.\r\n\r\nEverything is in the guide's [Custom routes](https://github.com/Niminem/Neel/blob/master/docs/GUIDE.md#custom-routes) section. [`examples/routes`](https://github.com/Niminem/Neel/tree/master/examples/routes) is a runnable app with no web folder: pages rendered in Nim, a form that posts to a route, and a webhook you can call with `curl` that pushes into the open page.\r\n\r\n## Limits\r\n\r\n- Request bodies are capped by the new `maxBodySize` parameter (default 1 MiB, the same limit as before); a larger body gets a 400.\r\n- Bodies must be sent with `", "release_date": "2026-11-23T21:50:08Z", "release_url": "https://github.com/Niminem/Neel/releases/tag/v2.2.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 267, "forks": 9, "issues": 2, "at": "2026-12-28T15:02:59Z"}, {"stars": 267, "forks": 9, "issues": 2, "at": "2026-12-28T15:17:33Z"}, {"stars": 267, "forks": 9, "issues": 2, "at": "2026-12-28T16:04:08Z"}], "langs": []};</script>
 
 </main>
 <footer>
