@@ -169,7 +169,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <link rel="stylesheet" href="{root}style.css" onerror="this.onerror=null;this.href='{abs_root}style.css'">
 <link rel="manifest" href="{root}manifest.json">
@@ -721,7 +721,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v9";
+const CACHE = "gh-hub-static-v10";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -896,18 +896,19 @@ def build_ai(out, apk_map=None):
 """
     extra_css = """
 <style>
-.ai-tabs{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.ai-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .ai-tab{background:var(--panel);color:var(--muted);border:1px solid var(--border);
-  border-radius:12px;padding:12px 22px;font-size:16px;font-weight:600;cursor:pointer}
+  border-radius:12px;padding:10px 16px;font-size:clamp(0.92rem, 0.88rem + 0.25vw, 1rem);
+  font-weight:600;cursor:pointer;flex:1 1 160px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .ai-tab.active{color:var(--text);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
-.ai-tab .n{display:inline-block;margin-left:8px;font-size:13px;background:var(--panel-2);
+.ai-tab .n{display:inline-block;font-size:12px;background:var(--panel-2);
   padding:1px 8px;border-radius:14px}
 .ai-cats{display:flex;gap:8px;flex-wrap:wrap}
 .ai-chip{background:var(--panel);color:var(--text);border:1px solid var(--border);
-  border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer}
+  border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 .ai-chip:hover{border-color:var(--cc, var(--accent))}
 .ai-chip.active{color:var(--text);border-color:var(--cc, var(--accent));background:var(--panel-2)}
-.ai-chip .n{color:var(--muted);font-size:11px;margin-left:4px}
+.ai-chip .n{color:var(--muted);font-size:11px;margin-left:2px}
 </style>
 """
     data_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")

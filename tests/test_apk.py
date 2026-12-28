@@ -408,6 +408,7 @@ class AndroidInstallGuide(unittest.TestCase):
             bs.build_index(out, stats, [Rendering.APP, web_app, cli_app])
             with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
                 html = f.read()
+            self.assertIn('viewport-fit=cover', html)
             self.assertIn('id="mode-filter"', html)
             self.assertIn('id="mode-apk-count">1<', html)
             self.assertIn('id="mode-web-count">1<', html)

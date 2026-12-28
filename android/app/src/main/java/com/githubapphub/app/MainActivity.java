@@ -36,25 +36,32 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import java.io.File;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * GitHub App Hub – Android wrapper.
  *
  * Opens the public catalogue (GitHub Pages) inside a WebView with:
+ *  - responsive viewport & automatic WindowInsets adaptation (phones, tablets, cutouts, rotation)
  *  - offline cache (last catalogue available without internet)
  *  - pull-to-refresh & back navigation
  *  - deep link support for leonardogomessantoslaina.github.io/gh-app-hub
  *  - in-app APK download bar with progress, cancel, and automatic Android installer launch
- *  - native Android share bridge (window.AndroidHub.share)
+ *  - native Android share & APK install bridge (window.AndroidHub)
  */
 public class MainActivity extends AppCompatActivity {
 
     /** Public site. Change this if you host the catalogue under another URL. */
     public static final String HOME_URL = "https://leonardogomessantoslaina.github.io/gh-app-hub/";
+    private static final Pattern CD_FILENAME = Pattern.compile("filename\\*?=(?:UTF-8''|\"?)([^\";\\r\\n]+)", Pattern.CASE_INSENSITIVE);
 
     private WebView web;
     private SwipeRefreshLayout refresh;
@@ -101,6 +108,19 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        View root = findViewById(R.id.root);
+        if (root != null) {
+            ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+                Insets bars = insets.getInsets(
+                        WindowInsetsCompat.Type.systemBars()
+                                | WindowInsetsCompat.Type.displayCutout()
+                                | WindowInsetsCompat.Type.ime()
+                );
+                v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                return insets;
+            });
+        }
+
         web = findViewById(R.id.web);
         refresh = findViewById(R.id.refresh);
         progress = findViewById(R.id.progress);
@@ -121,9 +141,12 @@ public class MainActivity extends AppCompatActivity {
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
+        s.setLayoutAlgorithm(WebSettings.LayoutAlgorithm.TEXT_AUTOSIZING);
         s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
-        s.setUserAgentString(s.getUserAgentString() + " GitHubAppHub/1.1 Android");
+        s.setUserAgentString(s.getUserAgentString() + " GitHubAppHub/1.2 Android");
 
         web.addJavascriptInterface(new HubBridge(), "AndroidHub");
 
@@ -140,7 +163,7 @@ public class MainActivity extends AppCompatActivity {
                 String path = uri.getPath() == null ? "" : uri.getPath();
                 // qualquer .apk (do App Hub ou do programa na página de detalhes): baixa e abre o instalador
                 if (path.toLowerCase(Locale.ROOT).endsWith(".apk")) {
-                    downloadApk(uri.toString());
+                    downloadApk(uri.toString(), uri.getLastPathSegment());
                     return true;
                 }
                 // keep the hub (and its subpaths) inside the app; everything else -> browser
@@ -185,9 +208,8 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onDownloadStart(String url, String userAgent, String contentDisposition,
                                         String mimetype, long contentLength) {
-                String lower = url == null ? "" : url.toLowerCase(Locale.ROOT);
-                if (lower.endsWith(".apk") || "application/vnd.android.package-archive".equalsIgnoreCase(mimetype)) {
-                    downloadApk(url);
+                if (isApkDownload(url, contentDisposition, mimetype)) {
+                    downloadApk(url, extractFilename(url, contentDisposition));
                     return;
                 }
                 try {
@@ -196,7 +218,7 @@ public class MainActivity extends AppCompatActivity {
                     if (mimetype != null && !mimetype.isEmpty()) {
                         req.setMimeType(mimetype);
                     }
-                    String file = Uri.parse(url).getLastPathSegment();
+                    String file = extractFilename(url, contentDisposition);
                     req.setTitle(file == null || file.isEmpty() ? "Download" : file);
                     req.setDescription("Baixando arquivo…");
                     DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
@@ -257,11 +279,55 @@ public class MainActivity extends AppCompatActivity {
         return HOME_URL;
     }
 
+    private boolean isApkDownload(String url, String contentDisposition, String mimetype) {
+        if ("application/vnd.android.package-archive".equalsIgnoreCase(mimetype)) {
+            return true;
+        }
+        if (contentDisposition != null && contentDisposition.toLowerCase(Locale.ROOT).contains(".apk")) {
+            return true;
+        }
+        if (url != null) {
+            try {
+                String path = Uri.parse(url).getPath();
+                if (path != null && path.toLowerCase(Locale.ROOT).endsWith(".apk")) {
+                    return true;
+                }
+            } catch (Exception ignored) { }
+            if (url.toLowerCase(Locale.ROOT).contains(".apk?")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private String extractFilename(String url, String contentDisposition) {
+        if (contentDisposition != null) {
+            Matcher m = CD_FILENAME.matcher(contentDisposition);
+            if (m.find()) {
+                String found = m.group(1);
+                if (found != null && !found.trim().isEmpty()) {
+                    return Uri.decode(found.trim().replace("\"", ""));
+                }
+            }
+        }
+        if (url != null) {
+            try {
+                String seg = Uri.parse(url).getLastPathSegment();
+                if (seg != null && !seg.trim().isEmpty()) {
+                    return seg.trim();
+                }
+            } catch (Exception ignored) { }
+        }
+        return "app-hub.apk";
+    }
+
     /** Baixa um .apk em armazenamento privado do app, exibe progresso e abre o instalador ao concluir. */
-    private void downloadApk(String url) {
+    private void downloadApk(String url, String suggestedName) {
         try {
             cancelActiveDownload();
-            String raw = Uri.parse(url).getLastPathSegment();
+            String raw = (suggestedName != null && !suggestedName.trim().isEmpty())
+                    ? suggestedName
+                    : Uri.parse(url).getLastPathSegment();
             String safeName = sanitizeFilename(raw);
             File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
             if (dir == null) {
@@ -401,8 +467,16 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /** Ponte JS para compartilhamento nativo no Android (window.AndroidHub.share). */
+    /** Ponte JS para compartilhamento e instalação nativa de APKs no Android (window.AndroidHub). */
     public class HubBridge {
+        @JavascriptInterface
+        public void installApk(final String url, final String filename) {
+            if (url == null || !(url.startsWith("https://") || url.startsWith("http://"))) {
+                return;
+            }
+            runOnUiThread(() -> downloadApk(url, filename));
+        }
+
         @JavascriptInterface
         public void share(final String title, final String text, final String url) {
             runOnUiThread(() -> {

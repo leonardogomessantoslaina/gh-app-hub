@@ -908,23 +908,19 @@ function setupShareButton(app) {
 }
 
 /* ---------------- detail ---------------- */
-function setupDetail() {
-  const app = window.__APP__;
-  if (!app) return;
-  syncFavButtons();
-  setupShareButton(app);
-  hydrateDetail(app);
-
+function drawStarsChart(app) {
   const cv = $("#stars-chart");
-  if (!cv || !app.snapshots || app.snapshots.length === 0) return;
+  if (!cv || !app || !app.snapshots || app.snapshots.length === 0) return;
 
   const dpr = window.devicePixelRatio || 1;
-  const w = cv.clientWidth || 600, h = 160;
+  const parentW = cv.parentElement ? cv.parentElement.clientWidth : 0;
+  const w = Math.max(240, parentW || cv.clientWidth || 600);
+  const h = w < 420 ? 140 : 160;
   cv.style.width = w + "px"; cv.style.height = h + "px";
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
   const ctx = cv.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const pad = 22;
+  const pad = w < 420 ? 18 : 22;
   const pts = app.snapshots.map((s) => s.stars);
   const min = Math.min(...pts), max = Math.max(...pts);
   const flat = max === min;
@@ -963,18 +959,85 @@ function setupDetail() {
     return isNaN(d) ? "" : d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })
       + " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
   };
-  const step = Math.max(1, Math.ceil(app.snapshots.length / 4));
+  const step = Math.max(1, Math.ceil(app.snapshots.length / (w < 420 ? 3 : 4)));
   const shown = app.snapshots.map((s, i) => i)
     .filter((i) => i % step === 0 || i === app.snapshots.length - 1);
   shown.forEach((i) => {
     const label = stamp(app.snapshots[i].at);
     const prev = shown.indexOf(i) - 1;
-    if (prev >= 0 && x(i) - x(shown[prev]) < 90) return;
+    if (prev >= 0 && x(i) - x(shown[prev]) < 84) return;
     const isLast = i === app.snapshots.length - 1;
     ctx.textAlign = isLast ? "right" : "center";
     ctx.fillText(label, isLast ? x(i) + 6 : x(i), h - 6);
   });
   ctx.textAlign = "center";
+}
+
+function setupDetail() {
+  const app = window.__APP__;
+  if (!app) return;
+  syncFavButtons();
+  setupShareButton(app);
+  hydrateDetail(app);
+  drawStarsChart(app);
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => drawStarsChart(app), 150);
+  });
+}
+
+/* ---------------- toast & APK execution helper ---------------- */
+let toastTimer = null;
+function showHubToast(msg) {
+  let el = $("#hub-toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "hub-toast";
+    el.className = "hub-toast";
+    el.setAttribute("role", "status");
+    el.setAttribute("aria-live", "polite");
+    document.body.append(el);
+  }
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 4500);
+}
+
+function isApkHref(href) {
+  if (!href) return false;
+  try {
+    const u = new URL(href, location.href);
+    return u.pathname.toLowerCase().endsWith(".apk");
+  } catch (e) {
+    return String(href).toLowerCase().split("?")[0].endsWith(".apk");
+  }
+}
+
+function setupApkClickHandler() {
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a) return;
+    const href = a.href;
+    if (!isApkHref(href)) return;
+    const fileName = (a.getAttribute("download") || "").trim()
+      || (href.split("?")[0].split("/").pop() || "app.apk");
+    // Dentro do app Android: aciona o downloader nativo que baixa e abre o instalador automaticamente
+    if (window.AndroidHub && typeof window.AndroidHub.installApk === "function") {
+      e.preventDefault();
+      try {
+        window.AndroidHub.installApk(href, fileName);
+      } catch (err) {
+        location.href = href;
+      }
+      return;
+    }
+    // No navegador Android/mobile: orienta o usuário a tocar em Abrir para executar o APK
+    if (/android/i.test(navigator.userAgent || "")) {
+      showHubToast("Download do APK iniciado — toque em \"Abrir\" na barra do navegador para instalar no aparelho.");
+    }
+  });
 }
 
 /* ---------------- PWA ---------------- */
@@ -985,6 +1048,7 @@ function setupPWA() {
   }
   const btn = $("#btn-install");
   if (!btn) return;
+  if (window.AndroidHub) return;
   const isStandalone = window.matchMedia("(display-mode: standalone)").matches
     || window.navigator.standalone === true;
   if (isStandalone) return;
@@ -1007,8 +1071,15 @@ function setupPWA() {
 
 /* ---------------- boot ---------------- */
 window.LANG_COLORS = window.LANG_COLORS || {};
+if (window.AndroidHub) {
+  document.documentElement.classList.add("in-android-app");
+}
 document.addEventListener("DOMContentLoaded", () => {
+  if (window.AndroidHub) {
+    document.documentElement.classList.add("in-android-app");
+  }
   setupCopyButtons();
+  setupApkClickHandler();
   document.addEventListener("click", (e) => {
     const fb = e.target.closest(".fav-btn[data-fav]");
     if (!fb) return;
