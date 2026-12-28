@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>sidex · GitHub App Hub</title>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/208135370?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>sidex</h1>
+          <div class="muted">Sidenai · Sidenai/sidex</div>
+          <div class="detail-badges"><span class="tag win-tag" title="Possui instalador para Microsoft Windows (EXE · 8,8 MB) — abra a página para baixar">🪟 Windows</span><span class="tag linux-tag" title="Possui instalador para Linux (AppImage · 87,1 MB) — abra a página para baixar">🐧 Linux</span><span class="tag mac-tag" title="Possui instalador para macOS (DMG · 23,6 MB) — abra a página para baixar">🍎 macOS</span><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.1.2</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Sidenai/sidex" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://discord.gg/8CUCnEAC4J" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Sidenai/sidex" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 3.275</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 273</b><span>forks</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
+      <div class="metric"><b>MIT</b><span>licença</span></div>
+      <div class="metric"><b>26/08/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v0.1.2</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card win-card" data-os="windows"><div class="os-card-head"><span class="os-card-title">🪟 <strong>Microsoft Windows</strong></span><span class="tag">EXE</span></div><div class="muted os-card-meta">SideX_0.1.2_x64-setup.exe · v0.1.2 · 8,8 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_x64-setup.exe" download rel="noopener">⬇ Baixar para Windows</a></div><div class="os-card linux-card" data-os="linux"><div class="os-card-head"><span class="os-card-title">🐧 <strong>Linux</strong></span><span class="tag">AppImage</span></div><div class="muted os-card-meta">SideX_0.1.2_amd64.AppImage · v0.1.2 · 87,1 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_amd64.AppImage" download rel="noopener">⬇ Baixar para Linux</a></div><div class="os-card mac-card" data-os="macos"><div class="os-card-head"><span class="os-card-title">🍎 <strong>macOS</strong></span><span class="tag">DMG</span></div><div class="muted os-card-meta">SideX_0.1.2_universal.dmg · v0.1.2 · 23,6 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_universal.dmg" download rel="noopener">⬇ Baixar para macOS</a></div></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android.</span><a class="btn tiny" href="https://github.com/Sidenai/sidex/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div class="android-guide" id="android-guide"><h3>Como instalar sidex como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://discord.gg/8CUCnEAC4J" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir sidex no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de sidex aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar sidex no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Baixe SideX_0.1.2_x64-setup.exe (EXE) acima e clique duas vezes para instalar. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo.</li><li><strong>🐧 Linux:</strong> Baixe SideX_0.1.2_amd64.AppImage e dê permissão de execução: chmod +x SideX_0.1.2_amd64.AppImage &amp;&amp; ./SideX_0.1.2_amd64.AppImage</li><li><strong>🍎 macOS:</strong> Abra SideX_0.1.2_universal.dmg e arraste sidex para a pasta Aplicativos. Se o macOS bloquear por ser open source não assinado na App Store, clique com botão direito → Abrir (ou Ajustes → Privacidade e Segurança).</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.1.2</span><span class="muted">Publicado em 12/04/2026</span></div><a class="btn tiny" href="https://github.com/Sidenai/sidex/releases/tag/v0.1.2" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">SideX v0.1.2</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## SideX v0.1.2 Beta 
+
+SideX is a fast, open-source code editor built on Tauri and VS Code's editor engine. Native performance, tiny footprint (16MB), no Electron.
+
+### Highlights
+- Full VS Code editor experience - syntax highlighting, IntelliSense, extensions
+- Native app on macOS (Apple Silicon + Intel), Windows (x64 + ARM64), and Linux
+- Built-in terminal with shell integration (zsh, bash, fish, PowerShell)
+- Media preview, file watching, fuzzy search, and SCM view
+- Signed and notarized on macOS and Windows (Working)
+
+
+**Full Changelog**: https://github.com/Sidenai/sidex/compare/v0.1.0...v0.1.2</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_x64-setup.exe" download rel="noopener">⬇ SideX_0.1.2_x64-setup.exe</a><span class="muted">8,8 MB</span></li><li class="asset-item"><a href="https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_arm64-setup.exe" download rel="noopener">⬇ SideX_0.1.2_arm64-setup.exe</a><span class="muted">8,2 MB</span></li><li class="asset-item"><a href="https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_amd64.AppImage" download rel="noopener">⬇ SideX_0.1.2_amd64.AppImage</a><span class="muted">87,1 MB</span></li><li class="asset-item"><a href="https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_amd64.deb" download rel="noopener">⬇ SideX_0.1.2_amd64.deb</a><span class="muted">11,9 MB</span></li><li class="asset-item"><a href="https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_universal.dmg" download rel="noopener">⬇ SideX_0.1.2_universal.dmg</a><span class="muted">23,6 MB</span></li><li class="asset-item"><a href="https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_aarch64.dmg" download rel="noopener">⬇ SideX_0.1.2_aarch64.dmg</a><span class="muted">11,6 MB</span></li><li class="asset-item"><a href="https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_x64.dmg" download rel="noopener">⬇ SideX_0.1.2_x64.dmg</a><span class="muted">12,1 MB</span></li><li class="asset-item"><a href="https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX.app.tar.gz" download rel="noopener">⬇ SideX.app.tar.gz</a><span class="muted">24,0 MB</span></li><li class="asset-item"><a href="https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX.app.tar.gz.sig" download rel="noopener">⬇ SideX.app.tar.gz.sig</a><span class="muted">404 B</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">VS Code rebuilt on Tauri. Same architecture, 96% smaller. Made by Kendall Booker</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=code-editor">#code-editor</a><a class="tag" href="../../../index.html?q=electron-alternative">#electron-alternative</a><a class="tag" href="../../../index.html?q=ide">#ide</a><a class="tag" href="../../../index.html?q=monaco-editor">#monaco-editor</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=open-source-project">#open-source-project</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=tauri">#tauri</a><a class="tag" href="../../../index.html?q=typescript">#typescript</a><a class="tag" href="../../../index.html?q=vscode">#vscode</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 3.275 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Sidenai/sidex" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://discord.gg/8CUCnEAC4J" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
+<script>window.__APP__ = {"full_name": "Sidenai/sidex", "name": "sidex", "owner": "Sidenai", "description": "VS Code rebuilt on Tauri. Same architecture, 96% smaller. Made by Kendall Booker", "html_url": "https://github.com/Sidenai/sidex", "homepage": "https://discord.gg/8CUCnEAC4J", "stars": 3275, "forks": 273, "language": "TypeScript", "topics": ["code-editor", "electron-alternative", "ide", "monaco-editor", "open-source", "open-source-project", "rust", "tauri", "typescript", "vscode"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/208135370?v=4", "source": "auto", "first_seen": "2026-12-28T22:40:42Z", "last_synced": "2026-12-28T22:40:42Z", "last_pushed": "2026-08-26T19:58:19Z", "created_at": "2026-03-31T20:58:31Z", "updated_at": "2026-12-28T14:48:12Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T22:41:59Z", "release_tag": "v0.1.2", "release_name": "SideX v0.1.2", "release_body": "## SideX v0.1.2 Beta \r\n\r\nSideX is a fast, open-source code editor built on Tauri and VS Code's editor engine. Native performance, tiny footprint (16MB), no Electron.\r\n\r\n### Highlights\r\n- Full VS Code editor experience - syntax highlighting, IntelliSense, extensions\r\n- Native app on macOS (Apple Silicon + Intel), Windows (x64 + ARM64), and Linux\r\n- Built-in terminal with shell integration (zsh, bash, fish, PowerShell)\r\n- Media preview, file watching, fuzzy search, and SCM view\r\n- Signed and notarized on macOS and Windows (Working)\r\n\r\n\r\n**Full Changelog**: https://github.com/Sidenai/sidex/compare/v0.1.0...v0.1.2", "release_date": "2026-04-12T10:58:25Z", "release_url": "https://github.com/Sidenai/sidex/releases/tag/v0.1.2", "release_prerelease": 0, "release_assets": [{"name": "SideX_0.1.2_x64-setup.exe", "size": 9206296, "url": "https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_x64-setup.exe"}, {"name": "SideX_0.1.2_arm64-setup.exe", "size": 8599584, "url": "https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_arm64-setup.exe"}, {"name": "SideX_0.1.2_amd64.AppImage", "size": 91376120, "url": "https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_amd64.AppImage"}, {"name": "SideX_0.1.2_amd64.deb", "size": 12448260, "url": "https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_amd64.deb"}, {"name": "SideX_0.1.2_universal.dmg", "size": 24783813, "url": "https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_universal.dmg"}, {"name": "SideX_0.1.2_aarch64.dmg", "size": 12208518, "url": "https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_aarch64.dmg"}, {"name": "SideX_0.1.2_x64.dmg", "size": 12720758, "url": "https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX_0.1.2_x64.dmg"}, {"name": "SideX.app.tar.gz", "size": 25114574, "url": "https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX.app.tar.gz"}, {"name": "SideX.app.tar.gz.sig", "size": 404, "url": "https://github.com/Sidenai/sidex/releases/download/v0.1.2/SideX.app.tar.gz.sig"}], "android_stores": [], "snapshots": [{"stars": 3275, "forks": 273, "issues": 61, "at": "2026-12-28T22:40:28Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.0</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Windows, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.0</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft Windows</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.0 (build 5)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Windows · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.0)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="auth-dialog-title">Conta do App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <p class="muted auth-lead">Entre para sincronizar automaticamente sua <strong>Biblioteca</strong> entre PC, navegador e Android. O login é opcional.</p>
+      <div class="auth-providers">
+        <button type="button" class="btn auth-provider-btn auth-google" id="btn-auth-google">
+          <span class="auth-ico" aria-hidden="true">G</span> Continuar com Google
+        </button>
+        <button type="button" class="btn auth-provider-btn auth-github" id="btn-auth-github">
+          <span class="auth-ico" aria-hidden="true">⌘</span> Continuar com GitHub
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou com e-mail e senha</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Seu nome">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span>Senha</span>
+          <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="Mínimo 6 caracteres">
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+        <button type="button" class="footer-link auth-reset-link" id="btn-auth-reset">Esqueci minha senha</button>
+      </form>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>

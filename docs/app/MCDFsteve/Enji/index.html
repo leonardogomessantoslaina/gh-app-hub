@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>Enji · GitHub App Hub</title>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/71605531?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Enji</h1>
+          <div class="muted">MCDFsteve · MCDFsteve/Enji</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v0.7.7 · 9,2 MB)">⬇ APK</span><span class="tag win-tag" title="Possui instalador para Microsoft Windows (MSI · 8,9 MB) — abra a página para baixar">🪟 Windows</span><span class="tag linux-tag" title="Possui instalador para Linux (DEB · 7,0 MB) — abra a página para baixar">🐧 Linux</span><span class="tag mac-tag" title="Possui instalador para macOS (DMG · 7,8 MB) — abra a página para baixar">🍎 macOS</span><span class="release-tag">v0.7.7</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-android-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de Enji (v0.7.7 · 9,2 MB)">⬇ Baixar APK (v0.7.7 · 9,2 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="MCDFsteve/Enji" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/MCDFsteve/Enji" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 197</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 26</b><span>forks</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
+      <div class="metric"><b>MIT</b><span>licença</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v0.7.7</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card win-card" data-os="windows"><div class="os-card-head"><span class="os-card-title">🪟 <strong>Microsoft Windows</strong></span><span class="tag">MSI</span></div><div class="muted os-card-meta">Enji-0.7.7-windows-x64.msi · v0.7.7 · 8,9 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-windows-x64.msi" download rel="noopener">⬇ Baixar para Windows</a></div><div class="os-card linux-card" data-os="linux"><div class="os-card-head"><span class="os-card-title">🐧 <strong>Linux</strong></span><span class="tag">DEB</span></div><div class="muted os-card-meta">Enji-0.7.7-linux-x64.deb · v0.7.7 · 7,0 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-linux-x64.deb" download rel="noopener">⬇ Baixar para Linux</a></div><div class="os-card mac-card" data-os="macos"><div class="os-card-head"><span class="os-card-title">🍎 <strong>macOS</strong></span><span class="tag">DMG</span></div><div class="muted os-card-meta">Enji-0.7.7-macos-arm64.dmg · v0.7.7 · 7,8 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-macos-arm64.dmg" download rel="noopener">⬇ Baixar para macOS</a></div></div>
+    <div id="apk-download-box" class="apk-download-box" data-os="android"><div><strong>📱 Baixar Enji para Android (.apk)</strong><div class="muted">Enji-0.7.7-android-arm64-v8a.apk · v0.7.7 · 9,2 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-android-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de Enji (v0.7.7 · 9,2 MB)">⬇ Baixar APK de Enji</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de Enji no Android</summary><ol><li>Toque em Baixar APK de Enji acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de Enji ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar Enji no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Baixe Enji-0.7.7-windows-x64.msi (MSI) acima e clique duas vezes para instalar. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo.</li><li><strong>🐧 Linux:</strong> No Ubuntu/Debian/Mint, baixe Enji-0.7.7-linux-x64.deb e instale com: sudo apt install ./Enji-0.7.7-linux-x64.deb</li><li><strong>🍎 macOS:</strong> Abra Enji-0.7.7-macos-arm64.dmg e arraste Enji para a pasta Aplicativos. Se o macOS bloquear por ser open source não assinado na App Store, clique com botão direito → Abrir (ou Ajustes → Privacidade e Segurança).</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.7.7</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/MCDFsteve/Enji/releases/tag/v0.7.7" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Enji Music 0.7.7</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## 本次更新
+
+- 新增专辑详情页收藏与取消收藏功能，操作后自动同步刷新「我的歌单」中的收藏专辑列表。
+- 新增专辑详情页评论查看功能，点击操作栏「评论」按钮即可在弹窗中浏览专辑评论并分页加载更多。
+- 支持在播放界面点击进度条上方的歌手名以及「音乐详情」面板中的歌手/专辑跳转到对应详情页（单歌手直接跳转，多歌手弹出列表选择，跳转后自动收起全屏播放页）。
+- 修复 Android 及 Linux 端播放器中评论、详情等按钮展开/未展开时图标缺少线框与实心样式区分的问题。
+- 修复 iOS 端应用更新后已下载歌曲路径失效、无法播放与无法移除下载的问题。
+- 修复 iOS 端年度听歌报告页面无声音的问题。
+
+## What's new
+
+- Added album favorite/unfavorite support on the Album detail page, automatically refreshing the collected albums list under My Playlists.
+- Added album comments on the Album detail page, accessible via a modal dialog with pagination.
+- Added clickable artist and album navigation from the player progress bar subtitle and the Music Details panel (navigates directly for a single artist, opens a picker modal for multiple artists, and automatically dismisses the full-screen player).
+- Fixed comment and detail toggle buttons in the player missing distinct outlined/filled icon states on Android and Linux.
+- Fixed downloaded tracks on iOS becoming unplayable or unremovable after app updates due to container path changes.
+- Fixed missing audio playback on the iOS annual listening report page.</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-android-arm64-v8a.apk" download rel="noopener">⬇ Enji-0.7.7-android-arm64-v8a.apk</a><span class="muted">9,2 MB</span></li><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-wearos-arm64-v8a.apk" download rel="noopener">⬇ Enji-0.7.7-wearos-arm64-v8a.apk</a><span class="muted">8,0 MB</span></li><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-android-armeabi-v7a.apk" download rel="noopener">⬇ Enji-0.7.7-android-armeabi-v7a.apk</a><span class="muted">9,0 MB</span></li><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-wearos-armeabi-v7a.apk" download rel="noopener">⬇ Enji-0.7.7-wearos-armeabi-v7a.apk</a><span class="muted">7,8 MB</span></li><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-android-x86_64.apk" download rel="noopener">⬇ Enji-0.7.7-android-x86_64.apk</a><span class="muted">9,6 MB</span></li><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-wearos-x86_64.apk" download rel="noopener">⬇ Enji-0.7.7-wearos-x86_64.apk</a><span class="muted">8,4 MB</span></li><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-windows-x64.msi" download rel="noopener">⬇ Enji-0.7.7-windows-x64.msi</a><span class="muted">8,9 MB</span></li><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-windows-arm64.msi" download rel="noopener">⬇ Enji-0.7.7-windows-arm64.msi</a><span class="muted">8,9 MB</span></li><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-windows-x64.zip" download rel="noopener">⬇ Enji-0.7.7-windows-x64.zip</a><span class="muted">11,3 MB</span></li><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-windows-arm64.zip" download rel="noopener">⬇ Enji-0.7.7-windows-arm64.zip</a><span class="muted">11,1 MB</span></li><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-linux-x64.deb" download rel="noopener">⬇ Enji-0.7.7-linux-x64.deb</a><span class="muted">7,0 MB</span></li><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-linux-arm64.deb" download rel="noopener">⬇ Enji-0.7.7-linux-arm64.deb</a><span class="muted">6,3 MB</span></li><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-linux-x64.tar.gz" download rel="noopener">⬇ Enji-0.7.7-linux-x64.tar.gz</a><span class="muted">9,6 MB</span></li><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-linux-arm64.tar.gz" download rel="noopener">⬇ Enji-0.7.7-linux-arm64.tar.gz</a><span class="muted">9,1 MB</span></li><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-macos-arm64.dmg" download rel="noopener">⬇ Enji-0.7.7-macos-arm64.dmg</a><span class="muted">7,8 MB</span></li><li class="asset-item"><a href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-macos-x86_64.dmg" download rel="noopener">⬇ Enji-0.7.7-macos-x86_64.dmg</a><span class="muted">8,8 MB</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">网易云音乐第三方客户端，Mac、Windows、Linux、iPhone、iPad、安卓、电视和手表都能用。小巧顺手，本地的歌也会自动配上歌词和封面。· A lightweight native third-party NetEase Cloud Music app for macOS, Windows, Linux, iOS, Android, Apple TV, Apple Watch and Wear OS.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=bern">#bern</a><a class="tag" href="../../../index.html?q=cross-platform">#cross-platform</a><a class="tag" href="../../../index.html?q=gtk4">#gtk4</a><a class="tag" href="../../../index.html?q=ios">#ios</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=lyrics">#lyrics</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=music">#music</a><a class="tag" href="../../../index.html?q=music-player">#music-player</a><a class="tag" href="../../../index.html?q=native-ui">#native-ui</a><a class="tag" href="../../../index.html?q=netease-cloud-music">#netease-cloud-music</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=swiftui">#swiftui</a><a class="tag" href="../../../index.html?q=tvos">#tvos</a><a class="tag" href="../../../index.html?q=watchos">#watchos</a><a class="tag" href="../../../index.html?q=wearos">#wearos</a><a class="tag" href="../../../index.html?q=windows">#windows</a><a class="tag" href="../../../index.html?q=winui3">#winui3</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 197 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="MCDFsteve/Enji" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-android-arm64-v8a.apk" download rel="noopener" title="Baixar o APK de Enji (v0.7.7 · 9,2 MB)">⬇ Baixar APK (v0.7.7 · 9,2 MB)</a>
+</div>
+<script>window.__APP__ = {"full_name": "MCDFsteve/Enji", "name": "Enji", "owner": "MCDFsteve", "description": "网易云音乐第三方客户端，Mac、Windows、Linux、iPhone、iPad、安卓、电视和手表都能用。小巧顺手，本地的歌也会自动配上歌词和封面。· A lightweight native third-party NetEase Cloud Music app for macOS, Windows, Linux, iOS, Android, Apple TV, Apple Watch and Wear OS.", "html_url": "https://github.com/MCDFsteve/Enji", "homepage": "", "stars": 197, "forks": 26, "language": "Rust", "topics": ["android", "bern", "cross-platform", "gtk4", "ios", "jetpack-compose", "linux", "lyrics", "macos", "music", "music-player", "native-ui", "netease-cloud-music", "rust", "swiftui", "tvos", "watchos", "wearos", "windows", "winui3"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/71605531?v=4", "source": "auto", "first_seen": "2026-12-28T22:41:28Z", "last_synced": "2026-12-28T22:41:28Z", "last_pushed": "2026-12-28T21:27:13Z", "created_at": "2026-11-02T10:04:13Z", "updated_at": "2026-12-28T14:30:33Z", "apk_url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-android-arm64-v8a.apk", "apk_name": "Enji-0.7.7-android-arm64-v8a.apk", "apk_size": 9655333, "apk_version": "v0.7.7", "apk_checked_at": "2026-12-28T22:41:48Z", "release_tag": "v0.7.7", "release_name": "Enji Music 0.7.7", "release_body": "## 本次更新\n\n- 新增专辑详情页收藏与取消收藏功能，操作后自动同步刷新「我的歌单」中的收藏专辑列表。\n- 新增专辑详情页评论查看功能，点击操作栏「评论」按钮即可在弹窗中浏览专辑评论并分页加载更多。\n- 支持在播放界面点击进度条上方的歌手名以及「音乐详情」面板中的歌手/专辑跳转到对应详情页（单歌手直接跳转，多歌手弹出列表选择，跳转后自动收起全屏播放页）。\n- 修复 Android 及 Linux 端播放器中评论、详情等按钮展开/未展开时图标缺少线框与实心样式区分的问题。\n- 修复 iOS 端应用更新后已下载歌曲路径失效、无法播放与无法移除下载的问题。\n- 修复 iOS 端年度听歌报告页面无声音的问题。\n\n## What's new\n\n- Added album favorite/unfavorite support on the Album detail page, automatically refreshing the collected albums list under My Playlists.\n- Added album comments on the Album detail page, accessible via a modal dialog with pagination.\n- Added clickable artist and album navigation from the player progress bar subtitle and the Music Details panel (navigates directly for a single artist, opens a picker modal for multiple artists, and automatically dismisses the full-screen player).\n- Fixed comment and detail toggle buttons in the player missing distinct outlined/filled icon states on Android and Linux.\n- Fixed downloaded tracks on iOS becoming unplayable or unremovable after app updates due to container path changes.\n- Fixed missing audio playback on the iOS annual listening report page.", "release_date": "2026-12-27T13:29:45Z", "release_url": "https://github.com/MCDFsteve/Enji/releases/tag/v0.7.7", "release_prerelease": 0, "release_assets": [{"name": "Enji-0.7.7-android-arm64-v8a.apk", "size": 9655333, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-android-arm64-v8a.apk"}, {"name": "Enji-0.7.7-wearos-arm64-v8a.apk", "size": 8438057, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-wearos-arm64-v8a.apk"}, {"name": "Enji-0.7.7-android-armeabi-v7a.apk", "size": 9391417, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-android-armeabi-v7a.apk"}, {"name": "Enji-0.7.7-wearos-armeabi-v7a.apk", "size": 8173689, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-wearos-armeabi-v7a.apk"}, {"name": "Enji-0.7.7-android-x86_64.apk", "size": 10037555, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-android-x86_64.apk"}, {"name": "Enji-0.7.7-wearos-x86_64.apk", "size": 8820263, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-wearos-x86_64.apk"}, {"name": "Enji-0.7.7-windows-x64.msi", "size": 9355264, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-windows-x64.msi"}, {"name": "Enji-0.7.7-windows-arm64.msi", "size": 9281536, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-windows-arm64.msi"}, {"name": "Enji-0.7.7-windows-x64.zip", "size": 11850079, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-windows-x64.zip"}, {"name": "Enji-0.7.7-windows-arm64.zip", "size": 11629261, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-windows-arm64.zip"}, {"name": "Enji-0.7.7-linux-x64.deb", "size": 7314484, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-linux-x64.deb"}, {"name": "Enji-0.7.7-linux-arm64.deb", "size": 6633720, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-linux-arm64.deb"}, {"name": "Enji-0.7.7-linux-x64.tar.gz", "size": 10042543, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-linux-x64.tar.gz"}, {"name": "Enji-0.7.7-linux-arm64.tar.gz", "size": 9590768, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-linux-arm64.tar.gz"}, {"name": "Enji-0.7.7-macos-arm64.dmg", "size": 8192512, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-macos-arm64.dmg"}, {"name": "Enji-0.7.7-macos-x86_64.dmg", "size": 9190400, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-macos-x86_64.dmg"}, {"name": "Enji-0.7.7-ios.ipa", "size": 15540202, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-ios.ipa"}, {"name": "Enji-0.7.7-tvos.ipa", "size": 8515388, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-tvos.ipa"}, {"name": "Enji-0.7.7-watchos.ipa", "size": 11525092, "url": "https://github.com/MCDFsteve/Enji/releases/download/v0.7.7/Enji-0.7.7-watchos.ipa"}], "android_stores": [], "snapshots": [{"stars": 197, "forks": 26, "issues": 7, "at": "2026-12-28T22:41:26Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.0</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Windows, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.0</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft Windows</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.0 (build 5)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Windows · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.0)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="auth-dialog-title">Conta do App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <p class="muted auth-lead">Entre para sincronizar automaticamente sua <strong>Biblioteca</strong> entre PC, navegador e Android. O login é opcional.</p>
+      <div class="auth-providers">
+        <button type="button" class="btn auth-provider-btn auth-google" id="btn-auth-google">
+          <span class="auth-ico" aria-hidden="true">G</span> Continuar com Google
+        </button>
+        <button type="button" class="btn auth-provider-btn auth-github" id="btn-auth-github">
+          <span class="auth-ico" aria-hidden="true">⌘</span> Continuar com GitHub
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou com e-mail e senha</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Seu nome">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span>Senha</span>
+          <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="Mínimo 6 caracteres">
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+        <button type="button" class="footer-link auth-reset-link" id="btn-auth-reset">Esqueci minha senha</button>
+      </form>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>

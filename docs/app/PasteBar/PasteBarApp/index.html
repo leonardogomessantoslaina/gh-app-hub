@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>PasteBarApp · GitHub App Hub</title>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/148391726?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>PasteBarApp</h1>
+          <div class="muted">PasteBar · PasteBar/PasteBarApp</div>
+          <div class="detail-badges"><span class="tag win-tag" title="Possui instalador para Microsoft Windows (MSI · 25,2 MB) — abra a página para baixar">🪟 Windows</span><span class="tag mac-tag" title="Possui instalador para macOS (DMG · 43,7 MB) — abra a página para baixar">🍎 macOS</span><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.8.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="PasteBar/PasteBarApp" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/PasteBar/PasteBarApp" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 2.242</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 107</b><span>forks</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
+      <div class="metric"><b>—</b><span>licença</span></div>
+      <div class="metric"><b>25/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v0.8.0</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card win-card" data-os="windows"><div class="os-card-head"><span class="os-card-title">🪟 <strong>Microsoft Windows</strong></span><span class="tag">MSI</span></div><div class="muted os-card-meta">PasteBar_0.8.0_x64_en-US.msi · v0.8.0 · 25,2 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_x64_en-US.msi" download rel="noopener">⬇ Baixar para Windows</a></div><div class="os-card mac-card" data-os="macos"><div class="os-card-head"><span class="os-card-title">🍎 <strong>macOS</strong></span><span class="tag">DMG</span></div><div class="muted os-card-meta">PasteBar_0.8.0_universal.dmg · v0.8.0 · 43,7 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_universal.dmg" download rel="noopener">⬇ Baixar para macOS</a></div></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android.</span><a class="btn tiny" href="https://github.com/PasteBar/PasteBarApp/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div class="android-guide" id="android-guide"><h3>Como instalar PasteBarApp como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Este projeto é uma aplicação web/self-hosted: siga o README para hospedar PasteBarApp em um PC, servidor ou Docker.</li><li>No Android, abra o endereço da sua instância no navegador Chrome.</li><li>Toque no menu (⋮) → Adicionar à tela inicial para usar como aplicativo no celular.</li></ol></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar PasteBarApp no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Baixe PasteBar_0.8.0_x64_en-US.msi (MSI) acima e clique duas vezes para instalar. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo.</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/PasteBar/PasteBarApp.git (TypeScript)</li><li><strong>🍎 macOS:</strong> Abra PasteBar_0.8.0_universal.dmg e arraste PasteBarApp para a pasta Aplicativos. Se o macOS bloquear por ser open source não assinado na App Store, clique com botão direito → Abrir (ou Ajustes → Privacidade e Segurança).</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.8.0</span><span class="muted">Publicado em 07/12/2026</span></div><a class="btn tiny" href="https://github.com/PasteBar/PasteBarApp/releases/tag/v0.8.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">PasteBar App Release 0.8.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">PasteBar 0.8.0 moves the app to Tauri 2, adds Japanese, Brazilian Portuguese, Indonesian and Dutch, and brings many fixes and new options. **All new options are off by default**, so PasteBar works as before until you turn them on. Help &gt; What's New in 0.8.0 shows a short tour of the new features.
+
+Platforms: macOS (Apple Silicon and Intel), Windows x64 and Windows ARM64.
+
+### Minor Changes
+
+- Moved PasteBar to Tauri 2
+- Added four languages: Japanese by dai, Brazilian Portuguese by gabrln, Indonesian by agrinfauzi and Dutch by jediha, from the PasteBar localization project. The texts added since they were translated are filled in, and the tray menu, time labels, dates and language detection on first run speak these languages too
+- Selected clips can be copied or moved to another tab or board: Copy To and Move To in the menu of the selection, as in the menu of one clip (#290)
+
+### Changes
+
+- On macOS PasteBar no longer has to be added to the accessibility list by hand: the dialog asks macOS, which adds PasteBar to the list, and only its switch has to be turned on
+- On macOS 27 the dialog for the accessibility permission names the list Device Control and Data Access and shows it in its picture, and its button always opens that list
+- Added the missing translations, so all texts are there in all fourteen languages
+- The announcement of this version presents TalkBar, with its logo for the light and the dark theme. Only its text scrolls in a small window, &quot;Skip&quot; is now &quot;Maybe Later&quot;, and Help &gt; Learn About TalkBar shows it again. It comes after the welcome tour in a new installation, and after What's New after an update
+- Added a page that can present a new app or service after an update, with a button to skip it.
+- Fixed template values losing text after a &quot;$&quot; sign
+- Fixed &quot;Include images in backup&quot; option not being remembered
+- Fixed invisible characters at the end of text copied on Windows with clip and some other apps
+- Fixed clicking and selecting text in the title field when editing clips and boards
+- Added options for a compact window: hide the title bar and the times, close with Escape, and allow a smaller size
+- Completed Traditional Chinese translation, including the tray menu, time labels and language detection on first run
+- Fixed history on Windows showing the app in front instead of the app that copied, so excluded apps that copy in the background are also skipped
+- Ctrl+F (Cmd+F on Mac) now goes to the search of the clipboard history, and no longer opens the search of the browser
+- Added an option to fill in the current date and time in clips, templates and menu items
+- Escape after a clip went to another tab puts it back at once, and passing over a tab does not open it
+- A clip dragged onto another tab opens that tab after a moment, so it can be dropped on any of its boards, also on a sub-board. Dropped on the tab itself, it goes to the top of the tab's first board. A clip dragged onto a sub-board, also an empty one, now goes into it instead of the board around it. In the menu of a clip, Move To &gt; Tab shows the boards of each tab. A board for moved clips is only made when the tab has no boards
+- Fixed the small space below the tabs of the clipboard history, and below the boards on Windows
+- Limited app window permissions to the features PasteBar uses
+- Added a search in the settings. It finds settings in English and in your language, and goes to them.
+- Found history items can be reached with the arrow keys, and the search is cleared after one is copied or pasted
+- Fixed the red, yellow and green window buttons of macOS showing over the PasteBar logo, for example after a restart or after splitting the windows
+- Added View &gt; Options &gt; Hide Title Bar, to hide or show the title bar quickly. It is the same switch as &quot;Hide the title bar&quot; in the settings
+- More space for the clipboard history: the bar below it is hidden, and slides in when the mouse is at the bottom. A setting brings it back
+- Added an option for the maxi</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_x64-setup.exe" download rel="noopener">⬇ PasteBar_0.8.0_x64-setup.exe</a><span class="muted">20,4 MB</span></li><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_x64_en-US.msi" download rel="noopener">⬇ PasteBar_0.8.0_x64_en-US.msi</a><span class="muted">25,2 MB</span></li><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_arm64-setup.exe" download rel="noopener">⬇ PasteBar_0.8.0_arm64-setup.exe</a><span class="muted">19,5 MB</span></li><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_universal.dmg" download rel="noopener">⬇ PasteBar_0.8.0_universal.dmg</a><span class="muted">43,7 MB</span></li><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_aarch64.dmg" download rel="noopener">⬇ PasteBar_0.8.0_aarch64.dmg</a><span class="muted">21,5 MB</span></li><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_x64.dmg" download rel="noopener">⬇ PasteBar_0.8.0_x64.dmg</a><span class="muted">22,5 MB</span></li><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_aarch64.app.tar.gz" download rel="noopener">⬇ PasteBar_0.8.0_aarch64.app.tar.gz</a><span class="muted">21,8 MB</span></li><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_arm64-portable.zip" download rel="noopener">⬇ PasteBar_0.8.0_arm64-portable.zip</a><span class="muted">21,8 MB</span></li><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_arm64-setup.nsis.zip" download rel="noopener">⬇ PasteBar_0.8.0_arm64-setup.nsis.zip</a><span class="muted">19,5 MB</span></li><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_universal.app.tar.gz" download rel="noopener">⬇ PasteBar_0.8.0_universal.app.tar.gz</a><span class="muted">44,4 MB</span></li><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_x64-portable.zip" download rel="noopener">⬇ PasteBar_0.8.0_x64-portable.zip</a><span class="muted">22,7 MB</span></li><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_x64-setup.nsis.zip" download rel="noopener">⬇ PasteBar_0.8.0_x64-setup.nsis.zip</a><span class="muted">20,3 MB</span></li><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_x64.app.tar.gz" download rel="noopener">⬇ PasteBar_0.8.0_x64.app.tar.gz</a><span class="muted">22,7 MB</span></li><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_aarch64.app.tar.gz.sig" download rel="noopener">⬇ PasteBar_0.8.0_aarch64.app.tar.gz.sig</a><span class="muted">424 B</span></li><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_arm64-setup.nsis.zip.sig" download rel="noopener">⬇ PasteBar_0.8.0_arm64-setup.nsis.zip.sig</a><span class="muted">428 B</span></li><li class="asset-item"><a href="https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_universal.app.tar.gz.sig" download rel="noopener">⬇ PasteBar_0.8.0_universal.app.tar.gz.sig</a><span class="muted">424 B</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">PasteBar - Limitless, Free Clipboard Manager for Mac and Windows</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=clipboard">#clipboard</a><a class="tag" href="../../../index.html?q=clipboard-copy">#clipboard-copy</a><a class="tag" href="../../../index.html?q=clipboard-history">#clipboard-history</a><a class="tag" href="../../../index.html?q=clipboard-manager">#clipboard-manager</a><a class="tag" href="../../../index.html?q=clips">#clips</a><a class="tag" href="../../../index.html?q=copy-paste">#copy-paste</a><a class="tag" href="../../../index.html?q=mac">#mac</a><a class="tag" href="../../../index.html?q=menubar">#menubar</a><a class="tag" href="../../../index.html?q=menubar-app">#menubar-app</a><a class="tag" href="../../../index.html?q=react">#react</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=tailwind">#tailwind</a><a class="tag" href="../../../index.html?q=taskbar">#taskbar</a><a class="tag" href="../../../index.html?q=taskbar-application">#taskbar-application</a><a class="tag" href="../../../index.html?q=tauri">#tauri</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 2.242 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="PasteBar/PasteBarApp" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/PasteBar/PasteBarApp" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
+<script>window.__APP__ = {"full_name": "PasteBar/PasteBarApp", "name": "PasteBarApp", "owner": "PasteBar", "description": "PasteBar - Limitless, Free Clipboard Manager for Mac and Windows", "html_url": "https://github.com/PasteBar/PasteBarApp", "homepage": "", "stars": 2242, "forks": 107, "language": "TypeScript", "topics": ["clipboard", "clipboard-copy", "clipboard-history", "clipboard-manager", "clips", "copy-paste", "mac", "menubar", "menubar-app", "react", "rust", "tailwind", "taskbar", "taskbar-application", "tauri", "windows"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/148391726?v=4", "source": "auto", "first_seen": "2026-12-28T22:40:42Z", "last_synced": "2026-12-28T22:40:42Z", "last_pushed": "2026-12-25T03:26:40Z", "created_at": "2024-04-10T13:19:35Z", "updated_at": "2026-12-28T05:08:39Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T22:42:14Z", "release_tag": "v0.8.0", "release_name": "PasteBar App Release 0.8.0", "release_body": "PasteBar 0.8.0 moves the app to Tauri 2, adds Japanese, Brazilian Portuguese, Indonesian and Dutch, and brings many fixes and new options. **All new options are off by default**, so PasteBar works as before until you turn them on. Help > What's New in 0.8.0 shows a short tour of the new features.\n\nPlatforms: macOS (Apple Silicon and Intel), Windows x64 and Windows ARM64.\n\n### Minor Changes\n\n- Moved PasteBar to Tauri 2\n- Added four languages: Japanese by dai, Brazilian Portuguese by gabrln, Indonesian by agrinfauzi and Dutch by jediha, from the PasteBar localization project. The texts added since they were translated are filled in, and the tray menu, time labels, dates and language detection on first run speak these languages too\n- Selected clips can be copied or moved to another tab or board: Copy To and Move To in the menu of the selection, as in the menu of one clip (#290)\n\n### Changes\n\n- On macOS PasteBar no longer has to be added to the accessibility list by hand: the dialog asks macOS, which adds PasteBar to the list, and only its switch has to be turned on\n- On macOS 27 the dialog for the accessibility permission names the list Device Control and Data Access and shows it in its picture, and its button always opens that list\n- Added the missing translations, so all texts are there in all fourteen languages\n- The announcement of this version presents TalkBar, with its logo for the light and the dark theme. Only its text scrolls in a small window, \"Skip\" is now \"Maybe Later\", and Help > Learn About TalkBar shows it again. It comes after the welcome tour in a new installation, and after What's New after an update\n- Added a page that can present a new app or service after an update, with a button to skip it.\n- Fixed template values losing text after a \"$\" sign\n- Fixed \"Include images in backup\" option not being remembered\n- Fixed invisible characters at the end of text copied on Windows with clip and some other apps\n- Fixed clicking and selecting text in the title field when editing clips and boards\n- Added options for a compact window: hide the title bar and the times, close with Escape, and allow a smaller size\n- Completed Traditional Chinese translation, including the tray menu, time labels and language detection on first run\n- Fixed history on Windows showing the app in front instead of the app that copied, so excluded apps that copy in the background are also skipped\n- Ctrl+F (Cmd+F on Mac) now goes to the search of the clipboard history, and no longer opens the search of the browser\n- Added an option to fill in the current date and time in clips, templates and menu items\n- Escape after a clip went to another tab puts it back at once, and passing over a tab does not open it\n- A clip dragged onto another tab opens that tab after a moment, so it can be dropped on any of its boards, also on a sub-board. Dropped on the tab itself, it goes to the top of the tab's first board. A clip dragged onto a sub-board, also an empty one, now goes into it instead of the board around it. In the menu of a clip, Move To > Tab shows the boards of each tab. A board for moved clips is only made when the tab has no boards\n- Fixed the small space below the tabs of the clipboard history, and below the boards on Windows\n- Limited app window permissions to the features PasteBar uses\n- Added a search in the settings. It finds settings in English and in your language, and goes to them.\n- Found history items can be reached with the arrow keys, and the search is cleared after one is copied or pasted\n- Fixed the red, yellow and green window buttons of macOS showing over the PasteBar logo, for example after a restart or after splitting the windows\n- Added View > Options > Hide Title Bar, to hide or show the title bar quickly. It is the same switch as \"Hide the title bar\" in the settings\n- More space for the clipboard history: the bar below it is hidden, and slides in when the mouse is at the bottom. A setting brings it back\n- Added an option for the maxi", "release_date": "2026-12-07T00:54:52Z", "release_url": "https://github.com/PasteBar/PasteBarApp/releases/tag/v0.8.0", "release_prerelease": 0, "release_assets": [{"name": "PasteBar_0.8.0_x64-setup.exe", "size": 21344696, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_x64-setup.exe"}, {"name": "PasteBar_0.8.0_x64_en-US.msi", "size": 26427392, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_x64_en-US.msi"}, {"name": "PasteBar_0.8.0_arm64-setup.exe", "size": 20429520, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_arm64-setup.exe"}, {"name": "PasteBar_0.8.0_universal.dmg", "size": 45826972, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_universal.dmg"}, {"name": "PasteBar_0.8.0_aarch64.dmg", "size": 22526737, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_aarch64.dmg"}, {"name": "PasteBar_0.8.0_x64.dmg", "size": 23546273, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_x64.dmg"}, {"name": "PasteBar_0.8.0_aarch64.app.tar.gz", "size": 22854398, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_aarch64.app.tar.gz"}, {"name": "PasteBar_0.8.0_arm64-portable.zip", "size": 22842295, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_arm64-portable.zip"}, {"name": "PasteBar_0.8.0_arm64-setup.nsis.zip", "size": 20404200, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_arm64-setup.nsis.zip"}, {"name": "PasteBar_0.8.0_universal.app.tar.gz", "size": 46510687, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_universal.app.tar.gz"}, {"name": "PasteBar_0.8.0_x64-portable.zip", "size": 23787304, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_x64-portable.zip"}, {"name": "PasteBar_0.8.0_x64-setup.nsis.zip", "size": 21319655, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_x64-setup.nsis.zip"}, {"name": "PasteBar_0.8.0_x64.app.tar.gz", "size": 23760485, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_x64.app.tar.gz"}, {"name": "PasteBar_0.8.0_aarch64.app.tar.gz.sig", "size": 424, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_aarch64.app.tar.gz.sig"}, {"name": "PasteBar_0.8.0_arm64-setup.nsis.zip.sig", "size": 428, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_arm64-setup.nsis.zip.sig"}, {"name": "PasteBar_0.8.0_universal.app.tar.gz.sig", "size": 424, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_universal.app.tar.gz.sig"}, {"name": "PasteBar_0.8.0_x64-setup.nsis.zip.sig", "size": 424, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_x64-setup.nsis.zip.sig"}, {"name": "PasteBar_0.8.0_x64.app.tar.gz.sig", "size": 424, "url": "https://github.com/PasteBar/PasteBarApp/releases/download/v0.8.0/PasteBar_0.8.0_x64.app.tar.gz.sig"}], "android_stores": [], "snapshots": [{"stars": 2242, "forks": 107, "issues": 17, "at": "2026-12-28T22:40:28Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.0</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Windows, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.0</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft Windows</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.0 (build 5)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Windows · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.0)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="auth-dialog-title">Conta do App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <p class="muted auth-lead">Entre para sincronizar automaticamente sua <strong>Biblioteca</strong> entre PC, navegador e Android. O login é opcional.</p>
+      <div class="auth-providers">
+        <button type="button" class="btn auth-provider-btn auth-google" id="btn-auth-google">
+          <span class="auth-ico" aria-hidden="true">G</span> Continuar com Google
+        </button>
+        <button type="button" class="btn auth-provider-btn auth-github" id="btn-auth-github">
+          <span class="auth-ico" aria-hidden="true">⌘</span> Continuar com GitHub
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou com e-mail e senha</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Seu nome">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span>Senha</span>
+          <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="Mínimo 6 caracteres">
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+        <button type="button" class="footer-link auth-reset-link" id="btn-auth-reset">Esqueci minha senha</button>
+      </form>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>omniget · GitHub App Hub</title>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/58658417?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>omniget</h1>
+          <div class="muted">tonhowtf · tonhowtf/omniget</div>
+          <div class="detail-badges"><span class="tag win-tag" title="Possui instalador para Microsoft Windows (MSI · 93,1 MB) — abra a página para baixar">🪟 Windows</span><span class="tag linux-tag" title="Possui instalador para Linux (AppImage · 166,5 MB) — abra a página para baixar">🐧 Linux</span><span class="tag mac-tag" title="Possui instalador para macOS (DMG · 93,4 MB) — abra a página para baixar">🍎 macOS</span><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v1.0.5</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="tonhowtf/omniget" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://getomniget.com/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/tonhowtf/omniget" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 15.128</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 1.316</b><span>forks</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
+      <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
+      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v1.0.5</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card win-card" data-os="windows"><div class="os-card-head"><span class="os-card-title">🪟 <strong>Microsoft Windows</strong></span><span class="tag">MSI</span></div><div class="muted os-card-meta">omniget_1.0.5_x64_en-US.msi · v1.0.5 · 93,1 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_x64_en-US.msi" download rel="noopener">⬇ Baixar para Windows</a></div><div class="os-card linux-card" data-os="linux"><div class="os-card-head"><span class="os-card-title">🐧 <strong>Linux</strong></span><span class="tag">AppImage</span></div><div class="muted os-card-meta">omniget_1.0.5_amd64.AppImage · v1.0.5 · 166,5 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_amd64.AppImage" download rel="noopener">⬇ Baixar para Linux</a></div><div class="os-card mac-card" data-os="macos"><div class="os-card-head"><span class="os-card-title">🍎 <strong>macOS</strong></span><span class="tag">DMG</span></div><div class="muted os-card-meta">omniget_1.0.5_aarch64.dmg · v1.0.5 · 93,4 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_aarch64.dmg" download rel="noopener">⬇ Baixar para macOS</a></div></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android.</span><a class="btn tiny" href="https://github.com/tonhowtf/omniget/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div class="android-guide" id="android-guide"><h3>Como instalar omniget como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://getomniget.com/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir omniget no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de omniget aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar omniget no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Baixe omniget_1.0.5_x64_en-US.msi (MSI) acima e clique duas vezes para instalar. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo.</li><li><strong>🐧 Linux:</strong> Baixe omniget_1.0.5_amd64.AppImage e dê permissão de execução: chmod +x omniget_1.0.5_amd64.AppImage &amp;&amp; ./omniget_1.0.5_amd64.AppImage</li><li><strong>🍎 macOS:</strong> Abra omniget_1.0.5_aarch64.dmg e arraste omniget para a pasta Aplicativos. Se o macOS bloquear por ser open source não assinado na App Store, clique com botão direito → Abrir (ou Ajustes → Privacidade e Segurança).</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.0.5</span><span class="muted">Publicado em 26/12/2026</span></div><a class="btn tiny" href="https://github.com/tonhowtf/omniget/releases/tag/v1.0.5" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">OmniGet v1.0.5</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## What's new in v1.0.5
+
+See and control another PC on your network, let your AI work on it, and keep a project the same on both computers. This version also fixes the black window some people got in 1.0.4, brings back the sound of videos saved without it, and no longer uses hidden PowerShell scripts to control windows and read the clipboard, the most likely reason for the antivirus alerts on Windows.
+
+### New
+- **Control another PC**: open the same screen on two computers of your network, click Control and allow it on the other one. You get its screen, sound, mouse and keyboard. The two computers talk directly, with no account, no server in the middle and no time limit.
+- **In the session**: every monitor, picture quality, the resolution of the other screen, full screen, shortcuts, chat, drawing on the other screen, recording, saved pictures, switching sides, and more than one computer at a time.
+- **Files between computers**: two folders side by side, copy and paste of text, images and files from one to the other, and printing here a file that is there.
+- **When nobody is there**: get in with a password and a code from your phone, or always allow your own computers. Turn the other one on, lock it, restart it or turn it off from here.
+- **Privacy**: turn the other screen black or block its mouse and keyboard while you work. The owner sees everything that is done and stops it with one click.
+- **Full control (Windows)**: choose which of your own computers can also reach the lock screen, administrator prompts and Ctrl+Alt+Del of this one, even after a restart and with nobody here. It installs a small service that you can remove at any time.
+- **Your AI on the other PC**: ask Claude Code, Codex or the model you connected to check, install or fix something there. It looks at the screen, clicks, types and runs commands there, and can ask you before each action. While it works on the other PC it runs no commands on this one, and it always asks before copying a file between them.
+- **Projects**: keep the same folder on both computers. Only what changed is copied, Git branches and commits go along, a file changed on both sides waits for your choice, and whatever was replaced stays saved for 30 days.
+- **Ports**: open here a site or server that is running on the other computer.
+- Agents connected through MCP can copy files to and from your other computers and sync a project, besides running commands and using the desktop.
+- Option to keep the .info.json next to the video.
+- If OmniGet crashes while opening, a window shows where the log is so you can send it. On Windows it also says when another copy is open but stuck.
+- Instagram stories and highlights can be downloaded with your own account connected.
+- When you control a Mac on macOS 13 or newer, you can hear its sound.
+
+### Improved
+- Clip times, scheduled hours, torrent files and playlist items you had chosen come back after a restart. (#563)
+- The keyboard focus stays where you were during setup, downloads and connections, and each button says what it acts on. (#565)
+- OmniGet uses exactly the FFmpeg you chose in Settings and says so when it is missing. (#561)
+- When a download started by an agent cannot run isolated, the message explains why and what to do. (#555, #562)
+- With “Downloads only” on, the menu has a button to show the tools.
+- When your copy of OmniGet does not include the extension, the screen offers the right ZIP.
+- Courses say which protected lessons were left out, and a fully protected course no longer ends as done.
+- “Search all” in Read shows which sources did not answer and why.
+- Course sites without a ready helper say so and open the manual way.
+- When Windows 11 blocks FFmpeg or yt-dlp, the app explains why and what still works.
+- The installer stops with a message on 32-bit Windows, before copying any file.
+- Canvas: return points per turn can be turned off for each workspace, and a missing cost shows as &quot;not reported&quot;.
+- Project sync: scripts that come b</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_x64-setup.exe" download rel="noopener">⬇ omniget_1.0.5_x64-setup.exe</a><span class="muted">70,4 MB</span></li><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_x64_en-US.msi" download rel="noopener">⬇ omniget_1.0.5_x64_en-US.msi</a><span class="muted">93,1 MB</span></li><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-fullcontrol_1.0.5_x64.exe" download rel="noopener">⬇ omniget-fullcontrol_1.0.5_x64.exe</a><span class="muted">3,0 MB</span></li><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-cli-1.0.5-x86_64-pc-windows-msvc.zip" download rel="noopener">⬇ omniget-cli-1.0.5-x86_64-pc-windows-msvc.zip</a><span class="muted">24,2 MB</span></li><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_amd64.AppImage" download rel="noopener">⬇ omniget_1.0.5_amd64.AppImage</a><span class="muted">166,5 MB</span></li><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_amd64.deb" download rel="noopener">⬇ omniget_1.0.5_amd64.deb</a><span class="muted">98,8 MB</span></li><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-1.0.5-1.x86_64.rpm" download rel="noopener">⬇ omniget-1.0.5-1.x86_64.rpm</a><span class="muted">98,8 MB</span></li><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-cli-1.0.5-x86_64-unknown-linux-gnu.tar.gz" download rel="noopener">⬇ omniget-cli-1.0.5-x86_64-unknown-linux-gnu.tar.gz</a><span class="muted">25,8 MB</span></li><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_aarch64.dmg" download rel="noopener">⬇ omniget_1.0.5_aarch64.dmg</a><span class="muted">93,4 MB</span></li><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_x64.dmg" download rel="noopener">⬇ omniget_1.0.5_x64.dmg</a><span class="muted">97,4 MB</span></li><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-cli-1.0.5-aarch64-apple-darwin.tar.gz" download rel="noopener">⬇ omniget-cli-1.0.5-aarch64-apple-darwin.tar.gz</a><span class="muted">24,5 MB</span></li><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-cli-1.0.5-x86_64-apple-darwin.tar.gz" download rel="noopener">⬇ omniget-cli-1.0.5-x86_64-apple-darwin.tar.gz</a><span class="muted">26,0 MB</span></li><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-chrome-extension-v1.0.5.zip" download rel="noopener">⬇ omniget-chrome-extension-v1.0.5.zip</a><span class="muted">229 KB</span></li><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-mcp.mcpb" download rel="noopener">⬇ omniget-mcp.mcpb</a><span class="muted">7,6 MB</span></li><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_aarch64.app.tar.gz" download rel="noopener">⬇ omniget_1.0.5_aarch64.app.tar.gz</a><span class="muted">95,7 MB</span></li><li class="asset-item"><a href="https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_x64-portable.zip" download rel="noopener">⬇ omniget_1.0.5_x64-portable.zip</a><span class="muted">86,0 MB</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">The original OmniGet. Free downloader for YouTube, music and the courses you bought (Hotmart, Udemy, Kiwify), and a local MCP server so Claude Code, Codex and Cursor can use your logged-in accounts, built-in browser and files. Open source, for Windows, macOS and Linux.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=course-downloader">#course-downloader</a><a class="tag" href="../../../index.html?q=download-manager">#download-manager</a><a class="tag" href="../../../index.html?q=downloader">#downloader</a><a class="tag" href="../../../index.html?q=hotmart">#hotmart</a><a class="tag" href="../../../index.html?q=instagram-downloader">#instagram-downloader</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=model-context-protocol">#model-context-protocol</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=tauri">#tauri</a><a class="tag" href="../../../index.html?q=tiktok-downloader">#tiktok-downloader</a><a class="tag" href="../../../index.html?q=torrent">#torrent</a><a class="tag" href="../../../index.html?q=udemy-downloader">#udemy-downloader</a><a class="tag" href="../../../index.html?q=video-downloader">#video-downloader</a><a class="tag" href="../../../index.html?q=youtube-downloader">#youtube-downloader</a><a class="tag" href="../../../index.html?q=yt-dlp">#yt-dlp</a><a class="tag" href="../../../index.html?q=yt-dlp-gui">#yt-dlp-gui</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 15.128 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="tonhowtf/omniget" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://getomniget.com/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
+<script>window.__APP__ = {"full_name": "tonhowtf/omniget", "name": "omniget", "owner": "tonhowtf", "description": "The original OmniGet. Free downloader for YouTube, music and the courses you bought (Hotmart, Udemy, Kiwify), and a local MCP server so Claude Code, Codex and Cursor can use your logged-in accounts, built-in browser and files. Open source, for Windows, macOS and Linux.", "html_url": "https://github.com/tonhowtf/omniget", "homepage": "https://getomniget.com/", "stars": 15128, "forks": 1316, "language": "Rust", "topics": ["ai-agents", "claude-code", "codex", "course-downloader", "download-manager", "downloader", "hotmart", "instagram-downloader", "mcp", "mcp-server", "model-context-protocol", "rust", "tauri", "tiktok-downloader", "torrent", "udemy-downloader", "video-downloader", "youtube-downloader", "yt-dlp", "yt-dlp-gui"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/58658417?v=4", "source": "auto", "first_seen": "2026-12-28T22:40:42Z", "last_synced": "2026-12-28T22:40:42Z", "last_pushed": "2026-12-27T20:53:12Z", "created_at": "2026-02-11T22:44:56Z", "updated_at": "2026-12-28T22:08:51Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T22:41:04Z", "release_tag": "v1.0.5", "release_name": "OmniGet v1.0.5", "release_body": "## What's new in v1.0.5\n\nSee and control another PC on your network, let your AI work on it, and keep a project the same on both computers. This version also fixes the black window some people got in 1.0.4, brings back the sound of videos saved without it, and no longer uses hidden PowerShell scripts to control windows and read the clipboard, the most likely reason for the antivirus alerts on Windows.\n\n### New\n- **Control another PC**: open the same screen on two computers of your network, click Control and allow it on the other one. You get its screen, sound, mouse and keyboard. The two computers talk directly, with no account, no server in the middle and no time limit.\n- **In the session**: every monitor, picture quality, the resolution of the other screen, full screen, shortcuts, chat, drawing on the other screen, recording, saved pictures, switching sides, and more than one computer at a time.\n- **Files between computers**: two folders side by side, copy and paste of text, images and files from one to the other, and printing here a file that is there.\n- **When nobody is there**: get in with a password and a code from your phone, or always allow your own computers. Turn the other one on, lock it, restart it or turn it off from here.\n- **Privacy**: turn the other screen black or block its mouse and keyboard while you work. The owner sees everything that is done and stops it with one click.\n- **Full control (Windows)**: choose which of your own computers can also reach the lock screen, administrator prompts and Ctrl+Alt+Del of this one, even after a restart and with nobody here. It installs a small service that you can remove at any time.\n- **Your AI on the other PC**: ask Claude Code, Codex or the model you connected to check, install or fix something there. It looks at the screen, clicks, types and runs commands there, and can ask you before each action. While it works on the other PC it runs no commands on this one, and it always asks before copying a file between them.\n- **Projects**: keep the same folder on both computers. Only what changed is copied, Git branches and commits go along, a file changed on both sides waits for your choice, and whatever was replaced stays saved for 30 days.\n- **Ports**: open here a site or server that is running on the other computer.\n- Agents connected through MCP can copy files to and from your other computers and sync a project, besides running commands and using the desktop.\n- Option to keep the .info.json next to the video.\n- If OmniGet crashes while opening, a window shows where the log is so you can send it. On Windows it also says when another copy is open but stuck.\n- Instagram stories and highlights can be downloaded with your own account connected.\n- When you control a Mac on macOS 13 or newer, you can hear its sound.\n\n### Improved\n- Clip times, scheduled hours, torrent files and playlist items you had chosen come back after a restart. (#563)\n- The keyboard focus stays where you were during setup, downloads and connections, and each button says what it acts on. (#565)\n- OmniGet uses exactly the FFmpeg you chose in Settings and says so when it is missing. (#561)\n- When a download started by an agent cannot run isolated, the message explains why and what to do. (#555, #562)\n- With “Downloads only” on, the menu has a button to show the tools.\n- When your copy of OmniGet does not include the extension, the screen offers the right ZIP.\n- Courses say which protected lessons were left out, and a fully protected course no longer ends as done.\n- “Search all” in Read shows which sources did not answer and why.\n- Course sites without a ready helper say so and open the manual way.\n- When Windows 11 blocks FFmpeg or yt-dlp, the app explains why and what still works.\n- The installer stops with a message on 32-bit Windows, before copying any file.\n- Canvas: return points per turn can be turned off for each workspace, and a missing cost shows as \"not reported\".\n- Project sync: scripts that come b", "release_date": "2026-12-26T06:08:23Z", "release_url": "https://github.com/tonhowtf/omniget/releases/tag/v1.0.5", "release_prerelease": 0, "release_assets": [{"name": "omniget_1.0.5_x64-setup.exe", "size": 73846488, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_x64-setup.exe"}, {"name": "omniget_1.0.5_x64_en-US.msi", "size": 97570816, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_x64_en-US.msi"}, {"name": "omniget-fullcontrol_1.0.5_x64.exe", "size": 3189952, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-fullcontrol_1.0.5_x64.exe"}, {"name": "omniget-cli-1.0.5-x86_64-pc-windows-msvc.zip", "size": 25386432, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-cli-1.0.5-x86_64-pc-windows-msvc.zip"}, {"name": "omniget_1.0.5_amd64.AppImage", "size": 174594552, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_amd64.AppImage"}, {"name": "omniget_1.0.5_amd64.deb", "size": 103549380, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_amd64.deb"}, {"name": "omniget-1.0.5-1.x86_64.rpm", "size": 103571905, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-1.0.5-1.x86_64.rpm"}, {"name": "omniget-cli-1.0.5-x86_64-unknown-linux-gnu.tar.gz", "size": 27091303, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-cli-1.0.5-x86_64-unknown-linux-gnu.tar.gz"}, {"name": "omniget_1.0.5_aarch64.dmg", "size": 97959305, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_aarch64.dmg"}, {"name": "omniget_1.0.5_x64.dmg", "size": 102144728, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_x64.dmg"}, {"name": "omniget-cli-1.0.5-aarch64-apple-darwin.tar.gz", "size": 25723368, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-cli-1.0.5-aarch64-apple-darwin.tar.gz"}, {"name": "omniget-cli-1.0.5-x86_64-apple-darwin.tar.gz", "size": 27240103, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-cli-1.0.5-x86_64-apple-darwin.tar.gz"}, {"name": "omniget-chrome-extension-v1.0.5.zip", "size": 234358, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-chrome-extension-v1.0.5.zip"}, {"name": "omniget-mcp.mcpb", "size": 7989839, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-mcp.mcpb"}, {"name": "omniget_1.0.5_aarch64.app.tar.gz", "size": 100318424, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_aarch64.app.tar.gz"}, {"name": "omniget_1.0.5_x64-portable.zip", "size": 90211507, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_x64-portable.zip"}, {"name": "omniget_1.0.5_x64.app.tar.gz", "size": 103582777, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_x64.app.tar.gz"}, {"name": "latest.json", "size": 15167, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/latest.json"}, {"name": "omniget-fullcontrol_1.0.5_x64.exe.sig", "size": 444, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget-fullcontrol_1.0.5_x64.exe.sig"}, {"name": "omniget_1.0.5_aarch64.app.tar.gz.sig", "size": 444, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_aarch64.app.tar.gz.sig"}, {"name": "omniget_1.0.5_amd64.AppImage.sig", "size": 436, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_amd64.AppImage.sig"}, {"name": "omniget_1.0.5_amd64.AppImage.zsync", "size": 298610, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_amd64.AppImage.zsync"}, {"name": "omniget_1.0.5_x64-setup.exe.sig", "size": 436, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_x64-setup.exe.sig"}, {"name": "omniget_1.0.5_x64.app.tar.gz.sig", "size": 436, "url": "https://github.com/tonhowtf/omniget/releases/download/v1.0.5/omniget_1.0.5_x64.app.tar.gz.sig"}], "android_stores": [], "snapshots": [{"stars": 15128, "forks": 1316, "issues": 33, "at": "2026-12-28T22:40:28Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.0</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Windows, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.0</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft Windows</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.0 (build 5)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Windows · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.0)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="auth-dialog-title">Conta do App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <p class="muted auth-lead">Entre para sincronizar automaticamente sua <strong>Biblioteca</strong> entre PC, navegador e Android. O login é opcional.</p>
+      <div class="auth-providers">
+        <button type="button" class="btn auth-provider-btn auth-google" id="btn-auth-google">
+          <span class="auth-ico" aria-hidden="true">G</span> Continuar com Google
+        </button>
+        <button type="button" class="btn auth-provider-btn auth-github" id="btn-auth-github">
+          <span class="auth-ico" aria-hidden="true">⌘</span> Continuar com GitHub
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou com e-mail e senha</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Seu nome">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span>Senha</span>
+          <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="Mínimo 6 caracteres">
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+        <button type="button" class="footer-link auth-reset-link" id="btn-auth-reset">Esqueci minha senha</button>
+      </form>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>

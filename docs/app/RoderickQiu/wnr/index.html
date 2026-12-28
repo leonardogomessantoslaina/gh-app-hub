@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>wnr · GitHub App Hub</title>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/42290260?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>wnr</h1>
+          <div class="muted">RoderickQiu · RoderickQiu/wnr</div>
+          <div class="detail-badges"><span class="tag win-tag" title="Possui instalador para Microsoft Windows (EXE · 110,2 MB) — abra a página para baixar">🪟 Windows</span><span class="tag linux-tag" title="Possui instalador para Linux (AppImage · 123,2 MB) — abra a página para baixar">🐧 Linux</span><span class="tag mac-tag" title="Possui instalador para macOS (DMG · 115,3 MB) — abra a página para baixar">🍎 macOS</span><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v1.35.0-patch</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="RoderickQiu/wnr" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://getwnr.com/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/RoderickQiu/wnr" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 1.103</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 68</b><span>forks</span></div>
+      <div class="metric"><b>JavaScript</b><span>linguagem</span></div>
+      <div class="metric"><b>MPL-2.0</b><span>licença</span></div>
+      <div class="metric"><b>22/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v1.35.0-patch</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card win-card" data-os="windows"><div class="os-card-head"><span class="os-card-title">🪟 <strong>Microsoft Windows</strong></span><span class="tag">EXE</span></div><div class="muted os-card-meta">wnr-1.35.0-patch-Setup-x64.exe · v1.35.0-patch · 110,2 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-Setup-x64.exe" download rel="noopener">⬇ Baixar para Windows</a></div><div class="os-card linux-card" data-os="linux"><div class="os-card-head"><span class="os-card-title">🐧 <strong>Linux</strong></span><span class="tag">AppImage</span></div><div class="muted os-card-meta">wnr-1.35.0-patch-Linux.AppImage · v1.35.0-patch · 123,2 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-Linux.AppImage" download rel="noopener">⬇ Baixar para Linux</a></div><div class="os-card mac-card" data-os="macos"><div class="os-card-head"><span class="os-card-title">🍎 <strong>macOS</strong></span><span class="tag">DMG</span></div><div class="muted os-card-meta">wnr-1.35.0-patch-MacOS-arm64.dmg · v1.35.0-patch · 115,3 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-MacOS-arm64.dmg" download rel="noopener">⬇ Baixar para macOS</a></div></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android.</span><a class="btn tiny" href="https://github.com/RoderickQiu/wnr/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div class="android-guide" id="android-guide"><h3>Como instalar wnr como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://getwnr.com/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir wnr no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de wnr aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar wnr no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Baixe wnr-1.35.0-patch-Setup-x64.exe (EXE) acima e clique duas vezes para instalar. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo.</li><li><strong>🐧 Linux:</strong> Baixe wnr-1.35.0-patch-Linux.AppImage e dê permissão de execução: chmod +x wnr-1.35.0-patch-Linux.AppImage &amp;&amp; ./wnr-1.35.0-patch-Linux.AppImage</li><li><strong>🍎 macOS:</strong> Abra wnr-1.35.0-patch-MacOS-arm64.dmg e arraste wnr para a pasta Aplicativos. Se o macOS bloquear por ser open source não assinado na App Store, clique com botão direito → Abrir (ou Ajustes → Privacidade e Segurança).</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.35.0-patch</span><span class="muted">Publicado em 20/10/2026</span></div><a class="btn tiny" href="https://github.com/RoderickQiu/wnr/releases/tag/v1.35.0-patch" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">### 中文部分 | &lt;a href=&quot;#english-1.35.0-patch&quot;&gt;English Message Below&lt;/a&gt;
+
+#### 请注意：
+
+- **这是 1.35.0 的修复版：修复了 1.35.0 在 Windows 上打开后没有窗口、无法使用的问题，以及设置窗口无法用右上角关闭按钮关闭的问题。** 如果 1.35.0 还在后台运行，请先在任务管理器中结束 wnr.exe 再安装。arm64 安装包只适用于 ARM 处理器的 Windows 设备，普通电脑请使用 x64 安装包。
+
+- **从这个版本起，wnr 需要 Windows 10 或 macOS 13 及以上版本。Windows 7 和 8 用户请继续使用 [1.34.0](https://github.com/RoderickQiu/wnr/releases/tag/v1.34.0)。**
+
+- 如果你是Windows 10用户且没有关闭Windows Defender Smartscreen，**你有可能需要在打开应用后的Smartscreen拦截框中点击“更多信息”-&gt;“仍然允许”来运行wnr**。原因很简单：取消这个拦截需要我们花费数百美刀购买证书。
+
+- 如果你是macOS用户，**若出现“无法打开应用”警告，请遵照[这个教程](https://sspai.com/post/27638)打开应用**，原因同样是因为签名证书太贵，难以负担。此外，若出现 **“已损坏，无法打开。 您应该将它移到废纸篓”报错，则请遵照[另一个教程](https://zhuanlan.zhihu.com/p/135948430)打开应用** 。**可能还应在终端中设置 `xattr -cr /Applications/wnr.app`**。
+
+- 对 32 位系统的支持已经终止，因为几乎已经没有人再下载它们。
+
+#### 更新内容：
+
+- 手动跳过会直接进入下一段，不再弹出「时间到」并等你关掉。想要以前的样子，打开「跳过后弹出确认」。
+- 严格全屏可以加一个「紧急退出」：照着输入一串随机字符（不能粘贴）就能结束；开了锁定模式则输入密码。
+- 重新设计了使用统计，新手引导、关于、对话框和菜单等界面也做了优化。
+- Windows 任务栏缩略图上可以暂停和跳过；任务栏和 Dock 的右键菜单可以直接开始正计时或单纯计时。
+- macOS 上的通知又能正常弹出了，每天自动检查更新也恢复了。
+
+#### 下载链接：
+
+1. [**蓝奏云**高速下载](https://scris.lanzoui.com/b01n0tb4j)
+
+2. [**百度网盘**链接备用（密码：i4ad）](https://pan.baidu.com/s/1s0nYJIcjfbFrY_ScYjLnmw?pwd=i4ad)
+
+3. Scoop (Windows) 
+```shell
+scoop bucket add sushi https://github.com/kidonng/sushi
+scoop install sushi/wnr
+```
+
+#### 联系我：
+
+**如果有任何功能建议或者疑问，请发邮件到scrisqiu@hotmail.com**。
+
+------
+
+&lt;h3 name=&quot;english-1.35.0-patch&quot;&gt;English Part&lt;/h1&gt;
+
+#### Please Note:
+
+- **This is a fix for 1.35.0: wnr 1.35.0 did not open on Windows, and the Settings close button did not work.** If 1.35.0 is still running in the background, end wnr.exe in Task Manager before installing. The arm64 installer is only for Windows on ARM devices; use the x64 installer on a regular PC.
+
+- **From this version on, wnr needs Windows 10 or macOS 13 or later. On Windows 7 or 8, please stay on [1.34.0](https://github.com/RoderickQiu/wnr/releases/tag/v1.34.0).**
+
+#### Tips for Windows Users:
+
+- *Please note that if you've turned on **Windows Defender Smartscreen**, you may need to **click [more info] and then [still allow] to run it**. The situation is here because we cannot afford to buy a signing certificate which costs [hundreds of dollars].*
+
+- Support for 32-bit systems has been discontinued, as almost no one downloads them anymore.
+
+#### Tip for macOS Users:
+
+- *Please note that the **macOS version is unsigned**, so you may need to follow [**this guide**](https://www.wikihow.com/Install-Software-from-Unsigned-Developers-on-a-Mac) in order to use.*
+
+- If macOS reports wnr as **&quot;damaged&quot;**, please follow [**this guide**](https://appletoolbox.com/app-is-damaged-cannot-be-opened-mac/) to get rid of this. If you are **using newest macOS versions, it is reported that terminal script `xattr -cr /Applications/wnr.app` is also needed**.
+
+#### Updated For:
+
+- Skipping goes straight to the next period instead of showing the time-up dialog and waiting. Turn on &quot;Confirm after skipping&quot; to get the old behaviour back.
+- Strict fullscreen can have an emergency exit: type a block of random characters exactly (no pasting) to end the session, or the lock passcode if lock mode is on.
+- Statistics is redesigned, and the tour, About window, dialogs and menus are polished too.
+- On Windows, the taskbar thumbnail has pause and skip buttons. The taskbar and Dock menus can start a stopwatch or simple countdown directly.
+- Notifications show up on macOS again, and the daily update check runs again.
+
+#### Downloads:
+
+1. GitHub Release here below
+
+2. [Also available on Softpedia](https://www.softpedia.com/get/Desktop-Enhancements/Clocks-Time-Management/wnr.shtml)
+
+3. Scoop (Windows) 
+```shell
+scoop bucket add sushi https://github.com/kidonng/sushi
+scoop install sushi/wnr
+```
+
+#### Contact Me:
+
+**In case you have any suggestion or question, drop me a line at scrisqiu@hotmail.com**.
+
+*Roderick Qiu, @RoderickQiu*</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-Setup-x64.exe" download rel="noopener">⬇ wnr-1.35.0-patch-Setup-x64.exe</a><span class="muted">110,2 MB</span></li><li class="asset-item"><a href="https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-Setup-arm64.exe" download rel="noopener">⬇ wnr-1.35.0-patch-Setup-arm64.exe</a><span class="muted">104,1 MB</span></li><li class="asset-item"><a href="https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-Win-x64.7z" download rel="noopener">⬇ wnr-1.35.0-patch-Win-x64.7z</a><span class="muted">98,2 MB</span></li><li class="asset-item"><a href="https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-Win-arm64.7z" download rel="noopener">⬇ wnr-1.35.0-patch-Win-arm64.7z</a><span class="muted">92,2 MB</span></li><li class="asset-item"><a href="https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-Linux.AppImage" download rel="noopener">⬇ wnr-1.35.0-patch-Linux.AppImage</a><span class="muted">123,2 MB</span></li><li class="asset-item"><a href="https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-MacOS-arm64.dmg" download rel="noopener">⬇ wnr-1.35.0-patch-MacOS-arm64.dmg</a><span class="muted">115,3 MB</span></li><li class="asset-item"><a href="https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-MacOS-x64.dmg" download rel="noopener">⬇ wnr-1.35.0-patch-MacOS-x64.dmg</a><span class="muted">120,7 MB</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">⏱️ Work/Rest Timer. Stricter. Prettier. More features. Win/Mac/Linux.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=electron">#electron</a><a class="tag" href="../../../index.html?q=electron-app">#electron-app</a><a class="tag" href="../../../index.html?q=floss">#floss</a><a class="tag" href="../../../index.html?q=linux">#linux</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=pomodoro">#pomodoro</a><a class="tag" href="../../../index.html?q=pomodoro-technique">#pomodoro-technique</a><a class="tag" href="../../../index.html?q=productivity-booster">#productivity-booster</a><a class="tag" href="../../../index.html?q=productivity-timer">#productivity-timer</a><a class="tag" href="../../../index.html?q=time-management">#time-management</a><a class="tag" href="../../../index.html?q=timer">#timer</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 1.103 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="RoderickQiu/wnr" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://getwnr.com/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
+<script>window.__APP__ = {"full_name": "RoderickQiu/wnr", "name": "wnr", "owner": "RoderickQiu", "description": "⏱️ Work/Rest Timer. Stricter. Prettier. More features. Win/Mac/Linux.", "html_url": "https://github.com/RoderickQiu/wnr", "homepage": "https://getwnr.com/", "stars": 1103, "forks": 68, "language": "JavaScript", "topics": ["electron", "electron-app", "floss", "linux", "macos", "pomodoro", "pomodoro-technique", "productivity-booster", "productivity-timer", "time-management", "timer", "windows"], "license": "MPL-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/42290260?v=4", "source": "auto", "first_seen": "2026-12-28T22:40:45Z", "last_synced": "2026-12-28T22:40:45Z", "last_pushed": "2026-12-22T09:38:43Z", "created_at": "2019-01-22T03:53:14Z", "updated_at": "2026-12-24T01:11:01Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T22:42:51Z", "release_tag": "v1.35.0-patch", "release_name": "v1.35.0-patch", "release_body": "### 中文部分 | <a href=\"#english-1.35.0-patch\">English Message Below<\/a>\n\n#### 请注意：\n\n- **这是 1.35.0 的修复版：修复了 1.35.0 在 Windows 上打开后没有窗口、无法使用的问题，以及设置窗口无法用右上角关闭按钮关闭的问题。** 如果 1.35.0 还在后台运行，请先在任务管理器中结束 wnr.exe 再安装。arm64 安装包只适用于 ARM 处理器的 Windows 设备，普通电脑请使用 x64 安装包。\n\n- **从这个版本起，wnr 需要 Windows 10 或 macOS 13 及以上版本。Windows 7 和 8 用户请继续使用 [1.34.0](https://github.com/RoderickQiu/wnr/releases/tag/v1.34.0)。**\n\n- 如果你是Windows 10用户且没有关闭Windows Defender Smartscreen，**你有可能需要在打开应用后的Smartscreen拦截框中点击“更多信息”->“仍然允许”来运行wnr**。原因很简单：取消这个拦截需要我们花费数百美刀购买证书。\n\n- 如果你是macOS用户，**若出现“无法打开应用”警告，请遵照[这个教程](https://sspai.com/post/27638)打开应用**，原因同样是因为签名证书太贵，难以负担。此外，若出现 **“已损坏，无法打开。 您应该将它移到废纸篓”报错，则请遵照[另一个教程](https://zhuanlan.zhihu.com/p/135948430)打开应用** 。**可能还应在终端中设置 `xattr -cr /Applications/wnr.app`**。\n\n- 对 32 位系统的支持已经终止，因为几乎已经没有人再下载它们。\n\n#### 更新内容：\n\n- 手动跳过会直接进入下一段，不再弹出「时间到」并等你关掉。想要以前的样子，打开「跳过后弹出确认」。\n- 严格全屏可以加一个「紧急退出」：照着输入一串随机字符（不能粘贴）就能结束；开了锁定模式则输入密码。\n- 重新设计了使用统计，新手引导、关于、对话框和菜单等界面也做了优化。\n- Windows 任务栏缩略图上可以暂停和跳过；任务栏和 Dock 的右键菜单可以直接开始正计时或单纯计时。\n- macOS 上的通知又能正常弹出了，每天自动检查更新也恢复了。\n\n#### 下载链接：\n\n1. [**蓝奏云**高速下载](https://scris.lanzoui.com/b01n0tb4j)\n\n2. [**百度网盘**链接备用（密码：i4ad）](https://pan.baidu.com/s/1s0nYJIcjfbFrY_ScYjLnmw?pwd=i4ad)\n\n3. Scoop (Windows) \n```shell\nscoop bucket add sushi https://github.com/kidonng/sushi\nscoop install sushi/wnr\n```\n\n#### 联系我：\n\n**如果有任何功能建议或者疑问，请发邮件到scrisqiu@hotmail.com**。\n\n------\n\n<h3 name=\"english-1.35.0-patch\">English Part<\/h1>\n\n#### Please Note:\n\n- **This is a fix for 1.35.0: wnr 1.35.0 did not open on Windows, and the Settings close button did not work.** If 1.35.0 is still running in the background, end wnr.exe in Task Manager before installing. The arm64 installer is only for Windows on ARM devices; use the x64 installer on a regular PC.\n\n- **From this version on, wnr needs Windows 10 or macOS 13 or later. On Windows 7 or 8, please stay on [1.34.0](https://github.com/RoderickQiu/wnr/releases/tag/v1.34.0).**\n\n#### Tips for Windows Users:\n\n- *Please note that if you've turned on **Windows Defender Smartscreen**, you may need to **click [more info] and then [still allow] to run it**. The situation is here because we cannot afford to buy a signing certificate which costs [hundreds of dollars].*\n\n- Support for 32-bit systems has been discontinued, as almost no one downloads them anymore.\n\n#### Tip for macOS Users:\n\n- *Please note that the **macOS version is unsigned**, so you may need to follow [**this guide**](https://www.wikihow.com/Install-Software-from-Unsigned-Developers-on-a-Mac) in order to use.*\n\n- If macOS reports wnr as **\"damaged\"**, please follow [**this guide**](https://appletoolbox.com/app-is-damaged-cannot-be-opened-mac/) to get rid of this. If you are **using newest macOS versions, it is reported that terminal script `xattr -cr /Applications/wnr.app` is also needed**.\n\n#### Updated For:\n\n- Skipping goes straight to the next period instead of showing the time-up dialog and waiting. Turn on \"Confirm after skipping\" to get the old behaviour back.\n- Strict fullscreen can have an emergency exit: type a block of random characters exactly (no pasting) to end the session, or the lock passcode if lock mode is on.\n- Statistics is redesigned, and the tour, About window, dialogs and menus are polished too.\n- On Windows, the taskbar thumbnail has pause and skip buttons. The taskbar and Dock menus can start a stopwatch or simple countdown directly.\n- Notifications show up on macOS again, and the daily update check runs again.\n\n#### Downloads:\n\n1. GitHub Release here below\n\n2. [Also available on Softpedia](https://www.softpedia.com/get/Desktop-Enhancements/Clocks-Time-Management/wnr.shtml)\n\n3. Scoop (Windows) \n```shell\nscoop bucket add sushi https://github.com/kidonng/sushi\nscoop install sushi/wnr\n```\n\n#### Contact Me:\n\n**In case you have any suggestion or question, drop me a line at scrisqiu@hotmail.com**.\n\n*Roderick Qiu, @RoderickQiu*", "release_date": "2026-10-20T08:54:28Z", "release_url": "https://github.com/RoderickQiu/wnr/releases/tag/v1.35.0-patch", "release_prerelease": 0, "release_assets": [{"name": "wnr-1.35.0-patch-Setup-x64.exe", "size": 115510371, "url": "https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-Setup-x64.exe"}, {"name": "wnr-1.35.0-patch-Setup-arm64.exe", "size": 109153209, "url": "https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-Setup-arm64.exe"}, {"name": "wnr-1.35.0-patch-Win-x64.7z", "size": 103019215, "url": "https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-Win-x64.7z"}, {"name": "wnr-1.35.0-patch-Win-arm64.7z", "size": 96716285, "url": "https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-Win-arm64.7z"}, {"name": "wnr-1.35.0-patch-Linux.AppImage", "size": 129204937, "url": "https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-Linux.AppImage"}, {"name": "wnr-1.35.0-patch-MacOS-arm64.dmg", "size": 120880774, "url": "https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-MacOS-arm64.dmg"}, {"name": "wnr-1.35.0-patch-MacOS-x64.dmg", "size": 126585923, "url": "https://github.com/RoderickQiu/wnr/releases/download/v1.35.0-patch/wnr-1.35.0-patch-MacOS-x64.dmg"}], "android_stores": [], "snapshots": [{"stars": 1103, "forks": 68, "issues": 4, "at": "2026-12-28T22:40:28Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.0</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Windows, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.0</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft Windows</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.0 (build 5)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Windows · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.0)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="auth-dialog-title">Conta do App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <p class="muted auth-lead">Entre para sincronizar automaticamente sua <strong>Biblioteca</strong> entre PC, navegador e Android. O login é opcional.</p>
+      <div class="auth-providers">
+        <button type="button" class="btn auth-provider-btn auth-google" id="btn-auth-google">
+          <span class="auth-ico" aria-hidden="true">G</span> Continuar com Google
+        </button>
+        <button type="button" class="btn auth-provider-btn auth-github" id="btn-auth-github">
+          <span class="auth-ico" aria-hidden="true">⌘</span> Continuar com GitHub
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou com e-mail e senha</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Seu nome">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span>Senha</span>
+          <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="Mínimo 6 caracteres">
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+        <button type="button" class="footer-link auth-reset-link" id="btn-auth-reset">Esqueci minha senha</button>
+      </form>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>dbx · GitHub App Hub</title>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/77960507?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>dbx</h1>
+          <div class="muted">t8y2 · t8y2/dbx</div>
+          <div class="detail-badges"><span class="tag win-tag" title="Possui instalador para Microsoft Windows (ZIP · 704,0 MB) — abra a página para baixar">🪟 Windows</span><span class="tag linux-tag" title="Possui instalador para Linux (ZIP · 699,0 MB) — abra a página para baixar">🐧 Linux</span><span class="tag mac-tag" title="Possui instalador para macOS (ZIP · 693,9 MB) — abra a página para baixar">🍎 macOS</span><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">agents-v0.2.180</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="t8y2/dbx" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://dbxio.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/t8y2/dbx" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 34.848</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 3.134</b><span>forks</span></div>
+      <div class="metric"><b>Rust</b><span>linguagem</span></div>
+      <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão agents-v0.2.180</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card win-card" data-os="windows"><div class="os-card-head"><span class="os-card-title">🪟 <strong>Microsoft Windows</strong></span><span class="tag">ZIP</span></div><div class="muted os-card-meta">dbx-agents-offline-windows-x64.zip · agents-v0.2.180 · 704,0 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agents-offline-windows-x64.zip" download rel="noopener">⬇ Baixar para Windows</a></div><div class="os-card linux-card" data-os="linux"><div class="os-card-head"><span class="os-card-title">🐧 <strong>Linux</strong></span><span class="tag">ZIP</span></div><div class="muted os-card-meta">dbx-agents-offline-linux-x64.zip · agents-v0.2.180 · 699,0 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agents-offline-linux-x64.zip" download rel="noopener">⬇ Baixar para Linux</a></div><div class="os-card mac-card" data-os="macos"><div class="os-card-head"><span class="os-card-title">🍎 <strong>macOS</strong></span><span class="tag">ZIP</span></div><div class="muted os-card-meta">dbx-agents-offline-macos-aarch64.zip · agents-v0.2.180 · 693,9 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agents-offline-macos-aarch64.zip" download rel="noopener">⬇ Baixar para macOS</a></div></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android.</span><a class="btn tiny" href="https://github.com/t8y2/dbx/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div class="android-guide" id="android-guide"><h3>Como instalar dbx como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://dbxio.com" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir dbx no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de dbx aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar dbx no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Extraia o arquivo dbx-agents-offline-windows-x64.zip e execute o executável principal dentro da pasta. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo.</li><li><strong>🐧 Linux:</strong> Baixe dbx-agents-offline-linux-x64.zip, extraia (tar -xf dbx-agents-offline-linux-x64.zip) e execute o binário no terminal.</li><li><strong>🍎 macOS:</strong> Descompacte dbx-agents-offline-macos-aarch64.zip e mova o aplicativo (.app) para a pasta Aplicativos.</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">agents-v0.2.180</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/t8y2/dbx/releases/tag/agents-v0.2.180" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## 更新内容
+
+### access (0.1.100 → 0.1.101)
+- 无驱动专属变更
+
+### bigquery (0.1.104 → 0.1.105)
+- 无驱动专属变更
+
+### cache (0.1.49 → 0.1.50)
+- 无驱动专属变更
+
+### dameng (0.1.114 → 0.1.115)
+- fix(dameng): fall back to JDBC when DM8 cannot resolve SF_GET_TYPE_WITH_LENGTH (#18052)
+
+### databend (0.1.91 → 0.1.92)
+- 无驱动专属变更
+
+### databricks (0.1.98 → 0.1.99)
+- 无驱动专属变更
+
+### db2 (0.1.104 → 0.1.105)
+- 无驱动专属变更
+
+### DuckDB (0.1.50 → 0.1.51)
+- fix(duckdb): 返回表和视图注释供列表与补全展示 (#18077)
+
+### duckdb-2 (0.1.3 → 0.1.4)
+- 无驱动专属变更
+
+### exasol (0.1.99 → 0.1.100)
+- 无驱动专属变更
+
+### firebird (0.1.102 → 0.1.103)
+- fix(firebird): read procedure definitions on Firebird 2.5
+
+### gbase8a (0.1.98 → 0.1.99)
+- 无驱动专属变更
+
+### gbase8c (0.1.21 → 0.1.22)
+- 无驱动专属变更
+
+### gbase8s (0.1.94 → 0.1.95)
+- 无驱动专属变更
+
+### goldendb (0.1.104 → 0.1.105)
+- 无驱动专属变更
+
+### h2 (0.1.104 → 0.1.105)
+- 无驱动专属变更
+
+### h2-legacy (0.1.73 → 0.1.74)
+- 无驱动专属变更
+
+### highgo (0.1.101 → 0.1.102)
+- 无驱动专属变更
+
+### ignite (0.1.56 → 0.1.57)
+- 无驱动专属变更
+
+### ignite3 (0.1.56 → 0.1.57)
+- 无驱动专属变更
+
+### informix (0.1.104 → 0.1.105)
+- 无驱动专属变更
+
+### iris (0.1.97 → 0.1.98)
+- 无驱动专属变更
+
+### kylin (0.1.103 → 0.1.104)
+- 无驱动专属变更
+
+### mongodb (0.1.107 → 0.1.108)
+- 无驱动专属变更
+
+### oceanbase-oracle (0.1.100 → 0.1.101)
+- feat(plsql): unify routine execution and compiler diagnostics
+- feat(navigation): customize menus and scope SQL completion
+
+### Oracle (0.1.91 → 0.1.92)
+- feat(plsql): unify routine execution and compiler diagnostics
+- feat(navigation): customize menus and scope SQL completion
+- feat(oracle): support interactive reset for expired passwords (#16499) (#17871)
+
+### Oracle (OCI) (0.1.24 → 0.1.25)
+- 无驱动专属变更
+
+### oscar (0.1.78 → 0.1.79)
+- fix(oscar): include column comments in table DDL
+
+### saphana (0.1.99 → 0.1.100)
+- 无驱动专属变更
+
+### snowflake (0.1.104 → 0.1.105)
+- 无驱动专属变更
+
+### spanner (0.1.56 → 0.1.57)
+- 无驱动专属变更
+
+### spark (0.1.75 → 0.1.76)
+- 无驱动专属变更
+
+### sqlserver-legacy (0.1.79 → 0.1.80)
+- 无驱动专属变更
+
+### sundb (0.1.104 → 0.1.105)
+- 无驱动专属变更
+
+### teradata (0.1.98 → 0.1.99)
+- 无驱动专属变更
+
+### transwarp (0.1.34 → 0.1.35)
+- 无驱动专属变更
+
+### trino (0.1.103 → 0.1.104)
+- 无驱动专属变更
+
+### uxdb (0.1.71 → 0.1.72)
+- 无驱动专属变更
+
+### vertica (0.1.98 → 0.1.99)
+- 无驱动专属变更
+
+### yashandb (0.1.99 → 0.1.100)
+- 无驱动专属变更</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agents-offline-windows-x64.zip" download rel="noopener">⬇ dbx-agents-offline-windows-x64.zip</a><span class="muted">704,0 MB</span></li><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agents-offline-windows-aarch64.zip" download rel="noopener">⬇ dbx-agents-offline-windows-aarch64.zip</a><span class="muted">690,4 MB</span></li><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agents-offline-linux-x64.zip" download rel="noopener">⬇ dbx-agents-offline-linux-x64.zip</a><span class="muted">699,0 MB</span></li><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agents-offline-linux-aarch64.zip" download rel="noopener">⬇ dbx-agents-offline-linux-aarch64.zip</a><span class="muted">692,5 MB</span></li><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agents-offline-macos-aarch64.zip" download rel="noopener">⬇ dbx-agents-offline-macos-aarch64.zip</a><span class="muted">693,9 MB</span></li><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agents-offline-macos-x64.zip" download rel="noopener">⬇ dbx-agents-offline-macos-x64.zip</a><span class="muted">701,4 MB</span></li><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-access-0.1.100-to-0.1.101.tar.zst.delta" download rel="noopener">⬇ dbx-agent-access-0.1.100-to-0.1.101.tar.zst.delta</a><span class="muted">955 KB</span></li><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-access-0.1.101.tar.zst" download rel="noopener">⬇ dbx-agent-access-0.1.101.tar.zst</a><span class="muted">8,9 MB</span></li><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-argo-0.1.9-linux-aarch64.tar.zst" download rel="noopener">⬇ dbx-agent-argo-0.1.9-linux-aarch64.tar.zst</a><span class="muted">3,0 MB</span></li><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-argo-0.1.9-linux-x64.tar.zst" download rel="noopener">⬇ dbx-agent-argo-0.1.9-linux-x64.tar.zst</a><span class="muted">3,4 MB</span></li><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-argo-0.1.9-macos-aarch64.tar.zst" download rel="noopener">⬇ dbx-agent-argo-0.1.9-macos-aarch64.tar.zst</a><span class="muted">3,2 MB</span></li><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-argo-0.1.9-macos-x64.tar.zst" download rel="noopener">⬇ dbx-agent-argo-0.1.9-macos-x64.tar.zst</a><span class="muted">3,5 MB</span></li><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-argo-0.1.9-windows-aarch64.tar.zst" download rel="noopener">⬇ dbx-agent-argo-0.1.9-windows-aarch64.tar.zst</a><span class="muted">3,1 MB</span></li><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-argo-0.1.9-windows-x64.tar.zst" download rel="noopener">⬇ dbx-agent-argo-0.1.9-windows-x64.tar.zst</a><span class="muted">3,5 MB</span></li><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-bigquery-0.1.105.tar.zst" download rel="noopener">⬇ dbx-agent-bigquery-0.1.105.tar.zst</a><span class="muted">853 KB</span></li><li class="asset-item"><a href="https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-cache-0.1.50.tar.zst" download rel="noopener">⬇ dbx-agent-cache-0.1.50.tar.zst</a><span class="muted">2,8 MB</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=cli">#cli</a><a class="tag" href="../../../index.html?q=clickhouse">#clickhouse</a><a class="tag" href="../../../index.html?q=database">#database</a><a class="tag" href="../../../index.html?q=database-client">#database-client</a><a class="tag" href="../../../index.html?q=database-management">#database-management</a><a class="tag" href="../../../index.html?q=docker">#docker</a><a class="tag" href="../../../index.html?q=gui">#gui</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mongodb">#mongodb</a><a class="tag" href="../../../index.html?q=mysql">#mysql</a><a class="tag" href="../../../index.html?q=postgresql">#postgresql</a><a class="tag" href="../../../index.html?q=redis">#redis</a><a class="tag" href="../../../index.html?q=rust">#rust</a><a class="tag" href="../../../index.html?q=sql-server">#sql-server</a><a class="tag" href="../../../index.html?q=sqlite">#sqlite</a><a class="tag" href="../../../index.html?q=tauri">#tauri</a><a class="tag" href="../../../index.html?q=vue">#vue</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 34.848 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="t8y2/dbx" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://dbxio.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
+<script>window.__APP__ = {"full_name": "t8y2/dbx", "name": "dbx", "owner": "t8y2", "description": "lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。", "html_url": "https://github.com/t8y2/dbx", "homepage": "https://dbxio.com", "stars": 34848, "forks": 3134, "language": "Rust", "topics": ["ai", "cli", "clickhouse", "database", "database-client", "database-management", "docker", "gui", "mcp", "mongodb", "mysql", "postgresql", "redis", "rust", "sql-server", "sqlite", "tauri", "vue"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/77960507?v=4", "source": "auto", "first_seen": "2026-12-28T22:40:42Z", "last_synced": "2026-12-28T22:40:42Z", "last_pushed": "2026-12-28T19:36:30Z", "created_at": "2026-04-29T03:00:36Z", "updated_at": "2026-12-28T22:12:45Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T22:40:58Z", "release_tag": "agents-v0.2.180", "release_name": "agents-v0.2.180", "release_body": "## 更新内容\n\n### access (0.1.100 → 0.1.101)\n- 无驱动专属变更\n\n### bigquery (0.1.104 → 0.1.105)\n- 无驱动专属变更\n\n### cache (0.1.49 → 0.1.50)\n- 无驱动专属变更\n\n### dameng (0.1.114 → 0.1.115)\n- fix(dameng): fall back to JDBC when DM8 cannot resolve SF_GET_TYPE_WITH_LENGTH (#18052)\n\n### databend (0.1.91 → 0.1.92)\n- 无驱动专属变更\n\n### databricks (0.1.98 → 0.1.99)\n- 无驱动专属变更\n\n### db2 (0.1.104 → 0.1.105)\n- 无驱动专属变更\n\n### DuckDB (0.1.50 → 0.1.51)\n- fix(duckdb): 返回表和视图注释供列表与补全展示 (#18077)\n\n### duckdb-2 (0.1.3 → 0.1.4)\n- 无驱动专属变更\n\n### exasol (0.1.99 → 0.1.100)\n- 无驱动专属变更\n\n### firebird (0.1.102 → 0.1.103)\n- fix(firebird): read procedure definitions on Firebird 2.5\n\n### gbase8a (0.1.98 → 0.1.99)\n- 无驱动专属变更\n\n### gbase8c (0.1.21 → 0.1.22)\n- 无驱动专属变更\n\n### gbase8s (0.1.94 → 0.1.95)\n- 无驱动专属变更\n\n### goldendb (0.1.104 → 0.1.105)\n- 无驱动专属变更\n\n### h2 (0.1.104 → 0.1.105)\n- 无驱动专属变更\n\n### h2-legacy (0.1.73 → 0.1.74)\n- 无驱动专属变更\n\n### highgo (0.1.101 → 0.1.102)\n- 无驱动专属变更\n\n### ignite (0.1.56 → 0.1.57)\n- 无驱动专属变更\n\n### ignite3 (0.1.56 → 0.1.57)\n- 无驱动专属变更\n\n### informix (0.1.104 → 0.1.105)\n- 无驱动专属变更\n\n### iris (0.1.97 → 0.1.98)\n- 无驱动专属变更\n\n### kylin (0.1.103 → 0.1.104)\n- 无驱动专属变更\n\n### mongodb (0.1.107 → 0.1.108)\n- 无驱动专属变更\n\n### oceanbase-oracle (0.1.100 → 0.1.101)\n- feat(plsql): unify routine execution and compiler diagnostics\n- feat(navigation): customize menus and scope SQL completion\n\n### Oracle (0.1.91 → 0.1.92)\n- feat(plsql): unify routine execution and compiler diagnostics\n- feat(navigation): customize menus and scope SQL completion\n- feat(oracle): support interactive reset for expired passwords (#16499) (#17871)\n\n### Oracle (OCI) (0.1.24 → 0.1.25)\n- 无驱动专属变更\n\n### oscar (0.1.78 → 0.1.79)\n- fix(oscar): include column comments in table DDL\n\n### saphana (0.1.99 → 0.1.100)\n- 无驱动专属变更\n\n### snowflake (0.1.104 → 0.1.105)\n- 无驱动专属变更\n\n### spanner (0.1.56 → 0.1.57)\n- 无驱动专属变更\n\n### spark (0.1.75 → 0.1.76)\n- 无驱动专属变更\n\n### sqlserver-legacy (0.1.79 → 0.1.80)\n- 无驱动专属变更\n\n### sundb (0.1.104 → 0.1.105)\n- 无驱动专属变更\n\n### teradata (0.1.98 → 0.1.99)\n- 无驱动专属变更\n\n### transwarp (0.1.34 → 0.1.35)\n- 无驱动专属变更\n\n### trino (0.1.103 → 0.1.104)\n- 无驱动专属变更\n\n### uxdb (0.1.71 → 0.1.72)\n- 无驱动专属变更\n\n### vertica (0.1.98 → 0.1.99)\n- 无驱动专属变更\n\n### yashandb (0.1.99 → 0.1.100)\n- 无驱动专属变更", "release_date": "2026-12-28T19:02:58Z", "release_url": "https://github.com/t8y2/dbx/releases/tag/agents-v0.2.180", "release_prerelease": 0, "release_assets": [{"name": "dbx-agents-offline-windows-x64.zip", "size": 738216676, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agents-offline-windows-x64.zip"}, {"name": "dbx-agents-offline-windows-aarch64.zip", "size": 723971507, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agents-offline-windows-aarch64.zip"}, {"name": "dbx-agents-offline-linux-x64.zip", "size": 732959449, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agents-offline-linux-x64.zip"}, {"name": "dbx-agents-offline-linux-aarch64.zip", "size": 726122726, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agents-offline-linux-aarch64.zip"}, {"name": "dbx-agents-offline-macos-aarch64.zip", "size": 727656292, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agents-offline-macos-aarch64.zip"}, {"name": "dbx-agents-offline-macos-x64.zip", "size": 735521729, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agents-offline-macos-x64.zip"}, {"name": "dbx-agent-access-0.1.100-to-0.1.101.tar.zst.delta", "size": 977995, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-access-0.1.100-to-0.1.101.tar.zst.delta"}, {"name": "dbx-agent-access-0.1.101.tar.zst", "size": 9313313, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-access-0.1.101.tar.zst"}, {"name": "dbx-agent-argo-0.1.9-linux-aarch64.tar.zst", "size": 3191464, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-argo-0.1.9-linux-aarch64.tar.zst"}, {"name": "dbx-agent-argo-0.1.9-linux-x64.tar.zst", "size": 3570554, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-argo-0.1.9-linux-x64.tar.zst"}, {"name": "dbx-agent-argo-0.1.9-macos-aarch64.tar.zst", "size": 3332572, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-argo-0.1.9-macos-aarch64.tar.zst"}, {"name": "dbx-agent-argo-0.1.9-macos-x64.tar.zst", "size": 3634385, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-argo-0.1.9-macos-x64.tar.zst"}, {"name": "dbx-agent-argo-0.1.9-windows-aarch64.tar.zst", "size": 3244585, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-argo-0.1.9-windows-aarch64.tar.zst"}, {"name": "dbx-agent-argo-0.1.9-windows-x64.tar.zst", "size": 3668912, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-argo-0.1.9-windows-x64.tar.zst"}, {"name": "dbx-agent-bigquery-0.1.105.tar.zst", "size": 873306, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-bigquery-0.1.105.tar.zst"}, {"name": "dbx-agent-cache-0.1.50.tar.zst", "size": 2962772, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-cache-0.1.50.tar.zst"}, {"name": "dbx-agent-cassandra-0.1.58-linux-aarch64.tar.zst", "size": 3027003, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-cassandra-0.1.58-linux-aarch64.tar.zst"}, {"name": "dbx-agent-cassandra-0.1.58-linux-x64.tar.zst", "size": 3401127, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-cassandra-0.1.58-linux-x64.tar.zst"}, {"name": "dbx-agent-cassandra-0.1.58-macos-aarch64.tar.zst", "size": 3155630, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-cassandra-0.1.58-macos-aarch64.tar.zst"}, {"name": "dbx-agent-cassandra-0.1.58-macos-x64.tar.zst", "size": 3457697, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-cassandra-0.1.58-macos-x64.tar.zst"}, {"name": "dbx-agent-cassandra-0.1.58-windows-aarch64.tar.zst", "size": 3073771, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-cassandra-0.1.58-windows-aarch64.tar.zst"}, {"name": "dbx-agent-cassandra-0.1.58-windows-x64.tar.zst", "size": 3489739, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-cassandra-0.1.58-windows-x64.tar.zst"}, {"name": "dbx-agent-cnosdb-0.1.1-linux-aarch64.tar.zst", "size": 1019445, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-cnosdb-0.1.1-linux-aarch64.tar.zst"}, {"name": "dbx-agent-cnosdb-0.1.1-linux-x64.tar.zst", "size": 1082702, "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.180/dbx-agent-cnosdb-0.1.1-linux-x64.tar.zst"}], "android_stores": [], "snapshots": [{"stars": 34848, "forks": 3134, "issues": 2167, "at": "2026-12-28T22:40:28Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.0</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Windows, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.0</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft Windows</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.0 (build 5)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Windows · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.0)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="auth-dialog-title">Conta do App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <p class="muted auth-lead">Entre para sincronizar automaticamente sua <strong>Biblioteca</strong> entre PC, navegador e Android. O login é opcional.</p>
+      <div class="auth-providers">
+        <button type="button" class="btn auth-provider-btn auth-google" id="btn-auth-google">
+          <span class="auth-ico" aria-hidden="true">G</span> Continuar com Google
+        </button>
+        <button type="button" class="btn auth-provider-btn auth-github" id="btn-auth-github">
+          <span class="auth-ico" aria-hidden="true">⌘</span> Continuar com GitHub
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou com e-mail e senha</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Seu nome">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span>Senha</span>
+          <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="Mínimo 6 caracteres">
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+        <button type="button" class="footer-link auth-reset-link" id="btn-auth-reset">Esqueci minha senha</button>
+      </form>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>

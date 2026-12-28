@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>huiyi · GitHub App Hub</title>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/44161003?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>huiyi</h1>
+          <div class="muted">LingyiChen-AI · LingyiChen-AI/huiyi</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v0.8.11 · 26,5 MB)">⬇ APK</span><span class="tag win-tag" title="Possui instalador para Microsoft Windows (EXE · 147,9 MB) — abra a página para baixar">🪟 Windows</span><span class="tag mac-tag" title="Possui instalador para macOS (DMG · 91,4 MB) — abra a página para baixar">🍎 macOS</span><span class="release-tag">v0.8.11</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-Android-arm64.apk" download rel="noopener" title="Baixar o APK de huiyi (v0.8.11 · 26,5 MB)">⬇ Baixar APK (v0.8.11 · 26,5 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="LingyiChen-AI/huiyi" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://huiyi.cturing.cn/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/LingyiChen-AI/huiyi" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 470</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 70</b><span>forks</span></div>
+      <div class="metric"><b>C#</b><span>linguagem</span></div>
+      <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v0.8.11</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card win-card" data-os="windows"><div class="os-card-head"><span class="os-card-title">🪟 <strong>Microsoft Windows</strong></span><span class="tag">EXE</span></div><div class="muted os-card-meta">HuiYi-Setup.exe · v0.8.11 · 147,9 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-Setup.exe" download rel="noopener">⬇ Baixar para Windows</a></div><div class="os-card mac-card" data-os="macos"><div class="os-card-head"><span class="os-card-title">🍎 <strong>macOS</strong></span><span class="tag">DMG</span></div><div class="muted os-card-meta">HuiYi-mac-arm64.dmg · v0.8.11 · 91,4 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-mac-arm64.dmg" download rel="noopener">⬇ Baixar para macOS</a></div></div>
+    <div id="apk-download-box" class="apk-download-box" data-os="android"><div><strong>📱 Baixar huiyi para Android (.apk)</strong><div class="muted">HuiYi-Android-arm64.apk · v0.8.11 · 26,5 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-Android-arm64.apk" download rel="noopener" title="Baixar o APK de huiyi (v0.8.11 · 26,5 MB)">⬇ Baixar APK de huiyi</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de huiyi no Android</summary><ol><li>Toque em Baixar APK de huiyi acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de huiyi ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar huiyi no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Baixe HuiYi-Setup.exe (EXE) acima e clique duas vezes para instalar. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo.</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/LingyiChen-AI/huiyi.git (C#)</li><li><strong>🍎 macOS:</strong> Abra HuiYi-mac-arm64.dmg e arraste huiyi para a pasta Aplicativos. Se o macOS bloquear por ser open source não assinado na App Store, clique com botão direito → Abrir (ou Ajustes → Privacidade e Segurança).</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.8.11</span><span class="muted">Publicado em 26/12/2026</span></div><a class="btn tiny" href="https://github.com/LingyiChen-AI/huiyi/releases/tag/v0.8.11" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">会译 0.8.11</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## 逐字稿筛选、实时面板排序复制与同传快捷键扩展 ✨
+
+- ✨ **逐字稿新增独立筛选与搜索工具栏（回应 #97，Windows）。**
+  - 支持按发言人筛选、关键词高亮搜索、`只看命中` 过滤、命中句数统计与一键清除，筛选结果不影响导出与校对编辑。
+- ✨ **实时面板支持「最新在前 / 时间顺序」切换与快捷复制（回应 #92，Windows）。**
+  - 标题栏新增排序切换按钮（记忆偏好），选择「最新在前」时最新句与草稿置顶；每句支持悬停复制按钮与右键复制原文/译文/全部（全程保持不抢焦点）。
+- ✨ **同声传译按住说话键扩展支持 `F1`–`F12` 自定义（回应 #95，Windows）。**
+  - 可在「设置 › 同声传译」下拉选择 `右 Ctrl` / `右 Alt` / `F1`–`F12`，避开与语音输入法快捷键冲突。
+
+## 下载
+
+- **HuiYi-Setup.exe**：Windows 安装包，可以选安装位置，之后会自动更新
+- **HuiYi.App-win-Portable.zip**：Windows 免安装版，解压即用，也会自动更新
+- **HuiYi-mac-arm64.dmg**：Mac 版（Apple 芯片，macOS 14.2+），之后会自动更新
+- **HuiYi-mac-x64.dmg**：Mac 版（Intel 芯片，macOS 14.2+），之后会自动更新
+- **HuiYi-Android-arm64.apk**：安卓手机安装包（Android 8.0+，主流 arm64 机型）
+- **HuiYi-Android-x64.apk**：安卓 x86_64 模拟器 / 设备安装包
+
+---
+
+## 完整改动
+
+&lt;details&gt;
+&lt;summary&gt;查看全部提交&lt;/summary&gt;
+
+* chore: 发布 0.8.11 ([80e3f04](https://github.com/LingyiChen-AI/huiyi/commit/80e3f045534be593b5bf1c756ca8f73638a332b6))
+* feat: 逐字稿支持按发言人筛选与独立关键词只看命中 ([5051b3b](https://github.com/LingyiChen-AI/huiyi/commit/5051b3b52c59aad05f7bf3467775acd51334714b))
+* feat: 实时面板支持最新在前排序与悬停右键复制 ([965cc81](https://github.com/LingyiChen-AI/huiyi/commit/965cc81be001770ab0d75fcf088dce77d2de7b6e))
+* feat: 同声传译支持自定义功能键并记录实时面板排序偏好 ([f8f9007](https://github.com/LingyiChen-AI/huiyi/commit/f8f90072c3281c3b3299fd37d76a01bf321bf16b))
+
+&lt;/details&gt;
+
+完整对比：https://github.com/LingyiChen-AI/huiyi/compare/v0.8.10...v0.8.11</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-Android-arm64.apk" download rel="noopener">⬇ HuiYi-Android-arm64.apk</a><span class="muted">26,5 MB</span></li><li class="asset-item"><a href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-Android-x64.apk" download rel="noopener">⬇ HuiYi-Android-x64.apk</a><span class="muted">28,0 MB</span></li><li class="asset-item"><a href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-Setup.exe" download rel="noopener">⬇ HuiYi-Setup.exe</a><span class="muted">147,9 MB</span></li><li class="asset-item"><a href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi.App-win-Portable.zip" download rel="noopener">⬇ HuiYi.App-win-Portable.zip</a><span class="muted">139,7 MB</span></li><li class="asset-item"><a href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-mac-arm64.dmg" download rel="noopener">⬇ HuiYi-mac-arm64.dmg</a><span class="muted">91,4 MB</span></li><li class="asset-item"><a href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-mac-x64.dmg" download rel="noopener">⬇ HuiYi-mac-x64.dmg</a><span class="muted">96,2 MB</span></li><li class="asset-item"><a href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi.App-0.8.11-full.nupkg" download rel="noopener">⬇ HuiYi.App-0.8.11-full.nupkg</a><span class="muted">139,8 MB</span></li><li class="asset-item"><a href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi.App-0.8.11-osx-arm64-full.nupkg" download rel="noopener">⬇ HuiYi.App-0.8.11-osx-arm64-full.nupkg</a><span class="muted">86,7 MB</span></li><li class="asset-item"><a href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi.App-0.8.11-osx-x64-full.nupkg" download rel="noopener">⬇ HuiYi.App-0.8.11-osx-x64-full.nupkg</a><span class="muted">91,4 MB</span></li><li class="asset-item"><a href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/releases.osx-arm64.json" download rel="noopener">⬇ releases.osx-arm64.json</a><span class="muted">2 KB</span></li><li class="asset-item"><a href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/releases.osx-x64.json" download rel="noopener">⬇ releases.osx-x64.json</a><span class="muted">2 KB</span></li><li class="asset-item"><a href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/releases.win.json" download rel="noopener">⬇ releases.win.json</a><span class="muted">2 KB</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">HuiYi (会译) — Free open-source offline AI meeting assistant for macOS, Windows &amp; Android. Driver-free capture, live bilingual captions, speaker diarization, AI notes &amp; Q&amp;A, speak-back interpreting &amp; free E2EE sync.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-meeting-assistant">#ai-meeting-assistant</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=avalonia">#avalonia</a><a class="tag" href="../../../index.html?q=e2ee">#e2ee</a><a class="tag" href="../../../index.html?q=live-translation">#live-translation</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=meeting-notes">#meeting-notes</a><a class="tag" href="../../../index.html?q=offline-ai">#offline-ai</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=real-time-captions">#real-time-captions</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=sensevoice">#sensevoice</a><a class="tag" href="../../../index.html?q=sherpa-onnx">#sherpa-onnx</a><a class="tag" href="../../../index.html?q=simultaneous-interpretation">#simultaneous-interpretation</a><a class="tag" href="../../../index.html?q=speaker-diarization">#speaker-diarization</a><a class="tag" href="../../../index.html?q=speech-to-text">#speech-to-text</a><a class="tag" href="../../../index.html?q=whisper">#whisper</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 470 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="LingyiChen-AI/huiyi" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-Android-arm64.apk" download rel="noopener" title="Baixar o APK de huiyi (v0.8.11 · 26,5 MB)">⬇ Baixar APK (v0.8.11 · 26,5 MB)</a>
+</div>
+<script>window.__APP__ = {"full_name": "LingyiChen-AI/huiyi", "name": "huiyi", "owner": "LingyiChen-AI", "description": "HuiYi (会译) — Free open-source offline AI meeting assistant for macOS, Windows & Android. Driver-free capture, live bilingual captions, speaker diarization, AI notes & Q&A, speak-back interpreting & free E2EE sync.", "html_url": "https://github.com/LingyiChen-AI/huiyi", "homepage": "https://huiyi.cturing.cn/", "stars": 470, "forks": 70, "language": "C#", "topics": ["ai-meeting-assistant", "android", "avalonia", "e2ee", "live-translation", "macos", "meeting-notes", "offline-ai", "open-source", "real-time-captions", "self-hosted", "sensevoice", "sherpa-onnx", "simultaneous-interpretation", "speaker-diarization", "speech-to-text", "whisper", "windows"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/44161003?v=4", "source": "auto", "first_seen": "2026-12-28T22:41:28Z", "last_synced": "2026-12-28T22:41:28Z", "last_pushed": "2026-12-28T22:28:26Z", "created_at": "2026-11-04T08:39:45Z", "updated_at": "2026-12-28T18:45:19Z", "apk_url": "https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-Android-arm64.apk", "apk_name": "HuiYi-Android-arm64.apk", "apk_size": 27756834, "apk_version": "v0.8.11", "apk_checked_at": "2026-12-28T22:41:46Z", "release_tag": "v0.8.11", "release_name": "会译 0.8.11", "release_body": "## 逐字稿筛选、实时面板排序复制与同传快捷键扩展 ✨\n\n- ✨ **逐字稿新增独立筛选与搜索工具栏（回应 #97，Windows）。**\n  - 支持按发言人筛选、关键词高亮搜索、`只看命中` 过滤、命中句数统计与一键清除，筛选结果不影响导出与校对编辑。\n- ✨ **实时面板支持「最新在前 / 时间顺序」切换与快捷复制（回应 #92，Windows）。**\n  - 标题栏新增排序切换按钮（记忆偏好），选择「最新在前」时最新句与草稿置顶；每句支持悬停复制按钮与右键复制原文/译文/全部（全程保持不抢焦点）。\n- ✨ **同声传译按住说话键扩展支持 `F1`–`F12` 自定义（回应 #95，Windows）。**\n  - 可在「设置 › 同声传译」下拉选择 `右 Ctrl` / `右 Alt` / `F1`–`F12`，避开与语音输入法快捷键冲突。\n\n## 下载\n\n- **HuiYi-Setup.exe**：Windows 安装包，可以选安装位置，之后会自动更新\n- **HuiYi.App-win-Portable.zip**：Windows 免安装版，解压即用，也会自动更新\n- **HuiYi-mac-arm64.dmg**：Mac 版（Apple 芯片，macOS 14.2+），之后会自动更新\n- **HuiYi-mac-x64.dmg**：Mac 版（Intel 芯片，macOS 14.2+），之后会自动更新\n- **HuiYi-Android-arm64.apk**：安卓手机安装包（Android 8.0+，主流 arm64 机型）\n- **HuiYi-Android-x64.apk**：安卓 x86_64 模拟器 / 设备安装包\n\n---\n\n## 完整改动\n\n<details>\n<summary>查看全部提交<\/summary>\n\n* chore: 发布 0.8.11 ([80e3f04](https://github.com/LingyiChen-AI/huiyi/commit/80e3f045534be593b5bf1c756ca8f73638a332b6))\n* feat: 逐字稿支持按发言人筛选与独立关键词只看命中 ([5051b3b](https://github.com/LingyiChen-AI/huiyi/commit/5051b3b52c59aad05f7bf3467775acd51334714b))\n* feat: 实时面板支持最新在前排序与悬停右键复制 ([965cc81](https://github.com/LingyiChen-AI/huiyi/commit/965cc81be001770ab0d75fcf088dce77d2de7b6e))\n* feat: 同声传译支持自定义功能键并记录实时面板排序偏好 ([f8f9007](https://github.com/LingyiChen-AI/huiyi/commit/f8f90072c3281c3b3299fd37d76a01bf321bf16b))\n\n<\/details>\n\n完整对比：https://github.com/LingyiChen-AI/huiyi/compare/v0.8.10...v0.8.11", "release_date": "2026-12-26T04:11:20Z", "release_url": "https://github.com/LingyiChen-AI/huiyi/releases/tag/v0.8.11", "release_prerelease": 0, "release_assets": [{"name": "HuiYi-Android-arm64.apk", "size": 27756834, "url": "https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-Android-arm64.apk"}, {"name": "HuiYi-Android-x64.apk", "size": 29313047, "url": "https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-Android-x64.apk"}, {"name": "HuiYi-Setup.exe", "size": 155090432, "url": "https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-Setup.exe"}, {"name": "HuiYi.App-win-Portable.zip", "size": 146538218, "url": "https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi.App-win-Portable.zip"}, {"name": "HuiYi-mac-arm64.dmg", "size": 95862461, "url": "https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-mac-arm64.dmg"}, {"name": "HuiYi-mac-x64.dmg", "size": 100910892, "url": "https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi-mac-x64.dmg"}, {"name": "HuiYi.App-0.8.11-full.nupkg", "size": 146581693, "url": "https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi.App-0.8.11-full.nupkg"}, {"name": "HuiYi.App-0.8.11-osx-arm64-full.nupkg", "size": 90899637, "url": "https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi.App-0.8.11-osx-arm64-full.nupkg"}, {"name": "HuiYi.App-0.8.11-osx-x64-full.nupkg", "size": 95887284, "url": "https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/HuiYi.App-0.8.11-osx-x64-full.nupkg"}, {"name": "releases.osx-arm64.json", "size": 2286, "url": "https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/releases.osx-arm64.json"}, {"name": "releases.osx-x64.json", "size": 2284, "url": "https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/releases.osx-x64.json"}, {"name": "releases.win.json", "size": 2277, "url": "https://github.com/LingyiChen-AI/huiyi/releases/download/v0.8.11/releases.win.json"}], "android_stores": [], "snapshots": [{"stars": 470, "forks": 70, "issues": 3, "at": "2026-12-28T22:41:26Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.0</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Windows, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.0</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft Windows</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.0 (build 5)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Windows · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.0)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="auth-dialog-title">Conta do App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <p class="muted auth-lead">Entre para sincronizar automaticamente sua <strong>Biblioteca</strong> entre PC, navegador e Android. O login é opcional.</p>
+      <div class="auth-providers">
+        <button type="button" class="btn auth-provider-btn auth-google" id="btn-auth-google">
+          <span class="auth-ico" aria-hidden="true">G</span> Continuar com Google
+        </button>
+        <button type="button" class="btn auth-provider-btn auth-github" id="btn-auth-github">
+          <span class="auth-ico" aria-hidden="true">⌘</span> Continuar com GitHub
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou com e-mail e senha</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Seu nome">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span>Senha</span>
+          <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="Mínimo 6 caracteres">
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+        <button type="button" class="footer-link auth-reset-link" id="btn-auth-reset">Esqueci minha senha</button>
+      </form>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>
