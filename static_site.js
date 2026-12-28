@@ -1948,6 +1948,7 @@ function setupNotifications() {
       if (!feed) throw new Error("feed unavailable");
       currentFeed = feed;
       renderPanel();
+      updateAboutCatalogStats(feed);
     })
     .catch(() => {
       body.replaceChildren();
@@ -1956,6 +1957,57 @@ function setupNotifications() {
       p.textContent = "Conecte-se à internet para verificar novos releases e novos APKs.";
       body.append(p, buildSettingsBlock());
     });
+}
+
+/* ---------------- About Dialog (<dialog> + fallbacks) ---------------- */
+function updateAboutCatalogStats(feed) {
+  const el = $("#about-catalog-stats");
+  if (!el || !feed) return;
+  const parts = [];
+  if (feed.total_apps != null) parts.push(`${fmt(feed.total_apps)} apps`);
+  if (feed.total_apk != null) parts.push(`${fmt(feed.total_apk)} APKs`);
+  if (feed.total_windows != null) parts.push(`${fmt(feed.total_windows)} Windows`);
+  if (feed.total_linux != null) parts.push(`${fmt(feed.total_linux)} Linux`);
+  if (feed.total_macos != null) parts.push(`${fmt(feed.total_macos)} macOS`);
+  if (parts.length) el.textContent = parts.join(" · ");
+  const dtEl = $("#about-gen-at");
+  if (dtEl && feed.generated_at) {
+    const dt = new Date(feed.generated_at);
+    if (!isNaN(dt)) dtEl.textContent = dt.toLocaleString("pt-BR");
+  }
+}
+
+function setupAboutDialog() {
+  const dialog = $("#about-dialog");
+  if (!dialog) return;
+
+  // Fallback para navegadores sem Invoker Commands (command/commandfor)
+  if (!("commandForElement" in HTMLButtonElement.prototype)) {
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest('button[commandfor="about-dialog"]');
+      if (!btn) return;
+      const cmd = btn.getAttribute("command");
+      if (cmd === "show-modal" && typeof dialog.showModal === "function" && !dialog.open) {
+        dialog.showModal();
+      } else if (cmd === "close" && dialog.open) {
+        dialog.close();
+      }
+    });
+  }
+
+  // Fallback para navegadores sem <dialog closedby="any"> (clique fora fecha sem atrapalhar seleção de texto)
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const outside = (e) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e); });
+    dialog.addEventListener("pointerup", (e) => {
+      if (pressedOutside && outside(e) && dialog.open) dialog.close();
+      pressedOutside = false;
+    });
+  }
 }
 
 /* ---------------- boot ---------------- */
@@ -1973,6 +2025,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupApkClickHandler();
   syncFavButtons();
   setupNotifications();
+  setupAboutDialog();
   document.addEventListener("click", (e) => {
     const fb = e.target.closest(".fav-btn[data-fav]");
     if (!fb) return;
@@ -1982,9 +2035,14 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   setupHome(); setupDetail(); setupPWA();
   const g = $("#gen-at");
-  if (g) {
+  const aboutGen = $("#about-gen-at");
+  if (g || aboutGen) {
     fetch(`${ROOT}data/stats.json`).then((r) => r.json()).then((s) => {
-      if (s.generated_at) g.textContent = "atualizado em " + new Date(s.generated_at).toLocaleString("pt-BR");
+      if (s.generated_at) {
+        const formatted = new Date(s.generated_at).toLocaleString("pt-BR");
+        if (g) g.textContent = "atualizado em " + formatted;
+        if (aboutGen) aboutGen.textContent = formatted;
+      }
     }).catch(() => {});
   }
 });

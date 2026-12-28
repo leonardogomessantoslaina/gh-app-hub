@@ -25,6 +25,28 @@ import db
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
+
+def _read_app_version():
+    """Read versionName and versionCode from android/app/build.gradle (single source of truth)."""
+    ver, code = "1.3.0", "4"
+    gradle = os.path.join(BASE, "android", "app", "build.gradle")
+    if os.path.isfile(gradle):
+        try:
+            with open(gradle, encoding="utf-8") as f:
+                txt = f.read()
+            m_ver = re.search(r'versionName\s+"([^"]+)"', txt)
+            m_code = re.search(r'versionCode\s+(\d+)', txt)
+            if m_ver:
+                ver = m_ver.group(1).strip()
+            if m_code:
+                code = m_code.group(1).strip()
+        except Exception:
+            pass
+    return ver, code
+
+
+APP_VERSION, APP_VERSION_CODE = _read_app_version()
+
 LANG_COLORS = {
     "Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219",
     "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600",
@@ -311,9 +333,63 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 {body}
 </main>
 <footer>
-  <span>GitHub App Hub · loja open source atualizada automaticamente</span>
-  <span id="gen-at"></span>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v{esc(APP_VERSION)}</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Windows, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
 </footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v{esc(APP_VERSION)}</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft Windows</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v{esc(APP_VERSION)} (build {esc(APP_VERSION_CODE)})</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Windows · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos e receba alertas de novos releases e novos APKs no app Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="{root}downloads/app-hub.apk" download>⬇ App Android (v{esc(APP_VERSION)})</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
 <nav class="bottom-nav" aria-label="Menu inferior">
   {nav_bottom}
 </nav>
@@ -710,13 +786,14 @@ def _desktop_downloads_html(a):
         if not url:
             continue
         fmt_lbl = item.get("fmt") or ""
+        fmt_badge = f'<span class="tag">{esc(fmt_lbl)}</span>' if fmt_lbl else ""
         meta_parts = [p for p in (item.get("name"), item.get("version"), fmt_size(item.get("size"))) if p]
         meta = " · ".join(meta_parts)
         cards.append(
             f'<div class="os-card {cls}" data-os="{key}">'
             f'<div class="os-card-head">'
             f'<span class="os-card-title">{ico} <strong>{full_label}</strong></span>'
-            f'{f"<span class=\"tag\">{esc(fmt_lbl)}</span>" if fmt_lbl else ""}'
+            f'{fmt_badge}'
             f'</div>'
             f'<div class="muted os-card-meta">{esc(meta)}</div>'
             f'<a class="btn primary tiny os-dl-btn" href="{esc(url)}" download rel="noopener">⬇ Baixar para {short_label}</a>'
@@ -1011,7 +1088,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v14";
+const CACHE = "gh-hub-static-v15";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
