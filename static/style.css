@@ -498,12 +498,14 @@ input::placeholder{color:var(--muted);opacity:.8}
 .md-body hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 .md-body a{color:var(--accent);overflow-wrap:anywhere}
 
-/* Faixa do App Hub APK (oculta automaticamente dentro do app Android) */
-.apk-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  background:var(--primary-soft);border:1px solid var(--primary);border-radius:var(--radius);
-  padding:10px 14px;margin-bottom:14px}
-.apk-banner p{margin:0;font-size:13px;color:var(--text);flex:1 1 220px}
-.apk-banner .btn{white-space:nowrap}
+/* Faixa compacta do App Hub APK (oculta automaticamente dentro do app Android) */
+.apk-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--primary-soft);border:1px solid color-mix(in srgb, var(--primary) 38%, transparent);
+  border-radius:14px;padding:6px 10px 6px 12px;margin-bottom:10px}
+.apk-banner p{margin:0;font-size:12.5px;color:var(--text);min-inline-size:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.apk-banner .apk-banner-sub{color:var(--muted)}
+.apk-banner .btn{white-space:nowrap;flex:none;min-block-size:34px;padding:4px 12px;font-size:12px}
 html.in-android-app .apk-banner,html.in-android-app .apk-topbar-btn{display:none}
 
 .btn.apk-btn{background:var(--primary);border-color:var(--primary);color:#ffffff;font-weight:700}
@@ -528,14 +530,17 @@ html.in-android-app .apk-banner,html.in-android-app .apk-topbar-btn{display:none
 
 /* Container Queries */
 @container main (inline-size < 40rem){
-  .apk-download-box,.apk-banner{flex-direction:column;align-items:stretch}
-  .apk-download-box .apk-cta,.apk-banner .btn{width:100%}
+  .apk-download-box{flex-direction:column;align-items:stretch}
+  .apk-download-box .apk-cta{width:100%}
   .detail-actions{width:100%}
   .detail-actions .btn{flex:1 1 auto}
   .store-links .btn{flex:1 1 100%}
   .load-more-wrap .btn{width:100%}
   .seg{width:100%;justify-content:space-between}
   .seg button{flex:1 1 auto;text-align:center;padding:6px 8px}
+}
+@container main (inline-size < 30rem){
+  .apk-banner .apk-banner-sub{display:none}
 }
 @container card (inline-size < 20rem){
   .card-foot .spacer{display:none}

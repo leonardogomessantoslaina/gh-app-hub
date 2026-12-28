@@ -1,5 +1,5 @@
 /* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v12";
+const CACHE = "gh-hub-static-v13";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {

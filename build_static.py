@@ -154,11 +154,11 @@ if(document.readyState==="complete")setTimeout(run,0);else window.addEventListen
 
 
 def _apk_banner(root):
-    """Faixa que leva à instalação do app Android (HTML estático)."""
+    """Faixa compacta que leva à instalação do app Android (HTML estático)."""
     return (f'<section class="apk-banner">'
-            f'<p><b>Instale o App Hub no Android</b> — o catálogo completo dentro de um aplicativo, '
-            f'com busca offline e atualização automática.</p>'
-            f'<a class="btn primary" href="{root}downloads/app-hub.apk" download>⬇ App Hub (APK)</a>'
+            f'<p><b>App Hub no Android</b>'
+            f'<span class="apk-banner-sub"> · offline e alertas de releases</span></p>'
+            f'<a class="btn primary tiny" href="{root}downloads/app-hub.apk" download>⬇ APK</a>'
             f'</section>')
 
 
@@ -828,7 +828,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker */
-const CACHE = "gh-hub-static-v12";
+const CACHE = "gh-hub-static-v13";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
