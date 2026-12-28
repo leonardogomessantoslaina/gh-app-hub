@@ -61,7 +61,7 @@
         <div>
           <h1>SWROTS-PC</h1>
           <div class="muted">jedijosh920 · jedijosh920/SWROTS-PC</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.6.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -73,7 +73,7 @@
       </div>
     </div>
     <div class="metrics">
-      <div class="metric"><b>★ 158</b><span>estrelas</span></div>
+      <div class="metric"><b>★ 159</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 11</b><span>forks</span></div>
       <div class="metric"><b>C++</b><span>linguagem</span></div>
       <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
@@ -85,16 +85,67 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.6.0</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/jedijosh920/SWROTS-PC/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar SWROTS-PC no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (C++), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de C++ e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git clang make cmake
 git clone https://github.com/jedijosh920/SWROTS-PC.git
 cd SWROTS-PC</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar SWROTS-PC no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search SWROTS-PC) ou clonar via PowerShell/Git: git clone https://github.com/jedijosh920/SWROTS-PC.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/jedijosh920/SWROTS-PC.git (C++)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search SWROTS-PC) ou rode via Terminal: git clone https://github.com/jedijosh920/SWROTS-PC.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/jedijosh920/SWROTS-PC/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.6.0</span><span class="release-pre">Pré-lançamento</span><span class="muted">Publicado em 07/11/2026</span></div><a class="btn tiny" href="https://github.com/jedijosh920/SWROTS-PC/releases/tag/v0.6.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">Missions of your own: scripted missions with cutscenes, dialogue and voices.
+
+### Added
+
+- **Missions and modes of your own** (`mods\missions\&lt;id&gt;\`): a mission is a folder with a short Lua script, played on
+  the developer map or a custom map with the game's characters or custom ones. Every installed mission is in the main
+  menu under **Single Player &gt; Custom Missions**, on the game's own mission select screen with its pictures,
+  character, location and description; also in the debug menu's **Missions** tab and the debug console (`mission
+  &lt;id&gt;`). Scripts get the game's own pieces where they can:
+  - **Cutscenes** with the game's letterbox and camera shots (fixed, moving, orbiting, tracking, any lens), skippable
+    by the player (A or Start twice, or `mission next` / F8 while testing). Cutscenes can be played by stand-ins
+    (`hide`), so a scene plays the same every time whatever the fight left the fighters in.
+  - **Dialogue** through the game's own dialogue system and subtitles, with voices from WAV files; the characters'
+    own battle cries stay out of cutscenes, and a line being said when a cutscene starts or is skipped stops.
+  - **Animations** from any character (`play_anim`, borrowed in `[Animations]`): ranges, loops, held poses, and the
+    game's paired kill moves with slow motion; slow motion of its own (`slow_motion`).
+  - **Objectives**, tips, the boss health bar, timers and counters, force fields (`[Fields]`, any colour), named
+    places to walk to (`[Markers]`), spawning, sides, AI targets, Force powers and sabers (lit or put away, any
+    colour), music and sounds.
+  - **The end**: &quot;Mission Complete&quot; or &quot;Mission Failed&quot; over the last shot in the game's message style, then a fade
+    (a failed mission starts again).
+
+  See [missions and modes](https://github.com/jedijosh920/SWROTS-PC/blob/main/docs/modding/missions.md).
+- **Custom characters**: a Versus mirror gives player 2 a body and voice of its own (`Mesh2=`, `[Voice2]`); any number
+  of voice lines, a pack's own dialogue archive, related lines for events a character has none for, and Vader's
+  breathing off for his class (`Breathing=0`). Up to nineteen custom characters on the Versus select screen.
+- **Debug console**: `kill` makes your character fall at once, to see what a defeat does.
+- **Custom maps**: collision of their own (`Brushes=`), a sky (`Sky=`), deadly falls (`KillHeight=`), point lights and
+  the player's own light (`[PointLights]`, `PlayerAmbient=`), draw distance (`FarClip=`), and `Modes=` to offer a map
+  only to some modes.
+
+### Fixed
+
+- Heroes vs Villains on a custom map crashed now and then (a character set up late).
+- Battlefront on custom maps: troopers come back at clear places near their post, and command posts on raised floors
+  (bridges, pads) work.
+- An ally on your side no longer turns on you when your saber catches it.
+- Live character swaps to a mod's character with a missing animation, and loose weapons' attachment points.
+
+Thanks to [@firestar300](https://github.com/firestar300) for the custom character and map fixes
+([#60](https://github.com/jedijosh920/SWROTS-PC/pull/60), [#61](https://github.com/jedijosh920/SWROTS-PC/pull/61),
+[#66](https://github.com/jedijosh920/SWROTS-PC/pull/66)).
+
+### Known issues
+
+- The Custom Missions screen shows a mission's description on one line (about 55 characters), with no briefing
+  screen.
+- On custom maps the computer's characters have no paths: a mission's fighters can stand still against a wall or a
+  doorway, so start them in the open.
+
+
+All releases: [changelog](https://github.com/jedijosh920/SWROTS-PC/blob/main/CHANGELOG.md)</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/jedijosh920/SWROTS-PC/releases/download/v0.6.0/SWROTS-PC-v0.6.0.zip" download rel="noopener">⬇ SWROTS-PC-v0.6.0.zip</a><span class="muted">1,9 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -121,9 +172,9 @@ cd SWROTS-PC</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 158 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 159 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -132,7 +183,7 @@ cd SWROTS-PC</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/jedijosh920/SWROTS-PC" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "jedijosh920/SWROTS-PC", "name": "SWROTS-PC", "owner": "jedijosh920", "description": "Unofficial native Windows port of Star Wars: Episode III - Revenge of the Sith (Xbox). Bring your own copy.", "html_url": "https://github.com/jedijosh920/SWROTS-PC", "homepage": "", "stars": 158, "forks": 11, "language": "C++", "topics": ["cpp", "directx9", "game-modding", "game-port", "game-preservation", "lucasarts", "modding", "native-port", "original-xbox", "pc-port", "retro-gaming", "revenge-of-the-sith", "reverse-engineering", "star-wars", "star-wars-episode-iii", "star-wars-games", "video-games", "windows", "xbox", "xbox-to-pc"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/14816479?v=4", "source": "auto", "first_seen": "2026-12-28T21:40:56Z", "last_synced": "2026-12-28T21:40:56Z", "last_pushed": "2026-11-07T01:21:54Z", "created_at": "2026-09-29T04:10:50Z", "updated_at": "2026-12-28T00:58:34Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 158, "forks": 11, "issues": 32, "at": "2026-12-28T21:40:50Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "jedijosh920/SWROTS-PC", "name": "SWROTS-PC", "owner": "jedijosh920", "description": "Unofficial native Windows port of Star Wars: Episode III - Revenge of the Sith (Xbox). Bring your own copy.", "html_url": "https://github.com/jedijosh920/SWROTS-PC", "homepage": "", "stars": 159, "forks": 11, "language": "C++", "topics": ["cpp", "directx9", "game-modding", "game-port", "game-preservation", "lucasarts", "modding", "native-port", "original-xbox", "pc-port", "retro-gaming", "revenge-of-the-sith", "reverse-engineering", "star-wars", "star-wars-episode-iii", "star-wars-games", "video-games", "windows", "xbox", "xbox-to-pc"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/14816479?v=4", "source": "auto", "first_seen": "2026-12-28T21:40:56Z", "last_synced": "2026-12-28T22:27:28Z", "last_pushed": "2026-11-07T01:21:54Z", "created_at": "2026-09-29T04:10:50Z", "updated_at": "2026-12-28T22:07:52Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T22:28:00Z", "release_tag": "v0.6.0", "release_name": "v0.6.0", "release_body": "Missions of your own: scripted missions with cutscenes, dialogue and voices.\r\n\r\n### Added\r\n\r\n- **Missions and modes of your own** (`mods\\missions\\<id>\\`): a mission is a folder with a short Lua script, played on\r\n  the developer map or a custom map with the game's characters or custom ones. Every installed mission is in the main\r\n  menu under **Single Player > Custom Missions**, on the game's own mission select screen with its pictures,\r\n  character, location and description; also in the debug menu's **Missions** tab and the debug console (`mission\r\n  <id>`). Scripts get the game's own pieces where they can:\r\n  - **Cutscenes** with the game's letterbox and camera shots (fixed, moving, orbiting, tracking, any lens), skippable\r\n    by the player (A or Start twice, or `mission next` / F8 while testing). Cutscenes can be played by stand-ins\r\n    (`hide`), so a scene plays the same every time whatever the fight left the fighters in.\r\n  - **Dialogue** through the game's own dialogue system and subtitles, with voices from WAV files; the characters'\r\n    own battle cries stay out of cutscenes, and a line being said when a cutscene starts or is skipped stops.\r\n  - **Animations** from any character (`play_anim`, borrowed in `[Animations]`): ranges, loops, held poses, and the\r\n    game's paired kill moves with slow motion; slow motion of its own (`slow_motion`).\r\n  - **Objectives**, tips, the boss health bar, timers and counters, force fields (`[Fields]`, any colour), named\r\n    places to walk to (`[Markers]`), spawning, sides, AI targets, Force powers and sabers (lit or put away, any\r\n    colour), music and sounds.\r\n  - **The end**: \"Mission Complete\" or \"Mission Failed\" over the last shot in the game's message style, then a fade\r\n    (a failed mission starts again).\r\n\r\n  See [missions and modes](https://github.com/jedijosh920/SWROTS-PC/blob/main/docs/modding/missions.md).\r\n- **Custom characters**: a Versus mirror gives player 2 a body and voice of its own (`Mesh2=`, `[Voice2]`); any number\r\n  of voice lines, a pack's own dialogue archive, related lines for events a character has none for, and Vader's\r\n  breathing off for his class (`Breathing=0`). Up to nineteen custom characters on the Versus select screen.\r\n- **Debug console**: `kill` makes your character fall at once, to see what a defeat does.\r\n- **Custom maps**: collision of their own (`Brushes=`), a sky (`Sky=`), deadly falls (`KillHeight=`), point lights and\r\n  the player's own light (`[PointLights]`, `PlayerAmbient=`), draw distance (`FarClip=`), and `Modes=` to offer a map\r\n  only to some modes.\r\n\r\n### Fixed\r\n\r\n- Heroes vs Villains on a custom map crashed now and then (a character set up late).\r\n- Battlefront on custom maps: troopers come back at clear places near their post, and command posts on raised floors\r\n  (bridges, pads) work.\r\n- An ally on your side no longer turns on you when your saber catches it.\r\n- Live character swaps to a mod's character with a missing animation, and loose weapons' attachment points.\r\n\r\nThanks to [@firestar300](https://github.com/firestar300) for the custom character and map fixes\r\n([#60](https://github.com/jedijosh920/SWROTS-PC/pull/60), [#61](https://github.com/jedijosh920/SWROTS-PC/pull/61),\r\n[#66](https://github.com/jedijosh920/SWROTS-PC/pull/66)).\r\n\r\n### Known issues\r\n\r\n- The Custom Missions screen shows a mission's description on one line (about 55 characters), with no briefing\r\n  screen.\r\n- On custom maps the computer's characters have no paths: a mission's fighters can stand still against a wall or a\r\n  doorway, so start them in the open.\r\n\r\n\r\nAll releases: [changelog](https://github.com/jedijosh920/SWROTS-PC/blob/main/CHANGELOG.md)", "release_date": "2026-11-07T01:24:38Z", "release_url": "https://github.com/jedijosh920/SWROTS-PC/releases/tag/v0.6.0", "release_prerelease": 1, "release_assets": [{"name": "SWROTS-PC-v0.6.0.zip", "size": 1994128, "url": "https://github.com/jedijosh920/SWROTS-PC/releases/download/v0.6.0/SWROTS-PC-v0.6.0.zip"}], "android_stores": [], "snapshots": [{"stars": 158, "forks": 11, "issues": 32, "at": "2026-12-28T21:40:50Z"}, {"stars": 159, "forks": 11, "issues": 32, "at": "2026-12-28T22:27:26Z"}], "langs": []};</script>
 
 </main>
 <footer>

@@ -61,7 +61,7 @@
         <div>
           <h1>spore</h1>
           <div class="muted">RHIZOGRIP · RHIZOGRIP/spore</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v1.87.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -85,13 +85,35 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.87.0</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/RHIZOGRIP/spore/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar spore como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://rhizogrip.com/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir spore no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de spore aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar spore no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search spore) ou clonar via PowerShell/Git: git clone https://github.com/RHIZOGRIP/spore.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/RHIZOGRIP/spore.git (JavaScript)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search spore) ou rode via Terminal: git clone https://github.com/RHIZOGRIP/spore.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/RHIZOGRIP/spore/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.87.0</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/RHIZOGRIP/spore/releases/tag/v1.87.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">spore v1.87.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">### Added
+
+- **A request check.** A spore whose owner puts a cell in `checks/request.cmk` runs it once
+  before each turn's first round, on the incoming message alone, and its answer goes ahead of
+  the message as a suggestion of one way to verify the work, which the agent may set aside. The
+  cell has no tools, grants or history, runs on the spore's model and spends from the turn's
+  `cost` and `wall`. A cell that fails, or answers nothing or more than 1,200 characters, leaves
+  the turn to start without one. A `request_check` event records the suggestion or the failure.
+  ARCHITECTURE §Request checks; an example cell is in `packages/spore/examples/checks/`.
+
+### Changed
+
+- **`exec` hints at a refused write wherever its command reported it.** The hint that says
+  `exec` is read-only was given only when the command failed and the denial was on stderr, so
+  `touch data/x || echo failed` and a command ending in `2&gt;&amp;1 | tail` got none. It is now read
+  from the end of either stream, whatever the exit code, and only from a line that carries both
+  the denial and a path the agent may write. It names the tools the spore has, where it named
+  `write`, `edit` and `wsexec` to a spore granted none of them.
+- **A write refused under the system's `/tmp` points to `$TMPDIR`.** An `exec` command that
+  writes to an absolute `/tmp` path is refused, and its record now says that scratch files go in
+  `$TMPDIR`.
+- The Harness Leaderboard adapter runs spore 1.86.0, and its check covers every serving
+  provider of the leaderboard's community light evaluation as well as the released routes.</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -130,7 +152,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://rhizogrip.com/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "RHIZOGRIP/spore", "name": "spore", "owner": "RHIZOGRIP", "description": "A runtime for AI agents you run on your own Linux machines: kernel-confined, spend-limited, recorded, and driven from Node, the command line or HTTP.", "html_url": "https://github.com/RHIZOGRIP/spore", "homepage": "https://rhizogrip.com/", "stars": 124, "forks": 1, "language": "JavaScript", "topics": ["agent-runtime", "agents-sdk", "ai-agents", "ai-agents-framework", "linux-app", "llm-agents", "rust", "sandbox", "self-hosted"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/273819356?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:01Z", "last_synced": "2026-12-28T21:42:44Z", "last_pushed": "2026-12-28T12:22:01Z", "created_at": "2026-10-09T14:54:58Z", "updated_at": "2026-12-22T15:49:15Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 124, "forks": 1, "issues": 0, "at": "2026-12-28T15:02:59Z"}, {"stars": 124, "forks": 1, "issues": 0, "at": "2026-12-28T15:16:39Z"}, {"stars": 124, "forks": 1, "issues": 0, "at": "2026-12-28T16:03:14Z"}, {"stars": 124, "forks": 1, "issues": 0, "at": "2026-12-28T21:42:30Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "RHIZOGRIP/spore", "name": "spore", "owner": "RHIZOGRIP", "description": "A runtime for AI agents you run on your own Linux machines: kernel-confined, spend-limited, recorded, and driven from Node, the command line or HTTP.", "html_url": "https://github.com/RHIZOGRIP/spore", "homepage": "https://rhizogrip.com/", "stars": 124, "forks": 1, "language": "JavaScript", "topics": ["agent-runtime", "agents-sdk", "ai-agents", "ai-agents-framework", "linux-app", "llm-agents", "rust", "sandbox", "self-hosted"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/273819356?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:01Z", "last_synced": "2026-12-28T21:42:44Z", "last_pushed": "2026-12-28T12:22:01Z", "created_at": "2026-10-09T14:54:58Z", "updated_at": "2026-12-22T15:49:15Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T22:28:33Z", "release_tag": "v1.87.0", "release_name": "spore v1.87.0", "release_body": "### Added\n\n- **A request check.** A spore whose owner puts a cell in `checks/request.cmk` runs it once\n  before each turn's first round, on the incoming message alone, and its answer goes ahead of\n  the message as a suggestion of one way to verify the work, which the agent may set aside. The\n  cell has no tools, grants or history, runs on the spore's model and spends from the turn's\n  `cost` and `wall`. A cell that fails, or answers nothing or more than 1,200 characters, leaves\n  the turn to start without one. A `request_check` event records the suggestion or the failure.\n  ARCHITECTURE §Request checks; an example cell is in `packages/spore/examples/checks/`.\n\n### Changed\n\n- **`exec` hints at a refused write wherever its command reported it.** The hint that says\n  `exec` is read-only was given only when the command failed and the denial was on stderr, so\n  `touch data/x || echo failed` and a command ending in `2>&1 | tail` got none. It is now read\n  from the end of either stream, whatever the exit code, and only from a line that carries both\n  the denial and a path the agent may write. It names the tools the spore has, where it named\n  `write`, `edit` and `wsexec` to a spore granted none of them.\n- **A write refused under the system's `/tmp` points to `$TMPDIR`.** An `exec` command that\n  writes to an absolute `/tmp` path is refused, and its record now says that scratch files go in\n  `$TMPDIR`.\n- The Harness Leaderboard adapter runs spore 1.86.0, and its check covers every serving\n  provider of the leaderboard's community light evaluation as well as the released routes.", "release_date": "2026-12-28T11:25:50Z", "release_url": "https://github.com/RHIZOGRIP/spore/releases/tag/v1.87.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 124, "forks": 1, "issues": 0, "at": "2026-12-28T15:02:59Z"}, {"stars": 124, "forks": 1, "issues": 0, "at": "2026-12-28T15:16:39Z"}, {"stars": 124, "forks": 1, "issues": 0, "at": "2026-12-28T16:03:14Z"}, {"stars": 124, "forks": 1, "issues": 0, "at": "2026-12-28T21:42:30Z"}], "langs": []};</script>
 
 </main>
 <footer>

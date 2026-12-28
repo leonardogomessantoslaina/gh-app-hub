@@ -61,7 +61,7 @@
         <div>
           <h1>hyprvim</h1>
           <div class="muted">uhs-robert · uhs-robert/hyprvim</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v4.0.1</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -77,7 +77,7 @@
       <div class="metric"><b>⑂ 2</b><span>forks</span></div>
       <div class="metric"><b>Lua</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
       <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
   </div>
@@ -85,15 +85,28 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v4.0.1</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/uhs-robert/hyprvim/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar hyprvim no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Lua), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Lua e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git
 git clone https://github.com/uhs-robert/hyprvim.git
 cd hyprvim</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar hyprvim no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search hyprvim) ou clonar via PowerShell/Git: git clone https://github.com/uhs-robert/hyprvim.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/uhs-robert/hyprvim.git (Lua)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search hyprvim) ou rode via Terminal: git clone https://github.com/uhs-robert/hyprvim.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/uhs-robert/hyprvim/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v4.0.1</span><span class="muted">Publicado em 22/09/2026</span></div><a class="btn tiny" href="https://github.com/uhs-robert/hyprvim/releases/tag/v4.0.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">HyprVim v4.0.1</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># HyprVim v4.0.1
+
+A bug fix release for [v4.0.0](https://github.com/uhs-robert/hyprvim/releases/tag/v4.0.0).
+
+## 🐛 Bug Fixes
+
+- **HyprVim no longer hijacks your config's modules.** Internal modules used generic names like `config`, `lib.utils` and `lib.prompt`, and loading HyprVim evicted the user's own modules of the same name and put its directory first in `package.path`. Any later `require(&quot;config&quot;)` in your Hyprland config, for example in a keybind callback, silently got HyprVim's module. Internals now live under `hyprvim.*` and resolve from the install directory, so `package.path` is left alone and your modules stay yours. ([#23](https://github.com/uhs-robert/hyprvim/issues/23), [#24](https://github.com/uhs-robert/hyprvim/pull/24))
+
+&gt; [!NOTE]
+&gt; Only code that required HyprVim internals by their bare names, like `require(&quot;vim&quot;)`, needs updating, to `require(&quot;hyprvim.vim&quot;)`. `require(&quot;hyprvim&quot;).setup(...)` and the API it returns are unchanged.
+
+---
+
+**Full changelog**: &lt;https://github.com/uhs-robert/hyprvim/compare/v4.0.0...v4.0.1&gt;</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -121,7 +134,7 @@ cd hyprvim</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 118 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">4 leituras · 118 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -132,7 +145,7 @@ cd hyprvim</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/uhs-robert/hyprvim" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "uhs-robert/hyprvim", "name": "hyprvim", "owner": "uhs-robert", "description": "⌨️🪟 Vim keybind system for Hyprland with a Which-Key HUD; brings Vim motions globally to... GUI-land.", "html_url": "https://github.com/uhs-robert/hyprvim", "homepage": "", "stars": 118, "forks": 2, "language": "Lua", "topics": ["bash", "desktop-workflow", "eww", "hyprland", "hyprland-config", "hyprvim", "keybinding", "keyboard-driven", "linux-desktop", "neovim", "productivity", "quickshell", "quickshell-plugin", "system-wide", "tiling-window-manager", "vim", "vim-emulation", "vim-keybindings", "wayland", "window-manager"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/175656619?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:13Z", "last_synced": "2026-12-28T16:04:18Z", "last_pushed": "2026-12-27T16:08:47Z", "created_at": "2026-02-06T19:16:09Z", "updated_at": "2026-12-16T15:34:15Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 118, "forks": 2, "issues": 3, "at": "2026-12-28T15:02:59Z"}, {"stars": 118, "forks": 2, "issues": 3, "at": "2026-12-28T15:17:33Z"}, {"stars": 118, "forks": 2, "issues": 3, "at": "2026-12-28T16:04:08Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "uhs-robert/hyprvim", "name": "hyprvim", "owner": "uhs-robert", "description": "⌨️🪟 Vim keybind system for Hyprland with a Which-Key HUD; brings Vim motions globally to... GUI-land.", "html_url": "https://github.com/uhs-robert/hyprvim", "homepage": "", "stars": 118, "forks": 2, "language": "Lua", "topics": ["bash", "desktop-workflow", "eww", "hyprland", "hyprland-config", "hyprvim", "keybinding", "keyboard-driven", "linux-desktop", "neovim", "productivity", "quickshell", "quickshell-plugin", "system-wide", "tiling-window-manager", "vim", "vim-emulation", "vim-keybindings", "wayland", "window-manager"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/175656619?v=4", "source": "auto", "first_seen": "2026-12-28T15:03:13Z", "last_synced": "2026-12-28T22:26:43Z", "last_pushed": "2026-12-28T21:03:41Z", "created_at": "2026-02-06T19:16:09Z", "updated_at": "2026-12-16T15:34:15Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T22:28:38Z", "release_tag": "v4.0.1", "release_name": "HyprVim v4.0.1", "release_body": "# HyprVim v4.0.1\n\nA bug fix release for [v4.0.0](https://github.com/uhs-robert/hyprvim/releases/tag/v4.0.0).\n\n## 🐛 Bug Fixes\n\n- **HyprVim no longer hijacks your config's modules.** Internal modules used generic names like `config`, `lib.utils` and `lib.prompt`, and loading HyprVim evicted the user's own modules of the same name and put its directory first in `package.path`. Any later `require(\"config\")` in your Hyprland config, for example in a keybind callback, silently got HyprVim's module. Internals now live under `hyprvim.*` and resolve from the install directory, so `package.path` is left alone and your modules stay yours. ([#23](https://github.com/uhs-robert/hyprvim/issues/23), [#24](https://github.com/uhs-robert/hyprvim/pull/24))\n\n> [!NOTE]\n> Only code that required HyprVim internals by their bare names, like `require(\"vim\")`, needs updating, to `require(\"hyprvim.vim\")`. `require(\"hyprvim\").setup(...)` and the API it returns are unchanged.\n\n---\n\n**Full changelog**: <https://github.com/uhs-robert/hyprvim/compare/v4.0.0...v4.0.1>", "release_date": "2026-09-22T14:43:26Z", "release_url": "https://github.com/uhs-robert/hyprvim/releases/tag/v4.0.1", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 118, "forks": 2, "issues": 3, "at": "2026-12-28T15:02:59Z"}, {"stars": 118, "forks": 2, "issues": 3, "at": "2026-12-28T15:17:33Z"}, {"stars": 118, "forks": 2, "issues": 3, "at": "2026-12-28T16:04:08Z"}, {"stars": 118, "forks": 2, "issues": 3, "at": "2026-12-28T22:26:38Z"}], "langs": []};</script>
 
 </main>
 <footer>

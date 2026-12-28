@@ -61,7 +61,7 @@
         <div>
           <h1>surya</h1>
           <div class="muted">datalab-to · datalab-to/surya</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="tag">Multimodal / VLM</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.24.1</span><span class="tag">Multimodal / VLM</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -85,7 +85,7 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.24.1</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
     <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/datalab-to/surya/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
@@ -93,7 +93,32 @@
 git clone https://github.com/datalab-to/surya.git
 cd surya</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar surya no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search surya) ou clonar via PowerShell/Git: git clone https://github.com/datalab-to/surya.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/datalab-to/surya.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search surya) ou rode via Terminal: git clone https://github.com/datalab-to/surya.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/datalab-to/surya/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.24.1</span><span class="muted">Publicado em 04/12/2026</span></div><a class="btn tiny" href="https://github.com/datalab-to/surya/releases/tag/v0.24.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">Fixed:
+
+- The MLX backend no longer returns garbled accented characters (`�`) when a recent transformers is installed. transformers 5.18 and later load Surya's tokenizer incorrectly ([huggingface/transformers#50902](https://github.com/huggingface/transformers/issues/50902)), and `pip install mlx-vlm==0.7.10` pulls in the latest transformers. Install `pip install mlx-vlm==0.7.10 &quot;transformers&lt;5.18&quot;`; Surya now warns when it starts the MLX server with transformers 5.18 or later.
+- The `build` extra caps transformers below 5.18, since the GGUF and MLX build scripts load the tokenizer.
+
+Changed:
+
+- The README lists supported transformers and vLLM versions. The default vLLM image stays `vllm/vllm-openai:v0.25.1`, which is unaffected.
+- New issues use Datalab's shared issue forms.
+
+
+
+---
+
+## Pull requests
+* Guard against the transformers 5.18 tokenizer override by @dtbuchholz in https://github.com/datalab-to/surya/pull/579
+* Use the organization's issue forms by @dtbuchholz in https://github.com/datalab-to/surya/pull/578
+* Link to the Datalab Slack community and docs.datalab.to by @dtbuchholz in https://github.com/datalab-to/surya/pull/582
+* Remove the CLA bot by @dtbuchholz in https://github.com/datalab-to/surya/pull/583
+* Add a changelog, backfilled from past releases by @dtbuchholz in https://github.com/datalab-to/surya/pull/584
+* CPU tests on every pull request; GPU tests only after a maintainer starts them by @dtbuchholz in https://github.com/datalab-to/surya/pull/586
+* Release on merge: tag, PyPI and GitHub release from the changelog by @dtbuchholz in https://github.com/datalab-to/surya/pull/585
+* Release 0.24.1 by @dtbuchholz in https://github.com/datalab-to/surya/pull/581
+
+
+**Full Changelog**: https://github.com/datalab-to/surya/compare/v0.24.0...v0.24.1</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -132,7 +157,7 @@ cd surya</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.datalab.to" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "datalab-to/surya", "name": "surya", "owner": "datalab-to", "description": "OCR, layout analysis, reading order, table recognition in 90+ languages", "html_url": "https://github.com/datalab-to/surya", "homepage": "https://www.datalab.to", "owner_avatar": "https://avatars.githubusercontent.com/u/176631703?v=4", "language": "Python", "license": "Apache-2.0", "topics": ["deep-learning", "document-ai", "document-parsing", "layout-analysis", "multilingual-ocr", "ocr", "optical-character-recognition", "pdf"], "stars": 21701, "forks": 1580, "open_issues": 11, "created_at": "2024-01-10T05:17:42Z", "pushed_at": "2026-12-23T17:11:15Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-26T16:40:16Z", "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "vlm", "history": [["2026-12-24T13:11:48Z", 21689], ["2026-12-25T05:51:55Z", 21694], ["2026-12-25T19:37:37Z", 21695], ["2026-12-26T10:35:08Z", 21697], ["2026-12-27T00:37:35Z", 21700], ["2026-12-27T13:56:21Z", 21702], ["2026-12-27T21:51:54Z", 21700], ["2026-12-28T07:56:30Z", 21702], ["2026-12-28T10:47:52Z", 21701]], "last_pushed": "2026-12-23T17:11:15Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 21689}, {"at": "2026-12-25T05:51:55Z", "stars": 21694}, {"at": "2026-12-25T19:37:37Z", "stars": 21695}, {"at": "2026-12-26T10:35:08Z", "stars": 21697}, {"at": "2026-12-27T00:37:35Z", "stars": 21700}, {"at": "2026-12-27T13:56:21Z", "stars": 21702}, {"at": "2026-12-27T21:51:54Z", "stars": 21700}, {"at": "2026-12-28T07:56:30Z", "stars": 21702}, {"at": "2026-12-28T10:47:52Z", "stars": 21701}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "datalab-to/surya", "name": "surya", "owner": "datalab-to", "description": "OCR, layout analysis, reading order, table recognition in 90+ languages", "html_url": "https://github.com/datalab-to/surya", "homepage": "https://www.datalab.to", "owner_avatar": "https://avatars.githubusercontent.com/u/176631703?v=4", "language": "Python", "license": "Apache-2.0", "topics": ["deep-learning", "document-ai", "document-parsing", "layout-analysis", "multilingual-ocr", "ocr", "optical-character-recognition", "pdf"], "stars": 21701, "forks": 1580, "open_issues": 11, "created_at": "2024-01-10T05:17:42Z", "pushed_at": "2026-12-23T17:11:15Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T22:30:09Z", "release_tag": "v0.24.1", "release_name": "v0.24.1", "release_body": "Fixed:\n\n- The MLX backend no longer returns garbled accented characters (`�`) when a recent transformers is installed. transformers 5.18 and later load Surya's tokenizer incorrectly ([huggingface/transformers#50902](https://github.com/huggingface/transformers/issues/50902)), and `pip install mlx-vlm==0.7.10` pulls in the latest transformers. Install `pip install mlx-vlm==0.7.10 \"transformers<5.18\"`; Surya now warns when it starts the MLX server with transformers 5.18 or later.\n- The `build` extra caps transformers below 5.18, since the GGUF and MLX build scripts load the tokenizer.\n\nChanged:\n\n- The README lists supported transformers and vLLM versions. The default vLLM image stays `vllm/vllm-openai:v0.25.1`, which is unaffected.\n- New issues use Datalab's shared issue forms.\n\n\n\n---\n\n## Pull requests\n* Guard against the transformers 5.18 tokenizer override by @dtbuchholz in https://github.com/datalab-to/surya/pull/579\n* Use the organization's issue forms by @dtbuchholz in https://github.com/datalab-to/surya/pull/578\n* Link to the Datalab Slack community and docs.datalab.to by @dtbuchholz in https://github.com/datalab-to/surya/pull/582\n* Remove the CLA bot by @dtbuchholz in https://github.com/datalab-to/surya/pull/583\n* Add a changelog, backfilled from past releases by @dtbuchholz in https://github.com/datalab-to/surya/pull/584\n* CPU tests on every pull request; GPU tests only after a maintainer starts them by @dtbuchholz in https://github.com/datalab-to/surya/pull/586\n* Release on merge: tag, PyPI and GitHub release from the changelog by @dtbuchholz in https://github.com/datalab-to/surya/pull/585\n* Release 0.24.1 by @dtbuchholz in https://github.com/datalab-to/surya/pull/581\n\n\n**Full Changelog**: https://github.com/datalab-to/surya/compare/v0.24.0...v0.24.1", "release_date": "2026-12-04T22:53:49Z", "release_url": "https://github.com/datalab-to/surya/releases/tag/v0.24.1", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "vlm", "history": [["2026-12-24T13:11:48Z", 21689], ["2026-12-25T05:51:55Z", 21694], ["2026-12-25T19:37:37Z", 21695], ["2026-12-26T10:35:08Z", 21697], ["2026-12-27T00:37:35Z", 21700], ["2026-12-27T13:56:21Z", 21702], ["2026-12-27T21:51:54Z", 21700], ["2026-12-28T07:56:30Z", 21702], ["2026-12-28T10:47:52Z", 21701]], "last_pushed": "2026-12-23T17:11:15Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 21689}, {"at": "2026-12-25T05:51:55Z", "stars": 21694}, {"at": "2026-12-25T19:37:37Z", "stars": 21695}, {"at": "2026-12-26T10:35:08Z", "stars": 21697}, {"at": "2026-12-27T00:37:35Z", "stars": 21700}, {"at": "2026-12-27T13:56:21Z", "stars": 21702}, {"at": "2026-12-27T21:51:54Z", "stars": 21700}, {"at": "2026-12-28T07:56:30Z", "stars": 21702}, {"at": "2026-12-28T10:47:52Z", "stars": 21701}], "langs": []};</script>
 
 </main>
 <footer>

@@ -61,7 +61,7 @@
         <div>
           <h1>Overlord</h1>
           <div class="muted">Aeka0 · Aeka0/Overlord</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.8.0-beta</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -85,16 +85,72 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.8.0-beta</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/Aeka0/Overlord/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar Overlord no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (C++), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de C++ e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git clang make cmake
 git clone https://github.com/Aeka0/Overlord.git
 cd Overlord</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar Overlord no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search Overlord) ou clonar via PowerShell/Git: git clone https://github.com/Aeka0/Overlord.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/Aeka0/Overlord.git (C++)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search Overlord) ou rode via Terminal: git clone https://github.com/Aeka0/Overlord.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/Aeka0/Overlord/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.8.0-beta</span><span class="muted">Publicado em 15/11/2026</span></div><a class="btn tiny" href="https://github.com/Aeka0/Overlord/releases/tag/v0.8.0-beta" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># Beta 8
+
+## Notes
+
+This update adds more visual customization (**_tracers with custom color!_**) and controller calibration options, refines weapon handling, and reduces repeated rendering work in the HUD, OpenXR frame pipeline, and supported sun-shadow passes.
+
+The revised OpenXR pipeline received limited testing on Quest 3 with VirtualDesktopXR at 90 Hz and SSW Auto. Fresh campaign and headset acceptance of the complete Beta 8 Release package, including the new sun-shadow reuse path, are still pending.
+
+For problem reports, collect diagnostics with `vr_diagnose` or `Ctrl+Shift+F8` while the issue is visible. Attach the crash ZIP from `minidumps` when available. Keep optional capture probes disabled during ordinary play unless they are needed for an investigation.
+
+Thanks to everyone testing Overlord and providing detailed feedback. Special thanks to **@lesan0622**, author of [[MWR-VR](https://github.com/lesan0622/MWR-VR)](https://github.com/lesan0622/MWR-VR), for collaboration and shared improvements. The developer credits have been updated accordingly.
+
+**Please note that due to significant changes to the hand controller calibration feature, you may need to readjust the offset settings.**
+
+## Changes
+
+1. Added selectable **bullet tracer** styles under Personalization. Native preserves the original tracer behavior; custom styles display tracers on every shot.
+
+2. Added **Hands and weapon size** under Calibration. This scales first-person hands, weapons, grips, and reload parts together while keeping tracked wrist positions fixed. Requires restarting the game.
+
+3. Added independent left/right controller angle adjustments. Shared and per-hand calibration values are preserved when switching modes.
+
+4. Added a brief haptic cue when a hand reaches a usable back-holster contact for drawing, storing, or exchanging a weapon.
+
+5. Refined M203 grenade and spent-case presentation, tube manipulation, and handling feedback.
+
+6. Corrected spent-shell ejection timing and placement for supported pump-action shotguns and the Model 1887.
+
+7. Corrected charging-handle and bolt-catch slap-speed evaluation on moving vehicles. Platform movement no longer changes the measured hand-swing speed.
+
+8. Reworked OpenXR frame scheduling so the next prediction can be prepared while the current frame completes. Queued view selection now takes both eye configurations atomically.
+
+9. Improved handling of temporary OpenXR swapchain image-wait timeouts, allowing retries without immediately retiring the VR session.
+
+10. Expanded support for valid off-axis and wide optical projections, and larger rendering/UI targets within D3D11 limits.
+
+11. Reduced repeated weapon-HUD processing and limited screen-overlay copying and shading to the visible canvas while preserving full-screen fades.
+
+12. Added guarded reuse of the left-eye main sun-shadow atlas for the verified synchronous, uncached depth-only path. Cached shadows, transparent shadows, auxiliary views, changed inputs, and intervening resource writes retain native rendering.
+
+13. Added frame-pipeline diagnostics and optional **Sun-shadow capture** in the launcher’s Debug settings for debug testing.
+
+14. Updated game-language selection so official languages remain selectable when automatic detection cannot confirm their files. Selecting a language does not download or install its game data.
+
+## Verification Needed
+
+These changes are implemented, but their affected hardware and gameplay paths still need testing:
+
+1. OpenXR timeout recovery and wider projection compatibility. Device-specific rendering failures and longer-session stability remain unverified.
+
+2. Most of the current fixes offer theoretical improvements, but the actual performance gains across different devices have not yet been verified.
+
+
+## Known Issues - Planned for Future Updates
+
+1. Predator drone control rework.
+3. Terrain collision problems, including getting stuck or falling through the</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Aeka0/Overlord/releases/download/v0.8.0-beta/Overlord.Beta.8.7z" download rel="noopener">⬇ Overlord.Beta.8.7z</a><span class="muted">59,6 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -121,9 +177,9 @@ cd Overlord</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 286 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 286 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -132,7 +188,7 @@ cd Overlord</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/Aeka0/Overlord" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "Aeka0/Overlord", "name": "Overlord", "owner": "Aeka0", "description": "VR mod for H2(Call of Duty: Modern Warfare 2 Campaign Remastered)", "html_url": "https://github.com/Aeka0/Overlord", "homepage": "", "stars": 286, "forks": 20, "language": "C++", "topics": ["call-of-duty", "game", "mw2cr", "virtual-reality", "vr"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/124626301?v=4", "source": "auto", "first_seen": "2026-12-28T21:41:02Z", "last_synced": "2026-12-28T21:41:02Z", "last_pushed": "2026-12-28T05:06:42Z", "created_at": "2026-10-05T06:48:54Z", "updated_at": "2026-12-28T05:54:32Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 286, "forks": 20, "issues": 119, "at": "2026-12-28T21:40:50Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "Aeka0/Overlord", "name": "Overlord", "owner": "Aeka0", "description": "VR mod for H2(Call of Duty: Modern Warfare 2 Campaign Remastered)", "html_url": "https://github.com/Aeka0/Overlord", "homepage": "", "stars": 286, "forks": 20, "language": "C++", "topics": ["call-of-duty", "game", "mw2cr", "virtual-reality", "vr"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/124626301?v=4", "source": "auto", "first_seen": "2026-12-28T21:41:02Z", "last_synced": "2026-12-28T22:27:34Z", "last_pushed": "2026-12-28T05:06:42Z", "created_at": "2026-10-05T06:48:54Z", "updated_at": "2026-12-28T05:54:32Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T22:27:17Z", "release_tag": "v0.8.0-beta", "release_name": "v0.8.0-beta", "release_body": "# Beta 8\r\n\r\n## Notes\r\n\r\nThis update adds more visual customization (**_tracers with custom color!_**) and controller calibration options, refines weapon handling, and reduces repeated rendering work in the HUD, OpenXR frame pipeline, and supported sun-shadow passes.\r\n\r\nThe revised OpenXR pipeline received limited testing on Quest 3 with VirtualDesktopXR at 90 Hz and SSW Auto. Fresh campaign and headset acceptance of the complete Beta 8 Release package, including the new sun-shadow reuse path, are still pending.\r\n\r\nFor problem reports, collect diagnostics with `vr_diagnose` or `Ctrl+Shift+F8` while the issue is visible. Attach the crash ZIP from `minidumps` when available. Keep optional capture probes disabled during ordinary play unless they are needed for an investigation.\r\n\r\nThanks to everyone testing Overlord and providing detailed feedback. Special thanks to **@lesan0622**, author of [[MWR-VR](https://github.com/lesan0622/MWR-VR)](https://github.com/lesan0622/MWR-VR), for collaboration and shared improvements. The developer credits have been updated accordingly.\r\n\r\n**Please note that due to significant changes to the hand controller calibration feature, you may need to readjust the offset settings.**\r\n\r\n## Changes\r\n\r\n1. Added selectable **bullet tracer** styles under Personalization. Native preserves the original tracer behavior; custom styles display tracers on every shot.\r\n\r\n2. Added **Hands and weapon size** under Calibration. This scales first-person hands, weapons, grips, and reload parts together while keeping tracked wrist positions fixed. Requires restarting the game.\r\n\r\n3. Added independent left/right controller angle adjustments. Shared and per-hand calibration values are preserved when switching modes.\r\n\r\n4. Added a brief haptic cue when a hand reaches a usable back-holster contact for drawing, storing, or exchanging a weapon.\r\n\r\n5. Refined M203 grenade and spent-case presentation, tube manipulation, and handling feedback.\r\n\r\n6. Corrected spent-shell ejection timing and placement for supported pump-action shotguns and the Model 1887.\r\n\r\n7. Corrected charging-handle and bolt-catch slap-speed evaluation on moving vehicles. Platform movement no longer changes the measured hand-swing speed.\r\n\r\n8. Reworked OpenXR frame scheduling so the next prediction can be prepared while the current frame completes. Queued view selection now takes both eye configurations atomically.\r\n\r\n9. Improved handling of temporary OpenXR swapchain image-wait timeouts, allowing retries without immediately retiring the VR session.\r\n\r\n10. Expanded support for valid off-axis and wide optical projections, and larger rendering/UI targets within D3D11 limits.\r\n\r\n11. Reduced repeated weapon-HUD processing and limited screen-overlay copying and shading to the visible canvas while preserving full-screen fades.\r\n\r\n12. Added guarded reuse of the left-eye main sun-shadow atlas for the verified synchronous, uncached depth-only path. Cached shadows, transparent shadows, auxiliary views, changed inputs, and intervening resource writes retain native rendering.\r\n\r\n13. Added frame-pipeline diagnostics and optional **Sun-shadow capture** in the launcher’s Debug settings for debug testing.\r\n\r\n14. Updated game-language selection so official languages remain selectable when automatic detection cannot confirm their files. Selecting a language does not download or install its game data.\r\n\r\n## Verification Needed\r\n\r\nThese changes are implemented, but their affected hardware and gameplay paths still need testing:\r\n\r\n1. OpenXR timeout recovery and wider projection compatibility. Device-specific rendering failures and longer-session stability remain unverified.\r\n\r\n2. Most of the current fixes offer theoretical improvements, but the actual performance gains across different devices have not yet been verified.\r\n\r\n\r\n## Known Issues - Planned for Future Updates\r\n\r\n1. Predator drone control rework.\r\n3. Terrain collision problems, including getting stuck or falling through the", "release_date": "2026-11-15T17:27:54Z", "release_url": "https://github.com/Aeka0/Overlord/releases/tag/v0.8.0-beta", "release_prerelease": 0, "release_assets": [{"name": "Overlord.Beta.8.7z", "size": 62501597, "url": "https://github.com/Aeka0/Overlord/releases/download/v0.8.0-beta/Overlord.Beta.8.7z"}], "android_stores": [], "snapshots": [{"stars": 286, "forks": 20, "issues": 119, "at": "2026-12-28T21:40:50Z"}, {"stars": 286, "forks": 20, "issues": 119, "at": "2026-12-28T22:27:26Z"}], "langs": []};</script>
 
 </main>
 <footer>
