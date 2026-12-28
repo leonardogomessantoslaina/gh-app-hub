@@ -43,15 +43,15 @@
         <div>
           <h1>MiniCPM-V-Apps</h1>
           <div class="muted">OpenBMB · OpenBMB/MiniCPM-V-Apps</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag">Multimodal / VLM</span></div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v2.6 · 38,6 MB)">⬇ APK</span><span class="release-tag">v2.6</span><span class="tag">Multimodal / VLM</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
-        
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/OpenBMB/MiniCPM-V-Apps/releases/download/v2.6/MiniCPM-V-demo-Android-v2.6.apk" download rel="noopener" title="Baixar o APK de MiniCPM-V-Apps (v2.6 · 38,6 MB)">⬇ Baixar APK (v2.6 · 38,6 MB)</a>
         <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="OpenBMB/MiniCPM-V-Apps" aria-pressed="false">☆ Salvar</button>
         <button type="button" class="btn" id="btn-share">Compartilhar</button>
         
-        <a class="btn primary" id="detail-gh-btn" href="https://github.com/OpenBMB/MiniCPM-V-Apps" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/OpenBMB/MiniCPM-V-Apps" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
     <div class="metrics">
@@ -67,12 +67,63 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v2.6</span>
     </div>
-    <div id="apk-download-box" hidden></div>
-    <div class="android-guide" id="android-guide"><h3>Como instalar MiniCPM-V-Apps no Android (sem APK pronto nas releases)</h3><p>Este projeto tem relação com Android, mas ainda não traz um arquivo .apk anexado diretamente nas releases recentes do GitHub (pode estar em loja como F-Droid/Google Play ou disponível apenas em código-fonte).</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Se houver botão da F-Droid ou Google Play abaixo, baixe diretamente pela loja oficial.</li><li>Instale o app Obtainium no Android (open source) e adicione o link deste repositório (https://github.com/OpenBMB/MiniCPM-V-Apps) para baixar e atualizar automaticamente quando um APK for publicado.</li><li>Abra a aba Releases (ou Actions) no GitHub para conferir se existe um pacote .apk, .aab ou .zip de teste.</li><li>Para gerar o APK manualmente, clone o projeto no PC e compile com Android Studio ou Gradle (./gradlew assembleRelease).</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/OpenBMB/MiniCPM-V-Apps/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="apk-download-box" class="apk-download-box"><div><strong>Baixar MiniCPM-V-Apps para Android (.apk)</strong><div class="muted">MiniCPM-V-demo-Android-v2.6.apk · v2.6 · 38,6 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/OpenBMB/MiniCPM-V-Apps/releases/download/v2.6/MiniCPM-V-demo-Android-v2.6.apk" download rel="noopener" title="Baixar o APK de MiniCPM-V-Apps (v2.6 · 38,6 MB)">⬇ Baixar APK de MiniCPM-V-Apps</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de MiniCPM-V-Apps no Android</summary><ol><li>Toque em Baixar APK de MiniCPM-V-Apps acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de MiniCPM-V-Apps ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.6</span><span class="muted">Publicado em 12/11/2026</span></div><a class="btn tiny" href="https://github.com/OpenBMB/MiniCPM-V-Apps/releases/tag/v2.6" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">MiniCPM-V-Apps v2.6</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## MiniCPM-V-Apps v2.6
+
+### 新增功能
+
+- **MiniCPM5-15B-A2.5B**：Android 与 HarmonyOS 接入纯文本 MoE 模型（15B 总参 / 2.5B 激活，160 路由专家 top-16），与 iOS 共用同一份 Q3_gud LES 单文件；加载时自动关闭权重 repack，保住 LES 的跨步专家视图
+- **MiniCPM-OCR 1.0**：Android 与 HarmonyOS 双端接入文档识别管线，支持标题、正文、表格、公式、印章，输出 Markdown
+- **Android QNN 加速**：视觉塔可跑在骁龙 Hexagon NPU 上，自动识别 v69 / v73 / v75 / v85 四代架构并按设备下载对应二进制；非高通平台或受限 SELinux 设备自动回退 CPU，不会崩溃
+- **线性 patch canvas**：视觉塔输入改为 `[1, 3, 14, 14336]`（1024 patch），任意长宽比的文字行保持原始分辨率，不再被压缩成方形导致字形失真
+- **HarmonyOS 版面检测**：基于 `@ohos/onnxruntime` 跑 PP-DocLayoutV3，精度与 iOS / Android 对齐，纯 CPU 推理
+
+### 模型下载
+
+- App 内 Model Management 页面可直接下载（HuggingFace 与 ModelScope 竞速）
+- MiniCPM-OCR 1.0 为三文件模型：LLM + 4x 视觉投影器 + PP-DocLayoutV3 ONNX 版面检测器
+  - HuggingFace: [tc-mb/MiniCPM-V-Apps-gguf](https://huggingface.co/tc-mb/MiniCPM-V-Apps-gguf)
+  - ModelScope: [zerg13/MiniCPM-V-Apps-gguf](https://modelscope.cn/models/zerg13/MiniCPM-V-Apps-gguf)
+- Android 额外按 SoC 下载对应的 QNN context binary（约 400 MB），存储占用请预留 2.5 GB
+- MiniCPM5-15B-A2.5B 是纯文本 MoE，只需要一个 6.75 GiB 的 LES GGUF（`MiniCPM5-15B-A2_5B-Q3_gud-LCO.gguf`）。**该文件的公开下载源还在准备中**，App 内的下载入口暂时不可用；如需试用，请自行准备好文件后放入应用模型目录
+
+### 下载
+
+| 平台 | 文件 |
+|------|------|
+| Android | MiniCPM-V-demo-Android-v2.6.apk |
+| HarmonyOS | MiniCPM-V-demo-HarmonyOS-v2.6.hap |
+| iOS | Xcode 打开项目自行 Archive（签名配置见 README） |
+
+&gt; **HarmonyOS 注意**：当前 HAP 使用调试证书签名，只能安装到开发者账号下已登记的设备。如需在自有设备上使用，请从源码构建并用自己账号的证书重新签名；正式发布证书版本会在后续 release 补充。
+
+### Verify
+
+#### Android
+
+- `versionName` = `2.6`，`versionCode` = `18`
+- MD5: `9db90ae7388885f98c96e6a1b663e8c1`
+- Size: ~39 MB
+- ABI: `arm64-v8a`
+- Signature: APK Signature Scheme v2 + v3
+- 本包未内置 QNN 运行时（`libQnnHtp.so` / `assets/qnn/*Skel.so`），OCR 视觉塔走 CPU；需要 NPU 加速请按 README 从源码构建并放入 QAIRT 库
+
+#### HarmonyOS
+
+- `versionName` = `2.6`，`versionCode` = `11`
+- MD5: `b705174fc3b9ab641701b7c3bc711d5c`
+- Size: ~65 MB
+- ABI: `arm64-v8a`
+- 最低系统版本: HarmonyOS `6.0.2(22)`
+
+### 环境变化
+
+- HarmonyOS 端新增依赖 `@ohos/onnxruntime` 1.0.0，其 `@ohos/aki` 依赖已锁定为 1.2.26（版本不匹配会在原生侧 SIGSEGV）
+- HarmonyOS 最低 API 由 12 提升至 15（受 `@ohos/aki` 约束）</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/OpenBMB/MiniCPM-V-Apps/releases/download/v2.6/MiniCPM-V-demo-Android-v2.6.apk" download rel="noopener">⬇ MiniCPM-V-demo-Android-v2.6.apk</a><span class="muted">38,6 MB</span></li><li class="asset-item"><a href="https://github.com/OpenBMB/MiniCPM-V-Apps/releases/download/v2.6/MiniCPM-V-demo-HarmonyOS-v2.6.hap" download rel="noopener">⬇ MiniCPM-V-demo-HarmonyOS-v2.6.hap</a><span class="muted">65,5 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -100,9 +151,9 @@
   <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
   <button type="button" class="icon-btn fav-btn" data-fav="OpenBMB/MiniCPM-V-Apps" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
-  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/OpenBMB/MiniCPM-V-Apps" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/OpenBMB/MiniCPM-V-Apps/releases/download/v2.6/MiniCPM-V-demo-Android-v2.6.apk" download rel="noopener" title="Baixar o APK de MiniCPM-V-Apps (v2.6 · 38,6 MB)">⬇ Baixar APK (v2.6 · 38,6 MB)</a>
 </div>
-<script>window.__APP__ = {"full_name": "OpenBMB/MiniCPM-V-Apps", "name": "MiniCPM-V-Apps", "owner": "OpenBMB", "description": "MiniCPM-V apps — fully offline multimodal chat on iOS / Android / HarmonyOS", "html_url": "https://github.com/OpenBMB/MiniCPM-V-Apps", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/89920203?v=4", "language": "Swift", "license": null, "topics": ["android", "harmonyos", "ios", "minicpm", "minicpm-v"], "stars": 580, "forks": 116, "open_issues": 16, "created_at": "2025-08-05T15:20:30Z", "pushed_at": "2026-12-11T08:43:26Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "vlm", "history": [["2026-12-24T13:11:48Z", 577], ["2026-12-25T13:34:33Z", 579], ["2026-12-25T23:34:15Z", 580]], "last_pushed": "2026-12-11T08:43:26Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 577}, {"at": "2026-12-25T13:34:33Z", "stars": 579}, {"at": "2026-12-25T23:34:15Z", "stars": 580}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "OpenBMB/MiniCPM-V-Apps", "name": "MiniCPM-V-Apps", "owner": "OpenBMB", "description": "MiniCPM-V apps — fully offline multimodal chat on iOS / Android / HarmonyOS", "html_url": "https://github.com/OpenBMB/MiniCPM-V-Apps", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/89920203?v=4", "language": "Swift", "license": null, "topics": ["android", "harmonyos", "ios", "minicpm", "minicpm-v"], "stars": 580, "forks": 116, "open_issues": 16, "created_at": "2025-08-05T15:20:30Z", "pushed_at": "2026-12-11T08:43:26Z", "first_seen": "2026-12-24T13:11:48Z", "apk_url": "https://github.com/OpenBMB/MiniCPM-V-Apps/releases/download/v2.6/MiniCPM-V-demo-Android-v2.6.apk", "apk_name": "MiniCPM-V-demo-Android-v2.6.apk", "apk_size": 40464204, "apk_version": "v2.6", "apk_checked_at": "2026-12-28T09:50:19Z", "release_tag": "v2.6", "release_name": "MiniCPM-V-Apps v2.6", "release_body": "## MiniCPM-V-Apps v2.6\n\n### 新增功能\n\n- **MiniCPM5-15B-A2.5B**：Android 与 HarmonyOS 接入纯文本 MoE 模型（15B 总参 / 2.5B 激活，160 路由专家 top-16），与 iOS 共用同一份 Q3_gud LES 单文件；加载时自动关闭权重 repack，保住 LES 的跨步专家视图\n- **MiniCPM-OCR 1.0**：Android 与 HarmonyOS 双端接入文档识别管线，支持标题、正文、表格、公式、印章，输出 Markdown\n- **Android QNN 加速**：视觉塔可跑在骁龙 Hexagon NPU 上，自动识别 v69 / v73 / v75 / v85 四代架构并按设备下载对应二进制；非高通平台或受限 SELinux 设备自动回退 CPU，不会崩溃\n- **线性 patch canvas**：视觉塔输入改为 `[1, 3, 14, 14336]`（1024 patch），任意长宽比的文字行保持原始分辨率，不再被压缩成方形导致字形失真\n- **HarmonyOS 版面检测**：基于 `@ohos/onnxruntime` 跑 PP-DocLayoutV3，精度与 iOS / Android 对齐，纯 CPU 推理\n\n### 模型下载\n\n- App 内 Model Management 页面可直接下载（HuggingFace 与 ModelScope 竞速）\n- MiniCPM-OCR 1.0 为三文件模型：LLM + 4x 视觉投影器 + PP-DocLayoutV3 ONNX 版面检测器\n  - HuggingFace: [tc-mb/MiniCPM-V-Apps-gguf](https://huggingface.co/tc-mb/MiniCPM-V-Apps-gguf)\n  - ModelScope: [zerg13/MiniCPM-V-Apps-gguf](https://modelscope.cn/models/zerg13/MiniCPM-V-Apps-gguf)\n- Android 额外按 SoC 下载对应的 QNN context binary（约 400 MB），存储占用请预留 2.5 GB\n- MiniCPM5-15B-A2.5B 是纯文本 MoE，只需要一个 6.75 GiB 的 LES GGUF（`MiniCPM5-15B-A2_5B-Q3_gud-LCO.gguf`）。**该文件的公开下载源还在准备中**，App 内的下载入口暂时不可用；如需试用，请自行准备好文件后放入应用模型目录\n\n### 下载\n\n| 平台 | 文件 |\n|------|------|\n| Android | MiniCPM-V-demo-Android-v2.6.apk |\n| HarmonyOS | MiniCPM-V-demo-HarmonyOS-v2.6.hap |\n| iOS | Xcode 打开项目自行 Archive（签名配置见 README） |\n\n> **HarmonyOS 注意**：当前 HAP 使用调试证书签名，只能安装到开发者账号下已登记的设备。如需在自有设备上使用，请从源码构建并用自己账号的证书重新签名；正式发布证书版本会在后续 release 补充。\n\n### Verify\n\n#### Android\n\n- `versionName` = `2.6`，`versionCode` = `18`\n- MD5: `9db90ae7388885f98c96e6a1b663e8c1`\n- Size: ~39 MB\n- ABI: `arm64-v8a`\n- Signature: APK Signature Scheme v2 + v3\n- 本包未内置 QNN 运行时（`libQnnHtp.so` / `assets/qnn/*Skel.so`），OCR 视觉塔走 CPU；需要 NPU 加速请按 README 从源码构建并放入 QAIRT 库\n\n#### HarmonyOS\n\n- `versionName` = `2.6`，`versionCode` = `11`\n- MD5: `b705174fc3b9ab641701b7c3bc711d5c`\n- Size: ~65 MB\n- ABI: `arm64-v8a`\n- 最低系统版本: HarmonyOS `6.0.2(22)`\n\n### 环境变化\n\n- HarmonyOS 端新增依赖 `@ohos/onnxruntime` 1.0.0，其 `@ohos/aki` 依赖已锁定为 1.2.26（版本不匹配会在原生侧 SIGSEGV）\n- HarmonyOS 最低 API 由 12 提升至 15（受 `@ohos/aki` 约束）", "release_date": "2026-11-12T11:02:44Z", "release_url": "https://github.com/OpenBMB/MiniCPM-V-Apps/releases/tag/v2.6", "release_prerelease": false, "release_assets": [{"name": "MiniCPM-V-demo-Android-v2.6.apk", "size": 40464204, "url": "https://github.com/OpenBMB/MiniCPM-V-Apps/releases/download/v2.6/MiniCPM-V-demo-Android-v2.6.apk"}, {"name": "MiniCPM-V-demo-HarmonyOS-v2.6.hap", "size": 68665588, "url": "https://github.com/OpenBMB/MiniCPM-V-Apps/releases/download/v2.6/MiniCPM-V-demo-HarmonyOS-v2.6.hap"}], "android_stores": [], "group": "llm", "category": "vlm", "history": [["2026-12-24T13:11:48Z", 577], ["2026-12-25T13:34:33Z", 579], ["2026-12-25T23:34:15Z", 580]], "last_pushed": "2026-12-11T08:43:26Z", "snapshots": [{"at": "2026-12-24T13:11:48Z", "stars": 577}, {"at": "2026-12-25T13:34:33Z", "stars": 579}, {"at": "2026-12-25T23:34:15Z", "stars": 580}], "langs": []};</script>
 
 </main>
 <footer>

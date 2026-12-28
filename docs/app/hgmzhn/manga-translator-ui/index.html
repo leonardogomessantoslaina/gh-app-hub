@@ -43,7 +43,7 @@
         <div>
           <h1>manga-translator-ui</h1>
           <div class="muted">hgmzhn · hgmzhn/manga-translator-ui</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v3.0.5</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -67,14 +67,77 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v3.0.5</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/hgmzhn/manga-translator-ui/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar manga-translator-ui no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Python), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Python e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/hgmzhn/manga-translator-ui.git
 cd manga-translator-ui</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/hgmzhn/manga-translator-ui/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v3.0.5</span><span class="muted">Publicado em 26/12/2026</span></div><a class="btn tiny" href="https://github.com/hgmzhn/manga-translator-ui/releases/tag/v3.0.5" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Release v3.0.5</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># v3.0.5 更新日志
+
+发布日期：2026-12-27
+
+## ✨ 新功能
+
+### AMD ROCm 10.2 后端升级（支持 RDNA 3 / 3.5 / 4 与核显）
+- Windows 与 Linux AMD 后端统一从 ROCm 7.2.1 升级至 **ROCm 10.2**（Windows 采用 PyTorch `2.15.0+rocm10.2.0`，从 AMD 官方 `whl-next` 索引按检测到的 GPU `gfx` 架构按需安装对应 `device-&lt;gfx&gt;` wheel；Linux 采用 PyTorch `2.16.0+rocm10.2`）。
+- 支持硬件大幅扩展至 RDNA 4（RX 9060 / 9070 系列）、RDNA 3.5 APU（Strix Halo 8060S / Radeon 890M / 880M / 860M / 820M）与 RDNA 3（RX 7000 / PRO W7000 及 Radeon 780M / 760M / 740M 核显）；Windows 端前置要求更新为 **Windows 11 + AMD Adrenalin 26.11.2+ 驱动**。
+- 发布便携包升级为 `manga-translator-rocm10.2-v3.0.5.7z.*`（内置消费级 RDNA 3 / 3.5 / 4 全架构目标）；安装与更新流程自动清理旧版 `rocm-sdk-devel`、`rocm-sdk-libraries-custom` 及残留 `torchaudio`。
+- 默认启用 `TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1`（防止 RF-DETR 等模型回退 O(N²) Math SDPA 导致高分辨率显存暴涨 OOM）、`MIOPEN_FIND_MODE=FAST`（大幅缩短新分辨率冷编译耗时）与 `MIOPEN_LOG_LEVEL=3`（静默无害调优库告警），均支持通过环境变量或 `.env` 覆盖。
+
+### `koharu_layout_highres` 漫画版面实例分割检测器
+- 新增基于 RF-DETR Seg 2XL 的高分辨率漫画版面检测器 `koharu_layout_highres`，支持原图像素级字形拟合与防切字扩框、连体气泡凹口切弦与距离分水岭切缝、基于字形投影的多列横竖排方向校正与行/列数估算（适配 AI 断句）及倾斜文本旋转框估算。
+- 复用自身气泡掩码与分镜排序，自动跳过 MangaLens、Kumiko 与 YOLO OBB 辅助检测；针对长条漫支持基于留白槽的分段切片与边缘感知 NMS，并接入 ModelScope 备用下载源及半精度/ROCm 兼容兜底。
+
+### Hayai OCR 升级至 v2.7 Supernova
+- 将 Hayai OCR 升级至 v2.7 Supernova 并统一选项名为 `hayai_ocr`（兼容旧配置键 `hayai_ocr_v2`），新增超大文本块自动分片识别，并在单框回退前主动释放批处理张量与异常栈避免显存残留（[#351](https://github.com/hgmzhn/manga-translator-ui/pull/351)）。
+
+### 独立文本取色模块
+- 将文本前景色/描边色估算从 OCR 解耦为独立模块（`ocr.text_color_mode`，位于高级设置），使本身不提供取色的 OCR 引擎也可稳定获取文字配色；修复切换推理设备时 48px 取色器未随目标设备重载的问题。
+
+### 页级字号一致性与气泡外独立字体
+- 新增可选排版开关「页级字号一致性」（`render.page_font_consistency`），统一整页气泡对白基准字号、保留大字标题与小字旁注差异并自动对齐连体气泡（[#366](https://github.com/hgmzhn/manga-translator-ui/pull/366)）。
+- 新增「气泡外字体」（`render.outside_bubble_font_family`），支持为气泡外旁白、拟声词等区域单独指定渲染字体。
+
+### 磨砂玻璃模糊修复器
+- 新增磨砂玻璃模糊修复器（`frosted_glass`），支持自定义模糊半径，在保留背景色彩氛围的前提下柔和覆盖原文区域（[#290](https://github.com/hgmzhn/manga-translator-ui/pull/290)）。
+
+### 编辑器透视编辑、富文本模糊与工具体验增强
+- 新增文本框透视变形编辑与富文本模糊 / 渐变模糊样式（[#326](https://github.com/hgmzhn/manga-translator-ui/pull/326)）。
+- 橡皮擦与画笔尺寸独立记忆，切换工具时自动保留各自笔刷大小（[#333](https://github.com/hgmzhn/manga-translator-ui/pull/333)）。
+- 支持多选文本框批量复制粘贴，保持组内相对几何位置并支持单次撤销/重做（[#286](https://github.com/hgmzhn/manga-translator-ui/pull/286)）。
+
+### 翻译页文件管理与实时翻译状态
+- 新增文件夹列表与图片缩略图混合浏览、勾选/拖动框选与批量清除，并支持 `Ctrl+V` 直接粘贴文件与文件夹到待翻译列表（[#353](https://github.com/hgmzhn/manga-translator-ui/pull/353)）。
+- 翻译进行中实时显示单页“已翻译”状态与译后缩略图，并同步刷新编辑器文件列表（[#336](https://github.com/hgmzhn/manga-translator-ui/pull/336)）。
+- 支持按项目字体文件名搜索和展示字体（`render.display_font_filename`）；统一重构替换规则与富文本规则编辑器，新增全选切换与选中数量反馈（[#278](https://github.com/hgmzhn/manga-translator-ui/pull/278)、[#279](https://github.com/hgmzhn/manga-translator-ui/pull/279)）。
+
+### 多语言与波斯语支持
+- 新增动态语言包发现、切换语言后全量界面即时刷新及法语（`fr_FR`）界面翻译（[#349](https://github.com/hgmzhn/manga-translator-ui/pull/349)）。
+- 新增波斯语目标语言支持，完整保留波斯语零宽不连字字符 ZWNJ（`U+200C`）并修复波斯语、阿拉伯语与拉丁文字混排时的双向显示顺序。
+
+---
+
+## 🐛 修复与改进
+
+### macOS Apple Silicon (MPS) 稳定性
+- 将 `metal` 依赖组升级至 PyTorch `2.15.0` / torchvision `0.29.2` 并串行化 MPS 模型加载，修复 macOS 上 `MetalShaderLibrary` 多线程竞态闪退问题。
+
+### 图像修复与蒙版精炼
+- 逐块修复改为按文本框合并并收敛至固定画布桶，优化裁窗规划与邻居掩码处理，并在尺寸变化时清理 CUDA cuFFT 与分配器缓存防止显存碎片暴涨（[#358](https://github.com/hgmzhn/manga-translator-ui/pull/358)）。
+- 修复兜底/替换翻译模式下的蒙版过度膨胀问题，以及 `line_protect` 保护恢复区超出原始文字蒙版范围的问题。
+- 气泡蒙版改为绑定至当前原图上下文，避免批量或并发处理时因缓存淘汰或内存复用导致蒙版错配。
+
+### 文字检测与取色准确性
+- 修复小气泡前背景色反转、实体符号块劫持主色、黑白灰度裁片描边偏色、非对称阴影缝隙及游离噪点干扰闭合轮廓取色等问题；整块框 48px 测色改用代表性单行子框减少失真。
+- 解耦倾角估算与等效单页缩放以修复长条漫旋转检测与掩码过膨；修复错落笔画引发单行假倾斜；补全 `merge_gamma` / `merge_sigma` 参数透传，并优化单字方形 CJK 框在竖排页中的方向对齐。
+
+### 排版、字体与渲染
+- 小字号描边改用矢量路径描边提升边缘清晰度；未设置描边色时跳过竖排描边光栅化以减少开销。
+- 优化智能气泡排版最大内接矩形搜索与气泡外文本回退换行；防止边缘擦边文本与极小碎片劫持页级字号，气泡蒙版裁切挤压时回退气泡中心；限制中文语义断句切分搜索空间避免极端长句 OOM。
+- 默认竖排富文本旋转规则补充 ASCII 波浪号 `~` 与日文波浪号 `〜`；统一含逗号及下行字母的拉丁文横排行距（[#344](https://github.com/hgmzhn/manga-translator-ui/pull/344)）；修复横排行距与纵中横（TCY）间距随描边宽度增大的问题（[#282](https://github.com/hgmzhn/manga-translator-ui/pull/282)）。
+- 统一排版方向选项（`auto`/`h`/`v`，兼容旧方案 `hr`/`vr`）、字号设置与富文</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-cpu-v3.0.5.7z.001" download rel="noopener">⬇ manga-translator-cpu-v3.0.5.7z.001</a><span class="muted">1,3 GB</span></li><li class="asset-item"><a href="https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-cuda12.6-v3.0.5.7z.001" download rel="noopener">⬇ manga-translator-cuda12.6-v3.0.5.7z.001</a><span class="muted">1,9 GB</span></li><li class="asset-item"><a href="https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-cuda12.6-v3.0.5.7z.002" download rel="noopener">⬇ manga-translator-cuda12.6-v3.0.5.7z.002</a><span class="muted">868,6 MB</span></li><li class="asset-item"><a href="https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-cuda13.0-v3.0.5.7z.001" download rel="noopener">⬇ manga-translator-cuda13.0-v3.0.5.7z.001</a><span class="muted">1,9 GB</span></li><li class="asset-item"><a href="https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-cuda13.0-v3.0.5.7z.002" download rel="noopener">⬇ manga-translator-cuda13.0-v3.0.5.7z.002</a><span class="muted">1,0 GB</span></li><li class="asset-item"><a href="https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-rocm10.2-v3.0.5.7z.001" download rel="noopener">⬇ manga-translator-rocm10.2-v3.0.5.7z.001</a><span class="muted">1,9 GB</span></li><li class="asset-item"><a href="https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-rocm10.2-v3.0.5.7z.002" download rel="noopener">⬇ manga-translator-rocm10.2-v3.0.5.7z.002</a><span class="muted">1,9 GB</span></li><li class="asset-item"><a href="https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-rocm10.2-v3.0.5.7z.003" download rel="noopener">⬇ manga-translator-rocm10.2-v3.0.5.7z.003</a><span class="muted">582,8 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -104,7 +167,7 @@ cd manga-translator-ui</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/hgmzhn/manga-translator-ui" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "hgmzhn/manga-translator-ui", "name": "manga-translator-ui", "owner": "hgmzhn", "description": "基于manga-image-translator 实现的开源漫画AI翻译桌面工具。支持日、韩、英文漫画自动处理，集成OpenAl、Gemini等多翻译引擎；实现OCR文字检测、原文擦除、AI翻译、图像修复、译文排版完整链路，自带可视化编辑器，支持自定义文本样式，一键部署开箱即用。", "html_url": "https://github.com/hgmzhn/manga-translator-ui", "homepage": "", "stars": 3471, "forks": 172, "language": "Python", "topics": ["automated-translation", "comic-translation", "gemini", "image-translator", "machine-translation", "manga-translato", "ocr", "openai", "python", "scanlation"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/229518766?v=4", "source": "auto", "first_seen": "2026-12-28T07:55:02Z", "last_synced": "2026-12-28T07:55:02Z", "last_pushed": "2026-12-28T07:41:21Z", "created_at": "2025-08-30T19:43:04Z", "updated_at": "2026-12-28T02:27:53Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 3471, "forks": 172, "issues": 23, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "hgmzhn/manga-translator-ui", "name": "manga-translator-ui", "owner": "hgmzhn", "description": "基于manga-image-translator 实现的开源漫画AI翻译桌面工具。支持日、韩、英文漫画自动处理，集成OpenAl、Gemini等多翻译引擎；实现OCR文字检测、原文擦除、AI翻译、图像修复、译文排版完整链路，自带可视化编辑器，支持自定义文本样式，一键部署开箱即用。", "html_url": "https://github.com/hgmzhn/manga-translator-ui", "homepage": "", "stars": 3471, "forks": 172, "language": "Python", "topics": ["automated-translation", "comic-translation", "gemini", "image-translator", "machine-translation", "manga-translato", "ocr", "openai", "python", "scanlation"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/229518766?v=4", "source": "auto", "first_seen": "2026-12-28T07:55:02Z", "last_synced": "2026-12-28T07:55:02Z", "last_pushed": "2026-12-28T07:41:21Z", "created_at": "2025-08-30T19:43:04Z", "updated_at": "2026-12-28T02:27:53Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T09:47:17Z", "release_tag": "v3.0.5", "release_name": "Release v3.0.5", "release_body": "# v3.0.5 更新日志\r\n\r\n发布日期：2026-12-27\r\n\r\n## ✨ 新功能\r\n\r\n### AMD ROCm 10.2 后端升级（支持 RDNA 3 / 3.5 / 4 与核显）\r\n- Windows 与 Linux AMD 后端统一从 ROCm 7.2.1 升级至 **ROCm 10.2**（Windows 采用 PyTorch `2.15.0+rocm10.2.0`，从 AMD 官方 `whl-next` 索引按检测到的 GPU `gfx` 架构按需安装对应 `device-<gfx>` wheel；Linux 采用 PyTorch `2.16.0+rocm10.2`）。\r\n- 支持硬件大幅扩展至 RDNA 4（RX 9060 / 9070 系列）、RDNA 3.5 APU（Strix Halo 8060S / Radeon 890M / 880M / 860M / 820M）与 RDNA 3（RX 7000 / PRO W7000 及 Radeon 780M / 760M / 740M 核显）；Windows 端前置要求更新为 **Windows 11 + AMD Adrenalin 26.11.2+ 驱动**。\r\n- 发布便携包升级为 `manga-translator-rocm10.2-v3.0.5.7z.*`（内置消费级 RDNA 3 / 3.5 / 4 全架构目标）；安装与更新流程自动清理旧版 `rocm-sdk-devel`、`rocm-sdk-libraries-custom` 及残留 `torchaudio`。\r\n- 默认启用 `TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1`（防止 RF-DETR 等模型回退 O(N²) Math SDPA 导致高分辨率显存暴涨 OOM）、`MIOPEN_FIND_MODE=FAST`（大幅缩短新分辨率冷编译耗时）与 `MIOPEN_LOG_LEVEL=3`（静默无害调优库告警），均支持通过环境变量或 `.env` 覆盖。\r\n\r\n### `koharu_layout_highres` 漫画版面实例分割检测器\r\n- 新增基于 RF-DETR Seg 2XL 的高分辨率漫画版面检测器 `koharu_layout_highres`，支持原图像素级字形拟合与防切字扩框、连体气泡凹口切弦与距离分水岭切缝、基于字形投影的多列横竖排方向校正与行/列数估算（适配 AI 断句）及倾斜文本旋转框估算。\r\n- 复用自身气泡掩码与分镜排序，自动跳过 MangaLens、Kumiko 与 YOLO OBB 辅助检测；针对长条漫支持基于留白槽的分段切片与边缘感知 NMS，并接入 ModelScope 备用下载源及半精度/ROCm 兼容兜底。\r\n\r\n### Hayai OCR 升级至 v2.7 Supernova\r\n- 将 Hayai OCR 升级至 v2.7 Supernova 并统一选项名为 `hayai_ocr`（兼容旧配置键 `hayai_ocr_v2`），新增超大文本块自动分片识别，并在单框回退前主动释放批处理张量与异常栈避免显存残留（[#351](https://github.com/hgmzhn/manga-translator-ui/pull/351)）。\r\n\r\n### 独立文本取色模块\r\n- 将文本前景色/描边色估算从 OCR 解耦为独立模块（`ocr.text_color_mode`，位于高级设置），使本身不提供取色的 OCR 引擎也可稳定获取文字配色；修复切换推理设备时 48px 取色器未随目标设备重载的问题。\r\n\r\n### 页级字号一致性与气泡外独立字体\r\n- 新增可选排版开关「页级字号一致性」（`render.page_font_consistency`），统一整页气泡对白基准字号、保留大字标题与小字旁注差异并自动对齐连体气泡（[#366](https://github.com/hgmzhn/manga-translator-ui/pull/366)）。\r\n- 新增「气泡外字体」（`render.outside_bubble_font_family`），支持为气泡外旁白、拟声词等区域单独指定渲染字体。\r\n\r\n### 磨砂玻璃模糊修复器\r\n- 新增磨砂玻璃模糊修复器（`frosted_glass`），支持自定义模糊半径，在保留背景色彩氛围的前提下柔和覆盖原文区域（[#290](https://github.com/hgmzhn/manga-translator-ui/pull/290)）。\r\n\r\n### 编辑器透视编辑、富文本模糊与工具体验增强\r\n- 新增文本框透视变形编辑与富文本模糊 / 渐变模糊样式（[#326](https://github.com/hgmzhn/manga-translator-ui/pull/326)）。\r\n- 橡皮擦与画笔尺寸独立记忆，切换工具时自动保留各自笔刷大小（[#333](https://github.com/hgmzhn/manga-translator-ui/pull/333)）。\r\n- 支持多选文本框批量复制粘贴，保持组内相对几何位置并支持单次撤销/重做（[#286](https://github.com/hgmzhn/manga-translator-ui/pull/286)）。\r\n\r\n### 翻译页文件管理与实时翻译状态\r\n- 新增文件夹列表与图片缩略图混合浏览、勾选/拖动框选与批量清除，并支持 `Ctrl+V` 直接粘贴文件与文件夹到待翻译列表（[#353](https://github.com/hgmzhn/manga-translator-ui/pull/353)）。\r\n- 翻译进行中实时显示单页“已翻译”状态与译后缩略图，并同步刷新编辑器文件列表（[#336](https://github.com/hgmzhn/manga-translator-ui/pull/336)）。\r\n- 支持按项目字体文件名搜索和展示字体（`render.display_font_filename`）；统一重构替换规则与富文本规则编辑器，新增全选切换与选中数量反馈（[#278](https://github.com/hgmzhn/manga-translator-ui/pull/278)、[#279](https://github.com/hgmzhn/manga-translator-ui/pull/279)）。\r\n\r\n### 多语言与波斯语支持\r\n- 新增动态语言包发现、切换语言后全量界面即时刷新及法语（`fr_FR`）界面翻译（[#349](https://github.com/hgmzhn/manga-translator-ui/pull/349)）。\r\n- 新增波斯语目标语言支持，完整保留波斯语零宽不连字字符 ZWNJ（`U+200C`）并修复波斯语、阿拉伯语与拉丁文字混排时的双向显示顺序。\r\n\r\n---\r\n\r\n## 🐛 修复与改进\r\n\r\n### macOS Apple Silicon (MPS) 稳定性\r\n- 将 `metal` 依赖组升级至 PyTorch `2.15.0` / torchvision `0.29.2` 并串行化 MPS 模型加载，修复 macOS 上 `MetalShaderLibrary` 多线程竞态闪退问题。\r\n\r\n### 图像修复与蒙版精炼\r\n- 逐块修复改为按文本框合并并收敛至固定画布桶，优化裁窗规划与邻居掩码处理，并在尺寸变化时清理 CUDA cuFFT 与分配器缓存防止显存碎片暴涨（[#358](https://github.com/hgmzhn/manga-translator-ui/pull/358)）。\r\n- 修复兜底/替换翻译模式下的蒙版过度膨胀问题，以及 `line_protect` 保护恢复区超出原始文字蒙版范围的问题。\r\n- 气泡蒙版改为绑定至当前原图上下文，避免批量或并发处理时因缓存淘汰或内存复用导致蒙版错配。\r\n\r\n### 文字检测与取色准确性\r\n- 修复小气泡前背景色反转、实体符号块劫持主色、黑白灰度裁片描边偏色、非对称阴影缝隙及游离噪点干扰闭合轮廓取色等问题；整块框 48px 测色改用代表性单行子框减少失真。\r\n- 解耦倾角估算与等效单页缩放以修复长条漫旋转检测与掩码过膨；修复错落笔画引发单行假倾斜；补全 `merge_gamma` / `merge_sigma` 参数透传，并优化单字方形 CJK 框在竖排页中的方向对齐。\r\n\r\n### 排版、字体与渲染\r\n- 小字号描边改用矢量路径描边提升边缘清晰度；未设置描边色时跳过竖排描边光栅化以减少开销。\r\n- 优化智能气泡排版最大内接矩形搜索与气泡外文本回退换行；防止边缘擦边文本与极小碎片劫持页级字号，气泡蒙版裁切挤压时回退气泡中心；限制中文语义断句切分搜索空间避免极端长句 OOM。\r\n- 默认竖排富文本旋转规则补充 ASCII 波浪号 `~` 与日文波浪号 `〜`；统一含逗号及下行字母的拉丁文横排行距（[#344](https://github.com/hgmzhn/manga-translator-ui/pull/344)）；修复横排行距与纵中横（TCY）间距随描边宽度增大的问题（[#282](https://github.com/hgmzhn/manga-translator-ui/pull/282)）。\r\n- 统一排版方向选项（`auto`/`h`/`v`，兼容旧方案 `hr`/`vr`）、字号设置与富文", "release_date": "2026-12-26T20:46:00Z", "release_url": "https://github.com/hgmzhn/manga-translator-ui/releases/tag/v3.0.5", "release_prerelease": 0, "release_assets": [{"name": "manga-translator-cpu-v3.0.5.7z.001", "size": 1414061955, "url": "https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-cpu-v3.0.5.7z.001"}, {"name": "manga-translator-cuda12.6-v3.0.5.7z.001", "size": 2086666240, "url": "https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-cuda12.6-v3.0.5.7z.001"}, {"name": "manga-translator-cuda12.6-v3.0.5.7z.002", "size": 910768328, "url": "https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-cuda12.6-v3.0.5.7z.002"}, {"name": "manga-translator-cuda13.0-v3.0.5.7z.001", "size": 2086666240, "url": "https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-cuda13.0-v3.0.5.7z.001"}, {"name": "manga-translator-cuda13.0-v3.0.5.7z.002", "size": 1099774549, "url": "https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-cuda13.0-v3.0.5.7z.002"}, {"name": "manga-translator-rocm10.2-v3.0.5.7z.001", "size": 2086666240, "url": "https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-rocm10.2-v3.0.5.7z.001"}, {"name": "manga-translator-rocm10.2-v3.0.5.7z.002", "size": 2086666240, "url": "https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-rocm10.2-v3.0.5.7z.002"}, {"name": "manga-translator-rocm10.2-v3.0.5.7z.003", "size": 611112102, "url": "https://github.com/hgmzhn/manga-translator-ui/releases/download/v3.0.5/manga-translator-rocm10.2-v3.0.5.7z.003"}], "android_stores": [], "snapshots": [{"stars": 3471, "forks": 172, "issues": 23, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>

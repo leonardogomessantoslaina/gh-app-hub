@@ -43,7 +43,7 @@
         <div>
           <h1>playwright</h1>
           <div class="muted">oss-invisible · oss-invisible/playwright</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v79.67.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -55,11 +55,11 @@
       </div>
     </div>
     <div class="metrics">
-      <div class="metric"><b>★ 2.741</b><span>estrelas</span></div>
+      <div class="metric"><b>★ 2.745</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 302</b><span>forks</span></div>
       <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>—</b><span>licença</span></div>
-      <div class="metric"><b>27/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
       <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
     </div>
   </div>
@@ -67,14 +67,62 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v79.67.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/oss-invisible/playwright/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar playwright no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Python), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Python e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/oss-invisible/playwright.git
 cd playwright</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/oss-invisible/playwright/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v79.67.0</span><span class="muted">Publicado em 25/12/2026</span></div><a class="btn tiny" href="https://github.com/oss-invisible/playwright/releases/tag/v79.67.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">### If you keep fixed identities, read this
+- The same seed gives the same screen, GPU and machine as in 77, but some readings change: the WebGL drawing, audio latency and audio
+  hash, AV1 answers, and the path the mouse takes.
+
+### Changed
+- Pages see the fonts of a Windows installation: the names they ask for, the text they measure and the CSS generic families answer as in
+  Firefox on Windows.
+- Behind a proxy, the lookup of a site's name is now the DNS phase of the new connection, so the timings a page reads are those of a
+  user at home.
+- Pins invisible-core 79.93.0 on the engine firefox-79 (Firefox 159.0).
+- The WebGL noise is now in what is drawn, not in the reading: shader values move by less than a pixel, and every way of reading the
+  canvas gives the same bytes. WebGPU has no noise any more.
+- Each seed has its own WebGL noise value, instead of one of eight shared by everyone.
+- The audio latency a page reads now comes from the seed.
+- On a graphics card without an AV1 decoder, a page is now told that AV1 is not power efficient.
+- The mouse of a session now moves like one person in every tab and gesture.
+- `bypass_csp=True` no longer switches the page's Content Security Policy off: it stays in force, and only what your code adds gets
+  through, a data block (`application/json`) included; an import map given as `content` is refused with an error.
+- The browser no longer asks a STUN server of its own each time the proxy exit changes.
+- No motion or orientation sensor event of the machine reaches a page.
+- `page.mouse.wheel` scrolls whole notches, at least one.
+- A time zone that no Windows PC shows, a profile folder that Windows Firefox cannot start from, and pinned values the browser cannot
+  honour (processors, contrast, text rendering, disk) are refused with an error.
+- A `hardware.storage_quota_mb` below 10 is refused, and so are a quota and a disk size that disagree.
+
+### Added
+- On Linux (x86_64), H.264 and AAC play with no codec library installed on the system.
+- Audio plays on a machine with no sound device: the audio clock advances and `&lt;audio&gt;` reaches its end.
+- The PlayReady key system names are answered as Firefox on Windows answers them.
+- `storage_state()` now saves the `localStorage` of every origin the session visited, and `set_storage_state()` and
+  `new_context(storage_state=)` put it back. A state that holds IndexedDB is refused with an error.
+
+### Fixed
+
+- A call in progress when a page crashes says &quot;Page crashed&quot;, not that the page was closed.
+- Behind a proxy, requests to a new site, and to a second name of its certificate, share one HTTP/2 connection, as on a direct connection.
+- `event.timeStamp` of a mouse, wheel or key event is the moment the event was born, also when the machine pauses.
+- A frame or a page that moves to another process is always reported to the client, and its `goto` ends with the page it loaded.
+- A page brought to the front draws.
+- After a still moment, `requestAnimationFrame` ticks on the display grid, as in Firefox on Windows.
+- Sites that use ECH open behind a proxy that refuses its outer name: behind a proxy no ECH is sent, a direct connection keeps it.
+- A click, a hover or a check on an element that a scrolling list or panel hides now scrolls it into view first. It timed out,
+  because the element counted as visible when its place was inside the window.
+- `request.response()` now waits for the response while the server holds it back, instead of answering `None`. It answers `None` when
+  the request fails, and raises when the page is closed or has crashed.
+- `set_content()` waits for the load of the document it wrote; it could return before it.
+- A response header sent more than once (other than cookies) is listed once per line in `headers_array()`, not joined with &quot;, &quot;.
+- `keyboard.insert_text` carries its times as the keys do, so after a stall of the client the text is not dated at its delivery.
+- Behind a proxy, a page opens also when the DNS-over-HTTPS server</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/oss-invisible/playwright/releases/download/v79.67.0/invisible_playwright-79.67.0-py3-none-any.whl" download rel="noopener">⬇ invisible_playwright-79.67.0-py3-none-any.whl</a><span class="muted">733 KB</span></li><li class="asset-item"><a href="https://github.com/oss-invisible/playwright/releases/download/v79.67.0/invisible_playwright-79.67.0.tar.gz" download rel="noopener">⬇ invisible_playwright-79.67.0.tar.gz</a><span class="muted">5,9 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -93,9 +141,9 @@ cd playwright</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 2.741 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 2.745 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -104,7 +152,7 @@ cd playwright</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/oss-invisible/playwright" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "oss-invisible/playwright", "name": "playwright", "owner": "oss-invisible", "description": "invisible playwright: Playwright that anti-bots cannot see, so no captchas: same API, anti-detect stealth headless Firefox, undetected fingerprint, bypass bot detection, Python web scraping and browser automation.", "html_url": "https://github.com/oss-invisible/playwright", "homepage": "", "stars": 2741, "forks": 302, "language": "Python", "topics": ["akamai", "anti-detect-browser", "antidetect-browser", "bot-detection", "browser-automation", "browser-fingerprinting", "cloudflare", "datadome", "firefox", "headless-browser", "perimeterx", "playwright", "python", "recaptcha", "scraping", "stealth", "stealth-browser", "web-automation", "web-scraping", "webscraping"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/356002398?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:49Z", "last_synced": "2026-12-27T22:51:51Z", "last_pushed": "2026-12-27T22:44:47Z", "created_at": "2026-05-13T05:04:33Z", "updated_at": "2026-12-27T21:52:55Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 2741, "forks": 302, "issues": 5, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "oss-invisible/playwright", "name": "playwright", "owner": "oss-invisible", "description": "invisible playwright: Playwright that anti-bots cannot see, so no captchas: same API, anti-detect stealth headless Firefox, undetected fingerprint, bypass bot detection, Python web scraping and browser automation.", "html_url": "https://github.com/oss-invisible/playwright", "homepage": "", "stars": 2745, "forks": 302, "language": "Python", "topics": ["akamai", "anti-detect-browser", "antidetect-browser", "bot-detection", "browser-automation", "browser-fingerprinting", "cloudflare", "datadome", "firefox", "headless-browser", "perimeterx", "playwright", "python", "recaptcha", "scraping", "stealth", "stealth-browser", "web-automation", "web-scraping", "webscraping"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/356002398?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:49Z", "last_synced": "2026-12-28T09:47:45Z", "last_pushed": "2026-12-28T09:09:18Z", "created_at": "2026-05-13T05:04:33Z", "updated_at": "2026-12-28T09:44:04Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T09:48:49Z", "release_tag": "v79.67.0", "release_name": "v79.67.0", "release_body": "### If you keep fixed identities, read this\n- The same seed gives the same screen, GPU and machine as in 77, but some readings change: the WebGL drawing, audio latency and audio\n  hash, AV1 answers, and the path the mouse takes.\n\n### Changed\n- Pages see the fonts of a Windows installation: the names they ask for, the text they measure and the CSS generic families answer as in\n  Firefox on Windows.\n- Behind a proxy, the lookup of a site's name is now the DNS phase of the new connection, so the timings a page reads are those of a\n  user at home.\n- Pins invisible-core 79.93.0 on the engine firefox-79 (Firefox 159.0).\n- The WebGL noise is now in what is drawn, not in the reading: shader values move by less than a pixel, and every way of reading the\n  canvas gives the same bytes. WebGPU has no noise any more.\n- Each seed has its own WebGL noise value, instead of one of eight shared by everyone.\n- The audio latency a page reads now comes from the seed.\n- On a graphics card without an AV1 decoder, a page is now told that AV1 is not power efficient.\n- The mouse of a session now moves like one person in every tab and gesture.\n- `bypass_csp=True` no longer switches the page's Content Security Policy off: it stays in force, and only what your code adds gets\n  through, a data block (`application/json`) included; an import map given as `content` is refused with an error.\n- The browser no longer asks a STUN server of its own each time the proxy exit changes.\n- No motion or orientation sensor event of the machine reaches a page.\n- `page.mouse.wheel` scrolls whole notches, at least one.\n- A time zone that no Windows PC shows, a profile folder that Windows Firefox cannot start from, and pinned values the browser cannot\n  honour (processors, contrast, text rendering, disk) are refused with an error.\n- A `hardware.storage_quota_mb` below 10 is refused, and so are a quota and a disk size that disagree.\n\n### Added\n- On Linux (x86_64), H.264 and AAC play with no codec library installed on the system.\n- Audio plays on a machine with no sound device: the audio clock advances and `<audio>` reaches its end.\n- The PlayReady key system names are answered as Firefox on Windows answers them.\n- `storage_state()` now saves the `localStorage` of every origin the session visited, and `set_storage_state()` and\n  `new_context(storage_state=)` put it back. A state that holds IndexedDB is refused with an error.\n\n### Fixed\n\n- A call in progress when a page crashes says \"Page crashed\", not that the page was closed.\n- Behind a proxy, requests to a new site, and to a second name of its certificate, share one HTTP/2 connection, as on a direct connection.\n- `event.timeStamp` of a mouse, wheel or key event is the moment the event was born, also when the machine pauses.\n- A frame or a page that moves to another process is always reported to the client, and its `goto` ends with the page it loaded.\n- A page brought to the front draws.\n- After a still moment, `requestAnimationFrame` ticks on the display grid, as in Firefox on Windows.\n- Sites that use ECH open behind a proxy that refuses its outer name: behind a proxy no ECH is sent, a direct connection keeps it.\n- A click, a hover or a check on an element that a scrolling list or panel hides now scrolls it into view first. It timed out,\n  because the element counted as visible when its place was inside the window.\n- `request.response()` now waits for the response while the server holds it back, instead of answering `None`. It answers `None` when\n  the request fails, and raises when the page is closed or has crashed.\n- `set_content()` waits for the load of the document it wrote; it could return before it.\n- A response header sent more than once (other than cookies) is listed once per line in `headers_array()`, not joined with \", \".\n- `keyboard.insert_text` carries its times as the keys do, so after a stall of the client the text is not dated at its delivery.\n- Behind a proxy, a page opens also when the DNS-over-HTTPS server ", "release_date": "2026-12-25T22:38:32Z", "release_url": "https://github.com/oss-invisible/playwright/releases/tag/v79.67.0", "release_prerelease": 0, "release_assets": [{"name": "invisible_playwright-79.67.0-py3-none-any.whl", "size": 750511, "url": "https://github.com/oss-invisible/playwright/releases/download/v79.67.0/invisible_playwright-79.67.0-py3-none-any.whl"}, {"name": "invisible_playwright-79.67.0.tar.gz", "size": 6145359, "url": "https://github.com/oss-invisible/playwright/releases/download/v79.67.0/invisible_playwright-79.67.0.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 2741, "forks": 302, "issues": 5, "at": "2026-12-27T22:51:33Z"}, {"stars": 2745, "forks": 302, "issues": 6, "at": "2026-12-28T09:47:29Z"}], "langs": []};</script>
 
 </main>
 <footer>

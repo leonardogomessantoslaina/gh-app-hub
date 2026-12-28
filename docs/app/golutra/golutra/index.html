@@ -43,7 +43,7 @@
         <div>
           <h1>golutra</h1>
           <div class="muted">golutra · golutra/golutra</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.3.6</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -67,12 +67,95 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.3.6</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/golutra/golutra/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar golutra como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://www.golutra.com" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir golutra no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de golutra aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/golutra/golutra/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.3.6</span><span class="muted">Publicado em 20/12/2026</span></div><a class="btn tiny" href="https://github.com/golutra/golutra/releases/tag/v0.3.6" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## 更新说明
+
+&gt; [!WARNING]
+&gt; **升级前请先备份 Golutra Agent 数据**
+&gt;
+&gt; Golutra Agent 4.0.2 首次打开兼容的旧数据库时，会自动将其升级到 schema 10。升级后，4.0.1 将无法再读取该数据库。
+&gt;
+&gt; - 关闭所有共用该数据目录的 Agent 实例。
+&gt; - 备份整个数据目录，默认路径为 `~/.golutra-agent`。
+&gt; - 如果 npm 版也使用该目录，请同步将其升级到 4.0.2。
+
+### 1. 聊天与文件预览
+
+- 在聊天中打开 HTML 文件，可直接预览网页，切换到源码视图后可编辑并保存。
+- 点击消息正文中的文件路径即可预览文件。改进了中文编码处理和含空格路径的识别。
+- Markdown 消息支持复制整条原文，也可单独复制某个代码块。
+
+### 2. 终端与消息派发
+
+- 提高 macOS 服务进程的文件描述符上限，减少大量终端并发时的连接失败和消息投递状态不明问题。
+- 改进 Windows 上 Codex 首次启动和自动发送流程，减少消息停在输入框、需要手动按回车发送的情况。
+- 修复普通终端误显示成员收件提示的问题。
+
+### 3. 远程连接与桌面体验
+
+- 修复通过官方 Web 端远程连接时本人头像显示错误，以及历史消息仍显示旧头像的问题。
+- 优化窗口缩放和窄窗口下的拖动体验。
+- 修复从 Stable 版内置终端启动 Dev 版时误激活 Stable 版的问题。
+
+### 4. 内置工具
+
+- Golutra Agent 升级至 4.0.2，飞书 CLI 升级至 1.0.101。
+- 在 Web 端，可为当前连接的主机选择内置 Agent 或该主机上通过 npm 安装的 Agent。
+
+### 安装与部署
+
+- Windows x64 新增 EXE 安装包，也可继续使用 MSI 安装包。
+- Web Server 部署包在 Windows 上使用 ZIP，Linux 上使用 tar.gz，macOS 上使用 7z。
+
+## Release notes
+
+&gt; [!WARNING]
+&gt; **Back up your Golutra Agent data before upgrading**
+&gt;
+&gt; The first time Golutra Agent 4.0.2 opens a compatible older database, it automatically upgrades the database to schema 10. Version 4.0.1 can no longer read it after the upgrade.
+&gt;
+&gt; - Close all Agent instances that share the data directory.
+&gt; - Back up the entire data directory. The default path is `~/.golutra-agent`.
+&gt; - If the npm installation uses the same directory, upgrade it to 4.0.2 at the same time.
+
+### 1. Chat and file previews
+
+- Preview HTML files as web pages directly in chat. Switch to source view to edit and save the HTML.
+- Click a file path in a message to preview the file. Golutra now handles Chinese text encodings and paths containing spaces more reliably.
+- Copy the full source of a Markdown message or just one code block.
+
+### 2. Terminals and message delivery
+
+- Raised the file descriptor limit for the macOS service to reduce connection failures and uncertain delivery status when many terminals run at once.
+- Improved first launch and automatic sending for Codex on Windows. Messages are less likely to stay in the input box until you press Enter.
+- Fixed an issue that caused regular terminals to display member inbox notifications.
+
+### 3. Remote connections and desktop windows
+
+- Fixed incorrect display of your own avatar during remote sessions in the official web client. Older messages now show your current avatar.
+- Improved window resizing and dragging in narrow windows.
+- Fixed an issue where launching Dev from the built-in terminal in Stable activated Stable instead.
+
+### 4. Built-in tools
+
+- Updated Golutra Agent to 4.0.2 and the Feishu CLI to 1.0.101.
+- In the web client, choose the built-in Agent or the Agent installed via npm on the connected host.
+
+### Installation and deployment
+
+- Windows x64 now offers both EXE and MSI installers.
+- Web Server packages use ZIP for Windows, tar.gz for Linux, and 7z for macOS.
+
+## Web Server 部署包 / Server downloads
+
+- [macOS · Apple Silicon](https://github.com/golutra/golutra/releases/download/v0.3.6/golutra-server-0.3.6-aarch64-apple-darwin.7z)
+- [macOS · Intel](https://github.com/golutra/golutra/releases/download/v0.3.6/golutra-server-0.3.6-x86_64-apple-darwin.7z)
+- [Windows · x86_64](https://github.com/golutra/golutra/releases/download/v0.3.6/golutra-server-0.3.6-x86_64-pc-windows-msvc.zip)
+- [Linux · x86_64](https://github.com/golutra/golutra/releases/download/v0.3.6/golutra-server-0.3.6-x86_64-unknown-linux-gnu.tar.gz)</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_darwin_aarch64.dmg" download rel="noopener">⬇ golutra_darwin_aarch64.dmg</a><span class="muted">93,5 MB</span></li><li class="asset-item"><a href="https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_darwin_x86_64.dmg" download rel="noopener">⬇ golutra_darwin_x86_64.dmg</a><span class="muted">101,6 MB</span></li><li class="asset-item"><a href="https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_linux_aarch64.AppImage" download rel="noopener">⬇ golutra_linux_aarch64.AppImage</a><span class="muted">158,5 MB</span></li><li class="asset-item"><a href="https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_linux_aarch64.deb" download rel="noopener">⬇ golutra_linux_aarch64.deb</a><span class="muted">98,6 MB</span></li><li class="asset-item"><a href="https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_linux_x86_64.AppImage" download rel="noopener">⬇ golutra_linux_x86_64.AppImage</a><span class="muted">165,5 MB</span></li><li class="asset-item"><a href="https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_linux_x86_64.deb" download rel="noopener">⬇ golutra_linux_x86_64.deb</a><span class="muted">102,4 MB</span></li><li class="asset-item"><a href="https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_windows_aarch64.msi" download rel="noopener">⬇ golutra_windows_aarch64.msi</a><span class="muted">87,8 MB</span></li><li class="asset-item"><a href="https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_windows_x86_64.exe" download rel="noopener">⬇ golutra_windows_x86_64.exe</a><span class="muted">66,1 MB</span></li><li class="asset-item"><a href="https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_windows_x86_64.msi" download rel="noopener">⬇ golutra_windows_x86_64.msi</a><span class="muted">94,6 MB</span></li><li class="asset-item"><a href="https://github.com/golutra/golutra/releases/download/v0.3.6/golutra-server-0.3.6-aarch64-apple-darwin.7z" download rel="noopener">⬇ golutra-server-0.3.6-aarch64-apple-darwin.7z</a><span class="muted">55,0 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -91,7 +174,7 @@
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 3.894 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">4 leituras · 3.894 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -102,7 +185,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.golutra.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "golutra/golutra", "name": "golutra", "owner": "golutra", "description": "Multi-agent AI orchestration platform for automation, workflows, and developer tools. Golutra transforms Codex, Claude Code, and OpenClaw into a unified agent system with parallel execution, task orchestration, long-running workflows, and AI productivity workspace.", "html_url": "https://github.com/golutra/golutra", "homepage": "https://www.golutra.com", "stars": 3894, "forks": 435, "language": "Rust", "topics": ["agent", "ai", "automation", "chatgpt", "claude", "claude-code", "codex", "codex-cli", "desktop-app", "developer", "developer-tools", "gemini", "multi-agent", "openai", "openclaw", "opencode", "orchestration", "productivity", "qwen-coder", "workflows"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/255504227?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:28Z", "last_synced": "2026-12-28T07:55:50Z", "last_pushed": "2026-12-20T15:31:57Z", "created_at": "2026-02-15T11:49:39Z", "updated_at": "2026-12-28T05:16:56Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 3894, "forks": 435, "issues": 47, "at": "2026-12-27T22:52:19Z"}, {"stars": 3894, "forks": 435, "issues": 47, "at": "2026-12-28T02:48:50Z"}, {"stars": 3894, "forks": 435, "issues": 47, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "golutra/golutra", "name": "golutra", "owner": "golutra", "description": "Multi-agent AI orchestration platform for automation, workflows, and developer tools. Golutra transforms Codex, Claude Code, and OpenClaw into a unified agent system with parallel execution, task orchestration, long-running workflows, and AI productivity workspace.", "html_url": "https://github.com/golutra/golutra", "homepage": "https://www.golutra.com", "stars": 3894, "forks": 435, "language": "Rust", "topics": ["agent", "ai", "automation", "chatgpt", "claude", "claude-code", "codex", "codex-cli", "desktop-app", "developer", "developer-tools", "gemini", "multi-agent", "openai", "openclaw", "opencode", "orchestration", "productivity", "qwen-coder", "workflows"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/255504227?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:28Z", "last_synced": "2026-12-28T09:48:37Z", "last_pushed": "2026-12-20T15:31:57Z", "created_at": "2026-02-15T11:49:39Z", "updated_at": "2026-12-28T05:16:56Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T09:47:02Z", "release_tag": "v0.3.6", "release_name": "v0.3.6", "release_body": "## 更新说明\n\n> [!WARNING]\n> **升级前请先备份 Golutra Agent 数据**\n>\n> Golutra Agent 4.0.2 首次打开兼容的旧数据库时，会自动将其升级到 schema 10。升级后，4.0.1 将无法再读取该数据库。\n>\n> - 关闭所有共用该数据目录的 Agent 实例。\n> - 备份整个数据目录，默认路径为 `~/.golutra-agent`。\n> - 如果 npm 版也使用该目录，请同步将其升级到 4.0.2。\n\n### 1. 聊天与文件预览\n\n- 在聊天中打开 HTML 文件，可直接预览网页，切换到源码视图后可编辑并保存。\n- 点击消息正文中的文件路径即可预览文件。改进了中文编码处理和含空格路径的识别。\n- Markdown 消息支持复制整条原文，也可单独复制某个代码块。\n\n### 2. 终端与消息派发\n\n- 提高 macOS 服务进程的文件描述符上限，减少大量终端并发时的连接失败和消息投递状态不明问题。\n- 改进 Windows 上 Codex 首次启动和自动发送流程，减少消息停在输入框、需要手动按回车发送的情况。\n- 修复普通终端误显示成员收件提示的问题。\n\n### 3. 远程连接与桌面体验\n\n- 修复通过官方 Web 端远程连接时本人头像显示错误，以及历史消息仍显示旧头像的问题。\n- 优化窗口缩放和窄窗口下的拖动体验。\n- 修复从 Stable 版内置终端启动 Dev 版时误激活 Stable 版的问题。\n\n### 4. 内置工具\n\n- Golutra Agent 升级至 4.0.2，飞书 CLI 升级至 1.0.101。\n- 在 Web 端，可为当前连接的主机选择内置 Agent 或该主机上通过 npm 安装的 Agent。\n\n### 安装与部署\n\n- Windows x64 新增 EXE 安装包，也可继续使用 MSI 安装包。\n- Web Server 部署包在 Windows 上使用 ZIP，Linux 上使用 tar.gz，macOS 上使用 7z。\n\n## Release notes\n\n> [!WARNING]\n> **Back up your Golutra Agent data before upgrading**\n>\n> The first time Golutra Agent 4.0.2 opens a compatible older database, it automatically upgrades the database to schema 10. Version 4.0.1 can no longer read it after the upgrade.\n>\n> - Close all Agent instances that share the data directory.\n> - Back up the entire data directory. The default path is `~/.golutra-agent`.\n> - If the npm installation uses the same directory, upgrade it to 4.0.2 at the same time.\n\n### 1. Chat and file previews\n\n- Preview HTML files as web pages directly in chat. Switch to source view to edit and save the HTML.\n- Click a file path in a message to preview the file. Golutra now handles Chinese text encodings and paths containing spaces more reliably.\n- Copy the full source of a Markdown message or just one code block.\n\n### 2. Terminals and message delivery\n\n- Raised the file descriptor limit for the macOS service to reduce connection failures and uncertain delivery status when many terminals run at once.\n- Improved first launch and automatic sending for Codex on Windows. Messages are less likely to stay in the input box until you press Enter.\n- Fixed an issue that caused regular terminals to display member inbox notifications.\n\n### 3. Remote connections and desktop windows\n\n- Fixed incorrect display of your own avatar during remote sessions in the official web client. Older messages now show your current avatar.\n- Improved window resizing and dragging in narrow windows.\n- Fixed an issue where launching Dev from the built-in terminal in Stable activated Stable instead.\n\n### 4. Built-in tools\n\n- Updated Golutra Agent to 4.0.2 and the Feishu CLI to 1.0.101.\n- In the web client, choose the built-in Agent or the Agent installed via npm on the connected host.\n\n### Installation and deployment\n\n- Windows x64 now offers both EXE and MSI installers.\n- Web Server packages use ZIP for Windows, tar.gz for Linux, and 7z for macOS.\n\n## Web Server 部署包 / Server downloads\n\n- [macOS · Apple Silicon](https://github.com/golutra/golutra/releases/download/v0.3.6/golutra-server-0.3.6-aarch64-apple-darwin.7z)\n- [macOS · Intel](https://github.com/golutra/golutra/releases/download/v0.3.6/golutra-server-0.3.6-x86_64-apple-darwin.7z)\n- [Windows · x86_64](https://github.com/golutra/golutra/releases/download/v0.3.6/golutra-server-0.3.6-x86_64-pc-windows-msvc.zip)\n- [Linux · x86_64](https://github.com/golutra/golutra/releases/download/v0.3.6/golutra-server-0.3.6-x86_64-unknown-linux-gnu.tar.gz)", "release_date": "2026-12-20T15:31:58Z", "release_url": "https://github.com/golutra/golutra/releases/tag/v0.3.6", "release_prerelease": 0, "release_assets": [{"name": "golutra_darwin_aarch64.dmg", "size": 98042518, "url": "https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_darwin_aarch64.dmg"}, {"name": "golutra_darwin_x86_64.dmg", "size": 106486277, "url": "https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_darwin_x86_64.dmg"}, {"name": "golutra_linux_aarch64.AppImage", "size": 166214152, "url": "https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_linux_aarch64.AppImage"}, {"name": "golutra_linux_aarch64.deb", "size": 103383642, "url": "https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_linux_aarch64.deb"}, {"name": "golutra_linux_x86_64.AppImage", "size": 173566456, "url": "https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_linux_x86_64.AppImage"}, {"name": "golutra_linux_x86_64.deb", "size": 107403504, "url": "https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_linux_x86_64.deb"}, {"name": "golutra_windows_aarch64.msi", "size": 92106752, "url": "https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_windows_aarch64.msi"}, {"name": "golutra_windows_x86_64.exe", "size": 69307025, "url": "https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_windows_x86_64.exe"}, {"name": "golutra_windows_x86_64.msi", "size": 99180544, "url": "https://github.com/golutra/golutra/releases/download/v0.3.6/golutra_windows_x86_64.msi"}, {"name": "golutra-server-0.3.6-aarch64-apple-darwin.7z", "size": 57625587, "url": "https://github.com/golutra/golutra/releases/download/v0.3.6/golutra-server-0.3.6-aarch64-apple-darwin.7z"}], "android_stores": [], "snapshots": [{"stars": 3894, "forks": 435, "issues": 47, "at": "2026-12-27T22:52:19Z"}, {"stars": 3894, "forks": 435, "issues": 47, "at": "2026-12-28T02:48:50Z"}, {"stars": 3894, "forks": 435, "issues": 47, "at": "2026-12-28T07:55:48Z"}, {"stars": 3894, "forks": 435, "issues": 47, "at": "2026-12-28T09:48:22Z"}], "langs": []};</script>
 
 </main>
 <footer>

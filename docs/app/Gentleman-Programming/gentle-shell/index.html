@@ -43,7 +43,7 @@
         <div>
           <h1>gentle-shell</h1>
           <div class="muted">Gentleman-Programming · Gentleman-Programming/gentle-shell</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v5.6.1</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -67,14 +67,73 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v5.6.1</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/Gentleman-Programming/gentle-shell/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar gentle-shell no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://gentlemanprogramming.com/gentle-shell/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de gentle-shell pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute gentle-shell no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git nodejs
 git clone https://github.com/Gentleman-Programming/gentle-shell.git
 cd gentle-shell</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/Gentleman-Programming/gentle-shell/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v5.6.1</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/Gentleman-Programming/gentle-shell/releases/tag/v5.6.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">gentle-pi v5.6.1 — Long Dictations That Finish</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">Gentle Shell v5.6.1 is a patch release. Long dictations no longer stop halfway or lose the text, dictation says where audio is missing, and `gentle-shell upgrade` no longer depends on GitHub's API quota. The npm package remains `gentle-pi`, and the bundled Gentle AI runtime remains v5.4.0.
+
+## Provenance
+
+- **Previous stable:** `v5.6.0` → `0eee2410e8cbf10140888a794342f26b45b4fa37`
+- **Release target:** `v5.6.1` → `6c1f9e55098bebd624d60f48755ea3061fe0dc68`
+- **Release validation:** [run 52164747349](https://github.com/Gentleman-Programming/gentle-shell/actions/runs/52164747349) published the package to npm and installed it on Linux, macOS and Windows. Its distribution step ran twice: the first time npm did not list the new version yet.
+- **Pinned Gentle AI:** `v5.4.0` (`b0b83bf3`); the review provider contract remains unchanged.
+
+## What's new
+
+No new features are declared for v5.6.1.
+
+## What was fixed
+
+### Long dictations stopped halfway and lost the text
+
+Dictating from the desktop app decoded the whole recording again every second and a half, on the same thread that received the audio. The longer you spoke, the longer it blocked, until the microphone's queue filled up and the dictation ended with an error. The audio is now decoded in short segments, without blocking the microphone, and a full queue no longer ends the dictation. In 17 takes with synthetic speech and a busy machine, the old version failed 8 times and the new one none. It was not tried on the devices of the people who reported it.
+
+Included work: [#4113](https://github.com/Gentleman-Programming/gentle-shell/pull/4113) (refs [#3975](https://github.com/Gentleman-Programming/gentle-shell/issues/3975), which stays open).
+
+### Missing audio went unnoticed
+
+When the computer cannot keep up and some audio is lost, the model joined both sides as if nothing were missing. The text now shows `…` there, in the desktop app and in the terminal. A loss at the very end is not marked.
+
+Included work: [#4114](https://github.com/Gentleman-Programming/gentle-shell/pull/4114).
+
+### Dictation on Linux devices that cannot pause
+
+With some devices, such as the ALSA PulseAudio plugin, stopping always failed and the recording was never transcribed. The text now arrives, and the model loads again for the next dictation. This was not tested on a real device, so [#4107](https://github.com/Gentleman-Programming/gentle-shell/issues/4107) stays open until someone confirms it.
+
+Included work: [#4116](https://github.com/Gentleman-Programming/gentle-shell/pull/4116).
+
+### Upgrading on the main channel failed with HTTP 403
+
+`gentle-shell upgrade` asked GitHub's API for the latest commit. That API allows 60 anonymous requests an hour for everything on the same network, and past that the upgrade stopped with `main-commit-unavailable`. It now asks the repository itself, as `git` does, and so do the installer and the update check.
+
+Included work: [#4115](https://github.com/Gentleman-Programming/gentle-shell/pull/4115).
+
+### Mentioning another repository blocked a subagent
+
+A task that only mentioned another repository, such as `repo: /other to compare`, was refused as if it asked to work there. You can now confirm that it runs in the current one. Real requests to work in another folder keep their guard.
+
+Included work: [#4018](https://github.com/Gentleman-Programming/gentle-shell/pull/4018) by @decode2, who also added a test that keeps the review guidance complete in [#4019](https://github.com/Gentleman-Programming/gentle-shell/pull/4019).
+
+## Pinned runtime
+
+Unchanged. Gentle Shell pins `gentle-ai` v5.4.0 (`github.com/gentleman-programming/gentle-ai/v5@v5.4.0`). Darwin and Linux use signed release archives. Windows builds from source verified through Go's checksum database (SumDB). The review provider contract stays at `1.8.0`.
+
+## Breaking changes
+
+None. Existing ODD, SDD, review, and package interfaces remain compatible.
+
+## Upgrade
+
+```bash
+pi install npm:gentle-pi@5.6.1
+```
+
+Restart Pi. No runt</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Gentleman-Programming/gentle-shell/releases/download/v5.6.1/gentle-shell-distribution-lock.yaml" download rel="noopener">⬇ gentle-shell-distribution-lock.yaml</a><span class="muted">62 KB</span></li><li class="asset-item"><a href="https://github.com/Gentleman-Programming/gentle-shell/releases/download/v5.6.1/gentle-shell-distribution.json" download rel="noopener">⬇ gentle-shell-distribution.json</a><span class="muted">618 B</span></li><li class="asset-item"><a href="https://github.com/Gentleman-Programming/gentle-shell/releases/download/v5.6.1/gentle-shell-installer-linux.tar.gz" download rel="noopener">⬇ gentle-shell-installer-linux.tar.gz</a><span class="muted">189 KB</span></li><li class="asset-item"><a href="https://github.com/Gentleman-Programming/gentle-shell/releases/download/v5.6.1/gentle-shell-installer-macos.zip" download rel="noopener">⬇ gentle-shell-installer-macos.zip</a><span class="muted">205 KB</span></li><li class="asset-item"><a href="https://github.com/Gentleman-Programming/gentle-shell/releases/download/v5.6.1/gentle-shell-installer-windows.zip" download rel="noopener">⬇ gentle-shell-installer-windows.zip</a><span class="muted">204 KB</span></li><li class="asset-item"><a href="https://github.com/Gentleman-Programming/gentle-shell/releases/download/v5.6.1/gentle-shell-installers-SHA256SUMS.txt" download rel="noopener">⬇ gentle-shell-installers-SHA256SUMS.txt</a><span class="muted">302 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -104,7 +163,7 @@ cd gentle-shell</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://gentlemanprogramming.com/gentle-shell/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "Gentleman-Programming/gentle-shell", "name": "gentle-shell", "owner": "Gentleman-Programming", "description": "Gentle Shell is a Pi-native workspace for AI-assisted development, bringing parallel coding agents, live tasks, Git diffs, persistent memory, and permission controls into one terminal interface. Powered by Gentle AI and Organic Driven Development (ODD).", "html_url": "https://github.com/Gentleman-Programming/gentle-shell", "homepage": "https://gentlemanprogramming.com/gentle-shell/", "stars": 3572, "forks": 362, "language": "TypeScript", "topics": ["agent-harness", "agent-skills", "ai-agents", "ai-coding", "ai-coding-agent", "code-review", "coding-agents", "developer-tools", "gentle-ai", "gentle-shell-package", "harness", "llm", "mcp", "odd", "pi", "pi-coding-agent", "rdd", "spec-driven-development", "subagents", "tdd"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/97131605?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:03Z", "last_synced": "2026-12-28T02:48:03Z", "last_pushed": "2026-12-28T02:01:13Z", "created_at": "2026-05-10T10:11:33Z", "updated_at": "2026-12-28T02:42:02Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 3572, "forks": 362, "issues": 399, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "Gentleman-Programming/gentle-shell", "name": "gentle-shell", "owner": "Gentleman-Programming", "description": "Gentle Shell is a Pi-native workspace for AI-assisted development, bringing parallel coding agents, live tasks, Git diffs, persistent memory, and permission controls into one terminal interface. Powered by Gentle AI and Organic Driven Development (ODD).", "html_url": "https://github.com/Gentleman-Programming/gentle-shell", "homepage": "https://gentlemanprogramming.com/gentle-shell/", "stars": 3572, "forks": 362, "language": "TypeScript", "topics": ["agent-harness", "agent-skills", "ai-agents", "ai-coding", "ai-coding-agent", "code-review", "coding-agents", "developer-tools", "gentle-ai", "gentle-shell-package", "harness", "llm", "mcp", "odd", "pi", "pi-coding-agent", "rdd", "spec-driven-development", "subagents", "tdd"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/97131605?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:03Z", "last_synced": "2026-12-28T02:48:03Z", "last_pushed": "2026-12-28T02:01:13Z", "created_at": "2026-05-10T10:11:33Z", "updated_at": "2026-12-28T02:42:02Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T09:47:14Z", "release_tag": "v5.6.1", "release_name": "gentle-pi v5.6.1 — Long Dictations That Finish", "release_body": "Gentle Shell v5.6.1 is a patch release. Long dictations no longer stop halfway or lose the text, dictation says where audio is missing, and `gentle-shell upgrade` no longer depends on GitHub's API quota. The npm package remains `gentle-pi`, and the bundled Gentle AI runtime remains v5.4.0.\n\n## Provenance\n\n- **Previous stable:** `v5.6.0` → `0eee2410e8cbf10140888a794342f26b45b4fa37`\n- **Release target:** `v5.6.1` → `6c1f9e55098bebd624d60f48755ea3061fe0dc68`\n- **Release validation:** [run 52164747349](https://github.com/Gentleman-Programming/gentle-shell/actions/runs/52164747349) published the package to npm and installed it on Linux, macOS and Windows. Its distribution step ran twice: the first time npm did not list the new version yet.\n- **Pinned Gentle AI:** `v5.4.0` (`b0b83bf3`); the review provider contract remains unchanged.\n\n## What's new\n\nNo new features are declared for v5.6.1.\n\n## What was fixed\n\n### Long dictations stopped halfway and lost the text\n\nDictating from the desktop app decoded the whole recording again every second and a half, on the same thread that received the audio. The longer you spoke, the longer it blocked, until the microphone's queue filled up and the dictation ended with an error. The audio is now decoded in short segments, without blocking the microphone, and a full queue no longer ends the dictation. In 17 takes with synthetic speech and a busy machine, the old version failed 8 times and the new one none. It was not tried on the devices of the people who reported it.\n\nIncluded work: [#4113](https://github.com/Gentleman-Programming/gentle-shell/pull/4113) (refs [#3975](https://github.com/Gentleman-Programming/gentle-shell/issues/3975), which stays open).\n\n### Missing audio went unnoticed\n\nWhen the computer cannot keep up and some audio is lost, the model joined both sides as if nothing were missing. The text now shows `…` there, in the desktop app and in the terminal. A loss at the very end is not marked.\n\nIncluded work: [#4114](https://github.com/Gentleman-Programming/gentle-shell/pull/4114).\n\n### Dictation on Linux devices that cannot pause\n\nWith some devices, such as the ALSA PulseAudio plugin, stopping always failed and the recording was never transcribed. The text now arrives, and the model loads again for the next dictation. This was not tested on a real device, so [#4107](https://github.com/Gentleman-Programming/gentle-shell/issues/4107) stays open until someone confirms it.\n\nIncluded work: [#4116](https://github.com/Gentleman-Programming/gentle-shell/pull/4116).\n\n### Upgrading on the main channel failed with HTTP 403\n\n`gentle-shell upgrade` asked GitHub's API for the latest commit. That API allows 60 anonymous requests an hour for everything on the same network, and past that the upgrade stopped with `main-commit-unavailable`. It now asks the repository itself, as `git` does, and so do the installer and the update check.\n\nIncluded work: [#4115](https://github.com/Gentleman-Programming/gentle-shell/pull/4115).\n\n### Mentioning another repository blocked a subagent\n\nA task that only mentioned another repository, such as `repo: /other to compare`, was refused as if it asked to work there. You can now confirm that it runs in the current one. Real requests to work in another folder keep their guard.\n\nIncluded work: [#4018](https://github.com/Gentleman-Programming/gentle-shell/pull/4018) by @decode2, who also added a test that keeps the review guidance complete in [#4019](https://github.com/Gentleman-Programming/gentle-shell/pull/4019).\n\n## Pinned runtime\n\nUnchanged. Gentle Shell pins `gentle-ai` v5.4.0 (`github.com/gentleman-programming/gentle-ai/v5@v5.4.0`). Darwin and Linux use signed release archives. Windows builds from source verified through Go's checksum database (SumDB). The review provider contract stays at `1.8.0`.\n\n## Breaking changes\n\nNone. Existing ODD, SDD, review, and package interfaces remain compatible.\n\n## Upgrade\n\n```bash\npi install npm:gentle-pi@5.6.1\n```\n\nRestart Pi. No runt", "release_date": "2026-12-27T20:09:58Z", "release_url": "https://github.com/Gentleman-Programming/gentle-shell/releases/tag/v5.6.1", "release_prerelease": 0, "release_assets": [{"name": "gentle-shell-distribution-lock.yaml", "size": 63003, "url": "https://github.com/Gentleman-Programming/gentle-shell/releases/download/v5.6.1/gentle-shell-distribution-lock.yaml"}, {"name": "gentle-shell-distribution.json", "size": 618, "url": "https://github.com/Gentleman-Programming/gentle-shell/releases/download/v5.6.1/gentle-shell-distribution.json"}, {"name": "gentle-shell-installer-linux.tar.gz", "size": 193131, "url": "https://github.com/Gentleman-Programming/gentle-shell/releases/download/v5.6.1/gentle-shell-installer-linux.tar.gz"}, {"name": "gentle-shell-installer-macos.zip", "size": 209443, "url": "https://github.com/Gentleman-Programming/gentle-shell/releases/download/v5.6.1/gentle-shell-installer-macos.zip"}, {"name": "gentle-shell-installer-windows.zip", "size": 209398, "url": "https://github.com/Gentleman-Programming/gentle-shell/releases/download/v5.6.1/gentle-shell-installer-windows.zip"}, {"name": "gentle-shell-installers-SHA256SUMS.txt", "size": 302, "url": "https://github.com/Gentleman-Programming/gentle-shell/releases/download/v5.6.1/gentle-shell-installers-SHA256SUMS.txt"}], "android_stores": [], "snapshots": [{"stars": 3572, "forks": 362, "issues": 399, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
 
 </main>
 <footer>

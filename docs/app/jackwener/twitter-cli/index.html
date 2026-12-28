@@ -43,7 +43,7 @@
         <div>
           <h1>twitter-cli</h1>
           <div class="muted">jackwener · jackwener/twitter-cli</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.9.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -67,13 +67,38 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.9.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/jackwener/twitter-cli/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar twitter-cli no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Python), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Python e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/jackwener/twitter-cli.git
 cd twitter-cli</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/jackwener/twitter-cli/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.9.0</span><span class="muted">Publicado em 28/11/2026</span></div><a class="btn tiny" href="https://github.com/jackwener/twitter-cli/releases/tag/v0.9.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## Highlights
+
+Major release consolidating 30 community PRs, 21 issue fixes, and x.com resilience updates (#106), plus April 2026 API schema and cursor pagination improvements since `v0.8.5`.
+
+### X.com Resilience &amp; Security
+- **ClientTransaction bootstrap fix**: Authenticates against `https://x.com/home` with fallback to unauthenticated `https://x.com/i/jf/` (working around X's stripped `x-web` shell) without leaking session cookies to CDN script fetches.
+- **Query ID resilience**: Refreshed `FALLBACK_QUERY_IDS`, added 24h owner-only disk cache (`~/.twitter-cli/query_ids_cache.json`), `TWITTER_QID_&lt;OP&gt;` overrides, and automatic retry on stale query IDs (`HTTP 404/422`, `Query: Unspecified`, `PersistedQueryNotFound`).
+- **Fail-closed unsigned mutations**: Blocks unsigned GraphQL `POST` mutations unless `TWITTER_ALLOW_UNSIGNED=1` is set; prefers `chrome136` TLS impersonation.
+- **Dependencies &amp; permissions**: Upgraded `curl_cffi&gt;=0.15.0` (fixes GHSA-qw2m-4pqf-rmpp / CVE-2026-33752) and `xclienttransaction&gt;=1.0.3`; enforced owner-only (`0o700`/`0o600`) atomic cache files.
+
+### Authentication
+- Added `TWITTER_COOKIE_STRING` env var for full browser `Cookie:` headers.
+- Added `TWITTER_CHROMIUM_USER_DATA_DIR`, Vivaldi, and Zen browser cookie extraction (macOS / Linux / Flatpak / Windows).
+- Improved Windows Chrome/Edge &gt;=127 App-Bound Encryption diagnostics.
+
+### CLI, Config &amp; Publishing
+- **Video &amp; long-form publishing**: Chunked video upload (`--video` / `-V` on `post`, `reply`, `quote`, MP4/MOV/WebM up to 512 MB), twitter-text v3 weighted length + automatic `CreateNoteTweet` routing for Premium long-form posts (&gt;280 weighted chars), and `twitter article-publish &lt;file.md&gt; --title ... [--draft]`.
+- **New commands**: `twitter news`, `twitter doctor [--refresh]`, and `twitter completion bash|zsh|fish`.
+- **Pagination, time &amp; config**: Cursor pagination for feed (#49), lists (#56), tweets, and bookmarks; `--max` honors explicit values up to 10,000; `--time relative|absolute|iso`; user config at `~/.twitter-cli/config.yaml`.
+
+### Rich Metadata, Articles &amp; Python API
+- **Python library API**: Public exports from `twitter_cli` (`TwitterClient`, `get_cookies`, `load_config`, `filter_tweets`, models, exceptions, serializers).
+- **Richer tweet/user/media data**: Author follower/following counts, `viewerFollowing`/`viewerFollowedBy`, sensitivity/content warnings, media `posterUrl`/`altText`/`durationMs`, thread reply/conversation IDs, numeric user ID routing (`UserByRestId`), and `TweetDetail` focal-tweet validation.
+- **Articles**: Inline hyperlinks (#44), inline images (#38), atomic markdown blocks (#37), `MARKDOWN`/`DIVIDER`/`TWEET` blocks, and subscriber-only tweet detection (#33).
+
+**Full Changelog**: https://github.com/jackwener/twitter-cli/compare/v0.8.5...v0.9.0</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -104,7 +129,7 @@ cd twitter-cli</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/jackwener/twitter-cli" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "jackwener/twitter-cli", "name": "twitter-cli", "owner": "jackwener", "description": "A CLI for Twitter/X — feed, bookmarks, and user timeline in terminal", "html_url": "https://github.com/jackwener/twitter-cli", "homepage": "", "stars": 3131, "forks": 310, "language": "Python", "topics": ["ai-agent", "automation", "claude-code", "cli", "developer-tools", "mcp", "python", "scraping", "terminal", "twitter", "twitter-cli", "x"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/30525741?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:22Z", "last_synced": "2026-12-28T02:49:03Z", "last_pushed": "2026-12-20T15:43:17Z", "created_at": "2026-03-05T08:18:37Z", "updated_at": "2026-12-27T22:51:41Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 3131, "forks": 310, "issues": 35, "at": "2026-12-27T22:52:19Z"}, {"stars": 3131, "forks": 310, "issues": 35, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "jackwener/twitter-cli", "name": "twitter-cli", "owner": "jackwener", "description": "A CLI for Twitter/X — feed, bookmarks, and user timeline in terminal", "html_url": "https://github.com/jackwener/twitter-cli", "homepage": "", "stars": 3131, "forks": 310, "language": "Python", "topics": ["ai-agent", "automation", "claude-code", "cli", "developer-tools", "mcp", "python", "scraping", "terminal", "twitter", "twitter-cli", "x"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/30525741?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:22Z", "last_synced": "2026-12-28T02:49:03Z", "last_pushed": "2026-12-20T15:43:17Z", "created_at": "2026-03-05T08:18:37Z", "updated_at": "2026-12-27T22:51:41Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T09:48:12Z", "release_tag": "v0.9.0", "release_name": "v0.9.0", "release_body": "## Highlights\n\nMajor release consolidating 30 community PRs, 21 issue fixes, and x.com resilience updates (#106), plus April 2026 API schema and cursor pagination improvements since `v0.8.5`.\n\n### X.com Resilience & Security\n- **ClientTransaction bootstrap fix**: Authenticates against `https://x.com/home` with fallback to unauthenticated `https://x.com/i/jf/` (working around X's stripped `x-web` shell) without leaking session cookies to CDN script fetches.\n- **Query ID resilience**: Refreshed `FALLBACK_QUERY_IDS`, added 24h owner-only disk cache (`~/.twitter-cli/query_ids_cache.json`), `TWITTER_QID_<OP>` overrides, and automatic retry on stale query IDs (`HTTP 404/422`, `Query: Unspecified`, `PersistedQueryNotFound`).\n- **Fail-closed unsigned mutations**: Blocks unsigned GraphQL `POST` mutations unless `TWITTER_ALLOW_UNSIGNED=1` is set; prefers `chrome136` TLS impersonation.\n- **Dependencies & permissions**: Upgraded `curl_cffi>=0.15.0` (fixes GHSA-qw2m-4pqf-rmpp / CVE-2026-33752) and `xclienttransaction>=1.0.3`; enforced owner-only (`0o700`/`0o600`) atomic cache files.\n\n### Authentication\n- Added `TWITTER_COOKIE_STRING` env var for full browser `Cookie:` headers.\n- Added `TWITTER_CHROMIUM_USER_DATA_DIR`, Vivaldi, and Zen browser cookie extraction (macOS / Linux / Flatpak / Windows).\n- Improved Windows Chrome/Edge >=127 App-Bound Encryption diagnostics.\n\n### CLI, Config & Publishing\n- **Video & long-form publishing**: Chunked video upload (`--video` / `-V` on `post`, `reply`, `quote`, MP4/MOV/WebM up to 512 MB), twitter-text v3 weighted length + automatic `CreateNoteTweet` routing for Premium long-form posts (>280 weighted chars), and `twitter article-publish <file.md> --title ... [--draft]`.\n- **New commands**: `twitter news`, `twitter doctor [--refresh]`, and `twitter completion bash|zsh|fish`.\n- **Pagination, time & config**: Cursor pagination for feed (#49), lists (#56), tweets, and bookmarks; `--max` honors explicit values up to 10,000; `--time relative|absolute|iso`; user config at `~/.twitter-cli/config.yaml`.\n\n### Rich Metadata, Articles & Python API\n- **Python library API**: Public exports from `twitter_cli` (`TwitterClient`, `get_cookies`, `load_config`, `filter_tweets`, models, exceptions, serializers).\n- **Richer tweet/user/media data**: Author follower/following counts, `viewerFollowing`/`viewerFollowedBy`, sensitivity/content warnings, media `posterUrl`/`altText`/`durationMs`, thread reply/conversation IDs, numeric user ID routing (`UserByRestId`), and `TweetDetail` focal-tweet validation.\n- **Articles**: Inline hyperlinks (#44), inline images (#38), atomic markdown blocks (#37), `MARKDOWN`/`DIVIDER`/`TWEET` blocks, and subscriber-only tweet detection (#33).\n\n**Full Changelog**: https://github.com/jackwener/twitter-cli/compare/v0.8.5...v0.9.0", "release_date": "2026-11-28T08:17:05Z", "release_url": "https://github.com/jackwener/twitter-cli/releases/tag/v0.9.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 3131, "forks": 310, "issues": 35, "at": "2026-12-27T22:52:19Z"}, {"stars": 3131, "forks": 310, "issues": 35, "at": "2026-12-28T02:48:50Z"}], "langs": []};</script>
 
 </main>
 <footer>

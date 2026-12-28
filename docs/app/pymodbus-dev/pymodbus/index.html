@@ -43,7 +43,7 @@
         <div>
           <h1>pymodbus</h1>
           <div class="muted">pymodbus-dev · pymodbus-dev/pymodbus</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v3.17.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -67,13 +67,73 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v3.17.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/pymodbus-dev/pymodbus/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar pymodbus no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Python), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Python e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/pymodbus-dev/pymodbus.git
 cd pymodbus</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/pymodbus-dev/pymodbus/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v3.17.0</span><span class="muted">Publicado em 23/12/2026</span></div><a class="btn tiny" href="https://github.com/pymodbus-dev/pymodbus/releases/tag/v3.17.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Pymodbus v3.17.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">v3.17.0 is one of the biggest releases in the history of pymodbus. It contains a lot of bug fixes as well as hardening to internal structures.
+
+The API changes are mostly for corner cases, however the release contains 3 important internal changes:
+- Most sync client now uses async internally to simplify the code
+- The PDU structure have been totally refactored.
+- Pymodbus now uses strict typing in ALL code.
+
+API changes 3.17.0
+------------------
+- SimDevice accepts an optional mcb parameter (default None, the builtin control block) to configure its ModbusControlBlock.
+- the sync client (except serial) converts automatically to async, this is not a API change, but it is a major change.
+  in case of problems do client._run_async = False, and you will be using the old code.
+- PDU have been refactored, this is not a API change, but it is a major change.
+- the pymodbus package is checked with strict typing, this is not a API change, but it is a major change.
+- ModbusTcpServer / ModbusTlsServer / ModbusUdpServer, new parameter max_connections=10 (0 = no limit).
+- diag_getclear_modbus_response, added parameter getclear = GET_STATISTICS or CLEAR_STATISTICS
+- ModbusControlBlock is no longer a singleton, a server has one for each device.
+- The ASCII delimiter of a client is changed in the control block of its framer.
+- removed dict_property from pymodbus.utilities, the device identification and counters use @property instead.
+- removed framer TLS it is identical to SOCKET. ModbusTlsClient/Server uses TLS with any framer.
+- remove client/server register, please use @DefinePDU.add
+- ModbusSimulatorServer, http_host defaults to &quot;localhost&quot; as documented (was &quot;0.0.0.0&quot;), use http_host=&quot;0.0.0.0&quot; to listen on all interfaces.
+- Removed identity from server calls, moved to SimDevice.
+
+Version 3.17.0
+--------------
+* Update doc to reflect 3.17.0. (#3222)
+* Accept any device id when the sync serial client asks device 0. (#3218)
+* Fix the text of the PDUs in the log. (#3216)
+* Fix examples in README, docstrings and the 4.0 upgrade guide. (#3211)
+* Let set_max_no_responses take effect on an open connection. (#3214)
+* Reconnect when the serial port disappears while polling. (#3208)
+* Do not reconnect when the client is already connected. (#3210)
+* Fix the device and transaction id errors in ModbusPDU (#3209)
+* Decode UTF-16 strings in convert_from_registers. (#3207)
+* Use the response received together with a skipped response. (#3206)
+* Do not wait for more data when reading from the async serial port. (#3205)
+* Drop a socket frame with a length that does not fit a frame. (#3202)
+* Answer ILLEGAL_FUNCTION for a reserved function code with one data byte. (#3200)
+* Fix client.rst mismatches with current client and PDU API. (#3199)
+* Answer requests for an unknown device id) (#3198)
+* ModbusControlBlock in SimDevice integrated. (#3196)
+* Integrate MCB im SimCore/Runtime. (#3195)
+* Removed identity from server calls. (#3194)
+* Raise ModbusIOException for registers outside 0..65535. (#3193)
+* Keep hunting for the RTU frame after a CRC failure. (#3191)
+* Add a control block parameter to SimDevice. (#3185)
+* fix: add  idle timeout (issue #3103) (#3116)
+* Fix SimDevice crash on empty simdata blocks. (#3190)
+* Examples, verify the server certificate in the TLS client. (#3189)
+* Inform the protocol when closing the serial port fails. (#3192)
+* Simulator, reject cross-site api requests by binding localhost . (#3188)
+* Add a Modbus spec conformance table for the RTU and ASCII framers. (#3184)
+* Remove DecodePDU. (#3180)
+* Add a Modbus spec conformance table for FC1-6, 15 and 16. (#3182)
+* Log problem with f-string. (#3183)
+* Fix SimData accepting values outside the datatype range. (#3181)
+* Test that serial timeouts leave the connection open (#3179)
+* Remove client/server.register, please use @DefinePDU.add (#3178)
+* new simpler framer structure. (#3176)
+* Execute a broadcast request unchanged on every</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -104,7 +164,7 @@ cd pymodbus</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/pymodbus-dev/pymodbus" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "pymodbus-dev/pymodbus", "name": "pymodbus", "owner": "pymodbus-dev", "description": "A full modbus protocol written in python", "html_url": "https://github.com/pymodbus-dev/pymodbus", "homepage": "", "stars": 2828, "forks": 1116, "language": "Python", "topics": ["modbus", "modbus-library", "modbus-master", "modbus-protocol", "modbus-rtu", "modbus-serial", "modbus-slave", "modbus-tcp", "python"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/122588760?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:51Z", "last_synced": "2026-12-27T22:51:51Z", "last_pushed": "2026-12-27T21:50:36Z", "created_at": "2011-12-05T01:30:08Z", "updated_at": "2026-12-27T13:09:37Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 2828, "forks": 1116, "issues": 8, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "pymodbus-dev/pymodbus", "name": "pymodbus", "owner": "pymodbus-dev", "description": "A full modbus protocol written in python", "html_url": "https://github.com/pymodbus-dev/pymodbus", "homepage": "", "stars": 2828, "forks": 1116, "language": "Python", "topics": ["modbus", "modbus-library", "modbus-master", "modbus-protocol", "modbus-rtu", "modbus-serial", "modbus-slave", "modbus-tcp", "python"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/122588760?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:51Z", "last_synced": "2026-12-27T22:51:51Z", "last_pushed": "2026-12-27T21:50:36Z", "created_at": "2011-12-05T01:30:08Z", "updated_at": "2026-12-27T13:09:37Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T09:48:47Z", "release_tag": "v3.17.0", "release_name": "Pymodbus v3.17.0", "release_body": "v3.17.0 is one of the biggest releases in the history of pymodbus. It contains a lot of bug fixes as well as hardening to internal structures.\r\n\r\nThe API changes are mostly for corner cases, however the release contains 3 important internal changes:\r\n- Most sync client now uses async internally to simplify the code\r\n- The PDU structure have been totally refactored.\r\n- Pymodbus now uses strict typing in ALL code.\r\n\r\nAPI changes 3.17.0\r\n------------------\r\n- SimDevice accepts an optional mcb parameter (default None, the builtin control block) to configure its ModbusControlBlock.\r\n- the sync client (except serial) converts automatically to async, this is not a API change, but it is a major change.\r\n  in case of problems do client._run_async = False, and you will be using the old code.\r\n- PDU have been refactored, this is not a API change, but it is a major change.\r\n- the pymodbus package is checked with strict typing, this is not a API change, but it is a major change.\r\n- ModbusTcpServer / ModbusTlsServer / ModbusUdpServer, new parameter max_connections=10 (0 = no limit).\r\n- diag_getclear_modbus_response, added parameter getclear = GET_STATISTICS or CLEAR_STATISTICS\r\n- ModbusControlBlock is no longer a singleton, a server has one for each device.\r\n- The ASCII delimiter of a client is changed in the control block of its framer.\r\n- removed dict_property from pymodbus.utilities, the device identification and counters use @property instead.\r\n- removed framer TLS it is identical to SOCKET. ModbusTlsClient/Server uses TLS with any framer.\r\n- remove client/server register, please use @DefinePDU.add\r\n- ModbusSimulatorServer, http_host defaults to \"localhost\" as documented (was \"0.0.0.0\"), use http_host=\"0.0.0.0\" to listen on all interfaces.\r\n- Removed identity from server calls, moved to SimDevice.\r\n\r\nVersion 3.17.0\r\n--------------\r\n* Update doc to reflect 3.17.0. (#3222)\r\n* Accept any device id when the sync serial client asks device 0. (#3218)\r\n* Fix the text of the PDUs in the log. (#3216)\r\n* Fix examples in README, docstrings and the 4.0 upgrade guide. (#3211)\r\n* Let set_max_no_responses take effect on an open connection. (#3214)\r\n* Reconnect when the serial port disappears while polling. (#3208)\r\n* Do not reconnect when the client is already connected. (#3210)\r\n* Fix the device and transaction id errors in ModbusPDU (#3209)\r\n* Decode UTF-16 strings in convert_from_registers. (#3207)\r\n* Use the response received together with a skipped response. (#3206)\r\n* Do not wait for more data when reading from the async serial port. (#3205)\r\n* Drop a socket frame with a length that does not fit a frame. (#3202)\r\n* Answer ILLEGAL_FUNCTION for a reserved function code with one data byte. (#3200)\r\n* Fix client.rst mismatches with current client and PDU API. (#3199)\r\n* Answer requests for an unknown device id) (#3198)\r\n* ModbusControlBlock in SimDevice integrated. (#3196)\r\n* Integrate MCB im SimCore/Runtime. (#3195)\r\n* Removed identity from server calls. (#3194)\r\n* Raise ModbusIOException for registers outside 0..65535. (#3193)\r\n* Keep hunting for the RTU frame after a CRC failure. (#3191)\r\n* Add a control block parameter to SimDevice. (#3185)\r\n* fix: add  idle timeout (issue #3103) (#3116)\r\n* Fix SimDevice crash on empty simdata blocks. (#3190)\r\n* Examples, verify the server certificate in the TLS client. (#3189)\r\n* Inform the protocol when closing the serial port fails. (#3192)\r\n* Simulator, reject cross-site api requests by binding localhost . (#3188)\r\n* Add a Modbus spec conformance table for the RTU and ASCII framers. (#3184)\r\n* Remove DecodePDU. (#3180)\r\n* Add a Modbus spec conformance table for FC1-6, 15 and 16. (#3182)\r\n* Log problem with f-string. (#3183)\r\n* Fix SimData accepting values outside the datatype range. (#3181)\r\n* Test that serial timeouts leave the connection open (#3179)\r\n* Remove client/server.register, please use @DefinePDU.add (#3178)\r\n* new simpler framer structure. (#3176)\r\n* Execute a broadcast request unchanged on every", "release_date": "2026-12-23T20:38:09Z", "release_url": "https://github.com/pymodbus-dev/pymodbus/releases/tag/v3.17.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 2828, "forks": 1116, "issues": 8, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
 
 </main>
 <footer>

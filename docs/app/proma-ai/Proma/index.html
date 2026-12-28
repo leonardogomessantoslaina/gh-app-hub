@@ -43,7 +43,7 @@
         <div>
           <h1>Proma</h1>
           <div class="muted">proma-ai · proma-ai/Proma</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.19.58</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -55,8 +55,8 @@
       </div>
     </div>
     <div class="metrics">
-      <div class="metric"><b>★ 2.250</b><span>estrelas</span></div>
-      <div class="metric"><b>⑂ 314</b><span>forks</span></div>
+      <div class="metric"><b>★ 2.249</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 315</b><span>forks</span></div>
       <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
       <div class="metric"><b>26/09/2026</b><span>atualizado</span></div>
@@ -67,14 +67,41 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.19.58</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/proma-ai/Proma/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar Proma no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://proma.cool/download" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de Proma pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute Proma no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git nodejs
 git clone https://github.com/proma-ai/Proma.git
 cd Proma</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/proma-ai/Proma/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.19.58</span><span class="muted">Publicado em 25/09/2026</span></div><a class="btn tiny" href="https://github.com/proma-ai/Proma/releases/tag/v0.19.58" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">0.19.58</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># Proma v0.19.58 更新
+
+## 新功能
+
+- **GPT-6 Codex 模型支持** — Codex 渠道新增 GPT-6 Astra、GPT-6 Sol 和 GPT-6 Luna 模型，补充已验证的推理配置与 372K 上下文策略；同时移除已退役的 GPT-5.4、GPT-5.5 系列模型。
+- **小米 MiMo-V2.6 系列支持** — 小米渠道新增 `mimo-v2.6-pro`、`mimo-v2.6-flash` 和 `mimo-v2.6-pro-ultraspeed`，统一按 1M 上下文处理；已有小米渠道会自动获得新的候选模型配置。
+
+## 改进与调整
+
+- **渠道模型配置清理** — 移除已下线或不再维护的旧版小米 MiMo 模型，以及 OpenCode Go 和火山引擎 Coding Plan 渠道，减少过期选项对配置和模型选择的干扰。
+- **DeepSeek 输出思考能力识别** — 支持 `deepseek-output-effort` 编码类型，按 DeepSeek 的要求正确处理基于 effort 的最大思考模式与显式关闭策略。
+- **网页 Tab 自动展示当前页面** — 右侧工作区展开、调整宽度或 Tab 切换后，当前激活的网页 Tab 会自动滚动到可视区域，避免当前页面仍被隐藏在 Tab 列表外。
+
+## Bug 修复
+
+- **修复网页 Tab 激活后不可见** — 工作区从收起状态展开或宽度变化时，即使激活 Tab 没有变化，也会重新计算可视范围并展示当前网页 Tab。
+
+## 依赖升级
+
+- **Pi Agent SDK 0.86.1 → 0.87.1** — `@earendil-works/pi-agent-core`、`pi-ai`、`pi-coding-agent`、`pi-tui` 等相关运行时依赖统一升级，并同步更新 `pi-ai` 补丁版本。
+
+## 下载
+
+- **macOS Apple Silicon** — `Proma-0.19.58-arm64.dmg`
+- **macOS Intel** — `Proma-0.19.58.dmg`
+- **Windows** — `Proma-Setup-0.19.58.exe`
+- **Linux AppImage** — `Proma-0.19.58.AppImage`
+- **Linux deb** — `proma_0.19.58_amd64.deb`</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/proma-ai/Proma/releases/download/v0.19.58/Proma-0.19.58-arm64.dmg" download rel="noopener">⬇ Proma-0.19.58-arm64.dmg</a><span class="muted">232,3 MB</span></li><li class="asset-item"><a href="https://github.com/proma-ai/Proma/releases/download/v0.19.58/Proma-0.19.58.AppImage" download rel="noopener">⬇ Proma-0.19.58.AppImage</a><span class="muted">274,8 MB</span></li><li class="asset-item"><a href="https://github.com/proma-ai/Proma/releases/download/v0.19.58/Proma-0.19.58.dmg" download rel="noopener">⬇ Proma-0.19.58.dmg</a><span class="muted">243,2 MB</span></li><li class="asset-item"><a href="https://github.com/proma-ai/Proma/releases/download/v0.19.58/Proma-Setup-0.19.58.exe" download rel="noopener">⬇ Proma-Setup-0.19.58.exe</a><span class="muted">200,1 MB</span></li><li class="asset-item"><a href="https://github.com/proma-ai/Proma/releases/download/v0.19.58/proma_0.19.58_amd64.deb" download rel="noopener">⬇ proma_0.19.58_amd64.deb</a><span class="muted">177,2 MB</span></li><li class="asset-item"><a href="https://github.com/proma-ai/Proma/releases/download/v0.19.58/latest-linux.yml" download rel="noopener">⬇ latest-linux.yml</a><span class="muted">522 B</span></li><li class="asset-item"><a href="https://github.com/proma-ai/Proma/releases/download/v0.19.58/latest-mac.yml" download rel="noopener">⬇ latest-mac.yml</a><span class="muted">505 B</span></li><li class="asset-item"><a href="https://github.com/proma-ai/Proma/releases/download/v0.19.58/latest.yml" download rel="noopener">⬇ latest.yml</a><span class="muted">345 B</span></li><li class="asset-item"><a href="https://github.com/proma-ai/Proma/releases/download/v0.19.58/Proma-0.19.58-arm64-mac.zip" download rel="noopener">⬇ Proma-0.19.58-arm64-mac.zip</a><span class="muted">223,6 MB</span></li><li class="asset-item"><a href="https://github.com/proma-ai/Proma/releases/download/v0.19.58/Proma-0.19.58-arm64-mac.zip.blockmap" download rel="noopener">⬇ Proma-0.19.58-arm64-mac.zip.blockmap</a><span class="muted">242 KB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -93,9 +120,9 @@ cd Proma</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 2.250 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 2.249 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -104,7 +131,7 @@ cd Proma</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://proma.cool/download" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "proma-ai/Proma", "name": "Proma", "owner": "proma-ai", "description": "Proma brings a seamless general-purpose Agent experience to your workflow. Built for 100× professionals and the proactive Agent era", "html_url": "https://github.com/proma-ai/Proma", "homepage": "https://proma.cool/download", "stars": 2250, "forks": 314, "language": "TypeScript", "topics": ["agent", "agent-sdk", "agents", "chatbot", "chatgpt", "claude", "gemini", "llm"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/289228233?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:33Z", "last_synced": "2026-12-27T22:52:33Z", "last_pushed": "2026-09-26T04:00:02Z", "created_at": "2026-01-31T06:26:28Z", "updated_at": "2026-12-25T14:05:19Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 2250, "forks": 314, "issues": 220, "at": "2026-12-27T22:52:19Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "proma-ai/Proma", "name": "Proma", "owner": "proma-ai", "description": "Proma brings a seamless general-purpose Agent experience to your workflow. Built for 100× professionals and the proactive Agent era", "html_url": "https://github.com/proma-ai/Proma", "homepage": "https://proma.cool/download", "stars": 2249, "forks": 315, "language": "TypeScript", "topics": ["agent", "agent-sdk", "agents", "chatbot", "chatgpt", "claude", "gemini", "llm"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/289228233?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:33Z", "last_synced": "2026-12-28T09:48:35Z", "last_pushed": "2026-09-26T04:00:02Z", "created_at": "2026-01-31T06:26:28Z", "updated_at": "2026-12-28T02:53:31Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T09:49:09Z", "release_tag": "v0.19.58", "release_name": "0.19.58", "release_body": "# Proma v0.19.58 更新\r\n\r\n## 新功能\r\n\r\n- **GPT-6 Codex 模型支持** — Codex 渠道新增 GPT-6 Astra、GPT-6 Sol 和 GPT-6 Luna 模型，补充已验证的推理配置与 372K 上下文策略；同时移除已退役的 GPT-5.4、GPT-5.5 系列模型。\r\n- **小米 MiMo-V2.6 系列支持** — 小米渠道新增 `mimo-v2.6-pro`、`mimo-v2.6-flash` 和 `mimo-v2.6-pro-ultraspeed`，统一按 1M 上下文处理；已有小米渠道会自动获得新的候选模型配置。\r\n\r\n## 改进与调整\r\n\r\n- **渠道模型配置清理** — 移除已下线或不再维护的旧版小米 MiMo 模型，以及 OpenCode Go 和火山引擎 Coding Plan 渠道，减少过期选项对配置和模型选择的干扰。\r\n- **DeepSeek 输出思考能力识别** — 支持 `deepseek-output-effort` 编码类型，按 DeepSeek 的要求正确处理基于 effort 的最大思考模式与显式关闭策略。\r\n- **网页 Tab 自动展示当前页面** — 右侧工作区展开、调整宽度或 Tab 切换后，当前激活的网页 Tab 会自动滚动到可视区域，避免当前页面仍被隐藏在 Tab 列表外。\r\n\r\n## Bug 修复\r\n\r\n- **修复网页 Tab 激活后不可见** — 工作区从收起状态展开或宽度变化时，即使激活 Tab 没有变化，也会重新计算可视范围并展示当前网页 Tab。\r\n\r\n## 依赖升级\r\n\r\n- **Pi Agent SDK 0.86.1 → 0.87.1** — `@earendil-works/pi-agent-core`、`pi-ai`、`pi-coding-agent`、`pi-tui` 等相关运行时依赖统一升级，并同步更新 `pi-ai` 补丁版本。\r\n\r\n## 下载\r\n\r\n- **macOS Apple Silicon** — `Proma-0.19.58-arm64.dmg`\r\n- **macOS Intel** — `Proma-0.19.58.dmg`\r\n- **Windows** — `Proma-Setup-0.19.58.exe`\r\n- **Linux AppImage** — `Proma-0.19.58.AppImage`\r\n- **Linux deb** — `proma_0.19.58_amd64.deb`", "release_date": "2026-09-25T06:20:46Z", "release_url": "https://github.com/proma-ai/Proma/releases/tag/v0.19.58", "release_prerelease": 0, "release_assets": [{"name": "Proma-0.19.58-arm64.dmg", "size": 243549978, "url": "https://github.com/proma-ai/Proma/releases/download/v0.19.58/Proma-0.19.58-arm64.dmg"}, {"name": "Proma-0.19.58.AppImage", "size": 288097797, "url": "https://github.com/proma-ai/Proma/releases/download/v0.19.58/Proma-0.19.58.AppImage"}, {"name": "Proma-0.19.58.dmg", "size": 254989632, "url": "https://github.com/proma-ai/Proma/releases/download/v0.19.58/Proma-0.19.58.dmg"}, {"name": "Proma-Setup-0.19.58.exe", "size": 209839723, "url": "https://github.com/proma-ai/Proma/releases/download/v0.19.58/Proma-Setup-0.19.58.exe"}, {"name": "proma_0.19.58_amd64.deb", "size": 185855724, "url": "https://github.com/proma-ai/Proma/releases/download/v0.19.58/proma_0.19.58_amd64.deb"}, {"name": "latest-linux.yml", "size": 522, "url": "https://github.com/proma-ai/Proma/releases/download/v0.19.58/latest-linux.yml"}, {"name": "latest-mac.yml", "size": 505, "url": "https://github.com/proma-ai/Proma/releases/download/v0.19.58/latest-mac.yml"}, {"name": "latest.yml", "size": 345, "url": "https://github.com/proma-ai/Proma/releases/download/v0.19.58/latest.yml"}, {"name": "Proma-0.19.58-arm64-mac.zip", "size": 234502316, "url": "https://github.com/proma-ai/Proma/releases/download/v0.19.58/Proma-0.19.58-arm64-mac.zip"}, {"name": "Proma-0.19.58-arm64-mac.zip.blockmap", "size": 247341, "url": "https://github.com/proma-ai/Proma/releases/download/v0.19.58/Proma-0.19.58-arm64-mac.zip.blockmap"}], "android_stores": [], "snapshots": [{"stars": 2250, "forks": 314, "issues": 220, "at": "2026-12-27T22:52:19Z"}, {"stars": 2249, "forks": 315, "issues": 220, "at": "2026-12-28T09:48:22Z"}], "langs": []};</script>
 
 </main>
 <footer>

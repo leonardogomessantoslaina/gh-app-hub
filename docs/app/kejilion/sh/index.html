@@ -43,7 +43,7 @@
         <div>
           <h1>sh</h1>
           <div class="muted">kejilion · kejilion/sh</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v4.5.15</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -67,11 +67,21 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v4.5.15</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/kejilion/sh/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar sh como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://kejilion.sh" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir sh no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de sh aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/kejilion/sh/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v4.5.15</span><span class="muted">Publicado em 26/10/2026</span></div><a class="btn tiny" href="https://github.com/kejilion/sh/releases/tag/v4.5.15" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">修复 DeepSeek Harness 对话报 `DeepSeek Messages request failed (404)`：Messages API 默认地址改为 `https://api.deepseek.com/anthropic`，并自动迁移旧版脚本写入的官方根地址，保留 API Key、额外配置及 0600 权限。已运行服务在启动操作迁移配置后重新加载新地址；模型列表仍使用独立的官方 `/models` 接口。
+
+修复 WebUI 已启动但需要认证时被误报为启动失败：识别 Harness 自身的 401 提示；无关 401、404/500 和网络失败仍判为未就绪。原有 Nginx 账号密码与 Harness 令牌认证保持有效。
+
+验证：DeepSeek Harness 管理器回归（配置迁移、幂等性、自定义地址保留、运行服务重载、模型列表接口和就绪检测）、Bash 语法、根/CN 同步检查及 ShellCheck 错误级检查均通过。
+
+精确提交：`8d7761aee7a0cbf582f0abf9e2efe6956970280a`。回滚定位：发布前 main `d9ee024ceed6b3057edad4caa3bb526e186e9cd4`，上一标签 `v4.5.14`。
+
+已安装用户更新脚本后重新进入 `k app 116`，选择“启动”，即可迁移旧 API 地址并使其生效；无需重新安装 Harness 或重新填写 API Key。本次为脚本独立发布，不重建 KPanel 镜像。
+
+发布后实测：旧配置仅 API 地址发生变更，API Key 保留；服务运行与启动检测正常，模型列表获取成功。使用服务实际加载的配置调用 deepseek-v4-pro，返回 HTTP 200，回复 OK。部署前配置已保留备份。</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -102,7 +112,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://kejilion.sh" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "kejilion/sh", "name": "sh", "owner": "kejilion", "description": "KEJILION.SH 一款全功能的Linux管理脚本！An all-in-one Linux management script!", "html_url": "https://github.com/kejilion/sh", "homepage": "https://kejilion.sh", "stars": 3636, "forks": 1083, "language": "Shell", "topics": ["automation", "backup", "bbr", "devops", "docker", "ldnmp", "lemp", "linux", "lnmp", "nginx", "redis", "script", "sh", "shell", "ssh", "tools", "vps", "waf", "web"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/131984541?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:36Z", "last_synced": "2026-12-28T07:55:50Z", "last_pushed": "2026-12-24T01:35:51Z", "created_at": "2023-05-08T15:19:57Z", "updated_at": "2026-12-27T09:01:30Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 3636, "forks": 1083, "issues": 86, "at": "2026-12-27T22:52:19Z"}, {"stars": 3636, "forks": 1083, "issues": 86, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "kejilion/sh", "name": "sh", "owner": "kejilion", "description": "KEJILION.SH 一款全功能的Linux管理脚本！An all-in-one Linux management script!", "html_url": "https://github.com/kejilion/sh", "homepage": "https://kejilion.sh", "stars": 3636, "forks": 1083, "language": "Shell", "topics": ["automation", "backup", "bbr", "devops", "docker", "ldnmp", "lemp", "linux", "lnmp", "nginx", "redis", "script", "sh", "shell", "ssh", "tools", "vps", "waf", "web"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/131984541?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:36Z", "last_synced": "2026-12-28T07:55:50Z", "last_pushed": "2026-12-24T01:35:51Z", "created_at": "2023-05-08T15:19:57Z", "updated_at": "2026-12-27T09:01:30Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T09:47:12Z", "release_tag": "v4.5.15", "release_name": "v4.5.15", "release_body": "修复 DeepSeek Harness 对话报 `DeepSeek Messages request failed (404)`：Messages API 默认地址改为 `https://api.deepseek.com/anthropic`，并自动迁移旧版脚本写入的官方根地址，保留 API Key、额外配置及 0600 权限。已运行服务在启动操作迁移配置后重新加载新地址；模型列表仍使用独立的官方 `/models` 接口。\n\n修复 WebUI 已启动但需要认证时被误报为启动失败：识别 Harness 自身的 401 提示；无关 401、404/500 和网络失败仍判为未就绪。原有 Nginx 账号密码与 Harness 令牌认证保持有效。\n\n验证：DeepSeek Harness 管理器回归（配置迁移、幂等性、自定义地址保留、运行服务重载、模型列表接口和就绪检测）、Bash 语法、根/CN 同步检查及 ShellCheck 错误级检查均通过。\n\n精确提交：`8d7761aee7a0cbf582f0abf9e2efe6956970280a`。回滚定位：发布前 main `d9ee024ceed6b3057edad4caa3bb526e186e9cd4`，上一标签 `v4.5.14`。\n\n已安装用户更新脚本后重新进入 `k app 116`，选择“启动”，即可迁移旧 API 地址并使其生效；无需重新安装 Harness 或重新填写 API Key。本次为脚本独立发布，不重建 KPanel 镜像。\n\n发布后实测：旧配置仅 API 地址发生变更，API Key 保留；服务运行与启动检测正常，模型列表获取成功。使用服务实际加载的配置调用 deepseek-v4-pro，返回 HTTP 200，回复 OK。部署前配置已保留备份。", "release_date": "2026-10-26T08:28:54Z", "release_url": "https://github.com/kejilion/sh/releases/tag/v4.5.15", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 3636, "forks": 1083, "issues": 86, "at": "2026-12-27T22:52:19Z"}, {"stars": 3636, "forks": 1083, "issues": 86, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
 
 </main>
 <footer>

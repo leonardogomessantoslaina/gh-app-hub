@@ -43,7 +43,7 @@
         <div>
           <h1>adaptive-lighting</h1>
           <div class="muted">basnijholt · basnijholt/adaptive-lighting</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.35.1</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -67,11 +67,23 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.35.1</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/basnijholt/adaptive-lighting/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar adaptive-lighting como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://adaptive-lighting.nijho.lt" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir adaptive-lighting no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de adaptive-lighting aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/basnijholt/adaptive-lighting/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.35.1</span><span class="muted">Publicado em 11/12/2026</span></div><a class="btn tiny" href="https://github.com/basnijholt/adaptive-lighting/releases/tag/v1.35.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">Patch release fixing `prefer_rgb_color` handling on multi-light turn-on intercepts, sleep mode RGB derivation in `color_temp` mode, and `adaptive_lighting.apply` documentation.
+
+## Bug Fixes
+
+- **Fix `prefer_rgb_color` on multi-light turn-on intercept** (#1717, closes #1197): mixed light groups with `multi_light_intercept` now apply each light's intended color mode on turn-on instead of sharing a single Kelvin command across CT-only and CT+RGB lights when `prefer_rgb_color: true` is enabled.
+- **Fix sleep mode RGB derivation in `color_temp` mode** (#1718, closes #1008): when `sleep_rgb_or_color_temp` is `&quot;color_temp&quot;` (the default), sleep mode now derives `rgb_color` from `sleep_color_temp` instead of always returning `sleep_rgb_color` (`[255, 56, 0]`). Also aligns the interactive webapp simulator with the integration.
+  - **Note:** RGB, RGBW, HS, and XY lights (and lights with `prefer_rgb_color: true`) in default `color_temp` sleep mode now match `sleep_color_temp` instead of red `[255, 56, 0]`. To keep the previous red sleep color, set `sleep_rgb_or_color_temp: rgb_color`.
+
+## Documentation
+
+- **Clarify that `adaptive_lighting.apply` `prefer_rgb_color` is one-shot** (#1719, references #976): clarifies that `prefer_rgb_color` in `adaptive_lighting.apply` applies to that call only (defaulting to `false`), and points to `adaptive_lighting.change_switch_settings` for subsequent automatic adaptations.
+
+**Full Changelog**: https://github.com/basnijholt/adaptive-lighting/compare/v1.35.0...v1.35.1</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -91,7 +103,7 @@
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 3.648 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 3.648 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -102,7 +114,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://adaptive-lighting.nijho.lt" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "basnijholt/adaptive-lighting", "name": "adaptive-lighting", "owner": "basnijholt", "description": "Adaptive Lighting custom component for Home Assistant", "html_url": "https://github.com/basnijholt/adaptive-lighting", "homepage": "https://adaptive-lighting.nijho.lt", "stars": 3648, "forks": 258, "language": "Python", "topics": ["adaptive-lighting", "automation", "home-assistant", "hue", "iot", "lights", "sunrise", "sunset", "zigbee"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/6897215?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:36Z", "last_synced": "2026-12-28T07:55:50Z", "last_pushed": "2026-12-21T19:54:15Z", "created_at": "2020-08-25T16:06:18Z", "updated_at": "2026-12-28T00:11:21Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 3647, "forks": 258, "issues": 138, "at": "2026-12-27T22:52:19Z"}, {"stars": 3648, "forks": 258, "issues": 138, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "basnijholt/adaptive-lighting", "name": "adaptive-lighting", "owner": "basnijholt", "description": "Adaptive Lighting custom component for Home Assistant", "html_url": "https://github.com/basnijholt/adaptive-lighting", "homepage": "https://adaptive-lighting.nijho.lt", "stars": 3648, "forks": 258, "language": "Python", "topics": ["adaptive-lighting", "automation", "home-assistant", "hue", "iot", "lights", "sunrise", "sunset", "zigbee"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/6897215?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:36Z", "last_synced": "2026-12-28T09:48:37Z", "last_pushed": "2026-12-21T19:54:15Z", "created_at": "2020-08-25T16:06:18Z", "updated_at": "2026-12-28T00:11:21Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T09:47:12Z", "release_tag": "v1.35.1", "release_name": "v1.35.1", "release_body": "Patch release fixing `prefer_rgb_color` handling on multi-light turn-on intercepts, sleep mode RGB derivation in `color_temp` mode, and `adaptive_lighting.apply` documentation.\n\n## Bug Fixes\n\n- **Fix `prefer_rgb_color` on multi-light turn-on intercept** (#1717, closes #1197): mixed light groups with `multi_light_intercept` now apply each light's intended color mode on turn-on instead of sharing a single Kelvin command across CT-only and CT+RGB lights when `prefer_rgb_color: true` is enabled.\n- **Fix sleep mode RGB derivation in `color_temp` mode** (#1718, closes #1008): when `sleep_rgb_or_color_temp` is `\"color_temp\"` (the default), sleep mode now derives `rgb_color` from `sleep_color_temp` instead of always returning `sleep_rgb_color` (`[255, 56, 0]`). Also aligns the interactive webapp simulator with the integration.\n  - **Note:** RGB, RGBW, HS, and XY lights (and lights with `prefer_rgb_color: true`) in default `color_temp` sleep mode now match `sleep_color_temp` instead of red `[255, 56, 0]`. To keep the previous red sleep color, set `sleep_rgb_or_color_temp: rgb_color`.\n\n## Documentation\n\n- **Clarify that `adaptive_lighting.apply` `prefer_rgb_color` is one-shot** (#1719, references #976): clarifies that `prefer_rgb_color` in `adaptive_lighting.apply` applies to that call only (defaulting to `false`), and points to `adaptive_lighting.change_switch_settings` for subsequent automatic adaptations.\n\n**Full Changelog**: https://github.com/basnijholt/adaptive-lighting/compare/v1.35.0...v1.35.1", "release_date": "2026-12-11T07:30:21Z", "release_url": "https://github.com/basnijholt/adaptive-lighting/releases/tag/v1.35.1", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 3647, "forks": 258, "issues": 138, "at": "2026-12-27T22:52:19Z"}, {"stars": 3648, "forks": 258, "issues": 138, "at": "2026-12-28T07:55:48Z"}, {"stars": 3648, "forks": 258, "issues": 138, "at": "2026-12-28T09:48:22Z"}], "langs": []};</script>
 
 </main>
 <footer>

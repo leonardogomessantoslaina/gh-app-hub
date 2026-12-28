@@ -43,7 +43,7 @@
         <div>
           <h1>compozy</h1>
           <div class="muted">compozy · compozy/compozy</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.8.20</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -67,12 +67,68 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.8.20</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/compozy/compozy/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar compozy como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://compozy.com" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir compozy no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de compozy aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/compozy/compozy/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.8.20</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/compozy/compozy/releases/tag/v0.8.20" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">CompozyOS 0.8.20 — stable</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## 0.8.20 - 2026-12-27
+
+
+
+### Bug Fixes
+
+- Preserve installer settings and make release and cloud checks reliable (#2572)
+- Recover Loop events, bind project approvals and drain extension requests (#2571)
+- Preserve process results, transcript updates and checkpoint history (#2574)
+- Defer idle migrations, bound activity storage and retire expired API aliases (#2576)
+- Keep session drafts, remote controls and navigation consistent across clients (#2573)
+- Preserve catalog releases and reconcile extension, Git and operator workflows (#2575)
+- Close the gaps of the case tracking view (#2569)
+- Compile the case ledger tests and refresh generated clients (#2584)
+- List Dia profiles in the order that Dia shows (#2583)
+- Send side chat questions at once and keep the ones the agent did not get (#2586)
+- Keep the session list filters of the phone app between visits and restarts (#2597)
+- Continue a session from the phone after its worktree was removed (#2596)
+- Approve project changes in Settings and ask only for sensitive home edits (#2587)
+- Reuse Browser windows and reduce delays when opening and closing pages (#2585)
+- Inherit effective native tools in spawned sessions (#2603)
+- Register the v0.9.0 compatibility removals
+- Reuse the session attention summary for desktop tray activity
+
+
+
+### Features
+
+- Hide a terminal window without stopping its command (#2590)
+- Open an empty session from the phone and choose the runtime before the first message (#2598)
+- Expose performance data across the daemon, Web and desktop (#2589)
+- Approve 1Password credentials from any confirmed device (#2600)
+- Bridge macOS updates between Apple teams (#2602)
+- Preview CompozyOS mobile routes in Proto with Expo fixtures (#2604)
+
+### Release Notes
+
+#### Breaking Changes
+
+##### Update scripts that still use retired inputs
+- Send `wait: true` for a verified stop or `wait: false` for immediate acceptance on HTTP, UDS, and `compozy__session_stop`.
+  HTTP and UDS reject a missing body, an omitted `wait`, or `wait: null` with status 400.
+- Use `--expected-turn` with `session prompt` and `session input steer`. The rewind command still uses `--expected-turn-id`.
+- A tool that requires a caller session returns `tool_denied` with reason `session_required`. Pass `--session` when you invoke it.
+- Use the current project name or ID after a reserved name migration. Old project names no longer resolve.
+- In new extension manifests, replace each resource path string with a declaration such as `{ &quot;path&quot;: &quot;skills&quot; }`.
+  Existing installations keep their files and checksums. The daemon converts saved paths when it loads the extension.
+- Request a new first page for subagents in urgency order. Cursors from the previous urgency order no longer work.
+- Remove `/workspaces/{workspace_id}` from Browser profile, vault policy, and recent visit URLs. Keep the `/api` prefix.
+- Omit `--workspace` for Browser profiles and vault policies. Omit `workspace_id` from `browser/profiles/list` in extensions.
+- Browser stream clients must handle `page_info` for page metadata. A new document still sends `navigation`.
+- Replace `window float`, `window zoom`, and `window group` with `window move --placement tab`. Add `--target` to choose the previous tab.
+- Replace `compozy__window_float`, `compozy__window_zoom`, and `compozy__window_group` with `compozy__window_move` and `placement: &quot;tab&quot;`.
+- Replace `window resize` and `layout frame-resize` with `layout resize`. Use `compozy__layout_resize` for `compozy__window_resize` and `compozy__layout_frame_resize`.
+- Use `window.tab.reorder` and `window.tab.activate` for `window.stack.reorder` and `window.stack.set_active`. Replace `window.stack.group` with `window.move`.
+- Update `window_manager.stack.grouped`, `window_manager.stack.ungrouped`, and `window_manager.stack.activated` hooks to `window_manager.tab.split`, `window_manager.tab.unsplit`, and `window_manager.tab.activated`.
+- Use `automations` for `jobs` and `triggers`. Update palette IDs to `ap</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/compozy/compozy/releases/download/v0.8.20/compozy_0.8.20_amd64.deb" download rel="noopener">⬇ compozy_0.8.20_amd64.deb</a><span class="muted">74,6 MB</span></li><li class="asset-item"><a href="https://github.com/compozy/compozy/releases/download/v0.8.20/compozy_0.8.20_arm64.deb" download rel="noopener">⬇ compozy_0.8.20_arm64.deb</a><span class="muted">69,9 MB</span></li><li class="asset-item"><a href="https://github.com/compozy/compozy/releases/download/v0.8.20/CompozyOS-0.8.20-linux-x64.AppImage" download rel="noopener">⬇ CompozyOS-0.8.20-linux-x64.AppImage</a><span class="muted">182,3 MB</span></li><li class="asset-item"><a href="https://github.com/compozy/compozy/releases/download/v0.8.20/CompozyOS-0.8.20-linux-x64.deb" download rel="noopener">⬇ CompozyOS-0.8.20-linux-x64.deb</a><span class="muted">155,7 MB</span></li><li class="asset-item"><a href="https://github.com/compozy/compozy/releases/download/v0.8.20/CompozyOS-0.8.20-mac-arm64.dmg" download rel="noopener">⬇ CompozyOS-0.8.20-mac-arm64.dmg</a><span class="muted">189,9 MB</span></li><li class="asset-item"><a href="https://github.com/compozy/compozy/releases/download/v0.8.20/CompozyOS-0.8.20-mac-x64.dmg" download rel="noopener">⬇ CompozyOS-0.8.20-mac-x64.dmg</a><span class="muted">200,9 MB</span></li><li class="asset-item"><a href="https://github.com/compozy/compozy/releases/download/v0.8.20/CompozyOS-0.8.20-win-x64.exe" download rel="noopener">⬇ CompozyOS-0.8.20-win-x64.exe</a><span class="muted">171,8 MB</span></li><li class="asset-item"><a href="https://github.com/compozy/compozy/releases/download/v0.8.20/checksums.txt" download rel="noopener">⬇ checksums.txt</a><span class="muted">3 KB</span></li><li class="asset-item"><a href="https://github.com/compozy/compozy/releases/download/v0.8.20/checksums.txt.sigstore.json" download rel="noopener">⬇ checksums.txt.sigstore.json</a><span class="muted">10 KB</span></li><li class="asset-item"><a href="https://github.com/compozy/compozy/releases/download/v0.8.20/compat.json" download rel="noopener">⬇ compat.json</a><span class="muted">63 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -102,7 +158,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://compozy.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "compozy/compozy", "name": "compozy", "owner": "compozy", "description": "An operating system for AI agents. The autonomous control plane for your agents: see and steer every Claude Code, Codex, and Cursor session. Always-on agents check in on their own, and you step in only when one needs you.", "html_url": "https://github.com/compozy/compozy", "homepage": "https://compozy.com", "stars": 2962, "forks": 208, "language": "Go", "topics": ["acp", "agent-client-protocol", "agent-orchestration", "ai-agents", "automation", "claude-code", "cli", "codex", "coding-agents", "cursor", "developer-tools", "golang", "local-first", "mcp"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/205107042?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:11Z", "last_synced": "2026-12-28T02:48:11Z", "last_pushed": "2026-12-28T02:44:18Z", "created_at": "2026-03-28T05:24:12Z", "updated_at": "2026-12-28T01:54:45Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 2962, "forks": 208, "issues": 59, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "compozy/compozy", "name": "compozy", "owner": "compozy", "description": "An operating system for AI agents. The autonomous control plane for your agents: see and steer every Claude Code, Codex, and Cursor session. Always-on agents check in on their own, and you step in only when one needs you.", "html_url": "https://github.com/compozy/compozy", "homepage": "https://compozy.com", "stars": 2962, "forks": 208, "language": "Go", "topics": ["acp", "agent-client-protocol", "agent-orchestration", "ai-agents", "automation", "claude-code", "cli", "codex", "coding-agents", "cursor", "developer-tools", "golang", "local-first", "mcp"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/205107042?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:11Z", "last_synced": "2026-12-28T02:48:11Z", "last_pushed": "2026-12-28T02:44:18Z", "created_at": "2026-03-28T05:24:12Z", "updated_at": "2026-12-28T01:54:45Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T09:48:19Z", "release_tag": "v0.8.20", "release_name": "CompozyOS 0.8.20 — stable", "release_body": "## 0.8.20 - 2026-12-27\n\n\n\n### Bug Fixes\n\n- Preserve installer settings and make release and cloud checks reliable (#2572)\n- Recover Loop events, bind project approvals and drain extension requests (#2571)\n- Preserve process results, transcript updates and checkpoint history (#2574)\n- Defer idle migrations, bound activity storage and retire expired API aliases (#2576)\n- Keep session drafts, remote controls and navigation consistent across clients (#2573)\n- Preserve catalog releases and reconcile extension, Git and operator workflows (#2575)\n- Close the gaps of the case tracking view (#2569)\n- Compile the case ledger tests and refresh generated clients (#2584)\n- List Dia profiles in the order that Dia shows (#2583)\n- Send side chat questions at once and keep the ones the agent did not get (#2586)\n- Keep the session list filters of the phone app between visits and restarts (#2597)\n- Continue a session from the phone after its worktree was removed (#2596)\n- Approve project changes in Settings and ask only for sensitive home edits (#2587)\n- Reuse Browser windows and reduce delays when opening and closing pages (#2585)\n- Inherit effective native tools in spawned sessions (#2603)\n- Register the v0.9.0 compatibility removals\n- Reuse the session attention summary for desktop tray activity\n\n\n\n### Features\n\n- Hide a terminal window without stopping its command (#2590)\n- Open an empty session from the phone and choose the runtime before the first message (#2598)\n- Expose performance data across the daemon, Web and desktop (#2589)\n- Approve 1Password credentials from any confirmed device (#2600)\n- Bridge macOS updates between Apple teams (#2602)\n- Preview CompozyOS mobile routes in Proto with Expo fixtures (#2604)\n\n### Release Notes\n\n#### Breaking Changes\n\n##### Update scripts that still use retired inputs\n- Send `wait: true` for a verified stop or `wait: false` for immediate acceptance on HTTP, UDS, and `compozy__session_stop`.\n  HTTP and UDS reject a missing body, an omitted `wait`, or `wait: null` with status 400.\n- Use `--expected-turn` with `session prompt` and `session input steer`. The rewind command still uses `--expected-turn-id`.\n- A tool that requires a caller session returns `tool_denied` with reason `session_required`. Pass `--session` when you invoke it.\n- Use the current project name or ID after a reserved name migration. Old project names no longer resolve.\n- In new extension manifests, replace each resource path string with a declaration such as `{ \"path\": \"skills\" }`.\n  Existing installations keep their files and checksums. The daemon converts saved paths when it loads the extension.\n- Request a new first page for subagents in urgency order. Cursors from the previous urgency order no longer work.\n- Remove `/workspaces/{workspace_id}` from Browser profile, vault policy, and recent visit URLs. Keep the `/api` prefix.\n- Omit `--workspace` for Browser profiles and vault policies. Omit `workspace_id` from `browser/profiles/list` in extensions.\n- Browser stream clients must handle `page_info` for page metadata. A new document still sends `navigation`.\n- Replace `window float`, `window zoom`, and `window group` with `window move --placement tab`. Add `--target` to choose the previous tab.\n- Replace `compozy__window_float`, `compozy__window_zoom`, and `compozy__window_group` with `compozy__window_move` and `placement: \"tab\"`.\n- Replace `window resize` and `layout frame-resize` with `layout resize`. Use `compozy__layout_resize` for `compozy__window_resize` and `compozy__layout_frame_resize`.\n- Use `window.tab.reorder` and `window.tab.activate` for `window.stack.reorder` and `window.stack.set_active`. Replace `window.stack.group` with `window.move`.\n- Update `window_manager.stack.grouped`, `window_manager.stack.ungrouped`, and `window_manager.stack.activated` hooks to `window_manager.tab.split`, `window_manager.tab.unsplit`, and `window_manager.tab.activated`.\n- Use `automations` for `jobs` and `triggers`. Update palette IDs to `ap", "release_date": "2026-12-27T17:11:51Z", "release_url": "https://github.com/compozy/compozy/releases/tag/v0.8.20", "release_prerelease": 0, "release_assets": [{"name": "compozy_0.8.20_amd64.deb", "size": 78176840, "url": "https://github.com/compozy/compozy/releases/download/v0.8.20/compozy_0.8.20_amd64.deb"}, {"name": "compozy_0.8.20_arm64.deb", "size": 73292174, "url": "https://github.com/compozy/compozy/releases/download/v0.8.20/compozy_0.8.20_arm64.deb"}, {"name": "CompozyOS-0.8.20-linux-x64.AppImage", "size": 191114441, "url": "https://github.com/compozy/compozy/releases/download/v0.8.20/CompozyOS-0.8.20-linux-x64.AppImage"}, {"name": "CompozyOS-0.8.20-linux-x64.deb", "size": 163231176, "url": "https://github.com/compozy/compozy/releases/download/v0.8.20/CompozyOS-0.8.20-linux-x64.deb"}, {"name": "CompozyOS-0.8.20-mac-arm64.dmg", "size": 199167078, "url": "https://github.com/compozy/compozy/releases/download/v0.8.20/CompozyOS-0.8.20-mac-arm64.dmg"}, {"name": "CompozyOS-0.8.20-mac-x64.dmg", "size": 210652140, "url": "https://github.com/compozy/compozy/releases/download/v0.8.20/CompozyOS-0.8.20-mac-x64.dmg"}, {"name": "CompozyOS-0.8.20-win-x64.exe", "size": 180105808, "url": "https://github.com/compozy/compozy/releases/download/v0.8.20/CompozyOS-0.8.20-win-x64.exe"}, {"name": "checksums.txt", "size": 3018, "url": "https://github.com/compozy/compozy/releases/download/v0.8.20/checksums.txt"}, {"name": "checksums.txt.sigstore.json", "size": 10036, "url": "https://github.com/compozy/compozy/releases/download/v0.8.20/checksums.txt.sigstore.json"}, {"name": "compat.json", "size": 63, "url": "https://github.com/compozy/compozy/releases/download/v0.8.20/compat.json"}], "android_stores": [], "snapshots": [{"stars": 2962, "forks": 208, "issues": 59, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
 
 </main>
 <footer>

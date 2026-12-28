@@ -43,7 +43,7 @@
         <div>
           <h1>tgpt</h1>
           <div class="muted">aandrew-me · aandrew-me/tgpt</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v2.17.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -67,14 +67,36 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v2.17.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/aandrew-me/tgpt/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar tgpt no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Go), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Go e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git golang
 git clone https://github.com/aandrew-me/tgpt.git
 cd tgpt</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/aandrew-me/tgpt/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.17.0</span><span class="muted">Publicado em 06/12/2026</span></div><a class="btn tiny" href="https://github.com/aandrew-me/tgpt/releases/tag/v2.17.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">tgpt 2.17.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## Changelog
+
+### New features
+
+- Save and resume interactive chats. Use `--session &lt;name&gt;` to start or resume a named session, `-r` or `--resume` to reopen the latest one, and `--list-sessions` or `--delete-session &lt;name&gt;` to manage saved sessions.
+- Added six providers: Kado (`kado`), Morse (`morse`), QAI (`qai`), Rapid-MLX (`rapidmlx`), Synap (`synap`), and TrustedRouter (`trustedrouter`). Rapid-MLX supports local inference on Apple Silicon.
+- Added SearchApi for web search. Select it with `--search-provider searchapi` or enable it as a built-in tool with `-t web_search_searchapi`. Set `SEARCHAPI_API_KEY` to authenticate.
+- Enabled tool calling for Ollama Cloud and tool calling and MCP support for MiniMax.
+
+### Fixes
+
+- Preserve piped input when sending requests to providers.
+- Prefer provider-specific API keys over `AI_API_KEY`, which now serves as a fallback.
+- Ask for confirmation before the `write_file` tool creates a new file, unless automatic execution is enabled.
+- Make `**` in the glob tool match zero or more directories, so `**/*.go` also matches Go files at the search root.
+- Prevent a panic when truncating multibyte UTF-8 text in displayed tool arguments.
+- Forward `--temperature` and `--top_p` to the FX gateway, and preserve an explicit temperature of `0` for AI Horde.
+- Fix JSON request encoding for Isou and accept a trailing slash in `OPENCODE_URL`.
+- Report clipboard success only after the write succeeds on non-Windows platforms.
+
+### Build
+
+- Updated the build to Go 1.27 and upgraded dependencies.</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-amd64.exe" download rel="noopener">⬇ tgpt-amd64.exe</a><span class="muted">17,5 MB</span></li><li class="asset-item"><a href="https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-arm64.exe" download rel="noopener">⬇ tgpt-arm64.exe</a><span class="muted">16,1 MB</span></li><li class="asset-item"><a href="https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-i386-softfloat.exe" download rel="noopener">⬇ tgpt-i386-softfloat.exe</a><span class="muted">16,6 MB</span></li><li class="asset-item"><a href="https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-i386.exe" download rel="noopener">⬇ tgpt-i386.exe</a><span class="muted">16,6 MB</span></li><li class="asset-item"><a href="https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-freebsd-amd64" download rel="noopener">⬇ tgpt-freebsd-amd64</a><span class="muted">16,8 MB</span></li><li class="asset-item"><a href="https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-freebsd-arm" download rel="noopener">⬇ tgpt-freebsd-arm</a><span class="muted">16,3 MB</span></li><li class="asset-item"><a href="https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-freebsd-arm-softfloat" download rel="noopener">⬇ tgpt-freebsd-arm-softfloat</a><span class="muted">16,4 MB</span></li><li class="asset-item"><a href="https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-freebsd-arm64" download rel="noopener">⬇ tgpt-freebsd-arm64</a><span class="muted">15,7 MB</span></li><li class="asset-item"><a href="https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-freebsd-i386" download rel="noopener">⬇ tgpt-freebsd-i386</a><span class="muted">15,8 MB</span></li><li class="asset-item"><a href="https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-freebsd-i386-softfloat" download rel="noopener">⬇ tgpt-freebsd-i386-softfloat</a><span class="muted">15,8 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -93,7 +115,7 @@ cd tgpt</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 3.321 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">4 leituras · 3.321 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -104,7 +126,7 @@ cd tgpt</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/aandrew-me/tgpt" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "aandrew-me/tgpt", "name": "tgpt", "owner": "aandrew-me", "description": "AI in your terminal for free", "html_url": "https://github.com/aandrew-me/tgpt", "homepage": "", "stars": 3321, "forks": 383, "language": "Go", "topics": ["ai", "chatbot", "chatgpt", "cli", "go", "golang", "gpt4", "linux", "llama", "macos", "mixtral", "terminal", "windows"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/66430340?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:33Z", "last_synced": "2026-12-28T07:55:17Z", "last_pushed": "2026-12-28T05:57:39Z", "created_at": "2023-04-17T14:11:25Z", "updated_at": "2026-12-27T13:42:52Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 3321, "forks": 383, "issues": 4, "at": "2026-12-27T22:52:19Z"}, {"stars": 3321, "forks": 383, "issues": 4, "at": "2026-12-28T02:47:59Z"}, {"stars": 3321, "forks": 383, "issues": 3, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "aandrew-me/tgpt", "name": "tgpt", "owner": "aandrew-me", "description": "AI in your terminal for free", "html_url": "https://github.com/aandrew-me/tgpt", "homepage": "", "stars": 3321, "forks": 383, "language": "Go", "topics": ["ai", "chatbot", "chatgpt", "cli", "go", "golang", "gpt4", "linux", "llama", "macos", "mixtral", "terminal", "windows"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/66430340?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:33Z", "last_synced": "2026-12-28T09:48:35Z", "last_pushed": "2026-12-28T05:57:39Z", "created_at": "2023-04-17T14:11:25Z", "updated_at": "2026-12-27T13:42:52Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T09:47:22Z", "release_tag": "v2.17.0", "release_name": "tgpt 2.17.0", "release_body": "## Changelog\r\n\r\n### New features\r\n\r\n- Save and resume interactive chats. Use `--session <name>` to start or resume a named session, `-r` or `--resume` to reopen the latest one, and `--list-sessions` or `--delete-session <name>` to manage saved sessions.\r\n- Added six providers: Kado (`kado`), Morse (`morse`), QAI (`qai`), Rapid-MLX (`rapidmlx`), Synap (`synap`), and TrustedRouter (`trustedrouter`). Rapid-MLX supports local inference on Apple Silicon.\r\n- Added SearchApi for web search. Select it with `--search-provider searchapi` or enable it as a built-in tool with `-t web_search_searchapi`. Set `SEARCHAPI_API_KEY` to authenticate.\r\n- Enabled tool calling for Ollama Cloud and tool calling and MCP support for MiniMax.\r\n\r\n### Fixes\r\n\r\n- Preserve piped input when sending requests to providers.\r\n- Prefer provider-specific API keys over `AI_API_KEY`, which now serves as a fallback.\r\n- Ask for confirmation before the `write_file` tool creates a new file, unless automatic execution is enabled.\r\n- Make `**` in the glob tool match zero or more directories, so `**/*.go` also matches Go files at the search root.\r\n- Prevent a panic when truncating multibyte UTF-8 text in displayed tool arguments.\r\n- Forward `--temperature` and `--top_p` to the FX gateway, and preserve an explicit temperature of `0` for AI Horde.\r\n- Fix JSON request encoding for Isou and accept a trailing slash in `OPENCODE_URL`.\r\n- Report clipboard success only after the write succeeds on non-Windows platforms.\r\n\r\n### Build\r\n\r\n- Updated the build to Go 1.27 and upgraded dependencies.", "release_date": "2026-12-06T18:40:25Z", "release_url": "https://github.com/aandrew-me/tgpt/releases/tag/v2.17.0", "release_prerelease": 0, "release_assets": [{"name": "tgpt-amd64.exe", "size": 18324480, "url": "https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-amd64.exe"}, {"name": "tgpt-arm64.exe", "size": 16873472, "url": "https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-arm64.exe"}, {"name": "tgpt-i386-softfloat.exe", "size": 17411584, "url": "https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-i386-softfloat.exe"}, {"name": "tgpt-i386.exe", "size": 17369600, "url": "https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-i386.exe"}, {"name": "tgpt-freebsd-amd64", "size": 17645738, "url": "https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-freebsd-amd64"}, {"name": "tgpt-freebsd-arm", "size": 17105066, "url": "https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-freebsd-arm"}, {"name": "tgpt-freebsd-arm-softfloat", "size": 17170602, "url": "https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-freebsd-arm-softfloat"}, {"name": "tgpt-freebsd-arm64", "size": 16449706, "url": "https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-freebsd-arm64"}, {"name": "tgpt-freebsd-i386", "size": 16568490, "url": "https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-freebsd-i386"}, {"name": "tgpt-freebsd-i386-softfloat", "size": 16609450, "url": "https://github.com/aandrew-me/tgpt/releases/download/v2.17.0/tgpt-freebsd-i386-softfloat"}], "android_stores": [], "snapshots": [{"stars": 3321, "forks": 383, "issues": 4, "at": "2026-12-27T22:52:19Z"}, {"stars": 3321, "forks": 383, "issues": 4, "at": "2026-12-28T02:47:59Z"}, {"stars": 3321, "forks": 383, "issues": 3, "at": "2026-12-28T07:54:55Z"}, {"stars": 3321, "forks": 383, "issues": 3, "at": "2026-12-28T09:48:22Z"}], "langs": []};</script>
 
 </main>
 <footer>
