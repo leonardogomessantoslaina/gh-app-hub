@@ -59,7 +59,7 @@
         <div>
           <h1>azure-cost-cli</h1>
           <div class="muted">mivano · mivano/azure-cost-cli</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">0.64.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,14 +83,71 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão 0.64.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/mivano/azure-cost-cli/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar azure-cost-cli no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (C#), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de C# e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git
 git clone https://github.com/mivano/azure-cost-cli.git
 cd azure-cost-cli</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/mivano/azure-cost-cli/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">0.64.0</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/mivano/azure-cost-cli/releases/tag/0.64.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">This release adds charts, a demo mode and a way to reuse saved data. It also sends fewer requests to Azure, and no longer ignores mistyped options.
+
+&gt; [!IMPORTANT]
+&gt; **Some pipelines and scripts can start to fail after this update**, because options that had no effect now give an error. Read &quot;Check before you update&quot; below first.
+
+## Check before you update
+
+**These now give an error** (exit code -1, which Linux and macOS shells show as 255):
+
+- **Unknown or mistyped options**, such as `--fail-on-treshold`. They were ignored before, so a check with a typing error never failed. (https://github.com/mivano/azure-cost-cli/pull/408)
+- **`--fail-if-over` with `budgets`, `diff`, `detectAnomalies`, `threshold` or `regions`.** It never did anything there. (https://github.com/mivano/azure-cost-cli/pull/408)
+- **`costByTag` without `--tag`.** (https://github.com/mivano/azure-cost-cli/pull/402)
+- **`threshold forecast-deviation` when Azure returns no forecast**, also without `--fail-on-threshold`. A missing forecast counted as zero, which raised a false alert. Azure gives no forecast for a period in the past, or when there is too little usage. (https://github.com/mivano/azure-cost-cli/pull/407)
+
+**These can show other numbers:**
+
+- **`costByTag`**: when the tags of a resource changed during the period, its costs are now split over the values it had. Before, one value got everything. The total stays the same. (https://github.com/mivano/azure-cost-cli/pull/404)
+- **&quot;Last 7 days&quot; and &quot;Last 30 days&quot;** in `accumulatedCost` now count 7 and 30 days, including today. They counted 8 and 31. (https://github.com/mivano/azure-cost-cli/pull/408)
+- **`--from` or `--to` alone** now sets the period. The date was ignored before. With only `--from`, the period ends today. With only `--to`, it starts on the first day of the previous month. (https://github.com/mivano/azure-cost-cli/pull/408)
+- **`diff -o json`** now includes new and removed items, and the change of the total. (https://github.com/mivano/azure-cost-cli/pull/408)
+
+**Other changes:**
+
+- `accumulatedCost -o json` has extra properties, including the **subscription name and ID** and the options of the query. Keep this in mind when you share these files. `dailyCosts` and `budgets` have one extra property. Nothing is renamed or removed. (https://github.com/mivano/azure-cost-cli/pull/407)
+- `--httpTimeout` limits one attempt, and no longer the waiting between attempts. (https://github.com/mivano/azure-cost-cli/pull/407)
+- `-o jsonc` uses 2 spaces for indentation, the same as `-o json`. (https://github.com/mivano/azure-cost-cli/pull/402)
+
+## New
+
+### Try it without Azure
+
+`--demo` shows invented costs. You need no subscription and no login:
+
+```bash
+azure-cost --demo
+azure-cost diff --demo --chart treemap
+```
+
+It works for all commands that show the costs of a subscription, but not for `regions` and `what-if`. (https://github.com/mivano/azure-cost-cli/pull/407)
+
+### Charts
+
+Select another chart for the console output with `--chart`. The default output stays the same.
+
+| Command | New charts | Shows |
+|---|---|---|
+| `accumulatedCost` | `treemap`, `cumulative` | What costs the most, and whether you stay within the budget |
+| `dailyCosts` | `calendar`, `heatmap`, `sparkline` | Which days were expensive, what caused it, and what is growing |
+| `costByResource` | `treemap`, `pareto` | Which resources make up most of the costs |
+| `diff` | `treemap`, `waterfall` | What went up or down, and how much it matters |
+| `budgets` | `gauge` | Whether you spend too fast |
+| `detectAnomalies` | `sparkline` | The anomaly next to the rest of the period |
+
+`azure-cost diff --chart treemap`: the size is the cost, red is higher and blue is lower than in the period before.
+
+![Treemaps of the differences between two periods, with invented data](https://raw.githubusercontent.com/mivano/azure-cost-cli/8e7befc6e9f613dfe2782f5785ee83eeeb8d9bc4/docs/screenshots/diff-treemap.png)
+
+`azure-cost accumulatedCost --chart cumulative`:</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/mivano/azure-cost-cli/releases/download/0.64.0/azure-cost-cli.0.64.0.nupkg" download rel="noopener">⬇ azure-cost-cli.0.64.0.nupkg</a><span class="muted">3,1 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -120,7 +177,7 @@ cd azure-cost-cli</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/mivano/azure-cost-cli" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "mivano/azure-cost-cli", "name": "azure-cost-cli", "owner": "mivano", "description": "CLI tool to perform cost analysis on your Azure subscription", "html_url": "https://github.com/mivano/azure-cost-cli", "homepage": "", "stars": 1124, "forks": 152, "language": "C#", "topics": ["azure", "cli", "command-line", "cost", "cost-management", "dotnet-tool", "finops", "governance"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/668535?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:49Z", "last_synced": "2026-12-27T22:51:49Z", "last_pushed": "2026-12-27T22:45:39Z", "created_at": "2023-04-11T22:13:15Z", "updated_at": "2026-12-21T09:16:07Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1124, "forks": 152, "issues": 1, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "mivano/azure-cost-cli", "name": "azure-cost-cli", "owner": "mivano", "description": "CLI tool to perform cost analysis on your Azure subscription", "html_url": "https://github.com/mivano/azure-cost-cli", "homepage": "", "stars": 1124, "forks": 152, "language": "C#", "topics": ["azure", "cli", "command-line", "cost", "cost-management", "dotnet-tool", "finops", "governance"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/668535?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:49Z", "last_synced": "2026-12-27T22:51:49Z", "last_pushed": "2026-12-27T22:45:39Z", "created_at": "2023-04-11T22:13:15Z", "updated_at": "2026-12-21T09:16:07Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:09:48Z", "release_tag": "0.64.0", "release_name": "0.64.0", "release_body": "This release adds charts, a demo mode and a way to reuse saved data. It also sends fewer requests to Azure, and no longer ignores mistyped options.\n\n> [!IMPORTANT]\n> **Some pipelines and scripts can start to fail after this update**, because options that had no effect now give an error. Read \"Check before you update\" below first.\n\n## Check before you update\n\n**These now give an error** (exit code -1, which Linux and macOS shells show as 255):\n\n- **Unknown or mistyped options**, such as `--fail-on-treshold`. They were ignored before, so a check with a typing error never failed. (https://github.com/mivano/azure-cost-cli/pull/408)\n- **`--fail-if-over` with `budgets`, `diff`, `detectAnomalies`, `threshold` or `regions`.** It never did anything there. (https://github.com/mivano/azure-cost-cli/pull/408)\n- **`costByTag` without `--tag`.** (https://github.com/mivano/azure-cost-cli/pull/402)\n- **`threshold forecast-deviation` when Azure returns no forecast**, also without `--fail-on-threshold`. A missing forecast counted as zero, which raised a false alert. Azure gives no forecast for a period in the past, or when there is too little usage. (https://github.com/mivano/azure-cost-cli/pull/407)\n\n**These can show other numbers:**\n\n- **`costByTag`**: when the tags of a resource changed during the period, its costs are now split over the values it had. Before, one value got everything. The total stays the same. (https://github.com/mivano/azure-cost-cli/pull/404)\n- **\"Last 7 days\" and \"Last 30 days\"** in `accumulatedCost` now count 7 and 30 days, including today. They counted 8 and 31. (https://github.com/mivano/azure-cost-cli/pull/408)\n- **`--from` or `--to` alone** now sets the period. The date was ignored before. With only `--from`, the period ends today. With only `--to`, it starts on the first day of the previous month. (https://github.com/mivano/azure-cost-cli/pull/408)\n- **`diff -o json`** now includes new and removed items, and the change of the total. (https://github.com/mivano/azure-cost-cli/pull/408)\n\n**Other changes:**\n\n- `accumulatedCost -o json` has extra properties, including the **subscription name and ID** and the options of the query. Keep this in mind when you share these files. `dailyCosts` and `budgets` have one extra property. Nothing is renamed or removed. (https://github.com/mivano/azure-cost-cli/pull/407)\n- `--httpTimeout` limits one attempt, and no longer the waiting between attempts. (https://github.com/mivano/azure-cost-cli/pull/407)\n- `-o jsonc` uses 2 spaces for indentation, the same as `-o json`. (https://github.com/mivano/azure-cost-cli/pull/402)\n\n## New\n\n### Try it without Azure\n\n`--demo` shows invented costs. You need no subscription and no login:\n\n```bash\nazure-cost --demo\nazure-cost diff --demo --chart treemap\n```\n\nIt works for all commands that show the costs of a subscription, but not for `regions` and `what-if`. (https://github.com/mivano/azure-cost-cli/pull/407)\n\n### Charts\n\nSelect another chart for the console output with `--chart`. The default output stays the same.\n\n| Command | New charts | Shows |\n|---|---|---|\n| `accumulatedCost` | `treemap`, `cumulative` | What costs the most, and whether you stay within the budget |\n| `dailyCosts` | `calendar`, `heatmap`, `sparkline` | Which days were expensive, what caused it, and what is growing |\n| `costByResource` | `treemap`, `pareto` | Which resources make up most of the costs |\n| `diff` | `treemap`, `waterfall` | What went up or down, and how much it matters |\n| `budgets` | `gauge` | Whether you spend too fast |\n| `detectAnomalies` | `sparkline` | The anomaly next to the rest of the period |\n\n`azure-cost diff --chart treemap`: the size is the cost, red is higher and blue is lower than in the period before.\n\n![Treemaps of the differences between two periods, with invented data](https://raw.githubusercontent.com/mivano/azure-cost-cli/8e7befc6e9f613dfe2782f5785ee83eeeb8d9bc4/docs/screenshots/diff-treemap.png)\n\n`azure-cost accumulatedCost --chart cumulative`:\n", "release_date": "2026-12-27T22:45:40Z", "release_url": "https://github.com/mivano/azure-cost-cli/releases/tag/0.64.0", "release_prerelease": 0, "release_assets": [{"name": "azure-cost-cli.0.64.0.nupkg", "size": 3229465, "url": "https://github.com/mivano/azure-cost-cli/releases/download/0.64.0/azure-cost-cli.0.64.0.nupkg"}], "android_stores": [], "snapshots": [{"stars": 1124, "forks": 152, "issues": 1, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
 
 </main>
 <footer>

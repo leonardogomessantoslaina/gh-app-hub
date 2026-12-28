@@ -59,7 +59,7 @@
         <div>
           <h1>nlpcda</h1>
           <div class="muted">425776024 · 425776024/nlpcda</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v2.5.9</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,14 +83,31 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v2.5.9</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/425776024/nlpcda/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar nlpcda no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Python), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Python e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/425776024/nlpcda.git
 cd nlpcda</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/425776024/nlpcda/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.5.9</span><span class="muted">Publicado em 30/10/2026</span></div><a class="btn tiny" href="https://github.com/425776024/nlpcda/releases/tag/v2.5.9" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">nlpcda 2.5.9</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">中文数据增强基础维护更新，新增保护词，修复数据正确性和依赖加载问题。
+
+- 六种规则增强器支持 `stopwords` / `set_stopwords()`，保护重复、重叠短语及相交分词；字符交换不会跨越保护短语（#32）。
+- 修复随机删除末尾内容丢失、零增强率除零、实例间随机状态和用户词典相互影响，以及低增强率下过量重试。
+- 修复 BIO 空行句界、无替换候选和实体长度变化后的标签重建，明确报告非法标注位置。
+- SimBERT 按需加载，基础导入无需模型依赖（#30）；修复缺省 CUDA 配置和调用方配置被修改的问题（#28）。
+- 百度翻译使用 HTTPS、请求超时和明确的服务错误，保留多行结果。
+- 统一格式、导入顺序和静态检查，增加回归测试与跨平台 CI；修正打包版本、内置词表和许可元数据。
+
+**兼容要求：Python &gt;=3.10。** Requests 下限为 2.33.0，移除基础功能不需要的 NumPy 固定依赖。相同种子的输出可能与旧版不同；`create_num` 仍包含原文，表示最多结果总数。
+
+验证：29 项回归检查；在源码目录之外验证已安装的 wheel；GitHub CI 覆盖 Linux Python 3.10–3.14 及 Windows/macOS Python 3.12。SimBERT 检查配置和依赖加载边界，未下载模型验证推理；百度翻译检查模拟服务响应，未调用在线付费服务。
+
+安装更新：
+
+```bash
+python -m pip install --upgrade nlpcda
+```</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/425776024/nlpcda/releases/download/v2.5.9/nlpcda-2.5.9-py3-none-any.whl" download rel="noopener">⬇ nlpcda-2.5.9-py3-none-any.whl</a><span class="muted">523 KB</span></li><li class="asset-item"><a href="https://github.com/425776024/nlpcda/releases/download/v2.5.9/nlpcda-2.5.9.tar.gz" download rel="noopener">⬇ nlpcda-2.5.9.tar.gz</a><span class="muted">530 KB</span></li><li class="asset-item"><a href="https://github.com/425776024/nlpcda/releases/download/v2.5.9/SHA256SUMS" download rel="noopener">⬇ SHA256SUMS</a><span class="muted">182 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -120,7 +137,7 @@ cd nlpcda</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/425776024/nlpcda" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "425776024/nlpcda", "name": "nlpcda", "owner": "425776024", "description": "一键中文数据增强包 ； NLP数据增强、bert数据增强、EDA：pip install nlpcda", "html_url": "https://github.com/425776024/nlpcda", "homepage": "", "stars": 1878, "forks": 170, "language": "Python", "topics": ["chinese-data-augmentation", "chinese-eda", "data-augmentation", "nlp", "nlpcda"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/14906671?v=4", "source": "auto", "first_seen": "2026-12-28T09:47:43Z", "last_synced": "2026-12-28T09:47:43Z", "last_pushed": "2026-12-28T09:47:30Z", "created_at": "2019-12-29T04:33:10Z", "updated_at": "2026-12-25T02:39:15Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1878, "forks": 170, "issues": 20, "at": "2026-12-28T09:47:29Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "425776024/nlpcda", "name": "nlpcda", "owner": "425776024", "description": "一键中文数据增强包 ； NLP数据增强、bert数据增强、EDA：pip install nlpcda", "html_url": "https://github.com/425776024/nlpcda", "homepage": "", "stars": 1878, "forks": 170, "language": "Python", "topics": ["chinese-data-augmentation", "chinese-eda", "data-augmentation", "nlp", "nlpcda"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/14906671?v=4", "source": "auto", "first_seen": "2026-12-28T09:47:43Z", "last_synced": "2026-12-28T09:47:43Z", "last_pushed": "2026-12-28T09:47:30Z", "created_at": "2019-12-29T04:33:10Z", "updated_at": "2026-12-25T02:39:15Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:08:24Z", "release_tag": "v2.5.9", "release_name": "nlpcda 2.5.9", "release_body": "中文数据增强基础维护更新，新增保护词，修复数据正确性和依赖加载问题。\n\n- 六种规则增强器支持 `stopwords` / `set_stopwords()`，保护重复、重叠短语及相交分词；字符交换不会跨越保护短语（#32）。\n- 修复随机删除末尾内容丢失、零增强率除零、实例间随机状态和用户词典相互影响，以及低增强率下过量重试。\n- 修复 BIO 空行句界、无替换候选和实体长度变化后的标签重建，明确报告非法标注位置。\n- SimBERT 按需加载，基础导入无需模型依赖（#30）；修复缺省 CUDA 配置和调用方配置被修改的问题（#28）。\n- 百度翻译使用 HTTPS、请求超时和明确的服务错误，保留多行结果。\n- 统一格式、导入顺序和静态检查，增加回归测试与跨平台 CI；修正打包版本、内置词表和许可元数据。\n\n**兼容要求：Python >=3.10。** Requests 下限为 2.33.0，移除基础功能不需要的 NumPy 固定依赖。相同种子的输出可能与旧版不同；`create_num` 仍包含原文，表示最多结果总数。\n\n验证：29 项回归检查；在源码目录之外验证已安装的 wheel；GitHub CI 覆盖 Linux Python 3.10–3.14 及 Windows/macOS Python 3.12。SimBERT 检查配置和依赖加载边界，未下载模型验证推理；百度翻译检查模拟服务响应，未调用在线付费服务。\n\n安装更新：\n\n```bash\npython -m pip install --upgrade nlpcda\n```", "release_date": "2026-10-30T11:05:18Z", "release_url": "https://github.com/425776024/nlpcda/releases/tag/v2.5.9", "release_prerelease": 0, "release_assets": [{"name": "nlpcda-2.5.9-py3-none-any.whl", "size": 535487, "url": "https://github.com/425776024/nlpcda/releases/download/v2.5.9/nlpcda-2.5.9-py3-none-any.whl"}, {"name": "nlpcda-2.5.9.tar.gz", "size": 543231, "url": "https://github.com/425776024/nlpcda/releases/download/v2.5.9/nlpcda-2.5.9.tar.gz"}, {"name": "SHA256SUMS", "size": 182, "url": "https://github.com/425776024/nlpcda/releases/download/v2.5.9/SHA256SUMS"}], "android_stores": [], "snapshots": [{"stars": 1878, "forks": 170, "issues": 20, "at": "2026-12-28T09:47:29Z"}], "langs": []};</script>
 
 </main>
 <footer>

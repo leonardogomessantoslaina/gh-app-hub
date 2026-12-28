@@ -59,7 +59,7 @@
         <div>
           <h1>Free-v2ray-Configs</h1>
           <div class="muted">0xRadikal · 0xRadikal/Free-v2ray-Configs</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v2.1</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,12 +83,71 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v2.1</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/0xRadikal/Free-v2ray-Configs/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar Free-v2ray-Configs como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://t.me/ConfigExBot" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir Free-v2ray-Configs no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de Free-v2ray-Configs aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/0xRadikal/Free-v2ray-Configs/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.1</span><span class="muted">Publicado em 15/10/2026</span></div><a class="btn tiny" href="https://github.com/0xRadikal/Free-v2ray-Configs/releases/tag/v2.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">v2.1 — subscriptions that every client actually loads</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## 🛡️ v2.1 — subscriptions that every client actually loads
+
+**English first, فارسی پایین‌تر.**
+
+v2.0 proved which configs work. v2.1 fixes the reason many users still saw **an empty list**: in mihomo / Clash Meta, a single malformed proxy makes the client reject the **whole** `.txt` subscription and load zero proxies. That was happening to `all`, `heavy`, `light` and the vless / shadowsocks protocol files. Those lines are now removed before publishing, and every published `.txt` file is loaded by the real mihomo binary on every run.
+
+Snapshot taken at `2026-10-15T22:48:34Z` from commit [`a32481e`](https://github.com/0xRadikal/Free-v2ray-Configs/commit/a32481e41602868cc8ff02f13716a8a93a1d4464).
+
+---
+
+### ⚡ Start here — copy one line
+
+```
+https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt
+```
+
+The 100 lowest-latency verified configs. Add it once as a subscription in v2rayNG / Hiddify / NekoBox / Clash Meta and it updates itself every 15 minutes.
+
+---
+
+### 📊 What is actually in this snapshot
+
+| Tier | Configs | What it means |
+|:--|--:|:--|
+| [`top100.txt`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt) | **100** | the fastest verified configs, sorted by median delay |
+| [`verified`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt) | **1,441** | completed a real proxied request in **all 3** runs |
+| [`fast`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/fast/configs.txt) | **775** | verified **and** median delay under 800 ms |
+| [`secure`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/secure/configs.txt) | **1,097** | verified **and** forward secrecy **and** certificate validation left on |
+| [`all`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs.txt) | **12,811** | everything collected, deduplicated |
+| [`heavy`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/heavy/configs.txt) | **9,460** | the bulk-source pool |
+| [`light`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/light/configs.txt) | **4,653** | the curated-source pool |
+
+Every tier is published as plain text, base64 subscription, Clash YAML and sing-box JSON. Verified configs are also split into **52 per-country files** in [`Countries/`](https://github.com/0xRadikal/Free-v2ray-Configs/tree/main/Countries).
+
+**Protocols in `all`:** vless `5,052` · trojan `3,712` · vmess `2,804` · shadowsocks `1,028` · hysteria2 `208` · socks `6` · tuic `1`
+
+---
+
+### 🔬 The cascade, this snapshot's own numbers
+
+From [`health.json`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/health.json):
+
+| Stage | In | Out |
+|:--|--:|--:|
+| parse + deduplicate | 12,811 | 12,369 |
+| TCP reachability | 12,369 | 9,141 open (73.9%) |
+| real proxied HTTP request, 3 rounds | 9,141 | **1,441** stable |
+
+Per-round successes were **1,651 / 1,647 / 1,682**. **1,845** configs answered at least once, but only **1,441** answered in *every* round. That is a 21.9% flake rate, which is why one successful probe proves nothing. Measured from a Cloudflare **LAX (US)** exit.
+
+Compared with v2.0 (712 verified, 31.67% flaky), this release has **2.0×** as many verified configs, and they are steadier.
+
+---
+
+### 🆕 What changed since v2.0
+
+**Reliability**
+- **mihomo whole-subscription failure fixed.** Lines that would make mihomo drop the entire provider (unknown shadowsocks cipher, bad key, Reality without TLS, invalid VLESS encryption, unknown xhttp mode, and others) are removed before publishing. The rule set was checked against the real mihomo binary: 0 disagreements across 115 cases.
+- **Real-client check of every `.txt` subscription.** `validate.py` now loads each published `.txt` file into real mihomo and counts the proxies. In this snapshot, **83 / 83** files load. Previously only `clash.yaml` / `singbox.json` were checked, so the failure stayed invisible.
+- **Shadowsocks parsing</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/0xRadikal/Free-v2ray-Configs/releases/download/v2.1/free-v2ray-configs-v2.1.tar.gz" download rel="noopener">⬇ free-v2ray-configs-v2.1.tar.gz</a><span class="muted">8,6 MB</span></li><li class="asset-item"><a href="https://github.com/0xRadikal/Free-v2ray-Configs/releases/download/v2.1/SHA256SUMS.txt" download rel="noopener">⬇ SHA256SUMS.txt</a><span class="muted">529 B</span></li><li class="asset-item"><a href="https://github.com/0xRadikal/Free-v2ray-Configs/releases/download/v2.1/top100.txt" download rel="noopener">⬇ top100.txt</a><span class="muted">25 KB</span></li><li class="asset-item"><a href="https://github.com/0xRadikal/Free-v2ray-Configs/releases/download/v2.1/verified-clash.yaml" download rel="noopener">⬇ verified-clash.yaml</a><span class="muted">583 KB</span></li><li class="asset-item"><a href="https://github.com/0xRadikal/Free-v2ray-Configs/releases/download/v2.1/verified-configs-base64.txt" download rel="noopener">⬇ verified-configs-base64.txt</a><span class="muted">485 KB</span></li><li class="asset-item"><a href="https://github.com/0xRadikal/Free-v2ray-Configs/releases/download/v2.1/verified-configs.txt" download rel="noopener">⬇ verified-configs.txt</a><span class="muted">364 KB</span></li><li class="asset-item"><a href="https://github.com/0xRadikal/Free-v2ray-Configs/releases/download/v2.1/verified-singbox.json" download rel="noopener">⬇ verified-singbox.json</a><span class="muted">750 KB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -118,7 +177,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://t.me/ConfigExBot" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "0xRadikal/Free-v2ray-Configs", "name": "Free-v2ray-Configs", "owner": "0xRadikal", "description": "🔒 Free V2Ray configs auto-updated every 15m | VLESS, VMess, Trojan, Shadowsocks, Hysteria2, Reality | subscription link | bypass censorship | Compatible with v2rayNG, Hiddify, NekoRay, NekoBox, v2rayN, Clash Meta, Shadowrocket | xray-core | iran | free vpn | @Raydikalx", "html_url": "https://github.com/0xRadikal/Free-v2ray-Configs", "homepage": "https://t.me/ConfigExBot", "stars": 1052, "forks": 75, "language": "Python", "topics": ["bypass-censorship", "free-v2ray", "free-vpn", "hiddify", "hysteria2", "iran", "reality", "shadowsocks", "sing-box", "trojan", "v2ray", "v2ray-config", "v2ray-list", "v2ray-subscriber", "v2rayng", "vless", "vmess", "xray-core"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/64886141?v=4", "source": "auto", "first_seen": "2026-12-28T07:54:59Z", "last_synced": "2026-12-28T07:54:59Z", "last_pushed": "2026-12-28T07:45:55Z", "created_at": "2026-06-06T08:44:26Z", "updated_at": "2026-12-27T21:04:34Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1052, "forks": 75, "issues": 0, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "0xRadikal/Free-v2ray-Configs", "name": "Free-v2ray-Configs", "owner": "0xRadikal", "description": "🔒 Free V2Ray configs auto-updated every 15m | VLESS, VMess, Trojan, Shadowsocks, Hysteria2, Reality | subscription link | bypass censorship | Compatible with v2rayNG, Hiddify, NekoRay, NekoBox, v2rayN, Clash Meta, Shadowrocket | xray-core | iran | free vpn | @Raydikalx", "html_url": "https://github.com/0xRadikal/Free-v2ray-Configs", "homepage": "https://t.me/ConfigExBot", "stars": 1052, "forks": 75, "language": "Python", "topics": ["bypass-censorship", "free-v2ray", "free-vpn", "hiddify", "hysteria2", "iran", "reality", "shadowsocks", "sing-box", "trojan", "v2ray", "v2ray-config", "v2ray-list", "v2ray-subscriber", "v2rayng", "vless", "vmess", "xray-core"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/64886141?v=4", "source": "auto", "first_seen": "2026-12-28T07:54:59Z", "last_synced": "2026-12-28T07:54:59Z", "last_pushed": "2026-12-28T07:45:55Z", "created_at": "2026-06-06T08:44:26Z", "updated_at": "2026-12-27T21:04:34Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:09:52Z", "release_tag": "v2.1", "release_name": "v2.1 — subscriptions that every client actually loads", "release_body": "## 🛡️ v2.1 — subscriptions that every client actually loads\n\n**English first, فارسی پایین‌تر.**\n\nv2.0 proved which configs work. v2.1 fixes the reason many users still saw **an empty list**: in mihomo / Clash Meta, a single malformed proxy makes the client reject the **whole** `.txt` subscription and load zero proxies. That was happening to `all`, `heavy`, `light` and the vless / shadowsocks protocol files. Those lines are now removed before publishing, and every published `.txt` file is loaded by the real mihomo binary on every run.\n\nSnapshot taken at `2026-10-15T22:48:34Z` from commit [`a32481e`](https://github.com/0xRadikal/Free-v2ray-Configs/commit/a32481e41602868cc8ff02f13716a8a93a1d4464).\n\n---\n\n### ⚡ Start here — copy one line\n\n```\nhttps://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt\n```\n\nThe 100 lowest-latency verified configs. Add it once as a subscription in v2rayNG / Hiddify / NekoBox / Clash Meta and it updates itself every 15 minutes.\n\n---\n\n### 📊 What is actually in this snapshot\n\n| Tier | Configs | What it means |\n|:--|--:|:--|\n| [`top100.txt`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt) | **100** | the fastest verified configs, sorted by median delay |\n| [`verified`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt) | **1,441** | completed a real proxied request in **all 3** runs |\n| [`fast`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/fast/configs.txt) | **775** | verified **and** median delay under 800 ms |\n| [`secure`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/secure/configs.txt) | **1,097** | verified **and** forward secrecy **and** certificate validation left on |\n| [`all`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs.txt) | **12,811** | everything collected, deduplicated |\n| [`heavy`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/heavy/configs.txt) | **9,460** | the bulk-source pool |\n| [`light`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/light/configs.txt) | **4,653** | the curated-source pool |\n\nEvery tier is published as plain text, base64 subscription, Clash YAML and sing-box JSON. Verified configs are also split into **52 per-country files** in [`Countries/`](https://github.com/0xRadikal/Free-v2ray-Configs/tree/main/Countries).\n\n**Protocols in `all`:** vless `5,052` · trojan `3,712` · vmess `2,804` · shadowsocks `1,028` · hysteria2 `208` · socks `6` · tuic `1`\n\n---\n\n### 🔬 The cascade, this snapshot's own numbers\n\nFrom [`health.json`](https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/health.json):\n\n| Stage | In | Out |\n|:--|--:|--:|\n| parse + deduplicate | 12,811 | 12,369 |\n| TCP reachability | 12,369 | 9,141 open (73.9%) |\n| real proxied HTTP request, 3 rounds | 9,141 | **1,441** stable |\n\nPer-round successes were **1,651 / 1,647 / 1,682**. **1,845** configs answered at least once, but only **1,441** answered in *every* round. That is a 21.9% flake rate, which is why one successful probe proves nothing. Measured from a Cloudflare **LAX (US)** exit.\n\nCompared with v2.0 (712 verified, 31.67% flaky), this release has **2.0×** as many verified configs, and they are steadier.\n\n---\n\n### 🆕 What changed since v2.0\n\n**Reliability**\n- **mihomo whole-subscription failure fixed.** Lines that would make mihomo drop the entire provider (unknown shadowsocks cipher, bad key, Reality without TLS, invalid VLESS encryption, unknown xhttp mode, and others) are removed before publishing. The rule set was checked against the real mihomo binary: 0 disagreements across 115 cases.\n- **Real-client check of every `.txt` subscription.** `validate.py` now loads each published `.txt` file into real mihomo and counts the proxies. In this snapshot, **83 / 83** files load. Previously only `clash.yaml` / `singbox.json` were checked, so the failure stayed invisible.\n- **Shadowsocks parsing", "release_date": "2026-10-15T23:07:44Z", "release_url": "https://github.com/0xRadikal/Free-v2ray-Configs/releases/tag/v2.1", "release_prerelease": 0, "release_assets": [{"name": "free-v2ray-configs-v2.1.tar.gz", "size": 8965669, "url": "https://github.com/0xRadikal/Free-v2ray-Configs/releases/download/v2.1/free-v2ray-configs-v2.1.tar.gz"}, {"name": "SHA256SUMS.txt", "size": 529, "url": "https://github.com/0xRadikal/Free-v2ray-Configs/releases/download/v2.1/SHA256SUMS.txt"}, {"name": "top100.txt", "size": 25318, "url": "https://github.com/0xRadikal/Free-v2ray-Configs/releases/download/v2.1/top100.txt"}, {"name": "verified-clash.yaml", "size": 596720, "url": "https://github.com/0xRadikal/Free-v2ray-Configs/releases/download/v2.1/verified-clash.yaml"}, {"name": "verified-configs-base64.txt", "size": 496561, "url": "https://github.com/0xRadikal/Free-v2ray-Configs/releases/download/v2.1/verified-configs-base64.txt"}, {"name": "verified-configs.txt", "size": 372684, "url": "https://github.com/0xRadikal/Free-v2ray-Configs/releases/download/v2.1/verified-configs.txt"}, {"name": "verified-singbox.json", "size": 768008, "url": "https://github.com/0xRadikal/Free-v2ray-Configs/releases/download/v2.1/verified-singbox.json"}], "android_stores": [], "snapshots": [{"stars": 1052, "forks": 75, "issues": 0, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>

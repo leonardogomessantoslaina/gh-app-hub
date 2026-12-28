@@ -59,7 +59,7 @@
         <div>
           <h1>Tundra</h1>
           <div class="muted">alesha-pro · alesha-pro/Tundra</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="tag">Texto &amp; Chat</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.1.0</span><span class="tag">Texto &amp; Chat</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,14 +83,64 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.1.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/alesha-pro/Tundra/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar Tundra no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute Tundra no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git clang make cmake
 git clone https://github.com/alesha-pro/Tundra.git
 cd Tundra</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/alesha-pro/Tundra/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.1.0</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/alesha-pro/Tundra/releases/tag/v0.1.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Tundra v0.1.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">**Ampere-first LLM inference engine.**
+
+Built for GeForce RTX 30 series, RTX A6000 and A100 on **Linux x86_64** and **Windows 10/11 x64** (CUDA 12.8).
+
+Run standard GGUF models locally. Chat in Arctic Light or Polar Night, or use the OpenAI- and Anthropic-compatible API from your own app.
+
+- **One RTX 3090** reached **420–455 tok/s** on Muse-Glimmer 1.5 30B and **359 tok/s** on Qwen4-35B-A3B with DFlash-2 on code. Inkling 2 Mini reached **151–158 tok/s** with DSpark on prose across two quantizations.
+- **Four RTX 3090s** reached **188 tok/s** on Hy4.1-Flash with native tensor parallelism on a short coding prompt. [Benchmark settings and results](https://github.com/alesha-pro/Tundra/blob/v0.1.0/downstream/docs/BENCHMARKS.md)
+- **Go beyond VRAM** with RAM or NVMe expert offload. Use Vision, prompt caching, tool calling and thinking on supported models.
+
+## Model profiles
+
+[Start with the model guides](https://github.com/alesha-pro/Tundra/tree/v0.1.0#models). Download one pack and generate the profile from the extracted directory. The archives now include the Qwen preparation tools.
+
+Use `--cvec` for runtime steering with Qwen4, Flash-Next, Hy4.1, Inkling, Nano SM86 and Linux Glimmer SM86. Restart without the vector to return to standard inference. [Projection settings, Looped adapters and platform support](https://github.com/alesha-pro/Tundra/blob/v0.1.0/downstream/docs/BUILDING.md#model-profiles)
+
+## Quickstart
+
+Use a current NVIDIA driver and Python 3.10+. The archives target `sm_86`. For A100, [build for sm_80](https://github.com/alesha-pro/Tundra/blob/v0.1.0/downstream/docs/BUILDING.md).
+
+### Linux x86_64
+
+Use Ubuntu 22.04+ or equivalent with glibc 2.34+ and CUDA 12.8 runtime libraries.
+
+```sh
+curl -fLO https://github.com/alesha-pro/Tundra/releases/download/v0.1.0/tundra-0.1.0-linux-x86_64-cuda12.8.tar.gz
+mkdir tundra &amp;&amp; tar -xzf tundra-0.1.0-linux-x86_64-cuda12.8.tar.gz -C tundra &amp;&amp; cd tundra
+python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; python -m pip install -r requirements.txt huggingface_hub &amp;&amp; bin/tundra --version
+```
+
+### Windows 10/11 x64
+
+Open Command Prompt (`cmd.exe`) with Python on PATH. The ZIP includes the CUDA 12.8 runtime, cuBLAS, cuBLASLt and OpenMP.
+
+```bat
+curl.exe -fLO https://github.com/alesha-pro/Tundra/releases/download/v0.1.0/tundra-0.1.0-windows-x86_64-cuda12.8.zip
+mkdir tundra &amp;&amp; tar.exe -xf tundra-0.1.0-windows-x86_64-cuda12.8.zip -C tundra &amp;&amp; cd tundra
+python -m venv .venv &amp;&amp; call .venv\Scripts\activate.bat &amp;&amp; python -m pip install -r requirements.txt huggingface_hub &amp;&amp; bin\tundra.cmd --version
+```
+
+[Pick a model and start the server](https://github.com/alesha-pro/Tundra/tree/v0.1.0#models). Open **http://127.0.0.1:8080/** or set your API base URL to `http://127.0.0.1:8080/v1`.
+
+## Downloads and SHA-256
+
+Choose the standard Linux or Windows package for the examples above. The separate Linux `flash_next` archive is for Qwen3.8-Flash-Next. Extract each archive into its own directory.
+
+```text
+755136472c96a6bd20b69e9070656b69e849df235528d6355024cfe7fe2e3ae2  tundra-0.1.0-flash_next-linux-x86_64-cuda12.8.tar.gz
+3d6cf330575b0e0fa41aee34195dd63ce4849fe5a01a26ecf980f361c64be5a9  tundra-0.1.0-linux-x86_64-cuda12.8.tar.gz
+3e3d2769404511d8430dce41ea0d6f4a3309bd015dcabc2a65f691fd986d35aa  tundra-0.1.0-windows-x86_64-cuda12.8.zip
+```</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/alesha-pro/Tundra/releases/download/v0.1.0/SHA256SUMS" download rel="noopener">⬇ SHA256SUMS</a><span class="muted">334 B</span></li><li class="asset-item"><a href="https://github.com/alesha-pro/Tundra/releases/download/v0.1.0/tundra-0.1.0-flash_next-linux-x86_64-cuda12.8.tar.gz" download rel="noopener">⬇ tundra-0.1.0-flash_next-linux-x86_64-cuda12.8.tar.gz</a><span class="muted">116,2 MB</span></li><li class="asset-item"><a href="https://github.com/alesha-pro/Tundra/releases/download/v0.1.0/tundra-0.1.0-linux-x86_64-cuda12.8.tar.gz" download rel="noopener">⬇ tundra-0.1.0-linux-x86_64-cuda12.8.tar.gz</a><span class="muted">119,9 MB</span></li><li class="asset-item"><a href="https://github.com/alesha-pro/Tundra/releases/download/v0.1.0/tundra-0.1.0-windows-x86_64-cuda12.8.zip" download rel="noopener">⬇ tundra-0.1.0-windows-x86_64-cuda12.8.zip</a><span class="muted">637,6 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -120,7 +170,7 @@ cd Tundra</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/alesha-pro/Tundra" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "alesha-pro/Tundra", "name": "Tundra", "owner": "alesha-pro", "description": "Ampere-first LLM inference engine.", "html_url": "https://github.com/alesha-pro/Tundra", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/68546545?v=4", "language": "C++", "license": "MIT", "topics": ["ampere", "cuda", "gguf", "inference", "llm", "local-ai", "moe", "openai-compatible"], "stars": 223, "forks": 18, "open_issues": 14, "created_at": "2026-12-26T08:00:49Z", "pushed_at": "2026-12-28T00:29:23Z", "first_seen": "2026-12-28T09:49:09Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-28T09:49:09Z", 223]], "last_pushed": "2026-12-28T00:29:23Z", "snapshots": [{"at": "2026-12-28T09:49:09Z", "stars": 223}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "alesha-pro/Tundra", "name": "Tundra", "owner": "alesha-pro", "description": "Ampere-first LLM inference engine.", "html_url": "https://github.com/alesha-pro/Tundra", "homepage": "", "owner_avatar": "https://avatars.githubusercontent.com/u/68546545?v=4", "language": "C++", "license": "MIT", "topics": ["ampere", "cuda", "gguf", "inference", "llm", "local-ai", "moe", "openai-compatible"], "stars": 223, "forks": 18, "open_issues": 14, "created_at": "2026-12-26T08:00:49Z", "pushed_at": "2026-12-28T00:29:23Z", "first_seen": "2026-12-28T09:49:09Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:11:26Z", "release_tag": "v0.1.0", "release_name": "Tundra v0.1.0", "release_body": "**Ampere-first LLM inference engine.**\n\nBuilt for GeForce RTX 30 series, RTX A6000 and A100 on **Linux x86_64** and **Windows 10/11 x64** (CUDA 12.8).\n\nRun standard GGUF models locally. Chat in Arctic Light or Polar Night, or use the OpenAI- and Anthropic-compatible API from your own app.\n\n- **One RTX 3090** reached **420–455 tok/s** on Muse-Glimmer 1.5 30B and **359 tok/s** on Qwen4-35B-A3B with DFlash-2 on code. Inkling 2 Mini reached **151–158 tok/s** with DSpark on prose across two quantizations.\n- **Four RTX 3090s** reached **188 tok/s** on Hy4.1-Flash with native tensor parallelism on a short coding prompt. [Benchmark settings and results](https://github.com/alesha-pro/Tundra/blob/v0.1.0/downstream/docs/BENCHMARKS.md)\n- **Go beyond VRAM** with RAM or NVMe expert offload. Use Vision, prompt caching, tool calling and thinking on supported models.\n\n## Model profiles\n\n[Start with the model guides](https://github.com/alesha-pro/Tundra/tree/v0.1.0#models). Download one pack and generate the profile from the extracted directory. The archives now include the Qwen preparation tools.\n\nUse `--cvec` for runtime steering with Qwen4, Flash-Next, Hy4.1, Inkling, Nano SM86 and Linux Glimmer SM86. Restart without the vector to return to standard inference. [Projection settings, Looped adapters and platform support](https://github.com/alesha-pro/Tundra/blob/v0.1.0/downstream/docs/BUILDING.md#model-profiles)\n\n## Quickstart\n\nUse a current NVIDIA driver and Python 3.10+. The archives target `sm_86`. For A100, [build for sm_80](https://github.com/alesha-pro/Tundra/blob/v0.1.0/downstream/docs/BUILDING.md).\n\n### Linux x86_64\n\nUse Ubuntu 22.04+ or equivalent with glibc 2.34+ and CUDA 12.8 runtime libraries.\n\n```sh\ncurl -fLO https://github.com/alesha-pro/Tundra/releases/download/v0.1.0/tundra-0.1.0-linux-x86_64-cuda12.8.tar.gz\nmkdir tundra && tar -xzf tundra-0.1.0-linux-x86_64-cuda12.8.tar.gz -C tundra && cd tundra\npython3 -m venv .venv && . .venv/bin/activate && python -m pip install -r requirements.txt huggingface_hub && bin/tundra --version\n```\n\n### Windows 10/11 x64\n\nOpen Command Prompt (`cmd.exe`) with Python on PATH. The ZIP includes the CUDA 12.8 runtime, cuBLAS, cuBLASLt and OpenMP.\n\n```bat\ncurl.exe -fLO https://github.com/alesha-pro/Tundra/releases/download/v0.1.0/tundra-0.1.0-windows-x86_64-cuda12.8.zip\nmkdir tundra && tar.exe -xf tundra-0.1.0-windows-x86_64-cuda12.8.zip -C tundra && cd tundra\npython -m venv .venv && call .venv\\Scripts\\activate.bat && python -m pip install -r requirements.txt huggingface_hub && bin\\tundra.cmd --version\n```\n\n[Pick a model and start the server](https://github.com/alesha-pro/Tundra/tree/v0.1.0#models). Open **http://127.0.0.1:8080/** or set your API base URL to `http://127.0.0.1:8080/v1`.\n\n## Downloads and SHA-256\n\nChoose the standard Linux or Windows package for the examples above. The separate Linux `flash_next` archive is for Qwen3.8-Flash-Next. Extract each archive into its own directory.\n\n```text\n755136472c96a6bd20b69e9070656b69e849df235528d6355024cfe7fe2e3ae2  tundra-0.1.0-flash_next-linux-x86_64-cuda12.8.tar.gz\n3d6cf330575b0e0fa41aee34195dd63ce4849fe5a01a26ecf980f361c64be5a9  tundra-0.1.0-linux-x86_64-cuda12.8.tar.gz\n3e3d2769404511d8430dce41ea0d6f4a3309bd015dcabc2a65f691fd986d35aa  tundra-0.1.0-windows-x86_64-cuda12.8.zip\n```", "release_date": "2026-12-27T13:00:14Z", "release_url": "https://github.com/alesha-pro/Tundra/releases/tag/v0.1.0", "release_prerelease": false, "release_assets": [{"name": "SHA256SUMS", "size": 334, "url": "https://github.com/alesha-pro/Tundra/releases/download/v0.1.0/SHA256SUMS"}, {"name": "tundra-0.1.0-flash_next-linux-x86_64-cuda12.8.tar.gz", "size": 121892352, "url": "https://github.com/alesha-pro/Tundra/releases/download/v0.1.0/tundra-0.1.0-flash_next-linux-x86_64-cuda12.8.tar.gz"}, {"name": "tundra-0.1.0-linux-x86_64-cuda12.8.tar.gz", "size": 125706519, "url": "https://github.com/alesha-pro/Tundra/releases/download/v0.1.0/tundra-0.1.0-linux-x86_64-cuda12.8.tar.gz"}, {"name": "tundra-0.1.0-windows-x86_64-cuda12.8.zip", "size": 668580323, "url": "https://github.com/alesha-pro/Tundra/releases/download/v0.1.0/tundra-0.1.0-windows-x86_64-cuda12.8.zip"}], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-28T09:49:09Z", 223]], "last_pushed": "2026-12-28T00:29:23Z", "snapshots": [{"at": "2026-12-28T09:49:09Z", "stars": 223}], "langs": []};</script>
 
 </main>
 <footer>

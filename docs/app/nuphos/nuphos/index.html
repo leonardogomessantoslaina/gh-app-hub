@@ -59,7 +59,7 @@
         <div>
           <h1>nuphos</h1>
           <div class="muted">nuphos · nuphos/nuphos</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.183.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,11 +83,56 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.183.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/nuphos/nuphos/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar nuphos como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://nuphos.ai" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir nuphos no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de nuphos aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/nuphos/nuphos/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.183.0</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/nuphos/nuphos/releases/tag/v0.183.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Desktop v0.183.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">macOS builds are signed and notarized. Windows builds are signed. Linux builds are unsigned.
+
+- [macOS Apple Silicon](https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.183.0-arm64.dmg)
+- [macOS Intel](https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.183.0-x64.dmg)
+- [Windows x64](https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.183.0-x64.exe)
+- [Windows arm64](https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.183.0-arm64.exe)
+- [Linux x64](https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.183.0-x86_64.AppImage)
+- [Linux arm64](https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.183.0-arm64.AppImage)
+
+## Highlights
+
+- **Encryption page:** team settings can create, share, rotate and recover the team's encryption key. Setting up the key turns no encryption on, and the page has no control for that (#8450).
+- **Add a public Bot:** the **+** menu next to **Bots** opens a chat with a Bot that a teammate made public (#8012). **⌘K** finds these Bots too (#7942).
+- **Computer details:** **Details** on a computer in **Settings** → **Computers** lists every runtime with its accounts, status and usage (#7736).
+- **PDF preview:** a PDF in a conversation opens in the right panel (#7948, #7973).
+- **Google sign-in for connectors:** administrators see the redirect URIs to copy into Google Cloud Console (#7979).
+- **Teammates' chats:** messages show people's photos and Bots' faces, with a line for each new day (#7899).
+- **Large folders:** attaching a folder stops at the 100 MB limit instead of filling the disk first (#8446).
+- **Computer use:** a call that may take over the screen asks first, even under Full Access, and each step shows whether input was in the background or foreground (#8497).
+- **Claude Desktop on Windows:** the app no longer mistakes Claude Desktop for Claude Code (#8563).
+- **Removing a runtime:** removing one that is still starting no longer times out (#8560).
+- **Team connections:** only administrators are offered **Add connection** and **Disconnect** (#8382).
+- **Escape key:** in **Settings** → **Computers**, Escape closes the runtime panel first (#8458).
+- **Smaller changes:** a simpler Grok Bot import dialog (#8385), the approval note in a group chat only for your own Bots (#8247), and the app version in error reports (#7847).
+
+**Runtime:** checking an Antigravity key with a custom base URL no longer follows redirects, so enter the final address (#8511). Gateway refusals carry a stable kind (#8448), and GitHub Copilot tool calls are named more strictly (#8445, #8507). The bundled Claude Agent SDK (0.3.358) and Codex CLI (0.180.0) are unchanged.
+
+## Compatibility
+
+| Works with | Minimum version | Notes |
+| --- | --- | --- |
+| Backend | 0.203.1 or later recommended | The redirect URI list and the photos and faces in Teammates' chats need it. The Encryption page needs 0.201.10. With an older self-hosted backend, the rest works as in Desktop 0.182.0. |
+| Local runtime | Bundled | The same runtime files as Runtime 0.1.125. |
+| CLI | any | No dependency changes. |
+| iOS / Android | any | No change. |
+
+Not verified: the packaged app of this version.
+
+## Upgrading from v0.182.0
+
+The app downloads the update in the background, and the local runtime is updated with it. To get it right away, choose **Restart** in **Settings** → **Updates**. Otherwise it installs when you quit the app, or by itself after 10 minutes without keyboard or mouse input while no Task is running, if **Install updates automatically** is on. With a self-hosted backend, update it to 0.203.1 or later first, then choose **Check for updates** there.
+
+## What's Changed
+* test(ios): move the Antigravity sign-in on only when the app answers by @yuaanlin in https://github.com/nuphos/nuphos/pull/8548
+* test(e2e): wait for both unreported-thread turns in the hop scenario by @yuaanlin in https://github.com/nuphos/nuphos/pull/8461
+* fix(backend): cancel turns when computer access changes by @yuaanlin in https://github.com</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -118,7 +163,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://nuphos.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "nuphos/nuphos", "name": "nuphos", "owner": "nuphos", "description": "Open-source Grok Bot alternative for teams. Always-on bots that run on your Claude Code or Codex subscription, in chats your whole team can join.", "html_url": "https://github.com/nuphos/nuphos", "homepage": "https://nuphos.ai", "stars": 1134, "forks": 117, "language": "TypeScript", "topics": ["agent-workspace", "ai-agents", "claude-code", "codex", "grok-bot", "grok-bot-alternative", "multiplayer", "open-source", "personal-agent", "self-hosted"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/335778169?v=4", "source": "auto", "first_seen": "2026-12-28T07:55:10Z", "last_synced": "2026-12-28T09:47:43Z", "last_pushed": "2026-12-28T09:47:05Z", "created_at": "2026-10-01T18:31:39Z", "updated_at": "2026-12-28T09:38:43Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1134, "forks": 117, "issues": 412, "at": "2026-12-28T07:54:55Z"}, {"stars": 1134, "forks": 117, "issues": 420, "at": "2026-12-28T09:47:29Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "nuphos/nuphos", "name": "nuphos", "owner": "nuphos", "description": "Open-source Grok Bot alternative for teams. Always-on bots that run on your Claude Code or Codex subscription, in chats your whole team can join.", "html_url": "https://github.com/nuphos/nuphos", "homepage": "https://nuphos.ai", "stars": 1134, "forks": 117, "language": "TypeScript", "topics": ["agent-workspace", "ai-agents", "claude-code", "codex", "grok-bot", "grok-bot-alternative", "multiplayer", "open-source", "personal-agent", "self-hosted"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/335778169?v=4", "source": "auto", "first_seen": "2026-12-28T07:55:10Z", "last_synced": "2026-12-28T09:47:43Z", "last_pushed": "2026-12-28T09:47:05Z", "created_at": "2026-10-01T18:31:39Z", "updated_at": "2026-12-28T09:38:43Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:09:48Z", "release_tag": "v0.183.0", "release_name": "Desktop v0.183.0", "release_body": "macOS builds are signed and notarized. Windows builds are signed. Linux builds are unsigned.\n\n- [macOS Apple Silicon](https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.183.0-arm64.dmg)\n- [macOS Intel](https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.183.0-x64.dmg)\n- [Windows x64](https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.183.0-x64.exe)\n- [Windows arm64](https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.183.0-arm64.exe)\n- [Linux x64](https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.183.0-x86_64.AppImage)\n- [Linux arm64](https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.183.0-arm64.AppImage)\n\n## Highlights\n\n- **Encryption page:** team settings can create, share, rotate and recover the team's encryption key. Setting up the key turns no encryption on, and the page has no control for that (#8450).\n- **Add a public Bot:** the **+** menu next to **Bots** opens a chat with a Bot that a teammate made public (#8012). **⌘K** finds these Bots too (#7942).\n- **Computer details:** **Details** on a computer in **Settings** → **Computers** lists every runtime with its accounts, status and usage (#7736).\n- **PDF preview:** a PDF in a conversation opens in the right panel (#7948, #7973).\n- **Google sign-in for connectors:** administrators see the redirect URIs to copy into Google Cloud Console (#7979).\n- **Teammates' chats:** messages show people's photos and Bots' faces, with a line for each new day (#7899).\n- **Large folders:** attaching a folder stops at the 100 MB limit instead of filling the disk first (#8446).\n- **Computer use:** a call that may take over the screen asks first, even under Full Access, and each step shows whether input was in the background or foreground (#8497).\n- **Claude Desktop on Windows:** the app no longer mistakes Claude Desktop for Claude Code (#8563).\n- **Removing a runtime:** removing one that is still starting no longer times out (#8560).\n- **Team connections:** only administrators are offered **Add connection** and **Disconnect** (#8382).\n- **Escape key:** in **Settings** → **Computers**, Escape closes the runtime panel first (#8458).\n- **Smaller changes:** a simpler Grok Bot import dialog (#8385), the approval note in a group chat only for your own Bots (#8247), and the app version in error reports (#7847).\n\n**Runtime:** checking an Antigravity key with a custom base URL no longer follows redirects, so enter the final address (#8511). Gateway refusals carry a stable kind (#8448), and GitHub Copilot tool calls are named more strictly (#8445, #8507). The bundled Claude Agent SDK (0.3.358) and Codex CLI (0.180.0) are unchanged.\n\n## Compatibility\n\n| Works with | Minimum version | Notes |\n| --- | --- | --- |\n| Backend | 0.203.1 or later recommended | The redirect URI list and the photos and faces in Teammates' chats need it. The Encryption page needs 0.201.10. With an older self-hosted backend, the rest works as in Desktop 0.182.0. |\n| Local runtime | Bundled | The same runtime files as Runtime 0.1.125. |\n| CLI | any | No dependency changes. |\n| iOS / Android | any | No change. |\n\nNot verified: the packaged app of this version.\n\n## Upgrading from v0.182.0\n\nThe app downloads the update in the background, and the local runtime is updated with it. To get it right away, choose **Restart** in **Settings** → **Updates**. Otherwise it installs when you quit the app, or by itself after 10 minutes without keyboard or mouse input while no Task is running, if **Install updates automatically** is on. With a self-hosted backend, update it to 0.203.1 or later first, then choose **Check for updates** there.\n\n## What's Changed\n* test(ios): move the Antigravity sign-in on only when the app answers by @yuaanlin in https://github.com/nuphos/nuphos/pull/8548\n* test(e2e): wait for both unreported-thread turns in the hop scenario by @yuaanlin in https://github.com/nuphos/nuphos/pull/8461\n* fix(backend): cancel turns when computer access changes by @yuaanlin in https://github.com", "release_date": "2026-12-28T07:41:58Z", "release_url": "https://github.com/nuphos/nuphos/releases/tag/v0.183.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1134, "forks": 117, "issues": 412, "at": "2026-12-28T07:54:55Z"}, {"stars": 1134, "forks": 117, "issues": 420, "at": "2026-12-28T09:47:29Z"}], "langs": []};</script>
 
 </main>
 <footer>

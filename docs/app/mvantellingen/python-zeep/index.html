@@ -59,7 +59,7 @@
         <div>
           <h1>python-zeep</h1>
           <div class="muted">mvantellingen · mvantellingen/python-zeep</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">5.0.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,11 +83,52 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão 5.0.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/mvantellingen/python-zeep/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar python-zeep como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="http://docs.python-zeep.org" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir python-zeep no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de python-zeep aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/mvantellingen/python-zeep/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">5.0.0</span><span class="muted">Publicado em 11/12/2026</span></div><a class="btn tiny" href="https://github.com/mvantellingen/python-zeep/releases/tag/5.0.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">### Security
+ - Fix XML Signature Wrapping in WS-Security signature verification
+   (`zeep.wsse.signature.Signature`, `MemorySignature`,
+   `BinarySignature` and `verify_envelope()`). Verification only checked
+   that the signature was cryptographically valid for whatever elements it
+   referenced, not that those elements were the ones the application
+   processes. An attacker holding any message signed by the trusted party
+   could move the signed Body into another part of the envelope and insert
+   their own unsigned Body, which then passed verification. Reported by
+   Harmjan Treep.
+
+   Verification now rejects a message (`SignatureVerificationFailed`) when:
+
+   * the envelope does not contain exactly one SOAP `Body`, or that Body is
+     not directly referenced by the signature;
+   * a `wsu:Id` referenced by the signature occurs more than once in the
+     document, or clashes with another ID such as `xml:id`;
+   * a signature reference is missing or is not a same-document `#id`
+     reference;
+   * the `wsse:Security` header or `ds:Signature` element is missing.
+     Previously this crashed with `AttributeError`/`IndexError`.
+
+   The `wsu:Id` lookup no longer interpolates the id into the XPath query.
+
+### Backwards incompatible changes
+ - Signed responses whose SOAP `Body` is not covered by the signature are
+   now rejected. Services that sign only headers (e.g. only the
+   `wsu:Timestamp`) will fail verification. Correctly signed messages,
+   including those produced by zeep itself, are not affected.
+ - Drop support for Python 3.10, which is end-of-life.
+
+### Features
+ - Add a `required_signed` argument to `Signature`, `MemorySignature`,
+   `BinarySignature` and `verify_envelope()`. It takes element names
+   (`lxml.etree.QName` or `&quot;{namespace}localname&quot;`) that must be present
+   and signed in addition to the Body, e.g.
+   `required_signed=[QName(ns.WSU, &quot;Timestamp&quot;)]`. Every occurrence of a
+   listed element must be signed. By default only the Body is required.
+
+### Other changes
+ - Add support for Python 3.15.
+ - Parse `24:00:00` as midnight in `xsd:time` values.</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -118,7 +159,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="http://docs.python-zeep.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "mvantellingen/python-zeep", "name": "python-zeep", "owner": "mvantellingen", "description": "A Python SOAP client", "html_url": "https://github.com/mvantellingen/python-zeep", "homepage": "http://docs.python-zeep.org", "stars": 2013, "forks": 621, "language": "Python", "topics": ["python", "soap", "soap-client", "wsdl"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/245297?v=4", "source": "auto", "first_seen": "2026-12-28T09:47:45Z", "last_synced": "2026-12-28T09:47:45Z", "last_pushed": "2026-12-28T09:30:44Z", "created_at": "2016-02-14T10:31:07Z", "updated_at": "2026-12-17T01:04:40Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 2013, "forks": 621, "issues": 470, "at": "2026-12-28T09:47:29Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "mvantellingen/python-zeep", "name": "python-zeep", "owner": "mvantellingen", "description": "A Python SOAP client", "html_url": "https://github.com/mvantellingen/python-zeep", "homepage": "http://docs.python-zeep.org", "stars": 2013, "forks": 621, "language": "Python", "topics": ["python", "soap", "soap-client", "wsdl"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/245297?v=4", "source": "auto", "first_seen": "2026-12-28T09:47:45Z", "last_synced": "2026-12-28T09:47:45Z", "last_pushed": "2026-12-28T09:30:44Z", "created_at": "2016-02-14T10:31:07Z", "updated_at": "2026-12-17T01:04:40Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:08:18Z", "release_tag": "5.0.0", "release_name": "5.0.0", "release_body": "### Security\n - Fix XML Signature Wrapping in WS-Security signature verification\n   (`zeep.wsse.signature.Signature`, `MemorySignature`,\n   `BinarySignature` and `verify_envelope()`). Verification only checked\n   that the signature was cryptographically valid for whatever elements it\n   referenced, not that those elements were the ones the application\n   processes. An attacker holding any message signed by the trusted party\n   could move the signed Body into another part of the envelope and insert\n   their own unsigned Body, which then passed verification. Reported by\n   Harmjan Treep.\n\n   Verification now rejects a message (`SignatureVerificationFailed`) when:\n\n   * the envelope does not contain exactly one SOAP `Body`, or that Body is\n     not directly referenced by the signature;\n   * a `wsu:Id` referenced by the signature occurs more than once in the\n     document, or clashes with another ID such as `xml:id`;\n   * a signature reference is missing or is not a same-document `#id`\n     reference;\n   * the `wsse:Security` header or `ds:Signature` element is missing.\n     Previously this crashed with `AttributeError`/`IndexError`.\n\n   The `wsu:Id` lookup no longer interpolates the id into the XPath query.\n\n### Backwards incompatible changes\n - Signed responses whose SOAP `Body` is not covered by the signature are\n   now rejected. Services that sign only headers (e.g. only the\n   `wsu:Timestamp`) will fail verification. Correctly signed messages,\n   including those produced by zeep itself, are not affected.\n - Drop support for Python 3.10, which is end-of-life.\n\n### Features\n - Add a `required_signed` argument to `Signature`, `MemorySignature`,\n   `BinarySignature` and `verify_envelope()`. It takes element names\n   (`lxml.etree.QName` or `\"{namespace}localname\"`) that must be present\n   and signed in addition to the Body, e.g.\n   `required_signed=[QName(ns.WSU, \"Timestamp\")]`. Every occurrence of a\n   listed element must be signed. By default only the Body is required.\n\n### Other changes\n - Add support for Python 3.15.\n - Parse `24:00:00` as midnight in `xsd:time` values.", "release_date": "2026-12-11T17:01:07Z", "release_url": "https://github.com/mvantellingen/python-zeep/releases/tag/5.0.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 2013, "forks": 621, "issues": 470, "at": "2026-12-28T09:47:29Z"}], "langs": []};</script>
 
 </main>
 <footer>

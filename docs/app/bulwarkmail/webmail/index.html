@@ -59,7 +59,7 @@
         <div>
           <h1>webmail</h1>
           <div class="muted">bulwarkmail · bulwarkmail/webmail</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">1.26.1</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,12 +83,71 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão 1.26.1</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/bulwarkmail/webmail/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar webmail como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://bulwarkmail.org" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir webmail no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de webmail aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/bulwarkmail/webmail/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">1.26.1</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/bulwarkmail/webmail/releases/tag/1.26.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">v1.26.1 - Security Fixes</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## 1.26.1 (2026-12-27)
+
+1.26.1 is a security release. It closes several holes of medium severity, and most of them are in 1.25.2 and 1.22.4 as well. We don't know of anyone using them. Please update soon, and read &quot;Before you update&quot; first, because some settings are read differently now.
+
+Thank you for your donations:
+
+- _You? [Become a sponsor!](https://github.com/sponsors/bulwarkmail)_
+
+**One-time**
+
+- [@systemflair](https://github.com/systemflair)
+- Anonymous
+
+**Monthly**
+
+- [@hvdhelm](https://github.com/hvdhelm)
+- [@ehcoolguy](https://github.com/ehcoolguy)
+- [@jnk0](https://github.com/jnk0)
+- [@Balestrino](https://github.com/Balestrino)
+- [@comexos](https://github.com/comexos)
+- [@Monarobase](https://github.com/Monarobase)
+- [@Focus-On-Agency](https://github.com/Focus-On-Agency)
+- Anonymous
+- [@superspacehosting](https://github.com/superspacehosting)
+- [@naokton](https://github.com/naokton)
+- [@yerTools](https://github.com/yerTools)
+- [@jsaathof](https://github.com/jsaathof)
+- [@berkersal](https://github.com/berkersal)
+- [@NABarnes](https://github.com/NABarnes)
+- [@felixzieger](https://github.com/felixzieger)
+- [@pr0ton11](https://github.com/pr0ton11)
+- [@fpauser](https://github.com/fpauser)
+- [@proxforge](https://github.com/proxforge)
+- [@pauladams8](https://github.com/pauladams8)
+- [@djpriest](https://github.com/djpriest)
+- [@umakers](https://github.com/umakers)
+- [@zplizzi](https://github.com/zplizzi)
+- [@jeremiah](https://github.com/jeremiah)
+- [@Theoretisch1337](https://github.com/Theoretisch1337)
+- [@svandive](https://github.com/svandive)
+- [@HiltMundell](https://github.com/HiltMundell)
+
+### Before you update
+
+- **On/off settings**: `1`, `yes`, `on`, `TRUE` and a quoted `true` now count as on where only `true` did. With `OAUTH_ONLY` that switches password sign-in off, with `ADMIN_CONFIG_READONLY` it refuses saving in the admin console. `SUB_ADDRESSING_ENABLED=0` now switches it off. `COOKIE_SECURE` still needs exactly `true` and `SHARED_STORE_EXPORT` exactly `1`. Bulwark logs at start how it reads each one
+- **Servers people type in**: With `ALLOW_CUSTOM_JMAP_ENDPOINT` on, people signed in only at a server you didn't configure no longer get your plugins, themes, company calendars, organisation settings, translation or version details. Add the server to `JMAP_SERVERS` to give them back
+- **Mail proxy**: With the mail proxy as the mail server, only listed admin accounts open the admin console by mail sign-in. Admin groups and delegated access on that server no longer count
+- **Sign-in limit**: An IPv6 network (/64) counts as one client. If an office gets held, put its prefix into `LOGIN_RATE_LIMIT_ALLOWLIST`
+- **Admin console**: An admin whose sign-in the mail server no longer accepts is signed out within minutes. An identity provider that is down for more than 5 minutes can do the same
+- **Installer**: With the GitHub CLI installed, the machine has to be able to fetch the keys that check the signature. A data folder with a huge sparse file doesn't update until the file is gone
+- **Host**: A login account with the user number 1001 can still reach the updater's folders while the webmail runs. Don't give that number to people you don't trust
+- **Plugins**: Look at **Forwards mail to** once for each plugin that may forward mail. Saved addresses stay
+- **Several accounts**: If an account has shown another account's mail before, sign out of it once and sign in again. The update stops new mix-ups, but doesn't repair an old one
+- **Open windows**: A window that is still open from 1.25.2 is protected by the account checks only after a reload
+
+### Security
+
+- **Mail**: A specially built mail can no longer freeze the tab in dark mode. Large or unusual mails open much faster
+- **Mail**: A sender's styles can't cover a mailing list's footer or a gateway's warning line, and a sender's name can't show another address written with look-alike dots
+- **Mail**: A recipient whose name is another email address is shown by their real addre</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-linux-amd64" download rel="noopener">⬇ bulwark-linux-amd64</a><span class="muted">20,9 MB</span></li><li class="asset-item"><a href="https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-linux-amd64.sigstore.json" download rel="noopener">⬇ bulwark-linux-amd64.sigstore.json</a><span class="muted">10 KB</span></li><li class="asset-item"><a href="https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-linux-arm64" download rel="noopener">⬇ bulwark-linux-arm64</a><span class="muted">19,4 MB</span></li><li class="asset-item"><a href="https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-linux-arm64.sigstore.json" download rel="noopener">⬇ bulwark-linux-arm64.sigstore.json</a><span class="muted">10 KB</span></li><li class="asset-item"><a href="https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-lite-1.26.1.zip" download rel="noopener">⬇ bulwark-lite-1.26.1.zip</a><span class="muted">44,6 MB</span></li><li class="asset-item"><a href="https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-lite-1.26.1.zip.sha256" download rel="noopener">⬇ bulwark-lite-1.26.1.zip.sha256</a><span class="muted">90 B</span></li><li class="asset-item"><a href="https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-lite-stalwart.zip" download rel="noopener">⬇ bulwark-lite-stalwart.zip</a><span class="muted">41,7 MB</span></li><li class="asset-item"><a href="https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-lite-stalwart.zip.sha256" download rel="noopener">⬇ bulwark-lite-stalwart.zip.sha256</a><span class="muted">92 B</span></li><li class="asset-item"><a href="https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-standalone-1.26.1-linux-amd64.tar.gz" download rel="noopener">⬇ bulwark-standalone-1.26.1-linux-amd64.tar.gz</a><span class="muted">89,4 MB</span></li><li class="asset-item"><a href="https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-standalone-1.26.1-linux-amd64.tar.gz.sha256" download rel="noopener">⬇ bulwark-standalone-1.26.1-linux-amd64.tar.gz.sha256</a><span class="muted">111 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -118,7 +177,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://bulwarkmail.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "bulwarkmail/webmail", "name": "webmail", "owner": "bulwarkmail", "description": "Self-hosted JMAP webmail for Stalwart Mail Server. Mail, calendar, contacts, and files in one client.", "html_url": "https://github.com/bulwarkmail/webmail", "homepage": "https://bulwarkmail.org", "stars": 1799, "forks": 356, "language": "TypeScript", "topics": ["bulwark", "calendar", "contacts", "email", "jmap", "mail", "privacy", "pwa", "self-hosted", "stalwart", "webmail"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/266882946?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:01Z", "last_synced": "2026-12-28T02:48:01Z", "last_pushed": "2026-12-28T02:46:11Z", "created_at": "2026-03-13T12:01:48Z", "updated_at": "2026-12-28T02:35:44Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1799, "forks": 356, "issues": 122, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "bulwarkmail/webmail", "name": "webmail", "owner": "bulwarkmail", "description": "Self-hosted JMAP webmail for Stalwart Mail Server. Mail, calendar, contacts, and files in one client.", "html_url": "https://github.com/bulwarkmail/webmail", "homepage": "https://bulwarkmail.org", "stars": 1799, "forks": 356, "language": "TypeScript", "topics": ["bulwark", "calendar", "contacts", "email", "jmap", "mail", "privacy", "pwa", "self-hosted", "stalwart", "webmail"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/266882946?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:01Z", "last_synced": "2026-12-28T02:48:01Z", "last_pushed": "2026-12-28T02:46:11Z", "created_at": "2026-03-13T12:01:48Z", "updated_at": "2026-12-28T02:35:44Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:08:28Z", "release_tag": "1.26.1", "release_name": "v1.26.1 - Security Fixes", "release_body": "## 1.26.1 (2026-12-27)\n\n1.26.1 is a security release. It closes several holes of medium severity, and most of them are in 1.25.2 and 1.22.4 as well. We don't know of anyone using them. Please update soon, and read \"Before you update\" first, because some settings are read differently now.\n\nThank you for your donations:\n\n- _You? [Become a sponsor!](https://github.com/sponsors/bulwarkmail)_\n\n**One-time**\n\n- [@systemflair](https://github.com/systemflair)\n- Anonymous\n\n**Monthly**\n\n- [@hvdhelm](https://github.com/hvdhelm)\n- [@ehcoolguy](https://github.com/ehcoolguy)\n- [@jnk0](https://github.com/jnk0)\n- [@Balestrino](https://github.com/Balestrino)\n- [@comexos](https://github.com/comexos)\n- [@Monarobase](https://github.com/Monarobase)\n- [@Focus-On-Agency](https://github.com/Focus-On-Agency)\n- Anonymous\n- [@superspacehosting](https://github.com/superspacehosting)\n- [@naokton](https://github.com/naokton)\n- [@yerTools](https://github.com/yerTools)\n- [@jsaathof](https://github.com/jsaathof)\n- [@berkersal](https://github.com/berkersal)\n- [@NABarnes](https://github.com/NABarnes)\n- [@felixzieger](https://github.com/felixzieger)\n- [@pr0ton11](https://github.com/pr0ton11)\n- [@fpauser](https://github.com/fpauser)\n- [@proxforge](https://github.com/proxforge)\n- [@pauladams8](https://github.com/pauladams8)\n- [@djpriest](https://github.com/djpriest)\n- [@umakers](https://github.com/umakers)\n- [@zplizzi](https://github.com/zplizzi)\n- [@jeremiah](https://github.com/jeremiah)\n- [@Theoretisch1337](https://github.com/Theoretisch1337)\n- [@svandive](https://github.com/svandive)\n- [@HiltMundell](https://github.com/HiltMundell)\n\n### Before you update\n\n- **On/off settings**: `1`, `yes`, `on`, `TRUE` and a quoted `true` now count as on where only `true` did. With `OAUTH_ONLY` that switches password sign-in off, with `ADMIN_CONFIG_READONLY` it refuses saving in the admin console. `SUB_ADDRESSING_ENABLED=0` now switches it off. `COOKIE_SECURE` still needs exactly `true` and `SHARED_STORE_EXPORT` exactly `1`. Bulwark logs at start how it reads each one\n- **Servers people type in**: With `ALLOW_CUSTOM_JMAP_ENDPOINT` on, people signed in only at a server you didn't configure no longer get your plugins, themes, company calendars, organisation settings, translation or version details. Add the server to `JMAP_SERVERS` to give them back\n- **Mail proxy**: With the mail proxy as the mail server, only listed admin accounts open the admin console by mail sign-in. Admin groups and delegated access on that server no longer count\n- **Sign-in limit**: An IPv6 network (/64) counts as one client. If an office gets held, put its prefix into `LOGIN_RATE_LIMIT_ALLOWLIST`\n- **Admin console**: An admin whose sign-in the mail server no longer accepts is signed out within minutes. An identity provider that is down for more than 5 minutes can do the same\n- **Installer**: With the GitHub CLI installed, the machine has to be able to fetch the keys that check the signature. A data folder with a huge sparse file doesn't update until the file is gone\n- **Host**: A login account with the user number 1001 can still reach the updater's folders while the webmail runs. Don't give that number to people you don't trust\n- **Plugins**: Look at **Forwards mail to** once for each plugin that may forward mail. Saved addresses stay\n- **Several accounts**: If an account has shown another account's mail before, sign out of it once and sign in again. The update stops new mix-ups, but doesn't repair an old one\n- **Open windows**: A window that is still open from 1.25.2 is protected by the account checks only after a reload\n\n### Security\n\n- **Mail**: A specially built mail can no longer freeze the tab in dark mode. Large or unusual mails open much faster\n- **Mail**: A sender's styles can't cover a mailing list's footer or a gateway's warning line, and a sender's name can't show another address written with look-alike dots\n- **Mail**: A recipient whose name is another email address is shown by their real addre", "release_date": "2026-12-27T08:15:09Z", "release_url": "https://github.com/bulwarkmail/webmail/releases/tag/1.26.1", "release_prerelease": 0, "release_assets": [{"name": "bulwark-linux-amd64", "size": 21868668, "url": "https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-linux-amd64"}, {"name": "bulwark-linux-amd64.sigstore.json", "size": 10714, "url": "https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-linux-amd64.sigstore.json"}, {"name": "bulwark-linux-arm64", "size": 20381820, "url": "https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-linux-arm64"}, {"name": "bulwark-linux-arm64.sigstore.json", "size": 10714, "url": "https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-linux-arm64.sigstore.json"}, {"name": "bulwark-lite-1.26.1.zip", "size": 46801376, "url": "https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-lite-1.26.1.zip"}, {"name": "bulwark-lite-1.26.1.zip.sha256", "size": 90, "url": "https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-lite-1.26.1.zip.sha256"}, {"name": "bulwark-lite-stalwart.zip", "size": 43725108, "url": "https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-lite-stalwart.zip"}, {"name": "bulwark-lite-stalwart.zip.sha256", "size": 92, "url": "https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-lite-stalwart.zip.sha256"}, {"name": "bulwark-standalone-1.26.1-linux-amd64.tar.gz", "size": 93784685, "url": "https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-standalone-1.26.1-linux-amd64.tar.gz"}, {"name": "bulwark-standalone-1.26.1-linux-amd64.tar.gz.sha256", "size": 111, "url": "https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-standalone-1.26.1-linux-amd64.tar.gz.sha256"}], "android_stores": [], "snapshots": [{"stars": 1799, "forks": 356, "issues": 122, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
 
 </main>
 <footer>

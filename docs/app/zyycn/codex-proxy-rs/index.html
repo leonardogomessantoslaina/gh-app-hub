@@ -59,7 +59,7 @@
         <div>
           <h1>codex-proxy-rs</h1>
           <div class="muted">zyycn · zyycn/codex-proxy-rs</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v3.70.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,12 +83,82 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v3.70.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/zyycn/codex-proxy-rs/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar codex-proxy-rs como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://codex-proxy-rs.ainz.cc" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir codex-proxy-rs no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de codex-proxy-rs aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/zyycn/codex-proxy-rs/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v3.70.0</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/zyycn/codex-proxy-rs/releases/tag/v3.70.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">&gt; [!IMPORTANT]
+ &gt; 进行了性能优化⚡️
+ &gt;
+ &gt; **[小酒馆](https://t.me/+9tk761zbNAMyNWY9)**    **[官方频道](https://t.me/codex_proxy_rs)**
+
+## 新增功能
+
+- 支持[多节点部署](https://github.com/zyycn/codex-proxy-rs/blob/v3.70.0/deploy/cluster.md)，可分别扩容 Gateway 和 Worker
+- 同一把 Client Key 可按功能分流到不同[账号分组](https://github.com/zyycn/codex-proxy-rs/blob/v3.70.0/docs/api.md#分组功能权限)，例如生图走 A 组、声音生成走 B 组
+- 可用 ChatGPT OAuth 账号调用 [`/v1/audio/transcriptions`](https://github.com/zyycn/codex-proxy-rs/blob/v3.70.0/docs/api.md#语音听写) 将录音转为文字，完整表单默认上限为 64 MiB
+- 可限制每个账号最近 60 秒内的请求次数，支持全局默认值和单账号调整，默认不限
+- OpenAI 默认按账号隔离会话标识和缓存键。开启「跨账号沿用」后，同一把 Client Key 换号时保留原值，上游可据此关联不同账号的请求
+- 账号列表支持按点击表头的顺序进行多列排序
+- 插件可将业务备份归档上传到自定义存储
+
+## 优化改进
+
+- 缩短大账号池的选号和排队时间，加快用量记录翻页与并发曲线查询
+- 减少 OpenAI 长对话和流式响应的重复解析
+- 新请求的诊断不再计算正文指纹，降低了大请求的处理开销，也无法再比较历史输入前缀
+- Antigravity 账号列表可查看受限的模型组和预计恢复时间，其他可用组仍可接收请求
+- 刷新账号列表时保留筛选条件，刷新请求记录时保留当前列表
+
+## 问题修复
+
+- 修复同一 OpenAI 会话并发提交完整历史时，因原 WebSocket 忙碌而过早回退到 HTTP 的问题
+- 修复严格亲和下主账号额度暂停时，子线程直接返回 403 的问题
+- 修复包含大图片的 OpenAI 请求因正文过大而无法应用隐私规则的问题
+- 修复请求取消后排队名额未及时释放的问题
+- 修复单个 Key 结算失败阻塞其他 Key 的问题
+- 修复导入用量记录后部分时段重复统计或遗漏 Token 的问题
+- 修复 Antigravity 额度重置后仍计入上一周期用量的问题
+
+## 升级须知
+
+- **从 v3.70.0-rc.2 或更早版本升级时，请先备份数据库、停止流量并关闭旧实例**。本批迁移不支持滚动升级，回退旧版需恢复对应备份
+- **宿主仅支持 RPC v9，旧版插件无法加载**。升级前请让插件作者用[新版 SDK](https://github.com/zyycn/codex-proxy-rs/blob/v3.70.0/backend/crates/gateway-plugin/sdk/README.md#帧与会话)重新构建并用同版 CLI 打包，中间件还需适配 `middleware` v7 的 `account_relation`
+- 请复查绑定多个分组的 Key。要对整把 Key 禁用生图或协作子代理，需在所有绑定分组中关闭
+- 声音生成、视频理解、语音通话和听写默认开启。无模型的 MCP 工具和文件操作不再受模型白名单限制，需限制时请在分组中关闭对应权限
+- 调用运行设置更新接口时需补齐 `maxRpmPerAccount` 和 `openaiRequestSettings.correlationScope`，建议先读取当前设置再提交
+- 旧版导入的 OpenAI FedRAMP 个人访问令牌（PAT）需重新导入才能补齐路由标记
+- Redis 现会短期保存 OpenAI 账号的 Cloudflare Cookie，请限制 Redis 和持久化文件的访问权限
+
+## Linux 一键安装（Docker Compose）
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/zyycn/codex-proxy-rs/v3.70.0/deploy/install.sh &amp;&amp; CPR_RELEASE_TAG=v3.70.0 bash install.sh
+```
+
+## 📚 文档
+
+- [GitHub 仓库](https://github.com/zyycn/codex-proxy-rs)
+- [部署指南](https://github.com/zyycn/codex-proxy-rs/blob/v3.70.0/deploy/README.md)
+
+
+## What's Changed
+* feat(groups): control OpenAI media tools and Live calls by group by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/964
+* feat(accounts): support multi-column sorting from table headers by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/966
+* fix(accounts): retry quota refresh after automatic reset credit redemption by @MRarity in https://github.com/zyycn/codex-proxy-rs/pull/965
+* fix(openai): rebind preferred sessions when group access is lost by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/972
+* fix(antigravity): recover stale quota group limits and reset window usage by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/973
+* feat(cluster): support multi-node gateway and worker deployments by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/976
+* feat(cluster): support preflight checks and one-batch rolling migrations by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/977
+* feat(openai)!: configure correlation scope across accounts by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/979
+* feat(accounts): enforce rolling request limits per account by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/978
+* perf(gateway): reduce PostgreSQL and Redis work per request by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/982
+* fix(backup): treat missing S3 keys as successfully deleted by @huweiATgithub in https://github.com/zyycn/codex-proxy-rs/pull/980
+* feat(plugin): stream business backup archives to plugins by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/984
+* feat(openai): support audio transcriptions with ChatGPT OAuth accounts by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/985
+* fix(plugins)!: separate RPC payloads from frame and flow control limits by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/987
+* perf(plugins)!: reduce RPC c</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/checksums.txt" download rel="noopener">⬇ checksums.txt</a><span class="muted">813 B</span></li><li class="asset-item"><a href="https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/codex-proxy-rs_3.70.0_darwin_amd64.tar.gz" download rel="noopener">⬇ codex-proxy-rs_3.70.0_darwin_amd64.tar.gz</a><span class="muted">27,2 MB</span></li><li class="asset-item"><a href="https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/codex-proxy-rs_3.70.0_darwin_arm64.tar.gz" download rel="noopener">⬇ codex-proxy-rs_3.70.0_darwin_arm64.tar.gz</a><span class="muted">24,2 MB</span></li><li class="asset-item"><a href="https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/codex-proxy-rs_3.70.0_linux_amd64.tar.gz" download rel="noopener">⬇ codex-proxy-rs_3.70.0_linux_amd64.tar.gz</a><span class="muted">29,9 MB</span></li><li class="asset-item"><a href="https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/codex-proxy-rs_3.70.0_linux_arm64.tar.gz" download rel="noopener">⬇ codex-proxy-rs_3.70.0_linux_arm64.tar.gz</a><span class="muted">28,4 MB</span></li><li class="asset-item"><a href="https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/codex-proxy-rs_3.70.0_windows_amd64.tar.gz" download rel="noopener">⬇ codex-proxy-rs_3.70.0_windows_amd64.tar.gz</a><span class="muted">26,3 MB</span></li><li class="asset-item"><a href="https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/codex-proxy-rs_3.70.0_windows_arm64.tar.gz" download rel="noopener">⬇ codex-proxy-rs_3.70.0_windows_arm64.tar.gz</a><span class="muted">24,8 MB</span></li><li class="asset-item"><a href="https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/compose.yaml" download rel="noopener">⬇ compose.yaml</a><span class="muted">4 KB</span></li><li class="asset-item"><a href="https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/config.example.yaml" download rel="noopener">⬇ config.example.yaml</a><span class="muted">5 KB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -118,7 +188,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://codex-proxy-rs.ainz.cc" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "zyycn/codex-proxy-rs", "name": "codex-proxy-rs", "owner": "zyycn", "description": "基于 Rust 的低风控、高性能、自托管多账号透明代理网关", "html_url": "https://github.com/zyycn/codex-proxy-rs", "homepage": "https://codex-proxy-rs.ainz.cc", "stars": 1760, "forks": 302, "language": "Rust", "topics": ["2api", "ai-gateway", "antigravity", "claude-code", "codex", "codex-cli", "cpr", "gemini", "gemini-api", "grok", "multi-account", "openai", "openai-api", "proxy", "responses-api", "reverse-proxy", "rust", "self-hosted"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/39424122?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:01Z", "last_synced": "2026-12-28T07:55:10Z", "last_pushed": "2026-12-28T07:49:52Z", "created_at": "2026-06-12T00:50:40Z", "updated_at": "2026-12-28T07:09:14Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1754, "forks": 302, "issues": 11, "at": "2026-12-28T02:47:59Z"}, {"stars": 1760, "forks": 302, "issues": 9, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "zyycn/codex-proxy-rs", "name": "codex-proxy-rs", "owner": "zyycn", "description": "基于 Rust 的低风控、高性能、自托管多账号透明代理网关", "html_url": "https://github.com/zyycn/codex-proxy-rs", "homepage": "https://codex-proxy-rs.ainz.cc", "stars": 1760, "forks": 302, "language": "Rust", "topics": ["2api", "ai-gateway", "antigravity", "claude-code", "codex", "codex-cli", "cpr", "gemini", "gemini-api", "grok", "multi-account", "openai", "openai-api", "proxy", "responses-api", "reverse-proxy", "rust", "self-hosted"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/39424122?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:01Z", "last_synced": "2026-12-28T07:55:10Z", "last_pushed": "2026-12-28T07:49:52Z", "created_at": "2026-06-12T00:50:40Z", "updated_at": "2026-12-28T07:09:14Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:08:31Z", "release_tag": "v3.70.0", "release_name": "v3.70.0", "release_body": "> [!IMPORTANT]\r\n > 进行了性能优化⚡️\r\n >\r\n > **[小酒馆](https://t.me/+9tk761zbNAMyNWY9)**    **[官方频道](https://t.me/codex_proxy_rs)**\r\n\r\n## 新增功能\r\n\r\n- 支持[多节点部署](https://github.com/zyycn/codex-proxy-rs/blob/v3.70.0/deploy/cluster.md)，可分别扩容 Gateway 和 Worker\r\n- 同一把 Client Key 可按功能分流到不同[账号分组](https://github.com/zyycn/codex-proxy-rs/blob/v3.70.0/docs/api.md#分组功能权限)，例如生图走 A 组、声音生成走 B 组\r\n- 可用 ChatGPT OAuth 账号调用 [`/v1/audio/transcriptions`](https://github.com/zyycn/codex-proxy-rs/blob/v3.70.0/docs/api.md#语音听写) 将录音转为文字，完整表单默认上限为 64 MiB\r\n- 可限制每个账号最近 60 秒内的请求次数，支持全局默认值和单账号调整，默认不限\r\n- OpenAI 默认按账号隔离会话标识和缓存键。开启「跨账号沿用」后，同一把 Client Key 换号时保留原值，上游可据此关联不同账号的请求\r\n- 账号列表支持按点击表头的顺序进行多列排序\r\n- 插件可将业务备份归档上传到自定义存储\r\n\r\n## 优化改进\r\n\r\n- 缩短大账号池的选号和排队时间，加快用量记录翻页与并发曲线查询\r\n- 减少 OpenAI 长对话和流式响应的重复解析\r\n- 新请求的诊断不再计算正文指纹，降低了大请求的处理开销，也无法再比较历史输入前缀\r\n- Antigravity 账号列表可查看受限的模型组和预计恢复时间，其他可用组仍可接收请求\r\n- 刷新账号列表时保留筛选条件，刷新请求记录时保留当前列表\r\n\r\n## 问题修复\r\n\r\n- 修复同一 OpenAI 会话并发提交完整历史时，因原 WebSocket 忙碌而过早回退到 HTTP 的问题\r\n- 修复严格亲和下主账号额度暂停时，子线程直接返回 403 的问题\r\n- 修复包含大图片的 OpenAI 请求因正文过大而无法应用隐私规则的问题\r\n- 修复请求取消后排队名额未及时释放的问题\r\n- 修复单个 Key 结算失败阻塞其他 Key 的问题\r\n- 修复导入用量记录后部分时段重复统计或遗漏 Token 的问题\r\n- 修复 Antigravity 额度重置后仍计入上一周期用量的问题\r\n\r\n## 升级须知\r\n\r\n- **从 v3.70.0-rc.2 或更早版本升级时，请先备份数据库、停止流量并关闭旧实例**。本批迁移不支持滚动升级，回退旧版需恢复对应备份\r\n- **宿主仅支持 RPC v9，旧版插件无法加载**。升级前请让插件作者用[新版 SDK](https://github.com/zyycn/codex-proxy-rs/blob/v3.70.0/backend/crates/gateway-plugin/sdk/README.md#帧与会话)重新构建并用同版 CLI 打包，中间件还需适配 `middleware` v7 的 `account_relation`\r\n- 请复查绑定多个分组的 Key。要对整把 Key 禁用生图或协作子代理，需在所有绑定分组中关闭\r\n- 声音生成、视频理解、语音通话和听写默认开启。无模型的 MCP 工具和文件操作不再受模型白名单限制，需限制时请在分组中关闭对应权限\r\n- 调用运行设置更新接口时需补齐 `maxRpmPerAccount` 和 `openaiRequestSettings.correlationScope`，建议先读取当前设置再提交\r\n- 旧版导入的 OpenAI FedRAMP 个人访问令牌（PAT）需重新导入才能补齐路由标记\r\n- Redis 现会短期保存 OpenAI 账号的 Cloudflare Cookie，请限制 Redis 和持久化文件的访问权限\r\n\r\n## Linux 一键安装（Docker Compose）\r\n\r\n```bash\r\ncurl -fsSLO https://raw.githubusercontent.com/zyycn/codex-proxy-rs/v3.70.0/deploy/install.sh && CPR_RELEASE_TAG=v3.70.0 bash install.sh\r\n```\r\n\r\n## 📚 文档\r\n\r\n- [GitHub 仓库](https://github.com/zyycn/codex-proxy-rs)\r\n- [部署指南](https://github.com/zyycn/codex-proxy-rs/blob/v3.70.0/deploy/README.md)\r\n\r\n\r\n## What's Changed\r\n* feat(groups): control OpenAI media tools and Live calls by group by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/964\r\n* feat(accounts): support multi-column sorting from table headers by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/966\r\n* fix(accounts): retry quota refresh after automatic reset credit redemption by @MRarity in https://github.com/zyycn/codex-proxy-rs/pull/965\r\n* fix(openai): rebind preferred sessions when group access is lost by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/972\r\n* fix(antigravity): recover stale quota group limits and reset window usage by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/973\r\n* feat(cluster): support multi-node gateway and worker deployments by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/976\r\n* feat(cluster): support preflight checks and one-batch rolling migrations by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/977\r\n* feat(openai)!: configure correlation scope across accounts by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/979\r\n* feat(accounts): enforce rolling request limits per account by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/978\r\n* perf(gateway): reduce PostgreSQL and Redis work per request by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/982\r\n* fix(backup): treat missing S3 keys as successfully deleted by @huweiATgithub in https://github.com/zyycn/codex-proxy-rs/pull/980\r\n* feat(plugin): stream business backup archives to plugins by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/984\r\n* feat(openai): support audio transcriptions with ChatGPT OAuth accounts by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/985\r\n* fix(plugins)!: separate RPC payloads from frame and flow control limits by @zyycn in https://github.com/zyycn/codex-proxy-rs/pull/987\r\n* perf(plugins)!: reduce RPC c", "release_date": "2026-12-27T16:40:08Z", "release_url": "https://github.com/zyycn/codex-proxy-rs/releases/tag/v3.70.0", "release_prerelease": 0, "release_assets": [{"name": "checksums.txt", "size": 813, "url": "https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/checksums.txt"}, {"name": "codex-proxy-rs_3.70.0_darwin_amd64.tar.gz", "size": 28501379, "url": "https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/codex-proxy-rs_3.70.0_darwin_amd64.tar.gz"}, {"name": "codex-proxy-rs_3.70.0_darwin_arm64.tar.gz", "size": 25410139, "url": "https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/codex-proxy-rs_3.70.0_darwin_arm64.tar.gz"}, {"name": "codex-proxy-rs_3.70.0_linux_amd64.tar.gz", "size": 31358780, "url": "https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/codex-proxy-rs_3.70.0_linux_amd64.tar.gz"}, {"name": "codex-proxy-rs_3.70.0_linux_arm64.tar.gz", "size": 29820780, "url": "https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/codex-proxy-rs_3.70.0_linux_arm64.tar.gz"}, {"name": "codex-proxy-rs_3.70.0_windows_amd64.tar.gz", "size": 27564316, "url": "https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/codex-proxy-rs_3.70.0_windows_amd64.tar.gz"}, {"name": "codex-proxy-rs_3.70.0_windows_arm64.tar.gz", "size": 25954288, "url": "https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/codex-proxy-rs_3.70.0_windows_arm64.tar.gz"}, {"name": "compose.yaml", "size": 3815, "url": "https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/compose.yaml"}, {"name": "config.example.yaml", "size": 4824, "url": "https://github.com/zyycn/codex-proxy-rs/releases/download/v3.70.0/config.example.yaml"}], "android_stores": [], "snapshots": [{"stars": 1754, "forks": 302, "issues": 11, "at": "2026-12-28T02:47:59Z"}, {"stars": 1760, "forks": 302, "issues": 9, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>

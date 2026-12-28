@@ -59,7 +59,7 @@
         <div>
           <h1>Monitorr</h1>
           <div class="muted">Monitorr · Monitorr/Monitorr</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">1.7.6m</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,11 +83,62 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão 1.7.6m</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/Monitorr/Monitorr/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar Monitorr como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Este projeto é uma aplicação web/self-hosted: siga o README para hospedar Monitorr em um PC, servidor ou Docker.</li><li>No Android, abra o endereço da sua instância no navegador Chrome.</li><li>Toque no menu (⋮) → Adicionar à tela inicial para usar como aplicativo no celular.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/Monitorr/Monitorr/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">1.7.6m</span><span class="muted">Publicado em 03/07/2018</span></div><a class="btn tiny" href="https://github.com/Monitorr/Monitorr/releases/tag/1.7.6m" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Master: 1.7.6m</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">### - Summary: 
+a.  This update is a MAJOR update to Monitorr with numerous fixes and enhancements. 
+b.  Docker image available here:    https://hub.docker.com/r/monitorr/monitorr/
+
+### - Update ALERT: 
+If updating to version **1.7** from ANY previous version, **BEFORE updating backup your custom.css file** located at: _(Monitorr install path)/assets/data/css/custom.css_ . After the update is complete, simply restore the custom.css file to the same location overwriting the custom.css file that was updated. This is due to a bug which has been resolved in version 1.7, therefore, this process will no longer be needed in future updates. See the [WiKi Update Notice](https://github.com/Monitorr/Monitorr/wiki/NOTICE:-Updating-Monitorr) for more information.
+
+### - Configuration changes:
+The following configuration changes need to be made AFTER updating to version 1.7.0 from ANY previous version. See the [WiKi Update Notice](https://github.com/Monitorr/Monitorr/wiki/NOTICE:-Updating-Monitorr) for more information.
+
+a.   **User Preferences:**
+
+-  Registration: Enable or disable access to the Registration tool. _NOTE: **This value should be changed to &quot;Disable&quot;** AFTER updating._  [screenshot](https://user-images.githubusercontent.com/8906637/41943907-573ca978-795a-11e8-8f01-019c8b9eb9a4.PNG)
+
+b. **Monitorr Settings:**  [screenshot](https://user-images.githubusercontent.com/8906637/41945529-8df0cbd6-7962-11e8-87cf-2a92ca7e3374.PNG)
+
+- Time sync interval:  Specifies how frequently (in milliseconds) the UI clock will synchronize time with the hosting webserver. 
+- HD display: Monitorr now has the much-anticipated feature of disabling or displaying multiple volumes (up to 3)  in the system resources area of the UI. 
+-  Ping color values:  These values will determine the color of the ping indicators in the system resources are of the UI as well as individual service response times when enabled in &quot;Services Configuration&quot;.
+
+c. **Services Configuration:**
+
+- Ping RT: Enables PING RT time output in the UI for each service. [screenshot](https://user-images.githubusercontent.com/8906637/41945612-dda1df8a-7962-11e8-8a59-82f31f0dc2b8.PNG)
+
+### - CHANGE LOG:
+1.	ADD:  Ping response time for services. See: https://github.com/Monitorr/Monitorr/issues/113
+2.	ADD: User defined HD volume / multiple volumes: see:  https://github.com/Monitorr/Monitorr/issues/148
+3.	ADD: Monitorr release changelog. See:  https://github.com/Monitorr/Monitorr/issues/123
+4.	FIX:  Offline time does not coincide with the set timezone. See:  https://github.com/Monitorr/Monitorr/issues/165
+5.	ADD: Disable browser output error if service is down. See: https://github.com/Monitorr/Monitorr/issues/174
+6.	CHANGE: New JS clock
+7.	ADD: execute single service check on settings.php load and when submit changes on  Services Config settings page
+8.	CHANGE: Move UI icons from /img dir
+9.	FIX: Remove offline.json log files on service config settings page submit to prevent rouge offline.json files.
+10.	FIX: Prevent null data posting to json settings files 
+11.	ADD: Offline service img and title will fade when offline.
+12.	CHANGE: correct scrollbars on settings pages
+13.	FIX: Uptime format on Windows
+14.	CHANGE:  Change custom css script to local from CDN.
+15.	FIX: Update via UI will override custom CSS.
+16.	Add: Form validation to user input on _register form.
+17.	Add:  CSS classes added to service images.
+18.	Change: date display on min site: to NOT show year.
+19.	Change: img upload error message /  img upload modal color
+20.	Change: Clock will not sync when auto-update toggle is disabled.
+21.	Add: refresh marquee on settings page load.
+22.	ADD: MAIN PING indicator to respect color values.
+23.	CHANGE: Form schema / Default json settings file format
+24.	FIX: Form submit post data
+25.	 FIX:  Version check script errors if any functions error in functions.php
+26.	 ADD:  HD badge color RED if HD stats are null/error
+27.	FIX: Timeout indicators wer</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -107,7 +158,7 @@
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 679 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 679 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -118,7 +169,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://github.com/monitorr" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "Monitorr/Monitorr", "name": "Monitorr", "owner": "Monitorr", "description": "\"Monitorr” is a self-hosted PHP web app that monitors the status of local and remote network services, websites, and applications.", "html_url": "https://github.com/Monitorr/Monitorr", "homepage": "https://github.com/monitorr", "stars": 679, "forks": 67, "language": "PHP", "topics": ["curl", "docker", "html", "htpc", "javascript", "monitor", "monitorr", "php", "ping", "self-hosted", "statuspage", "webapp"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/32586286?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:31Z", "last_synced": "2026-12-28T09:48:32Z", "last_pushed": "2023-05-25T16:14:34Z", "created_at": "2017-09-05T05:10:07Z", "updated_at": "2026-12-19T18:11:08Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 679, "forks": 67, "issues": 40, "at": "2026-12-27T22:52:19Z"}, {"stars": 679, "forks": 67, "issues": 40, "at": "2026-12-28T09:48:22Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "Monitorr/Monitorr", "name": "Monitorr", "owner": "Monitorr", "description": "\"Monitorr” is a self-hosted PHP web app that monitors the status of local and remote network services, websites, and applications.", "html_url": "https://github.com/Monitorr/Monitorr", "homepage": "https://github.com/monitorr", "stars": 679, "forks": 67, "language": "PHP", "topics": ["curl", "docker", "html", "htpc", "javascript", "monitor", "monitorr", "php", "ping", "self-hosted", "statuspage", "webapp"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/32586286?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:31Z", "last_synced": "2026-12-28T10:09:46Z", "last_pushed": "2023-05-25T16:14:34Z", "created_at": "2017-09-05T05:10:07Z", "updated_at": "2026-12-19T18:11:08Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:10:10Z", "release_tag": "1.7.6m", "release_name": "Master: 1.7.6m", "release_body": "### - Summary: \r\na.  This update is a MAJOR update to Monitorr with numerous fixes and enhancements. \r\nb.  Docker image available here:    https://hub.docker.com/r/monitorr/monitorr/\r\n\r\n### - Update ALERT: \r\nIf updating to version **1.7** from ANY previous version, **BEFORE updating backup your custom.css file** located at: _(Monitorr install path)/assets/data/css/custom.css_ . After the update is complete, simply restore the custom.css file to the same location overwriting the custom.css file that was updated. This is due to a bug which has been resolved in version 1.7, therefore, this process will no longer be needed in future updates. See the [WiKi Update Notice](https://github.com/Monitorr/Monitorr/wiki/NOTICE:-Updating-Monitorr) for more information.\r\n\r\n### - Configuration changes:\r\nThe following configuration changes need to be made AFTER updating to version 1.7.0 from ANY previous version. See the [WiKi Update Notice](https://github.com/Monitorr/Monitorr/wiki/NOTICE:-Updating-Monitorr) for more information.\r\n\r\na.   **User Preferences:**\r\n\r\n-  Registration: Enable or disable access to the Registration tool. _NOTE: **This value should be changed to \"Disable\"** AFTER updating._  [screenshot](https://user-images.githubusercontent.com/8906637/41943907-573ca978-795a-11e8-8f01-019c8b9eb9a4.PNG)\r\n\r\nb. **Monitorr Settings:**  [screenshot](https://user-images.githubusercontent.com/8906637/41945529-8df0cbd6-7962-11e8-87cf-2a92ca7e3374.PNG)\r\n\r\n- Time sync interval:  Specifies how frequently (in milliseconds) the UI clock will synchronize time with the hosting webserver. \r\n- HD display: Monitorr now has the much-anticipated feature of disabling or displaying multiple volumes (up to 3)  in the system resources area of the UI. \r\n-  Ping color values:  These values will determine the color of the ping indicators in the system resources are of the UI as well as individual service response times when enabled in \"Services Configuration\".\r\n\r\nc. **Services Configuration:**\r\n\r\n- Ping RT: Enables PING RT time output in the UI for each service. [screenshot](https://user-images.githubusercontent.com/8906637/41945612-dda1df8a-7962-11e8-8a59-82f31f0dc2b8.PNG)\r\n\r\n### - CHANGE LOG:\r\n1.\tADD:  Ping response time for services. See: https://github.com/Monitorr/Monitorr/issues/113\r\n2.\tADD: User defined HD volume / multiple volumes: see:  https://github.com/Monitorr/Monitorr/issues/148\r\n3.\tADD: Monitorr release changelog. See:  https://github.com/Monitorr/Monitorr/issues/123\r\n4.\tFIX:  Offline time does not coincide with the set timezone. See:  https://github.com/Monitorr/Monitorr/issues/165\r\n5.\tADD: Disable browser output error if service is down. See: https://github.com/Monitorr/Monitorr/issues/174\r\n6.\tCHANGE: New JS clock\r\n7.\tADD: execute single service check on settings.php load and when submit changes on  Services Config settings page\r\n8.\tCHANGE: Move UI icons from /img dir\r\n9.\tFIX: Remove offline.json log files on service config settings page submit to prevent rouge offline.json files.\r\n10.\tFIX: Prevent null data posting to json settings files \r\n11.\tADD: Offline service img and title will fade when offline.\r\n12.\tCHANGE: correct scrollbars on settings pages\r\n13.\tFIX: Uptime format on Windows\r\n14.\tCHANGE:  Change custom css script to local from CDN.\r\n15.\tFIX: Update via UI will override custom CSS.\r\n16.\tAdd: Form validation to user input on _register form.\r\n17.\tAdd:  CSS classes added to service images.\r\n18.\tChange: date display on min site: to NOT show year.\r\n19.\tChange: img upload error message /  img upload modal color\r\n20.\tChange: Clock will not sync when auto-update toggle is disabled.\r\n21.\tAdd: refresh marquee on settings page load.\r\n22.\tADD: MAIN PING indicator to respect color values.\r\n23.\tCHANGE: Form schema / Default json settings file format\r\n24.\tFIX: Form submit post data\r\n25.\t FIX:  Version check script errors if any functions error in functions.php\r\n26.\t ADD:  HD badge color RED if HD stats are null/error\r\n27.\tFIX: Timeout indicators wer", "release_date": "2018-07-03T07:10:57Z", "release_url": "https://github.com/Monitorr/Monitorr/releases/tag/1.7.6m", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 679, "forks": 67, "issues": 40, "at": "2026-12-27T22:52:19Z"}, {"stars": 679, "forks": 67, "issues": 40, "at": "2026-12-28T09:48:22Z"}, {"stars": 679, "forks": 67, "issues": 40, "at": "2026-12-28T10:09:25Z"}], "langs": []};</script>
 
 </main>
 <footer>

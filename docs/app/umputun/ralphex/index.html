@@ -59,7 +59,7 @@
         <div>
           <h1>ralphex</h1>
           <div class="muted">umputun · umputun/ralphex</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.8.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,12 +83,67 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.8.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/umputun/ralphex/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar ralphex como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://ralphex.com" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir ralphex no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de ralphex aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/umputun/ralphex/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.8.0</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/umputun/ralphex/releases/tag/v1.8.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">**New Features**
+
+- Read AGENTS.md alongside CLAUDE.md in the default prompts #482 @bondarev
+  Prompt and agent files you customized are kept as they are. Run `/ralphex-update` in Claude Code to merge this and the other prompt changes into them.
+
+**Improved**
+
+- Show the output line that matched a limit or error pattern #535 @pacocartones
+- Install Go 1.27.5 in the Go docker image #495 #496 @paskal
+- Document routing Claude Code through an Anthropic-compatible gateway #508 @umputun
+- Document that claude logins kept in the macOS keychain do not persist token refreshes from the container #468 @umputun
+- Skip hashing the working tree after each external review round when review patience is off #538 @umputun
+- Make ClaudeExecutor-only helpers methods #512 @umputun
+- Share the lookup order for renamed plans #472 @umputun
+- Clean up shellcheck diagnostics and run the script test suites in CI #505 @umputun
+- Correct the comment on which paths git quotes #500 @Master-Norna
+- Prove in tests that output resets the claude idle timeout #506 @pacocartones
+- Cover subsecond session and idle timeouts in tests #462 @renanmpimentel
+- Pin the live dashboard's warning and diff stats events in tests #476 @umputun
+- Fix lint issues in the e2e tests #477 @umputun
+- Bump github.com/go-pkgz/notify from 1.5.0 to 1.6.2 #494 #513 @dependabot
+- Bump github.com/tmaxmax/go-sse from 0.11.0 to 0.12.0 #479 @dependabot
+- Bump github.com/charmbracelet/glamour from 1.0.0 to 1.0.1 #493 @dependabot
+- Bump gopkg.in/ini.v1 from 1.67.3 to 1.68.0 #481 @dependabot
+- Bump golang.org/x/term from 0.45.0 to 0.49.0 #458 #463 #478 #510 @dependabot
+- Bump github.com/stretchr/testify from 1.12.0 to 1.12.1 #443 @dependabot
+- Bump github.com/mxschmitt/playwright-go from 0.6201.1 to 0.6401.0 #475 @dependabot
+
+**Fixed**
+
+- Stop sending config keys that codex 0.175 rejects, which made every codex run and external codex review fail at start #498 @umputun
+- Strip all Claude Code session variables from child processes, so a run started inside Claude Code does not hang #430 @alekb
+- Strip the same session variables from the custom review script #483 @umputun
+- Tell agents not to quote signal markers, which could end a phase early #467 @umputun
+- Count unchecked tasks that mention `[]`, `[ ]` or `[x]` when deciding whether a plan is complete #484 @Master-Norna #486 @umputun
+- Keep text that starts with a hash, such as an issue number, inside its task #489 @Master-Norna
+- Parse a plan with a line over 64KB #516 @pacocartones
+- Ask again after an invalid answer to a plan question #525 @pacocartones
+- Warn when the finalize step times out #536 @umputun
+- Refuse a run when the branch has the plan only in `completed/` #533 @umputun
+  This also refuses a second run of a finished plan. Use `ralphex --review` on the branch to repeat its reviews.
+- Refuse a worktree run that would report an older plan with the same name as done #532 @pacocartones
+- Refuse a plan that git ignores in worktree mode #527 @umputun
+- Keep finished tasks ticked when a worktree run is retried #529 @pacocartones
+- Keep the worktree when the run left its plan archive uncommitted #534 @pacocartones
+- Archive a plan renamed during the run #528 @umputun
+- Archive a plan that git ignores without reporting a failed commit #526 @pacocartones
+- Name the archived plan correctly in the summary after a rename #531 @pacocartones
+- Correct the worktree warning about the selected plan #530 @umputun
+- Strip only a date prefix from plan names when naming the branch #521 @Branson404
+  A plan such as `2fa-login.md` now runs on branch `2fa-login`, where it was `fa-login` before.
+- Accept plan files with non-ASCII names when checking for uncommitted changes #485 @Master-Norna
+- Report a staged file that differs from the plan only by case as an uncommitted change #515 @Master-Norna
+- Stop reading git warnings as uncommitted changes #522 @pacocartones
+- Let `--init` work when a custom VCS command prints a warning #524 @umputun
+- Keep a stall</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_linux_amd64.deb" download rel="noopener">⬇ ralphex_1.8.0_linux_amd64.deb</a><span class="muted">7,2 MB</span></li><li class="asset-item"><a href="https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_linux_arm64.deb" download rel="noopener">⬇ ralphex_1.8.0_linux_arm64.deb</a><span class="muted">6,6 MB</span></li><li class="asset-item"><a href="https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_checksums.txt" download rel="noopener">⬇ ralphex_1.8.0_checksums.txt</a><span class="muted">782 B</span></li><li class="asset-item"><a href="https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_darwin_amd64.tar.gz" download rel="noopener">⬇ ralphex_1.8.0_darwin_amd64.tar.gz</a><span class="muted">7,4 MB</span></li><li class="asset-item"><a href="https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_darwin_arm64.tar.gz" download rel="noopener">⬇ ralphex_1.8.0_darwin_arm64.tar.gz</a><span class="muted">6,9 MB</span></li><li class="asset-item"><a href="https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_linux_amd64.rpm" download rel="noopener">⬇ ralphex_1.8.0_linux_amd64.rpm</a><span class="muted">7,5 MB</span></li><li class="asset-item"><a href="https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_linux_amd64.tar.gz" download rel="noopener">⬇ ralphex_1.8.0_linux_amd64.tar.gz</a><span class="muted">7,2 MB</span></li><li class="asset-item"><a href="https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_linux_arm64.rpm" download rel="noopener">⬇ ralphex_1.8.0_linux_arm64.rpm</a><span class="muted">6,8 MB</span></li><li class="asset-item"><a href="https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_linux_arm64.tar.gz" download rel="noopener">⬇ ralphex_1.8.0_linux_arm64.tar.gz</a><span class="muted">6,6 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -118,7 +173,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://ralphex.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "umputun/ralphex", "name": "ralphex", "owner": "umputun", "description": "Extended Ralph loop for autonomous AI-driven plan execution", "html_url": "https://github.com/umputun/ralphex", "homepage": "https://ralphex.com", "stars": 1533, "forks": 134, "language": "Go", "topics": ["automation", "claude-code", "codex", "ralph-loop", "ralph-wiggum", "review"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/535880?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:11Z", "last_synced": "2026-12-28T02:48:11Z", "last_pushed": "2026-12-28T00:58:22Z", "created_at": "2026-01-19T22:44:35Z", "updated_at": "2026-12-27T19:41:23Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1533, "forks": 134, "issues": 0, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "umputun/ralphex", "name": "ralphex", "owner": "umputun", "description": "Extended Ralph loop for autonomous AI-driven plan execution", "html_url": "https://github.com/umputun/ralphex", "homepage": "https://ralphex.com", "stars": 1533, "forks": 134, "language": "Go", "topics": ["automation", "claude-code", "codex", "ralph-loop", "ralph-wiggum", "review"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/535880?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:11Z", "last_synced": "2026-12-28T02:48:11Z", "last_pushed": "2026-12-28T00:58:22Z", "created_at": "2026-01-19T22:44:35Z", "updated_at": "2026-12-27T19:41:23Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:09:06Z", "release_tag": "v1.8.0", "release_name": "v1.8.0", "release_body": "**New Features**\n\n- Read AGENTS.md alongside CLAUDE.md in the default prompts #482 @bondarev\n  Prompt and agent files you customized are kept as they are. Run `/ralphex-update` in Claude Code to merge this and the other prompt changes into them.\n\n**Improved**\n\n- Show the output line that matched a limit or error pattern #535 @pacocartones\n- Install Go 1.27.5 in the Go docker image #495 #496 @paskal\n- Document routing Claude Code through an Anthropic-compatible gateway #508 @umputun\n- Document that claude logins kept in the macOS keychain do not persist token refreshes from the container #468 @umputun\n- Skip hashing the working tree after each external review round when review patience is off #538 @umputun\n- Make ClaudeExecutor-only helpers methods #512 @umputun\n- Share the lookup order for renamed plans #472 @umputun\n- Clean up shellcheck diagnostics and run the script test suites in CI #505 @umputun\n- Correct the comment on which paths git quotes #500 @Master-Norna\n- Prove in tests that output resets the claude idle timeout #506 @pacocartones\n- Cover subsecond session and idle timeouts in tests #462 @renanmpimentel\n- Pin the live dashboard's warning and diff stats events in tests #476 @umputun\n- Fix lint issues in the e2e tests #477 @umputun\n- Bump github.com/go-pkgz/notify from 1.5.0 to 1.6.2 #494 #513 @dependabot\n- Bump github.com/tmaxmax/go-sse from 0.11.0 to 0.12.0 #479 @dependabot\n- Bump github.com/charmbracelet/glamour from 1.0.0 to 1.0.1 #493 @dependabot\n- Bump gopkg.in/ini.v1 from 1.67.3 to 1.68.0 #481 @dependabot\n- Bump golang.org/x/term from 0.45.0 to 0.49.0 #458 #463 #478 #510 @dependabot\n- Bump github.com/stretchr/testify from 1.12.0 to 1.12.1 #443 @dependabot\n- Bump github.com/mxschmitt/playwright-go from 0.6201.1 to 0.6401.0 #475 @dependabot\n\n**Fixed**\n\n- Stop sending config keys that codex 0.175 rejects, which made every codex run and external codex review fail at start #498 @umputun\n- Strip all Claude Code session variables from child processes, so a run started inside Claude Code does not hang #430 @alekb\n- Strip the same session variables from the custom review script #483 @umputun\n- Tell agents not to quote signal markers, which could end a phase early #467 @umputun\n- Count unchecked tasks that mention `[]`, `[ ]` or `[x]` when deciding whether a plan is complete #484 @Master-Norna #486 @umputun\n- Keep text that starts with a hash, such as an issue number, inside its task #489 @Master-Norna\n- Parse a plan with a line over 64KB #516 @pacocartones\n- Ask again after an invalid answer to a plan question #525 @pacocartones\n- Warn when the finalize step times out #536 @umputun\n- Refuse a run when the branch has the plan only in `completed/` #533 @umputun\n  This also refuses a second run of a finished plan. Use `ralphex --review` on the branch to repeat its reviews.\n- Refuse a worktree run that would report an older plan with the same name as done #532 @pacocartones\n- Refuse a plan that git ignores in worktree mode #527 @umputun\n- Keep finished tasks ticked when a worktree run is retried #529 @pacocartones\n- Keep the worktree when the run left its plan archive uncommitted #534 @pacocartones\n- Archive a plan renamed during the run #528 @umputun\n- Archive a plan that git ignores without reporting a failed commit #526 @pacocartones\n- Name the archived plan correctly in the summary after a rename #531 @pacocartones\n- Correct the worktree warning about the selected plan #530 @umputun\n- Strip only a date prefix from plan names when naming the branch #521 @Branson404\n  A plan such as `2fa-login.md` now runs on branch `2fa-login`, where it was `fa-login` before.\n- Accept plan files with non-ASCII names when checking for uncommitted changes #485 @Master-Norna\n- Report a staged file that differs from the plan only by case as an uncommitted change #515 @Master-Norna\n- Stop reading git warnings as uncommitted changes #522 @pacocartones\n- Let `--init` work when a custom VCS command prints a warning #524 @umputun\n- Keep a stall", "release_date": "2026-12-28T00:58:23Z", "release_url": "https://github.com/umputun/ralphex/releases/tag/v1.8.0", "release_prerelease": 0, "release_assets": [{"name": "ralphex_1.8.0_linux_amd64.deb", "size": 7584510, "url": "https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_linux_amd64.deb"}, {"name": "ralphex_1.8.0_linux_arm64.deb", "size": 6907218, "url": "https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_linux_arm64.deb"}, {"name": "ralphex_1.8.0_checksums.txt", "size": 782, "url": "https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_checksums.txt"}, {"name": "ralphex_1.8.0_darwin_amd64.tar.gz", "size": 7725952, "url": "https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_darwin_amd64.tar.gz"}, {"name": "ralphex_1.8.0_darwin_arm64.tar.gz", "size": 7206520, "url": "https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_darwin_arm64.tar.gz"}, {"name": "ralphex_1.8.0_linux_amd64.rpm", "size": 7842767, "url": "https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_linux_amd64.rpm"}, {"name": "ralphex_1.8.0_linux_amd64.tar.gz", "size": 7583143, "url": "https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_linux_amd64.tar.gz"}, {"name": "ralphex_1.8.0_linux_arm64.rpm", "size": 7134317, "url": "https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_linux_arm64.rpm"}, {"name": "ralphex_1.8.0_linux_arm64.tar.gz", "size": 6906049, "url": "https://github.com/umputun/ralphex/releases/download/v1.8.0/ralphex_1.8.0_linux_arm64.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 1533, "forks": 134, "issues": 0, "at": "2026-12-28T02:47:59Z"}], "langs": []};</script>
 
 </main>
 <footer>

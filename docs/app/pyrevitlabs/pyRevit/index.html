@@ -59,7 +59,7 @@
         <div>
           <h1>pyRevit</h1>
           <div class="muted">pyrevitlabs · pyrevitlabs/pyRevit</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v7.2.0.26357+1709</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,12 +83,77 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v7.2.0.26357+1709</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/pyrevitlabs/pyRevit/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar pyRevit como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://www.pyrevitlabs.io" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir pyRevit no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de pyRevit aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/pyrevitlabs/pyRevit/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v7.2.0.26357+1709</span><span class="muted">Publicado em 23/12/2026</span></div><a class="btn tiny" href="https://github.com/pyrevitlabs/pyRevit/releases/tag/v7.2.0.26357%2B1709" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">pyRevit v7.2.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">**pyRevit 7.2 is here!** AI assistants now ask before they come in, Section Box Navigator went 3D, full CPython support got a lot closer, and a bunch of annoying stuff got fixed.
+
+## Two minutes before you upgrade
+
+- **Close Revit first.** The installer closes it for you, and it won't ask about unsaved work.
+- **Quit your AI Agent** while installation when MCP is connected.
+- **Stick with the installer you already use**, &quot;just me&quot; or &quot;all users&quot;. To switch, uninstall the old one first.
+- **Edited pyRevit's own files?** Back them up, the upgrade wipes them. Your settings and your own extensions are safe.
+- **Buttons gone from your custom toolbar?** If your extension has a `layout` list, anything not on it is now hidden. Add it to the list and it's back.
+
+## The good stuff
+
+**🤖 AI assistants, on your terms**
+Let Claude, Codex, Cursor, Copilot and friends work in your model. You start the session, pick the documents, approve the changes and watch it all in a new panel. It's still in beta, and it's off until you turn it on. [Here's how](https://docs.pyrevitlabs.io/latest/agents/get-started/).
+
+**🐍 Full CPython support is getting closer**
+CPython is the regular, modern Python, the one most Python packages are made for. This release is a big step towards running all of pyRevit on it:
+
+- pyRevit's ready-made windows (`pyrevit.forms`) now work on it
+- So do more of our own tools, like Match Properties, Copy Sheets, Replace Fonts, Doors by Rooms and Deep Purge
+- Scripts give the same results on either Python in more places
+
+We're not there yet, so IronPython stays the default and your current scripts keep running on it. Got a script you'd like to move? Now's a great time to try, and [tell us what breaks](https://github.com/pyrevitlabs/pyRevit/issues). The plan is [here](https://github.com/pyrevitlabs/pyRevit/issues/3567).
+
+**📦 Section Box Navigator in 3D**
+See your section box in a live 3D preview and just drag it. No box yet? It can make one from what you see. Turn on **3D preview** in the tool's settings.
+
+https://github.com/user-attachments/assets/d0d52c1c-fae7-4a1e-8f4c-b4a7965aae88
+
+**👻 &quot;Why can't I see this thing?&quot;**
+Shift-click **Diagnose Invisibility** and everything hidden in the view shows up, colored by the reason it's hidden.
+
+https://github.com/user-attachments/assets/5203ac50-b8df-44ff-877f-8d1054e0a368
+
+**🩺 Is my model slow?**
+Preflight Checks can now look for things that drag your model down.
+
+**📊 Safer Excel round trips**
+XLS Import could quietly write the wrong value. Now it tells you when something doesn't add up, and gives you a summary at the end.
+
+**🖥️ Output windows that behave**
+Got several screens? Keep output windows on the same one as Revit, or always on top. Both are in Settings.
+
+## Finally fixed
+
+- Output windows no longer go blank after loading a family (Revit 2021–2024)
+- Loading a bunch of old families is less likely to freeze Revit 2024 and older
+- Reloading pyRevit over and over eats less memory
+- Some add-ins that wouldn't start next to pyRevit on Revit 2025 and newer now do
+- CPython tools work even if your Windows user name is in Cyrillic, Chinese and so on
+- Saving Settings leaves your other pyRevit copies alone
+
+## Making your own tools?
+
+- Set keyboard shortcuts right in `bundle.yaml`
+- Put icons on your ribbon tabs, and add checkboxes to your panels
+- Build your windows once with `pyrevit.forms` and use them on IronPython or CPython
+
+The [docs](https://docs.pyrevitlabs.io/) got a big cleanup as well.
+
+## Heads-up, not perfect yet
+
+- Revit can still freeze now and then when loading old families in 2024 and older. Save first.
+- `pyrevit caches clear` closes Revit without asking. Save first here too ([#4546](https://github.com/pyrevitlabs/pyRevit/issues/4546)).
+- On Revit 2021–2024, pyRevit can still clash with some add-ins, like Bluebeam's ([#3806](https://github.com/pyrevitlabs/pyRevit/issues/3806)).
+- The CPython version we ship i</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyrevit-doctor.exe" download rel="noopener">⬇ pyrevit-doctor.exe</a><span class="muted">435 KB</span></li><li class="asset-item"><a href="https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyRevit_7.2.0.26357_admin_signed.exe" download rel="noopener">⬇ pyRevit_7.2.0.26357_admin_signed.exe</a><span class="muted">81,3 MB</span></li><li class="asset-item"><a href="https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyRevit_7.2.0.26357_signed.exe" download rel="noopener">⬇ pyRevit_7.2.0.26357_signed.exe</a><span class="muted">81,3 MB</span></li><li class="asset-item"><a href="https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyRevit_CLI_7.2.0.26357_admin_signed.exe" download rel="noopener">⬇ pyRevit_CLI_7.2.0.26357_admin_signed.exe</a><span class="muted">11,8 MB</span></li><li class="asset-item"><a href="https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyRevit_CLI_7.2.0.26357_admin_signed.msi" download rel="noopener">⬇ pyRevit_CLI_7.2.0.26357_admin_signed.msi</a><span class="muted">46,7 MB</span></li><li class="asset-item"><a href="https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyRevit_CLI_7.2.0.26357_signed.exe" download rel="noopener">⬇ pyRevit_CLI_7.2.0.26357_signed.exe</a><span class="muted">11,8 MB</span></li><li class="asset-item"><a href="https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/bin-v7.2.0.26357%2B1709.zip" download rel="noopener">⬇ bin-v7.2.0.26357+1709.zip</a><span class="muted">124,6 MB</span></li><li class="asset-item"><a href="https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyrevit-cli.7.2.0.26357.nupkg" download rel="noopener">⬇ pyrevit-cli.7.2.0.26357.nupkg</a><span class="muted">42 KB</span></li><li class="asset-item"><a href="https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyrevit.7.2.0.26357.nupkg" download rel="noopener">⬇ pyrevit.7.2.0.26357.nupkg</a><span class="muted">42 KB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -118,7 +183,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.pyrevitlabs.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "pyrevitlabs/pyRevit", "name": "pyRevit", "owner": "pyrevitlabs", "description": "Rapid Application Development (RAD) Environment for Autodesk Revit®", "html_url": "https://github.com/pyrevitlabs/pyRevit", "homepage": "https://www.pyrevitlabs.io", "stars": 2155, "forks": 538, "language": "Python", "topics": ["autodesk-revit", "cpython", "csharp", "dynamobim", "grasshopper", "ironpython", "python", "vbnet"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/54218710?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:51Z", "last_synced": "2026-12-27T22:51:51Z", "last_pushed": "2026-12-27T22:43:43Z", "created_at": "2015-08-16T22:54:16Z", "updated_at": "2026-12-27T20:28:28Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 2155, "forks": 538, "issues": 122, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "pyrevitlabs/pyRevit", "name": "pyRevit", "owner": "pyrevitlabs", "description": "Rapid Application Development (RAD) Environment for Autodesk Revit®", "html_url": "https://github.com/pyrevitlabs/pyRevit", "homepage": "https://www.pyrevitlabs.io", "stars": 2155, "forks": 538, "language": "Python", "topics": ["autodesk-revit", "cpython", "csharp", "dynamobim", "grasshopper", "ironpython", "python", "vbnet"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/54218710?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:51Z", "last_synced": "2026-12-27T22:51:51Z", "last_pushed": "2026-12-27T22:43:43Z", "created_at": "2015-08-16T22:54:16Z", "updated_at": "2026-12-27T20:28:28Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:08:11Z", "release_tag": "v7.2.0.26357+1709", "release_name": "pyRevit v7.2.0", "release_body": "**pyRevit 7.2 is here!** AI assistants now ask before they come in, Section Box Navigator went 3D, full CPython support got a lot closer, and a bunch of annoying stuff got fixed.\r\n\r\n## Two minutes before you upgrade\r\n\r\n- **Close Revit first.** The installer closes it for you, and it won't ask about unsaved work.\r\n- **Quit your AI Agent** while installation when MCP is connected.\r\n- **Stick with the installer you already use**, \"just me\" or \"all users\". To switch, uninstall the old one first.\r\n- **Edited pyRevit's own files?** Back them up, the upgrade wipes them. Your settings and your own extensions are safe.\r\n- **Buttons gone from your custom toolbar?** If your extension has a `layout` list, anything not on it is now hidden. Add it to the list and it's back.\r\n\r\n## The good stuff\r\n\r\n**🤖 AI assistants, on your terms**\r\nLet Claude, Codex, Cursor, Copilot and friends work in your model. You start the session, pick the documents, approve the changes and watch it all in a new panel. It's still in beta, and it's off until you turn it on. [Here's how](https://docs.pyrevitlabs.io/latest/agents/get-started/).\r\n\r\n**🐍 Full CPython support is getting closer**\r\nCPython is the regular, modern Python, the one most Python packages are made for. This release is a big step towards running all of pyRevit on it:\r\n\r\n- pyRevit's ready-made windows (`pyrevit.forms`) now work on it\r\n- So do more of our own tools, like Match Properties, Copy Sheets, Replace Fonts, Doors by Rooms and Deep Purge\r\n- Scripts give the same results on either Python in more places\r\n\r\nWe're not there yet, so IronPython stays the default and your current scripts keep running on it. Got a script you'd like to move? Now's a great time to try, and [tell us what breaks](https://github.com/pyrevitlabs/pyRevit/issues). The plan is [here](https://github.com/pyrevitlabs/pyRevit/issues/3567).\r\n\r\n**📦 Section Box Navigator in 3D**\r\nSee your section box in a live 3D preview and just drag it. No box yet? It can make one from what you see. Turn on **3D preview** in the tool's settings.\r\n\r\nhttps://github.com/user-attachments/assets/d0d52c1c-fae7-4a1e-8f4c-b4a7965aae88\r\n\r\n**👻 \"Why can't I see this thing?\"**\r\nShift-click **Diagnose Invisibility** and everything hidden in the view shows up, colored by the reason it's hidden.\r\n\r\nhttps://github.com/user-attachments/assets/5203ac50-b8df-44ff-877f-8d1054e0a368\r\n\r\n**🩺 Is my model slow?**\r\nPreflight Checks can now look for things that drag your model down.\r\n\r\n**📊 Safer Excel round trips**\r\nXLS Import could quietly write the wrong value. Now it tells you when something doesn't add up, and gives you a summary at the end.\r\n\r\n**🖥️ Output windows that behave**\r\nGot several screens? Keep output windows on the same one as Revit, or always on top. Both are in Settings.\r\n\r\n## Finally fixed\r\n\r\n- Output windows no longer go blank after loading a family (Revit 2021–2024)\r\n- Loading a bunch of old families is less likely to freeze Revit 2024 and older\r\n- Reloading pyRevit over and over eats less memory\r\n- Some add-ins that wouldn't start next to pyRevit on Revit 2025 and newer now do\r\n- CPython tools work even if your Windows user name is in Cyrillic, Chinese and so on\r\n- Saving Settings leaves your other pyRevit copies alone\r\n\r\n## Making your own tools?\r\n\r\n- Set keyboard shortcuts right in `bundle.yaml`\r\n- Put icons on your ribbon tabs, and add checkboxes to your panels\r\n- Build your windows once with `pyrevit.forms` and use them on IronPython or CPython\r\n\r\nThe [docs](https://docs.pyrevitlabs.io/) got a big cleanup as well.\r\n\r\n## Heads-up, not perfect yet\r\n\r\n- Revit can still freeze now and then when loading old families in 2024 and older. Save first.\r\n- `pyrevit caches clear` closes Revit without asking. Save first here too ([#4546](https://github.com/pyrevitlabs/pyRevit/issues/4546)).\r\n- On Revit 2021–2024, pyRevit can still clash with some add-ins, like Bluebeam's ([#3806](https://github.com/pyrevitlabs/pyRevit/issues/3806)).\r\n- The CPython version we ship i", "release_date": "2026-12-23T18:13:53Z", "release_url": "https://github.com/pyrevitlabs/pyRevit/releases/tag/v7.2.0.26357%2B1709", "release_prerelease": 0, "release_assets": [{"name": "pyrevit-doctor.exe", "size": 445736, "url": "https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyrevit-doctor.exe"}, {"name": "pyRevit_7.2.0.26357_admin_signed.exe", "size": 85232520, "url": "https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyRevit_7.2.0.26357_admin_signed.exe"}, {"name": "pyRevit_7.2.0.26357_signed.exe", "size": 85233000, "url": "https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyRevit_7.2.0.26357_signed.exe"}, {"name": "pyRevit_CLI_7.2.0.26357_admin_signed.exe", "size": 12354552, "url": "https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyRevit_CLI_7.2.0.26357_admin_signed.exe"}, {"name": "pyRevit_CLI_7.2.0.26357_admin_signed.msi", "size": 48922624, "url": "https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyRevit_CLI_7.2.0.26357_admin_signed.msi"}, {"name": "pyRevit_CLI_7.2.0.26357_signed.exe", "size": 12355032, "url": "https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyRevit_CLI_7.2.0.26357_signed.exe"}, {"name": "bin-v7.2.0.26357+1709.zip", "size": 130627434, "url": "https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/bin-v7.2.0.26357%2B1709.zip"}, {"name": "pyrevit-cli.7.2.0.26357.nupkg", "size": 42704, "url": "https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyrevit-cli.7.2.0.26357.nupkg"}, {"name": "pyrevit.7.2.0.26357.nupkg", "size": 42894, "url": "https://github.com/pyrevitlabs/pyRevit/releases/download/v7.2.0.26357%2B1709/pyrevit.7.2.0.26357.nupkg"}], "android_stores": [], "snapshots": [{"stars": 2155, "forks": 538, "issues": 122, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
 
 </main>
 <footer>

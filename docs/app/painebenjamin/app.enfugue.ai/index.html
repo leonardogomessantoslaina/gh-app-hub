@@ -59,7 +59,7 @@
         <div>
           <h1>app.enfugue.ai</h1>
           <div class="muted">painebenjamin · painebenjamin/app.enfugue.ai</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">0.3.3</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,14 +83,89 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão 0.3.3</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/painebenjamin/app.enfugue.ai/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar app.enfugue.ai no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute app.enfugue.ai no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/painebenjamin/app.enfugue.ai.git
 cd app.enfugue.ai</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/painebenjamin/app.enfugue.ai/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">0.3.3</span><span class="muted">Publicado em 20/01/2024</span></div><a class="btn tiny" href="https://github.com/painebenjamin/app.enfugue.ai/releases/tag/0.3.3" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">ENFUGUE Web UI v0.3.3</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">&lt;div align=&quot;center&quot;&gt;
+&lt;img src=&quot;https://user-images.githubusercontent.com/57536852/297959777-1ba4ae57-6309-447f-b1f1-0b3331e6f347.gif&quot; /&gt;
+&lt;/div&gt;
+
+# Installation and Running
+
+A script is provided for Windows and Linux machines to install, update, and run ENFUGUE. Copy the relevant command below and answer the on-screen prompts to choose your installation type and install optional dependencies.
+
+## Windows
+Access the command prompt from the start menu by searching for &quot;command.&quot; Alternatively, hold the windows key on your keyboard and click `x`, then press `r` or click `run`, then type `cmd` and press enter or click `ok`.
+```cmd
+curl https://raw.githubusercontent.com/painebenjamin/app.enfugue.ai/main/enfugue.bat -o enfugue.bat
+.\enfugue.bat
+```
+
+## Linux
+Access a command shell using your preferred method and execute the following.
+```sh
+curl https://raw.githubusercontent.com/painebenjamin/app.enfugue.ai/main/enfugue.sh -o enfugue.sh
+chmod u+x enfugue.sh
+./enfugue.sh
+```
+
+Both of these commands accept the same flags.
+
+```sh
+USAGE: enfugue.(bat|sh) [OPTIONS]
+Options:
+ --help                   Display this help message.
+ --conda / --portable     Automatically set installation type (do not prompt.)
+ --update / --no-update   Automatically apply or skip updates (do not prompt.)
+ --mmpose / --no-mmpose   Automatically install or skip installing MMPose (do not prompt.)
+```
+
+### Windows/Linux Manual Installation
+
+If you want to install without using the installation scripts, see this [Wiki page](https://github.com/painebenjamin/app.enfugue.ai/wiki/Manual-Installation).
+
+&lt;h2 id=&quot;macos&quot;&gt;MacOS&lt;/h2&gt;
+
+Automatic installers are coming! For now, please follow this manual installation method.
+
+Download enfugue-server-0.3.3-macos-ventura-mps-x86_64.tar.gz, then double-click it to extract the package. When you run the application using the command below, your Mac will warn you of running downloaded packages, and you will have to perform an administrator override to allow it to run - you will be prompted to do this. To avoid this, you can run an included command like so:
+
+```sh
+./enfugue-server/unquarantine.sh
+```
+
+This command finds all the files in the installation and removes the `com.apple.quarantine` `xattr` from the file. This does *not* require administrator privilege. After doing this (or if you will grant the override,) run the server with:
+
+```sh
+./enfugue-server/enfugue.sh
+```
+
+*Note: while the MacOS packages are compiled on x86 machines, they are tested and designed for the new M1/M2 ARM machines thanks to Rosetta, Apple's machine code translation system.*
+
+# New Features
+
+## 1. DragNUWA
+&lt;div align=&quot;center&quot;&gt;
+&lt;img src=&quot;https://user-images.githubusercontent.com/57536852/297961252-75f08951-1df2-4950-8ecc-5fa9e2fdf8bb.png&quot; height=&quot;250&quot; /&gt;
+&lt;img src=&quot;https://user-images.githubusercontent.com/57536852/297961153-a8085951-39de-4920-8de9-fab1365f281b.gif&quot; height=&quot;250&quot; /&gt;&lt;br /&gt;
+&lt;em&gt;The interface for DragNUWA and a resulting animation.&lt;/em&gt;
+&lt;/div&gt;&lt;br /&gt;
+
+DragNUWA is an exciting new way to control Stable Video Diffusion released by [ProjectNUWA and Microsoft.](https://github.com/ProjectNUWA/DragNUWA) It allows you to draw the direction and speed of motion over the course of an animation. An entirely new motion vector interface has been created to allow for easy input into this complicated system.
+
+Review the video below for information on how to use DragNUWA, include controls for creating and modifying motions.
+
+https://user-images.githubusercontent.com/57536852/297960767-ae28ac55-2eba-4315-9362-29dc41cdd8d4.mp4
+
+## 2. SVD Integration
+&lt;div align=&quot;center&quot;&gt;
+&lt;img src=&quot;https://user-images.githubusercontent.com/57536852/298098806-e17fd02e-5b95-48a6-b1c1-bbdd00a285a6.png&quot; height=&quot;250&quot; /&gt;
+&lt;img src=&quot;https://user-images.githubusercontent.com/57536852/298100086-2d2cba29-74ee-4744-b369-7ca2f1710fdb.gif&quot; height=&quot;250&quot; /&gt;&lt;br /&gt;
+&lt;em&gt;Using Stable Video Diffusion for Text-to-Image-to-Video&lt;/em&gt;</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/painebenjamin/app.enfugue.ai/releases/download/0.3.3/enfugue-server-0.3.3-macos-ventura-mps-x86_64.tar.gz" download rel="noopener">⬇ enfugue-server-0.3.3-macos-ventura-mps-x86_64.tar.gz</a><span class="muted">913,8 MB</span></li><li class="asset-item"><a href="https://github.com/painebenjamin/app.enfugue.ai/releases/download/0.3.3/enfugue-server-0.3.3-manylinux-cuda-x86_64.tar.gz.0" download rel="noopener">⬇ enfugue-server-0.3.3-manylinux-cuda-x86_64.tar.gz.0</a><span class="muted">1,9 GB</span></li><li class="asset-item"><a href="https://github.com/painebenjamin/app.enfugue.ai/releases/download/0.3.3/enfugue-server-0.3.3-manylinux-cuda-x86_64.tar.gz.1" download rel="noopener">⬇ enfugue-server-0.3.3-manylinux-cuda-x86_64.tar.gz.1</a><span class="muted">1,9 GB</span></li><li class="asset-item"><a href="https://github.com/painebenjamin/app.enfugue.ai/releases/download/0.3.3/enfugue-server-0.3.3-manylinux-cuda-x86_64.tar.gz.2" download rel="noopener">⬇ enfugue-server-0.3.3-manylinux-cuda-x86_64.tar.gz.2</a><span class="muted">525,9 MB</span></li><li class="asset-item"><a href="https://github.com/painebenjamin/app.enfugue.ai/releases/download/0.3.3/enfugue-server-0.3.3-win-cuda-x86_64.zip.001" download rel="noopener">⬇ enfugue-server-0.3.3-win-cuda-x86_64.zip.001</a><span class="muted">1,9 GB</span></li><li class="asset-item"><a href="https://github.com/painebenjamin/app.enfugue.ai/releases/download/0.3.3/enfugue-server-0.3.3-win-cuda-x86_64.zip.002" download rel="noopener">⬇ enfugue-server-0.3.3-win-cuda-x86_64.zip.002</a><span class="muted">1,2 GB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -109,7 +184,7 @@ cd app.enfugue.ai</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 751 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 751 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -120,7 +195,7 @@ cd app.enfugue.ai</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/painebenjamin/app.enfugue.ai" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "painebenjamin/app.enfugue.ai", "name": "app.enfugue.ai", "owner": "painebenjamin", "description": "ENFUGUE is an open-source web app for making studio-grade images and video using generative AI.", "html_url": "https://github.com/painebenjamin/app.enfugue.ai", "homepage": "", "stars": 751, "forks": 74, "language": "Python", "topics": ["ai", "ai-image-generation", "docker-image", "generative-art", "linux", "macos", "mps", "nvidia", "portable-executable", "pypi-package", "self-hosted", "self-hosted-api", "server", "stable-diffusion", "webapp", "windows"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/57536852?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:31Z", "last_synced": "2026-12-28T09:48:32Z", "last_pushed": "2024-10-29T13:35:37Z", "created_at": "2023-06-27T22:25:59Z", "updated_at": "2026-12-26T02:44:19Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 751, "forks": 74, "issues": 43, "at": "2026-12-27T22:52:19Z"}, {"stars": 751, "forks": 74, "issues": 43, "at": "2026-12-28T09:48:22Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "painebenjamin/app.enfugue.ai", "name": "app.enfugue.ai", "owner": "painebenjamin", "description": "ENFUGUE is an open-source web app for making studio-grade images and video using generative AI.", "html_url": "https://github.com/painebenjamin/app.enfugue.ai", "homepage": "", "stars": 751, "forks": 74, "language": "Python", "topics": ["ai", "ai-image-generation", "docker-image", "generative-art", "linux", "macos", "mps", "nvidia", "portable-executable", "pypi-package", "self-hosted", "self-hosted-api", "server", "stable-diffusion", "webapp", "windows"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/57536852?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:31Z", "last_synced": "2026-12-28T10:09:46Z", "last_pushed": "2024-10-29T13:35:37Z", "created_at": "2023-06-27T22:25:59Z", "updated_at": "2026-12-26T02:44:19Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:10:05Z", "release_tag": "0.3.3", "release_name": "ENFUGUE Web UI v0.3.3", "release_body": "<div align=\"center\">\r\n<img src=\"https://user-images.githubusercontent.com/57536852/297959777-1ba4ae57-6309-447f-b1f1-0b3331e6f347.gif\" />\r\n<\/div>\r\n\r\n# Installation and Running\r\n\r\nA script is provided for Windows and Linux machines to install, update, and run ENFUGUE. Copy the relevant command below and answer the on-screen prompts to choose your installation type and install optional dependencies.\r\n\r\n## Windows\r\nAccess the command prompt from the start menu by searching for \"command.\" Alternatively, hold the windows key on your keyboard and click `x`, then press `r` or click `run`, then type `cmd` and press enter or click `ok`.\r\n```cmd\r\ncurl https://raw.githubusercontent.com/painebenjamin/app.enfugue.ai/main/enfugue.bat -o enfugue.bat\r\n.\\enfugue.bat\r\n```\r\n\r\n## Linux\r\nAccess a command shell using your preferred method and execute the following.\r\n```sh\r\ncurl https://raw.githubusercontent.com/painebenjamin/app.enfugue.ai/main/enfugue.sh -o enfugue.sh\r\nchmod u+x enfugue.sh\r\n./enfugue.sh\r\n```\r\n\r\nBoth of these commands accept the same flags.\r\n\r\n```sh\r\nUSAGE: enfugue.(bat|sh) [OPTIONS]\r\nOptions:\r\n --help                   Display this help message.\r\n --conda / --portable     Automatically set installation type (do not prompt.)\r\n --update / --no-update   Automatically apply or skip updates (do not prompt.)\r\n --mmpose / --no-mmpose   Automatically install or skip installing MMPose (do not prompt.)\r\n```\r\n\r\n### Windows/Linux Manual Installation\r\n\r\nIf you want to install without using the installation scripts, see this [Wiki page](https://github.com/painebenjamin/app.enfugue.ai/wiki/Manual-Installation).\r\n\r\n<h2 id=\"macos\">MacOS<\/h2>\r\n\r\nAutomatic installers are coming! For now, please follow this manual installation method.\r\n\r\nDownload enfugue-server-0.3.3-macos-ventura-mps-x86_64.tar.gz, then double-click it to extract the package. When you run the application using the command below, your Mac will warn you of running downloaded packages, and you will have to perform an administrator override to allow it to run - you will be prompted to do this. To avoid this, you can run an included command like so:\r\n\r\n```sh\r\n./enfugue-server/unquarantine.sh\r\n```\r\n\r\nThis command finds all the files in the installation and removes the `com.apple.quarantine` `xattr` from the file. This does *not* require administrator privilege. After doing this (or if you will grant the override,) run the server with:\r\n\r\n```sh\r\n./enfugue-server/enfugue.sh\r\n```\r\n\r\n*Note: while the MacOS packages are compiled on x86 machines, they are tested and designed for the new M1/M2 ARM machines thanks to Rosetta, Apple's machine code translation system.*\r\n\r\n# New Features\r\n\r\n## 1. DragNUWA\r\n<div align=\"center\">\r\n<img src=\"https://user-images.githubusercontent.com/57536852/297961252-75f08951-1df2-4950-8ecc-5fa9e2fdf8bb.png\" height=\"250\" />\r\n<img src=\"https://user-images.githubusercontent.com/57536852/297961153-a8085951-39de-4920-8de9-fab1365f281b.gif\" height=\"250\" /><br />\r\n<em>The interface for DragNUWA and a resulting animation.<\/em>\r\n<\/div><br />\r\n\r\nDragNUWA is an exciting new way to control Stable Video Diffusion released by [ProjectNUWA and Microsoft.](https://github.com/ProjectNUWA/DragNUWA) It allows you to draw the direction and speed of motion over the course of an animation. An entirely new motion vector interface has been created to allow for easy input into this complicated system.\r\n\r\nReview the video below for information on how to use DragNUWA, include controls for creating and modifying motions.\r\n\r\nhttps://user-images.githubusercontent.com/57536852/297960767-ae28ac55-2eba-4315-9362-29dc41cdd8d4.mp4\r\n\r\n## 2. SVD Integration\r\n<div align=\"center\">\r\n<img src=\"https://user-images.githubusercontent.com/57536852/298098806-e17fd02e-5b95-48a6-b1c1-bbdd00a285a6.png\" height=\"250\" />\r\n<img src=\"https://user-images.githubusercontent.com/57536852/298100086-2d2cba29-74ee-4744-b369-7ca2f1710fdb.gif\" height=\"250\" /><br />\r\n<em>Using Stable Video Diffusion for Text-to-Image-to-Video<\/em>", "release_date": "2024-01-20T01:04:11Z", "release_url": "https://github.com/painebenjamin/app.enfugue.ai/releases/tag/0.3.3", "release_prerelease": 0, "release_assets": [{"name": "enfugue-server-0.3.3-macos-ventura-mps-x86_64.tar.gz", "size": 958145422, "url": "https://github.com/painebenjamin/app.enfugue.ai/releases/download/0.3.3/enfugue-server-0.3.3-macos-ventura-mps-x86_64.tar.gz"}, {"name": "enfugue-server-0.3.3-manylinux-cuda-x86_64.tar.gz.0", "size": 2055208960, "url": "https://github.com/painebenjamin/app.enfugue.ai/releases/download/0.3.3/enfugue-server-0.3.3-manylinux-cuda-x86_64.tar.gz.0"}, {"name": "enfugue-server-0.3.3-manylinux-cuda-x86_64.tar.gz.1", "size": 2055208960, "url": "https://github.com/painebenjamin/app.enfugue.ai/releases/download/0.3.3/enfugue-server-0.3.3-manylinux-cuda-x86_64.tar.gz.1"}, {"name": "enfugue-server-0.3.3-manylinux-cuda-x86_64.tar.gz.2", "size": 551428012, "url": "https://github.com/painebenjamin/app.enfugue.ai/releases/download/0.3.3/enfugue-server-0.3.3-manylinux-cuda-x86_64.tar.gz.2"}, {"name": "enfugue-server-0.3.3-win-cuda-x86_64.zip.001", "size": 2055208960, "url": "https://github.com/painebenjamin/app.enfugue.ai/releases/download/0.3.3/enfugue-server-0.3.3-win-cuda-x86_64.zip.001"}, {"name": "enfugue-server-0.3.3-win-cuda-x86_64.zip.002", "size": 1336113148, "url": "https://github.com/painebenjamin/app.enfugue.ai/releases/download/0.3.3/enfugue-server-0.3.3-win-cuda-x86_64.zip.002"}], "android_stores": [], "snapshots": [{"stars": 751, "forks": 74, "issues": 43, "at": "2026-12-27T22:52:19Z"}, {"stars": 751, "forks": 74, "issues": 43, "at": "2026-12-28T09:48:22Z"}, {"stars": 751, "forks": 74, "issues": 43, "at": "2026-12-28T10:09:25Z"}], "langs": []};</script>
 
 </main>
 <footer>

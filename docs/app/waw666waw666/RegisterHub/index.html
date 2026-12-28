@@ -59,7 +59,7 @@
         <div>
           <h1>RegisterHub</h1>
           <div class="muted">waw666waw666 · waw666waw666/RegisterHub</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.7.1</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -71,7 +71,7 @@
       </div>
     </div>
     <div class="metrics">
-      <div class="metric"><b>★ 995</b><span>estrelas</span></div>
+      <div class="metric"><b>★ 993</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 601</b><span>forks</span></div>
       <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
       <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
@@ -83,11 +83,44 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.7.1</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/waw666waw666/RegisterHub/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar RegisterHub como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://waw666waw666.github.io/registerhub-demo/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir RegisterHub no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de RegisterHub aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/waw666waw666/RegisterHub/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.7.1</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/waw666waw666/RegisterHub/releases/tag/v1.7.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">v1.7.1 — 补齐前端源码（web-studio）</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## v1.7.1 — 补齐前端源码（web-studio）
+
+### 这次解决什么
+
+之前仓库里只有 `web/dist/` 的**预编译产物**，想改 UI 或者审计前端行为，只能对着 minified bundle 逆向。
+本版把前端源码正式入仓，改界面、查实现、重建产物都不用再猜。
+
+### 新增
+
+- **`web-studio/`**：React + TypeScript + Vite 源码（69 个文件），与运行产物 `web/dist/` 并存、同版本。
+- **`docs/FRONTEND_SOURCE.md`**：`npm install` → `npm run build` → 替换 `web/dist` 的完整步骤，附本地 dev 代理配置。
+
+### 注意
+
+- `web/dist/` 仍是默认运行产物，**跑后端不需要 Node 环境**；只有改前端时才需要构建。
+- `node_modules/`、`web-studio/dist/`、`*.tsbuildinfo` 不入仓。
+
+### 质量
+
+- 本版不改后端与执行链，源码与产物同源同版本。
+- 全量 `pytest tests/ -q` 见 CI。
+
+---
+
+## English Summary
+
+**v1.7.1 — Frontend source is now in the repo.** Previously the repository only shipped the compiled
+`web/dist/` bundle, so reviewing or changing the UI meant reverse-engineering minified output. This release
+adds `web-studio/` (React + TypeScript + Vite, 69 files) alongside the runtime bundle, plus
+`docs/FRONTEND_SOURCE.md` with the build, replace, and local-dev steps. `web/dist/` remains the default
+runtime artifact — no Node.js needed to run the backend; Node is only required when rebuilding the UI.
+`node_modules/`, `web-studio/dist/`, and `*.tsbuildinfo` are kept out of the repo.
+
+**Full Changelog**: https://github.com/waw666waw666/RegisterHub/compare/v1.7.0...v1.7.1</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -107,9 +140,9 @@
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 995 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 993 agora</span></div>
     <canvas id="stars-chart"></canvas>
-    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+    
   </section>
 </section>
 <div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
@@ -118,7 +151,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://waw666waw666.github.io/registerhub-demo/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "waw666waw666/RegisterHub", "name": "RegisterHub", "owner": "waw666waw666", "description": "万能注册机模板 | Universal Auto-Registration Template", "html_url": "https://github.com/waw666waw666/RegisterHub", "homepage": "https://waw666waw666.github.io/registerhub-demo/", "stars": 995, "forks": 601, "language": "TypeScript", "topics": ["ai-agent", "anti-bot", "automation", "playwright", "python", "registration", "scaffolding", "stealth", "web-automation"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/184799977?v=4", "source": "auto", "first_seen": "2026-12-28T09:47:48Z", "last_synced": "2026-12-28T09:47:48Z", "last_pushed": "2026-12-28T08:29:34Z", "created_at": "2026-11-16T07:10:32Z", "updated_at": "2026-12-28T09:29:35Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 995, "forks": 601, "issues": 0, "at": "2026-12-28T09:47:29Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "waw666waw666/RegisterHub", "name": "RegisterHub", "owner": "waw666waw666", "description": "万能注册机模板 | Universal Auto-Registration Template", "html_url": "https://github.com/waw666waw666/RegisterHub", "homepage": "https://waw666waw666.github.io/registerhub-demo/", "stars": 993, "forks": 601, "language": "TypeScript", "topics": ["ai-agent", "anti-bot", "automation", "playwright", "python", "registration", "scaffolding", "stealth", "web-automation"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/184799977?v=4", "source": "auto", "first_seen": "2026-12-28T09:47:48Z", "last_synced": "2026-12-28T10:08:45Z", "last_pushed": "2026-12-28T08:29:34Z", "created_at": "2026-11-16T07:10:32Z", "updated_at": "2026-12-28T09:58:15Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:09:53Z", "release_tag": "v1.7.1", "release_name": "v1.7.1 — 补齐前端源码（web-studio）", "release_body": "## v1.7.1 — 补齐前端源码（web-studio）\n\n### 这次解决什么\n\n之前仓库里只有 `web/dist/` 的**预编译产物**，想改 UI 或者审计前端行为，只能对着 minified bundle 逆向。\n本版把前端源码正式入仓，改界面、查实现、重建产物都不用再猜。\n\n### 新增\n\n- **`web-studio/`**：React + TypeScript + Vite 源码（69 个文件），与运行产物 `web/dist/` 并存、同版本。\n- **`docs/FRONTEND_SOURCE.md`**：`npm install` → `npm run build` → 替换 `web/dist` 的完整步骤，附本地 dev 代理配置。\n\n### 注意\n\n- `web/dist/` 仍是默认运行产物，**跑后端不需要 Node 环境**；只有改前端时才需要构建。\n- `node_modules/`、`web-studio/dist/`、`*.tsbuildinfo` 不入仓。\n\n### 质量\n\n- 本版不改后端与执行链，源码与产物同源同版本。\n- 全量 `pytest tests/ -q` 见 CI。\n\n---\n\n## English Summary\n\n**v1.7.1 — Frontend source is now in the repo.** Previously the repository only shipped the compiled\n`web/dist/` bundle, so reviewing or changing the UI meant reverse-engineering minified output. This release\nadds `web-studio/` (React + TypeScript + Vite, 69 files) alongside the runtime bundle, plus\n`docs/FRONTEND_SOURCE.md` with the build, replace, and local-dev steps. `web/dist/` remains the default\nruntime artifact — no Node.js needed to run the backend; Node is only required when rebuilding the UI.\n`node_modules/`, `web-studio/dist/`, and `*.tsbuildinfo` are kept out of the repo.\n\n**Full Changelog**: https://github.com/waw666waw666/RegisterHub/compare/v1.7.0...v1.7.1", "release_date": "2026-12-28T08:27:09Z", "release_url": "https://github.com/waw666waw666/RegisterHub/releases/tag/v1.7.1", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 995, "forks": 601, "issues": 0, "at": "2026-12-28T09:47:29Z"}, {"stars": 993, "forks": 601, "issues": 0, "at": "2026-12-28T10:08:36Z"}], "langs": []};</script>
 
 </main>
 <footer>

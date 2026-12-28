@@ -59,7 +59,7 @@
         <div>
           <h1>messaging-apis</h1>
           <div class="muted">bottenderjs · bottenderjs/messaging-apis</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v1.1.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,11 +83,55 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.1.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/bottenderjs/messaging-apis/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar messaging-apis como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://bottenderjs.github.io/messaging-apis/latest/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir messaging-apis no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de messaging-apis aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/bottenderjs/messaging-apis/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.1.0</span><span class="muted">Publicado em 04/10/2021</span></div><a class="btn tiny" href="https://github.com/bottenderjs/messaging-apis/releases/tag/v1.1.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">1.1.0 / 2021-10-04</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">### messaging-api-line
+
+- [new] Added support for broadcast API:
+
+```js
+await client.broadcast([
+  {
+    type: 'text',
+    text: 'Hello, world1',
+  },
+]);
+```
+
+- [new] Added `.getBotInfo()`:
+
+```js
+await client.getBotInfo();
+// {
+//   &quot;userId&quot;: &quot;Ub9952f8...&quot;,
+//   &quot;basicId&quot;: &quot;@216ru...&quot;,
+//   &quot;displayName&quot;: &quot;Example name&quot;,
+//   &quot;pictureUrl&quot;: &quot;https://obs.line-apps.com/...&quot;,
+//   &quot;chatMode&quot;: &quot;chat&quot;,
+//   &quot;markAsReadMode&quot;: &quot;manual&quot;
+// }
+```
+
+- [new] Added support for webhook APIs:
+
+```js
+await client.getWebhookEndpointInfo();
+// {
+//   &quot;endpoint&quot;: &quot;https://example.com/test&quot;,
+//   &quot;active&quot;: true
+// }
+await client.setWebhookEndpointUrl('https://www.example.com/callback');
+await client.testWebhookEndpoint();
+// {
+//   &quot;success&quot;: true,
+//   &quot;timestamp&quot;: &quot;2020-09-30T05:38:20.031Z&quot;,
+//   &quot;statusCode&quot;: 200,
+//   &quot;reason&quot;: &quot;OK&quot;,
+//   &quot;detail&quot;: &quot;200&quot;
+// }
+```</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -118,7 +162,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://bottenderjs.github.io/messaging-apis/latest/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "bottenderjs/messaging-apis", "name": "messaging-apis", "owner": "bottenderjs", "description": "Messaging APIs for multi-platform", "html_url": "https://github.com/bottenderjs/messaging-apis", "homepage": "https://bottenderjs.github.io/messaging-apis/latest/", "stars": 1940, "forks": 201, "language": "TypeScript", "topics": ["api-client", "bot", "chatbot", "line", "messaging", "messenger", "slack", "telegram", "viber", "wechat"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/32060166?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:33Z", "last_synced": "2026-12-28T09:48:35Z", "last_pushed": "2023-02-03T04:53:24Z", "created_at": "2017-05-10T12:38:40Z", "updated_at": "2026-12-28T03:34:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1939, "forks": 201, "issues": 14, "at": "2026-12-27T22:52:19Z"}, {"stars": 1940, "forks": 201, "issues": 14, "at": "2026-12-28T09:48:22Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "bottenderjs/messaging-apis", "name": "messaging-apis", "owner": "bottenderjs", "description": "Messaging APIs for multi-platform", "html_url": "https://github.com/bottenderjs/messaging-apis", "homepage": "https://bottenderjs.github.io/messaging-apis/latest/", "stars": 1940, "forks": 201, "language": "TypeScript", "topics": ["api-client", "bot", "chatbot", "line", "messaging", "messenger", "slack", "telegram", "viber", "wechat"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/32060166?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:33Z", "last_synced": "2026-12-28T09:48:35Z", "last_pushed": "2023-02-03T04:53:24Z", "created_at": "2017-05-10T12:38:40Z", "updated_at": "2026-12-28T03:34:48Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:08:21Z", "release_tag": "v1.1.0", "release_name": "1.1.0 / 2021-10-04", "release_body": "### messaging-api-line\r\n\r\n- [new] Added support for broadcast API:\r\n\r\n```js\r\nawait client.broadcast([\r\n  {\r\n    type: 'text',\r\n    text: 'Hello, world1',\r\n  },\r\n]);\r\n```\r\n\r\n- [new] Added `.getBotInfo()`:\r\n\r\n```js\r\nawait client.getBotInfo();\r\n// {\r\n//   \"userId\": \"Ub9952f8...\",\r\n//   \"basicId\": \"@216ru...\",\r\n//   \"displayName\": \"Example name\",\r\n//   \"pictureUrl\": \"https://obs.line-apps.com/...\",\r\n//   \"chatMode\": \"chat\",\r\n//   \"markAsReadMode\": \"manual\"\r\n// }\r\n```\r\n\r\n- [new] Added support for webhook APIs:\r\n\r\n```js\r\nawait client.getWebhookEndpointInfo();\r\n// {\r\n//   \"endpoint\": \"https://example.com/test\",\r\n//   \"active\": true\r\n// }\r\nawait client.setWebhookEndpointUrl('https://www.example.com/callback');\r\nawait client.testWebhookEndpoint();\r\n// {\r\n//   \"success\": true,\r\n//   \"timestamp\": \"2020-09-30T05:38:20.031Z\",\r\n//   \"statusCode\": 200,\r\n//   \"reason\": \"OK\",\r\n//   \"detail\": \"200\"\r\n// }\r\n```", "release_date": "2021-10-04T06:20:23Z", "release_url": "https://github.com/bottenderjs/messaging-apis/releases/tag/v1.1.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1939, "forks": 201, "issues": 14, "at": "2026-12-27T22:52:19Z"}, {"stars": 1940, "forks": 201, "issues": 14, "at": "2026-12-28T09:48:22Z"}], "langs": []};</script>
 
 </main>
 <footer>

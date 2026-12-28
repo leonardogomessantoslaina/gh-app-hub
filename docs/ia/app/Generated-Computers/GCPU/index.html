@@ -59,7 +59,7 @@
         <div>
           <h1>GCPU</h1>
           <div class="muted">Generated-Computers · Generated-Computers/GCPU</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="tag">Texto &amp; Chat</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">python-3.12-sm80-3</span><span class="tag">Texto &amp; Chat</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,14 +83,29 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão python-3.12-sm80-3</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/Generated-Computers/GCPU/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar GCPU no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://generatedcomputers.com" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de GCPU pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute GCPU no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/Generated-Computers/GCPU.git
 cd GCPU</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/Generated-Computers/GCPU/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">python-3.12-sm80-3</span><span class="muted">Publicado em 18/12/2026</span></div><a class="btn tiny" href="https://github.com/Generated-Computers/GCPU/releases/tag/python-3.12-sm80-3" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">GPU Python 3.12, faster, with memory protection (compute capability 8.x)</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">CPython 3.12 with SQLite, compiled to GPU code, with the same memory protection as the previous version. This build is faster: Python starts in 10 ms instead of 20 ms, and our micro-benchmarks run in 0.81 of the time.
+
+**Install or update:** update GCPU and rebuild it, then run this from the repo root and restart the server:
+
+```
+git pull &amp;&amp; make
+make python
+```
+
+This version needs GCPU from 18 December 2026 or later. GCPU from then on refuses the older versions: the server says so and runs without Python until you run `make python`.
+
+- **GPUs:** compute capability 8.x (A100, A30, A40 and similar), tested on A100. H100 needs its own build; see `vm/native/`.
+- **Speed:** the memory protection now costs about 7% (13% before).
+- **Known limit:** a badly damaged program can get stuck in a loop that can't be stopped cleanly. Python then restarts, which takes about 10 seconds. Chat isn't affected.
+
+SHA-256: `91fd17dba21cfa48f6d9100592ece34f02eeb617c80620f4ff4bb52521f44964`</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Generated-Computers/GCPU/releases/download/python-3.12-sm80-3/gcpu-python-3.12-sm80.tar.gz" download rel="noopener">⬇ gcpu-python-3.12-sm80.tar.gz</a><span class="muted">48,8 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -120,7 +135,7 @@ cd GCPU</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://generatedcomputers.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "Generated-Computers/GCPU", "name": "GCPU", "owner": "Generated-Computers", "description": "The operating system for AI agents, running entirely inside the GPU.", "html_url": "https://github.com/Generated-Computers/GCPU", "homepage": "https://generatedcomputers.com", "owner_avatar": "https://avatars.githubusercontent.com/u/340301219?v=4", "language": "Python", "license": "Apache-2.0", "topics": ["agents", "coding-agents", "inference", "inference-engine", "inference-server", "llm", "safety-critical-systems", "sandboxing"], "stars": 370, "forks": 42, "open_issues": 2, "created_at": "2026-12-09T23:58:25Z", "pushed_at": "2026-12-27T12:35:38Z", "first_seen": "2026-12-27T22:53:03Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-27T22:53:03Z", 370]], "last_pushed": "2026-12-27T12:35:38Z", "snapshots": [{"at": "2026-12-27T22:53:03Z", "stars": 370}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "Generated-Computers/GCPU", "name": "GCPU", "owner": "Generated-Computers", "description": "The operating system for AI agents, running entirely inside the GPU.", "html_url": "https://github.com/Generated-Computers/GCPU", "homepage": "https://generatedcomputers.com", "owner_avatar": "https://avatars.githubusercontent.com/u/340301219?v=4", "language": "Python", "license": "Apache-2.0", "topics": ["agents", "coding-agents", "inference", "inference-engine", "inference-server", "llm", "safety-critical-systems", "sandboxing"], "stars": 370, "forks": 42, "open_issues": 2, "created_at": "2026-12-09T23:58:25Z", "pushed_at": "2026-12-27T12:35:38Z", "first_seen": "2026-12-27T22:53:03Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:11:18Z", "release_tag": "python-3.12-sm80-3", "release_name": "GPU Python 3.12, faster, with memory protection (compute capability 8.x)", "release_body": "CPython 3.12 with SQLite, compiled to GPU code, with the same memory protection as the previous version. This build is faster: Python starts in 10 ms instead of 20 ms, and our micro-benchmarks run in 0.81 of the time.\n\n**Install or update:** update GCPU and rebuild it, then run this from the repo root and restart the server:\n\n```\ngit pull && make\nmake python\n```\n\nThis version needs GCPU from 18 December 2026 or later. GCPU from then on refuses the older versions: the server says so and runs without Python until you run `make python`.\n\n- **GPUs:** compute capability 8.x (A100, A30, A40 and similar), tested on A100. H100 needs its own build; see `vm/native/`.\n- **Speed:** the memory protection now costs about 7% (13% before).\n- **Known limit:** a badly damaged program can get stuck in a loop that can't be stopped cleanly. Python then restarts, which takes about 10 seconds. Chat isn't affected.\n\nSHA-256: `91fd17dba21cfa48f6d9100592ece34f02eeb617c80620f4ff4bb52521f44964`", "release_date": "2026-12-18T19:53:53Z", "release_url": "https://github.com/Generated-Computers/GCPU/releases/tag/python-3.12-sm80-3", "release_prerelease": false, "release_assets": [{"name": "gcpu-python-3.12-sm80.tar.gz", "size": 51163804, "url": "https://github.com/Generated-Computers/GCPU/releases/download/python-3.12-sm80-3/gcpu-python-3.12-sm80.tar.gz"}], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-27T22:53:03Z", 370]], "last_pushed": "2026-12-27T12:35:38Z", "snapshots": [{"at": "2026-12-27T22:53:03Z", "stars": 370}], "langs": []};</script>
 
 </main>
 <footer>

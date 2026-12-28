@@ -59,7 +59,7 @@
         <div>
           <h1>t3os</h1>
           <div class="muted">pingdotgg · pingdotgg/t3os</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.0.8</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -71,7 +71,7 @@
       </div>
     </div>
     <div class="metrics">
-      <div class="metric"><b>★ 1.673</b><span>estrelas</span></div>
+      <div class="metric"><b>★ 1.694</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 127</b><span>forks</span></div>
       <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
@@ -83,12 +83,71 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.0.8</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/pingdotgg/t3os/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar t3os como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://t3os.dev" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir t3os no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de t3os aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/pingdotgg/t3os/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.0.8</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/pingdotgg/t3os/releases/tag/v0.0.8" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Alpha Release 0.0.8</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">A small release that uses less CPU and memory. Screenshots, the cleanup of agent screens and
+idle agents all cost less now, and agents look at the limits of their own job before a large
+build. 14 of the 17 changes come from the community. Thank you!
+
+### On a box you already have
+
+**agent-notes: agents check the limits of their job, and background jobs keep their variables**
+- Why: a build can run out of memory while the PC still has free RAM, because its job has a limit of
+  its own. The notes now say how to see it. And systemd replaced `${VAR}` in a `bash -c '...'`
+  command before Bash saw it, so a background job got an empty value
+- Do: install `/etc/t3os/AGENTS.md`, then run `sudo t3os-desktop-setup` to give Codex the new text
+- Restarts: nothing (only new agent sessions read it)
+- Check: `grep -c -e 'EffectiveMemoryMax' -e '--expand-environment=no' /etc/t3os/AGENTS.md /etc/codex/managed_config.toml`
+  prints a number above 0 for both files
+
+**desktop-tools: a screenshot takes less than half the CPU time, and idle agents use less memory**
+- Why: the strongest PNG compression took more time than the rest of the screenshot. And the
+  desktop server of each agent, which stays open, used 1.4 MB for a library that it does not need
+- Do: install `/usr/local/lib/t3os/desktop_mcp.py`
+- Restarts: nothing (only new agent sessions pick up the change)
+- Check: `grep -c -e 'png:compression-level=1' -e 'os.urandom(4)' /usr/local/lib/t3os/desktop_mcp.py`
+  prints `2`
+
+**screen-cleanup: closing an agent's screen takes less CPU time**
+- Why: it split up the environment of every process of the user, many times in a row
+- Do: install `/usr/local/bin/t3os-space`. When no agent uses a screen, run
+  `systemctl --user restart t3os-spaced`
+- Restarts: the screen service, which closes every agent screen and its apps. It works without the
+  restart too, but then the change counts from the next start
+- Check: `grep -c 'envs: dict\[int, bytes\]' /usr/local/bin/t3os-space` prints `1`
+
+**t3os-command: withdrawn guides go away, and `t3os feedback` tells more**
+- Why: `t3os update` left the guide of a withdrawn release in the cache when there was nothing to
+  install. A report said &quot;Failed checks: none&quot; when the doctor did not run. And a log that was cut in
+  the middle of a character stopped the report
+- Do: install `/usr/local/bin/t3os`
+- Restarts: nothing
+- Check: `grep -c 'def prune_guides' /usr/local/bin/t3os` prints `1`
+
+**doctor: four wrong results less**
+- Why: it read example settings in the instructions of Codex as real ones. It called a dev server in
+  tmux or screen an orphan. It did not know a lid setting with a hyphen, such as
+  `suspend-then-hibernate`. And a shared result could show the real host name behind an SSH alias
+- Do: install `/usr/local/bin/t3os-doctor`
+- Restarts: nothing
+- Check: `grep -c 'tmux|SCREEN' /usr/local/bin/t3os-doctor` prints `1`
+
+**nvidia: a graphics card can stay on Linux 7.3**
+- Why: the old advice was to go back to Linux 7.0
+- Do: nothing by yourself. Tell the user that `t3os guide catches` has new steps. Nobody has tested
+  them with a real card
+- Only when: `lspci -nn | grep -i nvidia` prints a line
+- Restarts: nothing
+- Check: nothing
+
+### New installs only
+
+- **Your name** can have an emoji in it. It stopped the install before.
+- **`stick/build.sh`** checks the Ubuntu image about 4 times faster on Linux.
+- **`stick/github.sh`** no longer tries to add a signing key that GitHub already has.</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/pingdotgg/t3os/releases/download/v0.0.8/t3os-packages.squashfs" download rel="noopener">⬇ t3os-packages.squashfs</a><span class="muted">1,1 GB</span></li><li class="asset-item"><a href="https://github.com/pingdotgg/t3os/releases/download/v0.0.8/t3os-packages.txt" download rel="noopener">⬇ t3os-packages.txt</a><span class="muted">45 KB</span></li><li class="asset-item"><a href="https://github.com/pingdotgg/t3os/releases/download/v0.0.8/t3os.tar.gz" download rel="noopener">⬇ t3os.tar.gz</a><span class="muted">295 KB</span></li><li class="asset-item"><a href="https://github.com/pingdotgg/t3os/releases/download/v0.0.8/t3os.tar.gz.sha256" download rel="noopener">⬇ t3os.tar.gz.sha256</a><span class="muted">78 B</span></li><li class="asset-item"><a href="https://github.com/pingdotgg/t3os/releases/download/v0.0.8/VERSION" download rel="noopener">⬇ VERSION</a><span class="muted">74 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -107,7 +166,7 @@
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">5 leituras · 1.673 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">7 leituras · 1.694 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -118,7 +177,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://t3os.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "pingdotgg/t3os", "name": "t3os", "owner": "pingdotgg", "description": "An OS for your agents. Pretty sloppy. Early alpha. Be careful.", "html_url": "https://github.com/pingdotgg/t3os", "homepage": "https://t3os.dev", "stars": 1673, "forks": 127, "language": "Python", "topics": ["ai-agents", "autoinstall", "claude-code", "codex", "computer-use", "homelab", "mini-pc", "self-hosted", "t3-code", "ubuntu"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/89191727?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:46Z", "last_synced": "2026-12-28T07:56:02Z", "last_pushed": "2026-12-27T01:21:27Z", "created_at": "2026-12-21T09:14:37Z", "updated_at": "2026-12-28T07:38:34Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1612, "forks": 122, "issues": 70, "at": "2026-12-27T22:51:33Z"}, {"stars": 1638, "forks": 125, "issues": 80, "at": "2026-12-28T02:46:53Z"}, {"stars": 1638, "forks": 125, "issues": 80, "at": "2026-12-28T02:48:50Z"}, {"stars": 1673, "forks": 127, "issues": 88, "at": "2026-12-28T07:54:55Z"}, {"stars": 1673, "forks": 127, "issues": 88, "at": "2026-12-28T07:55:48Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "pingdotgg/t3os", "name": "t3os", "owner": "pingdotgg", "description": "An OS for your agents. Pretty sloppy. Early alpha. Be careful.", "html_url": "https://github.com/pingdotgg/t3os", "homepage": "https://t3os.dev", "stars": 1694, "forks": 127, "language": "Python", "topics": ["ai-agents", "autoinstall", "claude-code", "codex", "computer-use", "homelab", "mini-pc", "self-hosted", "t3-code", "ubuntu"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/89191727?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:46Z", "last_synced": "2026-12-28T10:09:29Z", "last_pushed": "2026-12-27T01:21:27Z", "created_at": "2026-12-21T09:14:37Z", "updated_at": "2026-12-28T09:59:13Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:09:00Z", "release_tag": "v0.0.8", "release_name": "Alpha Release 0.0.8", "release_body": "A small release that uses less CPU and memory. Screenshots, the cleanup of agent screens and\nidle agents all cost less now, and agents look at the limits of their own job before a large\nbuild. 14 of the 17 changes come from the community. Thank you!\n\n### On a box you already have\n\n**agent-notes: agents check the limits of their job, and background jobs keep their variables**\n- Why: a build can run out of memory while the PC still has free RAM, because its job has a limit of\n  its own. The notes now say how to see it. And systemd replaced `${VAR}` in a `bash -c '...'`\n  command before Bash saw it, so a background job got an empty value\n- Do: install `/etc/t3os/AGENTS.md`, then run `sudo t3os-desktop-setup` to give Codex the new text\n- Restarts: nothing (only new agent sessions read it)\n- Check: `grep -c -e 'EffectiveMemoryMax' -e '--expand-environment=no' /etc/t3os/AGENTS.md /etc/codex/managed_config.toml`\n  prints a number above 0 for both files\n\n**desktop-tools: a screenshot takes less than half the CPU time, and idle agents use less memory**\n- Why: the strongest PNG compression took more time than the rest of the screenshot. And the\n  desktop server of each agent, which stays open, used 1.4 MB for a library that it does not need\n- Do: install `/usr/local/lib/t3os/desktop_mcp.py`\n- Restarts: nothing (only new agent sessions pick up the change)\n- Check: `grep -c -e 'png:compression-level=1' -e 'os.urandom(4)' /usr/local/lib/t3os/desktop_mcp.py`\n  prints `2`\n\n**screen-cleanup: closing an agent's screen takes less CPU time**\n- Why: it split up the environment of every process of the user, many times in a row\n- Do: install `/usr/local/bin/t3os-space`. When no agent uses a screen, run\n  `systemctl --user restart t3os-spaced`\n- Restarts: the screen service, which closes every agent screen and its apps. It works without the\n  restart too, but then the change counts from the next start\n- Check: `grep -c 'envs: dict\\[int, bytes\\]' /usr/local/bin/t3os-space` prints `1`\n\n**t3os-command: withdrawn guides go away, and `t3os feedback` tells more**\n- Why: `t3os update` left the guide of a withdrawn release in the cache when there was nothing to\n  install. A report said \"Failed checks: none\" when the doctor did not run. And a log that was cut in\n  the middle of a character stopped the report\n- Do: install `/usr/local/bin/t3os`\n- Restarts: nothing\n- Check: `grep -c 'def prune_guides' /usr/local/bin/t3os` prints `1`\n\n**doctor: four wrong results less**\n- Why: it read example settings in the instructions of Codex as real ones. It called a dev server in\n  tmux or screen an orphan. It did not know a lid setting with a hyphen, such as\n  `suspend-then-hibernate`. And a shared result could show the real host name behind an SSH alias\n- Do: install `/usr/local/bin/t3os-doctor`\n- Restarts: nothing\n- Check: `grep -c 'tmux|SCREEN' /usr/local/bin/t3os-doctor` prints `1`\n\n**nvidia: a graphics card can stay on Linux 7.3**\n- Why: the old advice was to go back to Linux 7.0\n- Do: nothing by yourself. Tell the user that `t3os guide catches` has new steps. Nobody has tested\n  them with a real card\n- Only when: `lspci -nn | grep -i nvidia` prints a line\n- Restarts: nothing\n- Check: nothing\n\n### New installs only\n\n- **Your name** can have an emoji in it. It stopped the install before.\n- **`stick/build.sh`** checks the Ubuntu image about 4 times faster on Linux.\n- **`stick/github.sh`** no longer tries to add a signing key that GitHub already has.", "release_date": "2026-12-27T01:32:20Z", "release_url": "https://github.com/pingdotgg/t3os/releases/tag/v0.0.8", "release_prerelease": 0, "release_assets": [{"name": "t3os-packages.squashfs", "size": 1204453376, "url": "https://github.com/pingdotgg/t3os/releases/download/v0.0.8/t3os-packages.squashfs"}, {"name": "t3os-packages.txt", "size": 46071, "url": "https://github.com/pingdotgg/t3os/releases/download/v0.0.8/t3os-packages.txt"}, {"name": "t3os.tar.gz", "size": 302313, "url": "https://github.com/pingdotgg/t3os/releases/download/v0.0.8/t3os.tar.gz"}, {"name": "t3os.tar.gz.sha256", "size": 78, "url": "https://github.com/pingdotgg/t3os/releases/download/v0.0.8/t3os.tar.gz.sha256"}, {"name": "VERSION", "size": 74, "url": "https://github.com/pingdotgg/t3os/releases/download/v0.0.8/VERSION"}], "android_stores": [], "snapshots": [{"stars": 1612, "forks": 122, "issues": 70, "at": "2026-12-27T22:51:33Z"}, {"stars": 1638, "forks": 125, "issues": 80, "at": "2026-12-28T02:46:53Z"}, {"stars": 1638, "forks": 125, "issues": 80, "at": "2026-12-28T02:48:50Z"}, {"stars": 1673, "forks": 127, "issues": 88, "at": "2026-12-28T07:54:55Z"}, {"stars": 1673, "forks": 127, "issues": 88, "at": "2026-12-28T07:55:48Z"}, {"stars": 1694, "forks": 127, "issues": 88, "at": "2026-12-28T10:07:45Z"}, {"stars": 1694, "forks": 127, "issues": 88, "at": "2026-12-28T10:09:25Z"}], "langs": []};</script>
 
 </main>
 <footer>

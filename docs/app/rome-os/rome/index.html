@@ -59,11 +59,11 @@
         <div>
           <h1>rome</h1>
           <div class="muted">rome-os · rome-os/rome</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (android-v1.0.2 · 8,3 MB)">⬇ APK</span><span class="release-tag">android-v1.0.2</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
-        
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/rome-os/rome/releases/download/android-v1.0.2/Rome-1.0.2.apk" download rel="noopener" title="Baixar o APK de rome (android-v1.0.2 · 8,3 MB)">⬇ Baixar APK (android-v1.0.2 · 8,3 MB)</a>
         <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="rome-os/rome" aria-pressed="false">☆ Salvar</button>
         <button type="button" class="btn" id="btn-share">Compartilhar</button>
         <a class="btn tonal" href="https://romeos.cc" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
@@ -83,14 +83,55 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão android-v1.0.2</span>
     </div>
-    <div id="apk-download-box" hidden></div>
-    <div class="android-guide" id="android-guide"><h3>Como usar rome no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://romeos.cc" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de rome pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute rome no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git nodejs
-git clone https://github.com/rome-os/rome.git
-cd rome</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/rome-os/rome/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="apk-download-box" class="apk-download-box"><div><strong>Baixar rome para Android (.apk)</strong><div class="muted">Rome-1.0.2.apk · android-v1.0.2 · 8,3 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/rome-os/rome/releases/download/android-v1.0.2/Rome-1.0.2.apk" download rel="noopener" title="Baixar o APK de rome (android-v1.0.2 · 8,3 MB)">⬇ Baixar APK de rome</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de rome no Android</summary><ol><li>Toque em Baixar APK de rome acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de rome ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">android-v1.0.2</span><span class="muted">Publicado em 26/12/2026</span></div><a class="btn tiny" href="https://github.com/rome-os/rome/releases/tag/android-v1.0.2" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Rome for Android 1.0.2</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">Rome for Android. Open `Rome-1.0.2.apk` on the phone to install it, and allow installs from the browser when Android asks. A newer APK installs over this one and keeps its sign-in, and the app offers each newer release itself. Check the download with `sha256sum -c SHA256SUMS`.
+
+Signing certificate SHA-256: `5b57bfc29c12793161ec1bd0a0b14bfb110b26909ed0a9ff569aca1380fc8a8a`
+
+## Changes since 1.0.1
+
+- feat(android): add the voice conversation and Settings › Voice (#4064)
+- feat(android): pick a chat's model in the composer (#4149)
+- feat(android): play videos and recordings in replies (#4254)
+- feat(ios): hold the microphone or the empty field over a wide arc (#4162)
+- feat(android): drag pinned chats to reorder them (#4033)
+- fix(mobile): read Claude's reset times on Android 9-13 and hide usage for a ChatGPT API key (#4099)
+- feat(mobile): show usage bars on AI Tools and give it a brain icon (#4084)
+- feat(ios): hold the microphone to talk, release to send (#4051)
+- refactor(concierge): follow mail only, not the iPhone calendar (#4059)
+- feat(mobile): rename a topic chat from the chat list (#4026)
+- feat(concierge): keep each chat's instructions in its own memory file (#4022)
+- fix(concierge): name the calendar follow and drop it once unfollowed (#4010)
+- fix(mobile): show a new model's name instead of its ID (#4009)
+- fix(android): show the web Settings dialog at full height (#3979)
+- feat(android): share files, links and text to a chat from other apps (#3965)
+- fix(android): name the open chat in its message box (#3974)
+- refactor(mobile): share one colors file between iOS and Android (#3961)
+- chore(android): raise the background minimum to 1.1.279 (#3972)
+- feat(android): connect a service or an AI account from a chat card, as on iOS (#3687)
+- fix(android): name the app on its main chat's blank page (#3962)
+- fix(android): show an app chat's app in its header (#3935)
+- feat(android): Apps page and apps full screen, like iOS (#3891)
+- feat(agents): make Sonnet 5.6 the default Sonnet model (#3927)
+- feat(agents): make Opus 5.6 the default Opus model (#3925)
+- feat(android): list chats on connections in a Channels group (#3890)
+- feat(android): share an output file by link from its row's menu (#3889)
+- feat(android): show the main chat as a speech bubble (#3888)
+- feat(android): search chat messages from the drawer (#3685)
+- docs: point each platform's color file at the other two (#3848)
+- refactor(connections): remove the Composio sign-in from Settings, the chat card and core (#3844)
+- feat(android): show the file name over an Outputs picture (#3824)
+- feat(android): swipe between the Outputs tab's pictures (#3820)
+- fix(mobile): say the voice terms list goes with your voice on the AI data page (#3817)
+- fix(android): stop the drawer from tinting the chat (#3814)
+- feat(android): preview files from chat and Outputs (#3812)
+- fix(android): stop the mascot jump when the Agent page closes (#3811)
+- fix(android): keep the keyboard open in the attachment menu (#3810)
+- fix(android): show the account avatar in the drawer and settings (#3809)</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/rome-os/rome/releases/download/android-v1.0.2/Rome-1.0.2.apk" download rel="noopener">⬇ Rome-1.0.2.apk</a><span class="muted">8,3 MB</span></li><li class="asset-item"><a href="https://github.com/rome-os/rome/releases/download/android-v1.0.2/SHA256SUMS" download rel="noopener">⬇ SHA256SUMS</a><span class="muted">81 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -118,9 +159,9 @@ cd rome</code></pre></div></div>
   <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
   <button type="button" class="icon-btn fav-btn" data-fav="rome-os/rome" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
-  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://romeos.cc" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/rome-os/rome/releases/download/android-v1.0.2/Rome-1.0.2.apk" download rel="noopener" title="Baixar o APK de rome (android-v1.0.2 · 8,3 MB)">⬇ Baixar APK (android-v1.0.2 · 8,3 MB)</a>
 </div>
-<script>window.__APP__ = {"full_name": "rome-os/rome", "name": "rome", "owner": "rome-os", "description": "A compounding agent OS for recursive agents. Also an open source alternative to Grok Bot and Meta's Muse.", "html_url": "https://github.com/rome-os/rome", "homepage": "https://romeos.cc", "stars": 1205, "forks": 85, "language": "TypeScript", "topics": ["agent", "agent-os", "ai-agent", "ai-assistant", "claude-code", "codex", "grok-bot-alternative", "llm", "muse-alternative", "open-source", "personal-ai", "self-hosted", "workflow-automation"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/279501698?v=4", "source": "auto", "first_seen": "2026-12-28T07:55:05Z", "last_synced": "2026-12-28T07:55:10Z", "last_pushed": "2026-12-28T07:39:42Z", "created_at": "2026-08-23T06:15:15Z", "updated_at": "2026-12-27T20:24:28Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1205, "forks": 85, "issues": 408, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "rome-os/rome", "name": "rome", "owner": "rome-os", "description": "A compounding agent OS for recursive agents. Also an open source alternative to Grok Bot and Meta's Muse.", "html_url": "https://github.com/rome-os/rome", "homepage": "https://romeos.cc", "stars": 1205, "forks": 85, "language": "TypeScript", "topics": ["agent", "agent-os", "ai-agent", "ai-assistant", "claude-code", "codex", "grok-bot-alternative", "llm", "muse-alternative", "open-source", "personal-ai", "self-hosted", "workflow-automation"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/279501698?v=4", "source": "auto", "first_seen": "2026-12-28T07:55:05Z", "last_synced": "2026-12-28T07:55:10Z", "last_pushed": "2026-12-28T07:39:42Z", "created_at": "2026-08-23T06:15:15Z", "updated_at": "2026-12-27T20:24:28Z", "apk_url": "https://github.com/rome-os/rome/releases/download/android-v1.0.2/Rome-1.0.2.apk", "apk_name": "Rome-1.0.2.apk", "apk_size": 8674187, "apk_version": "android-v1.0.2", "apk_checked_at": "2026-12-28T10:09:20Z", "release_tag": "android-v1.0.2", "release_name": "Rome for Android 1.0.2", "release_body": "Rome for Android. Open `Rome-1.0.2.apk` on the phone to install it, and allow installs from the browser when Android asks. A newer APK installs over this one and keeps its sign-in, and the app offers each newer release itself. Check the download with `sha256sum -c SHA256SUMS`.\n\nSigning certificate SHA-256: `5b57bfc29c12793161ec1bd0a0b14bfb110b26909ed0a9ff569aca1380fc8a8a`\n\n## Changes since 1.0.1\n\n- feat(android): add the voice conversation and Settings › Voice (#4064)\n- feat(android): pick a chat's model in the composer (#4149)\n- feat(android): play videos and recordings in replies (#4254)\n- feat(ios): hold the microphone or the empty field over a wide arc (#4162)\n- feat(android): drag pinned chats to reorder them (#4033)\n- fix(mobile): read Claude's reset times on Android 9-13 and hide usage for a ChatGPT API key (#4099)\n- feat(mobile): show usage bars on AI Tools and give it a brain icon (#4084)\n- feat(ios): hold the microphone to talk, release to send (#4051)\n- refactor(concierge): follow mail only, not the iPhone calendar (#4059)\n- feat(mobile): rename a topic chat from the chat list (#4026)\n- feat(concierge): keep each chat's instructions in its own memory file (#4022)\n- fix(concierge): name the calendar follow and drop it once unfollowed (#4010)\n- fix(mobile): show a new model's name instead of its ID (#4009)\n- fix(android): show the web Settings dialog at full height (#3979)\n- feat(android): share files, links and text to a chat from other apps (#3965)\n- fix(android): name the open chat in its message box (#3974)\n- refactor(mobile): share one colors file between iOS and Android (#3961)\n- chore(android): raise the background minimum to 1.1.279 (#3972)\n- feat(android): connect a service or an AI account from a chat card, as on iOS (#3687)\n- fix(android): name the app on its main chat's blank page (#3962)\n- fix(android): show an app chat's app in its header (#3935)\n- feat(android): Apps page and apps full screen, like iOS (#3891)\n- feat(agents): make Sonnet 5.6 the default Sonnet model (#3927)\n- feat(agents): make Opus 5.6 the default Opus model (#3925)\n- feat(android): list chats on connections in a Channels group (#3890)\n- feat(android): share an output file by link from its row's menu (#3889)\n- feat(android): show the main chat as a speech bubble (#3888)\n- feat(android): search chat messages from the drawer (#3685)\n- docs: point each platform's color file at the other two (#3848)\n- refactor(connections): remove the Composio sign-in from Settings, the chat card and core (#3844)\n- feat(android): show the file name over an Outputs picture (#3824)\n- feat(android): swipe between the Outputs tab's pictures (#3820)\n- fix(mobile): say the voice terms list goes with your voice on the AI data page (#3817)\n- fix(android): stop the drawer from tinting the chat (#3814)\n- feat(android): preview files from chat and Outputs (#3812)\n- fix(android): stop the mascot jump when the Agent page closes (#3811)\n- fix(android): keep the keyboard open in the attachment menu (#3810)\n- fix(android): show the account avatar in the drawer and settings (#3809)", "release_date": "2026-12-26T16:34:40Z", "release_url": "https://github.com/rome-os/rome/releases/tag/android-v1.0.2", "release_prerelease": 0, "release_assets": [{"name": "Rome-1.0.2.apk", "size": 8674187, "url": "https://github.com/rome-os/rome/releases/download/android-v1.0.2/Rome-1.0.2.apk"}, {"name": "SHA256SUMS", "size": 81, "url": "https://github.com/rome-os/rome/releases/download/android-v1.0.2/SHA256SUMS"}], "android_stores": [], "snapshots": [{"stars": 1205, "forks": 85, "issues": 408, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
 
 </main>
 <footer>

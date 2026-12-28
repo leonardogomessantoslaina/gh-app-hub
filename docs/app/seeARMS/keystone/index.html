@@ -59,7 +59,7 @@
         <div>
           <h1>keystone</h1>
           <div class="muted">seeARMS · seeARMS/keystone</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.1.15</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,11 +83,39 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.1.15</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/seeARMS/keystone/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar keystone como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://keystone.armstr.ng" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir keystone no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de keystone aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/seeARMS/keystone/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.1.15</span><span class="muted">Publicado em 16/12/2026</span></div><a class="btn tiny" href="https://github.com/seeARMS/keystone/releases/tag/v0.1.15" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Keystone v0.1.15</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">### More accurate captions and fewer repeat alerts
+
+Keystone now pairs wide shots with close-ups from the same moment and tracks movement across frames. This helps it distinguish a car driving past from one parked in the driveway, even when a fast-moving car appears in only a few frames. (#397, #417, #427, #432)
+
+AI Port is less likely to send another alert when someone walks in front of a parked car and reveals it again. It also filters out translucent reflections that can look like wildlife. (#431, #415)
+
+### Per-camera controls
+
+Under `cameras.&lt;camera-id&gt;`, you can now customize three settings without changing other cameras.
+
+- Set `confidence_threshold` for all detections or separately for people, vehicles and animals. For example, `{person: 0.35}` makes a doorway camera more sensitive to people while keeping the global threshold for vehicles and animals. (#428)
+- Use `face_scan_rotations: [90]` to add a face scan rotated 90° clockwise for cameras that capture faces sideways. (#344)
+- Set `substream_discovery: false` to skip ONVIF substream discovery for a single AI Port camera. (#442)
+
+### Live video and event playback
+
+AI Port automatically reconnects when video stops arriving but audio continues. Integrations can now fetch a silent H.264 clip from `GET /api/events/{event_id}/clip.mp4` and use its start and end timestamps to align playback with the Protect event. (#389, #402)
+
+### Intel GPU support
+
+Set `stt.backend: openvino` to transcribe speech on an Intel GPU using a local OpenVINO GenAI Whisper export. ONNX remains the default. If a built-in OpenVINO caption stays stuck in the GPU driver for two minutes past its timeout, Keystone can now trigger a service restart. (#404, #441)
+
+### Standalone event analysis
+
+Developers can use [keystone-perception](https://github.com/seeARMS/keystone/tree/v0.1.15/packages/keystone-perception) as a Python library or HTTP server to analyze camera events without running UniFi Protect. The package is licensed under Apache 2.0. (#423)
+
+Images for amd64 and arm64: `ghcr.io/seearms/keystone`, `keystone-postgres`, and `keystone-aio`, tagged `:0.1.15`, `:0.1`, and `:latest`. Intel GPU and NVIDIA CUDA variants of `keystone` and `keystone-aio` for amd64 use the `-intel` and `-cuda` suffixes, for example `:0.1.15-intel` and `:0.1.15-cuda`.
+
+Keystone is free. If it's useful to you, you can [support it](https://keystone.armstr.ng/support/) with a tip or a GitHub sponsorship.</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -107,7 +135,7 @@
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">7 leituras · 1.751 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">9 leituras · 1.751 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -118,7 +146,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://keystone.armstr.ng" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "seeARMS/keystone", "name": "keystone", "owner": "seeARMS", "description": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models. By Colin Armstrong.", "html_url": "https://github.com/seeARMS/keystone", "homepage": "https://keystone.armstr.ng", "stars": 1751, "forks": 201, "language": "Python", "topics": ["ai-key", "ai-port", "computer-vision", "face-recognition", "home-assistant", "homelab", "license-plate-recognition", "local-ai", "nvr", "ollama", "onvif", "pgvector", "proxmox", "security-camera", "self-hosted", "semantic-search", "ubiquiti", "unifi", "unifi-protect", "unraid"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/3957773?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:46Z", "last_synced": "2026-12-28T09:47:41Z", "last_pushed": "2026-12-27T04:07:32Z", "created_at": "2026-12-01T19:40:17Z", "updated_at": "2026-12-28T04:42:01Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1750, "forks": 199, "issues": 70, "at": "2026-12-27T22:51:33Z"}, {"stars": 1750, "forks": 201, "issues": 70, "at": "2026-12-28T02:46:53Z"}, {"stars": 1750, "forks": 201, "issues": 70, "at": "2026-12-28T02:48:50Z"}, {"stars": 1751, "forks": 201, "issues": 72, "at": "2026-12-28T07:54:03Z"}, {"stars": 1751, "forks": 201, "issues": 72, "at": "2026-12-28T07:54:55Z"}, {"stars": 1751, "forks": 201, "issues": 72, "at": "2026-12-28T07:55:48Z"}, {"stars": 1751, "forks": 201, "issues": 72, "at": "2026-12-28T09:47:29Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "seeARMS/keystone", "name": "keystone", "owner": "seeARMS", "description": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models. By Colin Armstrong.", "html_url": "https://github.com/seeARMS/keystone", "homepage": "https://keystone.armstr.ng", "stars": 1751, "forks": 201, "language": "Python", "topics": ["ai-key", "ai-port", "computer-vision", "face-recognition", "home-assistant", "homelab", "license-plate-recognition", "local-ai", "nvr", "ollama", "onvif", "pgvector", "proxmox", "security-camera", "self-hosted", "semantic-search", "ubiquiti", "unifi", "unifi-protect", "unraid"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/3957773?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:46Z", "last_synced": "2026-12-28T10:09:29Z", "last_pushed": "2026-12-27T04:07:32Z", "created_at": "2026-12-01T19:40:17Z", "updated_at": "2026-12-28T04:42:01Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:08:32Z", "release_tag": "v0.1.15", "release_name": "Keystone v0.1.15", "release_body": "### More accurate captions and fewer repeat alerts\n\nKeystone now pairs wide shots with close-ups from the same moment and tracks movement across frames. This helps it distinguish a car driving past from one parked in the driveway, even when a fast-moving car appears in only a few frames. (#397, #417, #427, #432)\n\nAI Port is less likely to send another alert when someone walks in front of a parked car and reveals it again. It also filters out translucent reflections that can look like wildlife. (#431, #415)\n\n### Per-camera controls\n\nUnder `cameras.<camera-id>`, you can now customize three settings without changing other cameras.\n\n- Set `confidence_threshold` for all detections or separately for people, vehicles and animals. For example, `{person: 0.35}` makes a doorway camera more sensitive to people while keeping the global threshold for vehicles and animals. (#428)\n- Use `face_scan_rotations: [90]` to add a face scan rotated 90° clockwise for cameras that capture faces sideways. (#344)\n- Set `substream_discovery: false` to skip ONVIF substream discovery for a single AI Port camera. (#442)\n\n### Live video and event playback\n\nAI Port automatically reconnects when video stops arriving but audio continues. Integrations can now fetch a silent H.264 clip from `GET /api/events/{event_id}/clip.mp4` and use its start and end timestamps to align playback with the Protect event. (#389, #402)\n\n### Intel GPU support\n\nSet `stt.backend: openvino` to transcribe speech on an Intel GPU using a local OpenVINO GenAI Whisper export. ONNX remains the default. If a built-in OpenVINO caption stays stuck in the GPU driver for two minutes past its timeout, Keystone can now trigger a service restart. (#404, #441)\n\n### Standalone event analysis\n\nDevelopers can use [keystone-perception](https://github.com/seeARMS/keystone/tree/v0.1.15/packages/keystone-perception) as a Python library or HTTP server to analyze camera events without running UniFi Protect. The package is licensed under Apache 2.0. (#423)\n\nImages for amd64 and arm64: `ghcr.io/seearms/keystone`, `keystone-postgres`, and `keystone-aio`, tagged `:0.1.15`, `:0.1`, and `:latest`. Intel GPU and NVIDIA CUDA variants of `keystone` and `keystone-aio` for amd64 use the `-intel` and `-cuda` suffixes, for example `:0.1.15-intel` and `:0.1.15-cuda`.\n\nKeystone is free. If it's useful to you, you can [support it](https://keystone.armstr.ng/support/) with a tip or a GitHub sponsorship.", "release_date": "2026-12-16T16:35:41Z", "release_url": "https://github.com/seeARMS/keystone/releases/tag/v0.1.15", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1750, "forks": 199, "issues": 70, "at": "2026-12-27T22:51:33Z"}, {"stars": 1750, "forks": 201, "issues": 70, "at": "2026-12-28T02:46:53Z"}, {"stars": 1750, "forks": 201, "issues": 70, "at": "2026-12-28T02:48:50Z"}, {"stars": 1751, "forks": 201, "issues": 72, "at": "2026-12-28T07:54:03Z"}, {"stars": 1751, "forks": 201, "issues": 72, "at": "2026-12-28T07:54:55Z"}, {"stars": 1751, "forks": 201, "issues": 72, "at": "2026-12-28T07:55:48Z"}, {"stars": 1751, "forks": 201, "issues": 72, "at": "2026-12-28T09:47:29Z"}, {"stars": 1751, "forks": 201, "issues": 72, "at": "2026-12-28T10:07:45Z"}, {"stars": 1751, "forks": 201, "issues": 72, "at": "2026-12-28T10:09:25Z"}], "langs": []};</script>
 
 </main>
 <footer>

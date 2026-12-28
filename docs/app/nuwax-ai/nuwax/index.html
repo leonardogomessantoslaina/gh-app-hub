@@ -59,7 +59,7 @@
         <div>
           <h1>nuwax</h1>
           <div class="muted">nuwax-ai · nuwax-ai/nuwax</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v3.3.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,11 +83,66 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v3.3.0</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/nuwax-ai/nuwax/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar nuwax como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://nuwax.com" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir nuwax no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de nuwax aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/nuwax-ai/nuwax/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v3.3.0</span><span class="muted">Publicado em 16/12/2026</span></div><a class="btn tiny" href="https://github.com/nuwax-ai/nuwax/releases/tag/v3.3.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">本版是 v3.1.1 之后的首次正式发版，包含其间合入 main 的全部改动，对应提交 `e03ef4c7b`。
+
+### ✨ 新功能
+
+- 会话：恢复任务文件树与互动草稿。文件树按任务记住显隐、选项卡和展开目录，切回任务时保留已加载的内容；问答草稿按请求回填，页面刷新或重启后可以恢复。
+- 会话：回答输出期间可以继续语音输入，转写结果回填下一条草稿，输出结束后再发送。
+- 即时通讯：未打开伙伴页面时也可以接收通话与会议邀请，邀请浮层显示在全局层，切换页面后继续可用。
+- 连接器：新增连接器信息弹窗，点击卡片可以查看连接器介绍与提示词；连接设置弹窗与抽屉以连接器名称为标题，连接设置弹窗展示连接说明。
+- 广场：从广场打开的应用与智能体纳入已打开标签页管理，标签满 5 个时提示并拦截打开；三方应用的主页地址随标签保存并跳转。
+- 文件预览：Word 与 Excel 预览支持读取远程地址内容；修复 openpyxl 生成的 Excel 批注读取失败、出现空白工作表和字号偏小的问题。
+- Markdown 渲染：支持原生 JSX 引用的安全渲染，渲染出错时保留原始内容，大段未标注的 JSX 源码不再被误当作 Markdown 解析。
+- 聊天：模型选择器支持按当前会话获取模型列表。
+- 客户端更新：更新包下载完成后按钮显示「更新客户端」，点击后直接安装。
+
+### 🐛 Bug 修复
+
+- 会话：新建会话后回访原会话不再持续加载，原会话的消息、分页与状态保留。
+- 会话：底部计时与工作轨迹使用同一轮起点，修复执行计时停滞和工具轨迹异常折叠；历史会话复用同一轮耗时，缺少有效耗时时隐藏耗时区域，不再显示占位符和零秒耗时。
+- 会话：活动工具组头在命令间隙保持「正在运行命令」，不再来回切换抖动；工具行中的文件名改为普通文本，点击随该行展开详情。
+- 会话：引擎启动失败时提示重试；嵌入跨域 iframe 时复制不再同时提示失败与成功，聊天小部件的嵌入代码补上剪贴板权限。
+- 会话：长交互表单支持收起，收起不取消请求，展开后保留已填答案；短问答和权限审批不显示无效的折叠入口。
+- 会话：任务标题过长时单行省略，悬停可查看全文，不再挤占顶部工具栏。
+- 会话：对话框的电脑列表优先展示当前客户端电脑。
+- 首页：空输入新建任务时清除旧的项目、专家、工具、模型与空间选择，有草稿时保留草稿和原绑定；召唤智能体发送首条消息前校验必填对话设置，取消或失败时保留草稿与附件；选中智能体后输入框显示对应图标。
+- 聊天：修复 Safari 中文输入法选词回车误发送。
+- 侧栏：项目展开收起图标更清晰；修复统信 Chromium 93 下项目切换按钮悬停不显示；项目下的会话默认收起，手动展开或收起后记住状态。
+- 预览：PDF 滚动优先绘制可见页，面板调整宽度时按页内相对位置恢复阅读位置，不再回跳；独立 PDF 预览在窄窗下不再裁切，首屏加载完成前不再闪出灰底空白页。
+- 文件预览：路径栏支持一键复制工作区相对路径、文件名和所在目录；分享路径中的 `+` 编码为 `%2B`，避免文件请求失败。
+- 即时通讯：修复消息微应用重新挂载后语音通话无法停铃；取消、拒绝、超时或其他设备接听先到时不再重复响铃，重连或恢复联网后核对响铃中的通话状态。
+- 即时通讯：会中切换站内菜单不再误弹离会确认；独立会议窗口按自身视口缩放，通话层固定在视口内，会话页不再多出一屏高度。
+- 模型：新增模型时手动输入的名称即时同步校验，修复名称已填但必填校验失败、确认按钮不可用。
+- 智能体：编辑页切换模型时，模型组件缺失则自动查询组件列表，仍缺失时给出提示。
+- 登录：扫码登录页的客户端名称更新为「女娲伙伴客户端」。
+- 布局：修复 macOS 客户端二级菜单标题与右侧页面标题不对齐，以及收起再展开后位置变化。
+- 知识库：窄窗口下详情页标签不再断行错位，极窄时支持横向滚动。
+- 连接器：修正 OAuth 2.0 文案，操作项「查看」改为「工具」。
+- 女娲应用：卡片会话数单位按语言展示（中文、日文为「万」，其余为 K），悬停显示精确数。
+- 资料库：隔离表格弹层样式，修复右键菜单位置异常和页面下方多出一屏。
+- 应用发布：优化发布进度弹窗样式，接口报错时立即停止并在弹窗内提示。
+
+### 📦 其它
+
+- 应用版本号更新为 3.3.0。
+- 升级 nuwax-im、nuwax-repo-web 子模块指针，并更新微应用适配补丁。
+- 移动端构建默认分支调整。
+- 提测脚本检查并拦截未登记的嵌套 Git 仓库。
+- 停止展示与停止请求补发的改动已撤回，本版不纳入。
+- 任务正文搜索与历史消息定位（NW-317）继续暂缓，任务搜索保持为标题搜索。
+- 终端持久化、跨会话终端保活与多终端实例管理本版不纳入。
+
+---
+
+**版本**：v3.3.0  
+**基准**：v3.1.1 → main  
+**提交**：`e03ef4c7b`  
+**日期**：2026-12-16</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -107,7 +162,7 @@
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 934 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 934 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -118,7 +173,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://nuwax.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "nuwax-ai/nuwax", "name": "nuwax", "owner": "nuwax-ai", "description": "Nuwax Agent OS - An enterprise-grade AI Agent Development and Operation Platform - Providing a complete solution for agent creation and distribution, knowledge base management, model proxy, memory system, and plugin ecosystem.", "html_url": "https://github.com/nuwax-ai/nuwax", "homepage": "https://nuwax.com", "stars": 934, "forks": 194, "language": "TypeScript", "topics": ["a2a", "agent", "agent-os", "agent-sandbox", "agentic", "agentic-rag", "agentos", "application", "chatbot", "mcp", "rag", "skills", "workflow"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/220066786?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:09Z", "last_synced": "2026-12-28T07:55:17Z", "last_pushed": "2026-12-28T07:52:42Z", "created_at": "2025-07-09T17:50:12Z", "updated_at": "2026-12-27T20:24:47Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 934, "forks": 194, "issues": 12, "at": "2026-12-28T02:47:59Z"}, {"stars": 934, "forks": 194, "issues": 11, "at": "2026-12-28T07:54:55Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "nuwax-ai/nuwax", "name": "nuwax", "owner": "nuwax-ai", "description": "Nuwax Agent OS - An enterprise-grade AI Agent Development and Operation Platform - Providing a complete solution for agent creation and distribution, knowledge base management, model proxy, memory system, and plugin ecosystem.", "html_url": "https://github.com/nuwax-ai/nuwax", "homepage": "https://nuwax.com", "stars": 934, "forks": 194, "language": "TypeScript", "topics": ["a2a", "agent", "agent-os", "agent-sandbox", "agentic", "agentic-rag", "agentos", "application", "chatbot", "mcp", "rag", "skills", "workflow"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/220066786?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:09Z", "last_synced": "2026-12-28T10:08:43Z", "last_pushed": "2026-12-28T08:10:07Z", "created_at": "2025-07-09T17:50:12Z", "updated_at": "2026-12-27T20:24:47Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:09:57Z", "release_tag": "v3.3.0", "release_name": "v3.3.0", "release_body": "本版是 v3.1.1 之后的首次正式发版，包含其间合入 main 的全部改动，对应提交 `e03ef4c7b`。\n\n### ✨ 新功能\n\n- 会话：恢复任务文件树与互动草稿。文件树按任务记住显隐、选项卡和展开目录，切回任务时保留已加载的内容；问答草稿按请求回填，页面刷新或重启后可以恢复。\n- 会话：回答输出期间可以继续语音输入，转写结果回填下一条草稿，输出结束后再发送。\n- 即时通讯：未打开伙伴页面时也可以接收通话与会议邀请，邀请浮层显示在全局层，切换页面后继续可用。\n- 连接器：新增连接器信息弹窗，点击卡片可以查看连接器介绍与提示词；连接设置弹窗与抽屉以连接器名称为标题，连接设置弹窗展示连接说明。\n- 广场：从广场打开的应用与智能体纳入已打开标签页管理，标签满 5 个时提示并拦截打开；三方应用的主页地址随标签保存并跳转。\n- 文件预览：Word 与 Excel 预览支持读取远程地址内容；修复 openpyxl 生成的 Excel 批注读取失败、出现空白工作表和字号偏小的问题。\n- Markdown 渲染：支持原生 JSX 引用的安全渲染，渲染出错时保留原始内容，大段未标注的 JSX 源码不再被误当作 Markdown 解析。\n- 聊天：模型选择器支持按当前会话获取模型列表。\n- 客户端更新：更新包下载完成后按钮显示「更新客户端」，点击后直接安装。\n\n### 🐛 Bug 修复\n\n- 会话：新建会话后回访原会话不再持续加载，原会话的消息、分页与状态保留。\n- 会话：底部计时与工作轨迹使用同一轮起点，修复执行计时停滞和工具轨迹异常折叠；历史会话复用同一轮耗时，缺少有效耗时时隐藏耗时区域，不再显示占位符和零秒耗时。\n- 会话：活动工具组头在命令间隙保持「正在运行命令」，不再来回切换抖动；工具行中的文件名改为普通文本，点击随该行展开详情。\n- 会话：引擎启动失败时提示重试；嵌入跨域 iframe 时复制不再同时提示失败与成功，聊天小部件的嵌入代码补上剪贴板权限。\n- 会话：长交互表单支持收起，收起不取消请求，展开后保留已填答案；短问答和权限审批不显示无效的折叠入口。\n- 会话：任务标题过长时单行省略，悬停可查看全文，不再挤占顶部工具栏。\n- 会话：对话框的电脑列表优先展示当前客户端电脑。\n- 首页：空输入新建任务时清除旧的项目、专家、工具、模型与空间选择，有草稿时保留草稿和原绑定；召唤智能体发送首条消息前校验必填对话设置，取消或失败时保留草稿与附件；选中智能体后输入框显示对应图标。\n- 聊天：修复 Safari 中文输入法选词回车误发送。\n- 侧栏：项目展开收起图标更清晰；修复统信 Chromium 93 下项目切换按钮悬停不显示；项目下的会话默认收起，手动展开或收起后记住状态。\n- 预览：PDF 滚动优先绘制可见页，面板调整宽度时按页内相对位置恢复阅读位置，不再回跳；独立 PDF 预览在窄窗下不再裁切，首屏加载完成前不再闪出灰底空白页。\n- 文件预览：路径栏支持一键复制工作区相对路径、文件名和所在目录；分享路径中的 `+` 编码为 `%2B`，避免文件请求失败。\n- 即时通讯：修复消息微应用重新挂载后语音通话无法停铃；取消、拒绝、超时或其他设备接听先到时不再重复响铃，重连或恢复联网后核对响铃中的通话状态。\n- 即时通讯：会中切换站内菜单不再误弹离会确认；独立会议窗口按自身视口缩放，通话层固定在视口内，会话页不再多出一屏高度。\n- 模型：新增模型时手动输入的名称即时同步校验，修复名称已填但必填校验失败、确认按钮不可用。\n- 智能体：编辑页切换模型时，模型组件缺失则自动查询组件列表，仍缺失时给出提示。\n- 登录：扫码登录页的客户端名称更新为「女娲伙伴客户端」。\n- 布局：修复 macOS 客户端二级菜单标题与右侧页面标题不对齐，以及收起再展开后位置变化。\n- 知识库：窄窗口下详情页标签不再断行错位，极窄时支持横向滚动。\n- 连接器：修正 OAuth 2.0 文案，操作项「查看」改为「工具」。\n- 女娲应用：卡片会话数单位按语言展示（中文、日文为「万」，其余为 K），悬停显示精确数。\n- 资料库：隔离表格弹层样式，修复右键菜单位置异常和页面下方多出一屏。\n- 应用发布：优化发布进度弹窗样式，接口报错时立即停止并在弹窗内提示。\n\n### 📦 其它\n\n- 应用版本号更新为 3.3.0。\n- 升级 nuwax-im、nuwax-repo-web 子模块指针，并更新微应用适配补丁。\n- 移动端构建默认分支调整。\n- 提测脚本检查并拦截未登记的嵌套 Git 仓库。\n- 停止展示与停止请求补发的改动已撤回，本版不纳入。\n- 任务正文搜索与历史消息定位（NW-317）继续暂缓，任务搜索保持为标题搜索。\n- 终端持久化、跨会话终端保活与多终端实例管理本版不纳入。\n\n---\n\n**版本**：v3.3.0  \n**基准**：v3.1.1 → main  \n**提交**：`e03ef4c7b`  \n**日期**：2026-12-16", "release_date": "2026-12-16T04:04:00Z", "release_url": "https://github.com/nuwax-ai/nuwax/releases/tag/v3.3.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 934, "forks": 194, "issues": 12, "at": "2026-12-28T02:47:59Z"}, {"stars": 934, "forks": 194, "issues": 11, "at": "2026-12-28T07:54:55Z"}, {"stars": 934, "forks": 194, "issues": 11, "at": "2026-12-28T10:08:36Z"}], "langs": []};</script>
 
 </main>
 <footer>

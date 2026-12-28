@@ -59,7 +59,7 @@
         <div>
           <h1>GPy</h1>
           <div class="muted">SheffieldML · SheffieldML/GPy</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v1.16.1</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,13 +83,46 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.16.1</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/SheffieldML/GPy/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar GPy no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Python), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Python e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/SheffieldML/GPy.git
 cd GPy</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/SheffieldML/GPy/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.16.1</span><span class="muted">Publicado em 18/12/2026</span></div><a class="btn tiny" href="https://github.com/SheffieldML/GPy/releases/tag/v1.16.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">GPy 1.16.1</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">GPy 1.16.1 — security patch release from `release/1.16`.
+
+This release fixes a code-execution vulnerability in loading saved models
+([#1397](https://github.com/SheffieldML/GPy/issues/1397), CWE-95). All users who
+load saved JSON models should upgrade.
+
+### Security
+
+- `Model.load_model()` and `Model.from_dict()` passed the `&quot;class&quot;` field of a
+  saved model to `eval()`. The nested kernel, likelihood, link function, mapping,
+  inference method, normalizer and warping function `from_dict` methods did the
+  same. A crafted `model.json` or `model.zip` could therefore run arbitrary code
+  as the user who loaded it, while still returning a normal-looking model.
+- Class names are now resolved by `GPy.util.serialization.resolve_gpy_class`. It
+  accepts only dotted `GPy.*` identifier paths and requires a subclass of the
+  expected base class. Anything else raises `ValueError`
+  ([#1399](https://github.com/SheffieldML/GPy/pull/1399),
+  [#1400](https://github.com/SheffieldML/GPy/pull/1400)).
+- Models written by `save_model()` / `to_dict()` load unchanged.
+- **Affected versions:** 1.16.0 and earlier. If you loaded an untrusted saved
+  model with an affected version, treat that file as having been able to run
+  code on your machine.
+- Pickle loading is unchanged and remains unsafe for untrusted files by design.
+
+### Other
+
+- Added [`SECURITY.md`](https://github.com/SheffieldML/GPy/blob/v1.16.1/SECURITY.md)
+  with supported versions and a private reporting route for future
+  vulnerabilities.
+
+Thanks to Dilanka Kaushal Hewage ([@r3vpwnx](https://github.com/r3vpwnx)) for the
+report, proof of concept, and review of the fix.
+
+Full changes: [`v1.16.0...v1.16.1`](https://github.com/SheffieldML/GPy/compare/v1.16.0...v1.16.1)</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -120,7 +153,7 @@ cd GPy</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/SheffieldML/GPy" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "SheffieldML/GPy", "name": "GPy", "owner": "SheffieldML", "description": "Gaussian processes framework in python ", "html_url": "https://github.com/SheffieldML/GPy", "homepage": "", "stars": 2170, "forks": 572, "language": "Python", "topics": [], "license": "BSD-3-Clause", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/1655638?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:51Z", "last_synced": "2026-12-27T22:51:51Z", "last_pushed": "2026-12-27T21:48:07Z", "created_at": "2012-11-28T17:02:54Z", "updated_at": "2026-12-21T09:21:25Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 2170, "forks": 572, "issues": 1, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "SheffieldML/GPy", "name": "GPy", "owner": "SheffieldML", "description": "Gaussian processes framework in python ", "html_url": "https://github.com/SheffieldML/GPy", "homepage": "", "stars": 2170, "forks": 572, "language": "Python", "topics": [], "license": "BSD-3-Clause", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/1655638?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:51Z", "last_synced": "2026-12-27T22:51:51Z", "last_pushed": "2026-12-27T21:48:07Z", "created_at": "2012-11-28T17:02:54Z", "updated_at": "2026-12-21T09:21:25Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:08:11Z", "release_tag": "v1.16.1", "release_name": "GPy 1.16.1", "release_body": "GPy 1.16.1 — security patch release from `release/1.16`.\n\nThis release fixes a code-execution vulnerability in loading saved models\n([#1397](https://github.com/SheffieldML/GPy/issues/1397), CWE-95). All users who\nload saved JSON models should upgrade.\n\n### Security\n\n- `Model.load_model()` and `Model.from_dict()` passed the `\"class\"` field of a\n  saved model to `eval()`. The nested kernel, likelihood, link function, mapping,\n  inference method, normalizer and warping function `from_dict` methods did the\n  same. A crafted `model.json` or `model.zip` could therefore run arbitrary code\n  as the user who loaded it, while still returning a normal-looking model.\n- Class names are now resolved by `GPy.util.serialization.resolve_gpy_class`. It\n  accepts only dotted `GPy.*` identifier paths and requires a subclass of the\n  expected base class. Anything else raises `ValueError`\n  ([#1399](https://github.com/SheffieldML/GPy/pull/1399),\n  [#1400](https://github.com/SheffieldML/GPy/pull/1400)).\n- Models written by `save_model()` / `to_dict()` load unchanged.\n- **Affected versions:** 1.16.0 and earlier. If you loaded an untrusted saved\n  model with an affected version, treat that file as having been able to run\n  code on your machine.\n- Pickle loading is unchanged and remains unsafe for untrusted files by design.\n\n### Other\n\n- Added [`SECURITY.md`](https://github.com/SheffieldML/GPy/blob/v1.16.1/SECURITY.md)\n  with supported versions and a private reporting route for future\n  vulnerabilities.\n\nThanks to Dilanka Kaushal Hewage ([@r3vpwnx](https://github.com/r3vpwnx)) for the\nreport, proof of concept, and review of the fix.\n\nFull changes: [`v1.16.0...v1.16.1`](https://github.com/SheffieldML/GPy/compare/v1.16.0...v1.16.1)", "release_date": "2026-12-18T11:06:59Z", "release_url": "https://github.com/SheffieldML/GPy/releases/tag/v1.16.1", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 2170, "forks": 572, "issues": 1, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
 
 </main>
 <footer>

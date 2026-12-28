@@ -59,7 +59,7 @@
         <div>
           <h1>AgenticX</h1>
           <div class="muted">DemonDamon · DemonDamon/AgenticX</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.7.2</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,14 +83,75 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.7.2</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/DemonDamon/AgenticX/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar AgenticX no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://www.agxbuilder.com/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de AgenticX pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute AgenticX no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/DemonDamon/AgenticX.git
 cd AgenticX</code></pre></div></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/DemonDamon/AgenticX/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.7.2</span><span class="muted">Publicado em 17/12/2026</span></div><a class="btn tiny" href="https://github.com/DemonDamon/AgenticX/releases/tag/v0.7.2" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">AgenticX v0.7.2</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## AgenticX v0.7.2
+
+Published Python package: `agenticx==0.7.2`
+
+This release contains no breaking changes.
+
+## Installation
+
+```bash
+pip install -U agenticx==0.7.2
+```
+
+## PyPI
+
+- https://pypi.org/project/agenticx/0.7.2/
+
+## Highlights
+
+- **Core / Runtime**
+  - Long-running tools now promote to background execution after adaptive patience windows derived from tool history, with cancellation, retry budgets, governance sweeps, and results refilled into context at the start of the next round instead of blocking the turn.
+  - DeepSeek joins the pluggable execution kernels as an exec-CLI harness adapter, with kernel version probing and a reasoning-effort ladder for DeepSeek V4 models.
+  - Tasks inherit workspace context and memory from their parent session, and renamed taskspaces stay consistent end to end.
+  - Five workspace artifact formats can be generated and verified in-task (documents, spreadsheets, presentations, PDF, and images).
+
+- **Enterprise Portal &amp; Admin**
+  - Workflows are now first-class definitions with capability binding, and bound workflows execute step by step in room replies.
+  - Conversations can be shared with frozen snapshots and invited-member access; desktop sessions can be shared to enterprise members through a PAT-authenticated endpoint, with artifact content pinned and revoked when the source is deleted.
+  - Web QR login over the device chain, plus an approval QR in the desktop client that retains the login return path.
+  - Chat history session lists are isolated per project workspace; enterprise organization snapshots can be synced manually from the source system.
+  - Usage reporting grows per-agent CSV export, department-level consumption summaries, and separate skill / Q&amp;A usage counters, plus a request flow for temporary quota increments.
+
+- **Gateway &amp; Connectors**
+  - Consumer attribution is wired end to end: an independent per-agent budget dimension enforced at admission, audited quota denials, and usage settled exactly once at actual cost.
+  - A remote MCP proxy backend ships with Qichacha as the first remote connector definition, and Feishu enterprise connector actions (messages, docs, mail, calendar) are registered with tenant-token exchange and cross-tenant refusal; the Python Feishu builders now match the gateway definitions.
+  - Domain-selective command egress through a local proxy, and subagent grants enforced together with member-level egress rules.
+
+- **Desktop**
+  - Sessions can be shared to enterprise members directly from the desktop client, and project source folders export as zip from the workspace panel.
+  - A manual update check with a prompt card, concise auto-generated group titles, and steadier quick-compose drafting.
+
+- **Skills &amp; Knowledge Base**
+  - Tenant skill versions are recorded on publish, with pointer-based rollback to previous versions.
+  - Personal knowledge brains accept QA-pair entries, and knowledge-base and skill bindings are wired into cloud replies.
+
+- **Automation &amp; Protocols**
+  - An authenticated event-trigger webhook can start studio tasks from external systems.
+  - A minimal ACP agent endpoint is available, with A2A round trips pinned by tests.
+
+## Fixes &amp; Improvements
+
+- **Core / Runtime**
+  - The current kernel binding is kept when context injection fails, instead of dropping the turn.
+  - Polluted stock FTS5 indexes are detected and rebuilt automatically at startup; stale terms are cleared when reindexing a file.
+  - Answered clarification prompts persist on the active session.
+
+- **Enterprise Policy**
+  - Enterprise policy is refreshed per call in live sessions, precedence is enforced on custom and hub paths, and publish-approval bypass seams are closed.
+  - Workflow and capability stores now use the correct MySQL handle where MySQL is the configured dialect.
+  - Fixed a type error in the session archive handler that could fail the admin-console production build.
+
+- **Gateway**
+  - Quota snapshot loading is hardened: fallback only to the last complet</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/DemonDamon/AgenticX/releases/download/v0.7.2/Near-0.6.5-arm64.dmg" download rel="noopener">⬇ Near-0.6.5-arm64.dmg</a><span class="muted">474,3 MB</span></li><li class="asset-item"><a href="https://github.com/DemonDamon/AgenticX/releases/download/v0.7.2/Near-0.6.5-win-x64.exe" download rel="noopener">⬇ Near-0.6.5-win-x64.exe</a><span class="muted">403,0 MB</span></li><li class="asset-item"><a href="https://github.com/DemonDamon/AgenticX/releases/download/v0.7.2/Near-0.6.5-x64.dmg" download rel="noopener">⬇ Near-0.6.5-x64.dmg</a><span class="muted">497,0 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -109,7 +170,7 @@ cd AgenticX</code></pre></div></div>
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">4 leituras · 1.537 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">5 leituras · 1.537 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -120,7 +181,7 @@ cd AgenticX</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.agxbuilder.com/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "DemonDamon/AgenticX", "name": "AgenticX", "owner": "DemonDamon", "description": "A unified, production-ready agent stack spanning the Python Agent Runtime, Near Desktop, and Enterprise. SDK + agx CLI + Studio, Meta-Agent orchestration, 15+ LLM providers, MCP Hub, memory, avatars & group chat, skills, sandbox, and IM gateway (Feishu/WeChat).", "html_url": "https://github.com/DemonDamon/AgenticX", "homepage": "https://www.agxbuilder.com/", "stars": 1537, "forks": 160, "language": "Python", "topics": ["agent-framework", "agentic-workflows", "ai-agent", "ai-orchestration", "chatbot", "desktop-app", "electron", "fastapi", "graphrag", "llm", "mcp", "multi-agent-system", "python", "rag", "tool-use"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/20499644?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:33Z", "last_synced": "2026-12-28T09:48:35Z", "last_pushed": "2026-12-28T08:59:44Z", "created_at": "2024-03-15T06:11:32Z", "updated_at": "2026-12-28T08:07:38Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1534, "forks": 160, "issues": 5, "at": "2026-12-27T22:52:19Z"}, {"stars": 1535, "forks": 160, "issues": 7, "at": "2026-12-28T02:47:59Z"}, {"stars": 1536, "forks": 160, "issues": 5, "at": "2026-12-28T07:54:55Z"}, {"stars": 1537, "forks": 160, "issues": 4, "at": "2026-12-28T09:48:22Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "DemonDamon/AgenticX", "name": "AgenticX", "owner": "DemonDamon", "description": "A unified, production-ready agent stack spanning the Python Agent Runtime, Near Desktop, and Enterprise. SDK + agx CLI + Studio, Meta-Agent orchestration, 15+ LLM providers, MCP Hub, memory, avatars & group chat, skills, sandbox, and IM gateway (Feishu/WeChat).", "html_url": "https://github.com/DemonDamon/AgenticX", "homepage": "https://www.agxbuilder.com/", "stars": 1537, "forks": 160, "language": "Python", "topics": ["agent-framework", "agentic-workflows", "ai-agent", "ai-orchestration", "chatbot", "desktop-app", "electron", "fastapi", "graphrag", "llm", "mcp", "multi-agent-system", "python", "rag", "tool-use"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/20499644?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:33Z", "last_synced": "2026-12-28T10:08:43Z", "last_pushed": "2026-12-28T09:50:49Z", "created_at": "2024-03-15T06:11:32Z", "updated_at": "2026-12-28T08:07:38Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:09:06Z", "release_tag": "v0.7.2", "release_name": "AgenticX v0.7.2", "release_body": "## AgenticX v0.7.2\n\nPublished Python package: `agenticx==0.7.2`\n\nThis release contains no breaking changes.\n\n## Installation\n\n```bash\npip install -U agenticx==0.7.2\n```\n\n## PyPI\n\n- https://pypi.org/project/agenticx/0.7.2/\n\n## Highlights\n\n- **Core / Runtime**\n  - Long-running tools now promote to background execution after adaptive patience windows derived from tool history, with cancellation, retry budgets, governance sweeps, and results refilled into context at the start of the next round instead of blocking the turn.\n  - DeepSeek joins the pluggable execution kernels as an exec-CLI harness adapter, with kernel version probing and a reasoning-effort ladder for DeepSeek V4 models.\n  - Tasks inherit workspace context and memory from their parent session, and renamed taskspaces stay consistent end to end.\n  - Five workspace artifact formats can be generated and verified in-task (documents, spreadsheets, presentations, PDF, and images).\n\n- **Enterprise Portal & Admin**\n  - Workflows are now first-class definitions with capability binding, and bound workflows execute step by step in room replies.\n  - Conversations can be shared with frozen snapshots and invited-member access; desktop sessions can be shared to enterprise members through a PAT-authenticated endpoint, with artifact content pinned and revoked when the source is deleted.\n  - Web QR login over the device chain, plus an approval QR in the desktop client that retains the login return path.\n  - Chat history session lists are isolated per project workspace; enterprise organization snapshots can be synced manually from the source system.\n  - Usage reporting grows per-agent CSV export, department-level consumption summaries, and separate skill / Q&A usage counters, plus a request flow for temporary quota increments.\n\n- **Gateway & Connectors**\n  - Consumer attribution is wired end to end: an independent per-agent budget dimension enforced at admission, audited quota denials, and usage settled exactly once at actual cost.\n  - A remote MCP proxy backend ships with Qichacha as the first remote connector definition, and Feishu enterprise connector actions (messages, docs, mail, calendar) are registered with tenant-token exchange and cross-tenant refusal; the Python Feishu builders now match the gateway definitions.\n  - Domain-selective command egress through a local proxy, and subagent grants enforced together with member-level egress rules.\n\n- **Desktop**\n  - Sessions can be shared to enterprise members directly from the desktop client, and project source folders export as zip from the workspace panel.\n  - A manual update check with a prompt card, concise auto-generated group titles, and steadier quick-compose drafting.\n\n- **Skills & Knowledge Base**\n  - Tenant skill versions are recorded on publish, with pointer-based rollback to previous versions.\n  - Personal knowledge brains accept QA-pair entries, and knowledge-base and skill bindings are wired into cloud replies.\n\n- **Automation & Protocols**\n  - An authenticated event-trigger webhook can start studio tasks from external systems.\n  - A minimal ACP agent endpoint is available, with A2A round trips pinned by tests.\n\n## Fixes & Improvements\n\n- **Core / Runtime**\n  - The current kernel binding is kept when context injection fails, instead of dropping the turn.\n  - Polluted stock FTS5 indexes are detected and rebuilt automatically at startup; stale terms are cleared when reindexing a file.\n  - Answered clarification prompts persist on the active session.\n\n- **Enterprise Policy**\n  - Enterprise policy is refreshed per call in live sessions, precedence is enforced on custom and hub paths, and publish-approval bypass seams are closed.\n  - Workflow and capability stores now use the correct MySQL handle where MySQL is the configured dialect.\n  - Fixed a type error in the session archive handler that could fail the admin-console production build.\n\n- **Gateway**\n  - Quota snapshot loading is hardened: fallback only to the last complet", "release_date": "2026-12-17T07:18:07Z", "release_url": "https://github.com/DemonDamon/AgenticX/releases/tag/v0.7.2", "release_prerelease": 0, "release_assets": [{"name": "Near-0.6.5-arm64.dmg", "size": 497380495, "url": "https://github.com/DemonDamon/AgenticX/releases/download/v0.7.2/Near-0.6.5-arm64.dmg"}, {"name": "Near-0.6.5-win-x64.exe", "size": 422535260, "url": "https://github.com/DemonDamon/AgenticX/releases/download/v0.7.2/Near-0.6.5-win-x64.exe"}, {"name": "Near-0.6.5-x64.dmg", "size": 521134801, "url": "https://github.com/DemonDamon/AgenticX/releases/download/v0.7.2/Near-0.6.5-x64.dmg"}], "android_stores": [], "snapshots": [{"stars": 1534, "forks": 160, "issues": 5, "at": "2026-12-27T22:52:19Z"}, {"stars": 1535, "forks": 160, "issues": 7, "at": "2026-12-28T02:47:59Z"}, {"stars": 1536, "forks": 160, "issues": 5, "at": "2026-12-28T07:54:55Z"}, {"stars": 1537, "forks": 160, "issues": 4, "at": "2026-12-28T09:48:22Z"}, {"stars": 1537, "forks": 160, "issues": 4, "at": "2026-12-28T10:08:36Z"}], "langs": []};</script>
 
 </main>
 <footer>

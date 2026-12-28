@@ -59,7 +59,7 @@
         <div>
           <h1>farm.js</h1>
           <div class="muted">farming-labs · farming-labs/farm.js</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span><span class="release-tag">v0.2.19</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -83,11 +83,47 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e instalação no Android</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.2.19</span>
     </div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android.</span><a class="btn tiny" href="https://github.com/farming-labs/farm.js/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar farm.js como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://farmjs.dev" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir farm.js no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de farm.js aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/farming-labs/farm.js/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.2.19</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/farming-labs/farm.js/releases/tag/v0.2.19" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">**Farm.js 0.2.19 fixes navigation between pages with different layouts, and runs far more npm packages on Cloudflare.**
+
+### Pages and layouts
+
+- A server page such as `/pricing` stays on screen when `[slug]` is a client page. In production, the `[slug]` page replaced it once JavaScript ran. #4077
+- A layout in a dynamic folder wraps only the pages in that folder. `teams/[id]/[tab]/layout.tsx` no longer wraps `teams/[id]/members`. The same goes for `loading.tsx` and `error.tsx`. #4078
+- A layout such as `teams/[id]/layout.tsx` renders again when a link changes its param. #4075
+- A link between two layouts that each render `&lt;html&gt;`, such as two languages, loads the new page with its own document. #4076
+- In `farm dev`, the root layout stays on Back in islands mode, and an async layout can render `&lt;html&gt;` on the first request. #4072, #4074
+
+### Cloudflare
+
+- Apps that use common server packages start. In a test of 23 popular ones, 19 stopped the Worker before, among them `axios`, `stripe` and `jsonwebtoken`. #4060, #4061, #4064, #4065, #4053, #4054
+- D1 and other bindings work through `cloudflare:workers`, in `farm dev` too. #4066
+- Apps whose Wrangler config has environments deploy. #4067
+
+### Server actions
+
+- Actions on prerendered pages run on Cloudflare. Builds for Vercel and Azure Static Web Apps have the same fix. #4052, #4056, #4055, #4058
+- Farm.js warns when an app has server actions and they are off. #4068, #4071
+
+### Moving from Next.js
+
+- `farm migrate next` copies icons, images and fonts, converts `next/font/local`, turns server actions on, and points shadcn/ui at the moved stylesheet. #4047, #4048, #4073, #4049
+
+### Upgrading from 0.2.18
+
+```sh
+npx @farm.js/cli@0.2.19 upgrade --latest --dry-run
+```
+
+Check the commands, then remove `--dry-run` to apply them.
+
+- **Server code in the browser.** `farm build` now fails when a `&quot;use server&quot;` file or function would ship to the browser, where every visitor could read it. Turn on `serverComponents` to run it as a server action. #4069, #4070
+- **Layouts.** A page beside a dynamic folder loses that folder's layout, if it relied on it. Move the page into the folder, or the layout up. #4078
+
+[All changes since 0.2.18](https://github.com/farming-labs/farm.js/compare/v0.2.18...v0.2.19)</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -118,7 +154,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://farmjs.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "farming-labs/farm.js", "name": "farm.js", "owner": "farming-labs", "description": "a full-stack, renderer-agnostic framework for the web and agents, with AOT React compiler.", "html_url": "https://github.com/farming-labs/farm.js", "homepage": "https://farmjs.dev", "stars": 1079, "forks": 31, "language": "TypeScript", "topics": ["compiler", "framework", "fullstack", "nitro", "preact", "react", "rsc", "server-actions", "server-components", "solidjs", "ssr", "svelte", "typescript", "vite", "vue"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/193438726?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:49Z", "last_synced": "2026-12-27T22:51:49Z", "last_pushed": "2026-12-27T22:45:01Z", "created_at": "2025-10-11T15:34:36Z", "updated_at": "2026-12-26T17:44:50Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1079, "forks": 31, "issues": 34, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "farming-labs/farm.js", "name": "farm.js", "owner": "farming-labs", "description": "a full-stack, renderer-agnostic framework for the web and agents, with AOT React compiler.", "html_url": "https://github.com/farming-labs/farm.js", "homepage": "https://farmjs.dev", "stars": 1079, "forks": 31, "language": "TypeScript", "topics": ["compiler", "framework", "fullstack", "nitro", "preact", "react", "rsc", "server-actions", "server-components", "solidjs", "ssr", "svelte", "typescript", "vite", "vue"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/193438726?v=4", "source": "auto", "first_seen": "2026-12-27T22:51:49Z", "last_synced": "2026-12-27T22:51:49Z", "last_pushed": "2026-12-27T22:45:01Z", "created_at": "2025-10-11T15:34:36Z", "updated_at": "2026-12-26T17:44:50Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:09:50Z", "release_tag": "v0.2.19", "release_name": "v0.2.19", "release_body": "**Farm.js 0.2.19 fixes navigation between pages with different layouts, and runs far more npm packages on Cloudflare.**\r\n\r\n### Pages and layouts\r\n\r\n- A server page such as `/pricing` stays on screen when `[slug]` is a client page. In production, the `[slug]` page replaced it once JavaScript ran. #4077\r\n- A layout in a dynamic folder wraps only the pages in that folder. `teams/[id]/[tab]/layout.tsx` no longer wraps `teams/[id]/members`. The same goes for `loading.tsx` and `error.tsx`. #4078\r\n- A layout such as `teams/[id]/layout.tsx` renders again when a link changes its param. #4075\r\n- A link between two layouts that each render `<html>`, such as two languages, loads the new page with its own document. #4076\r\n- In `farm dev`, the root layout stays on Back in islands mode, and an async layout can render `<html>` on the first request. #4072, #4074\r\n\r\n### Cloudflare\r\n\r\n- Apps that use common server packages start. In a test of 23 popular ones, 19 stopped the Worker before, among them `axios`, `stripe` and `jsonwebtoken`. #4060, #4061, #4064, #4065, #4053, #4054\r\n- D1 and other bindings work through `cloudflare:workers`, in `farm dev` too. #4066\r\n- Apps whose Wrangler config has environments deploy. #4067\r\n\r\n### Server actions\r\n\r\n- Actions on prerendered pages run on Cloudflare. Builds for Vercel and Azure Static Web Apps have the same fix. #4052, #4056, #4055, #4058\r\n- Farm.js warns when an app has server actions and they are off. #4068, #4071\r\n\r\n### Moving from Next.js\r\n\r\n- `farm migrate next` copies icons, images and fonts, converts `next/font/local`, turns server actions on, and points shadcn/ui at the moved stylesheet. #4047, #4048, #4073, #4049\r\n\r\n### Upgrading from 0.2.18\r\n\r\n```sh\r\nnpx @farm.js/cli@0.2.19 upgrade --latest --dry-run\r\n```\r\n\r\nCheck the commands, then remove `--dry-run` to apply them.\r\n\r\n- **Server code in the browser.** `farm build` now fails when a `\"use server\"` file or function would ship to the browser, where every visitor could read it. Turn on `serverComponents` to run it as a server action. #4069, #4070\r\n- **Layouts.** A page beside a dynamic folder loses that folder's layout, if it relied on it. Move the page into the folder, or the layout up. #4078\r\n\r\n[All changes since 0.2.18](https://github.com/farming-labs/farm.js/compare/v0.2.18...v0.2.19)", "release_date": "2026-12-27T22:45:01Z", "release_url": "https://github.com/farming-labs/farm.js/releases/tag/v0.2.19", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 1079, "forks": 31, "issues": 34, "at": "2026-12-27T22:51:33Z"}], "langs": []};</script>
 
 </main>
 <footer>
