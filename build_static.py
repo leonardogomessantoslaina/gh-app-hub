@@ -57,6 +57,7 @@ DEFAULT_SITE_CONFIG = {
     "sponsors_url": "https://github.com/sponsors/leonardogomessantoslaina",
     "kofi_url": "",
     "adsense_client": "",
+    "google_verification_file": "",
 }
 
 
@@ -2042,6 +2043,11 @@ def build_seo_files(out, apps, ai_items=None):
         if custom_domain:
             with open(os.path.join(out, "CNAME"), "w", encoding="utf-8") as f:
                 f.write(custom_domain + "\n")
+
+    gvf = os.path.basename((cfg.get("google_verification_file") or "").strip())
+    if gvf and re.fullmatch(r"google[0-9a-fA-F]+\.html", gvf):
+        with open(os.path.join(out, gvf), "w", encoding="utf-8") as f:
+            f.write(f"google-site-verification: {gvf}\n")
 
     urls = [
         (site, today, "hourly", "1.0"),
