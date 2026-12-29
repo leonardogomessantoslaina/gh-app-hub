@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>AiVerse · GitHub App Hub</title>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css?v=21" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=21'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/225713231?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>AiVerse</h1>
+          <div class="muted">yhdmgf · yhdmgf/AiVerse</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.0.7 · 23,8 MB)"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.87 3.23A11.43 11.43 0 0 0 12 8c-1.74 0-3.36.4-4.75 1.05L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> APK</span><span class="release-tag">v1.0.7</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/yhdmgf/AiVerse/releases/download/v1.0.7/AiVerse-universal-v1.0.7.apk" download rel="noopener" title="Baixar o APK de AiVerse (v1.0.7 · 23,8 MB)">⬇ Baixar APK (v1.0.7 · 23,8 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="yhdmgf/AiVerse" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://aivapp.cn" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/yhdmgf/AiVerse" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 52</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 16</b><span>forks</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
+      <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
+      <div class="metric"><b>29/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>29/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v1.0.7</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid" hidden></div>
+    <div id="apk-download-box" class="apk-download-box" data-os="android"><div><strong>📱 Baixar AiVerse para Android (.apk)</strong><div class="muted">AiVerse-universal-v1.0.7.apk · v1.0.7 · 23,8 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/yhdmgf/AiVerse/releases/download/v1.0.7/AiVerse-universal-v1.0.7.apk" download rel="noopener" title="Baixar o APK de AiVerse (v1.0.7 · 23,8 MB)">⬇ Baixar APK de AiVerse</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de AiVerse no Android</summary><ol><li>Toque em Baixar APK de AiVerse acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de AiVerse ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar AiVerse no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search AiVerse) ou clonar via PowerShell/Git: git clone https://github.com/yhdmgf/AiVerse.git</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/yhdmgf/AiVerse.git (Kotlin)</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search AiVerse) ou rode via Terminal: git clone https://github.com/yhdmgf/AiVerse.git</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.0.7</span><span class="muted">Publicado em 24/12/2026</span></div><a class="btn tiny" href="https://github.com/yhdmgf/AiVerse/releases/tag/v1.0.7" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## 1.0.7
+
+[English Release Notes](https://github.com/yhdmgf/AiVerse/blob/main/docs-site/release-notes/en/1.0.7.md)
+
+- 插件提问不再被超时掐断 (#523)
+- 设置页卡片描边阴影统一 (#571)
+- 第三方模型上下文按声明生效 (#576)
+- 插件预设返回会话不再重复 (#582)
+- 界面密度覆盖表单抽屉弹窗 (#584)
+- 统计页密度字号跟随设置 (#593)
+- 生图结果可看大图并能保存 (#603)
+- 登录页可切换浏览器标识 (#613)
+- 设置页列表去掉重复图标 (#628)
+- 发送至聊天插入光标位置 (#641)
+- 插件安装先查找再下载
+- 插件可跟随会话切换模型
+- 附件读取失败会留日志
+- 未配置模型提示更清楚
+- 聊天表格边流式边成形
+- 关于页新增交流群入口
+- 插件供应商改为运行时注册
+- 插件商店加载更快更稳
+- 商店新增热榜与详情改版
+- 商店可按作者名搜索
+- 插件日志不再刷屏
+- 停止生成不再卡死会话
+- 多选勾选间距更紧凑
+- 设置列表长按进入多选
+- 模型窗口识别更准确
+- 插件商店支持自建镜像
+- 插件支持语法高亮与补全
+- 编辑器可接入本地语言服务
+- 玻璃主题界面改为真模糊
+- 设置页也能铺背景图
+- 角色可导入酒馆角色卡
+- 修复一键到底按钮 (#649)
+- 生图模型默认跟随当前聊天
+- 设置页背景不再透出原图 (#655)
+- 供应商置顶不再丢失 (#653) @liulei92
+- 模型结果卡片去阴影修裁切 (#658)
+- 侧栏插件入口改为可折叠分组
+- 插件详情信息更完整
+- MCP 服务器名支持中文
+- 商店筛选重复点不再重置
+- 插件外观可实时调整
+- 会话内可管理子代理定义 (#670)
+- 会话内可搜索安装启停插件
+- 修复折叠代码块内容不显示
+- 修复输入框图片粘贴入口失效
+- 新增插件更新提醒开关 (#675)
+- 修复询问面板滚动后选项丢失 (#676)
+- 外链改用应用内标签页打开
+- 新增订阅型账号供应商
+- 限制历史缓存占用内存
+- 聊天消息加载封顶防膨胀
+- 常驻前台失败及时停止
+- 文件指纹改为分块哈希
+- 插件 Shizuku 授权二次校验
+- 修复 FTP 匿名登录失败
+- 重试间隔可自定义 (#702)
+- 备份包含订阅登录
+- 修复禁用安全拦截未完全生效
+- 修复粘贴大段文本卡顿崩溃 (#710)
+- 修复 Git 页底部 PR 标签被裁掉
+- 新增消息上下导航按钮
+- 新增商汤日日新图标
+- 支持导入 DeepSeek 官网聊天记录
+- 修复 PR 与 Issue 工具找不到子目录仓库
+- 修复 CI 检查未命名且一直进行中
+- 修复消息导航图标配色与遮挡 (#728) @liulei92
+- 修复模型能力为空拉取失败 (#730)
+- 图片预览支持同组画廊切换 (#775)
+- 修复图片画廊切页菜单重弹 (#784) @liulei92
+- 修复网页端不显示消息与回复
+- 减少长会话消息加载内存占用
+- 完整对齐上游插件
+- 开发中插件开关可直接开启
+- 修复面板输入框被键盘收起
+- 插件旧版面板标题可正常导入
+- 工具授权页可禁止整个工具
+- 补齐五个供应商预设与图标
+- 插件页面开发改为源码构建
+- 补文件树复制回归测试
+- 支持离线渲染图表 (#801)
+- 助手消息显示完成时刻 (#803)
+- 修复工具列表分页丢失 (#805)
+- 纯文本流式可立即插入 (#808)
+- 图表加载失败回退显示源码 (#810)
+- 长会话粘住消息可悬浮跳转 (#807)
+- 消息导航搜索框统一胶囊样式 (#818) @liulei92
+- 修复图表显示不全与滚动 (#821)
+- 修复部分插件桥无法使用 (#823)
+- 更新弹窗精简版本与说明 (#830)
+- 安装包体积进一步精简 (#829)
+- 插件页加载与空态统一 (#832)
+- 新增按压反馈与会话骨架屏 (#833)
+- 流式输出减少消息列表重组 (#834)
+- 长回复描边气泡不再断线
+- 向导页可分别设置双方气泡
+- 默认用户漫画回复无气泡
+- 粘住标签栏避开输入框 (#831)
+
+## APK 说明
+
+| 包名 | ABI | 适用设备 |
+|---|---|---|
+| AiVerse-arm64-v1.0.7.apk | arm64-v8a | 新手机（推荐） |
+| AiVerse-x86_64-v1.0.7.apk | x86_64 | 模拟器 / x86 设备 |
+| AiVerse-universal-v1.0.7.apk | arm64-v8a + x86_64 | 通用包：同时含两套镜像，兼容所有设备，体积约为单架构包两倍 |</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/yhdmgf/AiVerse/releases/download/v1.0.7/AiVerse-universal-v1.0.7.apk" download rel="noopener">⬇ AiVerse-universal-v1.0.7.apk</a><span class="muted">23,8 MB</span></li><li class="asset-item"><a href="https://github.com/yhdmgf/AiVerse/releases/download/v1.0.7/AiVerse-arm64-v1.0.7.apk" download rel="noopener">⬇ AiVerse-arm64-v1.0.7.apk</a><span class="muted">20,4 MB</span></li><li class="asset-item"><a href="https://github.com/yhdmgf/AiVerse/releases/download/v1.0.7/AiVerse-x86_64-v1.0.7.apk" download rel="noopener">⬇ AiVerse-x86_64-v1.0.7.apk</a><span class="muted">20,0 MB</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">AiVerse 是运行在 Android 上的通用 AI Coding Agent，把一套完整的 Linux 开发环境装进手机</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=aiverse">#aiverse</a><a class="tag" href="../../../index.html?q=alpine-linux">#alpine-linux</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=termux">#termux</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 52 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="yhdmgf/AiVerse" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/yhdmgf/AiVerse/releases/download/v1.0.7/AiVerse-universal-v1.0.7.apk" download rel="noopener" title="Baixar o APK de AiVerse (v1.0.7 · 23,8 MB)">⬇ Baixar APK (v1.0.7 · 23,8 MB)</a>
+</div>
+<script>window.__APP__ = {"full_name": "yhdmgf/AiVerse", "name": "AiVerse", "owner": "yhdmgf", "description": "AiVerse 是运行在 Android 上的通用 AI Coding Agent，把一套完整的 Linux 开发环境装进手机", "html_url": "https://github.com/yhdmgf/AiVerse", "homepage": "https://aivapp.cn", "stars": 52, "forks": 16, "language": "Kotlin", "topics": ["ai-agent", "aiverse", "alpine-linux", "android", "termux"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/225713231?v=4", "source": "auto", "first_seen": "2026-12-29T08:29:43Z", "last_synced": "2026-12-29T08:29:43Z", "last_pushed": "2026-12-29T08:08:36Z", "created_at": "2026-10-29T11:22:27Z", "updated_at": "2026-12-29T08:12:53Z", "apk_url": "https://github.com/yhdmgf/AiVerse/releases/download/v1.0.7/AiVerse-universal-v1.0.7.apk", "apk_name": "AiVerse-universal-v1.0.7.apk", "apk_size": 24965769, "apk_version": "v1.0.7", "apk_checked_at": "2026-12-29T08:29:56Z", "release_tag": "v1.0.7", "release_name": "v1.0.7", "release_body": "## 1.0.7\n\n[English Release Notes](https://github.com/yhdmgf/AiVerse/blob/main/docs-site/release-notes/en/1.0.7.md)\n\n- 插件提问不再被超时掐断 (#523)\n- 设置页卡片描边阴影统一 (#571)\n- 第三方模型上下文按声明生效 (#576)\n- 插件预设返回会话不再重复 (#582)\n- 界面密度覆盖表单抽屉弹窗 (#584)\n- 统计页密度字号跟随设置 (#593)\n- 生图结果可看大图并能保存 (#603)\n- 登录页可切换浏览器标识 (#613)\n- 设置页列表去掉重复图标 (#628)\n- 发送至聊天插入光标位置 (#641)\n- 插件安装先查找再下载\n- 插件可跟随会话切换模型\n- 附件读取失败会留日志\n- 未配置模型提示更清楚\n- 聊天表格边流式边成形\n- 关于页新增交流群入口\n- 插件供应商改为运行时注册\n- 插件商店加载更快更稳\n- 商店新增热榜与详情改版\n- 商店可按作者名搜索\n- 插件日志不再刷屏\n- 停止生成不再卡死会话\n- 多选勾选间距更紧凑\n- 设置列表长按进入多选\n- 模型窗口识别更准确\n- 插件商店支持自建镜像\n- 插件支持语法高亮与补全\n- 编辑器可接入本地语言服务\n- 玻璃主题界面改为真模糊\n- 设置页也能铺背景图\n- 角色可导入酒馆角色卡\n- 修复一键到底按钮 (#649)\n- 生图模型默认跟随当前聊天\n- 设置页背景不再透出原图 (#655)\n- 供应商置顶不再丢失 (#653) @liulei92\n- 模型结果卡片去阴影修裁切 (#658)\n- 侧栏插件入口改为可折叠分组\n- 插件详情信息更完整\n- MCP 服务器名支持中文\n- 商店筛选重复点不再重置\n- 插件外观可实时调整\n- 会话内可管理子代理定义 (#670)\n- 会话内可搜索安装启停插件\n- 修复折叠代码块内容不显示\n- 修复输入框图片粘贴入口失效\n- 新增插件更新提醒开关 (#675)\n- 修复询问面板滚动后选项丢失 (#676)\n- 外链改用应用内标签页打开\n- 新增订阅型账号供应商\n- 限制历史缓存占用内存\n- 聊天消息加载封顶防膨胀\n- 常驻前台失败及时停止\n- 文件指纹改为分块哈希\n- 插件 Shizuku 授权二次校验\n- 修复 FTP 匿名登录失败\n- 重试间隔可自定义 (#702)\n- 备份包含订阅登录\n- 修复禁用安全拦截未完全生效\n- 修复粘贴大段文本卡顿崩溃 (#710)\n- 修复 Git 页底部 PR 标签被裁掉\n- 新增消息上下导航按钮\n- 新增商汤日日新图标\n- 支持导入 DeepSeek 官网聊天记录\n- 修复 PR 与 Issue 工具找不到子目录仓库\n- 修复 CI 检查未命名且一直进行中\n- 修复消息导航图标配色与遮挡 (#728) @liulei92\n- 修复模型能力为空拉取失败 (#730)\n- 图片预览支持同组画廊切换 (#775)\n- 修复图片画廊切页菜单重弹 (#784) @liulei92\n- 修复网页端不显示消息与回复\n- 减少长会话消息加载内存占用\n- 完整对齐上游插件\n- 开发中插件开关可直接开启\n- 修复面板输入框被键盘收起\n- 插件旧版面板标题可正常导入\n- 工具授权页可禁止整个工具\n- 补齐五个供应商预设与图标\n- 插件页面开发改为源码构建\n- 补文件树复制回归测试\n- 支持离线渲染图表 (#801)\n- 助手消息显示完成时刻 (#803)\n- 修复工具列表分页丢失 (#805)\n- 纯文本流式可立即插入 (#808)\n- 图表加载失败回退显示源码 (#810)\n- 长会话粘住消息可悬浮跳转 (#807)\n- 消息导航搜索框统一胶囊样式 (#818) @liulei92\n- 修复图表显示不全与滚动 (#821)\n- 修复部分插件桥无法使用 (#823)\n- 更新弹窗精简版本与说明 (#830)\n- 安装包体积进一步精简 (#829)\n- 插件页加载与空态统一 (#832)\n- 新增按压反馈与会话骨架屏 (#833)\n- 流式输出减少消息列表重组 (#834)\n- 长回复描边气泡不再断线\n- 向导页可分别设置双方气泡\n- 默认用户漫画回复无气泡\n- 粘住标签栏避开输入框 (#831)\n\n## APK 说明\n\n| 包名 | ABI | 适用设备 |\n|---|---|---|\n| AiVerse-arm64-v1.0.7.apk | arm64-v8a | 新手机（推荐） |\n| AiVerse-x86_64-v1.0.7.apk | x86_64 | 模拟器 / x86 设备 |\n| AiVerse-universal-v1.0.7.apk | arm64-v8a + x86_64 | 通用包：同时含两套镜像，兼容所有设备，体积约为单架构包两倍 |", "release_date": "2026-12-24T10:49:08Z", "release_url": "https://github.com/yhdmgf/AiVerse/releases/tag/v1.0.7", "release_prerelease": 0, "release_assets": [{"name": "AiVerse-universal-v1.0.7.apk", "size": 24965769, "url": "https://github.com/yhdmgf/AiVerse/releases/download/v1.0.7/AiVerse-universal-v1.0.7.apk"}, {"name": "AiVerse-arm64-v1.0.7.apk", "size": 21340508, "url": "https://github.com/yhdmgf/AiVerse/releases/download/v1.0.7/AiVerse-arm64-v1.0.7.apk"}, {"name": "AiVerse-x86_64-v1.0.7.apk", "size": 21008184, "url": "https://github.com/yhdmgf/AiVerse/releases/download/v1.0.7/AiVerse-x86_64-v1.0.7.apk"}], "android_stores": [], "snapshots": [{"stars": 52, "forks": 16, "issues": 5, "at": "2026-12-29T08:29:34Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.0</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Windows, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.0</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft Windows</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.0 (build 5)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Windows · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.0)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="auth-modal-top">
+    <button type="button" class="auth-close-btn" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="auth-brand-badge" aria-hidden="true">◈</div>
+    <h1 id="auth-dialog-title" class="auth-title">Entrar no App Hub</h1>
+    <p class="auth-subtitle">Sincronize sua Biblioteca entre PC, navegador e Android</p>
+  </div>
+  <div class="auth-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <div class="auth-providers">
+        <button type="button" class="auth-provider-btn auth-google" id="btn-auth-google">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.29a7.21 7.21 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
+        <button type="button" class="auth-provider-btn auth-github" id="btn-auth-github">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Continuar com GitHub</span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou use seu e-mail</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Como prefere ser chamado">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span class="auth-field-row">
+            <span>Senha</span>
+            <button type="button" class="auth-forgot-btn" id="btn-auth-reset">Esqueci minha senha</button>
+          </span>
+          <span class="auth-pass-wrap">
+            <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
+            <button type="button" class="auth-pass-toggle" id="btn-auth-toggle-pass" aria-label="Mostrar ou ocultar senha" title="Mostrar senha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+      </form>
+      <p class="auth-footnote">O login é opcional — seus apps continuam disponíveis mesmo sem conta.</p>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted auth-sync-note">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>
