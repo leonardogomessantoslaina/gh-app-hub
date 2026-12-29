@@ -815,6 +815,63 @@ class MultiPlatformDesktop(unittest.TestCase):
             self.assertTrue(os.path.isfile(os.path.join(out, "auth.js")))
             self.assertTrue(os.path.isfile(os.path.join(out, "data", "firebase-config.json")))
 
+    def test_seo_tags_and_support_dialog(self):
+        with tempfile.TemporaryDirectory() as out:
+            stats = {"apps": 1, "stars": 320, "new_7d": 1, "langs": []}
+            bs.build_index(out, stats, [self.DESKTOP_APP])
+            bs.build_detail(out, self.DESKTOP_APP)
+            with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
+                idx = f.read()
+            self.assertIn('<meta name="description"', idx)
+            self.assertIn('<link rel="canonical"', idx)
+            self.assertIn('property="og:title"', idx)
+            self.assertIn('"@type":"WebSite"', idx)
+            self.assertIn('"@type":"SearchAction"', idx)
+            self.assertIn('id="btn-support"', idx)
+            self.assertIn('id="support-dialog"', idx)
+            self.assertIn('href="./privacidade/index.html"', idx)
+            self.assertIn('href="./termos/index.html"', idx)
+            self.assertNotIn("adsbygoogle.js", idx)
+
+            det_path = os.path.join(out, "app", self.DESKTOP_APP["full_name"], "index.html")
+            with open(det_path, encoding="utf-8") as f:
+                det = f.read()
+            self.assertIn('"@type":"SoftwareApplication"', det)
+            self.assertIn('<link rel="canonical"', det)
+
+    def test_legal_pages_and_seo_files(self):
+        with tempfile.TemporaryDirectory() as out:
+            bs.build_legal_pages(out)
+            n_urls = bs.build_seo_files(out, [self.DESKTOP_APP], ai_items=[])
+            self.assertGreaterEqual(n_urls, 5)
+
+            priv = os.path.join(out, "privacidade", "index.html")
+            terms = os.path.join(out, "termos", "index.html")
+            robots = os.path.join(out, "robots.txt")
+            sitemap = os.path.join(out, "sitemap.xml")
+            for p in (priv, terms, robots, sitemap):
+                self.assertTrue(os.path.isfile(p), f"faltando {p}")
+
+            with open(priv, encoding="utf-8") as f:
+                priv_html = f.read()
+            self.assertIn("Política de Privacidade", priv_html)
+            self.assertIn("LGPD", priv_html)
+
+            with open(terms, encoding="utf-8") as f:
+                terms_html = f.read()
+            self.assertIn("Termos de Uso", terms_html)
+
+            with open(robots, encoding="utf-8") as f:
+                robots_txt = f.read()
+            self.assertIn("Sitemap:", robots_txt)
+
+            with open(sitemap, encoding="utf-8") as f:
+                sm_xml = f.read()
+            self.assertIn("<urlset", sm_xml)
+            self.assertIn("/privacidade/", sm_xml)
+            self.assertIn("/termos/", sm_xml)
+            self.assertIn(f"/app/{self.DESKTOP_APP['full_name']}/", sm_xml)
+
 
 if __name__ == "__main__":
     unittest.main()

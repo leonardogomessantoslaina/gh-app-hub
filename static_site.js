@@ -2649,14 +2649,14 @@ function updateAboutCatalogStats(feed) {
   }
 }
 
-function setupAboutDialog() {
-  const dialog = $("#about-dialog");
+function setupModalFallbacks(id) {
+  const dialog = document.getElementById(id);
   if (!dialog) return;
 
   // Fallback para navegadores sem Invoker Commands (command/commandfor)
   if (!("commandForElement" in HTMLButtonElement.prototype)) {
     document.addEventListener("click", (e) => {
-      const btn = e.target.closest('button[commandfor="about-dialog"]');
+      const btn = e.target.closest(`button[commandfor="${id}"]`);
       if (!btn) return;
       const cmd = btn.getAttribute("command");
       if (cmd === "show-modal" && typeof dialog.showModal === "function" && !dialog.open) {
@@ -2680,6 +2680,11 @@ function setupAboutDialog() {
       pressedOutside = false;
     });
   }
+}
+
+function setupAboutDialog() {
+  setupModalFallbacks("about-dialog");
+  setupModalFallbacks("support-dialog");
 }
 
 /* ---------------- boot ---------------- */

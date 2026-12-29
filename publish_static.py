@@ -68,11 +68,13 @@ def rebuild(out):
     bs.build_assets(docs)
     bs.build_ai(docs, apk_map={a["full_name"]: a for a in items if a.get("apk_url") or a.get("release_tag")})
     bs.build_feed(docs, items, generated_at=stats.get("generated_at"))
+    bs.build_legal_pages(docs)
+    n_urls = bs.build_seo_files(docs, items)
     bs.prerender(docs)
     open(os.path.join(docs, ".nojekyll"), "w").close()
 
     print(f"publish_static: {len(items)} apps, {n_detail} páginas de detalhe, "
-          f"páginas, IA e assets atualizados em {docs}")
+          f"{n_urls} URLs no sitemap, páginas legais, IA e assets atualizados em {docs}")
     return docs
 
 

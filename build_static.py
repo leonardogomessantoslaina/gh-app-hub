@@ -47,6 +47,48 @@ def _read_app_version():
 
 APP_VERSION, APP_VERSION_CODE = _read_app_version()
 
+DEFAULT_SITE_CONFIG = {
+    "site_name": "GitHub App Hub",
+    "site_url": "https://leonardogomessantoslaina.github.io/gh-app-hub/",
+    "custom_domain": "",
+    "contact_email": "leonardogomeslaina@gmail.com",
+    "pix_key": "",
+    "pix_name": "Leonardo Gomes",
+    "sponsors_url": "https://github.com/sponsors/leonardogomessantoslaina",
+    "kofi_url": "",
+    "adsense_client": "",
+}
+
+
+def load_site_config():
+    """Load site_config.json (domain, SEO base URL, Pix/Sponsors, optional AdSense)."""
+    cfg = dict(DEFAULT_SITE_CONFIG)
+    p = os.path.join(BASE, "site_config.json")
+    try:
+        if os.path.isfile(p):
+            with open(p, encoding="utf-8") as f:
+                raw = json.load(f)
+            if isinstance(raw, dict):
+                for k, v in raw.items():
+                    if k in cfg and isinstance(v, str):
+                        cfg[k] = v.strip()
+    except Exception:
+        pass
+    return cfg
+
+
+def site_base_url(cfg=None):
+    """Canonical HTTPS base URL ending with '/' (prefers custom_domain when set)."""
+    c = cfg or load_site_config()
+    dom = (c.get("custom_domain") or "").strip().strip("/")
+    if dom:
+        dom = dom.replace("https://", "").replace("http://", "").split("/")[0]
+        return f"https://{dom}/"
+    base = (c.get("site_url") or DEFAULT_SITE_CONFIG["site_url"]).strip()
+    if not base.startswith(("http://", "https://")):
+        base = "https://" + base
+    return base.rstrip("/") + "/"
+
 LANG_COLORS = {
     "Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219",
     "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600",
@@ -239,9 +281,108 @@ def _apk_banner(root):
             f'</section>')
 
 
-def _base_html(root, title, body, extra_head="", extra_script="", page="catalog", banner=True, is_home=False):
-    site = "https://leonardogomessantoslaina.github.io/gh-app-hub/"
+def _support_dialog_html(cfg):
+    """Modal nativo 'Apoiar o projeto' (Pix, GitHub Sponsors, Ko-fi, Anunciar/Destacar)."""
+    email = (cfg.get("contact_email") or "").strip()
+    pix_key = (cfg.get("pix_key") or "").strip()
+    pix_name = (cfg.get("pix_name") or "GitHub App Hub").strip()
+    sponsors = safe_http_url(cfg.get("sponsors_url"))
+    kofi = safe_http_url(cfg.get("kofi_url"))
+
+    if pix_key:
+        pix_block = (
+            f'<div class="support-card">'
+            f'<div class="support-card-head"><strong>💚 Pix (Brasil · instantâneo)</strong>'
+            f'<span class="muted">{esc(pix_name)}</span></div>'
+            f'<div class="support-pix-row">'
+            f'<code id="support-pix-key" class="support-pix-code">{esc(pix_key)}</code>'
+            f'<span class="copy">'
+            f'<button type="button" class="btn tiny primary copy-button" command="--copy" commandfor="support-pix-key">Copiar chave</button>'
+            f'<span class="copy-tip" role="status"></span>'
+            f'</span>'
+            f'</div>'
+            f'</div>'
+        )
+    else:
+        pix_block = (
+            '<div class="support-card">'
+            '<div class="support-card-head"><strong>💚 Pix (Brasil)</strong>'
+            '<span class="muted">Em breve</span></div>'
+            '<p class="muted" style="margin:6px 0 0;font-size:.86rem">'
+            'Quer contribuir via Pix? Envie um e-mail pelo botão de contato abaixo ou apoie via GitHub Sponsors.'
+            '</p>'
+            '</div>'
+        )
+
+    links = []
+    if sponsors:
+        links.append(f'<a class="btn primary tiny" href="{esc(sponsors)}" target="_blank" rel="noopener">💖 GitHub Sponsors ↗</a>')
+    if kofi:
+        links.append(f'<a class="btn tonal tiny" href="{esc(kofi)}" target="_blank" rel="noopener">☕ Apoiar no Ko-fi ↗</a>')
+    links.append('<a class="btn tonal tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">⭐ Dar estrela no GitHub ↗</a>')
+    if email:
+        ad_href = f"mailto:{email}?subject=Parceria%20ou%20Destaque%20no%20GitHub%20App%20Hub"
+        links.append(f'<a class="btn tiny" href="{esc(ad_href)}">📢 Anunciar / Destacar app</a>')
+    actions_html = "".join(links)
+
+    return f"""<dialog id="support-dialog" class="about-dialog" closedby="any" aria-labelledby="support-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">❤️</span>
+      <h1 id="support-dialog-title">Apoiar o GitHub App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="support-dialog" aria-label="Fechar janela Apoiar" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é 100% gratuito e open source. Seu apoio ajuda a manter o catálogo atualizado automaticamente a cada 30 minutos, novos recursos no app Android e o domínio próprio no ar.</p>
+    {pix_block}
+    <div class="support-actions">{actions_html}</div>
+  </div>
+  <div class="about-foot">
+    <span class="muted" style="font-size:.82rem;margin-right:auto">Obrigado por apoiar software livre!</span>
+    <button type="button" class="btn tiny primary" command="close" commandfor="support-dialog">Fechar</button>
+  </div>
+</dialog>"""
+
+
+def _base_html(root, title, body, extra_head="", extra_script="", page="catalog", banner=True, is_home=False,
+               description="", canonical_path="", og_image="", json_ld=None):
+    cfg = load_site_config()
+    site = site_base_url(cfg)
     abs_root = site + root[2:] if root.startswith("./") else site
+    site_name = cfg.get("site_name") or "GitHub App Hub"
+    meta_desc = (description or "Loja open source de aplicativos do GitHub para Android (APK), Microsoft, Linux, macOS, Web e IA — atualizada automaticamente.").strip()
+    if len(meta_desc) > 165:
+        meta_desc = meta_desc[:162].rstrip() + "…"
+    canon_rel = canonical_path.lstrip("/") if canonical_path else ""
+    canonical_url = site + canon_rel
+    og_img = safe_http_url(og_image) or (site + "icon-512.png")
+
+    seo_tags = (
+        f'<meta name="description" content="{esc(meta_desc)}">\n'
+        f'<link rel="canonical" href="{esc(canonical_url)}">\n'
+        f'<meta property="og:site_name" content="{esc(site_name)}">\n'
+        f'<meta property="og:locale" content="pt_BR">\n'
+        f'<meta property="og:type" content="website">\n'
+        f'<meta property="og:title" content="{esc(title)}">\n'
+        f'<meta property="og:description" content="{esc(meta_desc)}">\n'
+        f'<meta property="og:url" content="{esc(canonical_url)}">\n'
+        f'<meta property="og:image" content="{esc(og_img)}">\n'
+        f'<meta name="twitter:card" content="summary">\n'
+        f'<meta name="twitter:title" content="{esc(title)}">\n'
+        f'<meta name="twitter:description" content="{esc(meta_desc)}">\n'
+        f'<meta name="twitter:image" content="{esc(og_img)}">\n'
+    )
+    if json_ld:
+        ld_txt = json.dumps(json_ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        seo_tags += f'<script type="application/ld+json">{ld_txt}</script>\n'
+    ads_client = (cfg.get("adsense_client") or "").strip()
+    if ads_client.startswith("ca-pub-"):
+        seo_tags += (
+            f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={esc(ads_client)}" '
+            f'crossorigin="anonymous"></script>\n'
+        )
+
     if is_home:
         nav_desktop = (
             f'<button type="button" class="nav-tab active" data-tab="explore" aria-current="page">🧭 Explorar</button>'
@@ -297,8 +438,8 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 <meta name="color-scheme" content="light dark">
 <script>try{{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}}catch(e){{}}</script>
 <title>{esc(title)}</title>
-<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
-{preload_home}<link rel="stylesheet" href="{root}style.css?v=22" onerror="this.onerror=null;this.href='{abs_root}style.css?v=22'">
+{seo_tags}<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+{preload_home}<link rel="stylesheet" href="{root}style.css?v=23" onerror="this.onerror=null;this.href='{abs_root}style.css?v=23'">
 <link rel="manifest" href="{root}manifest.json">
 <meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -355,7 +496,10 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
     <span>Loja open source para Android, Microsoft, Linux e macOS</span>
   </div>
   <div class="footer-right">
+    <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
     <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="{root}privacidade/index.html">Privacidade</a>
+    <a class="footer-link" href="{root}termos/index.html">Termos</a>
     <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
     <span id="gen-at"></span>
   </div>
@@ -481,6 +625,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
     </div>
   </div>
 </dialog>
+{_support_dialog_html(cfg)}
 <nav class="bottom-nav" aria-label="Menu inferior">
   {nav_bottom}
 </nav>
@@ -672,7 +817,34 @@ def build_index(out, stats, apps):
   <button type="button" class="btn tonal" id="btn-more-home" hidden></button>
 </div>
 """
-    html = _base_html("./", "GitHub App Hub — loja de aplicações open source", body, is_home=True)
+    site_url = site_base_url()
+    total_apps = len(apps)
+    home_desc = (
+        f"Explore {fmt(total_apps)} aplicativos open source do GitHub com download direto de instaladores "
+        f"para Android (APK), Microsoft, Linux, macOS, Web e IA."
+    )
+    home_ld = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "GitHub App Hub",
+        "url": site_url,
+        "inLanguage": "pt-BR",
+        "description": home_desc,
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": site_url + "?q={search_term_string}",
+            "query-input": "required name=search_term_string",
+        },
+    }
+    html = _base_html(
+        "./",
+        "GitHub App Hub — loja de aplicações open source",
+        body,
+        is_home=True,
+        description=home_desc,
+        canonical_path="",
+        json_ld=home_ld,
+    )
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
 
@@ -1220,8 +1392,56 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 </div>
 <script>window.__APP__ = {app_json};</script>
 """
-    title = f"{a.get('name') or a.get('full_name')} · GitHub App Hub"
-    html = _base_html(rel_root, title, body, page=page, banner=False)
+    app_name = a.get("name") or a.get("full_name") or "App"
+    title = f"{app_name} · GitHub App Hub"
+    canon_sub = subdir.replace("\\", "/").strip("/")
+    canon_path = f"{canon_sub}/{a['full_name']}/"
+    site_url = site_base_url()
+    inst = platform_installers(a)
+    os_list = []
+    if a.get("apk_url"):
+        os_list.append("Android")
+    if inst.get("windows"):
+        os_list.append("Windows")
+    if inst.get("linux"):
+        os_list.append("Linux")
+    if inst.get("macos"):
+        os_list.append("macOS")
+    if not os_list and homepage:
+        os_list.append("Web")
+    os_str = ", ".join(os_list) if os_list else "Cross-platform"
+    raw_desc = (a.get("description") or "").strip()
+    if raw_desc:
+        detail_desc = f"{app_name}: {raw_desc}"
+    else:
+        detail_desc = f"Baixe {app_name} ({a.get('full_name')}) — aplicativo open source no GitHub App Hub ({os_str})."
+    soft_ld = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": app_name,
+        "operatingSystem": os_str,
+        "applicationCategory": "DeveloperApplication" if page == "ai" else "UtilitiesApplication",
+        "url": site_url + canon_path,
+        "description": detail_desc[:240],
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"},
+    }
+    if a.get("release_tag") or a.get("apk_version"):
+        soft_ld["softwareVersion"] = str(a.get("release_tag") or a.get("apk_version"))
+    if a.get("apk_url"):
+        soft_ld["downloadUrl"] = safe_http_url(a.get("apk_url")) or (site_url + canon_path)
+    if a.get("owner_avatar"):
+        soft_ld["image"] = a.get("owner_avatar")
+    html = _base_html(
+        rel_root,
+        title,
+        body,
+        page=page,
+        banner=False,
+        description=detail_desc,
+        canonical_path=canon_path,
+        og_image=a.get("owner_avatar") or "",
+        json_ld=soft_ld,
+    )
     path = os.path.join(out, subdir, a["full_name"], "index.html")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -1230,7 +1450,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker (fast 3G/4G/5G) */
-const CACHE = "gh-hub-static-v22";
+const CACHE = "gh-hub-static-v23";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./auth.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -1482,8 +1702,28 @@ def build_ai(out, apk_map=None):
     }
     data_json = json.dumps(compact_payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")
     body = f"<script>window.__AI_DATA__ = {data_json};</script>\n" + body
-    html = _base_html("../", "Compilado de IA — LLMs e Modelos de IA · GitHub App Hub", body,
-                      extra_head=extra_css, page="ai")
+    ai_desc = (
+        f"Compilado open source com {llm_n} LLMs e {model_n} modelos de IA para texto, código, "
+        f"imagem, voz, vídeo e visão computacional no GitHub App Hub."
+    )
+    ai_ld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Compilado de IA — LLMs e Modelos de IA",
+        "url": site_base_url() + "ia/",
+        "inLanguage": "pt-BR",
+        "description": ai_desc,
+    }
+    html = _base_html(
+        "../",
+        "Compilado de IA — LLMs e Modelos de IA · GitHub App Hub",
+        body,
+        extra_head=extra_css,
+        page="ai",
+        description=ai_desc,
+        canonical_path="ia/",
+        json_ld=ai_ld,
+    )
     html = html.replace("{_SELF_HEAL_JS}", _SELF_HEAL_JS)
     ia_dir = os.path.join(out, "ia")
     os.makedirs(ia_dir, exist_ok=True)
@@ -1699,6 +1939,174 @@ def build_compact_index(out, apps, growth_map=None):
     return payload
 
 
+# ---------------------------------------------------------------- páginas legais (LGPD) & SEO
+def build_legal_pages(out):
+    """Gera páginas obrigatórias de Política de Privacidade (LGPD) e Termos de Uso."""
+    out = os.path.abspath(out)
+    cfg = load_site_config()
+    site_name = cfg.get("site_name") or "GitHub App Hub"
+    email = (cfg.get("contact_email") or "leonardogomeslaina@gmail.com").strip()
+    updated = datetime.now(timezone.utc).strftime("%d/%m/%Y")
+
+    priv_body = f"""
+<article class="panel legal-doc">
+  <a class="back" href="../index.html">← Voltar ao catálogo</a>
+  <h1>Política de Privacidade</h1>
+  <p class="muted">Última atualização: {updated} · Conforme a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018)</p>
+
+  <h2>1. Quem somos</h2>
+  <p>O <strong>{esc(site_name)}</strong> é um diretório open source que organiza e facilita a descoberta de aplicativos publicados publicamente no GitHub para Android, Microsoft, Linux, macOS, Web e IA.</p>
+
+  <h2>2. Quais dados coletamos</h2>
+  <ul>
+    <li><strong>Navegação sem conta:</strong> você pode usar todo o catálogo sem fazer login. Preferências de tema (claro/escuro), modo de visualização e sua Biblioteca local ficam salvas apenas no navegador (<code>localStorage</code>) do seu dispositivo.</li>
+    <li><strong>Login opcional (Firebase Authentication):</strong> se você optar por entrar com Google, GitHub ou E-mail/Senha para sincronizar sua Biblioteca entre dispositivos, recebemos apenas o identificador da conta (UID), nome de exibição e endereço de e-mail fornecidos pelo provedor.</li>
+    <li><strong>Biblioteca na nuvem (Cloud Firestore):</strong> quando autenticado, armazenamos apenas a lista de repositórios salvos (favoritos) e a data da última sincronização no documento privado <code>users/{{uid}}</code>, acessível exclusivamente pela sua conta.</li>
+  </ul>
+
+  <h2>3. Cookies, cache e anúncios</h2>
+  <p>Utilizamos cache local (Service Worker / Cache Storage) para garantir abertura rápida mesmo em redes 3G/4G/5G e uso offline. Caso venhamos a exibir anúncios (como Google AdSense), provedores terceiros poderão usar cookies para medir desempenho e personalizar anúncios de acordo com as configurações de privacidade do seu navegador.</p>
+
+  <h2>4. Downloads e links externos</h2>
+  <p>Os arquivos de instalação (<code>.apk</code>, <code>.exe</code>, <code>.dmg</code>, <code>.AppImage</code>, <code>.deb</code>, etc.) são baixados diretamente dos repositórios oficiais no GitHub ou de lojas indicadas pelos próprios autores. O {esc(site_name)} não hospeda binários de terceiros nem monitora arquivos instalados no seu aparelho.</p>
+
+  <h2>5. Seus direitos e exclusão de dados (LGPD)</h2>
+  <p>Você pode desconectar sua conta a qualquer momento, limpar os dados locais do navegador ou solicitar a exclusão definitiva dos seus dados sincronizados enviando um e-mail para <a href="mailto:{esc(email)}">{esc(email)}</a>.</p>
+</article>
+"""
+    priv_html = _base_html(
+        "../",
+        f"Política de Privacidade · {site_name}",
+        priv_body,
+        page="legal",
+        banner=False,
+        description=f"Política de Privacidade (LGPD) do {site_name}: como tratamos login opcional, sincronização da Biblioteca, cache e downloads do GitHub.",
+        canonical_path="privacidade/",
+    )
+    priv_dir = os.path.join(out, "privacidade")
+    os.makedirs(priv_dir, exist_ok=True)
+    with open(os.path.join(priv_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(priv_html)
+
+    terms_body = f"""
+<article class="panel legal-doc">
+  <a class="back" href="../index.html">← Voltar ao catálogo</a>
+  <h1>Termos de Uso</h1>
+  <p class="muted">Última atualização: {updated}</p>
+
+  <h2>1. Natureza do serviço</h2>
+  <p>O <strong>{esc(site_name)}</strong> é um catálogo informativo e open source que indexa projetos públicos hospedados no GitHub. Não somos desenvolvedores, distribuidores oficiais nem responsáveis pelos softwares listados de terceiros.</p>
+
+  <h2>2. Downloads e segurança</h2>
+  <p>Todos os links de download apontam diretamente para as releases públicas oficiais no GitHub (ou lojas oficiais vinculadas pelo autor). Antes de instalar qualquer aplicativo no Android, Microsoft, Linux ou macOS, verifique a página do projeto, a licença e as permissões solicitadas. O uso dos softwares baixados é de responsabilidade do usuário.</p>
+
+  <h2>3. Propriedade intelectual e marcas</h2>
+  <p>Cada aplicativo listado pertence aos seus respectivos autores e segue a licença open source definida em seu repositório. As marcas e ícones de GitHub, Android, Google, Microsoft, Linux e Apple pertencem aos seus respectivos proprietários; o {esc(site_name)} não possui afiliação ou endosso oficial dessas empresas.</p>
+
+  <h2>4. Disponibilidade e alterações</h2>
+  <p>O catálogo é atualizado automaticamente e pode ser modificado, suspenso ou reorganizado a qualquer momento sem aviso prévio.</p>
+
+  <h2>5. Remoção de projetos e contato</h2>
+  <p>Se você é autor de um repositório listado e deseja atualizar informações ou solicitar a remoção do índice, entre em contato pelo e-mail <a href="mailto:{esc(email)}">{esc(email)}</a> ou abra uma issue no repositório oficial do projeto.</p>
+</article>
+"""
+    terms_html = _base_html(
+        "../",
+        f"Termos de Uso · {site_name}",
+        terms_body,
+        page="legal",
+        banner=False,
+        description=f"Termos de Uso do {site_name}: regras de utilização do catálogo open source, downloads de releases do GitHub e canal de contato.",
+        canonical_path="termos/",
+    )
+    terms_dir = os.path.join(out, "termos")
+    os.makedirs(terms_dir, exist_ok=True)
+    with open(os.path.join(terms_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(terms_html)
+
+
+def build_seo_files(out, apps, ai_items=None):
+    """Gera robots.txt, sitemap.xml e CNAME (quando custom_domain estiver definido)."""
+    out = os.path.abspath(out)
+    cfg = load_site_config()
+    site = site_base_url(cfg)
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    robots = f"User-agent: *\nAllow: /\n\nSitemap: {site}sitemap.xml\n"
+    with open(os.path.join(out, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(robots)
+
+    custom_domain = (cfg.get("custom_domain") or "").strip().lower()
+    if custom_domain:
+        custom_domain = re.sub(r"^https?://", "", custom_domain).strip("/")
+        if custom_domain:
+            with open(os.path.join(out, "CNAME"), "w", encoding="utf-8") as f:
+                f.write(custom_domain + "\n")
+
+    urls = [
+        (site, today, "hourly", "1.0"),
+        (site + "ia/", today, "daily", "0.9"),
+        (site + "privacidade/", today, "monthly", "0.3"),
+        (site + "termos/", today, "monthly", "0.3"),
+    ]
+    seen = {u[0] for u in urls}
+
+    sorted_apps = sorted(apps or [], key=lambda a: -(a.get("stars") or 0))
+    for a in sorted_apps:
+        fn = (a.get("full_name") or "").strip("/")
+        if not fn:
+            continue
+        loc = f"{site}app/{fn}/"
+        if loc in seen:
+            continue
+        seen.add(loc)
+        lm = (a.get("last_pushed") or a.get("pushed_at") or a.get("release_date") or today)[:10]
+        if len(lm) != 10:
+            lm = today
+        urls.append((loc, lm, "weekly", "0.7"))
+        if len(urls) >= 49000:
+            break
+
+    if ai_items is None and len(urls) < 49000:
+        ai_path = os.path.join(out, "data", "ai-index.json")
+        if not os.path.isfile(ai_path):
+            ai_path = os.path.join(out, "data", "ai.json")
+        if os.path.isfile(ai_path):
+            try:
+                with open(ai_path, encoding="utf-8") as f:
+                    ai_items = json.load(f).get("items") or []
+            except Exception:
+                ai_items = []
+    for x in (ai_items or []):
+        if len(urls) >= 49000:
+            break
+        fn = (x.get("full_name") or "").strip("/")
+        if not fn:
+            continue
+        loc = f"{site}ia/app/{fn}/"
+        if loc in seen:
+            continue
+        seen.add(loc)
+        lm = (x.get("pushed_at") or x.get("last_pushed") or today)[:10]
+        if len(lm) != 10:
+            lm = today
+        urls.append((loc, lm, "weekly", "0.6"))
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc, lm, freq, prio in urls:
+        lines.append(
+            f"  <url><loc>{esc(loc)}</loc><lastmod>{esc(lm)}</lastmod>"
+            f"<changefreq>{freq}</changefreq><priority>{prio}</priority></url>"
+        )
+    lines.append("</urlset>\n")
+    with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    return len(urls)
+
+
 # ---------------------------------------------------------------- main
 def build(out):
     db.init()
@@ -1761,6 +2169,8 @@ def build(out):
     build_assets(out)
     build_ai(out, apk_map={a["full_name"]: a for a in apps if a.get("apk_url") or a.get("release_tag")})
     build_feed(out, apps, generated_at=stats.get("generated_at"))
+    build_legal_pages(out)
+    build_seo_files(out, apps)
     prerender(out)
     # Jekyll must not process the site on GitHub Pages
     open(os.path.join(out, ".nojekyll"), "w").close()
