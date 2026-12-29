@@ -532,25 +532,32 @@ function matchesCategory(a, cat) {
   return rule.rx.test(text);
 }
 
+const OS_SVGS = {
+  android: '<svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.87 3.23A11.43 11.43 0 0 0 12 8c-1.74 0-3.36.4-4.75 1.05L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>',
+  windows: '<svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg>',
+  linux: '<svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg>',
+  macos: '<svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg>',
+};
+
 function installModeBadge(a) {
   const plats = getAppPlatforms(a);
   let parts = "";
   if (a.apk_url) {
     const bits = [a.apk_version, fmtSize(a.apk_size)].filter(Boolean).join(" · ");
     const tip = `Possui instalador Android (APK) — abra a página para baixar${bits ? ` (${bits})` : ""}`;
-    parts += `<span class="tag apk-tag" title="${esc(tip)}">⬇ APK</span>`;
+    parts += `<span class="tag apk-tag" title="${esc(tip)}">${OS_SVGS.android} APK</span>`;
   }
   if (plats.windows) {
     const bits = [plats.windows.fmt, fmtSize(plats.windows.size)].filter(Boolean).join(" · ");
-    parts += `<span class="tag win-tag" title="${esc(`Instalador Microsoft Windows${bits ? ` (${bits})` : ""}`)}">🪟 Windows</span>`;
+    parts += `<span class="tag win-tag" title="${esc(`Instalador Microsoft Windows${bits ? ` (${bits})` : ""}`)}">${OS_SVGS.windows} Microsoft</span>`;
   }
   if (plats.linux) {
     const bits = [plats.linux.fmt, fmtSize(plats.linux.size)].filter(Boolean).join(" · ");
-    parts += `<span class="tag linux-tag" title="${esc(`Instalador Linux${bits ? ` (${bits})` : ""}`)}">🐧 Linux</span>`;
+    parts += `<span class="tag linux-tag" title="${esc(`Instalador Linux${bits ? ` (${bits})` : ""}`)}">${OS_SVGS.linux} Linux</span>`;
   }
   if (plats.macos) {
     const bits = [plats.macos.fmt, fmtSize(plats.macos.size)].filter(Boolean).join(" · ");
-    parts += `<span class="tag mac-tag" title="${esc(`Instalador macOS${bits ? ` (${bits})` : ""}`)}">🍎 macOS</span>`;
+    parts += `<span class="tag mac-tag" title="${esc(`Instalador macOS${bits ? ` (${bits})` : ""}`)}">${OS_SVGS.macos} macOS</span>`;
   }
   if (!a.apk_url && isWebApp(a)) {
     parts += `<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span>`;
@@ -1593,10 +1600,18 @@ function renderReleaseContent(rel, releasesUrl) {
 }
 
 const OS_CARD_META = [
-  ["windows", "🪟", "Microsoft Windows", "Windows", "win-card"],
-  ["linux", "🐧", "Linux", "Linux", "linux-card"],
-  ["macos", "🍎", "macOS", "macOS", "mac-card"],
+  ["windows", "Microsoft Windows", "Microsoft", "win-card"],
+  ["linux", "Linux", "Linux", "linux-card"],
+  ["macos", "macOS", "macOS", "mac-card"],
 ];
+
+function appendOsSvg(parent, key) {
+  const markup = OS_SVGS[key];
+  if (!markup) return;
+  const tpl = document.createElement("template");
+  tpl.innerHTML = markup;
+  if (tpl.content.firstChild) parent.append(tpl.content.firstChild);
+}
 
 function highlightUserOS(app, desktopPlatforms) {
   const userOs = detectUserOS();
@@ -1628,7 +1643,8 @@ function highlightUserOS(app, desktopPlatforms) {
       topBtn.download = "";
       topBtn.rel = "noopener";
       const bits = [chosen.fmt, fmtSize(chosen.size)].filter(Boolean).join(" · ");
-      topBtn.textContent = `${meta ? meta[1] : "⬇"} Baixar para ${meta ? meta[3] : userOs}${bits ? ` (${bits})` : ""}`;
+      appendOsSvg(topBtn, userOs);
+      topBtn.append(document.createTextNode(` Baixar para ${meta ? meta[2] : userOs}${bits ? ` (${bits})` : ""}`));
       actions.prepend(topBtn);
       const ghBtn = $("#detail-gh-btn");
       if (ghBtn) ghBtn.classList.remove("primary");
@@ -1646,7 +1662,7 @@ function renderDesktopDownloads(app, platforms, versionTag) {
   const keys = OS_CARD_META.filter(([k]) => platforms && platforms[k] && platforms[k].url);
   if (!keys.length) return;
   grid.replaceChildren();
-  for (const [key, ico, fullLabel, shortLabel, cls] of keys) {
+  for (const [key, fullLabel, shortLabel, cls] of keys) {
     const item = platforms[key];
     const card = document.createElement("div");
     card.className = `os-card ${cls}`;
@@ -1656,7 +1672,7 @@ function renderDesktopDownloads(app, platforms, versionTag) {
     head.className = "os-card-head";
     const title = document.createElement("span");
     title.className = "os-card-title";
-    title.append(document.createTextNode(`${ico} `));
+    appendOsSvg(title, key);
     const strong = document.createElement("strong");
     strong.textContent = fullLabel;
     title.append(strong);

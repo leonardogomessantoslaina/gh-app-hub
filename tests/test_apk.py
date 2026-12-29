@@ -426,7 +426,9 @@ class AndroidInstallGuide(unittest.TestCase):
         apk_card = bs._card(Rendering.APP)
         self.assertEqual(bs.install_mode(Rendering.APP), "apk")
         self.assertIn('class="tag apk-tag"', apk_card)
-        self.assertIn("⬇ APK", apk_card)
+        self.assertIn('class="tag apk-tag"', apk_card)
+        self.assertIn(" APK</span>", apk_card)
+        self.assertIn('class="os-ico"', apk_card)
 
         web_app = {"full_name": "dono/web-app", "name": "web-app", "owner": "dono",
                    "description": "App Web", "html_url": "https://github.com/dono/web-app",

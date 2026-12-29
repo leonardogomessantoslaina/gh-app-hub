@@ -144,19 +144,27 @@ def install_mode(a):
     return "cli"
 
 
+OS_SVGS = {
+    "android": '<svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.87 3.23A11.43 11.43 0 0 0 12 8c-1.74 0-3.36.4-4.75 1.05L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>',
+    "windows": '<svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg>',
+    "linux": '<svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg>',
+    "macos": '<svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg>',
+}
+
+
 def apk_badge(a):
     """Subtle 'APK' tag on listing cards; '' when the app has no known APK."""
     if not a.get("apk_url"):
         return ""
     bits = [b for b in (a.get("apk_version"), fmt_size(a.get("apk_size"))) if b]
     tip = "Possui instalador Android (APK) — abra a página para baixar" + (f" ({' · '.join(bits)})" if bits else "")
-    return f'<span class="tag apk-tag" title="{esc(tip)}">⬇ APK</span>'
+    return f'<span class="tag apk-tag" title="{esc(tip)}">{OS_SVGS["android"]} APK</span>'
 
 
 _DESKTOP_BADGE_META = (
-    ("windows", "win-tag", "🪟 Windows", "Possui instalador para Microsoft Windows"),
-    ("linux", "linux-tag", "🐧 Linux", "Possui instalador para Linux"),
-    ("macos", "mac-tag", "🍎 macOS", "Possui instalador para macOS"),
+    ("windows", "win-tag", f'{OS_SVGS["windows"]} Microsoft', "Possui instalador para Microsoft Windows"),
+    ("linux", "linux-tag", f'{OS_SVGS["linux"]} Linux', "Possui instalador para Linux"),
+    ("macos", "mac-tag", f'{OS_SVGS["macos"]} macOS', "Possui instalador para macOS"),
 )
 
 
@@ -290,7 +298,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 <script>try{{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}}catch(e){{}}</script>
 <title>{esc(title)}</title>
 <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
-{preload_home}<link rel="stylesheet" href="{root}style.css?v=20" onerror="this.onerror=null;this.href='{abs_root}style.css?v=20'">
+{preload_home}<link rel="stylesheet" href="{root}style.css?v=21" onerror="this.onerror=null;this.href='{abs_root}style.css?v=21'">
 <link rel="manifest" href="{root}manifest.json">
 <meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -582,7 +590,7 @@ def build_index(out, stats, apps):
   <div class="cat-rail" id="cat-rail" role="group" aria-label="Categorias da loja">
     <button type="button" class="cat-chip active" data-cat="">✨ Todos</button>
     <button type="button" class="cat-chip" data-cat="games">🎮 Jogos</button>
-    <button type="button" class="cat-chip" data-cat="android">📱 Android</button>
+    <button type="button" class="cat-chip" data-cat="android">{OS_SVGS["android"]} Android</button>
     <button type="button" class="cat-chip" data-cat="desktop">🖥️ Desktop</button>
     <button type="button" class="cat-chip" data-cat="ai">🤖 IA &amp; Agentes</button>
     <button type="button" class="cat-chip" data-cat="tools">🛠️ Ferramentas</button>
@@ -595,10 +603,10 @@ def build_index(out, stats, apps):
   <div class="store-controls">
     <div class="quick-filters" id="mode-filter" role="group" aria-label="Filtrar por sistema ou formato">
       <button type="button" class="q-chip active" data-mode="">Todos</button>
-      <button type="button" class="q-chip" data-mode="apk">⬇ Android (APK) <span class="n" id="mode-apk-count">{fmt(apk_count)}</span></button>
-      <button type="button" class="q-chip" data-mode="windows">🪟 Windows <span class="n" id="mode-win-count">{fmt(win_count)}</span></button>
-      <button type="button" class="q-chip" data-mode="linux">🐧 Linux <span class="n" id="mode-linux-count">{fmt(linux_count)}</span></button>
-      <button type="button" class="q-chip" data-mode="macos">🍎 macOS <span class="n" id="mode-mac-count">{fmt(mac_count)}</span></button>
+      <button type="button" class="q-chip" data-mode="apk">{OS_SVGS["android"]} Android (APK) <span class="n" id="mode-apk-count">{fmt(apk_count)}</span></button>
+      <button type="button" class="q-chip" data-mode="windows">{OS_SVGS["windows"]} Microsoft <span class="n" id="mode-win-count">{fmt(win_count)}</span></button>
+      <button type="button" class="q-chip" data-mode="linux">{OS_SVGS["linux"]} Linux <span class="n" id="mode-linux-count">{fmt(linux_count)}</span></button>
+      <button type="button" class="q-chip" data-mode="macos">{OS_SVGS["macos"]} macOS <span class="n" id="mode-mac-count">{fmt(mac_count)}</span></button>
       <button type="button" class="q-chip" data-mode="web">🌐 Web (Navegador) <span class="n" id="mode-web-count">{fmt(web_count)}</span></button>
       <button type="button" class="q-chip" data-mode="termux">&gt;_ Linha de comando <span class="n" id="mode-cli-count">{fmt(cli_count)}</span></button>
       <button type="button" class="q-chip" data-mode="fav">★ Biblioteca <span class="n" id="fav-count">0</span></button>
@@ -893,9 +901,9 @@ def _android_guide_html(a, releases_url, *, is_ai=False, readme=""):
 
 
 _OS_CARD_META = (
-    ("windows", "🪟", "Microsoft Windows", "Windows", "win-card"),
-    ("linux", "🐧", "Linux", "Linux", "linux-card"),
-    ("macos", "🍎", "macOS", "macOS", "mac-card"),
+    ("windows", OS_SVGS["windows"], "Microsoft Windows", "Microsoft", "win-card"),
+    ("linux", OS_SVGS["linux"], "Linux", "Linux", "linux-card"),
+    ("macos", OS_SVGS["macos"], "macOS", "macOS", "mac-card"),
 )
 
 
@@ -982,9 +990,9 @@ def _desktop_guides_html(a):
         f'<details class="install-help desktop-guides" id="desktop-guide">'
         f'<summary>Como instalar {esc(name)} no Windows, Linux e macOS</summary>'
         f'<ul class="os-guide-list">'
-        f'<li><strong>🪟 Microsoft Windows:</strong> {esc(win_txt)}</li>'
-        f'<li><strong>🐧 Linux:</strong> {esc(lin_txt)}</li>'
-        f'<li><strong>🍎 macOS:</strong> {esc(mac_txt)}</li>'
+        f'<li><strong>{OS_SVGS["windows"]} Microsoft Windows:</strong> {esc(win_txt)}</li>'
+        f'<li><strong>{OS_SVGS["linux"]} Linux:</strong> {esc(lin_txt)}</li>'
+        f'<li><strong>{OS_SVGS["macos"]} macOS:</strong> {esc(mac_txt)}</li>'
         f'</ul>'
         f'</details>'
     )
@@ -1221,7 +1229,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker (fast 3G/4G/5G) */
-const CACHE = "gh-hub-static-v20";
+const CACHE = "gh-hub-static-v21";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./auth.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
