@@ -1,12 +1,10 @@
-/* GitHub App Hub – compilado de IA (LLMs × Modelos de IA) */
+/* GitHub App Hub – compilado de IA (LLMs, Modelos, Agentes & Ferramentas, Hugging Face e IAs Grátis) */
 (function () {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ROOT = window.__ROOT__ || "../";
-  // No JS o __AI_DATA__ já vem embutido no HTML. Sem JS (ou se o runtime falhar),
-  // os cartões pré-renderizados permanecem na página.
-  const D = window.__AI_DATA__ || { categories: {}, items: [], updated_at: null };
+  const D = window.__AI_DATA__ || { categories: {}, items: [], free_ais: [], updated_at: null };
   if (!window.__AI_DATA__) {
     fetch(`${ROOT}data/ai-index.json`)
       .then((r) => (r.ok ? r.json() : fetch(`${ROOT}data/ai.json`).then((r2) => r2.json())))
@@ -14,9 +12,10 @@
       .catch(() => {});
   }
   const CAT_COLORS = {
-    texto: "#2f81f7", codigo: "#3fb950", vlm: "#bc8cff", slm: "#39c5cf",
+    texto: "#2f81f7", codigo: "#3fb950", vlm: "#bc8cff", slm: "#39c5cf", portugues: "#10b981",
     imagem: "#f778ba", visao: "#58a6ff", audio: "#d29922", video: "#ff7b72",
     embeddings: "#a5d6ff", rl: "#56d364",
+    agentes: "#f97316", local: "#06b6d4",
   };
 
   function fmt(n) { return Number(n || 0).toLocaleString("pt-BR"); }
@@ -24,22 +23,20 @@
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
-  function shortDate(iso) {
-    if (!iso) return "";
-    const d = new Date(iso);
-    return isNaN(d) ? "" : d.toLocaleDateString("pt-BR");
-  }
 
   const params = new URLSearchParams(location.search);
   const initTipo = params.get("tipo") || "";
-  const initGroup = params.get("grupo") || (initTipo && D.categories[initTipo]
+  const rawGroup = params.get("grupo") || (initTipo && D.categories[initTipo]
     ? D.categories[initTipo].group : "llm");
+  const validGroups = new Set(["llm", "model", "agent", "free"]);
 
   const state = {
-    group: initGroup === "model" ? "model" : "llm",
-    cat: initTipo && D.categories[initTipo] ? initTipo : "",
+    group: validGroups.has(rawGroup) ? rawGroup : "llm",
+    cat: initTipo && (D.categories[initTipo] || rawGroup === "free") ? initTipo : "",
     q: params.get("q") || "",
     sort: params.get("ordem") || "stars",
+    lic: params.get("lic") || "",
+    src: params.get("origem") || "",
     onlyApk: params.get("apk") === "1",
     onlyFav: params.get("fav") === "1",
     limit: 60,
@@ -55,8 +52,8 @@
     } catch (e) { return new Set(); }
   }
 
-  // itens fora do catálogo do grupo/categoria atual
   const items = Array.isArray(D.items) ? D.items : [];
+  const freeAis = Array.isArray(D.free_ais) ? D.free_ais : [];
 
   function catsOfGroup(g) {
     return Object.entries(D.categories || {})
@@ -68,7 +65,19 @@
     return {
       llm: items.filter((x) => x.group === "llm").length,
       model: items.filter((x) => x.group === "model").length,
+      agent: items.filter((x) => x.group === "agent").length,
+      free: freeAis.length,
     };
+  }
+
+  function filteredFree() {
+    const q = state.q.trim().toLowerCase();
+    return freeAis.filter((x) => {
+      if (state.cat && x.cat !== state.cat) return false;
+      if (!q) return true;
+      const hay = `${x.name} ${x.provider} ${x.cat} ${x.desc} ${x.limits} ${x.badge}`.toLowerCase();
+      return hay.includes(q);
+    });
   }
 
   function filtered() {
@@ -77,14 +86,17 @@
     let list = items.filter((x) => {
       if (x.group !== state.group) return false;
       if (state.cat && x.category !== state.cat) return false;
+      if (state.lic && (x.lic_tier || "unknown") !== state.lic) return false;
+      if (state.src && (x.source || "github") !== state.src) return false;
       if (state.onlyApk && !x.apk_url) return false;
       if (favs && !favs.has(x.full_name)) return false;
       if (!q) return true;
-      const hay = `${x.name} ${x.full_name} ${x.description || ""} ${(x.topics || []).join(" ")} ${x.language || ""}`.toLowerCase();
+      const hay = `${x.name} ${x.full_name} ${x.description || ""} ${(x.topics || []).join(" ")} ${x.language || ""} ${x.license || ""}`.toLowerCase();
       return hay.includes(q);
     });
     const sorters = {
       stars: (a, b) => (b.stars || 0) - (a.stars || 0),
+      downloads: (a, b) => ((b.downloads || 0) - (a.downloads || 0)) || ((b.stars || 0) - (a.stars || 0)),
       updated: (a, b) => String(b.pushed_at || "").localeCompare(String(a.pushed_at || "")),
       new: (a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")),
       name: (a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pt-BR"),
@@ -132,6 +144,7 @@
   }
 
   function installModeBadge(x) {
+    if (x.source === "huggingface") return "";
     let parts = "";
     if (x.apk_url) {
       const size = x.apk_size ? `${(x.apk_size / 1048576).toFixed(1).replace(".", ",")} MB` : "";
@@ -157,6 +170,13 @@
     return url;
   }
 
+  function licenseBadge(x) {
+    if (!x.lic_label) return "";
+    const tier = x.lic_tier || "unknown";
+    const tip = x.license ? `Licença: ${x.license} (${x.lic_label})` : x.lic_label;
+    return `<span class="tag lic-${esc(tier)}" title="${esc(tip)}">${esc(x.lic_label)}</span>`;
+  }
+
   function cardHTML(x, favs) {
     const lang = x.language
       ? `<span class="tag lang" style="--c:${(window.LANG_COLORS || {})[x.language] || "#888"}">${esc(x.language)}</span>` : "";
@@ -170,29 +190,72 @@
     const avatar = x.owner_avatar
       ? `<img src="${esc(avatarSrc(x.owner_avatar))}" alt="" width="46" height="46" loading="lazy" decoding="async">`
       : `<span class="app-monogram" aria-hidden="true">${initial}</span>`;
+    const isHf = x.source === "huggingface" || String(x.full_name || "").startsWith("hf/");
+    const hfTag = isHf ? `<span class="tag hf-tag" title="Publicado no Hugging Face">🤗 Hugging Face</span>` : "";
+    const metrics = isHf
+      ? `<span title="downloads no Hugging Face">⬇ ${fmt(x.downloads)}</span><span title="curtidas no Hugging Face">♥ ${fmt(x.likes || x.stars)}</span>`
+      : `<span title="estrelas">★ ${fmt(x.stars)}</span><span title="forks">⑂ ${fmt(x.forks)}</span>`;
+    const extLbl = isHf ? "Hugging Face ↗" : "Ver no GitHub ↗";
     return `<article class="card" data-fn="${esc(x.full_name)}">
-      <a class="card-top" href="${detailHref}" title="Abrir página de ${esc(x.name)} (detalhes, último release e APK)">
+      <a class="card-top" href="${detailHref}" title="Abrir página de ${esc(x.name)} (detalhes, licença e links)">
         ${avatar}
         <div><h3>${esc(x.name)}</h3><div class="muted">${esc(x.owner)}</div></div>
       </a>
       <p class="desc">${esc(desc)}</p>
       <div class="tags">
         <span class="tag" style="color:${color};border-color:${color}">${esc(catLabel)}</span>
-        ${installModeBadge(x)}${lang}${topics}
+        ${licenseBadge(x)}${hfTag}${installModeBadge(x)}${lang}${topics}
       </div>
       <div class="card-foot">
-        <span title="estrelas">★ ${fmt(x.stars)}</span>
-        <span title="forks">⑂ ${fmt(x.forks)}</span>
+        ${metrics}
         <span class="spacer"></span>
         <button type="button" class="btn tiny fav-btn${on ? " active" : ""}" data-fav="${esc(x.full_name)}" aria-pressed="${on ? "true" : "false"}" title="${on ? "Remover da biblioteca" : "Salvar na biblioteca"}">${on ? "★" : "☆"}</button>
         <a class="btn tiny tonal" href="${detailHref}">Ver detalhes</a>
-        <a class="btn tiny" href="${esc(x.html_url)}" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+        <a class="btn tiny" href="${esc(x.html_url)}" target="_blank" rel="noopener">${extLbl}</a>
+      </div></article>`;
+  }
+
+  function freeCardHTML(x) {
+    const initial = esc((x.name || "A").slice(0, 1).toUpperCase());
+    return `<article class="card">
+      <a class="card-top" href="${esc(x.url)}" target="_blank" rel="noopener" title="Abrir ${esc(x.name)} (site oficial)">
+        <span class="app-monogram" aria-hidden="true">${initial}</span>
+        <div><h3>${esc(x.name)}</h3><div class="muted">${esc(x.provider)}</div></div>
+      </a>
+      <p class="desc">${esc(x.desc)}</p>
+      <p class="free-limits"><strong>Limites:</strong> ${esc(x.limits)}</p>
+      <div class="tags">
+        <span class="tag lic-nc" title="Serviço proprietário com plano gratuito">🔴 Proprietária · Grátis</span>
+        <span class="tag">${esc(x.cat)}</span>
+        <span class="tag">${esc(x.badge)}</span>
+      </div>
+      <div class="card-foot">
+        <span class="muted">Plano gratuito oficial</span>
+        <span class="spacer"></span>
+        <a class="btn tiny primary" href="${esc(x.url)}" target="_blank" rel="noopener">Acessar ↗</a>
       </div></article>`;
   }
 
   function renderChips() {
     const box = $("#ai-cats");
     if (!box) return;
+    const info = $("#ai-cat-desc");
+    if (state.group === "free") {
+      const catCounts = {};
+      freeAis.forEach((x) => { catCounts[x.cat] = (catCounts[x.cat] || 0) + 1; });
+      const allActive = !state.cat ? "active" : "";
+      const parts = [`<button type="button" class="ai-chip ${allActive}" data-cat="">Todas <span class="n">${freeAis.length}</span></button>`];
+      Object.entries(catCounts).forEach(([cat, n]) => {
+        const act = state.cat === cat ? "active" : "";
+        parts.push(`<button type="button" class="ai-chip ${act}" data-cat="${esc(cat)}">${esc(cat)} <span class="n">${n}</span></button>`);
+      });
+      box.innerHTML = parts.join("");
+      if (info) {
+        info.textContent = "Serviços proprietários com plano gratuito oficial — ótimos para uso rápido no navegador ou celular sem instalar modelos pesados.";
+      }
+      return;
+    }
+
     const cats = catsOfGroup(state.group);
     const counts = {};
     items.forEach((x) => {
@@ -206,13 +269,15 @@
       parts.push(`<button type="button" class="ai-chip ${act}" data-cat="${esc(c.key)}" style="--cc:${col}" title="${esc(c.desc || "")}">${esc(c.label)} <span class="n">${counts[c.key] || 0}</span></button>`);
     });
     box.innerHTML = parts.join("");
-    const info = $("#ai-cat-desc");
     if (info) {
+      const groupDescs = {
+        llm: "LLMs são modelos de linguagem para chat, código, raciocínio, visão e modelos em português. Observe o semáforo de licença: 🟢 livre, 🟡 com condições, 🔴 não comercial.",
+        model: "Modelos de IA para imagem, vídeo, áudio/voz/música, visão computacional, embeddings e RL — incluindo lançamentos do GitHub e do Hugging Face.",
+        agent: "Agentes de programação, agentes de navegador e apps para rodar modelos de IA localmente no seu próprio computador.",
+      };
       info.textContent = state.cat && D.categories[state.cat]
         ? D.categories[state.cat].desc
-        : (state.group === "llm"
-            ? "LLMs são modelos de linguagem: recebem um texto (ou imagem) e devolvem texto — cobrindo chat, raciocínio, programação e visão."
-            : "Os demais modelos de IA recebem e devolvem outros tipos de dado: imagem, áudio, vídeo, vetores ou recompensas.");
+        : (groupDescs[state.group] || "");
     }
   }
 
@@ -222,16 +287,18 @@
 
   function renderTabs() {
     const gc = groupCounts();
-    const bLlm = $("#tab-llm"), bMod = $("#tab-model");
-    if (bLlm) {
-      bLlm.classList.toggle("active", state.group === "llm");
-      bLlm.setAttribute("aria-selected", state.group === "llm" ? "true" : "false");
-      bLlm.innerHTML = `LLMs <span class="n">${fmt(gc.llm)}</span>`;
-    }
-    if (bMod) {
-      bMod.classList.toggle("active", state.group === "model");
-      bMod.setAttribute("aria-selected", state.group === "model" ? "true" : "false");
-      bMod.innerHTML = `Modelos de IA <span class="n">${fmt(gc.model)}</span>`;
+    const tabs = [
+      ["#tab-llm", "llm", `LLMs <span class="n">${fmt(gc.llm)}</span>`],
+      ["#tab-model", "model", `Modelos de IA <span class="n">${fmt(gc.model)}</span>`],
+      ["#tab-agent", "agent", `🤖 Agentes &amp; Local <span class="n">${fmt(gc.agent)}</span>`],
+      ["#tab-free", "free", `✨ IAs Grátis <span class="n">${fmt(gc.free)}</span>`],
+    ];
+    for (const [sel, key, html] of tabs) {
+      const el = $(sel);
+      if (!el) continue;
+      el.classList.toggle("active", state.group === key);
+      el.setAttribute("aria-selected", state.group === key ? "true" : "false");
+      el.innerHTML = html;
     }
   }
 
@@ -240,38 +307,53 @@
     renderChips();
     const grid = $("#ai-grid");
     if (!grid) return;
-    const favs = getFavs();
-    const list = filtered();
-    const shown = list.slice(0, state.limit);
-    grid.innerHTML = shown.length
-      ? shown.map((x) => cardHTML(x, favs)).join("")
-      : `<p class="empty">${state.onlyFav
-        ? "Nenhum modelo favoritado neste grupo ainda. Toque em ☆ para salvar seus favoritos."
-        : 'Nenhum modelo corresponde a esse filtro. Tente outro termo de busca ou volte para "Todos os tipos".'}</p>`;
-    const rc = $("#ai-count");
-    if (rc) {
-      const plural = state.group === "llm" ? "LLMs" : "modelos";
-      rc.textContent = `${fmt(list.length)} ${plural} encontrado${list.length === 1 ? "" : "s"} — exibindo ${fmt(shown.length)}${list.length > shown.length ? ` de ${fmt(list.length)}` : ""}`;
-    }
-    const apkCountEl = $("#ai-apk-count");
-    if (apkCountEl) {
-      apkCountEl.textContent = fmt(items.filter((x) => x.group === state.group && x.apk_url).length);
-    }
-    const favCountEl = $("#ai-fav-count");
-    if (favCountEl) {
-      favCountEl.textContent = fmt(items.filter((x) => x.group === state.group && favs.has(x.full_name)).length);
-    }
+    const ctrl = $("#ai-controls");
     const more = $("#btn-more");
-    if (more) {
-      more.hidden = list.length <= state.limit;
-      more.textContent = `Mostrar mais ${fmt(list.length - state.limit)} ${state.group === "llm" ? "LLMs" : "modelos"}`;
+    const rc = $("#ai-count");
+
+    if (state.group === "free") {
+      if (ctrl) ctrl.hidden = true;
+      const list = filteredFree();
+      grid.innerHTML = list.length
+        ? list.map(freeCardHTML).join("")
+        : '<p class="empty">Nenhuma IA proprietária grátis corresponde à busca.</p>';
+      if (rc) rc.textContent = `${fmt(list.length)} IAs proprietárias com plano gratuito`;
+      if (more) more.hidden = true;
+    } else {
+      if (ctrl) ctrl.hidden = false;
+      const favs = getFavs();
+      const list = filtered();
+      const shown = list.slice(0, state.limit);
+      grid.innerHTML = shown.length
+        ? shown.map((x) => cardHTML(x, favs)).join("")
+        : `<p class="empty">${state.onlyFav
+          ? "Nenhum item favoritado neste grupo ainda. Toque em ☆ para salvar seus favoritos."
+          : 'Nenhum item corresponde a esse filtro. Tente limpar a busca ou mudar a licença/origem.'}</p>`;
+      if (rc) {
+        const plural = state.group === "llm" ? "LLMs" : (state.group === "agent" ? "agentes e ferramentas" : "modelos");
+        rc.textContent = `${fmt(list.length)} ${plural} encontrado${list.length === 1 ? "" : "s"} — exibindo ${fmt(shown.length)}${list.length > shown.length ? ` de ${fmt(list.length)}` : ""}`;
+      }
+      const apkCountEl = $("#ai-apk-count");
+      if (apkCountEl) {
+        apkCountEl.textContent = fmt(items.filter((x) => x.group === state.group && x.apk_url).length);
+      }
+      const favCountEl = $("#ai-fav-count");
+      if (favCountEl) {
+        favCountEl.textContent = fmt(items.filter((x) => x.group === state.group && favs.has(x.full_name)).length);
+      }
+      if (more) {
+        more.hidden = list.length <= state.limit;
+        more.textContent = `Mostrar mais ${fmt(list.length - state.limit)}`;
+      }
     }
-    // URL compartilhável (sem recarregar)
+
     const qs = new URLSearchParams();
     if (state.group !== "llm") qs.set("grupo", state.group);
     if (state.cat) qs.set("tipo", state.cat);
     if (state.q) qs.set("q", state.q);
     if (state.sort !== "stars") qs.set("ordem", state.sort);
+    if (state.lic) qs.set("lic", state.lic);
+    if (state.src) qs.set("origem", state.src);
     if (state.onlyApk) qs.set("apk", "1");
     if (state.onlyFav) qs.set("fav", "1");
     const url = location.pathname + (qs.toString() ? "?" + qs.toString() : "");
@@ -289,6 +371,16 @@
         clearTimeout(qTimer);
         qTimer = setTimeout(render, 150);
       });
+    }
+    const licEl = $("#ai-lic-filter");
+    if (licEl) {
+      licEl.value = state.lic;
+      licEl.addEventListener("change", (e) => { state.lic = e.target.value; state.limit = 60; render(); });
+    }
+    const srcEl = $("#ai-src-filter");
+    if (srcEl) {
+      srcEl.value = state.src;
+      srcEl.addEventListener("change", (e) => { state.src = e.target.value; state.limit = 60; render(); });
     }
     const apkEl = $("#ai-only-apk");
     if (apkEl) {
@@ -313,9 +405,11 @@
         });
       });
     }
-    const tL = $("#tab-llm"), tM = $("#tab-model");
-    if (tL) tL.addEventListener("click", () => { state.group = "llm"; state.cat = ""; state.limit = 60; render(); });
-    if (tM) tM.addEventListener("click", () => { state.group = "model"; state.cat = ""; state.limit = 60; render(); });
+    const tabMap = [["#tab-llm", "llm"], ["#tab-model", "model"], ["#tab-agent", "agent"], ["#tab-free", "free"]];
+    for (const [sel, key] of tabMap) {
+      const el = $(sel);
+      if (el) el.addEventListener("click", () => { state.group = key; state.cat = ""; state.limit = 60; render(); });
+    }
 
     document.addEventListener("click", (e) => {
       const chip = e.target.closest(".ai-chip");

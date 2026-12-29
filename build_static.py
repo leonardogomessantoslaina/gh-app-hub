@@ -1533,9 +1533,97 @@ def build_assets(out):
 
 
 # ---------------------------------------------------------------- compilado de IA
+FREE_PROPRIETARY_AIS = [
+    {
+        "name": "ChatGPT", "provider": "OpenAI", "cat": "Chat & Raciocínio",
+        "desc": "Assistente multimodal líder com acesso gratuito a chat, busca na web, análise de imagens/arquivos e modo de voz.",
+        "limits": "Limite diário de mensagens nos modelos mais avançados; plano pago amplia cota.",
+        "url": "https://chatgpt.com/", "badge": "Web · Android · iOS · Desktop",
+    },
+    {
+        "name": "Google Gemini", "provider": "Google", "cat": "Chat & Multimodal",
+        "desc": "IA multimodal do Google integrada a texto, imagem, áudio e pesquisa; ótima para português e contexto longo.",
+        "limits": "Uso gratuito generoso na web e app; recursos Pro/Deep Research têm cota diária.",
+        "url": "https://gemini.google.com/", "badge": "Web · Android · iOS",
+    },
+    {
+        "name": "Google AI Studio", "provider": "Google", "cat": "Desenvolvedores & API",
+        "desc": "Ambiente gratuito para testar modelos Gemini com janela de contexto enorme, áudio, vídeo e chave de API grátis.",
+        "limits": "Nível gratuito com limite de requisições por minuto (RPM).",
+        "url": "https://aistudio.google.com/", "badge": "Web · API Grátis",
+    },
+    {
+        "name": "Claude", "provider": "Anthropic", "cat": "Chat & Código",
+        "desc": "Destaque em escrita natural, raciocínio cuidadoso, leitura de documentos longos e programação (Artifacts).",
+        "limits": "Cota de mensagens renovada a cada poucas horas no plano grátis.",
+        "url": "https://claude.ai/", "badge": "Web · Android · iOS · Desktop",
+    },
+    {
+        "name": "DeepSeek Chat", "provider": "DeepSeek", "cat": "Chat & Raciocínio",
+        "desc": "Chat gratuito oficial com modelos DeepSeek (raciocínio profundo e busca web) sem paywall rígido.",
+        "limits": "Servidores podem oscilar em horários de pico; dados hospedados na China.",
+        "url": "https://chat.deepseek.com/", "badge": "Web · Android · iOS",
+    },
+    {
+        "name": "Perplexity", "provider": "Perplexity AI", "cat": "Pesquisa na Web",
+        "desc": "Motor de resposta com busca em tempo real e citações clicáveis para cada afirmação.",
+        "limits": "Buscas padrão ilimitadas; pesquisas Pro têm cota diária gratuita.",
+        "url": "https://www.perplexity.ai/", "badge": "Web · Android · iOS",
+    },
+    {
+        "name": "NotebookLM", "provider": "Google", "cat": "Estudo & Documentos",
+        "desc": "Envie PDFs, sites e vídeos do YouTube para estudar com resumos, perguntas fiéis às fontes e podcasts gerados por IA.",
+        "limits": "Gratuito com limite de fontes por caderno e gerações diárias de áudio.",
+        "url": "https://notebooklm.google.com/", "badge": "Web · Android · iOS",
+    },
+    {
+        "name": "GitHub Copilot Free", "provider": "GitHub / Microsoft", "cat": "Programação",
+        "desc": "Autocompletar e chat de código integrados diretamente ao VS Code, JetBrains e GitHub.",
+        "limits": "Plano gratuito inclui cota mensal de completações e mensagens de chat.",
+        "url": "https://github.com/features/copilot", "badge": "VS Code · JetBrains · Web",
+    },
+    {
+        "name": "Le Chat", "provider": "Mistral AI", "cat": "Chat & Velocidade",
+        "desc": "Assistente europeu ultrarrápido com busca web, geração de imagens e Canvas interativo.",
+        "limits": "Plano gratuito generoso com limite diário em geração de imagens/pesquisa.",
+        "url": "https://chat.mistral.ai/", "badge": "Web · Android · iOS",
+    },
+    {
+        "name": "Qwen Chat", "provider": "Alibaba Cloud", "cat": "Chat & Código",
+        "desc": "Interface oficial gratuita dos modelos Qwen para chat, código, visão, documentos e geração de mídia.",
+        "limits": "Gratuito com conta; limites variam por recurso.",
+        "url": "https://chat.qwen.ai/", "badge": "Web · App",
+    },
+    {
+        "name": "Kimi", "provider": "Moonshot AI", "cat": "Chat & Contexto Longo",
+        "desc": "Forte em leitura de arquivos extensos, código e raciocínio passo a passo.",
+        "limits": "Uso gratuito com conta; recursos avançados têm cota diária.",
+        "url": "https://www.kimi.com/", "badge": "Web · Android · iOS",
+    },
+    {
+        "name": "Grok", "provider": "xAI", "cat": "Chat & Imagem",
+        "desc": "Assistente com acesso a informações em tempo real e geração de imagens integrada.",
+        "limits": "Plano grátis com limite de mensagens e imagens por janela de tempo.",
+        "url": "https://grok.com/", "badge": "Web · Android · iOS",
+    },
+    {
+        "name": "Suno", "provider": "Suno AI", "cat": "Áudio & Música",
+        "desc": "Cria músicas completas com letra e vocal em português a partir de uma descrição simples.",
+        "limits": "Créditos diários grátis (~10 músicas/dia); uso não comercial no plano free.",
+        "url": "https://suno.com/", "badge": "Web · Android · iOS",
+    },
+    {
+        "name": "Meta AI", "provider": "Meta", "cat": "Chat & Imagem",
+        "desc": "Assistente baseado na família Llama integrado à web e ao WhatsApp/Instagram com geração rápida de imagens.",
+        "limits": "Gratuito sem limite rígido de mensagens.",
+        "url": "https://www.meta.ai/", "badge": "Web · WhatsApp",
+    },
+]
+
+
 def build_ai(out, apk_map=None):
-    """Gera a página compilada de IA (LLMs × Modelos de IA) e páginas de detalhe."""
-    from ai_ingest import CATEGORIES
+    """Gera a página compilada de IA (LLMs, Modelos, Agentes & Ferramentas, Hugging Face e IAs Grátis)."""
+    from ai_ingest import CATEGORIES, classify_license
     state_path = os.path.join(BASE, "ai_state.json")
     state = {"items": {}, "updated_at": None}
     if os.path.isfile(state_path):
@@ -1548,6 +1636,9 @@ def build_ai(out, apk_map=None):
     for r in items_list:
         fn = r.get("full_name")
         extra = (apk_map or {}).get(fn, {})
+        lic = r.get("license")
+        lic_tier, lic_label = classify_license(lic, fn or "", r.get("description") or "")
+        src = r.get("source") or ("huggingface" if str(fn or "").startswith("hf/") else "github")
         items.append({
             "full_name": fn,
             "name": r.get("name"),
@@ -1557,7 +1648,12 @@ def build_ai(out, apk_map=None):
             "homepage": r.get("homepage") or extra.get("homepage") or "",
             "owner_avatar": r.get("owner_avatar"),
             "language": r.get("language"),
-            "license": r.get("license"),
+            "license": lic,
+            "lic_tier": lic_tier,
+            "lic_label": lic_label,
+            "source": src,
+            "downloads": int(r.get("downloads") or 0),
+            "likes": int(r.get("likes") or 0),
             "topics": (r.get("topics") or [])[:8],
             "stars": r.get("stars") or 0,
             "forks": r.get("forks") or 0,
@@ -1585,11 +1681,15 @@ def build_ai(out, apk_map=None):
     items.sort(key=lambda x: -(x.get("stars") or 0))
 
     llm_n = sum(1 for x in items if x["group"] == "llm")
-    model_n = len(items) - llm_n
+    model_n = sum(1 for x in items if x["group"] == "model")
+    agent_n = sum(1 for x in items if x["group"] == "agent")
+    hf_n = sum(1 for x in items if x.get("source") == "huggingface")
+    free_n = len(FREE_PROPRIETARY_AIS)
     ai_apk_n = sum(1 for x in items if x.get("apk_url"))
     payload = {
         "updated_at": state.get("updated_at"),
         "categories": CATEGORIES,
+        "free_ais": FREE_PROPRIETARY_AIS,
         "items": items,
     }
 
@@ -1598,12 +1698,14 @@ def build_ai(out, apk_map=None):
   <div class="store-head-top">
     <div>
       <h1>Compilado de IA</h1>
-      <p class="muted" style="margin:0">LLMs e modelos open source de imagem, voz, vídeo, visão e código.</p>
+      <p class="muted" style="margin:0">LLMs (incl. Português), modelos de imagem/vídeo/áudio, agentes open source, Hugging Face e IAs proprietárias grátis.</p>
     </div>
     <div class="store-kpis">
       <span class="store-kpi"><b>{llm_n}</b> LLMs</span>
       <span class="store-kpi"><b>{model_n}</b> modelos</span>
-      <span class="store-kpi"><b>{len(CATEGORIES)}</b> categorias</span>
+      <span class="store-kpi"><b>{agent_n}</b> agentes</span>
+      <span class="store-kpi"><b>{hf_n}</b> 🤗 HF</span>
+      <span class="store-kpi"><b>{free_n}</b> grátis</span>
     </div>
   </div>
 
@@ -1611,25 +1713,39 @@ def build_ai(out, apk_map=None):
     <span class="search-ico" aria-hidden="true">🔍</span>
     <label for="ai-q" class="sr-only">Buscar no compilado de IA</label>
     <input id="ai-q" type="search" autocomplete="off" spellcheck="false"
-           placeholder="Buscar LLMs, modelos de imagem, voz, vídeo ou organização…"
+           placeholder="Buscar LLMs, agentes, Hugging Face, áudio, vídeo ou IAs grátis…"
            aria-label="Buscar no compilado de IA">
   </div>
 
-  <div class="ai-tabs" role="tablist" aria-label="Grupos de modelos de IA">
+  <div class="ai-tabs" role="tablist" aria-label="Grupos do compilado de IA">
     <button type="button" id="tab-llm" class="ai-tab active" role="tab" aria-selected="true"></button>
     <button type="button" id="tab-model" class="ai-tab" role="tab" aria-selected="false"></button>
+    <button type="button" id="tab-agent" class="ai-tab" role="tab" aria-selected="false"></button>
+    <button type="button" id="tab-free" class="ai-tab" role="tab" aria-selected="false"></button>
   </div>
 
   <div class="ai-cats" id="ai-cats" role="group" aria-label="Filtrar por tipo de modelo"></div>
   <p class="muted" id="ai-cat-desc" style="margin:8px 0 12px"></p>
 
-  <div class="store-controls">
+  <div class="store-controls" id="ai-controls">
     <div class="filter-row">
+      <select id="ai-lic-filter" class="meta-select" aria-label="Filtrar por licença">
+        <option value="">⚖️ Licença: todas</option>
+        <option value="free">🟢 Livre (open source)</option>
+        <option value="cond">🟡 Com condições (open weight)</option>
+        <option value="nc">🔴 Não comercial</option>
+      </select>
+      <select id="ai-src-filter" class="meta-select" aria-label="Filtrar por origem">
+        <option value="">🌐 Origem: todas</option>
+        <option value="github">GitHub</option>
+        <option value="huggingface">🤗 Hugging Face</option>
+      </select>
       <label class="apk-filter"><input type="checkbox" id="ai-only-apk"> Só com APK (<span id="ai-apk-count">{fmt(ai_apk_n)}</span>)</label>
       <label class="apk-filter"><input type="checkbox" id="ai-only-fav"> ★ Biblioteca (<span id="ai-fav-count">0</span>)</label>
     </div>
     <div class="seg" id="ai-sort" role="group" aria-label="Ordenar por">
       <button type="button" data-sort="stars" class="active">Em alta</button>
+      <button type="button" data-sort="downloads">Downloads</button>
       <button type="button" data-sort="updated">Atualizados</button>
       <button type="button" data-sort="new">Novos</button>
       <button type="button" data-sort="name">A–Z</button>
@@ -1646,10 +1762,10 @@ def build_ai(out, apk_map=None):
 """
     extra_css = """
 <style>
-.ai-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.ai-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .ai-tab{background:var(--panel);color:var(--muted);border:1px solid var(--border);
-  border-radius:12px;padding:10px 16px;font-size:clamp(0.92rem, 0.88rem + 0.25vw, 1rem);
-  font-weight:600;cursor:pointer;flex:1 1 160px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  border-radius:12px;padding:9px 14px;font-size:clamp(0.86rem, 0.82rem + 0.22vw, 0.96rem);
+  font-weight:600;cursor:pointer;flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .ai-tab.active{color:var(--text);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .ai-tab .n{display:inline-block;font-size:12px;background:var(--panel-2);
   padding:1px 8px;border-radius:14px}
@@ -1659,6 +1775,17 @@ def build_ai(out, apk_map=None):
 .ai-chip:hover{border-color:var(--cc, var(--accent))}
 .ai-chip.active{color:var(--text);border-color:var(--cc, var(--accent));background:var(--panel-2)}
 .ai-chip .n{color:var(--muted);font-size:11px;margin-left:2px}
+.tag.lic-free{color:#34d399;border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.1)}
+.tag.lic-cond{color:#fbbf24;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.1)}
+.tag.lic-nc{color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.1)}
+.tag.hf-tag{color:#facc15;border-color:rgba(250,204,21,.45);background:rgba(250,204,21,.1)}
+@media (prefers-color-scheme: light){
+  .tag.lic-free{color:#047857}
+  .tag.lic-cond{color:#b45309}
+  .tag.lic-nc{color:#b91c1c}
+  .tag.hf-tag{color:#a16207}
+}
+.free-limits{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
 </style>
 """
     compact_ai = []
@@ -1678,6 +1805,12 @@ def build_ai(out, apk_map=None):
             "homepage": x.get("homepage") or "",
             "owner_avatar": av,
             "language": x.get("language"),
+            "license": x.get("license") or "",
+            "lic_tier": x.get("lic_tier") or "unknown",
+            "lic_label": x.get("lic_label") or "",
+            "source": x.get("source") or "github",
+            "downloads": x.get("downloads") or 0,
+            "likes": x.get("likes") or 0,
             "topics": (x.get("topics") or [])[:5],
             "stars": x.get("stars") or 0,
             "forks": x.get("forks") or 0,
@@ -1699,25 +1832,26 @@ def build_ai(out, apk_map=None):
     compact_payload = {
         "updated_at": state.get("updated_at"),
         "categories": CATEGORIES,
+        "free_ais": FREE_PROPRIETARY_AIS,
         "items": compact_ai,
     }
     data_json = json.dumps(compact_payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")
     body = f"<script>window.__AI_DATA__ = {data_json};</script>\n" + body
     ai_desc = (
-        f"Compilado open source com {llm_n} LLMs e {model_n} modelos de IA para texto, código, "
-        f"imagem, voz, vídeo e visão computacional no GitHub App Hub."
+        f"Compilado de IA com {llm_n} LLMs, {model_n} modelos, {agent_n} agentes/ferramentas open source, "
+        f"{hf_n} modelos do Hugging Face e {free_n} IAs proprietárias com plano grátis."
     )
     ai_ld = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "Compilado de IA — LLMs e Modelos de IA",
+        "name": "Compilado de IA — LLMs, Modelos, Agentes e IAs Grátis",
         "url": site_base_url() + "ia/",
         "inLanguage": "pt-BR",
         "description": ai_desc,
     }
     html = _base_html(
         "../",
-        "Compilado de IA — LLMs e Modelos de IA · GitHub App Hub",
+        "Compilado de IA — LLMs, Modelos, Agentes e IAs Grátis · GitHub App Hub",
         body,
         extra_head=extra_css,
         page="ai",
@@ -1745,25 +1879,27 @@ def build_ai(out, apk_map=None):
 
     # página dedicada para cada modelo/app do compilado de IA
     for x in items:
-        if not x.get("full_name"):
+        fn = x.get("full_name")
+        if not fn:
             continue
         detail = dict(x)
         detail["last_pushed"] = x.get("pushed_at")
         detail["snapshots"] = [{"at": p[0], "stars": p[1]} for p in (x.get("history") or []) if len(p) >= 2]
         detail["langs"] = []
         cat_label = (CATEGORIES.get(x.get("category")) or {}).get("label") or x.get("category")
+        depth = len(fn.strip("/").split("/"))
         build_detail(
             out,
             detail,
             page="ai",
-            back_href="../../../index.html",
+            back_href=("../" * (depth + 1)) + "index.html",
             back_label="← Voltar ao compilado de IA",
-            rel_root="../../../../",
+            rel_root="../" * (depth + 2),
             subdir=os.path.join("ia", "app"),
             cat_label=cat_label,
         )
 
-    print(f"compilado de IA em {out}/ia/index.html: {len(items)} itens (LLMs={llm_n}, modelos={model_n})")
+    print(f"compilado de IA em {out}/ia/index.html: {len(items)} itens (LLMs={llm_n}, modelos={model_n}, agentes={agent_n}, HF={hf_n}, gratis={free_n})")
 
 
 def build_feed(out, apps, generated_at=None):
@@ -2264,13 +2400,23 @@ def prerender(out):
 def _ai_card(x, cats):
     """Cartão da página de IA (mesmo markup do ai_site.js)."""
     colors = {"texto": "#2f81f7", "codigo": "#3fb950", "vlm": "#bc8cff", "slm": "#39c5cf",
-              "imagem": "#f778ba", "visao": "#58a6ff", "audio": "#d29922", "video": "#ff7b72",
-              "embeddings": "#a5d6ff", "rl": "#56d364"}
+              "portugues": "#10b981", "imagem": "#f778ba", "visao": "#58a6ff", "audio": "#d29922",
+              "video": "#ff7b72", "embeddings": "#a5d6ff", "rl": "#56d364",
+              "agentes": "#f97316", "local": "#06b6d4"}
     lang = (f'<span class="tag lang" style="--c:{LANG_COLORS.get(x.get("language"), "#888")}">'
             f'{esc(x.get("language"))}</span>' if x.get("language") else "")
     lab = (cats.get(x.get("category")) or {}).get("label") or x.get("category") or ""
     col = colors.get(x.get("category"), "#2f81f7")
-    topics = "".join(f'<span class="tag">#{esc(t)}</span>' for t in (x.get("topics") or [])[:3])
+    lic_tier = x.get("lic_tier") or ""
+    lic_label = x.get("lic_label") or ""
+    lic_raw = x.get("license") or ""
+    lic_tag = (
+        f'<span class="tag lic-{esc(lic_tier)}" title="Licença: {esc(lic_raw or lic_label)}">{esc(lic_label)}</span>'
+        if lic_label else ""
+    )
+    is_hf = x.get("source") == "huggingface" or str(x.get("full_name") or "").startswith("hf/")
+    hf_tag = '<span class="tag hf-tag" title="Publicado no Hugging Face">🤗 Hugging Face</span>' if is_hf else ""
+    topics = "".join(f'<span class="tag">#{esc(t)}</span>' for t in (x.get("topics") or [])[:2])
     desc = x.get("description") or ""
     dd = esc(desc[:170]) + ("…" if len(desc) > 170 else "")
     initial = esc(((x.get("name") or x.get("full_name") or "I")[:1]).upper())
@@ -2281,16 +2427,27 @@ def _ai_card(x, cats):
           if av_url else f'<span class="app-monogram" aria-hidden="true">{initial}</span>')
     fn = x.get("full_name") or ""
     detail_href = f'../ia/app/{esc(fn)}/index.html'
+    if is_hf:
+        metrics_html = (
+            f'<span title="downloads no Hugging Face">⬇ {fmt(x.get("downloads"))}</span>'
+            f'<span title="curtidas no Hugging Face">♥ {fmt(x.get("likes") or x.get("stars"))}</span>'
+        )
+        ext_lbl = "Hugging Face ↗"
+    else:
+        metrics_html = (
+            f'<span title="estrelas">★ {fmt(x.get("stars"))}</span>'
+            f'<span title="forks">⑂ {fmt(x.get("forks"))}</span>'
+        )
+        ext_lbl = "Ver no GitHub ↗"
     return (f'<article class="card" data-fn="{esc(fn)}">'
             f'<a class="card-top" href="{detail_href}" title="Abrir página de {esc(x.get("name"))} (detalhes, último release e APK)">{av}'
             f'<div><h3>{esc(x.get("name"))}</h3><div class="muted">{esc(x.get("owner"))}</div></div></a>'
             f'<p class="desc">{dd}</p><div class="tags"><span class="tag" style="color:{col};border-color:{col}">'
-            f'{esc(lab)}</span>{install_mode_badge(x)}{lang}{topics}</div>'
-            f'<div class="card-foot"><span title="estrelas">★ {fmt(x.get("stars"))}</span>'
-            f'<span title="forks">⑂ {fmt(x.get("forks"))}</span><span class="spacer"></span>'
+            f'{esc(lab)}</span>{lic_tag}{hf_tag}{install_mode_badge(x)}{lang}{topics}</div>'
+            f'<div class="card-foot">{metrics_html}<span class="spacer"></span>'
             f'<button type="button" class="btn tiny fav-btn" data-fav="{esc(fn)}" aria-pressed="false" title="Salvar na biblioteca">☆</button>'
             f'<a class="btn tiny tonal" href="{detail_href}">Ver detalhes</a>'
-            f'<a class="btn tiny" href="{esc(x.get("html_url"))}" target="_blank" rel="noopener">Ver no GitHub ↗</a>'
+            f'<a class="btn tiny" href="{esc(x.get("html_url"))}" target="_blank" rel="noopener">{ext_lbl}</a>'
             f'</div></article>')
 
 

@@ -872,6 +872,45 @@ class MultiPlatformDesktop(unittest.TestCase):
             self.assertIn("/termos/", sm_xml)
             self.assertIn(f"/app/{self.DESKTOP_APP['full_name']}/", sm_xml)
 
+    def test_ai_licenses_agents_hf_and_free_ais(self):
+        import ai_ingest as ai
+        self.assertEqual(ai.classify_license("MIT")[0], "free")
+        self.assertEqual(ai.classify_license("Apache-2.0")[0], "free")
+        self.assertEqual(ai.classify_license("NOASSERTION", "fishaudio/fish-speech")[0], "cond")
+        self.assertEqual(ai.classify_license("other", "MiniMaxAI/MiniMax-H3")[0], "cond")
+        self.assertEqual(ai.classify_license("cc-by-nc-4.0")[0], "nc")
+        self.assertEqual(ai.classify_license("other", "hf/black-forest-labs/FLUX.1-dev")[0], "nc")
+
+        self.assertEqual(ai.classify({"full_name": "Aider-AI/aider"}, "llm", "texto"), ("agent", "agentes"))
+        self.assertEqual(ai.classify({"full_name": "ollama/ollama"}, "llm", "texto"), ("agent", "local"))
+        self.assertEqual(ai.classify({"full_name": "hf/TucanoBR/Tucano-2b4-Instruct"}, "llm", "texto"), ("llm", "portugues"))
+
+        hf_it, g, c = ai._hf_record_to_item({
+            "id": "Amazon-FMR/Ergo",
+            "downloads": 96103,
+            "likes": 3466,
+            "pipeline_tag": "text-generation",
+            "tags": ["license:apache-2.0", "transformers"],
+            "library_name": "transformers",
+        })
+        self.assertEqual(hf_it["source"], "huggingface")
+        self.assertEqual(hf_it["full_name"], "hf/Amazon-FMR/Ergo")
+        self.assertEqual(hf_it["license"], "apache-2.0")
+        self.assertEqual(hf_it["downloads"], 96103)
+        self.assertEqual((g, c), ("llm", "texto"))
+
+        with tempfile.TemporaryDirectory() as out:
+            bs.build_ai(out)
+            with open(os.path.join(out, "ia", "index.html"), encoding="utf-8") as f:
+                ia_html = f.read()
+            self.assertIn('id="tab-agent"', ia_html)
+            self.assertIn('id="tab-free"', ia_html)
+            self.assertIn('id="ai-lic-filter"', ia_html)
+            self.assertIn('id="ai-src-filter"', ia_html)
+            with open(os.path.join(out, "data", "ai-index.json"), encoding="utf-8") as f:
+                ia_data = json.load(f)
+            self.assertGreaterEqual(len(ia_data.get("free_ais") or []), 10)
+
 
 if __name__ == "__main__":
     unittest.main()
