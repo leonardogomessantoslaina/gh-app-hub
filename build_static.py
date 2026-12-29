@@ -162,7 +162,7 @@ def apk_badge(a):
 
 
 _DESKTOP_BADGE_META = (
-    ("windows", "win-tag", f'{OS_SVGS["windows"]} Microsoft', "Possui instalador para Microsoft Windows"),
+    ("windows", "win-tag", f'{OS_SVGS["windows"]} Microsoft', "Possui instalador para Microsoft"),
     ("linux", "linux-tag", f'{OS_SVGS["linux"]} Linux', "Possui instalador para Linux"),
     ("macos", "mac-tag", f'{OS_SVGS["macos"]} macOS', "Possui instalador para macOS"),
 )
@@ -298,7 +298,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 <script>try{{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}}catch(e){{}}</script>
 <title>{esc(title)}</title>
 <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
-{preload_home}<link rel="stylesheet" href="{root}style.css?v=21" onerror="this.onerror=null;this.href='{abs_root}style.css?v=21'">
+{preload_home}<link rel="stylesheet" href="{root}style.css?v=22" onerror="this.onerror=null;this.href='{abs_root}style.css?v=22'">
 <link rel="manifest" href="{root}manifest.json">
 <meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -352,7 +352,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
     <strong>GitHub App Hub</strong>
     <span class="ver-pill" id="app-version">v{esc(APP_VERSION)}</span>
     <span aria-hidden="true">·</span>
-    <span>Loja open source para Android, Windows, Linux e macOS</span>
+    <span>Loja open source para Android, Microsoft, Linux e macOS</span>
   </div>
   <div class="footer-right">
     <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
@@ -370,7 +370,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
     <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
   </div>
   <div class="about-body">
-    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft Windows</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
     <dl class="about-facts">
       <div class="about-fact">
         <dt>Versão da aplicação</dt>
@@ -378,7 +378,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
       </div>
       <div class="about-fact">
         <dt>Plataformas</dt>
-        <dd>Android · Windows · Linux · macOS · Web</dd>
+        <dd>Android · Microsoft · Linux · macOS · Web</dd>
       </div>
       <div class="about-fact">
         <dt>Atualização do catálogo</dt>
@@ -568,7 +568,7 @@ def build_index(out, stats, apps):
   <div class="store-head-top">
     <div>
       <h1 id="store-title">Explorar aplicativos</h1>
-      <p class="muted" id="store-subtitle" style="margin:0">Descubra e baixe instaladores para Android, Windows, Linux e macOS direto do GitHub.</p>
+      <p class="muted" id="store-subtitle" style="margin:0">Descubra e baixe instaladores para Android, Microsoft, Linux e macOS direto do GitHub.</p>
     </div>
     <div class="store-kpis">
       <span class="store-kpi"><b id="st-apps">{fmt(stats.get("apps"))}</b> apps</span>
@@ -901,7 +901,7 @@ def _android_guide_html(a, releases_url, *, is_ai=False, readme=""):
 
 
 _OS_CARD_META = (
-    ("windows", OS_SVGS["windows"], "Microsoft Windows", "Microsoft", "win-card"),
+    ("windows", OS_SVGS["windows"], "Microsoft", "Microsoft", "win-card"),
     ("linux", OS_SVGS["linux"], "Linux", "Linux", "linux-card"),
     ("macos", OS_SVGS["macos"], "macOS", "macOS", "mac-card"),
 )
@@ -988,9 +988,9 @@ def _desktop_guides_html(a):
 
     return (
         f'<details class="install-help desktop-guides" id="desktop-guide">'
-        f'<summary>Como instalar {esc(name)} no Windows, Linux e macOS</summary>'
+        f'<summary>Como instalar {esc(name)} no Microsoft, Linux e macOS</summary>'
         f'<ul class="os-guide-list">'
-        f'<li><strong>{OS_SVGS["windows"]} Microsoft Windows:</strong> {esc(win_txt)}</li>'
+        f'<li><strong>{OS_SVGS["windows"]} Microsoft:</strong> {esc(win_txt)}</li>'
         f'<li><strong>{OS_SVGS["linux"]} Linux:</strong> {esc(lin_txt)}</li>'
         f'<li><strong>{OS_SVGS["macos"]} macOS:</strong> {esc(mac_txt)}</li>'
         f'</ul>'
@@ -1024,7 +1024,7 @@ def _apk_download_box(a, releases_url):
         meta_parts = [p for p in (a.get("apk_name"), a.get("apk_version"), fmt_size(a.get("apk_size"))) if p]
         meta = " · ".join(meta_parts) if meta_parts else "Instalador Android oficial publicado no GitHub"
         return (f'<div id="apk-download-box" class="apk-download-box" data-os="android">'
-                f'<div><strong>📱 Baixar {esc(name)} para Android (.apk)</strong>'
+                f'<div><strong>{OS_SVGS["android"]} Baixar {esc(name)} para Android (.apk)</strong>'
                 f'<div class="muted">{esc(meta)}</div></div>'
                 f'{apk_button(a, cls="btn primary apk-btn apk-cta", with_name=True)}'
                 f'</div>')
@@ -1229,7 +1229,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker (fast 3G/4G/5G) */
-const CACHE = "gh-hub-static-v21";
+const CACHE = "gh-hub-static-v22";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./auth.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {

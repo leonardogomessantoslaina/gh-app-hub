@@ -111,7 +111,7 @@
   function detectDesktopBadges(x) {
     let out = "";
     if (x && x.pl && typeof x.pl === "object") {
-      if (x.pl.windows) out += `<span class="tag win-tag" title="Possui instalador para Microsoft Windows — abra a página para baixar">${OS_SVGS.windows} Microsoft</span>`;
+      if (x.pl.windows) out += `<span class="tag win-tag" title="Possui instalador para Microsoft — abra a página para baixar">${OS_SVGS.windows} Microsoft</span>`;
       if (x.pl.linux) out += `<span class="tag linux-tag" title="Possui instalador para Linux — abra a página para baixar">${OS_SVGS.linux} Linux</span>`;
       if (x.pl.macos) out += `<span class="tag mac-tag" title="Possui instalador para macOS — abra a página para baixar">${OS_SVGS.macos} macOS</span>`;
       return out;
@@ -120,7 +120,7 @@
     const names = assets.map((a) => String((a && a.name) || "").toLowerCase())
       .filter((n) => n && !/\.(sha256|sha512|md5|sig|asc|blockmap|yml|yaml|txt|json)$/.test(n));
     if (names.some((n) => !/(macos|darwin|linux|android)/.test(n) && (/\.(exe|msi|msix|appx)$/.test(n) || (/\.(zip|7z)$/.test(n) && /(windows|win64|win32|-win|_win|\.win|msvc)/.test(n))))) {
-      out += `<span class="tag win-tag" title="Possui instalador para Microsoft Windows — abra a página para baixar">${OS_SVGS.windows} Microsoft</span>`;
+      out += `<span class="tag win-tag" title="Possui instalador para Microsoft — abra a página para baixar">${OS_SVGS.windows} Microsoft</span>`;
     }
     if (names.some((n) => !/(windows|win64|win32|macos|darwin|android)/.test(n) && (/\.(appimage|deb|rpm|flatpak|snap)$/.test(n) || (/\.(tar\.gz|tar\.xz|tgz|zip)$/.test(n) && /(linux|ubuntu|debian|fedora)/.test(n))))) {
       out += `<span class="tag linux-tag" title="Possui instalador para Linux — abra a página para baixar">${OS_SVGS.linux} Linux</span>`;

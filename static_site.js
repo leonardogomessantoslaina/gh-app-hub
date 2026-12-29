@@ -549,7 +549,7 @@ function installModeBadge(a) {
   }
   if (plats.windows) {
     const bits = [plats.windows.fmt, fmtSize(plats.windows.size)].filter(Boolean).join(" · ");
-    parts += `<span class="tag win-tag" title="${esc(`Instalador Microsoft Windows${bits ? ` (${bits})` : ""}`)}">${OS_SVGS.windows} Microsoft</span>`;
+    parts += `<span class="tag win-tag" title="${esc(`Instalador Microsoft${bits ? ` (${bits})` : ""}`)}">${OS_SVGS.windows} Microsoft</span>`;
   }
   if (plats.linux) {
     const bits = [plats.linux.fmt, fmtSize(plats.linux.size)].filter(Boolean).join(" · ");
@@ -605,7 +605,7 @@ function cardHTML(a, favs, rank) {
 
 function syncStoreHeaderUI() {
   const titles = {
-    explore: ["Explorar aplicativos", "Descubra e baixe instaladores para Android, Windows, Linux e macOS direto do GitHub."],
+    explore: ["Explorar aplicativos", "Descubra e baixe instaladores para Android, Microsoft, Linux e macOS direto do GitHub."],
     charts: ["Top Charts", "Os projetos mais populares e em destaque no momento, classificados por estrelas."],
     library: ["Minha Biblioteca", "Seus aplicativos salvos para acompanhar releases e instalar quando quiser."],
   };
@@ -865,7 +865,7 @@ function render() {
   if (rc) {
     const modeNames = {
       apk: "Android (APK)",
-      windows: "Microsoft Windows",
+      windows: "Microsoft",
       linux: "Linux",
       macos: "macOS",
       web: "Web (Navegador)",
@@ -874,7 +874,7 @@ function render() {
     };
     const catNames = {
       games: "🎮 Jogos",
-      android: "📱 Android",
+      android: "Android",
       desktop: "🖥️ Desktop",
       ai: "🤖 IA & Agentes",
       tools: "🛠️ Ferramentas",
@@ -1600,7 +1600,7 @@ function renderReleaseContent(rel, releasesUrl) {
 }
 
 const OS_CARD_META = [
-  ["windows", "Microsoft Windows", "Microsoft", "win-card"],
+  ["windows", "Microsoft", "Microsoft", "win-card"],
   ["linux", "Linux", "Linux", "linux-card"],
   ["macos", "macOS", "macOS", "mac-card"],
 ];
@@ -1977,14 +1977,17 @@ async function setupSimilarApps(app) {
     foot.append(st);
 
     const cPlats = getAppPlatforms(item);
-    const osIcons = [];
-    if (item.apk_url) osIcons.push("⬇ APK");
-    if (cPlats.windows) osIcons.push("🪟");
-    if (cPlats.linux) osIcons.push("🐧");
-    if (cPlats.macos) osIcons.push("🍎");
-    if (osIcons.length) {
+    const osKeys = [];
+    if (item.apk_url) osKeys.push("android");
+    if (cPlats.windows) osKeys.push("windows");
+    if (cPlats.linux) osKeys.push("linux");
+    if (cPlats.macos) osKeys.push("macos");
+    if (osKeys.length) {
       const osSpan = document.createElement("span");
-      osSpan.textContent = osIcons.join(" ");
+      osSpan.style.display = "inline-flex";
+      osSpan.style.alignItems = "center";
+      osSpan.style.gap = "5px";
+      for (const k of osKeys) appendOsSvg(osSpan, k);
       foot.append(osSpan);
     }
     if (item.language) {
@@ -2635,7 +2638,7 @@ function updateAboutCatalogStats(feed) {
   const parts = [];
   if (feed.total_apps != null) parts.push(`${fmt(feed.total_apps)} apps`);
   if (feed.total_apk != null) parts.push(`${fmt(feed.total_apk)} APKs`);
-  if (feed.total_windows != null) parts.push(`${fmt(feed.total_windows)} Windows`);
+  if (feed.total_windows != null) parts.push(`${fmt(feed.total_windows)} Microsoft`);
   if (feed.total_linux != null) parts.push(`${fmt(feed.total_linux)} Linux`);
   if (feed.total_macos != null) parts.push(`${fmt(feed.total_macos)} macOS`);
   if (parts.length) el.textContent = parts.join(" · ");

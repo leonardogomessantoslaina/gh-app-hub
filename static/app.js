@@ -23,7 +23,7 @@ function installModeBadge(a) {
     const size = a.apk_size ? `${(a.apk_size / 1048576).toFixed(1).replace(".", ",")} MB` : "";
     const bits = [a.apk_version, size].filter(Boolean).join(" · ");
     const tip = `Possui instalador Android (APK) — abra a página para baixar${bits ? ` (${bits})` : ""}`;
-    return `<span class="tag apk-tag" title="${esc(tip)}">⬇ APK</span>`;
+    return `<span class="tag apk-tag" title="${esc(tip)}"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.87 3.23A11.43 11.43 0 0 0 12 8c-1.74 0-3.36.4-4.75 1.05L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> APK</span>`;
   }
   if (isWebApp(a)) {
     return `<span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — não precisa de APK">🌐 Web (Navegador)</span>`;
