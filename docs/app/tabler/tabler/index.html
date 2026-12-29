@@ -64,7 +64,7 @@
         <div>
           <h1>tabler</h1>
           <div class="muted">tabler · tabler/tabler</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">@tabler/core@1.8.7</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,13 +88,49 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão @tabler/core@1.8.7</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/tabler/tabler/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar tabler como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://tabler.io" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir tabler no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de tabler aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar tabler no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search tabler) ou clonar via PowerShell/Git: git clone https://github.com/tabler/tabler.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/tabler/tabler.git (TypeScript)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search tabler) ou rode via Terminal: git clone https://github.com/tabler/tabler.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/tabler/tabler/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">@tabler/core@1.8.7</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/tabler/tabler/releases/tag/%40tabler/core%401.8.7" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Tabler v1.8.7</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## Core changes
+
+- efde322: Fixed an empty `clipboard` button when it is disposed while it shows the copied state.
+- d639149: Fixed a `Combobox` on a `&lt;button&gt;` ignoring a form reset.
+- d639149: Fixed the search field of a `Combobox` with `container` losing focus inside a modal or an offcanvas.
+- d639149: Fixed validation styles of `.phone-input`, `.otp` and combobox in `.was-validated` and `data-bs-validate` forms.
+- 49278f9: Fixed `Datepicker` popup opening behind a modal or offcanvas, where its days could not be clicked.
+- efde322: Fixed dropdowns, comboboxes and datepickers staying open after the modal or `offcanvas` around them closes.
+- efde322: Fixed `dispose()` leaving an open or closing modal, `offcanvas` or dropdown visible on the page.
+- 49278f9: Fixed arrow keys in a `Combobox` list opening a dropdown placed next to it.
+- 49278f9: Fixed `Escape` in an open popover, tooltip or `Datepicker` also closing the modal or offcanvas around it.
+- efde322: Fixed `init()` adding controls twice to saved HTML with a number input, combobox, phone input or OTP field.
+- 0d49576: Fixed the extra space before the text of a combobox with only a trailing icon in `.input-icon`.
+- 0d49576: Fixed the arrow of a `.form-select` overlapping the trailing icon in `.input-icon`.
+- 0d49576: Fixed the validation icon overlapping the trailing icon of a field in `.input-icon`.
+- 46f59f3: Fixed `.mockup-browser` cutting off tooltips and dropdowns that open from its toolbar.
+- efde322: Fixed one Escape closing both dialogs when a modal or `offcanvas` sits in the markup of another one.
+- efde322: Fixed the number input ignoring `min`, `max` and `step` that change after it starts.
+- d639149: Fixed `NumberInput` putting the old value back after the user clears the field.
+- d639149: Fixed the `NumberInput` buttons not following a later change of `disabled` or `readonly`.
+- d639149: Fixed `NumberInput` changing the value on `Shift+Home` and other shortcuts with a modifier key.
+- d639149: Fixed `NumberInput` turning a typed `12.50` into `1250` in a field with a whole `step`.
+- efde322: Fixed an `offcanvas` opened from a modal showing up under it, where it could not be clicked.
+- cb163eb: Fixed `OtpInput` ignoring a pasted WebOTP SMS that contains the same code twice.
+- 49278f9: Fixed keyboard focus leaving an open offcanvas after a modal above it closes.
+- 5750810: Fixed `.pagination-sm` and `.pagination-lg` page links to be square instead of wider than they are tall.
+- d639149: Fixed the `Delete` key doing nothing in front of a separator in `PhoneInput`.
+- efde322: Fixed text fields in a popover opened from a modal or `offcanvas` losing focus to the dialog.
+- 49278f9: Fixed popovers and tooltips staying on the page after the offcanvas around them closes.
+- efde322: Fixed a dropdown closing when a date or an item is picked in a datepicker or combobox inside its menu.
+- efde322: Fixed `init()` and `dispose()` skipping the second plugin on an element, such as a tooltip on a countup.
+- efde322: Fixed tooltips and popovers ignoring a `title` that changes after they start.
+
+## Demo changes
+
+- 5750810: Added truncated, outline, circle, size, alignment and card footer examples to the Pagination page.
+- a9b1d58: Updated `ProgressDescription` to use `.fw-medium` for its label and value.</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -133,7 +169,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://tabler.io" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "tabler/tabler", "name": "tabler", "owner": "tabler", "description": "Free and open source admin dashboard UI kit built on Bootstrap: 100+ pages, 7000+ icons, dark mode, RTL.", "html_url": "https://github.com/tabler/tabler", "homepage": "https://tabler.io", "stars": 42337, "forks": 4466, "language": "TypeScript", "topics": ["admin-dashboard", "adminpanel", "boilerplate-template", "bootstrap", "bootstrap4-theme", "bootstrap5", "css", "dashboard", "dashboard-templates", "dashboards", "html", "html5", "jekyll", "modular", "sass", "scss", "sponsors", "themes", "ui-kit", "uikit"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/35471246?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:21Z", "last_synced": "2026-12-28T15:02:21Z", "last_pushed": "2026-12-28T14:58:22Z", "created_at": "2018-02-01T09:08:59Z", "updated_at": "2026-12-28T14:54:50Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 42337, "forks": 4466, "issues": 59, "at": "2026-12-28T15:02:09Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "tabler/tabler", "name": "tabler", "owner": "tabler", "description": "Free and open source admin dashboard UI kit built on Bootstrap: 100+ pages, 7000+ icons, dark mode, RTL.", "html_url": "https://github.com/tabler/tabler", "homepage": "https://tabler.io", "stars": 42337, "forks": 4466, "language": "TypeScript", "topics": ["admin-dashboard", "adminpanel", "boilerplate-template", "bootstrap", "bootstrap4-theme", "bootstrap5", "css", "dashboard", "dashboard-templates", "dashboards", "html", "html5", "jekyll", "modular", "sass", "scss", "sponsors", "themes", "ui-kit", "uikit"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/35471246?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:21Z", "last_synced": "2026-12-28T15:02:21Z", "last_pushed": "2026-12-28T14:58:22Z", "created_at": "2018-02-01T09:08:59Z", "updated_at": "2026-12-28T14:54:50Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-29T04:12:19Z", "release_tag": "@tabler/core@1.8.7", "release_name": "Tabler v1.8.7", "release_body": "## Core changes\r\n\r\n- efde322: Fixed an empty `clipboard` button when it is disposed while it shows the copied state.\r\n- d639149: Fixed a `Combobox` on a `<button>` ignoring a form reset.\r\n- d639149: Fixed the search field of a `Combobox` with `container` losing focus inside a modal or an offcanvas.\r\n- d639149: Fixed validation styles of `.phone-input`, `.otp` and combobox in `.was-validated` and `data-bs-validate` forms.\r\n- 49278f9: Fixed `Datepicker` popup opening behind a modal or offcanvas, where its days could not be clicked.\r\n- efde322: Fixed dropdowns, comboboxes and datepickers staying open after the modal or `offcanvas` around them closes.\r\n- efde322: Fixed `dispose()` leaving an open or closing modal, `offcanvas` or dropdown visible on the page.\r\n- 49278f9: Fixed arrow keys in a `Combobox` list opening a dropdown placed next to it.\r\n- 49278f9: Fixed `Escape` in an open popover, tooltip or `Datepicker` also closing the modal or offcanvas around it.\r\n- efde322: Fixed `init()` adding controls twice to saved HTML with a number input, combobox, phone input or OTP field.\r\n- 0d49576: Fixed the extra space before the text of a combobox with only a trailing icon in `.input-icon`.\r\n- 0d49576: Fixed the arrow of a `.form-select` overlapping the trailing icon in `.input-icon`.\r\n- 0d49576: Fixed the validation icon overlapping the trailing icon of a field in `.input-icon`.\r\n- 46f59f3: Fixed `.mockup-browser` cutting off tooltips and dropdowns that open from its toolbar.\r\n- efde322: Fixed one Escape closing both dialogs when a modal or `offcanvas` sits in the markup of another one.\r\n- efde322: Fixed the number input ignoring `min`, `max` and `step` that change after it starts.\r\n- d639149: Fixed `NumberInput` putting the old value back after the user clears the field.\r\n- d639149: Fixed the `NumberInput` buttons not following a later change of `disabled` or `readonly`.\r\n- d639149: Fixed `NumberInput` changing the value on `Shift+Home` and other shortcuts with a modifier key.\r\n- d639149: Fixed `NumberInput` turning a typed `12.50` into `1250` in a field with a whole `step`.\r\n- efde322: Fixed an `offcanvas` opened from a modal showing up under it, where it could not be clicked.\r\n- cb163eb: Fixed `OtpInput` ignoring a pasted WebOTP SMS that contains the same code twice.\r\n- 49278f9: Fixed keyboard focus leaving an open offcanvas after a modal above it closes.\r\n- 5750810: Fixed `.pagination-sm` and `.pagination-lg` page links to be square instead of wider than they are tall.\r\n- d639149: Fixed the `Delete` key doing nothing in front of a separator in `PhoneInput`.\r\n- efde322: Fixed text fields in a popover opened from a modal or `offcanvas` losing focus to the dialog.\r\n- 49278f9: Fixed popovers and tooltips staying on the page after the offcanvas around them closes.\r\n- efde322: Fixed a dropdown closing when a date or an item is picked in a datepicker or combobox inside its menu.\r\n- efde322: Fixed `init()` and `dispose()` skipping the second plugin on an element, such as a tooltip on a countup.\r\n- efde322: Fixed tooltips and popovers ignoring a `title` that changes after they start.\r\n\r\n## Demo changes\r\n\r\n- 5750810: Added truncated, outline, circle, size, alignment and card footer examples to the Pagination page.\r\n- a9b1d58: Updated `ProgressDescription` to use `.fw-medium` for its label and value.", "release_date": "2026-12-28T14:58:23Z", "release_url": "https://github.com/tabler/tabler/releases/tag/%40tabler/core%401.8.7", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 42337, "forks": 4466, "issues": 59, "at": "2026-12-28T15:02:09Z"}], "langs": []};</script>
 
 </main>
 <footer>

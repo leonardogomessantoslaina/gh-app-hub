@@ -64,7 +64,7 @@
         <div>
           <h1>jOOQ</h1>
           <div class="muted">jOOQ · jOOQ/jOOQ</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">version-3.21.10</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,13 +88,61 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão version-3.21.10</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/jOOQ/jOOQ/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar jOOQ como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://www.jooq.org" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir jOOQ no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de jOOQ aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar jOOQ no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search jOOQ) ou clonar via PowerShell/Git: git clone https://github.com/jOOQ/jOOQ.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/jOOQ/jOOQ.git (Java)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search jOOQ) ou rode via Terminal: git clone https://github.com/jOOQ/jOOQ.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/jOOQ/jOOQ/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">version-3.21.10</span><span class="muted">Publicado em 17/11/2026</span></div><a class="btn tiny" href="https://github.com/jOOQ/jOOQ/releases/tag/version-3.21.10" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">3.21.10</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">Version 3.21.10 - November 17, 2026
+================================================================================
+
+This is a 3.21 patch release with minor improvements and bug fixes
+
+
+Bug Fixes
+---------
+#20259 - BuiltInDataType.null_() and BuiltInDataType.notNull() should still produce a BuiltInDataType
+#20266 - Upgrade com.fasterxml.jackson.core:jackson-databind to 2.22.3 and 3.2.3 to mitigate CVE-2026-68497
+#20278 - Upgrade jOOU to 0.9.6 and jOOR to 0.9.16 to integrate recent fixes
+#20283 - Convert._JSON static initialisation should catch Throwable, not Exception, on failure
+#20287 - Convert Boolean parsing uses toLowerCase() instead of toLowerCase(ROOT), which may produce wrong results in certain locales
+#20291 - NullPointerException in Select.$window(Collection) when the query has no WINDOW clause
+#20295 - ArrayIndexOutOfBoundsException or wrong SQL when ORDER BY &amp;lt;field index&gt; references a nested record in dialects without native row support
+#20299 - SelectQueryImpl copies created through mutators share a mutable ForLock instance with the original
+#20303 - Redundant SEEK condition is generated against NoField, producing an always-UNKNOWN predicate
+#20307 - SelectQueryImpl.localQueryPartMapping is never populated in the jOOQ Open Source Edition
+#20311 - Prevent calling converter twice when generating SQL and binding bind variable
+#20314 - Javadoc for Field#containsIgnoreCase disagrees with the implementation
+#20317 - Regression: ORA-00904: &quot;SYS&quot;.&quot;ALL_TAB_COLS&quot;.&quot;DATA_DEFAULT_VC&quot;: invalid identifier prevents code generation
+#20321 - Compiler warnings in generated UDTs.java due to static method being dereferenced from instance
+#20323 - DefaultConverterProvider should be able to unwrap kotlin inline value classes
+#20326 - DROP INDEX doesn't add schema to the name even when specified
+#20330 - DuckDB doesn't support partial indexes
+#20333 - DROP INDEX from meta.migrateTo() doesn't qualify indexes where required
+#20336 - Rounding error in YearToSecond when converting from/to PGInterval
+#20339 - Locale configuration isn't respected when generating POJOs
+#20342 - Support parsing negative INTERVAL literals
+#20346 - ThreadLocalTransactionProvider permanently poisons a thread when nested transaction rollback throws on a broken connection
+#20350 - Add CSVFormat::quoteBackslashes to allow for RFC 4180 compliant CSV formatting
+#20354 - DefaultRenderContext should omit scopeStack lookup if no scope mapping is available
+#20358 - Avoid volatile writes in Lazy constructor
+#20362 - ClassCastException in ImmutablePOJOMapper when a ConverterProvider returns a plain Converter
+#20366 - Parser misinterprets exponents with a plus sign
+#20370 - Parser incorrectly parses array quantifiers
+#20374 - Tools::getPropertyName omits Locale configuration
+#20378 - Add new internal ContextIndependentConverter marker interface that helps prevent allocating unnecessary ConverterContext instances
+#20382 - Improve performance of ProxyMapper
+#20387 - ClassCastException when DefaultRecordMapper cache maps columns of same name but different type into the same POJO
+#20390 - Improve performance of DefaultRecordMapper.MutablePOJOMapper for primitive field mappings
+#20393 - DefaultRecordMapper looks up mapper once per record if mapping to Stream
+#20396 - SQLExceptionLoggerListener logs wrong message for omitted computed columns
+#20399 - Regression when mapping DDLDatabase's default catalog to some outputCatalog
+#20402 - Compilation error in generated Schema class code when catalog name conflicts with a table name
+#20405 - First-use concurrent access can deadlock in static SQLDataType initialization
+#20410 - Compilation error when omitting &amp;lt;fullyQualifiedTypes/&gt; for java.lang types, when a table is called Class
+#20417 - Compilation errors in generated Kotlin code when tables are called any, array, suppress, unit, or similar
+#20421 - Compilation errors in generated Scala code when tables are called array, unit, or si</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -133,7 +181,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.jooq.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "jOOQ/jOOQ", "name": "jOOQ", "owner": "jOOQ", "description": "jOOQ is the best way to write SQL in Java", "html_url": "https://github.com/jOOQ/jOOQ", "homepage": "https://www.jooq.org", "stars": 6853, "forks": 1214, "language": "Java", "topics": ["code-generator", "database", "db2", "hibernate", "java", "jdbc", "jdbc-utilities", "jooq", "jpa", "mysql", "oracle", "orm", "postgresql", "sql", "sql-builder", "sql-formatter", "sql-query", "sql-query-builder", "sql-query-formatter", "sqlserver"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/1666512?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:21Z", "last_synced": "2026-12-28T15:02:21Z", "last_pushed": "2026-12-28T14:58:53Z", "created_at": "2011-04-17T10:43:33Z", "updated_at": "2026-12-28T09:30:32Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 6853, "forks": 1214, "issues": 2081, "at": "2026-12-28T15:02:09Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "jOOQ/jOOQ", "name": "jOOQ", "owner": "jOOQ", "description": "jOOQ is the best way to write SQL in Java", "html_url": "https://github.com/jOOQ/jOOQ", "homepage": "https://www.jooq.org", "stars": 6853, "forks": 1214, "language": "Java", "topics": ["code-generator", "database", "db2", "hibernate", "java", "jdbc", "jdbc-utilities", "jooq", "jpa", "mysql", "oracle", "orm", "postgresql", "sql", "sql-builder", "sql-formatter", "sql-query", "sql-query-builder", "sql-query-formatter", "sqlserver"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/1666512?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:21Z", "last_synced": "2026-12-28T15:02:21Z", "last_pushed": "2026-12-28T14:58:53Z", "created_at": "2011-04-17T10:43:33Z", "updated_at": "2026-12-28T09:30:32Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-29T04:13:05Z", "release_tag": "version-3.21.10", "release_name": "3.21.10", "release_body": "Version 3.21.10 - November 17, 2026\r\n================================================================================\r\n\r\nThis is a 3.21 patch release with minor improvements and bug fixes\r\n\r\n\r\nBug Fixes\r\n---------\r\n#20259 - BuiltInDataType.null_() and BuiltInDataType.notNull() should still produce a BuiltInDataType\r\n#20266 - Upgrade com.fasterxml.jackson.core:jackson-databind to 2.22.3 and 3.2.3 to mitigate CVE-2026-68497\r\n#20278 - Upgrade jOOU to 0.9.6 and jOOR to 0.9.16 to integrate recent fixes\r\n#20283 - Convert._JSON static initialisation should catch Throwable, not Exception, on failure\r\n#20287 - Convert Boolean parsing uses toLowerCase() instead of toLowerCase(ROOT), which may produce wrong results in certain locales\r\n#20291 - NullPointerException in Select.$window(Collection) when the query has no WINDOW clause\r\n#20295 - ArrayIndexOutOfBoundsException or wrong SQL when ORDER BY &lt;field index> references a nested record in dialects without native row support\r\n#20299 - SelectQueryImpl copies created through mutators share a mutable ForLock instance with the original\r\n#20303 - Redundant SEEK condition is generated against NoField, producing an always-UNKNOWN predicate\r\n#20307 - SelectQueryImpl.localQueryPartMapping is never populated in the jOOQ Open Source Edition\r\n#20311 - Prevent calling converter twice when generating SQL and binding bind variable\r\n#20314 - Javadoc for Field#containsIgnoreCase disagrees with the implementation\r\n#20317 - Regression: ORA-00904: \"SYS\".\"ALL_TAB_COLS\".\"DATA_DEFAULT_VC\": invalid identifier prevents code generation\r\n#20321 - Compiler warnings in generated UDTs.java due to static method being dereferenced from instance\r\n#20323 - DefaultConverterProvider should be able to unwrap kotlin inline value classes\r\n#20326 - DROP INDEX doesn't add schema to the name even when specified\r\n#20330 - DuckDB doesn't support partial indexes\r\n#20333 - DROP INDEX from meta.migrateTo() doesn't qualify indexes where required\r\n#20336 - Rounding error in YearToSecond when converting from/to PGInterval\r\n#20339 - Locale configuration isn't respected when generating POJOs\r\n#20342 - Support parsing negative INTERVAL literals\r\n#20346 - ThreadLocalTransactionProvider permanently poisons a thread when nested transaction rollback throws on a broken connection\r\n#20350 - Add CSVFormat::quoteBackslashes to allow for RFC 4180 compliant CSV formatting\r\n#20354 - DefaultRenderContext should omit scopeStack lookup if no scope mapping is available\r\n#20358 - Avoid volatile writes in Lazy constructor\r\n#20362 - ClassCastException in ImmutablePOJOMapper when a ConverterProvider returns a plain Converter\r\n#20366 - Parser misinterprets exponents with a plus sign\r\n#20370 - Parser incorrectly parses array quantifiers\r\n#20374 - Tools::getPropertyName omits Locale configuration\r\n#20378 - Add new internal ContextIndependentConverter marker interface that helps prevent allocating unnecessary ConverterContext instances\r\n#20382 - Improve performance of ProxyMapper\r\n#20387 - ClassCastException when DefaultRecordMapper cache maps columns of same name but different type into the same POJO\r\n#20390 - Improve performance of DefaultRecordMapper.MutablePOJOMapper for primitive field mappings\r\n#20393 - DefaultRecordMapper looks up mapper once per record if mapping to Stream\r\n#20396 - SQLExceptionLoggerListener logs wrong message for omitted computed columns\r\n#20399 - Regression when mapping DDLDatabase's default catalog to some outputCatalog\r\n#20402 - Compilation error in generated Schema class code when catalog name conflicts with a table name\r\n#20405 - First-use concurrent access can deadlock in static SQLDataType initialization\r\n#20410 - Compilation error when omitting &lt;fullyQualifiedTypes/> for java.lang types, when a table is called Class\r\n#20417 - Compilation errors in generated Kotlin code when tables are called any, array, suppress, unit, or similar\r\n#20421 - Compilation errors in generated Scala code when tables are called array, unit, or si", "release_date": "2026-11-17T14:29:28Z", "release_url": "https://github.com/jOOQ/jOOQ/releases/tag/version-3.21.10", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 6853, "forks": 1214, "issues": 2081, "at": "2026-12-28T15:02:09Z"}], "langs": []};</script>
 
 </main>
 <footer>

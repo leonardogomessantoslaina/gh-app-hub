@@ -64,7 +64,7 @@
         <div>
           <h1>pila</h1>
           <div class="muted">igalmarino · igalmarino/pila</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag linux-tag" title="Possui instalador para Linux (DEB · 10,9 MB) — abra a página para baixar">🐧 Linux</span><span class="release-tag">v0.15.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,17 +88,76 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.15.0</span>
     </div>
-    <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card linux-card" data-os="linux"><div class="os-card-head"><span class="os-card-title">🐧 <strong>Linux</strong></span><span class="tag">DEB</span></div><div class="muted os-card-meta">pila_0.15.0-1_amd64.deb · v0.15.0 · 10,9 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/igalmarino/pila/releases/download/v0.15.0/pila_0.15.0-1_amd64.deb" download rel="noopener">⬇ Baixar para Linux</a></div></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android.</span><a class="btn tiny" href="https://github.com/igalmarino/pila/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar pila no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Rust), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Rust e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git rust
 git clone https://github.com/igalmarino/pila.git
 cd pila
 cargo build --release</code></pre></div></div>
-    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar pila no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search pila) ou clonar via PowerShell/Git: git clone https://github.com/igalmarino/pila.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/igalmarino/pila.git (Rust)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search pila) ou rode via Terminal: git clone https://github.com/igalmarino/pila.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/igalmarino/pila/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar pila no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search pila) ou clonar via PowerShell/Git: git clone https://github.com/igalmarino/pila.git</li><li><strong>🐧 Linux:</strong> No Ubuntu/Debian/Mint, baixe pila_0.15.0-1_amd64.deb e instale com: sudo apt install ./pila_0.15.0-1_amd64.deb</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search pila) ou rode via Terminal: git clone https://github.com/igalmarino/pila.git</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.15.0</span><span class="muted">Publicado em 10/12/2026</span></div><a class="btn tiny" href="https://github.com/igalmarino/pila/releases/tag/v0.15.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">pila 0.15.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">- **Fixed:** with `other-gpus` on, a monitor on a second device that renders with the main GPU (a
+  DisplayLink dock, a display-only device) stayed set up after the device was unplugged, and
+  turning `other-gpus` off again didn't take it away.
+
+- **Fixed:** a title bar, label or overview caption drawn while Pila was loading a fallback font
+  (for CJK or emoji text) held the frame until the font was ready; it's drawn a frame later now.
+
+- **Fixed:** a program's output starting `&lt;0&gt;` (or any `&lt;N&gt;`) reached the journal as an emergency
+  (or that level) of the system's; every line Pila's session logs now carries its own level, info
+  for a program's. Stopping the session also ended its loggers along with Pila, losing what Pila
+  logged as it ended, and the display manager's stop made the session exit with the signal's status.
+
+- **Changed:** `pila-settings --config FILE` opens a window of its own on that file; while another
+  Pila Settings ran, it showed that one's window, on its file, instead.
+
+- **Fixed:** Pila Settings checked a change with the session's `PILA_MOD`, `PILA_TERMINAL` and
+  `PILA_LAUNCHER` in force, so a file Pila would refuse without them was saved; and a `pila` that
+  never answered the check held every later save. The check is of the file alone now, and gives up
+  after 10 s.
+
+- **Fixed:** Pila Settings closed right after a change (before it's saved, 400 ms later) lost it;
+  it now saves it first, and shows the window again if Pila refuses it. A change made after
+  dropping refused ones while a save was under way was lost too.
+
+- **Fixed:** an `[environment]` variable whose name systemd doesn't take (`my-var`) made
+  `systemd --user` refuse the whole session environment, `WAYLAND_DISPLAY` included, so the portals
+  it starts couldn't find Pila; it's now left out for systemd alone.
+
+- **Fixed:** a `pila msg` subscriber that's done sending (a script's here-document, `socat -u`) was
+  disconnected at once instead of getting its events.
+
+- **Changed (breaking):** a binding whose key is Alt's, Super's or Ctrl's own key (`&quot;Alt_L&quot;`,
+  `&quot;Ctrl+Super_R&quot;`) is a config error naming the tap to bind instead; such a binding never fired.
+  With its own modifier alone it's that tap, either side (`&quot;Alt+Alt_R&quot;` is `&quot;Alt&quot;`).
+- **Fixed:** `terminal = &quot;&quot;` is no terminal, as `launcher = &quot;&quot;` is no launcher: Mod+Return does
+  nothing, instead of running an empty command.
+
+- **Fixed:** a pointer locked by a subsurface (a game's or a browser's drawing area inside its
+  window) didn't follow the app's cursor hint, and an app couldn't warp the pointer onto one.
+
+- **Fixed:** a window minimized in the middle of a drag to an output's top edge was maximized
+  when the drag ended, and came back maximized.
+
+- **Fixed:** a window dragged to another workspace (Mod+number during the drag) left its
+  dialogs behind on the workspace it came from; they come along now, as when it's sent there.
+
+- **Fixed:** an app's `org.freedesktop.ScreenSaver` inhibit stayed for good if the session bus
+  went away (its daemon restarted or gone): the monitors never turned off or locked by idling.
+
+- **Fixed:** an app could open a grabbing menu with no input of the user's behind it, from a
+  window that wasn't focused, and take the keyboard (and the clipboard's offers) from the focused
+  window, a launcher or Pila's own panels. A menu's grab now needs a key or click the app got
+  since it had the keyboard, or a click on it; other menus are dismissed.
+
+- **Added:** Pila Settings lists the screen shares apps remembered (Remember in the share picker)
+  on its Rules page, each with a button that forgets it, so its app asks again.
+
+- **Fixed:** Pila Settings opened too large for a small screen (taller than 1920×1080 at scale
+  1.5); it now opens smaller, made to fit the monitors, and at the size it had when last closed
+  (maximized, if it was).</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/igalmarino/pila/releases/download/v0.15.0/pila-settings_0.15.0-1_amd64.deb" download rel="noopener">⬇ pila-settings_0.15.0-1_amd64.deb</a><span class="muted">1,1 MB</span></li><li class="asset-item"><a href="https://github.com/igalmarino/pila/releases/download/v0.15.0/pila_0.15.0-1_amd64.deb" download rel="noopener">⬇ pila_0.15.0-1_amd64.deb</a><span class="muted">10,9 MB</span></li><li class="asset-item"><a href="https://github.com/igalmarino/pila/releases/download/v0.15.0/pila-desktop_0.15.0-1_all.deb" download rel="noopener">⬇ pila-desktop_0.15.0-1_all.deb</a><span class="muted">786 B</span></li><li class="asset-item"><a href="https://github.com/igalmarino/pila/releases/download/v0.15.0/pila-0.15.0-1.x86_64.rpm" download rel="noopener">⬇ pila-0.15.0-1.x86_64.rpm</a><span class="muted">11,2 MB</span></li><li class="asset-item"><a href="https://github.com/igalmarino/pila/releases/download/v0.15.0/pila-settings-0.15.0-1.x86_64.rpm" download rel="noopener">⬇ pila-settings-0.15.0-1.x86_64.rpm</a><span class="muted">1,1 MB</span></li><li class="asset-item"><a href="https://github.com/igalmarino/pila/releases/download/v0.15.0/pila-desktop-0.15.0-1.noarch.rpm" download rel="noopener">⬇ pila-desktop-0.15.0-1.noarch.rpm</a><span class="muted">2 KB</span></li><li class="asset-item"><a href="https://github.com/igalmarino/pila/releases/download/v0.15.0/pila-0.15.0-vendor.tar.xz" download rel="noopener">⬇ pila-0.15.0-vendor.tar.xz</a><span class="muted">35,2 MB</span></li><li class="asset-item"><a href="https://github.com/igalmarino/pila/releases/download/v0.15.0/pila-0.15.0-vendor.tar.xz.sha256" download rel="noopener">⬇ pila-0.15.0-vendor.tar.xz.sha256</a><span class="muted">92 B</span></li><li class="asset-item"><a href="https://github.com/igalmarino/pila/releases/download/v0.15.0/SHA256SUMS" download rel="noopener">⬇ SHA256SUMS</a><span class="muted">575 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -136,7 +195,7 @@ cargo build --release</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/igalmarino/pila" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "igalmarino/pila", "name": "pila", "owner": "igalmarino", "description": "A stacking Wayland compositor in Rust on Smithay", "html_url": "https://github.com/igalmarino/pila", "homepage": "", "stars": 23, "forks": 1, "language": "Rust", "topics": ["compositor", "floating-window-manager", "linux", "linux-desktop", "rust", "smithay", "stacking-window-manager", "wayland", "wayland-compositor"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/20345830?v=4", "source": "auto", "first_seen": "2026-12-28T22:59:53Z", "last_synced": "2026-12-28T22:59:53Z", "last_pushed": "2026-12-28T12:01:40Z", "created_at": "2026-11-02T04:04:18Z", "updated_at": "2026-12-26T21:01:36Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 23, "forks": 1, "issues": 1, "at": "2026-12-28T22:59:37Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "igalmarino/pila", "name": "pila", "owner": "igalmarino", "description": "A stacking Wayland compositor in Rust on Smithay", "html_url": "https://github.com/igalmarino/pila", "homepage": "", "stars": 23, "forks": 1, "language": "Rust", "topics": ["compositor", "floating-window-manager", "linux", "linux-desktop", "rust", "smithay", "stacking-window-manager", "wayland", "wayland-compositor"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/20345830?v=4", "source": "auto", "first_seen": "2026-12-28T22:59:53Z", "last_synced": "2026-12-28T22:59:53Z", "last_pushed": "2026-12-28T12:01:40Z", "created_at": "2026-11-02T04:04:18Z", "updated_at": "2026-12-26T21:01:36Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-29T04:12:13Z", "release_tag": "v0.15.0", "release_name": "pila 0.15.0", "release_body": "- **Fixed:** with `other-gpus` on, a monitor on a second device that renders with the main GPU (a\n  DisplayLink dock, a display-only device) stayed set up after the device was unplugged, and\n  turning `other-gpus` off again didn't take it away.\n\n- **Fixed:** a title bar, label or overview caption drawn while Pila was loading a fallback font\n  (for CJK or emoji text) held the frame until the font was ready; it's drawn a frame later now.\n\n- **Fixed:** a program's output starting `<0>` (or any `<N>`) reached the journal as an emergency\n  (or that level) of the system's; every line Pila's session logs now carries its own level, info\n  for a program's. Stopping the session also ended its loggers along with Pila, losing what Pila\n  logged as it ended, and the display manager's stop made the session exit with the signal's status.\n\n- **Changed:** `pila-settings --config FILE` opens a window of its own on that file; while another\n  Pila Settings ran, it showed that one's window, on its file, instead.\n\n- **Fixed:** Pila Settings checked a change with the session's `PILA_MOD`, `PILA_TERMINAL` and\n  `PILA_LAUNCHER` in force, so a file Pila would refuse without them was saved; and a `pila` that\n  never answered the check held every later save. The check is of the file alone now, and gives up\n  after 10 s.\n\n- **Fixed:** Pila Settings closed right after a change (before it's saved, 400 ms later) lost it;\n  it now saves it first, and shows the window again if Pila refuses it. A change made after\n  dropping refused ones while a save was under way was lost too.\n\n- **Fixed:** an `[environment]` variable whose name systemd doesn't take (`my-var`) made\n  `systemd --user` refuse the whole session environment, `WAYLAND_DISPLAY` included, so the portals\n  it starts couldn't find Pila; it's now left out for systemd alone.\n\n- **Fixed:** a `pila msg` subscriber that's done sending (a script's here-document, `socat -u`) was\n  disconnected at once instead of getting its events.\n\n- **Changed (breaking):** a binding whose key is Alt's, Super's or Ctrl's own key (`\"Alt_L\"`,\n  `\"Ctrl+Super_R\"`) is a config error naming the tap to bind instead; such a binding never fired.\n  With its own modifier alone it's that tap, either side (`\"Alt+Alt_R\"` is `\"Alt\"`).\n- **Fixed:** `terminal = \"\"` is no terminal, as `launcher = \"\"` is no launcher: Mod+Return does\n  nothing, instead of running an empty command.\n\n- **Fixed:** a pointer locked by a subsurface (a game's or a browser's drawing area inside its\n  window) didn't follow the app's cursor hint, and an app couldn't warp the pointer onto one.\n\n- **Fixed:** a window minimized in the middle of a drag to an output's top edge was maximized\n  when the drag ended, and came back maximized.\n\n- **Fixed:** a window dragged to another workspace (Mod+number during the drag) left its\n  dialogs behind on the workspace it came from; they come along now, as when it's sent there.\n\n- **Fixed:** an app's `org.freedesktop.ScreenSaver` inhibit stayed for good if the session bus\n  went away (its daemon restarted or gone): the monitors never turned off or locked by idling.\n\n- **Fixed:** an app could open a grabbing menu with no input of the user's behind it, from a\n  window that wasn't focused, and take the keyboard (and the clipboard's offers) from the focused\n  window, a launcher or Pila's own panels. A menu's grab now needs a key or click the app got\n  since it had the keyboard, or a click on it; other menus are dismissed.\n\n- **Added:** Pila Settings lists the screen shares apps remembered (Remember in the share picker)\n  on its Rules page, each with a button that forgets it, so its app asks again.\n\n- **Fixed:** Pila Settings opened too large for a small screen (taller than 1920×1080 at scale\n  1.5); it now opens smaller, made to fit the monitors, and at the size it had when last closed\n  (maximized, if it was).", "release_date": "2026-12-10T00:32:51Z", "release_url": "https://github.com/igalmarino/pila/releases/tag/v0.15.0", "release_prerelease": 0, "release_assets": [{"name": "pila-settings_0.15.0-1_amd64.deb", "size": 1152246, "url": "https://github.com/igalmarino/pila/releases/download/v0.15.0/pila-settings_0.15.0-1_amd64.deb"}, {"name": "pila_0.15.0-1_amd64.deb", "size": 11441510, "url": "https://github.com/igalmarino/pila/releases/download/v0.15.0/pila_0.15.0-1_amd64.deb"}, {"name": "pila-desktop_0.15.0-1_all.deb", "size": 786, "url": "https://github.com/igalmarino/pila/releases/download/v0.15.0/pila-desktop_0.15.0-1_all.deb"}, {"name": "pila-0.15.0-1.x86_64.rpm", "size": 11785460, "url": "https://github.com/igalmarino/pila/releases/download/v0.15.0/pila-0.15.0-1.x86_64.rpm"}, {"name": "pila-settings-0.15.0-1.x86_64.rpm", "size": 1182693, "url": "https://github.com/igalmarino/pila/releases/download/v0.15.0/pila-settings-0.15.0-1.x86_64.rpm"}, {"name": "pila-desktop-0.15.0-1.noarch.rpm", "size": 1887, "url": "https://github.com/igalmarino/pila/releases/download/v0.15.0/pila-desktop-0.15.0-1.noarch.rpm"}, {"name": "pila-0.15.0-vendor.tar.xz", "size": 36905576, "url": "https://github.com/igalmarino/pila/releases/download/v0.15.0/pila-0.15.0-vendor.tar.xz"}, {"name": "pila-0.15.0-vendor.tar.xz.sha256", "size": 92, "url": "https://github.com/igalmarino/pila/releases/download/v0.15.0/pila-0.15.0-vendor.tar.xz.sha256"}, {"name": "SHA256SUMS", "size": 575, "url": "https://github.com/igalmarino/pila/releases/download/v0.15.0/SHA256SUMS"}], "android_stores": [], "snapshots": [{"stars": 23, "forks": 1, "issues": 1, "at": "2026-12-28T22:59:37Z"}], "langs": []};</script>
 
 </main>
 <footer>

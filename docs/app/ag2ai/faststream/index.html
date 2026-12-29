@@ -64,7 +64,7 @@
         <div>
           <h1>faststream</h1>
           <div class="muted">ag2ai · ag2ai/faststream</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">0.7.9</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,13 +88,53 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão 0.7.9</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/ag2ai/faststream/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar faststream como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://faststream.ag2.ai/latest/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir faststream no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de faststream aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar faststream no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search faststream) ou clonar via PowerShell/Git: git clone https://github.com/ag2ai/faststream.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/ag2ai/faststream.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search faststream) ou rode via Terminal: git clone https://github.com/ag2ai/faststream.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/ag2ai/faststream/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">0.7.9</span><span class="muted">Publicado em 21/11/2026</span></div><a class="btn tiny" href="https://github.com/ag2ai/faststream/releases/tag/0.7.9" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">v0.7.9</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">The main change in FastStream 0.7.9 is official support for Python 3.15.
+
+* feat: support Python 3.15 by @IvanKirpichnikov in https://github.com/ag2ai/faststream/pull/3273
+* feat(redis): allow custom connection_pool_class in RedisBroker by @MikhailGulkin in https://github.com/ag2ai/faststream/pull/3374
+* fix(deps): allow watchfiles 1.2 and 1.3 for Python 3.15 by @hasansezertasan in https://github.com/ag2ai/faststream/pull/3292
+* fix: support binary Kafka headers without decoding errors by @Bazarovinc in https://github.com/ag2ai/faststream/pull/2459
+* fix(deps): allow aiokafka 0.15 by @lesnik512 in https://github.com/ag2ai/faststream/pull/3326
+* fix(rabbit): cancel the consumer before waiting for in-flight handlers on stop by @benedikt-bartscher in https://github.com/ag2ai/faststream/pull/3298
+* fix(nats): bound pull fetches by worker capacity by @lxingy3 in https://github.com/ag2ai/faststream/pull/3091
+* fix(confluent): drop classic-only keys under group.protocol=consumer by @harlemmuniz in https://github.com/ag2ai/faststream/pull/3330
+* fix(rabbit): let `#` match zero words in TestRabbitBroker topic routing by @krish-goradia in https://github.com/ag2ai/faststream/pull/3336
+* fix(redis): match the whole channel name against psubscribe patterns in TestRedisBroker by @hemtilva in https://github.com/ag2ai/faststream/pull/3337
+* fix(confluent): store offsets explicitly on manual ack (#3312) by @agustin18 in https://github.com/ag2ai/faststream/pull/3317
+* fix(asgi): fix encode ASGI query params by @IvanKirpichnikov in https://github.com/ag2ai/faststream/pull/3363
+* fix(redis): fix encode redis binary message format by @IvanKirpichnikov in https://github.com/ag2ai/faststream/pull/3362
+* docs: add dependency overrides by @IvanKirpichnikov in https://github.com/ag2ai/faststream/pull/3293
+* docs: add Prometheus metrics configuration for multi-process mode by @Peopl3s in https://github.com/ag2ai/faststream/pull/2275
+* docs: add Wordfully to adopters by @vlbaluk in https://github.com/ag2ai/faststream/pull/3299
+* docs: align broker guides with Python search intent by @Lancetnik in https://github.com/ag2ai/faststream/pull/3256
+* docs: add Skan.ai usage report to adopters by @Lancetnik in https://github.com/ag2ai/faststream/pull/3307
+* docs: list additional community extensions by @Lancetnik in https://github.com/ag2ai/faststream/pull/3308
+* Update connection.md by @JustKirill in https://github.com/ag2ai/faststream/pull/3313
+* docs: list faststream-gcp-pubsub among community extensions by @powersemmi in https://github.com/ag2ai/faststream/pull/3323
+* docs(kafka): explain consumer defaults across backends by @Lancetnik in https://github.com/ag2ai/faststream/pull/3324
+* docs: document yield dependencies and dependency overrides by @Wayfarer545 in https://github.com/ag2ai/faststream/pull/3325
+* refactor: share body binding rules between runtime and AsyncAPI by @Siyet in https://github.com/ag2ai/faststream/pull/3333
+
+## New Contributors
+
+* @hasansezertasan made their first contribution in https://github.com/ag2ai/faststream/pull/3292
+* @vlbaluk made their first contribution in https://github.com/ag2ai/faststream/pull/3299
+* @JustKirill made their first contribution in https://github.com/ag2ai/faststream/pull/3313
+* @agustin18
+* @Wayfarer545
+* @Siyet made their first contribution in https://github.com/ag2ai/faststream/pull/3333
+* @harlemmuniz made their first contribution in https://github.com/ag2ai/faststream/pull/3330
+* @krish-goradia made their first contribution in https://github.com/ag2ai/faststream/pull/3336
+* @hemtilva made their first contribution in https://github.com/ag2ai/faststream/pull/3337
+* @MikhailGulkin made their first contribution in https://github.com/ag2ai/faststream/pull/3374
+
+**Full Changelog**: https://github.com/ag2ai/faststream/compare/0.7.8...0.7.9</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -133,7 +173,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://faststream.ag2.ai/latest/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "ag2ai/faststream", "name": "faststream", "owner": "ag2ai", "description": "Asynchronous Python framework for event-driven services. A thin client for Kafka, RabbitMQ, NATS, Redis and MQTT with full access to native broker features, plus AsyncAPI docs, in-memory tests and observability out of the box.", "html_url": "https://github.com/ag2ai/faststream", "homepage": "https://faststream.ag2.ai/latest/", "stars": 5414, "forks": 435, "language": "Python", "topics": ["asyncapi", "asyncio", "distributed-systems", "event-driven-architecture", "faststream", "kafka", "mqtt", "mqtt-broker", "nats", "python", "rabbitmq", "redis", "stream-processing"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/188122941?v=4", "source": "auto", "first_seen": "2026-12-28T23:07:08Z", "last_synced": "2026-12-28T23:07:08Z", "last_pushed": "2026-12-28T23:05:20Z", "created_at": "2022-12-01T09:46:18Z", "updated_at": "2026-12-27T12:06:59Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 5414, "forks": 435, "issues": 77, "at": "2026-12-28T23:06:55Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "ag2ai/faststream", "name": "faststream", "owner": "ag2ai", "description": "Asynchronous Python framework for event-driven services. A thin client for Kafka, RabbitMQ, NATS, Redis and MQTT with full access to native broker features, plus AsyncAPI docs, in-memory tests and observability out of the box.", "html_url": "https://github.com/ag2ai/faststream", "homepage": "https://faststream.ag2.ai/latest/", "stars": 5414, "forks": 435, "language": "Python", "topics": ["asyncapi", "asyncio", "distributed-systems", "event-driven-architecture", "faststream", "kafka", "mqtt", "mqtt-broker", "nats", "python", "rabbitmq", "redis", "stream-processing"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/188122941?v=4", "source": "auto", "first_seen": "2026-12-28T23:07:08Z", "last_synced": "2026-12-28T23:07:08Z", "last_pushed": "2026-12-28T23:05:20Z", "created_at": "2022-12-01T09:46:18Z", "updated_at": "2026-12-27T12:06:59Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-29T04:13:10Z", "release_tag": "0.7.9", "release_name": "v0.7.9", "release_body": "The main change in FastStream 0.7.9 is official support for Python 3.15.\n\n* feat: support Python 3.15 by @IvanKirpichnikov in https://github.com/ag2ai/faststream/pull/3273\n* feat(redis): allow custom connection_pool_class in RedisBroker by @MikhailGulkin in https://github.com/ag2ai/faststream/pull/3374\n* fix(deps): allow watchfiles 1.2 and 1.3 for Python 3.15 by @hasansezertasan in https://github.com/ag2ai/faststream/pull/3292\n* fix: support binary Kafka headers without decoding errors by @Bazarovinc in https://github.com/ag2ai/faststream/pull/2459\n* fix(deps): allow aiokafka 0.15 by @lesnik512 in https://github.com/ag2ai/faststream/pull/3326\n* fix(rabbit): cancel the consumer before waiting for in-flight handlers on stop by @benedikt-bartscher in https://github.com/ag2ai/faststream/pull/3298\n* fix(nats): bound pull fetches by worker capacity by @lxingy3 in https://github.com/ag2ai/faststream/pull/3091\n* fix(confluent): drop classic-only keys under group.protocol=consumer by @harlemmuniz in https://github.com/ag2ai/faststream/pull/3330\n* fix(rabbit): let `#` match zero words in TestRabbitBroker topic routing by @krish-goradia in https://github.com/ag2ai/faststream/pull/3336\n* fix(redis): match the whole channel name against psubscribe patterns in TestRedisBroker by @hemtilva in https://github.com/ag2ai/faststream/pull/3337\n* fix(confluent): store offsets explicitly on manual ack (#3312) by @agustin18 in https://github.com/ag2ai/faststream/pull/3317\n* fix(asgi): fix encode ASGI query params by @IvanKirpichnikov in https://github.com/ag2ai/faststream/pull/3363\n* fix(redis): fix encode redis binary message format by @IvanKirpichnikov in https://github.com/ag2ai/faststream/pull/3362\n* docs: add dependency overrides by @IvanKirpichnikov in https://github.com/ag2ai/faststream/pull/3293\n* docs: add Prometheus metrics configuration for multi-process mode by @Peopl3s in https://github.com/ag2ai/faststream/pull/2275\n* docs: add Wordfully to adopters by @vlbaluk in https://github.com/ag2ai/faststream/pull/3299\n* docs: align broker guides with Python search intent by @Lancetnik in https://github.com/ag2ai/faststream/pull/3256\n* docs: add Skan.ai usage report to adopters by @Lancetnik in https://github.com/ag2ai/faststream/pull/3307\n* docs: list additional community extensions by @Lancetnik in https://github.com/ag2ai/faststream/pull/3308\n* Update connection.md by @JustKirill in https://github.com/ag2ai/faststream/pull/3313\n* docs: list faststream-gcp-pubsub among community extensions by @powersemmi in https://github.com/ag2ai/faststream/pull/3323\n* docs(kafka): explain consumer defaults across backends by @Lancetnik in https://github.com/ag2ai/faststream/pull/3324\n* docs: document yield dependencies and dependency overrides by @Wayfarer545 in https://github.com/ag2ai/faststream/pull/3325\n* refactor: share body binding rules between runtime and AsyncAPI by @Siyet in https://github.com/ag2ai/faststream/pull/3333\n\n## New Contributors\n\n* @hasansezertasan made their first contribution in https://github.com/ag2ai/faststream/pull/3292\n* @vlbaluk made their first contribution in https://github.com/ag2ai/faststream/pull/3299\n* @JustKirill made their first contribution in https://github.com/ag2ai/faststream/pull/3313\n* @agustin18\n* @Wayfarer545\n* @Siyet made their first contribution in https://github.com/ag2ai/faststream/pull/3333\n* @harlemmuniz made their first contribution in https://github.com/ag2ai/faststream/pull/3330\n* @krish-goradia made their first contribution in https://github.com/ag2ai/faststream/pull/3336\n* @hemtilva made their first contribution in https://github.com/ag2ai/faststream/pull/3337\n* @MikhailGulkin made their first contribution in https://github.com/ag2ai/faststream/pull/3374\n\n**Full Changelog**: https://github.com/ag2ai/faststream/compare/0.7.8...0.7.9", "release_date": "2026-11-21T11:37:30Z", "release_url": "https://github.com/ag2ai/faststream/releases/tag/0.7.9", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 5414, "forks": 435, "issues": 77, "at": "2026-12-28T23:06:55Z"}], "langs": []};</script>
 
 </main>
 <footer>

@@ -64,7 +64,7 @@
         <div>
           <h1>session</h1>
           <div class="muted">expressjs · expressjs/session</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v1.19.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,16 +88,66 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v1.19.0</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/expressjs/session/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar session no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (JavaScript), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de JavaScript e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git nodejs
 git clone https://github.com/expressjs/session.git
 cd session
 npm install</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar session no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search session) ou clonar via PowerShell/Git: git clone https://github.com/expressjs/session.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/expressjs/session.git (JavaScript)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search session) ou rode via Terminal: git clone https://github.com/expressjs/session.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/expressjs/session/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.19.0</span><span class="muted">Publicado em 22/01/2026</span></div><a class="btn tiny" href="https://github.com/expressjs/session/releases/tag/v1.19.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## What's Changed
+
+### Main Changes
+
+  * Add dynamic cookie options support
+      Cookie options can now be dynamic, allowing for more flexible and context-aware configuration based on each request.  This feature enables programmatic modification of cookie attributes like `secure`, `httpOnly`, `sameSite`, `maxAge`, `domain`, and `path` based on session or request conditions.
+
+      ```js
+      var app = express()
+      app.use(session({
+        secret: 'keyboard cat',
+        resave: false,
+        saveUninitialized: true,
+        cookie: function (req) {
+          var match = req.url.match(/^\/([^/]+)/);
+          return {
+            path: match ? '/' + match[1] : '/',
+            httpOnly: true,
+            secure: req.secure || false,
+            maxAge: 60000
+          }
+        }
+      }))
+      ```
+  * Add sameSite 'auto' support for automatic SameSite attribute configuration
+      Added `sameSite: 'auto'` option for cookie configuration that automatically sets `SameSite=None` for HTTPS and `SameSite=Lax` for HTTP connections, simplifying cookie handling across different environments.
+  * deps: use tilde notation for dependencies
+
+
+### PRs
+* chore: add funding to package.json by @bjohansebas in https://github.com/expressjs/session/pull/1071
+* build(deps): bump actions/download-artifact from 4.3.0 to 6.0.0 by @dependabot[bot] in https://github.com/expressjs/session/pull/1086
+* build(deps): bump github/codeql-action from 3.28.18 to 4.31.2 by @dependabot[bot] in https://github.com/expressjs/session/pull/1085
+* build(deps): bump coverallsapp/github-action from 2.3.6 to 2.3.7 by @dependabot[bot] in https://github.com/expressjs/session/pull/1091
+* build(deps): bump actions/upload-artifact from 4.6.2 to 5.0.0 by @dependabot[bot] in https://github.com/expressjs/session/pull/1090
+* build(deps): bump github/codeql-action from 4.31.2 to 4.31.6 by @dependabot[bot] in https://github.com/expressjs/session/pull/1089
+* build(deps): bump actions/checkout from 4.2.2 to 6.0.0 by @dependabot[bot] in https://github.com/expressjs/session/pull/1088
+* build(deps): bump ossf/scorecard-action from 2.4.1 to 2.4.3 by @dependabot[bot] in https://github.com/expressjs/session/pull/1082
+* refactor: remove unused `sess` parameter from `generateSessionId` fun… by @Ayoub-Mabrouk in https://github.com/expressjs/session/pull/1001
+* chore: remove history.md from being packaged on publish by @bjohansebas in https://github.com/expressjs/session/pull/1097
+* deps: use tilde notation for dependencies by @bjohansebas in https://github.com/expressjs/session/pull/1096
+* Add sameSite 'auto' support to match secure 'auto' pattern by @djunehor in https://github.com/expressjs/session/pull/1087
+* feat: add support to dynamic cookie options by @lincond in https://github.com/expressjs/session/pull/1027
+* Release: 1.19.0 by @UlisesGascon in https://github.com/expressjs/session/pull/1107
+
+## New Contributors
+* @Ayoub-Mabrouk made their first contribution in https://github.com/expressjs/session/pull/1001
+* @djunehor made their first contribution in https://github.com/expressjs/session/pull/1087
+* @lincond made their first contribution in https://github.com/expressjs/session/pull/1027
+
+**Full Changelog**: https://github.com/expressjs/session/compare/v1.18.2...v1.19.0</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -136,7 +186,7 @@ npm install</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/expressjs/session" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "expressjs/session", "name": "session", "owner": "expressjs", "description": "Simple session middleware for Express", "html_url": "https://github.com/expressjs/session", "homepage": "", "stars": 6357, "forks": 1015, "language": "JavaScript", "topics": ["expressjs", "javascript", "middleware", "nodejs", "session"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/5658226?v=4", "source": "auto", "first_seen": "2026-12-28T23:07:05Z", "last_synced": "2026-12-28T23:07:05Z", "last_pushed": "2026-12-28T23:05:38Z", "created_at": "2014-02-16T00:38:44Z", "updated_at": "2026-12-23T18:47:28Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 6357, "forks": 1015, "issues": 104, "at": "2026-12-28T23:06:55Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "expressjs/session", "name": "session", "owner": "expressjs", "description": "Simple session middleware for Express", "html_url": "https://github.com/expressjs/session", "homepage": "", "stars": 6357, "forks": 1015, "language": "JavaScript", "topics": ["expressjs", "javascript", "middleware", "nodejs", "session"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/5658226?v=4", "source": "auto", "first_seen": "2026-12-28T23:07:05Z", "last_synced": "2026-12-28T23:07:05Z", "last_pushed": "2026-12-28T23:05:38Z", "created_at": "2014-02-16T00:38:44Z", "updated_at": "2026-12-23T18:47:28Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-29T04:13:06Z", "release_tag": "v1.19.0", "release_name": "v1.19.0", "release_body": "## What's Changed\r\n\r\n### Main Changes\r\n\r\n  * Add dynamic cookie options support\r\n      Cookie options can now be dynamic, allowing for more flexible and context-aware configuration based on each request.  This feature enables programmatic modification of cookie attributes like `secure`, `httpOnly`, `sameSite`, `maxAge`, `domain`, and `path` based on session or request conditions.\r\n\r\n      ```js\r\n      var app = express()\r\n      app.use(session({\r\n        secret: 'keyboard cat',\r\n        resave: false,\r\n        saveUninitialized: true,\r\n        cookie: function (req) {\r\n          var match = req.url.match(/^\\/([^/]+)/);\r\n          return {\r\n            path: match ? '/' + match[1] : '/',\r\n            httpOnly: true,\r\n            secure: req.secure || false,\r\n            maxAge: 60000\r\n          }\r\n        }\r\n      }))\r\n      ```\r\n  * Add sameSite 'auto' support for automatic SameSite attribute configuration\r\n      Added `sameSite: 'auto'` option for cookie configuration that automatically sets `SameSite=None` for HTTPS and `SameSite=Lax` for HTTP connections, simplifying cookie handling across different environments.\r\n  * deps: use tilde notation for dependencies\r\n\r\n\r\n### PRs\r\n* chore: add funding to package.json by @bjohansebas in https://github.com/expressjs/session/pull/1071\r\n* build(deps): bump actions/download-artifact from 4.3.0 to 6.0.0 by @dependabot[bot] in https://github.com/expressjs/session/pull/1086\r\n* build(deps): bump github/codeql-action from 3.28.18 to 4.31.2 by @dependabot[bot] in https://github.com/expressjs/session/pull/1085\r\n* build(deps): bump coverallsapp/github-action from 2.3.6 to 2.3.7 by @dependabot[bot] in https://github.com/expressjs/session/pull/1091\r\n* build(deps): bump actions/upload-artifact from 4.6.2 to 5.0.0 by @dependabot[bot] in https://github.com/expressjs/session/pull/1090\r\n* build(deps): bump github/codeql-action from 4.31.2 to 4.31.6 by @dependabot[bot] in https://github.com/expressjs/session/pull/1089\r\n* build(deps): bump actions/checkout from 4.2.2 to 6.0.0 by @dependabot[bot] in https://github.com/expressjs/session/pull/1088\r\n* build(deps): bump ossf/scorecard-action from 2.4.1 to 2.4.3 by @dependabot[bot] in https://github.com/expressjs/session/pull/1082\r\n* refactor: remove unused `sess` parameter from `generateSessionId` fun… by @Ayoub-Mabrouk in https://github.com/expressjs/session/pull/1001\r\n* chore: remove history.md from being packaged on publish by @bjohansebas in https://github.com/expressjs/session/pull/1097\r\n* deps: use tilde notation for dependencies by @bjohansebas in https://github.com/expressjs/session/pull/1096\r\n* Add sameSite 'auto' support to match secure 'auto' pattern by @djunehor in https://github.com/expressjs/session/pull/1087\r\n* feat: add support to dynamic cookie options by @lincond in https://github.com/expressjs/session/pull/1027\r\n* Release: 1.19.0 by @UlisesGascon in https://github.com/expressjs/session/pull/1107\r\n\r\n## New Contributors\r\n* @Ayoub-Mabrouk made their first contribution in https://github.com/expressjs/session/pull/1001\r\n* @djunehor made their first contribution in https://github.com/expressjs/session/pull/1087\r\n* @lincond made their first contribution in https://github.com/expressjs/session/pull/1027\r\n\r\n**Full Changelog**: https://github.com/expressjs/session/compare/v1.18.2...v1.19.0", "release_date": "2026-01-22T14:45:28Z", "release_url": "https://github.com/expressjs/session/releases/tag/v1.19.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 6357, "forks": 1015, "issues": 104, "at": "2026-12-28T23:06:55Z"}], "langs": []};</script>
 
 </main>
 <footer>

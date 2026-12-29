@@ -64,7 +64,7 @@
         <div>
           <h1>riglock</h1>
           <div class="muted">Wilson1030 · Wilson1030/riglock</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.5.0</span><span class="tag">Texto &amp; Chat</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.5.1</span><span class="tag">Texto &amp; Chat</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -76,11 +76,11 @@
       </div>
     </div>
     <div class="metrics">
-      <div class="metric"><b>★ 152</b><span>estrelas</span></div>
+      <div class="metric"><b>★ 154</b><span>estrelas</span></div>
       <div class="metric"><b>⑂ 2</b><span>forks</span></div>
       <div class="metric"><b>Python</b><span>linguagem</span></div>
       <div class="metric"><b>MIT</b><span>licença</span></div>
-      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>29/12/2026</b><span>atualizado</span></div>
       <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
     </div>
   </div>
@@ -88,7 +88,7 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta">Versão v0.5.0</span>
+      <span class="muted" id="release-meta">Versão v0.5.1</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
     <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/Wilson1030/riglock/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
@@ -96,29 +96,22 @@
 git clone https://github.com/Wilson1030/riglock.git
 cd riglock</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar riglock no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search riglock) ou clonar via PowerShell/Git: git clone https://github.com/Wilson1030/riglock.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/Wilson1030/riglock.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search riglock) ou rode via Terminal: git clone https://github.com/Wilson1030/riglock.git</li></ul></details>
-    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.5.0</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/Wilson1030/riglock/releases/tag/v0.5.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">RigLock v0.5.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## What's New in v0.5.0
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.5.1</span><span class="muted">Publicado em 29/12/2026</span></div><a class="btn tiny" href="https://github.com/Wilson1030/riglock/releases/tag/v0.5.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">RigLock v0.5.1</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## What's New in v0.5.1
 
-### Pre-Write Contract Capsule (`Oracle-Direct` Proof Chain)
-- **Signed Pre-Write Contract Capsule (`riglock/tasks/contract_capsule.py`)**: Binds `run_stub_red_check`, `verify_public_signature_lock`, assertion integrity, and 3-state mutation outcomes (`PASS` / `FAIL` / `UNMEASURED`) to the exact `HEAD` and tree hash. Low-risk `Oracle-Direct` fast-path fails closed and escalates to independent audit on any tampering, missing proof, or `UNMEASURED` mutation.
+Patch release bundling PR #33 by `@y0ungsavage`:
 
-### Shadow Gate Incubator &amp; Built-In Failure Packs
-- **Shadow Gate historical replay (`riglock/tasks/shadow_gate.py`)**: Replays candidate rules and Failure Packs read-only against historical Git commits, computing empirical false-positive rates and blocking promotion from `shadow` to `enforce` whenever `FP &gt; 0%` (unless explicitly overridden via signed policy/ticket).
-- **Initial 4 deterministic Failure Packs (`riglock/tasks/failure_packs.py`)**: Ships built-in `python-pytest`, `ts-react`, `rust-cli`, and `windows-git` packs via `riglock pack list|show|shadow|enable`.
-
-### 0-Token Project DNA Cold-Start &amp; Progressive CLI
-- **Project DNA cold-start (`riglock/tasks/project_dna.py`)**: `riglock init` scans CI workflows, dependency manifests, import topology, and recent `git log` in under 1 second to generate zero-FP initial architecture boundaries and deterministic churn/risk hotspots (`riglock hotspots` / `--json`).
-- **3-layer progressive CLI (`riglock/cli.py`)**: Organizes `riglock --help` around `init`, `check`, `stats`, `mcp`, `pack`, `hotspots`, and `task ...` while keeping full backward compatibility with existing subcommands.
-
-### Multi-Vendor Orthogonal Dispatch &amp; Update Safety
-- **Orthogonal dispatch &amp; 429 cooldown (`riglock/dispatch_policy.py`)**: Enforces Builder != Auditor model family for high-risk audits, ledger-adaptive routing with per-provider 429 cooldown circuit-breaking (no account rotation), byte-stable KV-cache prefix ordering, and vendor-neutral `handoff_capsule.json`.
-- **Safe update default (`riglock/updater.py`, `riglock/selfupdate.py`)**: Defaults `auto_update` to `False` so unsigned or unconsented updates never silently apply.
+- Forward `pack`, `hotspots`, `policy`, and `detect` subcommands in the Node CLI wrapper (`src/index.ts`, `src/python.ts`).
+- Stream `pack` and `hotspots` via inherited stdio to avoid `ENOBUFS` on large JSON reports.
+- Preserve `RIGLOCK_HMAC_KEY_FILE` / `PED_HMAC_KEY_FILE` overrides for `policy authorize` and secret-free API-key presence detection for `detect`.
+- Escape `%` in `pack --help` (`FP == 0%%`) so help output renders cleanly (`riglock/cli.py`).
+- Add Node CLI parity tests in `tests/test_node_cli_parity.py`.
 
 ## Verification Archives
 
 Verify downloaded archives with `SHA256SUMS.txt`:
-- `riglock-v0.5.0.tar.gz` (macOS / Linux)
-- `riglock-v0.5.0.zip` (Windows)</div></div>
-    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Wilson1030/riglock/releases/download/v0.5.0/riglock-v0.5.0.tar.gz" download rel="noopener">⬇ riglock-v0.5.0.tar.gz</a><span class="muted">437 KB</span></li><li class="asset-item"><a href="https://github.com/Wilson1030/riglock/releases/download/v0.5.0/riglock-v0.5.0.zip" download rel="noopener">⬇ riglock-v0.5.0.zip</a><span class="muted">487 KB</span></li><li class="asset-item"><a href="https://github.com/Wilson1030/riglock/releases/download/v0.5.0/SHA256SUMS.txt" download rel="noopener">⬇ SHA256SUMS.txt</a><span class="muted">175 B</span></li></ul></div>
+- `riglock-v0.5.1.tar.gz` (macOS / Linux)
+- `riglock-v0.5.1.zip` (Windows)</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Wilson1030/riglock/releases/download/v0.5.1/riglock-v0.5.1.tar.gz" download rel="noopener">⬇ riglock-v0.5.1.tar.gz</a><span class="muted">441 KB</span></li><li class="asset-item"><a href="https://github.com/Wilson1030/riglock/releases/download/v0.5.1/riglock-v0.5.1.zip" download rel="noopener">⬇ riglock-v0.5.1.zip</a><span class="muted">493 KB</span></li><li class="asset-item"><a href="https://github.com/Wilson1030/riglock/releases/download/v0.5.1/SHA256SUMS.txt" download rel="noopener">⬇ SHA256SUMS.txt</a><span class="muted">175 B</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -145,7 +138,7 @@ Verify downloaded archives with `SHA256SUMS.txt`:
 
   
   <section class="panel">
-    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">2 leituras · 152 agora</span></div>
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">3 leituras · 154 agora</span></div>
     <canvas id="stars-chart"></canvas>
     
   </section>
@@ -156,7 +149,7 @@ Verify downloaded archives with `SHA256SUMS.txt`:
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://wilson1030.github.io/riglock/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "Wilson1030/riglock", "name": "riglock", "owner": "Wilson1030", "description": "Local-first multi-model orchestration, cold-start anti-self-approval, and 0-token Git guardrails for coding agents.", "html_url": "https://github.com/Wilson1030/riglock", "homepage": "https://wilson1030.github.io/riglock/", "owner_avatar": "https://avatars.githubusercontent.com/u/144706512?v=4", "language": "Python", "license": "MIT", "topics": ["agent-orchestration", "ai-agents", "ai-safety", "claude-code", "cli", "code-review", "codex", "coding-agents"], "stars": 152, "forks": 2, "open_issues": 2, "created_at": "2026-12-06T10:56:01Z", "pushed_at": "2026-12-28T13:05:44Z", "first_seen": "2026-12-28T09:49:09Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T21:44:38Z", "release_tag": "v0.5.0", "release_name": "RigLock v0.5.0", "release_body": "## What's New in v0.5.0\n\n### Pre-Write Contract Capsule (`Oracle-Direct` Proof Chain)\n- **Signed Pre-Write Contract Capsule (`riglock/tasks/contract_capsule.py`)**: Binds `run_stub_red_check`, `verify_public_signature_lock`, assertion integrity, and 3-state mutation outcomes (`PASS` / `FAIL` / `UNMEASURED`) to the exact `HEAD` and tree hash. Low-risk `Oracle-Direct` fast-path fails closed and escalates to independent audit on any tampering, missing proof, or `UNMEASURED` mutation.\n\n### Shadow Gate Incubator & Built-In Failure Packs\n- **Shadow Gate historical replay (`riglock/tasks/shadow_gate.py`)**: Replays candidate rules and Failure Packs read-only against historical Git commits, computing empirical false-positive rates and blocking promotion from `shadow` to `enforce` whenever `FP > 0%` (unless explicitly overridden via signed policy/ticket).\n- **Initial 4 deterministic Failure Packs (`riglock/tasks/failure_packs.py`)**: Ships built-in `python-pytest`, `ts-react`, `rust-cli`, and `windows-git` packs via `riglock pack list|show|shadow|enable`.\n\n### 0-Token Project DNA Cold-Start & Progressive CLI\n- **Project DNA cold-start (`riglock/tasks/project_dna.py`)**: `riglock init` scans CI workflows, dependency manifests, import topology, and recent `git log` in under 1 second to generate zero-FP initial architecture boundaries and deterministic churn/risk hotspots (`riglock hotspots` / `--json`).\n- **3-layer progressive CLI (`riglock/cli.py`)**: Organizes `riglock --help` around `init`, `check`, `stats`, `mcp`, `pack`, `hotspots`, and `task ...` while keeping full backward compatibility with existing subcommands.\n\n### Multi-Vendor Orthogonal Dispatch & Update Safety\n- **Orthogonal dispatch & 429 cooldown (`riglock/dispatch_policy.py`)**: Enforces Builder != Auditor model family for high-risk audits, ledger-adaptive routing with per-provider 429 cooldown circuit-breaking (no account rotation), byte-stable KV-cache prefix ordering, and vendor-neutral `handoff_capsule.json`.\n- **Safe update default (`riglock/updater.py`, `riglock/selfupdate.py`)**: Defaults `auto_update` to `False` so unsigned or unconsented updates never silently apply.\n\n## Verification Archives\n\nVerify downloaded archives with `SHA256SUMS.txt`:\n- `riglock-v0.5.0.tar.gz` (macOS / Linux)\n- `riglock-v0.5.0.zip` (Windows)", "release_date": "2026-12-28T11:49:30Z", "release_url": "https://github.com/Wilson1030/riglock/releases/tag/v0.5.0", "release_prerelease": false, "release_assets": [{"name": "riglock-v0.5.0.tar.gz", "size": 447061, "url": "https://github.com/Wilson1030/riglock/releases/download/v0.5.0/riglock-v0.5.0.tar.gz"}, {"name": "riglock-v0.5.0.zip", "size": 498430, "url": "https://github.com/Wilson1030/riglock/releases/download/v0.5.0/riglock-v0.5.0.zip"}, {"name": "SHA256SUMS.txt", "size": 175, "url": "https://github.com/Wilson1030/riglock/releases/download/v0.5.0/SHA256SUMS.txt"}], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-28T09:49:09Z", 149], ["2026-12-28T21:43:24Z", 152]], "last_pushed": "2026-12-28T13:05:44Z", "snapshots": [{"at": "2026-12-28T09:49:09Z", "stars": 149}, {"at": "2026-12-28T21:43:24Z", "stars": 152}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "Wilson1030/riglock", "name": "riglock", "owner": "Wilson1030", "description": "Local-first multi-model orchestration, cold-start anti-self-approval, and 0-token Git guardrails for coding agents.", "html_url": "https://github.com/Wilson1030/riglock", "homepage": "https://wilson1030.github.io/riglock/", "owner_avatar": "https://avatars.githubusercontent.com/u/144706512?v=4", "language": "Python", "license": "MIT", "topics": ["agent-orchestration", "ai-agents", "ai-safety", "claude-code", "cli", "code-review", "codex", "coding-agents"], "stars": 154, "forks": 2, "open_issues": 1, "created_at": "2026-12-06T10:56:01Z", "pushed_at": "2026-12-29T04:14:22Z", "first_seen": "2026-12-28T09:49:09Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-29T04:15:03Z", "release_tag": "v0.5.1", "release_name": "RigLock v0.5.1", "release_body": "## What's New in v0.5.1\n\nPatch release bundling PR #33 by `@y0ungsavage`:\n\n- Forward `pack`, `hotspots`, `policy`, and `detect` subcommands in the Node CLI wrapper (`src/index.ts`, `src/python.ts`).\n- Stream `pack` and `hotspots` via inherited stdio to avoid `ENOBUFS` on large JSON reports.\n- Preserve `RIGLOCK_HMAC_KEY_FILE` / `PED_HMAC_KEY_FILE` overrides for `policy authorize` and secret-free API-key presence detection for `detect`.\n- Escape `%` in `pack --help` (`FP == 0%%`) so help output renders cleanly (`riglock/cli.py`).\n- Add Node CLI parity tests in `tests/test_node_cli_parity.py`.\n\n## Verification Archives\n\nVerify downloaded archives with `SHA256SUMS.txt`:\n- `riglock-v0.5.1.tar.gz` (macOS / Linux)\n- `riglock-v0.5.1.zip` (Windows)", "release_date": "2026-12-29T04:14:44Z", "release_url": "https://github.com/Wilson1030/riglock/releases/tag/v0.5.1", "release_prerelease": false, "release_assets": [{"name": "riglock-v0.5.1.tar.gz", "size": 451320, "url": "https://github.com/Wilson1030/riglock/releases/download/v0.5.1/riglock-v0.5.1.tar.gz"}, {"name": "riglock-v0.5.1.zip", "size": 504561, "url": "https://github.com/Wilson1030/riglock/releases/download/v0.5.1/riglock-v0.5.1.zip"}, {"name": "SHA256SUMS.txt", "size": 175, "url": "https://github.com/Wilson1030/riglock/releases/download/v0.5.1/SHA256SUMS.txt"}], "android_stores": [], "group": "llm", "category": "texto", "history": [["2026-12-28T09:49:09Z", 149], ["2026-12-28T21:43:24Z", 152], ["2026-12-29T04:13:58Z", 154]], "last_pushed": "2026-12-29T04:14:22Z", "snapshots": [{"at": "2026-12-28T09:49:09Z", "stars": 149}, {"at": "2026-12-28T21:43:24Z", "stars": 152}, {"at": "2026-12-29T04:13:58Z", "stars": 154}], "langs": []};</script>
 
 </main>
 <footer>

@@ -64,7 +64,7 @@
         <div>
           <h1>localthings</h1>
           <div class="muted">mbillow · mbillow/localthings</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.44.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,16 +88,60 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.44.0</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/mbillow/localthings/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar localthings no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Python), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Python e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/mbillow/localthings.git
 cd localthings</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar localthings no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search localthings) ou clonar via PowerShell/Git: git clone https://github.com/mbillow/localthings.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/mbillow/localthings.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search localthings) ou rode via Terminal: git clone https://github.com/mbillow/localthings.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/mbillow/localthings/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.44.0</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/mbillow/localthings/releases/tag/v0.44.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">### 🚀 Highlights
+- **Dishwashers keep your settings.** Changing one option no longer turns off drying or Storm Wash. (#1318, for #1317)
+- **Family Hub setpoints.** Fridge and freezer temperature changes work on `25K_REF_LCD_FHUB10.0`. Thanks to @4alvit! (#1114, fixes #1113)
+- **Smart Monitors turn on.** They wake over Wake-on-LAN, including from standby. Thanks to @sa3eedo12! (#1293)
+- **Appliances switched on after a rest.** Found within about a minute, instead of up to 30. (#1316, for #1315)
+- **More 8888 appliances.** 2015 RF28HMELBSR fridges, thanks to @wester911! (#1270) And POWERbot robot vacuums, with commands not yet confirmed on hardware. (#1281, #1294, for #1209, #1289)
+
+### ✨ Added
+- Cooktops and ranges: a remaining-time sensor per burner. (#1316, fixes #1305)
+- DW8000F dishwashers: sanitize, extra rinse and a rinse aid empty sensor. Thanks to @wll1234! (#1219)
+- Soundbars: Private rear sound switch. (#1275, fixes #1262)
+- TVs, monitors and projectors: set the Wake-on-LAN address yourself. (#1257, for #1248)
+- 8888 washers: energy sensor. Not yet confirmed on hardware. (#1257, for #1249)
+- Bulgarian, Macedonian and Turkish translations. Thanks to @lachezar-gizdov, @Undergrounde and @must4f4topal! (#1301, #1263, #1286)
+- Cycle names: WW22N6850QX washer and DV22N6850HX dryer. Thanks to @d01! (#1272)
+- Cycle names: DW80B7070AP dishwasher. Thanks to @javiermatv! (#1277)
+- Washer-dryers: names for the soil sensing and cleaning filter stages. Thanks to @javiermatv! (#1291)
+- Water purifiers: diagnosis status. Thanks to @fli-ck! (#1296)
+- Docs: more credential reports. Thanks to @brathjens, @damian-w and @jason-a-alexander! (#1274, #1285, #1231)
+
+### 🐛 Fixed
+- TVs: notifications keep working after the TV restarts. Thanks to @DavidGao520! (#1251, fixes #1246)
+- TVs: `KEY_POWER` turns the TV back on right after it was turned off. Thanks to @javiermatv! (#1309)
+- TVs: Connection no longer stays unknown on some wired sets. Thanks to @javiermatv! (#1292)
+- Dual-Wi-Fi TVs: wake on the right address, and keep their IP address in standby. Not yet confirmed on hardware. (#1257, for #1247, #1248)
+- ACs: temperature changes no longer fail after a restart with the unit off. Not yet confirmed on hardware. (#1275, for #1268)
+- ACs: setting a temperature together with off now applies both. (#1257, for #964)
+- Multi-split ACs: power no longer shows an old reading while a unit is off. Thanks to @javiermatv! (#1278, fixes #1276)
+- System ACs: no permanent `E000` alarm. Thanks to @javiermatv! (#1290)
+- System ACs: Reset air filter is only available when there's something to reset. Thanks to @javiermatv! (#1308)
+- Washers and dryers: Running no longer flips back on after a cycle finishes. Thanks to @danielsfrazier! (#1304, for #1160)
+- Washer-dryers: dry level only offers what the cycle allows. Thanks to @javiermatv! (#1307)
+- Lights: turning on a lamp that's already dimmed keeps its level. Thanks to @KrishnDhola! (#1282)
+- Appliances using `max_fragment_length`: one slow read no longer drops the connection. (#1273, fixes #1269)
+- No more certificate warnings flooding the log. (#1273, #1294, fixes #1240, #1279)
+- Diagnostics: a TV's own certificate is redacted. (#1294, for #1284)
+- Dutch: the washer Colors cycle matches the panel. Thanks to @sebastiaanspeck! (#1303)
+
+### 🔍 Upgrade notes
+- Home Assistant 2025.12 or newer is required. From now on, releases support the last 12 months of Home Assistant. (#1252)
+- TVs: search, open settings, set sleep timer and forget known apps now need control permission for the TV's remote. Thanks to @Mitchx-Dev! (#1271)
+- Smart Monitors: show off instead of unavailable when they can't be reached. (#1293)
+- Dishwashers: Speed Booster and Zone Booster go away on models that refuse them. (#1318, for #1317)
+- Multi-split ACs: power reads unknown, not 0, while a unit is off with an old reading. (#1278)
+- Automations: diagnosis status is now `pause`, not `Pause`, and alarm</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/mbillow/localthings/releases/download/v0.44.0/localthings.zip" download rel="noopener">⬇ localthings.zip</a><span class="muted">1,8 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -135,7 +179,7 @@ cd localthings</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/mbillow/localthings" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "mbillow/localthings", "name": "localthings", "owner": "mbillow", "description": "Control your Samsung appliances from Home Assistant over your home network, with no cloud account.", "html_url": "https://github.com/mbillow/localthings", "homepage": "", "stars": 2304, "forks": 244, "language": "Python", "topics": ["coap-protocol", "coap-server", "custom-component", "dtls", "hacs", "hacs-integration", "home-assistant", "home-automation", "samsung", "smartthings"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/8651166?v=4", "source": "auto", "first_seen": "2026-12-28T23:07:08Z", "last_synced": "2026-12-28T23:07:08Z", "last_pushed": "2026-12-28T22:13:13Z", "created_at": "2026-06-30T21:30:14Z", "updated_at": "2026-12-28T22:54:16Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 2304, "forks": 244, "issues": 129, "at": "2026-12-28T23:06:55Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "mbillow/localthings", "name": "localthings", "owner": "mbillow", "description": "Control your Samsung appliances from Home Assistant over your home network, with no cloud account.", "html_url": "https://github.com/mbillow/localthings", "homepage": "", "stars": 2304, "forks": 244, "language": "Python", "topics": ["coap-protocol", "coap-server", "custom-component", "dtls", "hacs", "hacs-integration", "home-assistant", "home-automation", "samsung", "smartthings"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/8651166?v=4", "source": "auto", "first_seen": "2026-12-28T23:07:08Z", "last_synced": "2026-12-28T23:07:08Z", "last_pushed": "2026-12-28T22:13:13Z", "created_at": "2026-06-30T21:30:14Z", "updated_at": "2026-12-28T22:54:16Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-29T04:13:47Z", "release_tag": "v0.44.0", "release_name": "v0.44.0", "release_body": "### 🚀 Highlights\r\n- **Dishwashers keep your settings.** Changing one option no longer turns off drying or Storm Wash. (#1318, for #1317)\r\n- **Family Hub setpoints.** Fridge and freezer temperature changes work on `25K_REF_LCD_FHUB10.0`. Thanks to @4alvit! (#1114, fixes #1113)\r\n- **Smart Monitors turn on.** They wake over Wake-on-LAN, including from standby. Thanks to @sa3eedo12! (#1293)\r\n- **Appliances switched on after a rest.** Found within about a minute, instead of up to 30. (#1316, for #1315)\r\n- **More 8888 appliances.** 2015 RF28HMELBSR fridges, thanks to @wester911! (#1270) And POWERbot robot vacuums, with commands not yet confirmed on hardware. (#1281, #1294, for #1209, #1289)\r\n\r\n### ✨ Added\r\n- Cooktops and ranges: a remaining-time sensor per burner. (#1316, fixes #1305)\r\n- DW8000F dishwashers: sanitize, extra rinse and a rinse aid empty sensor. Thanks to @wll1234! (#1219)\r\n- Soundbars: Private rear sound switch. (#1275, fixes #1262)\r\n- TVs, monitors and projectors: set the Wake-on-LAN address yourself. (#1257, for #1248)\r\n- 8888 washers: energy sensor. Not yet confirmed on hardware. (#1257, for #1249)\r\n- Bulgarian, Macedonian and Turkish translations. Thanks to @lachezar-gizdov, @Undergrounde and @must4f4topal! (#1301, #1263, #1286)\r\n- Cycle names: WW22N6850QX washer and DV22N6850HX dryer. Thanks to @d01! (#1272)\r\n- Cycle names: DW80B7070AP dishwasher. Thanks to @javiermatv! (#1277)\r\n- Washer-dryers: names for the soil sensing and cleaning filter stages. Thanks to @javiermatv! (#1291)\r\n- Water purifiers: diagnosis status. Thanks to @fli-ck! (#1296)\r\n- Docs: more credential reports. Thanks to @brathjens, @damian-w and @jason-a-alexander! (#1274, #1285, #1231)\r\n\r\n### 🐛 Fixed\r\n- TVs: notifications keep working after the TV restarts. Thanks to @DavidGao520! (#1251, fixes #1246)\r\n- TVs: `KEY_POWER` turns the TV back on right after it was turned off. Thanks to @javiermatv! (#1309)\r\n- TVs: Connection no longer stays unknown on some wired sets. Thanks to @javiermatv! (#1292)\r\n- Dual-Wi-Fi TVs: wake on the right address, and keep their IP address in standby. Not yet confirmed on hardware. (#1257, for #1247, #1248)\r\n- ACs: temperature changes no longer fail after a restart with the unit off. Not yet confirmed on hardware. (#1275, for #1268)\r\n- ACs: setting a temperature together with off now applies both. (#1257, for #964)\r\n- Multi-split ACs: power no longer shows an old reading while a unit is off. Thanks to @javiermatv! (#1278, fixes #1276)\r\n- System ACs: no permanent `E000` alarm. Thanks to @javiermatv! (#1290)\r\n- System ACs: Reset air filter is only available when there's something to reset. Thanks to @javiermatv! (#1308)\r\n- Washers and dryers: Running no longer flips back on after a cycle finishes. Thanks to @danielsfrazier! (#1304, for #1160)\r\n- Washer-dryers: dry level only offers what the cycle allows. Thanks to @javiermatv! (#1307)\r\n- Lights: turning on a lamp that's already dimmed keeps its level. Thanks to @KrishnDhola! (#1282)\r\n- Appliances using `max_fragment_length`: one slow read no longer drops the connection. (#1273, fixes #1269)\r\n- No more certificate warnings flooding the log. (#1273, #1294, fixes #1240, #1279)\r\n- Diagnostics: a TV's own certificate is redacted. (#1294, for #1284)\r\n- Dutch: the washer Colors cycle matches the panel. Thanks to @sebastiaanspeck! (#1303)\r\n\r\n### 🔍 Upgrade notes\r\n- Home Assistant 2025.12 or newer is required. From now on, releases support the last 12 months of Home Assistant. (#1252)\r\n- TVs: search, open settings, set sleep timer and forget known apps now need control permission for the TV's remote. Thanks to @Mitchx-Dev! (#1271)\r\n- Smart Monitors: show off instead of unavailable when they can't be reached. (#1293)\r\n- Dishwashers: Speed Booster and Zone Booster go away on models that refuse them. (#1318, for #1317)\r\n- Multi-split ACs: power reads unknown, not 0, while a unit is off with an old reading. (#1278)\r\n- Automations: diagnosis status is now `pause`, not `Pause`, and alarm", "release_date": "2026-12-28T04:02:15Z", "release_url": "https://github.com/mbillow/localthings/releases/tag/v0.44.0", "release_prerelease": 0, "release_assets": [{"name": "localthings.zip", "size": 1837572, "url": "https://github.com/mbillow/localthings/releases/download/v0.44.0/localthings.zip"}], "android_stores": [], "snapshots": [{"stars": 2304, "forks": 244, "issues": 129, "at": "2026-12-28T23:06:55Z"}], "langs": []};</script>
 
 </main>
 <footer>

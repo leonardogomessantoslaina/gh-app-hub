@@ -64,7 +64,7 @@
         <div>
           <h1>jax</h1>
           <div class="muted">jax-ml · jax-ml/jax</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">jax-v0.12.2</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,13 +88,71 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão jax-v0.12.2</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/jax-ml/jax/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar jax como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://docs.jax.dev" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir jax no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de jax aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar jax no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search jax) ou clonar via PowerShell/Git: git clone https://github.com/jax-ml/jax.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/jax-ml/jax.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search jax) ou rode via Terminal: git clone https://github.com/jax-ml/jax.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/jax-ml/jax/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">jax-v0.12.2</span><span class="muted">Publicado em 21/12/2026</span></div><a class="btn tiny" href="https://github.com/jax-ml/jax/releases/tag/jax-v0.12.2" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">JAX v0.12.2</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">* New features
+  * Promoted `jax.experimental.thunky` to `jax.executor` (available via
+    explicit `import jax.executor`) for authoring, inspecting, splicing, and
+    executing XLA GPU `ThunkExecutor` programs, with integration support added
+    for the oneAPI PJRT plugin.
+  * Added `jax.lax.dot_general_ext` along with
+    `jax.lax.BlockScaling` and `jax.lax.StructuredSparsity`,
+    extending `jax.lax.dot_general` with per-block scale factors (and
+    optional zero points and `block_sizes`) and `1:m` structured sparsity.
+  * Added `jax.execution_options` to pass runtime-defined custom options
+    to each execution of jitted and AOT-compiled functions without retracing or
+    recompiling. Nested contexts merge their options, with inner values taking
+    precedence.
+  * Setting configuration option `jax_embedded_constants_max_bytes=-1` now
+    embeds all closed-over constants in the lowered HLO code (disabling hoisting
+    constants as executable arguments). Use this instead of the removed
+    `jax_use_simplified_jaxpr_constants=False`; see [the constants note](https://docs.jax.dev/en/latest/internals/constants.html).
+  * Added configuration option `jax_allowed_constants_max_bytes` to enforce an
+    upper limit on closed-over constant size in lowered code, raising an error
+    identifying the first use site when exceeded; see [the constants note](https://docs.jax.dev/en/latest/internals/constants.html).
+  * Added the `jax_cpu_flush_subnormals` boolean configuration option (default
+    `True`); set `False` to disable flushing subnormal floats to zero on CPU.
+  * Added `grad` and `reread` keyword options to `jax.ref.new_ref`
+    to disable differentiation (`grad=False`) or allow `jax.remat` (under
+    `jax_remat3=True`) to re-read an unmutated `Ref` in the backward pass
+    (`reread=True`).
+  * `jax.scipy.linalg.polar` with `method=&quot;qdwh&quot;` now supports all matrix
+    shapes and both `side=&quot;right&quot;` and `side=&quot;left&quot;`.
+  * Added `jax.scipy.special.cosm1` to accurately compute `cos(x) - 1`
+    for small `x` (and near multiples of `2 * pi`), with forward-, reverse-,
+    and higher-order differentiation and `bfloat16`/`float16` support.
+  * Added `jax.scipy.special.betaincinv`, the inverse of the regularized
+    incomplete beta function in its last argument, with gradients with respect
+    to that argument only, like `jax.scipy.special.betainc`.
+  * Added `jax.scipy.stats.truncnorm.ppf` and
+    `jax.scipy.stats.truncnorm.isf` with forward-, reverse-, and
+    higher-order differentiation, and added `bfloat16` and `float16` support
+    across `jax.scipy.stats.truncnorm` (evaluated internally in `float32`).
+  * Enabled `complex32` and `bcomplex32` (`float16` and `bfloat16` complex
+    types) in `jax.lax.complex`, `jax.lax.real`,
+    `jax.lax.imag`, `jax.lax.conj`, `jax.lax.abs`, and
+    `jax.numpy.iscomplexobj`.
+  * Added `float8_e5m3fnu` support to `jax.ffi`, and
+    declared oneAPI linear algebra and `threefry2x32` FFI targets stable for
+    `jax.export`.
+* Breaking changes
+  * `scipy` is no longer a required runtime dependency of `jax` or `jaxlib`;
+    install `scipy` explicitly if your code or optional SciPy-backed helpers
+    (e.g. `jax.experimental.sparse.linalg`) depend on it.
+  * `jax` and `jaxlib` now require `ml_dtypes` version 0.7.0 or newer; `int1`,
+    `uint1`, `float8_e5m3fnu`, `complex32`, and `bcomplex32` are now
+    unconditionally exported in `jax.numpy`.
+  * Removed the previously deprecated `jax.experimental.pallas.triton` module
+    and `jaxlib.triton` MLIR bindings. Migrate GPU Pallas kernels to
+    `jax.pallas.mosaic_gpu` (see [the Pallas changelog](https://docs.jax.dev/en/latest/pallas/CHANGELOG.html)), or use the
+    official Triton bindings and
+    [`jax-triton`](https://github.com/jax-ml/jax-triton).
+  * Removed the `jax_use_simplified_jaxpr_constants` configuration option (and
+    `JAX_USE_SIMPLIFIED_JAXPR_CONSTANTS` environment variable). To embed all</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -133,7 +191,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://docs.jax.dev" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "jax-ml/jax", "name": "jax", "owner": "jax-ml", "description": "Composable transformations of Python+NumPy programs: differentiate, vectorize, JIT to GPU/TPU, and more", "html_url": "https://github.com/jax-ml/jax", "homepage": "https://docs.jax.dev", "stars": 36853, "forks": 4033, "language": "Python", "topics": ["jax"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/58486408?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:23Z", "last_synced": "2026-12-28T23:07:08Z", "last_pushed": "2026-12-28T22:48:40Z", "created_at": "2018-10-25T21:25:02Z", "updated_at": "2026-12-28T23:04:19Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 36852, "forks": 4032, "issues": 2727, "at": "2026-12-28T15:02:09Z"}, {"stars": 36853, "forks": 4033, "issues": 2731, "at": "2026-12-28T23:06:55Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "jax-ml/jax", "name": "jax", "owner": "jax-ml", "description": "Composable transformations of Python+NumPy programs: differentiate, vectorize, JIT to GPU/TPU, and more", "html_url": "https://github.com/jax-ml/jax", "homepage": "https://docs.jax.dev", "stars": 36853, "forks": 4033, "language": "Python", "topics": ["jax"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/58486408?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:23Z", "last_synced": "2026-12-28T23:07:08Z", "last_pushed": "2026-12-28T22:48:40Z", "created_at": "2018-10-25T21:25:02Z", "updated_at": "2026-12-28T23:04:19Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-29T04:12:20Z", "release_tag": "jax-v0.12.2", "release_name": "JAX v0.12.2", "release_body": "* New features\r\n  * Promoted `jax.experimental.thunky` to `jax.executor` (available via\r\n    explicit `import jax.executor`) for authoring, inspecting, splicing, and\r\n    executing XLA GPU `ThunkExecutor` programs, with integration support added\r\n    for the oneAPI PJRT plugin.\r\n  * Added `jax.lax.dot_general_ext` along with\r\n    `jax.lax.BlockScaling` and `jax.lax.StructuredSparsity`,\r\n    extending `jax.lax.dot_general` with per-block scale factors (and\r\n    optional zero points and `block_sizes`) and `1:m` structured sparsity.\r\n  * Added `jax.execution_options` to pass runtime-defined custom options\r\n    to each execution of jitted and AOT-compiled functions without retracing or\r\n    recompiling. Nested contexts merge their options, with inner values taking\r\n    precedence.\r\n  * Setting configuration option `jax_embedded_constants_max_bytes=-1` now\r\n    embeds all closed-over constants in the lowered HLO code (disabling hoisting\r\n    constants as executable arguments). Use this instead of the removed\r\n    `jax_use_simplified_jaxpr_constants=False`; see [the constants note](https://docs.jax.dev/en/latest/internals/constants.html).\r\n  * Added configuration option `jax_allowed_constants_max_bytes` to enforce an\r\n    upper limit on closed-over constant size in lowered code, raising an error\r\n    identifying the first use site when exceeded; see [the constants note](https://docs.jax.dev/en/latest/internals/constants.html).\r\n  * Added the `jax_cpu_flush_subnormals` boolean configuration option (default\r\n    `True`); set `False` to disable flushing subnormal floats to zero on CPU.\r\n  * Added `grad` and `reread` keyword options to `jax.ref.new_ref`\r\n    to disable differentiation (`grad=False`) or allow `jax.remat` (under\r\n    `jax_remat3=True`) to re-read an unmutated `Ref` in the backward pass\r\n    (`reread=True`).\r\n  * `jax.scipy.linalg.polar` with `method=\"qdwh\"` now supports all matrix\r\n    shapes and both `side=\"right\"` and `side=\"left\"`.\r\n  * Added `jax.scipy.special.cosm1` to accurately compute `cos(x) - 1`\r\n    for small `x` (and near multiples of `2 * pi`), with forward-, reverse-,\r\n    and higher-order differentiation and `bfloat16`/`float16` support.\r\n  * Added `jax.scipy.special.betaincinv`, the inverse of the regularized\r\n    incomplete beta function in its last argument, with gradients with respect\r\n    to that argument only, like `jax.scipy.special.betainc`.\r\n  * Added `jax.scipy.stats.truncnorm.ppf` and\r\n    `jax.scipy.stats.truncnorm.isf` with forward-, reverse-, and\r\n    higher-order differentiation, and added `bfloat16` and `float16` support\r\n    across `jax.scipy.stats.truncnorm` (evaluated internally in `float32`).\r\n  * Enabled `complex32` and `bcomplex32` (`float16` and `bfloat16` complex\r\n    types) in `jax.lax.complex`, `jax.lax.real`,\r\n    `jax.lax.imag`, `jax.lax.conj`, `jax.lax.abs`, and\r\n    `jax.numpy.iscomplexobj`.\r\n  * Added `float8_e5m3fnu` support to `jax.ffi`, and\r\n    declared oneAPI linear algebra and `threefry2x32` FFI targets stable for\r\n    `jax.export`.\r\n* Breaking changes\r\n  * `scipy` is no longer a required runtime dependency of `jax` or `jaxlib`;\r\n    install `scipy` explicitly if your code or optional SciPy-backed helpers\r\n    (e.g. `jax.experimental.sparse.linalg`) depend on it.\r\n  * `jax` and `jaxlib` now require `ml_dtypes` version 0.7.0 or newer; `int1`,\r\n    `uint1`, `float8_e5m3fnu`, `complex32`, and `bcomplex32` are now\r\n    unconditionally exported in `jax.numpy`.\r\n  * Removed the previously deprecated `jax.experimental.pallas.triton` module\r\n    and `jaxlib.triton` MLIR bindings. Migrate GPU Pallas kernels to\r\n    `jax.pallas.mosaic_gpu` (see [the Pallas changelog](https://docs.jax.dev/en/latest/pallas/CHANGELOG.html)), or use the\r\n    official Triton bindings and\r\n    [`jax-triton`](https://github.com/jax-ml/jax-triton).\r\n  * Removed the `jax_use_simplified_jaxpr_constants` configuration option (and\r\n    `JAX_USE_SIMPLIFIED_JAXPR_CONSTANTS` environment variable). To embed all\r\n", "release_date": "2026-12-21T12:26:27Z", "release_url": "https://github.com/jax-ml/jax/releases/tag/jax-v0.12.2", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 36852, "forks": 4032, "issues": 2727, "at": "2026-12-28T15:02:09Z"}, {"stars": 36853, "forks": 4033, "issues": 2731, "at": "2026-12-28T23:06:55Z"}], "langs": []};</script>
 
 </main>
 <footer>

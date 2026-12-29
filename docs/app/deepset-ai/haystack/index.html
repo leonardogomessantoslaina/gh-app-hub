@@ -64,7 +64,7 @@
         <div>
           <h1>haystack</h1>
           <div class="muted">deepset-ai · deepset-ai/haystack</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v3.6.0</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,15 +88,73 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v3.6.0</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/deepset-ai/haystack/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar haystack no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://haystack.deepset.ai" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de haystack pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute haystack no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/deepset-ai/haystack.git
 cd haystack</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar haystack no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search haystack) ou clonar via PowerShell/Git: git clone https://github.com/deepset-ai/haystack.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/deepset-ai/haystack.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search haystack) ou rode via Terminal: git clone https://github.com/deepset-ai/haystack.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/deepset-ai/haystack/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v3.6.0</span><span class="muted">Publicado em 10/12/2026</span></div><a class="btn tiny" href="https://github.com/deepset-ai/haystack/releases/tag/v3.6.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## ⭐️ Highlights
+
+### 🛟 Always Get an Answer from Your Agent
+The new experimental `BackupAnswerHook` writes a final answer when an `Agent` run stops with `exit_reason=&quot;max_agent_steps&quot;`, where the run would otherwise end on a tool call or tool result with no text. Registered under `after_run`, it makes one extra call to its own chat generator, without tools, over the conversation so far and appends the reply to `messages`. The `exit_reason` is left unchanged, and `exit_reasons` lets you also cover other exits, such as `&quot;token_budget_exceeded&quot;`.
+
+```python
+from haystack.components.agents import Agent
+from haystack.components.generators.chat import OpenAIResponsesChatGenerator
+from haystack.hooks.backup_answer import BackupAnswerHook
+
+agent = Agent(
+    chat_generator=OpenAIResponsesChatGenerator(),
+    tools=[...],
+    max_agent_steps=10,
+    hooks={&quot;after_run&quot;: [BackupAnswerHook(chat_generator=OpenAIResponsesChatGenerator())]},
+)
+```
+
+### 💰 Cap Tool Calls with ToolBudgetHook
+The new experimental `ToolBudgetHook` is a `before_tool` hook that limits how often each tool can be called in one Agent run. A call over budget doesn't run. The model gets an error tool result saying the budget is used up, so it can finish with the results it already has. Budgets are keyed by tool name, or by `&quot;*&quot;` to give every tool without its own entry the same allowance.
+
+```python
+from haystack.components.agents import Agent
+from haystack.components.generators.chat import OpenAIResponsesChatGenerator
+from haystack.hooks.budget import ToolBudgetHook
+
+agent = Agent(
+    chat_generator=OpenAIResponsesChatGenerator(),
+    tools=[search, fetch_page],
+    hooks={&quot;before_tool&quot;: [ToolBudgetHook(budgets={&quot;search&quot;: 5, &quot;*&quot;: 20})]},
+)
+```
+
+### 📍 Know Where You Are: `hook_point` in State
+The `Agent` now writes the hook point currently running, for example `&quot;before_llm&quot;` or `&quot;after_tool&quot;`, to the `hook_point` key of its `State` before running that point's hooks. A hook registered under several hook points can read it to behave differently at each one.
+
+```python
+from haystack.components.agents.state import State
+from haystack.hooks import hook
+
+@hook
+def remind(state: State) -&gt; None:
+    # Skip the reminder after tools run, where it could become the Agent's last message.
+    if state.get(&quot;hook_point&quot;) == &quot;after_tool&quot;:
+        return
+    ...
+```
+
+`hook_point` is now a reserved `Agent` state key, so rename it if your `state_schema` defines one (see Upgrade Notes).
+
+## ⬆️ Upgrade Notes
+
+- Metadata filters in `InMemoryDocumentStore`, `MetadataRouter` and `document_matches_filter` no longer treat booleans as numbers. `False` no longer matches `0`, `True` no longer matches `1`, and ordering operators such as `&gt;` no longer compare a boolean with a number. If a filter relied on this, filter with the type stored in the metadata, or use `in` with both values, for example `[True, 1]`.
+
+- `FaithfulnessEvaluator` now raises a `ValueError` when the LLM returns a different number of `statements` and `statement_scores`. Set `raise_on_failure=False` to mark these inputs as errors and exclude them from the score instead.
+
+- `FaithfulnessEvaluator` now raises a `ValueError` when the LLM returns a `statements` or `statement_scores` value that is not a list and `raise_on_failure=True`, which is the default. Before, some of these replies were scored, for example `&quot;statements&quot;: &quot;&quot;` with `&quot;statement_scores&quot;: []` scored 0. To mark such inputs as failed and exclude them from the score instead, set `raise_on_failure=False`.
+
+- `RecursiveDocumentSplitter` now produces different chunk boundaries and a different chunk count for text containing runs of blank lines or other whitespace. With `split_unit=&quot;char&quot;` or `&quot;token&quot;` and the `&quot;sentence&quot;` separator (part of the default separators), chunk boundaries can also change where whitespace follows a sentence. If your documents contain such text and you rely on stable chunk boundaries, re-spli</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -135,7 +193,7 @@ cd haystack</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://haystack.deepset.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "deepset-ai/haystack", "name": "haystack", "owner": "deepset-ai", "description": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems.", "html_url": "https://github.com/deepset-ai/haystack", "homepage": "https://haystack.deepset.ai", "stars": 27340, "forks": 3671, "language": "Python", "topics": ["agent-framework", "agentic-ai", "agentic-rag", "agents", "ai", "ai-agents", "context-engineering", "framework", "genai", "generative-ai", "information-retrieval", "large-language-models", "llm", "mcp", "multi-agent", "orchestration", "python", "rag", "retrieval-augmented-generation", "semantic-search"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/51827949?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:23Z", "last_synced": "2026-12-28T15:16:53Z", "last_pushed": "2026-12-28T14:34:03Z", "created_at": "2019-11-14T09:05:28Z", "updated_at": "2026-12-28T14:47:45Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 27340, "forks": 3671, "issues": 244, "at": "2026-12-28T15:02:09Z"}, {"stars": 27340, "forks": 3671, "issues": 244, "at": "2026-12-28T15:16:39Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "deepset-ai/haystack", "name": "haystack", "owner": "deepset-ai", "description": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems.", "html_url": "https://github.com/deepset-ai/haystack", "homepage": "https://haystack.deepset.ai", "stars": 27340, "forks": 3671, "language": "Python", "topics": ["agent-framework", "agentic-ai", "agentic-rag", "agents", "ai", "ai-agents", "context-engineering", "framework", "genai", "generative-ai", "information-retrieval", "large-language-models", "llm", "mcp", "multi-agent", "orchestration", "python", "rag", "retrieval-augmented-generation", "semantic-search"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/51827949?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:23Z", "last_synced": "2026-12-28T15:16:53Z", "last_pushed": "2026-12-28T14:34:03Z", "created_at": "2019-11-14T09:05:28Z", "updated_at": "2026-12-28T14:47:45Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-29T04:12:22Z", "release_tag": "v3.6.0", "release_name": "v3.6.0", "release_body": "## ⭐️ Highlights\r\n\r\n### 🛟 Always Get an Answer from Your Agent\r\nThe new experimental `BackupAnswerHook` writes a final answer when an `Agent` run stops with `exit_reason=\"max_agent_steps\"`, where the run would otherwise end on a tool call or tool result with no text. Registered under `after_run`, it makes one extra call to its own chat generator, without tools, over the conversation so far and appends the reply to `messages`. The `exit_reason` is left unchanged, and `exit_reasons` lets you also cover other exits, such as `\"token_budget_exceeded\"`.\r\n\r\n```python\r\nfrom haystack.components.agents import Agent\r\nfrom haystack.components.generators.chat import OpenAIResponsesChatGenerator\r\nfrom haystack.hooks.backup_answer import BackupAnswerHook\r\n\r\nagent = Agent(\r\n    chat_generator=OpenAIResponsesChatGenerator(),\r\n    tools=[...],\r\n    max_agent_steps=10,\r\n    hooks={\"after_run\": [BackupAnswerHook(chat_generator=OpenAIResponsesChatGenerator())]},\r\n)\r\n```\r\n\r\n### 💰 Cap Tool Calls with ToolBudgetHook\r\nThe new experimental `ToolBudgetHook` is a `before_tool` hook that limits how often each tool can be called in one Agent run. A call over budget doesn't run. The model gets an error tool result saying the budget is used up, so it can finish with the results it already has. Budgets are keyed by tool name, or by `\"*\"` to give every tool without its own entry the same allowance.\r\n\r\n```python\r\nfrom haystack.components.agents import Agent\r\nfrom haystack.components.generators.chat import OpenAIResponsesChatGenerator\r\nfrom haystack.hooks.budget import ToolBudgetHook\r\n\r\nagent = Agent(\r\n    chat_generator=OpenAIResponsesChatGenerator(),\r\n    tools=[search, fetch_page],\r\n    hooks={\"before_tool\": [ToolBudgetHook(budgets={\"search\": 5, \"*\": 20})]},\r\n)\r\n```\r\n\r\n### 📍 Know Where You Are: `hook_point` in State\r\nThe `Agent` now writes the hook point currently running, for example `\"before_llm\"` or `\"after_tool\"`, to the `hook_point` key of its `State` before running that point's hooks. A hook registered under several hook points can read it to behave differently at each one.\r\n\r\n```python\r\nfrom haystack.components.agents.state import State\r\nfrom haystack.hooks import hook\r\n\r\n@hook\r\ndef remind(state: State) -> None:\r\n    # Skip the reminder after tools run, where it could become the Agent's last message.\r\n    if state.get(\"hook_point\") == \"after_tool\":\r\n        return\r\n    ...\r\n```\r\n\r\n`hook_point` is now a reserved `Agent` state key, so rename it if your `state_schema` defines one (see Upgrade Notes).\r\n\r\n## ⬆️ Upgrade Notes\r\n\r\n- Metadata filters in `InMemoryDocumentStore`, `MetadataRouter` and `document_matches_filter` no longer treat booleans as numbers. `False` no longer matches `0`, `True` no longer matches `1`, and ordering operators such as `>` no longer compare a boolean with a number. If a filter relied on this, filter with the type stored in the metadata, or use `in` with both values, for example `[True, 1]`.\r\n\r\n- `FaithfulnessEvaluator` now raises a `ValueError` when the LLM returns a different number of `statements` and `statement_scores`. Set `raise_on_failure=False` to mark these inputs as errors and exclude them from the score instead.\r\n\r\n- `FaithfulnessEvaluator` now raises a `ValueError` when the LLM returns a `statements` or `statement_scores` value that is not a list and `raise_on_failure=True`, which is the default. Before, some of these replies were scored, for example `\"statements\": \"\"` with `\"statement_scores\": []` scored 0. To mark such inputs as failed and exclude them from the score instead, set `raise_on_failure=False`.\r\n\r\n- `RecursiveDocumentSplitter` now produces different chunk boundaries and a different chunk count for text containing runs of blank lines or other whitespace. With `split_unit=\"char\"` or `\"token\"` and the `\"sentence\"` separator (part of the default separators), chunk boundaries can also change where whitespace follows a sentence. If your documents contain such text and you rely on stable chunk boundaries, re-spli", "release_date": "2026-12-10T15:04:44Z", "release_url": "https://github.com/deepset-ai/haystack/releases/tag/v3.6.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 27340, "forks": 3671, "issues": 244, "at": "2026-12-28T15:02:09Z"}, {"stars": 27340, "forks": 3671, "issues": 244, "at": "2026-12-28T15:16:39Z"}], "langs": []};</script>
 
 </main>
 <footer>

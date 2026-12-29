@@ -64,7 +64,7 @@
         <div>
           <h1>perforator</h1>
           <div class="muted">yandex · yandex/perforator</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.2.1</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,14 +88,61 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.2.1</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/yandex/perforator/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como instalar perforator como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://perforator.tech" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir perforator no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de perforator aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar perforator no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search perforator) ou clonar via PowerShell/Git: git clone https://github.com/yandex/perforator.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/yandex/perforator.git (C++)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search perforator) ou rode via Terminal: git clone https://github.com/yandex/perforator.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/yandex/perforator/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.2.1</span><span class="muted">Publicado em 13/11/2026</span></div><a class="btn tiny" href="https://github.com/yandex/perforator/releases/tag/v0.2.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">Breaking changes:
+- (agent, cli) pprof profiles emitted by Perforator now list inline chain frames in the spec-compliant innermost-first order
+- (cli) `perforator pgo` now requires explicit `--start` / `--end`
+- (cli) The legacy `html` output format (v1, server-rendered page) is removed. `html` now always produces the interactive flamegraph viewer (formerly known as `html-v2`).
+
+Deprecations:
+- (cli) Render format aliases `html-v2`, `flamegraph`, `flame`, `fg` and `vis` are deprecated in favor of `html`
+- (proto) `RenderFormat.Flamegraph` is deprecated, clients requesting it receive the new HTML viewer output
+
+Behavior changes:
+- (cli) `perforator fetch`, `perforator diff` and `perforator list` now default to the last 24 hours instead of the whole history
+- (storage) Profile merge now strips garbage root frames and sanitizes thread names by default (`strip_garbage_root_frames`, `sanitize_thread_names`)
+- (proxy) `DiffProfiles` responses now default to an HTML flamegraph instead of JSON when no render format is specified.
+
+Features:
+- (agent) Python 3.14 is now supported
+- (agent) Line number collection is now available for python, controlled by `feature_flags.enable_python_line_info`
+- (cli, web) Python stack prettification can be requested in `perforator record`, `perforator fetch` and the web UI
+- (ui) Flamegraph viewer received multiple UX enhancements
+- (cli) `perforator profile flamegraph` gained `--line-numbers` and `--file-names` options
+- (cli) `perforator pgo` accepts an arbitrary `--selector`
+- (proxy) Proxy now exposes debuginfod-compatible HTTP API at `/api/debuginfod/buildid/...` that serves binaries by GNU build-id to standard debuginfod clients
+- (proxy, cli) Microscopes can now be explicitly deleted (using API or `perforator microscope delete`)
+- (storage) Agents can compress uploaded binaries (zstd) via the `binary_compression` agent config option
+- (storage) Profile creation tasks accept free-form `Annotation` metadata echoed back in task info; binary uploads can carry custom string attributes
+- (cli) Separate debug info is now located via `/usr/lib/debug/.build-id` before falling back to debuginfod
+- (agent) Perforator now respets SFrame (`​.sframe`) unwind info when available (enabled by `feature_flags.enable_sframe`)
+- (agent) New `--exclude-self` agent flag disables profiling the agent itself
+- (storage, proxy, agent) All services support a `sampling` logging config to reduce log volume
+- (cli) `perforator migrate` gained `--pass-file` flag to read database passwords from a file
+
+Fixes:
+- (agent) Fixed that DWARF stack unwinding on ARM64 could produce truncated stacks or fail
+- (agent) Fixed wrong symbolization when an inode number is reused by a different binary
+- (agent) Fixed that profile labels could be missing for freshly created processes
+- (agent) Fixed the configured storage/proxy port being ignored when the agent connects by hostname
+- (agent) Fixed the agent log level flag being ignored.
+- (agent) Fixed corrupted or incomplete binary uploads when the gRPC stream fails mid-transfer
+- (agent) Multiple uprobes attached to the same binary location no longer overwrite each other
+- (agent) Fixed a crash when analyzing binaries with too many TLS variables
+- (offline-processing) GSYM builder better preserves full function names
+- (offline-processing) Fixed a deadlock when binary loading fails
+- (proxy) Fixed torn downloads of large binaries
+- (storage) Profiles pushed with a zero timestamp no longer get lost
+- (cli) profiles recorded with non-default events are no longer mislabeled as `cpu.cycles` on upload; the `--sample-type` flamegraph option is now respected
+- (proxy) PGO profile generation now converts addresses correctly for binaries with multiple executable mappings or skewed addresses (e.g. BOLT-optimized binaries) and propagates errors
+- (proxy) DiffProfile tasks now propagate merge options into merge subtasks
+- (ui) Fixed multiple flamegraph UX is</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/yandex/perforator/releases/download/v0.2.1/cli" download rel="noopener">⬇ cli</a><span class="muted">704,5 MB</span></li><li class="asset-item"><a href="https://github.com/yandex/perforator/releases/download/v0.2.1/migrate" download rel="noopener">⬇ migrate</a><span class="muted">45,9 MB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -133,7 +180,7 @@
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://perforator.tech" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "yandex/perforator", "name": "perforator", "owner": "yandex", "description": "Perforator is a cluster-wide continuous profiling tool designed for large data centers", "html_url": "https://github.com/yandex/perforator", "homepage": "https://perforator.tech", "stars": 3437, "forks": 159, "language": "C++", "topics": ["continuous-profiling", "ebpf", "flamegraph", "performance", "performance-tools", "profiling"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/7409213?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:21Z", "last_synced": "2026-12-28T15:02:21Z", "last_pushed": "2026-12-28T14:58:28Z", "created_at": "2025-01-29T14:20:43Z", "updated_at": "2026-12-28T03:11:59Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 3437, "forks": 159, "issues": 54, "at": "2026-12-28T15:02:09Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "yandex/perforator", "name": "perforator", "owner": "yandex", "description": "Perforator is a cluster-wide continuous profiling tool designed for large data centers", "html_url": "https://github.com/yandex/perforator", "homepage": "https://perforator.tech", "stars": 3437, "forks": 159, "language": "C++", "topics": ["continuous-profiling", "ebpf", "flamegraph", "performance", "performance-tools", "profiling"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/7409213?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:21Z", "last_synced": "2026-12-28T15:02:21Z", "last_pushed": "2026-12-28T14:58:28Z", "created_at": "2025-01-29T14:20:43Z", "updated_at": "2026-12-28T03:11:59Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-29T04:13:39Z", "release_tag": "v0.2.1", "release_name": "v0.2.1", "release_body": "Breaking changes:\r\n- (agent, cli) pprof profiles emitted by Perforator now list inline chain frames in the spec-compliant innermost-first order\r\n- (cli) `perforator pgo` now requires explicit `--start` / `--end`\r\n- (cli) The legacy `html` output format (v1, server-rendered page) is removed. `html` now always produces the interactive flamegraph viewer (formerly known as `html-v2`).\r\n\r\nDeprecations:\r\n- (cli) Render format aliases `html-v2`, `flamegraph`, `flame`, `fg` and `vis` are deprecated in favor of `html`\r\n- (proto) `RenderFormat.Flamegraph` is deprecated, clients requesting it receive the new HTML viewer output\r\n\r\nBehavior changes:\r\n- (cli) `perforator fetch`, `perforator diff` and `perforator list` now default to the last 24 hours instead of the whole history\r\n- (storage) Profile merge now strips garbage root frames and sanitizes thread names by default (`strip_garbage_root_frames`, `sanitize_thread_names`)\r\n- (proxy) `DiffProfiles` responses now default to an HTML flamegraph instead of JSON when no render format is specified.\r\n\r\nFeatures:\r\n- (agent) Python 3.14 is now supported\r\n- (agent) Line number collection is now available for python, controlled by `feature_flags.enable_python_line_info`\r\n- (cli, web) Python stack prettification can be requested in `perforator record`, `perforator fetch` and the web UI\r\n- (ui) Flamegraph viewer received multiple UX enhancements\r\n- (cli) `perforator profile flamegraph` gained `--line-numbers` and `--file-names` options\r\n- (cli) `perforator pgo` accepts an arbitrary `--selector`\r\n- (proxy) Proxy now exposes debuginfod-compatible HTTP API at `/api/debuginfod/buildid/...` that serves binaries by GNU build-id to standard debuginfod clients\r\n- (proxy, cli) Microscopes can now be explicitly deleted (using API or `perforator microscope delete`)\r\n- (storage) Agents can compress uploaded binaries (zstd) via the `binary_compression` agent config option\r\n- (storage) Profile creation tasks accept free-form `Annotation` metadata echoed back in task info; binary uploads can carry custom string attributes\r\n- (cli) Separate debug info is now located via `/usr/lib/debug/.build-id` before falling back to debuginfod\r\n- (agent) Perforator now respets SFrame (`​.sframe`) unwind info when available (enabled by `feature_flags.enable_sframe`)\r\n- (agent) New `--exclude-self` agent flag disables profiling the agent itself\r\n- (storage, proxy, agent) All services support a `sampling` logging config to reduce log volume\r\n- (cli) `perforator migrate` gained `--pass-file` flag to read database passwords from a file\r\n\r\nFixes:\r\n- (agent) Fixed that DWARF stack unwinding on ARM64 could produce truncated stacks or fail\r\n- (agent) Fixed wrong symbolization when an inode number is reused by a different binary\r\n- (agent) Fixed that profile labels could be missing for freshly created processes\r\n- (agent) Fixed the configured storage/proxy port being ignored when the agent connects by hostname\r\n- (agent) Fixed the agent log level flag being ignored.\r\n- (agent) Fixed corrupted or incomplete binary uploads when the gRPC stream fails mid-transfer\r\n- (agent) Multiple uprobes attached to the same binary location no longer overwrite each other\r\n- (agent) Fixed a crash when analyzing binaries with too many TLS variables\r\n- (offline-processing) GSYM builder better preserves full function names\r\n- (offline-processing) Fixed a deadlock when binary loading fails\r\n- (proxy) Fixed torn downloads of large binaries\r\n- (storage) Profiles pushed with a zero timestamp no longer get lost\r\n- (cli) profiles recorded with non-default events are no longer mislabeled as `cpu.cycles` on upload; the `--sample-type` flamegraph option is now respected\r\n- (proxy) PGO profile generation now converts addresses correctly for binaries with multiple executable mappings or skewed addresses (e.g. BOLT-optimized binaries) and propagates errors\r\n- (proxy) DiffProfile tasks now propagate merge options into merge subtasks\r\n- (ui) Fixed multiple flamegraph UX is", "release_date": "2026-11-13T14:16:02Z", "release_url": "https://github.com/yandex/perforator/releases/tag/v0.2.1", "release_prerelease": 0, "release_assets": [{"name": "cli", "size": 738771792, "url": "https://github.com/yandex/perforator/releases/download/v0.2.1/cli"}, {"name": "migrate", "size": 48120168, "url": "https://github.com/yandex/perforator/releases/download/v0.2.1/migrate"}], "android_stores": [], "snapshots": [{"stars": 3437, "forks": 159, "issues": 54, "at": "2026-12-28T15:02:09Z"}], "langs": []};</script>
 
 </main>
 <footer>

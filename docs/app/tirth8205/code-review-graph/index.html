@@ -64,7 +64,7 @@
         <div>
           <h1>code-review-graph</h1>
           <div class="muted">tirth8205 · tirth8205/code-review-graph</div>
-          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span></div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v2.4.0.1</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,15 +88,78 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v2.4.0.1</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/tirth8205/code-review-graph/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como usar code-review-graph no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://code-review-graph.com" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de code-review-graph pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute code-review-graph no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/tirth8205/code-review-graph.git
 cd code-review-graph</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar code-review-graph no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search code-review-graph) ou clonar via PowerShell/Git: git clone https://github.com/tirth8205/code-review-graph.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/tirth8205/code-review-graph.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search code-review-graph) ou rode via Terminal: git clone https://github.com/tirth8205/code-review-graph.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/tirth8205/code-review-graph/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.4.0.1</span><span class="muted">Publicado em 15/12/2026</span></div><a class="btn tiny" href="https://github.com/tirth8205/code-review-graph/releases/tag/v2.4.0.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## [2.4.0.1] - 2026-12-15
+
+A new `doctor` command shows every copy of code-review-graph you have, which
+one each MCP entry and hook runs, and whether the graph is current. The MCP
+entry and the hooks `install` writes now run the copy that ran `install`, and
+start Python so that it never loads modules from the repository. `install`
+writes only for the tools it finds. More calls and tests are linked to the
+right code in Go, Python, PHP, C#, Java, JavaScript and TypeScript, and large
+builds use far less memory. The graph schema stays at 15. Read the
+[Upgrade notes](https://github.com/tirth8205/code-review-graph/blob/v2.4.0.1/CHANGELOG.md#upgrade-notes) at the end of this section before you upgrade.
+
+### Added
+
+- `serve --multi-repo` works over stdio, so an editor opened at a folder of
+  repositories can serve their registered graphs without picking the workspace
+  folder by default (#311).
+- Helm YAML templates that access .Values are linked to their chart's default
+  values.yaml file for import queries and impact analysis.
+- `install` keeps a record of the files it writes inside the repository, in
+  `.code-review-graph/install-manifest.json`, even when `--data-dir` or
+  `CRG_DATA_DIR` keeps the graph somewhere else. Each install adds to it and
+  never drops a file. `uninstall` drops each file it removes or cleans, and
+  deletes the record when it is empty. `install --dry-run` shows the record
+  like any other file.
+- New `code-review-graph doctor` command. It lists every `code-review-graph`
+  on PATH with its version, the version each MCP entry in the repository's
+  configs runs (read from a `uvx` pin or `uv tool list`, never by starting a
+  download), the graph's schema, whether it is current with HEAD (a graph the
+  pre-commit hook updated counts as current) and whether the last build
+  finished, and which git and editor hooks are installed and the version of
+  the copy they run. It changes nothing, exits 1 when a check
+  fails, and takes `--json`.
+
+### Changed
+
+- The reference that `get_docs_section_tool` serves no longer sets a budget of
+  800 tokens per task, and says that `detail_level=&quot;minimal&quot;` drops source, so
+  a search with `include_source=True` stays at standard. It now also covers
+  `removed_symbols` in a change review, `resolution=&quot;direct&quot;` on
+  `query_graph_tool`, `import_cycles` in `get_knowledge_gaps_tool`, the
+  `stale_graph` reason, the new `doctor` command and the CLI exit codes.
+- The skills `install` writes for Claude Code, Gemini CLI, CodeBuddy Code,
+  Hermes Agent and Qoder say the same: no 800-token budget, and
+  `detail_level=&quot;minimal&quot;` drops source, so a search with
+  `include_source=True` and `get_review_context_tool` stay at standard. Run
+  `install` again for the new text.
+- Dependency minimums are raised to `mcp&gt;=1.30.0`, `fastmcp&gt;=3.4.10` and
+  `anyio&gt;=4.14.2`, the oldest releases with bug fixes the server needs. mcp
+  2.0 to 2.1.1 and fastmcp 4.0 to 4.1.1 lack the same fixes and are now left
+  out, so `pip install -U` and `pipx upgrade` move off them. `uv.lock` moves
+  to newer Pillow, PyJWT, Authlib, filelock, pyasn1, urllib3, dnspython and
+  joserfc. On Python 3.10 the lock keeps the last Pillow,
+  filelock and dnspython that install there.
+- MCP tool calls can no longer choose the local embedding model. With the
+  local provider, `model` on `semantic_search_nodes_tool` and
+  `embed_graph_tool`, and `embedding_model` on `build_or_update_graph_tool`
+  and `run_postprocess_tool`, must be the model `CRG_EMBEDDING_MODEL` sets
+  (default `all-MiniLM-L6-v2`): search ignores another name with a warning,
+  and the other tools return an error. The CLI flags still take any model.
+  Search loads no model when no stored vector was made by it. A bare model
+  name is refused when a folder in the working directory matches it, as
+  written or as `sentence-transformers/&lt;name&gt;`; to load that folder, write
+  it as a path such as `./name`. The `embeddings` extra needs torch 2.6 or
+  newer, except on Intel Macs, wh</div></div>
     <div id="release-assets" class="release-assets" hidden></div>
   </section>
 
@@ -135,7 +198,7 @@ cd code-review-graph</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn primary dock-cta" id="dock-apk-cta" href="https://code-review-graph.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "tirth8205/code-review-graph", "name": "code-review-graph", "owner": "tirth8205", "description": "Local-first code intelligence graph for MCP and CLI. Builds a persistent map of your codebase so AI coding tools read only what matters, with benchmarked context reductions on reviews and large-repo workflows.", "html_url": "https://github.com/tirth8205/code-review-graph", "homepage": "https://code-review-graph.com", "stars": 33322, "forks": 3051, "language": "Python", "topics": ["ai-coding", "claude", "claude-code", "code-review", "graphrag", "incremental", "knowledge-graph", "llm", "mcp", "python", "static-analysis", "tree-sitter"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/68604113?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:23Z", "last_synced": "2026-12-28T15:16:53Z", "last_pushed": "2026-12-28T15:00:22Z", "created_at": "2026-02-26T17:25:13Z", "updated_at": "2026-12-28T14:53:57Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 33322, "forks": 3051, "issues": 112, "at": "2026-12-28T15:02:09Z"}, {"stars": 33322, "forks": 3051, "issues": 112, "at": "2026-12-28T15:16:39Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "tirth8205/code-review-graph", "name": "code-review-graph", "owner": "tirth8205", "description": "Local-first code intelligence graph for MCP and CLI. Builds a persistent map of your codebase so AI coding tools read only what matters, with benchmarked context reductions on reviews and large-repo workflows.", "html_url": "https://github.com/tirth8205/code-review-graph", "homepage": "https://code-review-graph.com", "stars": 33322, "forks": 3051, "language": "Python", "topics": ["ai-coding", "claude", "claude-code", "code-review", "graphrag", "incremental", "knowledge-graph", "llm", "mcp", "python", "static-analysis", "tree-sitter"], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/68604113?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:23Z", "last_synced": "2026-12-28T15:16:53Z", "last_pushed": "2026-12-28T15:00:22Z", "created_at": "2026-02-26T17:25:13Z", "updated_at": "2026-12-28T14:53:57Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-29T04:12:20Z", "release_tag": "v2.4.0.1", "release_name": "v2.4.0.1", "release_body": "## [2.4.0.1] - 2026-12-15\n\nA new `doctor` command shows every copy of code-review-graph you have, which\none each MCP entry and hook runs, and whether the graph is current. The MCP\nentry and the hooks `install` writes now run the copy that ran `install`, and\nstart Python so that it never loads modules from the repository. `install`\nwrites only for the tools it finds. More calls and tests are linked to the\nright code in Go, Python, PHP, C#, Java, JavaScript and TypeScript, and large\nbuilds use far less memory. The graph schema stays at 15. Read the\n[Upgrade notes](https://github.com/tirth8205/code-review-graph/blob/v2.4.0.1/CHANGELOG.md#upgrade-notes) at the end of this section before you upgrade.\n\n### Added\n\n- `serve --multi-repo` works over stdio, so an editor opened at a folder of\n  repositories can serve their registered graphs without picking the workspace\n  folder by default (#311).\n- Helm YAML templates that access .Values are linked to their chart's default\n  values.yaml file for import queries and impact analysis.\n- `install` keeps a record of the files it writes inside the repository, in\n  `.code-review-graph/install-manifest.json`, even when `--data-dir` or\n  `CRG_DATA_DIR` keeps the graph somewhere else. Each install adds to it and\n  never drops a file. `uninstall` drops each file it removes or cleans, and\n  deletes the record when it is empty. `install --dry-run` shows the record\n  like any other file.\n- New `code-review-graph doctor` command. It lists every `code-review-graph`\n  on PATH with its version, the version each MCP entry in the repository's\n  configs runs (read from a `uvx` pin or `uv tool list`, never by starting a\n  download), the graph's schema, whether it is current with HEAD (a graph the\n  pre-commit hook updated counts as current) and whether the last build\n  finished, and which git and editor hooks are installed and the version of\n  the copy they run. It changes nothing, exits 1 when a check\n  fails, and takes `--json`.\n\n### Changed\n\n- The reference that `get_docs_section_tool` serves no longer sets a budget of\n  800 tokens per task, and says that `detail_level=\"minimal\"` drops source, so\n  a search with `include_source=True` stays at standard. It now also covers\n  `removed_symbols` in a change review, `resolution=\"direct\"` on\n  `query_graph_tool`, `import_cycles` in `get_knowledge_gaps_tool`, the\n  `stale_graph` reason, the new `doctor` command and the CLI exit codes.\n- The skills `install` writes for Claude Code, Gemini CLI, CodeBuddy Code,\n  Hermes Agent and Qoder say the same: no 800-token budget, and\n  `detail_level=\"minimal\"` drops source, so a search with\n  `include_source=True` and `get_review_context_tool` stay at standard. Run\n  `install` again for the new text.\n- Dependency minimums are raised to `mcp>=1.30.0`, `fastmcp>=3.4.10` and\n  `anyio>=4.14.2`, the oldest releases with bug fixes the server needs. mcp\n  2.0 to 2.1.1 and fastmcp 4.0 to 4.1.1 lack the same fixes and are now left\n  out, so `pip install -U` and `pipx upgrade` move off them. `uv.lock` moves\n  to newer Pillow, PyJWT, Authlib, filelock, pyasn1, urllib3, dnspython and\n  joserfc. On Python 3.10 the lock keeps the last Pillow,\n  filelock and dnspython that install there.\n- MCP tool calls can no longer choose the local embedding model. With the\n  local provider, `model` on `semantic_search_nodes_tool` and\n  `embed_graph_tool`, and `embedding_model` on `build_or_update_graph_tool`\n  and `run_postprocess_tool`, must be the model `CRG_EMBEDDING_MODEL` sets\n  (default `all-MiniLM-L6-v2`): search ignores another name with a warning,\n  and the other tools return an error. The CLI flags still take any model.\n  Search loads no model when no stored vector was made by it. A bare model\n  name is refused when a folder in the working directory matches it, as\n  written or as `sentence-transformers/<name>`; to load that folder, write\n  it as a path such as `./name`. The `embeddings` extra needs torch 2.6 or\n  newer, except on Intel Macs, wh", "release_date": "2026-12-15T21:10:00Z", "release_url": "https://github.com/tirth8205/code-review-graph/releases/tag/v2.4.0.1", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 33322, "forks": 3051, "issues": 112, "at": "2026-12-28T15:02:09Z"}, {"stars": 33322, "forks": 3051, "issues": 112, "at": "2026-12-28T15:16:39Z"}], "langs": []};</script>
 
 </main>
 <footer>

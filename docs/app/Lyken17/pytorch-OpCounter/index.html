@@ -64,7 +64,7 @@
         <div>
           <h1>pytorch-OpCounter</h1>
           <div class="muted">Lyken17 · Lyken17/pytorch-OpCounter</div>
-          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span></div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">v0.1.4</span></div>
         </div>
       </div>
       <div class="detail-actions" id="detail-actions">
@@ -88,16 +88,56 @@
   <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
     <div class="panel-head">
       <h2 id="release-heading">Último release e downloads por sistema</h2>
-      <span class="muted" id="release-meta"></span>
+      <span class="muted" id="release-meta">Versão v0.1.4</span>
     </div>
     <div id="desktop-downloads" class="platform-grid" hidden></div>
-    <div id="apk-download-box" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/Lyken17/pytorch-OpCounter/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
     <div class="android-guide" id="android-guide"><h3>Como rodar pytorch-OpCounter no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Python), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Python e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
 git clone https://github.com/Lyken17/pytorch-OpCounter.git
 cd pytorch-OpCounter</code></pre></div></div>
     <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar pytorch-OpCounter no Windows, Linux e macOS</summary><ul class="os-guide-list"><li><strong>🪟 Microsoft Windows:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search pytorch-OpCounter) ou clonar via PowerShell/Git: git clone https://github.com/Lyken17/pytorch-OpCounter.git</li><li><strong>🐧 Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/Lyken17/pytorch-OpCounter.git (Python)</li><li><strong>🍎 macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search pytorch-OpCounter) ou rode via Terminal: git clone https://github.com/Lyken17/pytorch-OpCounter.git</li></ul></details>
-    <div id="release-content"><p class="muted" id="release-status">Consultando o último release deste programa no GitHub…</p><a class="btn tiny" href="https://github.com/Lyken17/pytorch-OpCounter/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
-    <div id="release-assets" class="release-assets" hidden></div>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.1.4</span><span class="muted">Publicado em 28/12/2026</span></div><a class="btn tiny" href="https://github.com/Lyken17/pytorch-OpCounter/releases/tag/v0.1.4" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">THOP 0.1.4</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">THOP 0.1.4 clarifies MACs/FLOPs terminology, introduces the correctly named convolution calculator, and documents separate bias additions. Numeric profiling results remain compatible with 0.1.3.
+
+- Added `calculate_conv_macs` for the existing 1D/2D/3D convolution shape estimate. The built-in convolution hook uses this name.
+- Preserved `calculate_conv2d_flops` as a deprecated compatibility wrapper with its old positional/keyword signature and ignored bias argument, including tensor-valued bias. It returns the same MAC count and emits `DeprecationWarning` recommending `calculate_conv_macs`.
+- Clarified that the first result of `profile` / `profile_origin` is a MAC-based operation estimate, not complete scalar FLOPs. Dense convolution, Linear and matrix products exclude separate bias additions; bias parameters are still counted. Normalization and other hooks retain their documented operator-specific estimates.
+- Aligned API documentation, package description, benchmark labels and examples. Both benchmark scripts label their aggregate as `MAC-based ops(G)`.
+- Added 48 convention/compatibility regression cases, including grouped/depthwise/unbatched/3D shapes, both profiling entry points, root/nested layers, functional linear/matmul/addmm, and bias switches.
+
+For the #231 example, `Conv2d(3, 5, 3)` on `(1, 3, 6, 6)` produces 80 outputs, each with 27 products:
+
+| Configuration | Dense MACs | Parameters | Separate bias additions |
+| --- | ---: | ---: | ---: |
+| `bias=False` | 2,160 | 135 | 0 |
+| `bias=True` | 2,160 | 140 | 80 |
+
+Adding 80 scalar bias additions to 2,160 MACs gives 2,240 mixed operations, not scalar FLOPs. Under two-FLOPs-per-MAC arithmetic plus separate bias the estimate is 4,400; a minimal scalar dot-product convention gives 4,320. See the [counting convention](https://github.com/Lyken17/pytorch-OpCounter/blob/v0.1.4/README.md#macs-flops-and-bias-additions) for assumptions and limits.
+
+Version mapping:
+
+| PyPI distribution | Git tag | Source commit |
+| --- | --- | --- |
+| `thop==0.1.4` | [`v0.1.4`](https://github.com/Lyken17/pytorch-OpCounter/tree/v0.1.4) | [`8b43cc8d1580e890f5c3b9daf07f6bbf4cc41b7b`](https://github.com/Lyken17/pytorch-OpCounter/commit/8b43cc8d1580e890f5c3b9daf07f6bbf4cc41b7b) |
+
+Artifacts: `thop-0.1.4-py3-none-any.whl` and `thop-0.1.4.tar.gz`.
+
+```bash
+python -m pip install --upgrade thop==0.1.4
+```
+
+For builds without Git, use the published sdist rather than GitHub's automatically generated source ZIP.
+
+Implementation: #248; related issues: #208, #216 and #231. The [release commit CI](https://github.com/Lyken17/pytorch-OpCounter/actions/runs/52333958721) passed Python 3.12–3.15 and packaging checks.
+
+
+Post-publication verification:
+
+- The [PyPI publish workflow](https://github.com/Lyken17/pytorch-OpCounter/actions/runs/52336594482) completed successfully. Both artifacts are available on [PyPI](https://pypi.org/project/thop/0.1.4/#files).
+- Installed wheel and sdist separately from the official PyPI index. Both report `thop.__version__ == 0.1.4` and each passes all **48 convention/compatibility tests**, using PyTorch 2.16.0+cpu. Rebuilding/installing the sdist without Git preserves version `0.1.4`.
+- `calculate_conv_macs` and both positional/keyword compatibility calls to `calculate_conv2d_flops` return **2,160** for the documented shapes; the legacy wrapper emits the expected `DeprecationWarning`, including when passed a tensor-valued bias.
+- The #231 example returns **2,160 MACs / 140 parameters** with bias and **2,160 MACs / 135 parameters** without bias; its 80 separate bias additions remain excluded from dense MACs.
+- Published hashes match PyPI metadata, and all 13 package Python files match the tagged source in both artifacts.</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Lyken17/pytorch-OpCounter/releases/download/v0.1.4/thop-0.1.4-py3-none-any.whl" download rel="noopener">⬇ thop-0.1.4-py3-none-any.whl</a><span class="muted">22 KB</span></li><li class="asset-item"><a href="https://github.com/Lyken17/pytorch-OpCounter/releases/download/v0.1.4/thop-0.1.4.tar.gz" download rel="noopener">⬇ thop-0.1.4.tar.gz</a><span class="muted">37 KB</span></li></ul></div>
   </section>
 
   <section class="panel" aria-labelledby="about-heading">
@@ -135,7 +175,7 @@ cd pytorch-OpCounter</code></pre></div></div>
   <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
   <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/Lyken17/pytorch-OpCounter" target="_blank" rel="noopener">Ver no GitHub ↗</a>
 </div>
-<script>window.__APP__ = {"full_name": "Lyken17/pytorch-OpCounter", "name": "pytorch-OpCounter", "owner": "Lyken17", "description": "Count the MACs / FLOPs of your PyTorch model.", "html_url": "https://github.com/Lyken17/pytorch-OpCounter", "homepage": "", "stars": 5082, "forks": 538, "language": "Python", "topics": [], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/7783214?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:21Z", "last_synced": "2026-12-28T16:03:25Z", "last_pushed": "2026-12-28T15:57:50Z", "created_at": "2018-01-26T06:20:22Z", "updated_at": "2026-12-28T15:14:46Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": null, "release_tag": null, "release_name": null, "release_body": null, "release_date": null, "release_url": null, "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 5083, "forks": 538, "issues": 74, "at": "2026-12-28T15:02:09Z"}, {"stars": 5082, "forks": 538, "issues": 23, "at": "2026-12-28T15:16:39Z"}, {"stars": 5082, "forks": 538, "issues": 12, "at": "2026-12-28T16:03:14Z"}], "langs": []};</script>
+<script>window.__APP__ = {"full_name": "Lyken17/pytorch-OpCounter", "name": "pytorch-OpCounter", "owner": "Lyken17", "description": "Count the MACs / FLOPs of your PyTorch model.", "html_url": "https://github.com/Lyken17/pytorch-OpCounter", "homepage": "", "stars": 5082, "forks": 538, "language": "Python", "topics": [], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/7783214?v=4", "source": "auto", "first_seen": "2026-12-28T15:02:21Z", "last_synced": "2026-12-28T16:03:25Z", "last_pushed": "2026-12-28T15:57:50Z", "created_at": "2018-01-26T06:20:22Z", "updated_at": "2026-12-28T15:14:46Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-29T04:13:11Z", "release_tag": "v0.1.4", "release_name": "THOP 0.1.4", "release_body": "THOP 0.1.4 clarifies MACs/FLOPs terminology, introduces the correctly named convolution calculator, and documents separate bias additions. Numeric profiling results remain compatible with 0.1.3.\n\n- Added `calculate_conv_macs` for the existing 1D/2D/3D convolution shape estimate. The built-in convolution hook uses this name.\n- Preserved `calculate_conv2d_flops` as a deprecated compatibility wrapper with its old positional/keyword signature and ignored bias argument, including tensor-valued bias. It returns the same MAC count and emits `DeprecationWarning` recommending `calculate_conv_macs`.\n- Clarified that the first result of `profile` / `profile_origin` is a MAC-based operation estimate, not complete scalar FLOPs. Dense convolution, Linear and matrix products exclude separate bias additions; bias parameters are still counted. Normalization and other hooks retain their documented operator-specific estimates.\n- Aligned API documentation, package description, benchmark labels and examples. Both benchmark scripts label their aggregate as `MAC-based ops(G)`.\n- Added 48 convention/compatibility regression cases, including grouped/depthwise/unbatched/3D shapes, both profiling entry points, root/nested layers, functional linear/matmul/addmm, and bias switches.\n\nFor the #231 example, `Conv2d(3, 5, 3)` on `(1, 3, 6, 6)` produces 80 outputs, each with 27 products:\n\n| Configuration | Dense MACs | Parameters | Separate bias additions |\n| --- | ---: | ---: | ---: |\n| `bias=False` | 2,160 | 135 | 0 |\n| `bias=True` | 2,160 | 140 | 80 |\n\nAdding 80 scalar bias additions to 2,160 MACs gives 2,240 mixed operations, not scalar FLOPs. Under two-FLOPs-per-MAC arithmetic plus separate bias the estimate is 4,400; a minimal scalar dot-product convention gives 4,320. See the [counting convention](https://github.com/Lyken17/pytorch-OpCounter/blob/v0.1.4/README.md#macs-flops-and-bias-additions) for assumptions and limits.\n\nVersion mapping:\n\n| PyPI distribution | Git tag | Source commit |\n| --- | --- | --- |\n| `thop==0.1.4` | [`v0.1.4`](https://github.com/Lyken17/pytorch-OpCounter/tree/v0.1.4) | [`8b43cc8d1580e890f5c3b9daf07f6bbf4cc41b7b`](https://github.com/Lyken17/pytorch-OpCounter/commit/8b43cc8d1580e890f5c3b9daf07f6bbf4cc41b7b) |\n\nArtifacts: `thop-0.1.4-py3-none-any.whl` and `thop-0.1.4.tar.gz`.\n\n```bash\npython -m pip install --upgrade thop==0.1.4\n```\n\nFor builds without Git, use the published sdist rather than GitHub's automatically generated source ZIP.\n\nImplementation: #248; related issues: #208, #216 and #231. The [release commit CI](https://github.com/Lyken17/pytorch-OpCounter/actions/runs/52333958721) passed Python 3.12–3.15 and packaging checks.\n\n\nPost-publication verification:\n\n- The [PyPI publish workflow](https://github.com/Lyken17/pytorch-OpCounter/actions/runs/52336594482) completed successfully. Both artifacts are available on [PyPI](https://pypi.org/project/thop/0.1.4/#files).\n- Installed wheel and sdist separately from the official PyPI index. Both report `thop.__version__ == 0.1.4` and each passes all **48 convention/compatibility tests**, using PyTorch 2.16.0+cpu. Rebuilding/installing the sdist without Git preserves version `0.1.4`.\n- `calculate_conv_macs` and both positional/keyword compatibility calls to `calculate_conv2d_flops` return **2,160** for the documented shapes; the legacy wrapper emits the expected `DeprecationWarning`, including when passed a tensor-valued bias.\n- The #231 example returns **2,160 MACs / 140 parameters** with bias and **2,160 MACs / 135 parameters** without bias; its 80 separate bias additions remain excluded from dense MACs.\n- Published hashes match PyPI metadata, and all 13 package Python files match the tagged source in both artifacts.", "release_date": "2026-12-28T16:26:17Z", "release_url": "https://github.com/Lyken17/pytorch-OpCounter/releases/tag/v0.1.4", "release_prerelease": 0, "release_assets": [{"name": "thop-0.1.4-py3-none-any.whl", "size": 22039, "url": "https://github.com/Lyken17/pytorch-OpCounter/releases/download/v0.1.4/thop-0.1.4-py3-none-any.whl"}, {"name": "thop-0.1.4.tar.gz", "size": 38268, "url": "https://github.com/Lyken17/pytorch-OpCounter/releases/download/v0.1.4/thop-0.1.4.tar.gz"}], "android_stores": [], "snapshots": [{"stars": 5083, "forks": 538, "issues": 74, "at": "2026-12-28T15:02:09Z"}, {"stars": 5082, "forks": 538, "issues": 23, "at": "2026-12-28T15:16:39Z"}, {"stars": 5082, "forks": 538, "issues": 12, "at": "2026-12-28T16:03:14Z"}], "langs": []};</script>
 
 </main>
 <footer>
