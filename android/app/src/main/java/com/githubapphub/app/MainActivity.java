@@ -91,7 +91,11 @@ public class MainActivity extends AppCompatActivity {
     private File activeDownloadFile = null;
     private String activeDownloadName = "";
     private File pendingInstallFile = null;
+    private long pendingInstallDownloadId = -1L;
+    private File launchedInstallFile = null;
+    private long launchedDownloadId = -1L;
     private boolean receiverRegistered = false;
+    private boolean packageReceiverRegistered = false;
 
     private final Runnable progressPoller = new Runnable() {
         @Override
@@ -104,12 +108,29 @@ public class MainActivity extends AppCompatActivity {
         }
     };
 
+    private final Runnable delayedLaunchedCleanup = new Runnable() {
+        @Override
+        public void run() {
+            cleanupLaunchedApk(false);
+        }
+    };
+
     private final BroadcastReceiver downloadReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
             long id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L);
             if (id != -1L && id == activeDownloadId) {
                 finishActiveDownload(id);
+            }
+        }
+    };
+
+    private final BroadcastReceiver packageReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (launchedInstallFile != null) {
+                handler.removeCallbacks(delayedLaunchedCleanup);
+                cleanupLaunchedApk(true);
             }
         }
     };
@@ -254,6 +275,21 @@ public class MainActivity extends AppCompatActivity {
         );
         receiverRegistered = true;
 
+        IntentFilter pkgFilter = new IntentFilter();
+        pkgFilter.addAction(Intent.ACTION_PACKAGE_ADDED);
+        pkgFilter.addAction(Intent.ACTION_PACKAGE_REPLACED);
+        pkgFilter.addDataScheme("package");
+        ContextCompat.registerReceiver(
+                this,
+                packageReceiver,
+                pkgFilter,
+                ContextCompat.RECEIVER_EXPORTED
+        );
+        packageReceiverRegistered = true;
+
+        // Remove instaladores temporários antigos (inclusive o APK de auto-atualização do próprio App Hub)
+        cleanupTempApks();
+
         UpdateCheckWorker.ensureChannels(this);
         UpdateCheckWorker.schedule(this, false);
         maybeRequestNotificationPermission(false);
@@ -278,9 +314,17 @@ public class MainActivity extends AppCompatActivity {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O
                     || getPackageManager().canRequestPackageInstalls()) {
                 File f = pendingInstallFile;
+                long dlId = pendingInstallDownloadId;
                 pendingInstallFile = null;
-                launchApkInstaller(f);
+                pendingInstallDownloadId = -1L;
+                launchApkInstaller(f, dlId);
+                return;
             }
+        }
+        // Ao voltar do instalador do Android (concluído ou cancelado), exclui o APK temporário
+        if (launchedInstallFile != null) {
+            handler.removeCallbacks(delayedLaunchedCleanup);
+            handler.postDelayed(delayedLaunchedCleanup, 1200L);
         }
     }
 
@@ -337,10 +381,11 @@ public class MainActivity extends AppCompatActivity {
         return "app-hub.apk";
     }
 
-    /** Baixa um .apk em armazenamento privado do app, exibe progresso e abre o instalador ao concluir. */
+    /** Baixa um .apk temporário, exibe progresso, abre o instalador e exclui o arquivo ao finalizar. */
     private void downloadApk(String url, String suggestedName) {
         try {
             cancelActiveDownload();
+            cleanupTempApks();
             recordDownloadedRepo(url);
             String raw = (suggestedName != null && !suggestedName.trim().isEmpty())
                     ? suggestedName
@@ -359,10 +404,10 @@ public class MainActivity extends AppCompatActivity {
             }
 
             DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
-            req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+            req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE);
             req.setMimeType("application/vnd.android.package-archive");
             req.setTitle(safeName);
-            req.setDescription("Baixando " + safeName + "…");
+            req.setDescription("Baixando instalador temporário…");
             req.setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, safeName);
 
             DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
@@ -372,11 +417,11 @@ public class MainActivity extends AppCompatActivity {
             activeDownloadName = safeName;
 
             downloadBar.setVisibility(View.VISIBLE);
-            downloadText.setText("Baixando " + safeName + "…");
+            downloadText.setText("Baixando " + safeName + " (temporário)…");
             downloadProgress.setIndeterminate(true);
             handler.removeCallbacks(progressPoller);
             handler.postDelayed(progressPoller, 350L);
-            toast("Download iniciado — o instalador abrirá automaticamente ao concluir");
+            toast("Baixando instalador temporário — será excluído automaticamente após instalar");
         } catch (Exception e) {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
@@ -515,12 +560,15 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if (status != DownloadManager.STATUS_SUCCESSFUL || downloadedFile == null || !downloadedFile.exists()) {
+            deleteFileQuietly(downloadedFile);
+            removeDownloadRecord(id);
             toast("Não foi possível concluir o download de " + fileName);
             return;
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !getPackageManager().canRequestPackageInstalls()) {
             pendingInstallFile = downloadedFile;
+            pendingInstallDownloadId = id;
             toast("Ative 'Permitir desta fonte' e volte para instalar " + fileName);
             try {
                 Intent perm = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
@@ -529,11 +577,13 @@ public class MainActivity extends AppCompatActivity {
                 return;
             } catch (Exception ignored) { }
         }
-        launchApkInstaller(downloadedFile);
+        launchApkInstaller(downloadedFile, id);
     }
 
-    private void launchApkInstaller(File apkFile) {
+    private void launchApkInstaller(File apkFile, long downloadId) {
         try {
+            launchedInstallFile = apkFile;
+            launchedDownloadId = downloadId;
             Uri contentUri = FileProvider.getUriForFile(
                     this,
                     getPackageName() + ".fileprovider",
@@ -544,8 +594,62 @@ public class MainActivity extends AppCompatActivity {
             install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(install);
         } catch (Exception e) {
-            toast("APK baixado — abra na notificação para instalar");
+            cleanupLaunchedApk(false);
+            toast("Não foi possível abrir o instalador deste APK");
         }
+    }
+
+    private void cleanupLaunchedApk(boolean showToast) {
+        File f = launchedInstallFile;
+        long dlId = launchedDownloadId;
+        launchedInstallFile = null;
+        launchedDownloadId = -1L;
+        boolean deleted = deleteFileQuietly(f);
+        removeDownloadRecord(dlId);
+        if (showToast && deleted) {
+            runOnUiThread(() -> toast("Instalador temporário excluído — espaço liberado"));
+        }
+    }
+
+    /** Remove qualquer .apk temporário restante na pasta privada para não ocupar espaço no celular. */
+    private void cleanupTempApks() {
+        try {
+            File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+            if (dir == null || !dir.isDirectory()) return;
+            File[] files = dir.listFiles();
+            if (files == null) return;
+            for (File f : files) {
+                if (f == null || !f.isFile()) continue;
+                if (!f.getName().toLowerCase(Locale.ROOT).endsWith(".apk")) continue;
+                if (isSameFile(f, activeDownloadFile)
+                        || isSameFile(f, pendingInstallFile)
+                        || isSameFile(f, launchedInstallFile)) {
+                    continue;
+                }
+                deleteFileQuietly(f);
+            }
+        } catch (Exception ignored) { }
+    }
+
+    private static boolean isSameFile(File a, File b) {
+        return a != null && b != null && a.getAbsolutePath().equals(b.getAbsolutePath());
+    }
+
+    private static boolean deleteFileQuietly(File f) {
+        if (f == null || !f.exists()) return false;
+        try {
+            return f.delete();
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
+    private void removeDownloadRecord(long id) {
+        if (id == -1L) return;
+        try {
+            DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+            if (dm != null) dm.remove(id);
+        } catch (Exception ignored) { }
     }
 
     private void cancelActiveDownload() {
@@ -695,11 +799,18 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         handler.removeCallbacks(progressPoller);
+        handler.removeCallbacks(delayedLaunchedCleanup);
         if (receiverRegistered) {
             try {
                 unregisterReceiver(downloadReceiver);
             } catch (Exception ignored) { }
             receiverRegistered = false;
+        }
+        if (packageReceiverRegistered) {
+            try {
+                unregisterReceiver(packageReceiver);
+            } catch (Exception ignored) { }
+            packageReceiverRegistered = false;
         }
         if (web != null) {
             web.destroy();

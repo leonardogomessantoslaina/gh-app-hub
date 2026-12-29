@@ -395,6 +395,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
     </dl>
     <ul class="about-features">
       <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Instalador temporário no Android:</strong> os arquivos <code>.apk</code> são excluídos automaticamente após instalar ou atualizar para não ocupar espaço no celular.</li>
       <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
       <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
     </ul>
