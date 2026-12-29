@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>MonetSU · GitHub App Hub</title>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css?v=22" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=22'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/295597186?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>MonetSU</h1>
+          <div class="muted">monetcarlos2026 · monetcarlos2026/MonetSU</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v54.27.0102 · 8,3 MB)"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.87 3.23A11.43 11.43 0 0 0 12 8c-1.74 0-3.36.4-4.75 1.05L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> APK</span><span class="release-tag">v54.27.0102</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/monetcarlos2026/MonetSU/releases/download/v54.27.0102/MonetSU-54.27.0102.apk" download rel="noopener" title="Baixar o APK de MonetSU (v54.27.0102 · 8,3 MB)">⬇ Baixar APK (v54.27.0102 · 8,3 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="monetcarlos2026/MonetSU" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://github.com/monetcarlos2026/MonetSU" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/monetcarlos2026/MonetSU" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 465</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 19</b><span>forks</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
+      <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
+      <div class="metric"><b>29/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>29/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v54.27.0102</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid" hidden></div>
+    <div id="apk-download-box" class="apk-download-box" data-os="android"><div><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.87 3.23A11.43 11.43 0 0 0 12 8c-1.74 0-3.36.4-4.75 1.05L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> Baixar MonetSU para Android (.apk)</strong><div class="muted">MonetSU-54.27.0102.apk · v54.27.0102 · 8,3 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/monetcarlos2026/MonetSU/releases/download/v54.27.0102/MonetSU-54.27.0102.apk" download rel="noopener" title="Baixar o APK de MonetSU (v54.27.0102 · 8,3 MB)">⬇ Baixar APK de MonetSU</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de MonetSU no Android</summary><ol><li>Toque em Baixar APK de MonetSU acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de MonetSU ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar MonetSU no Microsoft, Linux e macOS</summary><ul class="os-guide-list"><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search MonetSU) ou clonar via PowerShell/Git: git clone https://github.com/monetcarlos2026/MonetSU.git</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/monetcarlos2026/MonetSU.git (Kotlin)</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search MonetSU) ou rode via Terminal: git clone https://github.com/monetcarlos2026/MonetSU.git</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v54.27.0102</span><span class="muted">Publicado em 29/12/2026</span></div><a class="btn tiny" href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.27.0102" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">MonetSU 54.27.0102</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># MonetSU 54.27.0102
+
+&gt; **安装与安全提醒**
+&gt;
+&gt; 欢迎第三方通过网盘或软件下载平台分发官方原始 APK；为及时获得问题修复及安全补丁，请以 GitHub 与 Gitee 官方发行版为准。安装前核对 APK 签名证书及 SHA-256，MD5 仅供辅助核对，防止安装来源不明或被篡改的程序
+&gt;
+&gt; 原发行签名证书 SHA-256：`7a6ff8504d1a98e4aa6e1494b423cdb8ee8b78cca015b2f428c56834bf2f8584`
+
+## 安全、兼容与个性化
+
+- 修复 Android 12/13 下独立 ADB 激活所用路径 API 的兼容性，保留原有应用签名检查和授权逻辑
+- 更新 Bouncy Castle 证书生成依赖至 1.87，保留现有 ADB 密钥、证书身份及配对数据
+- 正常玻璃模式保留 vivo/iQOO 专用修复，红米 Note 与努比亚使用通用正常模式；所有设备均保留手动兼容模式和通用异常检测
+- 简体中文首次设置及性别个性化界面仅提供女性、男性、未设置，其他语言和已保存的偏好不变
+- 增加独立 JVM 证书回归测试，以原始签名依赖验证旧密钥读取和证书签名；不降低 Java 签名校验
+
+## 验证与安装
+
+- Android CI 完整通过，两个证书回归测试均通过，原有 ADB 密钥生成的证书身份一致；全量 Android Lint 仍有既有翻译资源及旧代码检查项待维护
+- 保持 Android 12 起支持范围（minSdk 31）、targetSdk 37 及原发行签名，支持覆盖升级
+- 已解析的 203 个 Maven 版本中，OSV 当前未匹配已知漏洞；不等同于完整独立安全审计
+- 受影响设备的无线调试和玻璃渲染仍需真机复测
+
+[GitHub 源码](https://github.com/monetcarlos2026/MonetSU/tree/b066c3357031c3ea7b72c3916961b4cd90e2caa5) · [Gitee 发行版](https://gitee.com/monetcarlos/monetsu/releases/tag/v54.27.0102)
+
+## English
+
+This release fixes legacy Android path API compatibility, updates the certificate-generation dependencies while preserving existing ADB identities and pairing, retains dedicated vivo/iQOO normal-mode optics, restores general rendering on Redmi Note/Nubia, and adjusts only Simplified Chinese gender choices. Original signing and Android 12+ support are retained. Verify the official APK signature and SHA-256 before installing.</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/monetcarlos2026/MonetSU/releases/download/v54.27.0102/MonetSU-54.27.0102.apk" download rel="noopener">⬇ MonetSU-54.27.0102.apk</a><span class="muted">8,3 MB</span></li><li class="asset-item"><a href="https://github.com/monetcarlos2026/MonetSU/releases/download/v54.27.0102/RELEASE-NOTES.md" download rel="noopener">⬇ RELEASE-NOTES.md</a><span class="muted">2 KB</span></li><li class="asset-item"><a href="https://github.com/monetcarlos2026/MonetSU/releases/download/v54.27.0102/MD5SUMS.txt" download rel="noopener">⬇ MD5SUMS.txt</a><span class="muted">57 B</span></li><li class="asset-item"><a href="https://github.com/monetcarlos2026/MonetSU/releases/download/v54.27.0102/MonetSU-54.27.0102.cdx.json" download rel="noopener">⬇ MonetSU-54.27.0102.cdx.json</a><span class="muted">109 KB</span></li><li class="asset-item"><a href="https://github.com/monetcarlos2026/MonetSU/releases/download/v54.27.0102/SHA256SUMS.txt" download rel="noopener">⬇ SHA256SUMS.txt</a><span class="muted">183 B</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">MonetSU · Android ADB / Root · 一款完整遵循规范的开源授权管理器，采用超级莫奈类 iOS27 实时液态玻璃渲染控件，支持无线调试、电脑 ADB 和 Root 启动，提供应用授权、ADB 插件、应用冻结、超级外置工具、自动化接入、已连接的 WIFI 作为热点共享网络技术和终端工具，兼容 Shizuku 和 Dhizuku API</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=adb">#adb</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=dhizuku">#dhizuku</a><a class="tag" href="../../../index.html?q=ios27">#ios27</a><a class="tag" href="../../../index.html?q=ios27-inspired">#ios27-inspired</a><a class="tag" href="../../../index.html?q=kernelsu">#kernelsu</a><a class="tag" href="../../../index.html?q=liquid-glass">#liquid-glass</a><a class="tag" href="../../../index.html?q=magisk">#magisk</a><a class="tag" href="../../../index.html?q=monet">#monet</a><a class="tag" href="../../../index.html?q=monetcarlos">#monetcarlos</a><a class="tag" href="../../../index.html?q=monetsu">#monetsu</a><a class="tag" href="../../../index.html?q=root">#root</a><a class="tag" href="../../../index.html?q=shizuku">#shizuku</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 465 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="monetcarlos2026/MonetSU" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/monetcarlos2026/MonetSU/releases/download/v54.27.0102/MonetSU-54.27.0102.apk" download rel="noopener" title="Baixar o APK de MonetSU (v54.27.0102 · 8,3 MB)">⬇ Baixar APK (v54.27.0102 · 8,3 MB)</a>
+</div>
+<script>window.__APP__ = {"full_name": "monetcarlos2026/MonetSU", "name": "MonetSU", "owner": "monetcarlos2026", "description": "MonetSU · Android ADB / Root · 一款完整遵循规范的开源授权管理器，采用超级莫奈类 iOS27 实时液态玻璃渲染控件，支持无线调试、电脑 ADB 和 Root 启动，提供应用授权、ADB 插件、应用冻结、超级外置工具、自动化接入、已连接的 WIFI 作为热点共享网络技术和终端工具，兼容 Shizuku 和 Dhizuku API", "html_url": "https://github.com/monetcarlos2026/MonetSU", "homepage": "https://github.com/monetcarlos2026/MonetSU", "stars": 465, "forks": 19, "language": "Kotlin", "topics": ["adb", "android", "dhizuku", "ios27", "ios27-inspired", "kernelsu", "liquid-glass", "magisk", "monet", "monetcarlos", "monetsu", "root", "shizuku"], "license": "Apache-2.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/295597186?v=4", "source": "auto", "first_seen": "2026-12-29T09:30:44Z", "last_synced": "2026-12-29T09:30:44Z", "last_pushed": "2026-12-29T09:12:28Z", "created_at": "2026-12-21T06:46:18Z", "updated_at": "2026-12-29T09:18:59Z", "apk_url": "https://github.com/monetcarlos2026/MonetSU/releases/download/v54.27.0102/MonetSU-54.27.0102.apk", "apk_name": "MonetSU-54.27.0102.apk", "apk_size": 8685419, "apk_version": "v54.27.0102", "apk_checked_at": "2026-12-29T09:31:00Z", "release_tag": "v54.27.0102", "release_name": "MonetSU 54.27.0102", "release_body": "# MonetSU 54.27.0102\n\n> **安装与安全提醒**\n>\n> 欢迎第三方通过网盘或软件下载平台分发官方原始 APK；为及时获得问题修复及安全补丁，请以 GitHub 与 Gitee 官方发行版为准。安装前核对 APK 签名证书及 SHA-256，MD5 仅供辅助核对，防止安装来源不明或被篡改的程序\n>\n> 原发行签名证书 SHA-256：`7a6ff8504d1a98e4aa6e1494b423cdb8ee8b78cca015b2f428c56834bf2f8584`\n\n## 安全、兼容与个性化\n\n- 修复 Android 12/13 下独立 ADB 激活所用路径 API 的兼容性，保留原有应用签名检查和授权逻辑\n- 更新 Bouncy Castle 证书生成依赖至 1.87，保留现有 ADB 密钥、证书身份及配对数据\n- 正常玻璃模式保留 vivo/iQOO 专用修复，红米 Note 与努比亚使用通用正常模式；所有设备均保留手动兼容模式和通用异常检测\n- 简体中文首次设置及性别个性化界面仅提供女性、男性、未设置，其他语言和已保存的偏好不变\n- 增加独立 JVM 证书回归测试，以原始签名依赖验证旧密钥读取和证书签名；不降低 Java 签名校验\n\n## 验证与安装\n\n- Android CI 完整通过，两个证书回归测试均通过，原有 ADB 密钥生成的证书身份一致；全量 Android Lint 仍有既有翻译资源及旧代码检查项待维护\n- 保持 Android 12 起支持范围（minSdk 31）、targetSdk 37 及原发行签名，支持覆盖升级\n- 已解析的 203 个 Maven 版本中，OSV 当前未匹配已知漏洞；不等同于完整独立安全审计\n- 受影响设备的无线调试和玻璃渲染仍需真机复测\n\n[GitHub 源码](https://github.com/monetcarlos2026/MonetSU/tree/b066c3357031c3ea7b72c3916961b4cd90e2caa5) · [Gitee 发行版](https://gitee.com/monetcarlos/monetsu/releases/tag/v54.27.0102)\n\n## English\n\nThis release fixes legacy Android path API compatibility, updates the certificate-generation dependencies while preserving existing ADB identities and pairing, retains dedicated vivo/iQOO normal-mode optics, restores general rendering on Redmi Note/Nubia, and adjusts only Simplified Chinese gender choices. Original signing and Android 12+ support are retained. Verify the official APK signature and SHA-256 before installing.", "release_date": "2026-12-29T08:31:02Z", "release_url": "https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.27.0102", "release_prerelease": 0, "release_assets": [{"name": "MonetSU-54.27.0102.apk", "size": 8685419, "url": "https://github.com/monetcarlos2026/MonetSU/releases/download/v54.27.0102/MonetSU-54.27.0102.apk"}, {"name": "RELEASE-NOTES.md", "size": 2245, "url": "https://github.com/monetcarlos2026/MonetSU/releases/download/v54.27.0102/RELEASE-NOTES.md"}, {"name": "MD5SUMS.txt", "size": 57, "url": "https://github.com/monetcarlos2026/MonetSU/releases/download/v54.27.0102/MD5SUMS.txt"}, {"name": "MonetSU-54.27.0102.cdx.json", "size": 111120, "url": "https://github.com/monetcarlos2026/MonetSU/releases/download/v54.27.0102/MonetSU-54.27.0102.cdx.json"}, {"name": "SHA256SUMS.txt", "size": 183, "url": "https://github.com/monetcarlos2026/MonetSU/releases/download/v54.27.0102/SHA256SUMS.txt"}], "android_stores": [], "snapshots": [{"stars": 465, "forks": 19, "issues": 8, "at": "2026-12-29T09:30:41Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.1</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Microsoft, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.1</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.1 (build 6)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Microsoft · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Instalador temporário no Android:</strong> os arquivos <code>.apk</code> são excluídos automaticamente após instalar ou atualizar para não ocupar espaço no celular.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.1)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="auth-modal-top">
+    <button type="button" class="auth-close-btn" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="auth-brand-badge" aria-hidden="true">◈</div>
+    <h1 id="auth-dialog-title" class="auth-title">Entrar no App Hub</h1>
+    <p class="auth-subtitle">Sincronize sua Biblioteca entre PC, navegador e Android</p>
+  </div>
+  <div class="auth-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <div class="auth-providers">
+        <button type="button" class="auth-provider-btn auth-google" id="btn-auth-google">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.29a7.21 7.21 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
+        <button type="button" class="auth-provider-btn auth-github" id="btn-auth-github">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Continuar com GitHub</span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou use seu e-mail</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Como prefere ser chamado">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span class="auth-field-row">
+            <span>Senha</span>
+            <button type="button" class="auth-forgot-btn" id="btn-auth-reset">Esqueci minha senha</button>
+          </span>
+          <span class="auth-pass-wrap">
+            <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
+            <button type="button" class="auth-pass-toggle" id="btn-auth-toggle-pass" aria-label="Mostrar ou ocultar senha" title="Mostrar senha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+      </form>
+      <p class="auth-footnote">O login é opcional — seus apps continuam disponíveis mesmo sem conta.</p>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted auth-sync-note">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>
