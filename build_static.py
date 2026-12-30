@@ -2706,7 +2706,7 @@ def build_courses_page(out, ai_items=None):
   <div class="store-head-top">
     <div>
       <h1>🎓 Cursos, Treinamentos &amp; Certificações de IA</h1>
-      <p class="muted" style="margin:4px 0 0">Catálogo global e brasileiro atualizado continuamente a cada 30 min com cursos gratuitos com certificado, trilhas de Big Techs, universidades, simulados, provas de certificação e repositórios open source de Inteligência Artificial.</p>
+      <p class="muted" style="margin:4px 0 0">Catálogo global e brasileiro atualizado automaticamente 2× por dia com cursos individuais de academias oficiais (Timson AI Academy, DeepLearning.AI, LangChain Academy, Learn Prompting, Claude Academy, Neo4j, Microsoft Learn PT-BR), universidades, simulados, provas de certificação e repositórios open source.</p>
     </div>
     <div class="store-kpis">
       <span class="store-kpi"><b>{total_n:,}</b> recursos</span>
@@ -2763,7 +2763,7 @@ def build_courses_page(out, ai_items=None):
 
 <div class="results-bar">
   <span id="courses-count" class="muted">{total_n:,} cursos, treinamentos e certificações de IA</span>
-  <span class="muted" style="font-size:.8rem">Coleta automática contínua a cada 30 min</span>
+  <span class="muted" style="font-size:.8rem">Atualizado automaticamente 2× por dia (03:15 e 15:15 BRT)</span>
 </div>
 
 <section id="courses-grid" class="grid">{ssr_cards}</section>

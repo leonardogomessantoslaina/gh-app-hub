@@ -1841,6 +1841,166 @@ CURATED_AI_COURSES: list[dict[str, Any]] = [
         "duration": "8 módulos práticos",
         "featured": True,
     },
+    {
+        "id": "made-with-ml",
+        "title": "Made With ML — Engenharia de ML e IA em Produção (Goku Mohandas)",
+        "provider": "Made With ML",
+        "domain": "madewithml.com",
+        "url": "https://madewithml.com/",
+        "summary": "Academia gratuita interativa focada em projetar, desenvolver, testar e colocar sistemas de Machine Learning e LLMs em produção.",
+        "price_type": "free",
+        "price_label": "100% Gratuito",
+        "kind": "trilha",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "cloud",
+        "duration": "Autodidata",
+        "featured": True,
+    },
+    {
+        "id": "d2l-ai-book-course",
+        "title": "Dive into Deep Learning (d2l.ai — Livro Interativo + Notebooks)",
+        "provider": "d2l.ai",
+        "domain": "d2l.ai",
+        "url": "https://d2l.ai/",
+        "summary": "Curso/livro interativo gratuito adotado por +500 universidades com código executável em PyTorch, JAX e TensorFlow.",
+        "price_type": "free",
+        "price_label": "100% Gratuito (Open Source)",
+        "kind": "curso",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "ml",
+        "duration": "22 capítulos",
+        "featured": True,
+    },
+    {
+        "id": "mlcourse-ai",
+        "title": "mlcourse.ai — Open Machine Learning Course",
+        "provider": "ODS.ai · mlcourse.ai",
+        "domain": "mlcourse.ai",
+        "url": "https://mlcourse.ai/",
+        "summary": "Curso aberto gratuito com foco prático em competições Kaggle, gradient boosting, validação cruzada, séries temporais e NLP.",
+        "price_type": "free",
+        "price_label": "100% Gratuito",
+        "kind": "curso",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "ml",
+        "duration": "10 semanas",
+        "featured": False,
+    },
+    {
+        "id": "berkeley-rdi-agentic-mooc",
+        "title": "UC Berkeley RDI — Agentic AI & LLM Agents MOOC",
+        "provider": "UC Berkeley RDI",
+        "domain": "rdi.berkeley.edu",
+        "url": "https://llmagents-learning.org/",
+        "summary": "MOOC gratuito da UC Berkeley com pesquisadores de ponta sobre Agentes Autônomos, raciocínio, uso de ferramentas e segurança.",
+        "price_type": "free_cert",
+        "price_label": "100% Grátis + Certificado de Conclusão",
+        "kind": "curso",
+        "level": "avancado",
+        "lang": "en",
+        "topic": "llms",
+        "duration": "12 semanas",
+        "featured": True,
+    },
+    {
+        "id": "google-kaggle-5day-agents",
+        "title": "Google & Kaggle — 5-Day AI Agents & GenAI Intensive",
+        "provider": "Google · Kaggle",
+        "domain": "kaggle.com",
+        "url": "https://www.kaggle.com/learn-guide/5-day-genai",
+        "summary": "Imersão gratuita oficial do Google e Kaggle com whitepapers, codelabs práticos de agentes, embeddings, RAG e fine-tuning.",
+        "price_type": "free_cert",
+        "price_label": "100% Grátis + Badge Kaggle",
+        "kind": "trilha",
+        "level": "iniciante",
+        "lang": "en",
+        "topic": "llms",
+        "duration": "5 dias (intensivo)",
+        "featured": True,
+    },
+    {
+        "id": "n8n-ai-agents-courses",
+        "title": "n8n Courses — Automação de Fluxos e Agentes de IA",
+        "provider": "n8n",
+        "domain": "docs.n8n.io",
+        "url": "https://docs.n8n.io/courses/",
+        "summary": "Trilhas oficiais gratuitas do n8n ensinando automações no-code/low-code integradas com LLMs, RAG e agentes autônomos.",
+        "price_type": "free_cert",
+        "price_label": "100% Grátis + Badge n8n",
+        "kind": "trilha",
+        "level": "iniciante",
+        "lang": "en",
+        "topic": "llms",
+        "duration": "4h a 8h",
+        "featured": True,
+    },
+    {
+        "id": "freecodecamp-ml-python",
+        "title": "freeCodeCamp — Machine Learning with Python (Certificação Gratuita)",
+        "provider": "freeCodeCamp",
+        "domain": "freecodecamp.org",
+        "url": "https://www.freecodecamp.org/learn/machine-learning-with-python/",
+        "summary": "Currículo gratuito de 300 horas com 5 projetos práticos obrigatórios em TensorFlow, redes neurais, NLP e RL com certificado verificável.",
+        "price_type": "free_cert",
+        "price_label": "100% Grátis + Certificado Verificável",
+        "kind": "certificacao",
+        "level": "intermediario",
+        "lang": "multi",
+        "topic": "ml",
+        "duration": "300h",
+        "featured": True,
+    },
+    {
+        "id": "scrimba-ai-engineer",
+        "title": "Scrimba — The AI Engineer Path (Interativo no Navegador)",
+        "provider": "Scrimba",
+        "domain": "scrimba.com",
+        "url": "https://scrimba.com/the-ai-engineer-path-c02v",
+        "summary": "Trilha interativa onde você edita código dentro da aula em vídeo: APIs de LLMs, RAG, embeddings, agentes e apps full-stack com IA.",
+        "price_type": "freemium",
+        "price_label": "Módulos grátis · Assinatura Pro paga",
+        "kind": "trilha",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "dev",
+        "duration": "11h+ interativas",
+        "featured": False,
+    },
+    {
+        "id": "cognitiveclass-ibm-ai",
+        "title": "Cognitive Class (IBM) — Cursos e Labs Gratuitos de IA e Prompting",
+        "provider": "IBM Cognitive Class",
+        "domain": "cognitiveclass.ai",
+        "url": "https://cognitiveclass.ai/courses",
+        "summary": "Plataforma gratuita da IBM com dezenas de cursos e laboratórios guiados em IA Generativa, Python, RAG e LangChain com certificado.",
+        "price_type": "free_cert",
+        "price_label": "100% Grátis + Certificado/Badge",
+        "kind": "curso",
+        "level": "iniciante",
+        "lang": "en",
+        "topic": "fundamentos",
+        "duration": "2h a 10h cada",
+        "featured": False,
+    },
+    {
+        "id": "3blue1brown-neural-llms",
+        "title": "3Blue1Brown — Redes Neurais, Transformers e LLMs (Visual)",
+        "provider": "3Blue1Brown",
+        "domain": "3blue1brown.com",
+        "url": "https://www.3blue1brown.com/topics/neural-networks",
+        "summary": "A série visual mais aclamada do mundo explicando intuitivamente backpropagation, mecanismo de atenção e como funciona um GPT/LLM.",
+        "price_type": "free",
+        "price_label": "100% Gratuito",
+        "kind": "curso",
+        "level": "iniciante",
+        "lang": "multi",
+        "topic": "ml",
+        "duration": "8 episódios visuais",
+        "featured": True,
+    },
 ]
 
 _EDU_RE = re.compile(
@@ -1876,7 +2036,7 @@ def _decorate(c: dict[str, Any]) -> dict[str, Any]:
 
 
 def get_all_courses(ai_items: list[dict[str, Any]] | None = None, state_path: str | None = None) -> list[dict[str, Any]]:
-    """Retorna cursos curados + acervo contínuo (courses_state.json) + repos educacionais do catálogo de IA."""
+    """Retorna cursos curados + academias oficiais (sitemaps/APIs) + acervo contínuo GitHub."""
     import json
     import os
 
@@ -1889,14 +2049,19 @@ def get_all_courses(ai_items: list[dict[str, Any]] | None = None, state_path: st
     if state_path is None:
         state_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "courses_state.json")
     discovered: dict[str, dict[str, Any]] = {}
+    academy_items: dict[str, dict[str, Any]] = {}
     if state_path and os.path.isfile(state_path):
         try:
             with open(state_path, encoding="utf-8") as f:
                 st = json.load(f)
-            if isinstance(st, dict) and isinstance(st.get("items"), dict):
-                discovered = st["items"]
+            if isinstance(st, dict):
+                if isinstance(st.get("items"), dict):
+                    discovered = st["items"]
+                if isinstance(st.get("academy_items"), dict):
+                    academy_items = st["academy_items"]
         except Exception:
             discovered = {}
+            academy_items = {}
 
     out: list[dict[str, Any]] = []
     seen_repos: set[str] = set()
@@ -1915,7 +2080,28 @@ def get_all_courses(ai_items: list[dict[str, Any]] | None = None, state_path: st
             seen_urls.add(url_key)
         out.append(_decorate(c))
 
-    # Mescla acervo continuamente descoberto pelo courses_ingest.py (courses_state.json)
+    # Mescla cursos individuais coletados das academias oficiais (Timson, DeepLearning.AI, LangChain, Learn Prompting, Claude, Neo4j, MS Learn PT-BR)
+    acad_list: list[dict[str, Any]] = []
+    for k, raw in academy_items.items():
+        uk = str(raw.get("url") or k).strip().lower().rstrip("/")
+        if uk and uk in seen_urls:
+            continue
+        if uk:
+            seen_urls.add(uk)
+        acad_list.append(_decorate(dict(raw)))
+
+    acad_list.sort(
+        key=lambda x: (
+            1 if x.get("lang") == "pt" else 0,
+            1 if x.get("exam_code") else 0,
+            str(x.get("provider") or ""),
+            str(x.get("title") or ""),
+        ),
+        reverse=False,
+    )
+    out.extend(acad_list)
+
+    # Mescla acervo continuamente descoberto pelo courses_ingest.py (GitHub)
     disc_list: list[dict[str, Any]] = []
     for k, raw in discovered.items():
         rk = str(raw.get("repo") or k).strip().lower()

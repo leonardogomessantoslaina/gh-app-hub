@@ -1,0 +1,66 @@
+# Atualiza a página /cursos-ia/ automaticamente 2x por dia (06:15 e 18:15 UTC = 03:15 e 15:15 BRT).
+#
+# Etapas:
+#   1. Varre os sitemaps/APIs oficiais das academias (Timson AI Academy, DeepLearning.AI,
+#      LangChain Academy, Learn Prompting, Claude Academy, Neo4j GraphAcademy, Microsoft Learn PT-BR)
+#   2. Rotaciona buscas de novos cursos, simulados e certificações no GitHub
+#   3. Atualiza docs/cursos-ia/index.html e docs/data/courses.json e publica em main
+name: Update AI Courses & Certifications (2x/day)
+
+on:
+  schedule:
+    # Duas vezes por dia: 06:15 UTC (03:15 BRT) e 18:15 UTC (15:15 BRT)
+    - cron: '15 6,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: courses-update
+  cancel-in-progress: true
+
+jobs:
+  update-courses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Collect official academies & GitHub courses
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HUB_COURSES_BUDGET: '15'
+          HUB_COURSES_PER_PAGE: '100'
+          HUB_COURSES_MAX: '1500'
+        run: python courses_ingest.py
+
+      - name: Rebuild /cursos-ia/ page and JSON
+        run: |
+          python - <<'PY'
+          import build_static as bs
+          bs.build_assets("docs")
+          n = bs.build_courses_page("docs")
+          print(f"Cursos IA reconstruído: {n} recursos")
+          PY
+
+      - name: Commit and push updated AI courses
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add courses_state.json docs/cursos-ia/index.html docs/data/courses.json docs/courses_site.js
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: atualizar Cursos IA ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git pull --rebase origin main || true
+            git push origin main
+          else
+            echo "Nenhuma alteração nos cursos neste ciclo"
+          fi
