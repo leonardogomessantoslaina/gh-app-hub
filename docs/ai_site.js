@@ -5,12 +5,8 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ROOT = window.__ROOT__ || "../";
   const D = window.__AI_DATA__ || { categories: {}, items: [], free_ais: [], updated_at: null };
-  if (!window.__AI_DATA__) {
-    fetch(`${ROOT}data/ai-index.json`)
-      .then((r) => (r.ok ? r.json() : fetch(`${ROOT}data/ai.json`).then((r2) => r2.json())))
-      .then((d) => { window.__AI_DATA__ = d; })
-      .catch(() => {});
-  }
+  let _setupDone = false;
+  let _needFetch = !Array.isArray(D.items) || !D.items.length;
   const CAT_COLORS = {
     texto: "#2f81f7", codigo: "#3fb950", apps: "#ec4899", vlm: "#bc8cff", slm: "#39c5cf", portugues: "#10b981",
     nlp: "#60a5fa", preditiva: "#f59e0b", robotica: "#fb7185", simbolica: "#a78bfa",
@@ -500,7 +496,33 @@
       const d = new Date(D.updated_at);
       if (!isNaN(d)) upd.textContent = "atualizado em " + d.toLocaleString("pt-BR");
     }
-    render();
+    _setupDone = true;
+    if (_needFetch) {
+      fetch(`${ROOT}data/ai-index.json`)
+        .then((r) => (r.ok ? r.json() : fetch(`${ROOT}data/ai.json`).then((r2) => r2.json())))
+        .then((d) => {
+          if (!d) return;
+          D.updated_at = d.updated_at || D.updated_at;
+          if (d.categories) Object.assign(D.categories, d.categories);
+          if (Array.isArray(d.items)) { items.length = 0; items.push(...d.items); D.items = items; }
+          if (Array.isArray(d.free_ais) && !freeAis.length) {
+            freeAis.push(...d.free_ais);
+            D.free_ais = freeAis;
+            freeAppBuilders.length = 0;
+            freeAppBuilders.push(...freeAis.filter((x) => String(x.cat || "").includes("Criar Apps")));
+          }
+          if (initTipo && D.categories[initTipo] && !state.cat) state.cat = initTipo;
+          if (upd && D.updated_at) {
+            const dt = new Date(D.updated_at);
+            if (!isNaN(dt)) upd.textContent = "atualizado em " + dt.toLocaleString("pt-BR");
+          }
+          _needFetch = false;
+          render();
+        })
+        .catch(() => { render(); });
+    } else {
+      render();
+    }
   }
 
   try {

@@ -2884,6 +2884,12 @@ function setupLanguage() {
       htmlLang: "pt-BR",
       "#store-title": "Explorar aplicativos",
       "#store-subtitle": "Descubra e baixe instaladores para Android, Microsoft, Linux e macOS direto do GitHub.",
+      "#ai-title": "Compilado de IA",
+      "#ai-subtitle": "LLMs (incl. Português), modelos de imagem/vídeo/áudio, agentes open source, Hugging Face e IAs proprietárias grátis.",
+      "#courses-title": "🎓 Cursos, Treinamentos & Certificações de IA",
+      "#courses-subtitle": "Catálogo global e brasileiro atualizado automaticamente 2× por dia com cursos de academias oficiais, universidades, simulados, provas de certificação e repositórios open source.",
+      "#downloads-title": "⬇️ Downloads — GitHub App Hub",
+      "#downloads-subtitle": "Instale o GitHub App Hub no seu celular Android, no Microsoft Windows ou como app leve (PWA) no Linux e macOS.",
       "#btn-finder": "🎯 Qual app ou IA usar?",
       "#finder-title": "Qual app ou IA usar?",
       "#btn-support": "❤️ Apoiar",
@@ -2891,12 +2897,19 @@ function setupLanguage() {
       "#q@placeholder": "Buscar por nome, linguagem, licença, .exe/.dmg/.apk ou estrelas:>1000…",
       "#ai-q@placeholder": "Buscar LLMs, agentes, Hugging Face, áudio, vídeo ou IAs grátis…",
       "#courses-q@placeholder": "Buscar curso, prova (AI-900, AIF-C01), provedor (Google, Microsoft, ENAP, Harvard)…",
-      '.auth-btn-label': "Entrar",
+      ".auth-btn-label": "Entrar",
+      _nav: ["Explorar", "Top Charts", "IA", "Cursos IA", "Biblioteca"],
     },
     en: {
       htmlLang: "en",
       "#store-title": "Explore open source apps",
       "#store-subtitle": "Discover and download official installers for Android, Microsoft, Linux, and macOS straight from GitHub.",
+      "#ai-title": "AI Hub & Models",
+      "#ai-subtitle": "Open-source LLMs, image/video/audio models, AI agents, Hugging Face models, and free proprietary AI tools.",
+      "#courses-title": "🎓 AI Courses, Training & Certifications",
+      "#courses-subtitle": "Global catalog auto-updated twice daily with official AI academies, universities, practice exams, certifications, and open-source learning labs.",
+      "#downloads-title": "⬇️ Downloads — GitHub App Hub",
+      "#downloads-subtitle": "Install GitHub App Hub on Android (APK), Microsoft Windows (.exe portable), or as a lightweight PWA on Linux and macOS.",
       "#btn-finder": "🎯 Which app or AI to use?",
       "#finder-title": "Which app or AI to use?",
       "#btn-support": "❤️ Support",
@@ -2904,12 +2917,19 @@ function setupLanguage() {
       "#q@placeholder": "Search by name, language, license, .exe/.dmg/.apk or stars:>1000…",
       "#ai-q@placeholder": "Search LLMs, agents, Hugging Face, audio, video or free AIs…",
       "#courses-q@placeholder": "Search AI courses, exams (AI-900, AIF-C01), providers (Google, Microsoft, Harvard)…",
-      '.auth-btn-label': "Sign in",
+      ".auth-btn-label": "Sign in",
+      _nav: ["Explore", "Top Charts", "AI", "AI Courses", "Library"],
     },
     es: {
       htmlLang: "es",
       "#store-title": "Explorar aplicaciones",
       "#store-subtitle": "Descubre y descarga instaladores oficiales para Android, Microsoft, Linux y macOS directo de GitHub.",
+      "#ai-title": "Catálogo de IA",
+      "#ai-subtitle": "LLMs, modelos de imagen/video/audio, agentes open source, Hugging Face e IAs propietarias gratis.",
+      "#courses-title": "🎓 Cursos, Entrenamientos y Certificaciones de IA",
+      "#courses-subtitle": "Catálogo global actualizado 2 veces al día con academias oficiales de IA, universidades, simuladores, certificaciones y repositorios abiertos.",
+      "#downloads-title": "⬇️ Descargas — GitHub App Hub",
+      "#downloads-subtitle": "Instala GitHub App Hub en Android (APK), Microsoft Windows (.exe portátil) o como PWA ligera en Linux y macOS.",
       "#btn-finder": "🎯 ¿Qué app o IA usar?",
       "#finder-title": "¿Qué app o IA usar?",
       "#btn-support": "❤️ Apoyar",
@@ -2917,7 +2937,8 @@ function setupLanguage() {
       "#q@placeholder": "Buscar por nombre, lenguaje, licencia, .exe/.dmg/.apk o stars:>1000…",
       "#ai-q@placeholder": "Buscar LLMs, agentes, Hugging Face, audio, video o IAs gratis…",
       "#courses-q@placeholder": "Buscar cursos de IA, exámenes (AI-900, AIF-C01), proveedores (Google, Microsoft, Harvard)…",
-      '.auth-btn-label': "Entrar",
+      ".auth-btn-label": "Entrar",
+      _nav: ["Explorar", "Top Charts", "IA", "Cursos IA", "Biblioteca"],
     },
   };
 
@@ -2925,7 +2946,7 @@ function setupLanguage() {
     const t = DICT[lang] || DICT.pt;
     document.documentElement.lang = t.htmlLang;
     for (const [key, val] of Object.entries(t)) {
-      if (key === "htmlLang") continue;
+      if (key === "htmlLang" || key === "_nav") continue;
       if (key.includes("@")) {
         const [selector, attr] = key.split("@");
         const el = document.querySelector(selector);
@@ -2933,11 +2954,14 @@ function setupLanguage() {
       } else {
         const el = document.querySelector(key);
         if (el) {
-          // Não sobrescreve nome do usuário logado no botão auth
           if (key === ".auth-btn-label" && el.closest("#btn-auth")?.classList.contains("is-signed-in")) continue;
           el.textContent = val;
         }
       }
+    }
+    if (Array.isArray(t._nav)) {
+      const bLbls = document.querySelectorAll(".bottom-nav .bnav-lbl");
+      bLbls.forEach((el, idx) => { if (t._nav[idx]) el.textContent = t._nav[idx]; });
     }
   }
 

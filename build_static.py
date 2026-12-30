@@ -448,9 +448,10 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 <script>try{{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}}catch(e){{}}</script>
 <title>{esc(title)}</title>
 {seo_tags}<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
-{preload_home}<link rel="stylesheet" href="{root}style.css?v=27" onerror="this.onerror=null;this.href='{abs_root}style.css?v=27'">
+{preload_home}<link rel="stylesheet" href="{root}style.css?v=28" onerror="this.onerror=null;this.href='{abs_root}style.css?v=28'">
 <link rel="manifest" href="{root}manifest.json">
 <meta name="theme-color" content="#0c0f14">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App Hub">
 <link rel="icon" type="image/png" sizes="192x192" href="{root}icon-192.png">
@@ -1517,7 +1518,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker (fast 3G/4G/5G) */
-const CACHE = "gh-hub-static-v27";
+const CACHE = "gh-hub-static-v28";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./auth.js", "./ai_site.js", "./courses_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -1815,8 +1816,8 @@ def build_ai(out, apk_map=None):
 <section class="store-head">
   <div class="store-head-top">
     <div>
-      <h1>Compilado de IA</h1>
-      <p class="muted" style="margin:0">LLMs (incl. Português), modelos de imagem/vídeo/áudio, agentes open source, Hugging Face e IAs proprietárias grátis.</p>
+      <h1 id="ai-title">Compilado de IA</h1>
+      <p id="ai-subtitle" class="muted" style="margin:0">LLMs (incl. Português), modelos de imagem/vídeo/áudio, agentes open source, Hugging Face e IAs proprietárias grátis.</p>
     </div>
     <div class="store-kpis">
       <span class="store-kpi"><b>{llm_n}</b> LLMs</span>
@@ -1962,8 +1963,14 @@ def build_ai(out, apk_map=None):
         "free_ais": FREE_PROPRIETARY_AIS,
         "items": compact_ai,
     }
-    data_json = json.dumps(compact_payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")
-    body = f"<script>window.__AI_DATA__ = {data_json};</script>\n" + body
+    meta_only = {
+        "updated_at": state.get("updated_at"),
+        "categories": CATEGORIES,
+        "free_ais": FREE_PROPRIETARY_AIS,
+        "items": [],
+    }
+    meta_json = json.dumps(meta_only, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")
+    body = f"<script>window.__AI_DATA__ = {meta_json};</script>\n" + body
     ai_desc = (
         f"Compilado de IA com {llm_n} LLMs, {model_n} modelos, {agent_n} agentes/ferramentas open source, "
         f"{hf_n} modelos do Hugging Face e {free_n} IAs proprietárias com plano grátis."
@@ -1980,7 +1987,7 @@ def build_ai(out, apk_map=None):
         "../",
         "Compilado de IA — LLMs, Modelos, Agentes e IAs Grátis · GitHub App Hub",
         body,
-        extra_head=extra_css,
+        extra_head='<link rel="preload" as="fetch" href="../data/ai-index.json" crossorigin>\n' + extra_css,
         page="ai",
         description=ai_desc,
         canonical_path="ia/",
@@ -2547,8 +2554,8 @@ def build_downloads_page(out):
   <a class="back" href="../index.html">← Voltar ao catálogo</a>
   <div class="store-head-top" style="margin-top:8px">
     <div>
-      <h1>⬇️ Downloads — GitHub App Hub</h1>
-      <p class="muted" style="margin:4px 0 0">Instale o GitHub App Hub no seu celular Android, no Microsoft Windows ou como app leve (PWA) no Linux e macOS.</p>
+      <h1 id="downloads-title">⬇️ Downloads — GitHub App Hub</h1>
+      <p id="downloads-subtitle" class="muted" style="margin:4px 0 0">Instale o GitHub App Hub no seu celular Android, no Microsoft Windows ou como app leve (PWA) no Linux e macOS.</p>
     </div>
     <div class="store-kpis">
       <span class="store-kpi"><b>v{esc(APP_VERSION)}</b> atual</span>
@@ -2579,7 +2586,7 @@ def build_downloads_page(out):
       <span class="app-monogram" aria-hidden="true">{OS_SVGS["windows"]}</span>
       <div><h3>App Hub para Microsoft Windows</h3><div class="muted">Executável portátil (.exe) · janela própria</div></div>
     </div>
-    <p class="desc">Um arquivo só, <strong>sem instalar nada</strong>: dê dois cliques e o GitHub App Hub abre em janela dedicada (sem barras do navegador), sempre atualizado com +7.100 apps e +1.160 IAs.</p>
+    <p class="desc">Um arquivo só, <strong>sem instalar nada</strong>: dê dois cliques e o GitHub App Hub abre em janela dedicada (sem barras do navegador), sempre atualizado com +7.100 apps, +1.690 IAs e ~2.000 Cursos de IA.</p>
     <div class="tags">
       <span class="tag win-tag">{OS_SVGS["windows"]} Windows 10 / 11</span>
       <span class="tag">Portátil (.exe)</span>
@@ -2593,7 +2600,7 @@ def build_downloads_page(out):
 
   <article class="card dl-card">
     <div class="card-top">
-      <span class="app-monogram" aria-hidden="true">🌐</span>
+      <span class="app-monogram" aria-hidden="true">{OS_SVGS["linux"]}</span>
       <div><h3>Linux, macOS &amp; Navegador (PWA)</h3><div class="muted">Instalação em 1 clique pelo navegador</div></div>
     </div>
     <p class="desc">Funciona em qualquer sistema (Linux, macOS, ChromeOS, iOS) com cache offline inteligente. No Chrome, Edge ou Brave, clique no ícone de <strong>Instalar app</strong> na barra de endereço.</p>
@@ -2699,14 +2706,95 @@ def build_courses_page(out, ai_items=None):
             f'</div></article>'
         )
 
-    ssr_cards = "".join(_course_card_ssr(c) for c in courses[:60])
+    _SCHOOL_RULES = [
+        (re.compile(r"anthropic|claude academy", re.I), "Anthropic · Claude Academy", "academy.claude.com", "https://academy.claude.com/"),
+        (re.compile(r"openai", re.I), "OpenAI Academy", "openai.com", "https://academy.openai.com/"),
+        (re.compile(r"microsoft|azure", re.I), "Microsoft Learn & Azure AI", "learn.microsoft.com", "https://learn.microsoft.com/pt-br/training/"),
+        (re.compile(r"deeplearning\.ai", re.I), "DeepLearning.AI", "deeplearning.ai", "https://www.deeplearning.ai/courses/"),
+        (re.compile(r"langchain", re.I), "LangChain Academy", "academy.langchain.com", "https://academy.langchain.com/"),
+        (re.compile(r"timson", re.I), "Timson AI Academy", "timsonaiacademy.com", "https://timsonaiacademy.com/academy/"),
+        (re.compile(r"learn prompting", re.I), "Learn Prompting", "learnprompting.org", "https://learnprompting.org/courses"),
+        (re.compile(r"hugging face", re.I), "Hugging Face Learn", "huggingface.co", "https://huggingface.co/learn"),
+        (re.compile(r"bradesco", re.I), "Fundação Bradesco (EV)", "ev.org.br", "https://www.ev.org.br/areas-de-interesse/inteligencia-artificial"),
+        (re.compile(r"enap|escola virtual", re.I), "ENAP · Escola Virtual.Gov", "escolavirtual.gov.br", "https://www.escolavirtual.gov.br/catalogo"),
+        (re.compile(r"fiap|eu capacito", re.I), "FIAP & Eu Capacito", "fiap.com.br", "https://www.eucapacito.com.br/"),
+        (re.compile(r"google|gemini", re.I), "Google AI & Cloud Skills", "skills.google", "https://www.skills.google/"),
+        (re.compile(r"\baws\b|amazon web services", re.I), "AWS Skill Builder & Certifications", "aws.amazon.com", "https://skillbuilder.aws/"),
+        (re.compile(r"nvidia", re.I), "NVIDIA Deep Learning Institute", "nvidia.com", "https://www.nvidia.com/en-us/training/"),
+        (re.compile(r"\bibm\b|cognitive class|skillsbuild", re.I), "IBM SkillsBuild & Cognitive Class", "skillsbuild.org", "https://skillsbuild.org/students/course-catalog/artificial-intelligence"),
+        (re.compile(r"neo4j", re.I), "Neo4j GraphAcademy", "graphacademy.neo4j.com", "https://graphacademy.neo4j.com/categories/llms/"),
+        (re.compile(r"kaggle", re.I), "Kaggle Learn", "kaggle.com", "https://www.kaggle.com/learn"),
+        (re.compile(r"stanford", re.I), "Stanford University (AI)", "stanford.edu", "https://online.stanford.edu/artificial-intelligence"),
+        (re.compile(r"berkeley", re.I), "UC Berkeley (AI)", "berkeley.edu", "https://llmagents-learning.org/"),
+        (re.compile(r"helsinki", re.I), "University of Helsinki (Elements of AI)", "elementsofai.com", "https://www.elementsofai.com/"),
+        (re.compile(r"coursera", re.I), "Coursera (AI & ML)", "coursera.org", "https://www.coursera.org/browse/data-science/machine-learning"),
+    ]
+    _p_ord = {"free_cert": 0, "free": 1, "freemium": 2, "paid": 3}
+    groups_map = {}
+    for c in courses:
+        hay = f"{c.get('provider') or ''} {c.get('domain') or ''}"
+        sc = None
+        for rx, nm, dm, u in _SCHOOL_RULES:
+            if rx.search(hay):
+                sc = (nm, dm, u)
+                break
+        if not sc:
+            sc = (c.get("provider") or c.get("title") or "Escola", c.get("domain") or "", c.get("url") or "#")
+        k = sc[0].lower()
+        if k not in groups_map:
+            groups_map[k] = {"name": sc[0], "domain": sc[1], "url": sc[2], "items": [], "feat": False, "stars": 0}
+        g = groups_map[k]
+        g["items"].append(c)
+        if c.get("featured"):
+            g["feat"] = True
+        g["stars"] = max(g["stars"], int(c.get("stars") or 0))
+    grouped = sorted(groups_map.values(), key=lambda g: (1 if g["feat"] else 0, 1 if len(g["items"]) > 1 else 0, len(g["items"]), g["stars"]), reverse=True)
+
+    def _school_card_ssr(g):
+        lst = g["items"]
+        if len(lst) == 1:
+            return _course_card_ssr(lst[0])
+        dom = g["domain"]
+        init_ch = esc((g["name"][:1] or "I").upper())
+        fav = (
+            f'<img class="course-ico" src="https://www.google.com/s2/favicons?domain={urllib.parse.quote(dom)}&sz=64" '
+            f'alt="" width="40" height="40" loading="lazy" decoding="async" '
+            f'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">'
+            f'<span class="app-monogram" style="display:none" aria-hidden="true">{init_ch}</span>'
+            if dom else f'<span class="app-monogram" aria-hidden="true">{init_ch}</span>'
+        )
+        best_p = min(lst, key=lambda x: _p_ord.get(x.get("price_type") or "free", 4))
+        p_cls = {"free_cert": "c-price-free-cert", "free": "c-price-free", "freemium": "c-price-freemium", "paid": "c-price-paid"}.get(best_p.get("price_type") or "free", "c-price-free")
+        preview = " · ".join(x.get("title") or "" for x in lst[:4])
+        extra_s = f" e mais {len(lst) - 4}…" if len(lst) > 4 else "."
+        summary = f"Portal unificado da {g['name']} com {len(lst)} cursos, trilhas ou simulados de IA. Inclui: {preview}{extra_s}"
+        sub_li = "".join(
+            f'<li><a href="{esc(x.get("url"))}" target="_blank" rel="noopener">{esc(x.get("title"))}</a>'
+            f'<span class="school-sub-meta">{esc(x.get("price_tag") or "")}</span></li>'
+            for x in lst[:25]
+        )
+        return (
+            f'<article class="card course-card school-group-card">'
+            f'<a class="card-top" href="{esc(g["url"])}" target="_blank" rel="noopener">{fav}'
+            f'<div><h3>{esc(g["name"])}</h3><div class="muted">Portal unificado · {len(lst)} cursos / trilhas</div></div></a>'
+            f'<p class="desc">{esc(summary)}</p>'
+            f'<div class="tags"><span class="tag c-school-count">🏫 {len(lst)} cursos</span>'
+            f'<span class="tag {p_cls}">{esc(best_p.get("price_tag") or best_p.get("price_label"))}</span></div>'
+            f'<details class="school-courses-details"><summary>Ver {len(lst)} cursos desta escola</summary>'
+            f'<ul class="school-course-list">{sub_li}</ul></details>'
+            f'<div class="card-foot"><span class="muted">Acesso oficial</span><span class="spacer"></span>'
+            f'<a class="btn tiny primary" href="{esc(g["url"])}" target="_blank" rel="noopener">Acessar escola oficial ↗</a>'
+            f'</div></article>'
+        )
+
+    ssr_cards = "".join(_school_card_ssr(g) for g in grouped[:60])
 
     body = f"""
 <section class="store-head">
   <div class="store-head-top">
     <div>
-      <h1>🎓 Cursos, Treinamentos &amp; Certificações de IA</h1>
-      <p class="muted" style="margin:4px 0 0">Catálogo global e brasileiro atualizado automaticamente 2× por dia com cursos individuais de academias oficiais (Timson AI Academy, DeepLearning.AI, LangChain Academy, Learn Prompting, Claude Academy, Neo4j, Microsoft Learn PT-BR), universidades, simulados, provas de certificação e repositórios open source.</p>
+      <h1 id="courses-title">🎓 Cursos, Treinamentos &amp; Certificações de IA</h1>
+      <p id="courses-subtitle" class="muted" style="margin:4px 0 0">Catálogo global e brasileiro atualizado automaticamente 2× por dia com cursos individuais de academias oficiais (Timson AI Academy, DeepLearning.AI, LangChain Academy, Learn Prompting, Claude Academy, Neo4j, Microsoft Learn PT-BR), universidades, simulados, provas de certificação e repositórios open source.</p>
     </div>
     <div class="store-kpis">
       <span class="store-kpi"><b>{total_n:,}</b> recursos</span>
@@ -2764,7 +2852,7 @@ def build_courses_page(out, ai_items=None):
 </section>
 
 <div class="results-bar">
-  <span id="courses-count" class="muted">{total_n:,} cursos, treinamentos e certificações de IA</span>
+  <span id="courses-count" class="muted">{len(grouped):,} escolas/plataformas reunindo {total_n:,} cursos de IA</span>
   <span class="muted" style="font-size:.8rem">Atualizado automaticamente 2× por dia (03:15 e 15:15 BRT)</span>
 </div>
 
@@ -2772,7 +2860,7 @@ def build_courses_page(out, ai_items=None):
 <div style="text-align:center;margin:18px 0 8px">
   <button id="courses-more" type="button" class="btn tonal" hidden>Carregar mais cursos</button>
 </div>
-<script src="../courses_site.js?v=3" defer></script>
+<script src="../courses_site.js?v=4" defer></script>
 """
 
     cfg = load_site_config()
@@ -2793,6 +2881,7 @@ def build_courses_page(out, ai_items=None):
         "../",
         "Cursos de IA, Treinamentos, Provas e Certificações (Grátis e Pagos) · GitHub App Hub",
         body,
+        extra_head='<link rel="preload" as="fetch" href="../data/courses.json" crossorigin>\n',
         page="courses",
         banner=False,
         description=f"Descubra {total_n} cursos, treinamentos, simulados e certificações oficiais de Inteligência Artificial gratuitos e pagos: Google, Microsoft, AWS, OpenAI, Anthropic, Hugging Face, NVIDIA, ENAP, Bradesco, FIAP e Harvard.",

@@ -1,0 +1,58 @@
+# Compila e publica o APK oficial do GitHub App Hub (docs/downloads/app-hub.apk)
+# apenas quando houver alteração em android/** ou execução manual (evita atrasar o pages.yml).
+name: Build Android APK (app-hub.apk)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-34 build-tools;34.0.0 platform-tools'
+
+      - name: Assemble release APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          mkdir -p ../docs/downloads
+          cp app/build/outputs/apk/release/app-release.apk ../docs/downloads/app-hub.apk
+
+      - name: Commit updated APK
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/downloads/app-hub.apk
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: atualizar app-hub.apk ($(date -u +'%Y-%m-%d'))"
+            git pull --rebase origin main || true
+            git push origin main
+          else
+            echo "APK sem alterações"
+          fi

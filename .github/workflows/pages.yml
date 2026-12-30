@@ -80,28 +80,6 @@ jobs:
       - name: Build static site
         run: python build_static.py --out docs
 
-      - name: Setup Java
-        id: java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Setup Android SDK
-        id: sdk
-        uses: android-actions/setup-android@v3
-        with:
-          packages: 'platforms;android-34 build-tools;34.0.0 platform-tools'
-
-      - name: Assemble release APK
-        id: apk
-        working-directory: android
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
-          mkdir -p ../docs/downloads
-          cp app/build/outputs/apk/release/app-release.apk ../docs/downloads/app-hub.apk
-
       - name: Commit updated catalogue
         run: |
           git config user.name  "github-actions[bot]"

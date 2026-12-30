@@ -93,7 +93,7 @@
     {
       match: /fiap|eu capacito/i,
       name: "FIAP & Eu Capacito",
-      domain: "eucapacito.com.br",
+      domain: "fiap.com.br",
       url: "https://www.eucapacito.com.br/",
     },
     {
@@ -403,11 +403,31 @@
     return groups;
   }
 
+  function syncURL() {
+    try {
+      const p = new URLSearchParams();
+      if (state.q) p.set("q", state.q);
+      if (state.price !== "all") p.set("preco", state.price);
+      if (state.kind !== "all") p.set("tipo", state.kind);
+      if (state.level !== "all") p.set("nivel", state.level);
+      if (state.lang !== "all") p.set("idioma", state.lang);
+      if (state.topic !== "all") p.set("tema", state.topic);
+      if (state.sort !== "featured") p.set("sort", state.sort);
+      if (!state.groupBySchool) p.set("agrupar", "0");
+      const qs = p.toString();
+      const target = location.pathname + (qs ? "?" + qs : "");
+      if (target !== location.pathname + location.search) {
+        history.replaceState(null, "", target);
+      }
+    } catch (e) {}
+  }
+
   function render() {
     const grid = $("#courses-grid");
     const count = $("#courses-count");
     const moreBtn = $("#courses-more");
     if (!grid) return;
+    syncURL();
 
     const filtered = sortCourses(state.items.filter(matches));
     if (!filtered.length) {
