@@ -2685,6 +2685,190 @@ function setupModalFallbacks(id) {
 function setupAboutDialog() {
   setupModalFallbacks("about-dialog");
   setupModalFallbacks("support-dialog");
+  setupModalFallbacks("finder-dialog");
+}
+
+function setupFinder() {
+  const dlg = document.getElementById("finder-dialog");
+  const resBox = document.getElementById("finder-results");
+  if (!dlg || !resBox) return;
+
+  let goal = "create-app";
+  let dev = "any";
+  let aiCache = null;
+  let aiLoading = false;
+
+  function loadAiData() {
+    if (aiCache || aiLoading) return;
+    aiLoading = true;
+    fetch(`${ROOT}data/ai-index.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d) { aiCache = d; renderFinder(); }
+      })
+      .catch(() => {})
+      .finally(() => { aiLoading = false; });
+  }
+
+  function matchesDevice(a, d) {
+    if (d === "any") return true;
+    const plats = getAppPlatforms(a);
+    if (d === "android") return Boolean(a.apk_url);
+    if (d === "windows") return Boolean(plats.windows);
+    if (d === "linux") return Boolean(plats.linux);
+    if (d === "macos") return Boolean(plats.macos);
+    if (d === "web") return isWebApp(a);
+    return true;
+  }
+
+  function renderFinder() {
+    const picks = [];
+    const seen = new Set();
+    const pushItem = (it) => {
+      if (!it || seen.has(it.key)) return;
+      seen.add(it.key);
+      picks.push(it);
+    };
+
+    const aiItems = (aiCache && Array.isArray(aiCache.items)) ? aiCache.items : [];
+    const freeAis = (aiCache && Array.isArray(aiCache.free_ais)) ? aiCache.free_ais : [];
+
+    // 1) Recomendações de IA conforme o objetivo
+    if (goal === "create-app") {
+      if (dev === "any" || dev === "web" || dev === "windows" || dev === "linux" || dev === "macos") {
+        for (const f of freeAis.filter((x) => String(x.cat || "").includes("Criar Apps")).slice(0, 4)) {
+          pushItem({
+            key: "free:" + f.name,
+            name: f.name,
+            sub: `${f.provider} · Plano grátis`,
+            desc: f.desc,
+            href: f.url,
+            ext: true,
+            tag: "🛠️ Criar Apps · Grátis",
+          });
+        }
+      }
+      for (const x of aiItems.filter((x) => x.category === "apps").sort((a, b) => (b.stars || 0) - (a.stars || 0)).slice(0, 4)) {
+        pushItem({
+          key: "ai:" + x.full_name,
+          name: x.name,
+          sub: `${x.owner} · ★ ${fmt(x.stars)}`,
+          desc: x.description || "Criador de aplicativos open source em linguagem natural.",
+          href: `${ROOT}ia/app/${x.full_name}/index.html`,
+          ext: false,
+          tag: "🛠️ Open Source",
+        });
+      }
+    } else if (goal === "ai-chat") {
+      for (const f of freeAis.filter((x) => /Chat|Pesquisa|Estudo/.test(x.cat || "")).slice(0, 4)) {
+        pushItem({
+          key: "free:" + f.name,
+          name: f.name,
+          sub: `${f.provider} · Plano grátis`,
+          desc: f.desc,
+          href: f.url,
+          ext: true,
+          tag: `💎 ${f.cat}`,
+        });
+      }
+      for (const x of aiItems.filter((x) => x.category === "portugues" || x.category === "texto").sort((a, b) => ((b.downloads || 0) + (b.stars || 0)) - ((a.downloads || 0) + (a.stars || 0))).slice(0, 4)) {
+        pushItem({
+          key: "ai:" + x.full_name,
+          name: x.name,
+          sub: `${x.owner} · ${x.source === "huggingface" ? `⬇ ${fmt(x.downloads)}` : `★ ${fmt(x.stars)}`}`,
+          desc: x.description || "LLM open source.",
+          href: `${ROOT}ia/app/${x.full_name}/index.html`,
+          ext: false,
+          tag: x.category === "portugues" ? "🇧🇷 Português" : "💬 LLM Open Source",
+        });
+      }
+    } else if (goal === "local-ai") {
+      for (const x of aiItems.filter((x) => x.category === "local").sort((a, b) => (b.stars || 0) - (a.stars || 0)).slice(0, 6)) {
+        pushItem({
+          key: "ai:" + x.full_name,
+          name: x.name,
+          sub: `${x.owner} · ★ ${fmt(x.stars)}`,
+          desc: x.description || "Execute modelos de IA localmente.",
+          href: `${ROOT}ia/app/${x.full_name}/index.html`,
+          ext: false,
+          tag: "🖥️ Rodar Local",
+        });
+      }
+    }
+
+    // 2) Recomendações de aplicativos do catálogo principal (7.100+ apps)
+    const goalCatMap = {
+      media: "media",
+      games: "games",
+      privacy: "privacy",
+      dev: "dev",
+      "local-ai": "ai",
+      "create-app": "ai",
+      "ai-chat": "ai",
+    };
+    const cat = goalCatMap[goal] || "";
+    const matchedApps = ALL
+      .filter((a) => (!cat || matchesCategory(a, cat)) && matchesDevice(a, dev))
+      .sort((a, b) => (b.stars || 0) - (a.stars || 0))
+      .slice(0, 8);
+    for (const a of matchedApps) {
+      if (picks.length >= 6) break;
+      const badge = a.apk_url ? "📱 Android APK"
+        : (getAppPlatforms(a).windows ? "🪟 Microsoft"
+          : (getAppPlatforms(a).linux ? "🐧 Linux"
+            : (getAppPlatforms(a).macos ? "🍎 macOS" : "🌐 Web/CLI")));
+      pushItem({
+        key: "app:" + a.full_name,
+        name: a.name || a.full_name,
+        sub: `${a.owner || ""} · ★ ${fmt(a.stars)}`,
+        desc: a.description || "Aplicativo open source no GitHub App Hub.",
+        href: `${ROOT}app/${a.full_name}/index.html`,
+        ext: false,
+        tag: badge,
+      });
+    }
+
+    const top6 = picks.slice(0, 6);
+    if (!top6.length) {
+      resBox.innerHTML = '<p class="muted">Nenhuma recomendação exata para essa combinação — tente selecionar "✨ Qualquer" aparelho.</p>';
+      return;
+    }
+    resBox.innerHTML = top6.map((it) => `
+      <a class="finder-item" href="${esc(it.href)}"${it.ext ? ' target="_blank" rel="noopener"' : ""}>
+        <div class="finder-item-head">
+          <strong>${esc(it.name)}</strong>
+          <span class="tag">${esc(it.tag)}</span>
+        </div>
+        <div class="muted finder-item-sub">${esc(it.sub)}</div>
+        <p class="finder-item-desc">${esc(String(it.desc || "").slice(0, 120))}${String(it.desc || "").length > 120 ? "…" : ""}</p>
+      </a>
+    `).join("");
+  }
+
+  $("#finder-goals")?.addEventListener("click", (e) => {
+    const b = e.target.closest(".finder-chip[data-goal]");
+    if (!b) return;
+    $$("#finder-goals .finder-chip").forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    goal = b.dataset.goal || "create-app";
+    renderFinder();
+  });
+  $("#finder-devices")?.addEventListener("click", (e) => {
+    const b = e.target.closest(".finder-chip[data-dev]");
+    if (!b) return;
+    $$("#finder-devices .finder-chip").forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    dev = b.dataset.dev || "any";
+    renderFinder();
+  });
+  $("#btn-finder")?.addEventListener("click", () => {
+    loadAiData();
+    renderFinder();
+  });
+  dlg.addEventListener("toggle", () => {
+    if (dlg.open) { loadAiData(); renderFinder(); }
+  });
+  renderFinder();
 }
 
 /* ---------------- boot ---------------- */
@@ -2710,7 +2894,7 @@ document.addEventListener("DOMContentLoaded", () => {
     toggleFav(fb.dataset.fav);
     if ($("#grid") && (state.mode === "fav" || state.tab === "library")) render();
   });
-  setupHome(); setupDetail(); setupPWA();
+  setupHome(); setupDetail(); setupPWA(); setupFinder();
   const g = $("#gen-at");
   const aboutGen = $("#about-gen-at");
   if (g || aboutGen) {

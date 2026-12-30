@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GitHub App Hub","url":"https://leonardogomessantoslaina.github.io/gh-app-hub/","inLanguage":"pt-BR","description":"Explore 7.671 aplicativos open source do GitHub com download direto de instaladores para Android (APK), Microsoft, Linux, macOS, Web e IA.","potentialAction":{"@type":"SearchAction","target":"https://leonardogomessantoslaina.github.io/gh-app-hub/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
 <link rel="preload" as="fetch" href="./data/apps-index.json" crossorigin>
-<link rel="stylesheet" href="./style.css?v=23" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=23'">
+<link rel="stylesheet" href="./style.css?v=24" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=24'">
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -91,6 +91,16 @@
            placeholder="Buscar por nome, linguagem, licença, .exe/.dmg/.apk ou estrelas:>1000…"
            aria-label="Buscar no catálogo">
     <button type="button" id="q-clear" class="search-clear" aria-label="Limpar busca" hidden>×</button>
+  </div>
+
+  <div class="quick-bar" aria-label="Recomendador e coleções em destaque">
+    <button type="button" class="btn tiny primary finder-cta" id="btn-finder" command="show-modal" commandfor="finder-dialog">🎯 Qual app ou IA usar?</button>
+    <a class="col-pill" href="./colecoes/index.html">📚 Coleções</a>
+    <a class="col-pill" href="./colecoes/melhores-apps-android-open-source/index.html">📱 Top Android</a>
+    <a class="col-pill" href="./colecoes/melhores-jogos-open-source/index.html">🎮 Top Jogos</a>
+    <a class="col-pill" href="./colecoes/melhores-apps-microsoft/index.html">🪟 Top Microsoft</a>
+    <a class="col-pill" href="./colecoes/melhores-ias-criar-apps/index.html">🛠️ Criar Apps IA</a>
+    <a class="col-pill" href="./colecoes/melhores-ias-gratis-portugues/index.html">🇧🇷 IAs PT-BR</a>
   </div>
 
   <div class="cat-rail" id="cat-rail" role="group" aria-label="Categorias da loja">
@@ -1076,6 +1086,45 @@
 <div class="load-more-wrap">
   <button type="button" class="btn tonal" id="btn-more-home" hidden></button>
 </div>
+<dialog id="finder-dialog" class="about-dialog finder-dialog" closedby="any" aria-labelledby="finder-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">🎯</span>
+      <h1 id="finder-title">Qual app ou IA usar?</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="finder-dialog" aria-label="Fechar recomendador" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <div class="finder-step">
+      <strong class="finder-label">1. O que você quer fazer?</strong>
+      <div class="finder-chips" id="finder-goals" role="group" aria-label="Objetivo">
+        <button type="button" class="finder-chip active" data-goal="create-app">🛠️ Criar um app</button>
+        <button type="button" class="finder-chip" data-goal="ai-chat">💬 Conversar / Estudar com IA</button>
+        <button type="button" class="finder-chip" data-goal="media">🎬 Vídeo, Imagem &amp; Música</button>
+        <button type="button" class="finder-chip" data-goal="games">🎮 Jogar grátis</button>
+        <button type="button" class="finder-chip" data-goal="privacy">🔒 Privacidade &amp; Senhas</button>
+        <button type="button" class="finder-chip" data-goal="dev">💻 Programar</button>
+        <button type="button" class="finder-chip" data-goal="local-ai">🖥️ Rodar IA offline</button>
+      </div>
+    </div>
+    <div class="finder-step">
+      <strong class="finder-label">2. Em qual aparelho?</strong>
+      <div class="finder-chips" id="finder-devices" role="group" aria-label="Aparelho">
+        <button type="button" class="finder-chip active" data-dev="any">✨ Qualquer</button>
+        <button type="button" class="finder-chip" data-dev="android">📱 Android</button>
+        <button type="button" class="finder-chip" data-dev="windows">🪟 Microsoft</button>
+        <button type="button" class="finder-chip" data-dev="linux">🐧 Linux</button>
+        <button type="button" class="finder-chip" data-dev="macos">🍎 macOS</button>
+        <button type="button" class="finder-chip" data-dev="web">🌐 Navegador</button>
+      </div>
+    </div>
+    <div id="finder-results" class="finder-results" aria-live="polite"></div>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal" href="./colecoes/index.html">📚 Ver coleções prontas</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="finder-dialog">Fechar</button>
+  </div>
+</dialog>
 
 </main>
 <footer>
@@ -1087,6 +1136,7 @@
   </div>
   <div class="footer-right">
     <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <a class="footer-link" href="./colecoes/index.html">📚 Coleções</a>
     <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
     <a class="footer-link" href="./privacidade/index.html">Privacidade</a>
     <a class="footer-link" href="./termos/index.html">Termos</a>

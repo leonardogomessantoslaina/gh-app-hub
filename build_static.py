@@ -440,7 +440,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 <script>try{{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}}catch(e){{}}</script>
 <title>{esc(title)}</title>
 {seo_tags}<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
-{preload_home}<link rel="stylesheet" href="{root}style.css?v=23" onerror="this.onerror=null;this.href='{abs_root}style.css?v=23'">
+{preload_home}<link rel="stylesheet" href="{root}style.css?v=24" onerror="this.onerror=null;this.href='{abs_root}style.css?v=24'">
 <link rel="manifest" href="{root}manifest.json">
 <meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -498,6 +498,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
   </div>
   <div class="footer-right">
     <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <a class="footer-link" href="{root}colecoes/index.html">📚 Coleções</a>
     <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
     <a class="footer-link" href="{root}privacidade/index.html">Privacidade</a>
     <a class="footer-link" href="{root}termos/index.html">Termos</a>
@@ -734,6 +735,16 @@ def build_index(out, stats, apps):
     <button type="button" id="q-clear" class="search-clear" aria-label="Limpar busca" hidden>×</button>
   </div>
 
+  <div class="quick-bar" aria-label="Recomendador e coleções em destaque">
+    <button type="button" class="btn tiny primary finder-cta" id="btn-finder" command="show-modal" commandfor="finder-dialog">🎯 Qual app ou IA usar?</button>
+    <a class="col-pill" href="./colecoes/index.html">📚 Coleções</a>
+    <a class="col-pill" href="./colecoes/melhores-apps-android-open-source/index.html">📱 Top Android</a>
+    <a class="col-pill" href="./colecoes/melhores-jogos-open-source/index.html">🎮 Top Jogos</a>
+    <a class="col-pill" href="./colecoes/melhores-apps-microsoft/index.html">🪟 Top Microsoft</a>
+    <a class="col-pill" href="./colecoes/melhores-ias-criar-apps/index.html">🛠️ Criar Apps IA</a>
+    <a class="col-pill" href="./colecoes/melhores-ias-gratis-portugues/index.html">🇧🇷 IAs PT-BR</a>
+  </div>
+
   <div class="cat-rail" id="cat-rail" role="group" aria-label="Categorias da loja">
     <button type="button" class="cat-chip active" data-cat="">✨ Todos</button>
     <button type="button" class="cat-chip" data-cat="games">🎮 Jogos</button>
@@ -817,6 +828,45 @@ def build_index(out, stats, apps):
 <div class="load-more-wrap">
   <button type="button" class="btn tonal" id="btn-more-home" hidden></button>
 </div>
+<dialog id="finder-dialog" class="about-dialog finder-dialog" closedby="any" aria-labelledby="finder-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">🎯</span>
+      <h1 id="finder-title">Qual app ou IA usar?</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="finder-dialog" aria-label="Fechar recomendador" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <div class="finder-step">
+      <strong class="finder-label">1. O que você quer fazer?</strong>
+      <div class="finder-chips" id="finder-goals" role="group" aria-label="Objetivo">
+        <button type="button" class="finder-chip active" data-goal="create-app">🛠️ Criar um app</button>
+        <button type="button" class="finder-chip" data-goal="ai-chat">💬 Conversar / Estudar com IA</button>
+        <button type="button" class="finder-chip" data-goal="media">🎬 Vídeo, Imagem &amp; Música</button>
+        <button type="button" class="finder-chip" data-goal="games">🎮 Jogar grátis</button>
+        <button type="button" class="finder-chip" data-goal="privacy">🔒 Privacidade &amp; Senhas</button>
+        <button type="button" class="finder-chip" data-goal="dev">💻 Programar</button>
+        <button type="button" class="finder-chip" data-goal="local-ai">🖥️ Rodar IA offline</button>
+      </div>
+    </div>
+    <div class="finder-step">
+      <strong class="finder-label">2. Em qual aparelho?</strong>
+      <div class="finder-chips" id="finder-devices" role="group" aria-label="Aparelho">
+        <button type="button" class="finder-chip active" data-dev="any">✨ Qualquer</button>
+        <button type="button" class="finder-chip" data-dev="android">📱 Android</button>
+        <button type="button" class="finder-chip" data-dev="windows">🪟 Microsoft</button>
+        <button type="button" class="finder-chip" data-dev="linux">🐧 Linux</button>
+        <button type="button" class="finder-chip" data-dev="macos">🍎 macOS</button>
+        <button type="button" class="finder-chip" data-dev="web">🌐 Navegador</button>
+      </div>
+    </div>
+    <div id="finder-results" class="finder-results" aria-live="polite"></div>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal" href="./colecoes/index.html">📚 Ver coleções prontas</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="finder-dialog">Fechar</button>
+  </div>
+</dialog>
 """
     site_url = site_base_url()
     total_apps = len(apps)
@@ -1451,7 +1501,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker (fast 3G/4G/5G) */
-const CACHE = "gh-hub-static-v23";
+const CACHE = "gh-hub-static-v24";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./auth.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -2206,6 +2256,248 @@ def build_legal_pages(out):
         f.write(terms_html)
 
 
+# ---------------------------------------------------------------- coleções SEO (/colecoes/)
+COLLECTIONS = [
+    {
+        "slug": "melhores-apps-android-open-source",
+        "ico": "📱",
+        "short": "Android (APK)",
+        "title": "Melhores Apps Android Open Source (APK grátis e sem anúncios)",
+        "desc": "Seleção atualizada automaticamente dos melhores aplicativos open source para Android com download direto do APK oficial no GitHub.",
+        "kind": "apps",
+        "cta_href": "../../index.html?mode=apk",
+        "cta_label": "Ver todos os apps Android (APK) →",
+    },
+    {
+        "slug": "melhores-jogos-open-source",
+        "ico": "🎮",
+        "short": "Jogos Open Source",
+        "title": "Melhores Jogos Open Source (Android, Microsoft, Linux e macOS)",
+        "desc": "Os jogos gratuitos e de código aberto mais populares do GitHub, com instaladores diretos para celular e computador.",
+        "kind": "apps",
+        "cta_href": "../../index.html?cat=games",
+        "cta_label": "Explorar todos os jogos →",
+    },
+    {
+        "slug": "melhores-apps-microsoft",
+        "ico": "🪟",
+        "short": "Microsoft (Windows)",
+        "title": "Melhores Programas Grátis e Open Source para Microsoft (Windows)",
+        "desc": "Alternativas gratuitas e open source com instalador oficial (.exe/.msi) para Microsoft Windows, atualizadas direto das releases do GitHub.",
+        "kind": "apps",
+        "cta_href": "../../index.html?mode=windows",
+        "cta_label": "Ver todos os apps para Microsoft →",
+    },
+    {
+        "slug": "melhores-apps-linux-macos",
+        "ico": "🐧",
+        "short": "Linux & macOS",
+        "title": "Melhores Apps Open Source para Linux e macOS",
+        "desc": "Programas gratuitos com pacotes prontos (.AppImage, .deb, .rpm, .dmg, .pkg) para Linux e macOS direto do GitHub.",
+        "kind": "apps",
+        "cta_href": "../../index.html?mode=linux",
+        "cta_label": "Ver todos os apps para Linux/macOS →",
+    },
+    {
+        "slug": "melhores-ias-gratis-portugues",
+        "ico": "🇧🇷",
+        "short": "IAs em Português",
+        "title": "Melhores IAs Grátis em Português (LLMs e Assistentes)",
+        "desc": "Modelos de linguagem open source treinados ou adaptados para português (Tucano, GAIA, Sabiá) e assistentes de IA gratuitos.",
+        "kind": "ai",
+        "cta_href": "../../ia/index.html?tipo=portugues",
+        "cta_label": "Abrir todas as IAs em Português →",
+    },
+    {
+        "slug": "melhores-ias-criar-apps",
+        "ico": "🛠️",
+        "short": "Criar Apps com IA",
+        "title": "Melhores IAs para Criar Aplicativos em Linguagem Natural",
+        "desc": "Ferramentas open source (Bolt.diy, Dyad, Open Lovable, GPT Engineer) e plataformas grátis (Lovable, Bolt.new, v0, Firebase Studio) para criar apps conversando em português.",
+        "kind": "ai",
+        "cta_href": "../../ia/index.html?tipo=apps",
+        "cta_label": "Ver todas as IAs de Criar Apps →",
+    },
+]
+
+_GAME_HINTS = ("game", "games", "gaming", "emulator", "retro", "rpg", "voxel", "chess", "minecraft", "roguelike", "godot")
+
+
+def _select_collection_apps(slug, apps):
+    sorted_apps = sorted(apps or [], key=lambda a: -(a.get("stars") or 0))
+    if slug == "melhores-apps-android-open-source":
+        return [a for a in sorted_apps if a.get("apk_url")][:36]
+    if slug == "melhores-jogos-open-source":
+        out = []
+        for a in sorted_apps:
+            txt = " ".join([
+                str(a.get("name") or ""),
+                str(a.get("description") or ""),
+                " ".join(a.get("topics") or []),
+            ]).lower()
+            if any(h in txt for h in _GAME_HINTS):
+                out.append(a)
+                if len(out) >= 36:
+                    break
+        return out
+    if slug == "melhores-apps-microsoft":
+        return [a for a in sorted_apps if platform_installers(a).get("windows")][:36]
+    if slug == "melhores-apps-linux-macos":
+        return [a for a in sorted_apps if (platform_installers(a).get("linux") or platform_installers(a).get("macos"))][:36]
+    return []
+
+
+def _col_free_card(x):
+    initial = esc((x.get("name") or "A")[:1].upper())
+    url = safe_http_url(x.get("url")) or "#"
+    return (
+        f'<article class="card">'
+        f'<a class="card-top" href="{esc(url)}" target="_blank" rel="noopener">'
+        f'<span class="app-monogram" aria-hidden="true">{initial}</span>'
+        f'<div><h3>{esc(x.get("name"))}</h3><div class="muted">{esc(x.get("provider"))}</div></div></a>'
+        f'<p class="desc">{esc(x.get("desc"))}</p>'
+        f'<div class="tags"><span class="tag">🔴 Proprietária · Grátis</span><span class="tag">{esc(x.get("cat"))}</span></div>'
+        f'<div class="card-foot"><span class="muted">Plano gratuito oficial</span><span class="spacer"></span>'
+        f'<a class="btn tiny primary" href="{esc(url)}" target="_blank" rel="noopener">Acessar ↗</a></div></article>'
+    )
+
+
+def build_collections(out, apps):
+    """Gera /colecoes/ e páginas individuais de coleção otimizadas para SEO (ItemList JSON-LD)."""
+    out = os.path.abspath(out)
+    site = site_base_url()
+    ai_items = []
+    ai_cats = {}
+    ai_path = os.path.join(out, "data", "ai-index.json")
+    if os.path.isfile(ai_path):
+        try:
+            with open(ai_path, encoding="utf-8") as f:
+                ad = json.load(f)
+            ai_items = ad.get("items") or []
+            ai_cats = ad.get("categories") or {}
+        except Exception:
+            pass
+
+    col_root = os.path.join(out, "colecoes")
+    os.makedirs(col_root, exist_ok=True)
+    hub_cards = []
+
+    for col in COLLECTIONS:
+        slug = col["slug"]
+        canon_path = f"colecoes/{slug}/"
+        cards_html = []
+        ld_items = []
+
+        if col["kind"] == "apps":
+            picked = _select_collection_apps(slug, apps)
+            for idx, a in enumerate(picked, 1):
+                c_html = _card(a).replace('href="app/', 'href="../../app/')
+                cards_html.append(c_html)
+                if idx <= 20 and a.get("full_name"):
+                    ld_items.append({
+                        "@type": "ListItem",
+                        "position": idx,
+                        "name": a.get("name") or a["full_name"],
+                        "url": f"{site}app/{a['full_name']}/",
+                    })
+        else:
+            target_cat = "portugues" if slug == "melhores-ias-gratis-portugues" else "apps"
+            picked_ai = sorted(
+                [x for x in ai_items if x.get("category") == target_cat],
+                key=lambda x: -((x.get("downloads") or 0) + (x.get("stars") or 0)),
+            )[:24]
+            for idx, x in enumerate(picked_ai, 1):
+                c_html = _ai_card(x, ai_cats).replace('href="../ia/app/', 'href="../../ia/app/')
+                cards_html.append(c_html)
+                if idx <= 20 and x.get("full_name"):
+                    ld_items.append({
+                        "@type": "ListItem",
+                        "position": idx,
+                        "name": x.get("name") or x["full_name"],
+                        "url": f"{site}ia/app/{x['full_name']}/",
+                    })
+            if slug == "melhores-ias-criar-apps":
+                free_pick = [x for x in FREE_PROPRIETARY_AIS if "Criar Apps" in (x.get("cat") or "")]
+            else:
+                free_pick = [x for x in FREE_PROPRIETARY_AIS if "Chat" in (x.get("cat") or "") or "Estudo" in (x.get("cat") or "")][:8]
+            for x in free_pick:
+                cards_html.append(_col_free_card(x))
+
+        n_cards = len(cards_html)
+        hub_cards.append(
+            f'<a class="card col-hub-card" href="./{esc(slug)}/index.html">'
+            f'<div class="col-hub-ico" aria-hidden="true">{col["ico"]}</div>'
+            f'<h3>{esc(col["title"])}</h3>'
+            f'<p class="desc">{esc(col["desc"])}</p>'
+            f'<div class="card-foot"><span class="tag">{n_cards} destaques</span><span class="spacer"></span><span class="btn tiny tonal">Abrir guia →</span></div>'
+            f'</a>'
+        )
+
+        body = f"""
+<section class="store-head">
+  <a class="back" href="../index.html">← Todas as coleções</a>
+  <div class="store-head-top" style="margin-top:8px">
+    <div>
+      <h1>{col["ico"]} {esc(col["title"])}</h1>
+      <p class="muted" style="margin:4px 0 0">{esc(col["desc"])}</p>
+    </div>
+    <div class="store-kpis">
+      <span class="store-kpi"><b>{n_cards}</b> selecionados</span>
+    </div>
+  </div>
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn tiny primary" href="{esc(col["cta_href"])}">{esc(col["cta_label"])}</a>
+    <a class="btn tiny" href="../../index.html">Explorar catálogo completo</a>
+  </div>
+</section>
+<section class="grid">{"".join(cards_html) or '<p class="empty">Catálogo em atualização.</p>'}</section>
+"""
+        ld = {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": col["title"],
+            "description": col["desc"],
+            "url": site + canon_path,
+            "numberOfItems": n_cards,
+            "itemListElement": ld_items,
+        }
+        page_html = _base_html(
+            "../../",
+            f"{col['title']} · GitHub App Hub",
+            body,
+            page="catalog",
+            banner=False,
+            description=col["desc"],
+            canonical_path=canon_path,
+            json_ld=ld,
+        )
+        cdir = os.path.join(col_root, slug)
+        os.makedirs(cdir, exist_ok=True)
+        with open(os.path.join(cdir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(page_html)
+
+    hub_body = f"""
+<section class="store-head">
+  <a class="back" href="../index.html">← Voltar ao catálogo</a>
+  <h1 style="margin:8px 0 4px">📚 Coleções e Guias do App Hub</h1>
+  <p class="muted" style="margin:0">Listas temáticas sempre atualizadas automaticamente com os melhores aplicativos e IAs open source gratuitos.</p>
+</section>
+<section class="grid">{"".join(hub_cards)}</section>
+"""
+    hub_html = _base_html(
+        "../",
+        "Coleções e Guias de Apps & IAs Open Source · GitHub App Hub",
+        hub_body,
+        page="catalog",
+        banner=False,
+        description="Guias e coleções atualizadas com os melhores apps Android (APK), jogos open source, programas para Microsoft/Linux/macOS e IAs grátis.",
+        canonical_path="colecoes/",
+    )
+    with open(os.path.join(col_root, "index.html"), "w", encoding="utf-8") as f:
+        f.write(hub_html)
+    return len(COLLECTIONS)
+
+
 def build_seo_files(out, apps, ai_items=None):
     """Gera robots.txt, sitemap.xml e CNAME (quando custom_domain estiver definido)."""
     out = os.path.abspath(out)
@@ -2232,9 +2524,12 @@ def build_seo_files(out, apps, ai_items=None):
     urls = [
         (site, today, "hourly", "1.0"),
         (site + "ia/", today, "daily", "0.9"),
+        (site + "colecoes/", today, "daily", "0.9"),
         (site + "privacidade/", today, "monthly", "0.3"),
         (site + "termos/", today, "monthly", "0.3"),
     ]
+    for col in COLLECTIONS:
+        urls.append((f"{site}colecoes/{col['slug']}/", today, "daily", "0.85"))
     seen = {u[0] for u in urls}
 
     sorted_apps = sorted(apps or [], key=lambda a: -(a.get("stars") or 0))
@@ -2355,6 +2650,7 @@ def build(out):
     build_assets(out)
     build_ai(out, apk_map={a["full_name"]: a for a in apps if a.get("apk_url") or a.get("release_tag")})
     build_feed(out, apps, generated_at=stats.get("generated_at"))
+    build_collections(out, apps)
     build_legal_pages(out)
     build_seo_files(out, apps)
     prerender(out)

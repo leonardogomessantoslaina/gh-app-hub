@@ -911,6 +911,31 @@ class MultiPlatformDesktop(unittest.TestCase):
                 ia_data = json.load(f)
             self.assertGreaterEqual(len(ia_data.get("free_ais") or []), 10)
 
+    def test_collections_and_finder_dialog(self):
+        with tempfile.TemporaryDirectory() as out:
+            stats = {"apps": 1, "stars": 320, "new_7d": 1, "langs": []}
+            bs.build_index(out, stats, [self.DESKTOP_APP])
+            bs.build_ai(out)
+            n_col = bs.build_collections(out, [self.DESKTOP_APP])
+            self.assertEqual(n_col, len(bs.COLLECTIONS))
+            with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
+                idx = f.read()
+            self.assertIn('id="btn-finder"', idx)
+            self.assertIn('id="finder-dialog"', idx)
+            self.assertIn('./colecoes/index.html', idx)
+            self.assertTrue(os.path.isfile(os.path.join(out, "colecoes", "index.html")))
+            for col in bs.COLLECTIONS:
+                p = os.path.join(out, "colecoes", col["slug"], "index.html")
+                self.assertTrue(os.path.isfile(p), f"faltando coleção {p}")
+                with open(p, encoding="utf-8") as f:
+                    h = f.read()
+                self.assertIn('"@type":"ItemList"', h)
+            bs.build_seo_files(out, [self.DESKTOP_APP], ai_items=[])
+            with open(os.path.join(out, "sitemap.xml"), encoding="utf-8") as f:
+                sm = f.read()
+            self.assertIn("/colecoes/", sm)
+            self.assertIn("/colecoes/melhores-ias-criar-apps/", sm)
+
 
 if __name__ == "__main__":
     unittest.main()
