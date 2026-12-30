@@ -1618,6 +1618,48 @@ FREE_PROPRIETARY_AIS = [
         "limits": "Gratuito sem limite rígido de mensagens.",
         "url": "https://www.meta.ai/", "badge": "Web · WhatsApp",
     },
+    {
+        "name": "Lovable", "provider": "Lovable", "cat": "Criar Apps (Linguagem Natural)",
+        "desc": "Cria aplicativos web full-stack completos (front-end, banco e deploy) descrevendo o que você quer em português.",
+        "limits": "Plano gratuito com créditos diários e mensais limitados.",
+        "url": "https://lovable.dev/", "badge": "Web · Full-stack",
+    },
+    {
+        "name": "Bolt.new", "provider": "StackBlitz", "cat": "Criar Apps (Linguagem Natural)",
+        "desc": "Gera, edita, executa e publica aplicativos web inteiros direto no navegador usando comandos em linguagem natural.",
+        "limits": "Plano grátis com cota diária e mensal de tokens.",
+        "url": "https://bolt.new/", "badge": "Web · Node/React",
+    },
+    {
+        "name": "v0", "provider": "Vercel", "cat": "Criar Apps (Linguagem Natural)",
+        "desc": "Transforma prompts em português ou capturas de tela em interfaces e apps React/Next.js prontos para publicar.",
+        "limits": "Créditos gratuitos mensais no plano Free.",
+        "url": "https://v0.app/", "badge": "Web · Next.js/React",
+    },
+    {
+        "name": "Firebase Studio", "provider": "Google", "cat": "Criar Apps (Linguagem Natural)",
+        "desc": "Ambiente na nuvem do Google com Gemini para criar, testar e publicar apps web/mobile em linguagem natural.",
+        "limits": "Workspaces gratuitos com conta Google.",
+        "url": "https://firebase.studio/", "badge": "Web · Cloud IDE",
+    },
+    {
+        "name": "Replit Agent", "provider": "Replit", "cat": "Criar Apps (Linguagem Natural)",
+        "desc": "Cria, configura banco de dados e coloca apps no ar a partir de conversas em linguagem natural.",
+        "limits": "Plano Starter gratuito com cota inicial de uso do Agent.",
+        "url": "https://replit.com/", "badge": "Web · Mobile · Hosting",
+    },
+    {
+        "name": "Cursor", "provider": "Anysphere", "cat": "Criar Apps (Linguagem Natural)",
+        "desc": "Editor de código com IA (Composer/Agent) para criar e evoluir projetos completos em linguagem natural.",
+        "limits": "Plano Hobby gratuito com cota mensal de completações e requisições.",
+        "url": "https://cursor.com/", "badge": "Microsoft · Linux · macOS",
+    },
+    {
+        "name": "Windsurf", "provider": "Codeium", "cat": "Criar Apps (Linguagem Natural)",
+        "desc": "IDE com agente Cascade que cria, edita múltiplos arquivos e executa comandos a partir de instruções naturais.",
+        "limits": "Plano gratuito com créditos mensais renováveis.",
+        "url": "https://windsurf.com/", "badge": "Microsoft · Linux · macOS",
+    },
 ]
 
 
@@ -2399,9 +2441,9 @@ def prerender(out):
 
 def _ai_card(x, cats):
     """Cartão da página de IA (mesmo markup do ai_site.js)."""
-    colors = {"texto": "#2f81f7", "codigo": "#3fb950", "vlm": "#bc8cff", "slm": "#39c5cf",
+    colors = {"texto": "#2f81f7", "codigo": "#3fb950", "apps": "#ec4899", "vlm": "#bc8cff", "slm": "#39c5cf",
               "portugues": "#10b981", "imagem": "#f778ba", "visao": "#58a6ff", "audio": "#d29922",
-              "video": "#ff7b72", "embeddings": "#a5d6ff", "rl": "#56d364",
+              "video": "#ff7b72", "embeddings": "#a5d6ff", "ciencia": "#14b8a6", "rl": "#56d364",
               "agentes": "#f97316", "local": "#06b6d4"}
     lang = (f'<span class="tag lang" style="--c:{LANG_COLORS.get(x.get("language"), "#888")}">'
             f'{esc(x.get("language"))}</span>' if x.get("language") else "")

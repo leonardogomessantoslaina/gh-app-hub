@@ -42,24 +42,23 @@ def expand_query(q, now_dt=None):
         q,
     )
 
-# Metadados das categorias (ordem = ordem de exibição dos filtros)
+# Metadados das categorias (ordem = ordem de exibição direta na página /ia/)
 CATEGORIES = {
-    # LLMs
-    "texto":      {"group": "llm", "label": "Texto & Chat", "desc": "LLMs de propósito geral, chat e raciocínio"},
-    "codigo":     {"group": "llm", "label": "Código", "desc": "LLMs para programação e geração de código"},
-    "vlm":        {"group": "llm", "label": "Multimodal / VLM", "desc": "Modelos que unem visão e linguagem"},
-    "slm":        {"group": "llm", "label": "Pequenos (SLM)", "desc": "Modelos de linguagem pequenos e eficientes"},
-    "portugues":  {"group": "llm", "label": "🇧🇷 Português", "desc": "LLMs treinados ou adaptados para português (Sabiá, Tucano, GAIA)"},
-    # Modelos de IA
-    "imagem":     {"group": "model", "label": "Imagem & Difusão", "desc": "Geração de imagem e modelos de difusão"},
-    "visao":      {"group": "model", "label": "Visão Computacional", "desc": "Detecção, segmentação, classificação e CLIP"},
-    "audio":      {"group": "model", "label": "Áudio & Voz", "desc": "Transcrição (ASR), síntese de voz (TTS) e música"},
-    "video":      {"group": "model", "label": "Vídeo", "desc": "Modelos de geração e entendimento de vídeo"},
-    "embeddings": {"group": "model", "label": "Embeddings", "desc": "Embeddings e representação vetorial"},
-    "rl":         {"group": "model", "label": "Aprendizado por Reforço", "desc": "Algoritmos e modelos de RL"},
-    # Agentes & Ferramentas
-    "agentes":    {"group": "agent", "label": "🤖 Agentes & Código", "desc": "Agentes autônomos de programação, navegador e frameworks open source"},
-    "local":      {"group": "agent", "label": "💻 Rodar IA Local", "desc": "Apps e motores para executar LLMs, imagem e áudio no seu próprio PC"},
+    "texto":      {"group": "llm",   "label": "💬 Texto & Chat",       "desc": "LLMs de propósito geral, chat e raciocínio"},
+    "codigo":     {"group": "llm",   "label": "💻 Desenvolvimento",    "desc": "LLMs e ferramentas focadas em programação e geração de código"},
+    "apps":       {"group": "agent", "label": "🛠️ Criar Apps",         "desc": "IAs que criam aplicativos e sites completos em linguagem natural (vibe coding)"},
+    "agentes":    {"group": "agent", "label": "🤖 Agentes",            "desc": "Agentes autônomos de código, navegador e automação open source"},
+    "local":      {"group": "agent", "label": "🖥️ Rodar Local",        "desc": "Apps e motores para executar LLMs, imagem e áudio no seu próprio PC"},
+    "imagem":     {"group": "model", "label": "🖼️ Imagem",             "desc": "Geração e edição de imagens e modelos de difusão"},
+    "video":      {"group": "model", "label": "🎬 Vídeo",              "desc": "Modelos de geração, animação e entendimento de vídeo"},
+    "audio":      {"group": "model", "label": "🎵 Áudio & Música",     "desc": "Transcrição (ASR), síntese de voz (TTS) e geração musical"},
+    "vlm":        {"group": "llm",   "label": "🧠 Multimodal (VLM)",   "desc": "Modelos que unem visão, documentos e linguagem"},
+    "visao":      {"group": "model", "label": "👁️ Visão",              "desc": "Detecção, segmentação, OCR, classificação e CLIP"},
+    "slm":        {"group": "llm",   "label": "⚡ Pequenos (SLM)",     "desc": "Modelos de linguagem leves para celular e PCs modestos"},
+    "portugues":  {"group": "llm",   "label": "🇧🇷 Português",          "desc": "LLMs treinados ou adaptados para português (Sabiá, Tucano, GAIA)"},
+    "embeddings": {"group": "model", "label": "🧲 Embeddings & RAG",   "desc": "Embeddings, busca vetorial e recuperação de conhecimento"},
+    "ciencia":    {"group": "model", "label": "🧬 Ciência & 3D",       "desc": "Modelos de medicina, biologia, pesquisa científica e geração 3D"},
+    "rl":         {"group": "model", "label": "🎮 Aprendizado (RL)",   "desc": "Algoritmos e ambientes de aprendizado por reforço"},
 }
 
 # (grupo_hint, categoria_hint, query) — hints orientam quando as palavras-chave não bastam
@@ -73,6 +72,17 @@ SOURCES = [
     ("llm", "codigo", "starcoder in:name stars:>200"),
     ("llm", "codigo", "codellama in:name stars:>300"),
     ("llm", "codigo", "org:QwenLM coder"),
+    ("llm", "codigo", "codegeex in:name stars:>200"),
+    ("llm", "codigo", "codestral in:name stars:>100"),
+    ("llm", "codigo", "qwen3-coder in:name stars:>100"),
+    ("llm", "codigo", "topic:code-generation stars:>200"),
+    ("agent", "apps", "topic:vibe-coding stars:>100"),
+    ("agent", "apps", "\"app builder\" ai in:description stars:>200"),
+    ("agent", "apps", "\"natural language\" app generator ai in:description stars:>150"),
+    ("agent", "agentes", "topic:ai-agent stars:>1500"),
+    ("agent", "agentes", "topic:coding-agent stars:>300"),
+    ("agent", "agentes", "topic:ai-agents stars:>120 created:>{days_ago:60}"),
+    ("agent", "local", "topic:local-llm stars:>300"),
     ("llm", "vlm", "llava in:name stars:>800"),
     ("llm", "vlm", "topic:vision-language-model stars:>500"),
     ("llm", "slm", "tinyllama in:name stars:>100"),
@@ -84,28 +94,25 @@ SOURCES = [
     ("model", "imagem", "stable-diffusion in:name stars:>2000"),
     ("model", "imagem", "org:black-forest-labs"),
     ("model", "imagem", "diffusers in:name stars:>3000"),
+    ("model", "imagem", "topic:diffusion-models stars:>80 created:>{days_ago:60}"),
     ("model", "visao", "yolo in:name stars:>4000"),
     ("model", "visao", "segment-anything in:name stars:>1000"),
     ("model", "audio", "whisper in:name stars:>2000"),
     ("model", "audio", "text to speech in:description stars:>2000"),
+    ("model", "audio", "topic:text-to-speech stars:>50 created:>{days_ago:60}"),
+    ("model", "audio", "topic:music-generation stars:>150"),
     ("model", "video", "animatediff in:name stars:>800"),
     ("model", "video", "cogvideo in:name stars:>800"),
     ("model", "video", "ltx-video in:name,description stars:>100"),
-    ("model", "embeddings", "sentence-transformers in:name,description stars:>1000"),
-    ("model", "rl", "reinforcement learning in:name,description stars:>4000"),
-    ("agent", "agentes", "topic:ai-agent stars:>1500"),
-    ("agent", "agentes", "topic:coding-agent stars:>300"),
-    ("agent", "local", "topic:local-llm stars:>300"),
-    ("llm", "codigo", "codegeex in:name stars:>200"),
-    ("llm", "codigo", "codestral in:name stars:>100"),
-    ("llm", "codigo", "qwen3-coder in:name stars:>100"),
     ("model", "video", "wan2 in:name video stars:>100"),
     ("model", "video", "skyreels in:name stars:>100"),
+    ("model", "video", "topic:video-generation stars:>150"),
+    ("model", "embeddings", "sentence-transformers in:name,description stars:>1000"),
     ("model", "embeddings", "\"embedding model\" in:description stars:>400"),
+    ("model", "ciencia", "topic:text-to-3d stars:>200"),
+    ("model", "ciencia", "medical llm in:name,description stars:>200"),
+    ("model", "rl", "reinforcement learning in:name,description stars:>4000"),
     ("llm", "texto", "topic:llm stars:>80 created:>{days_ago:45}"),
-    ("model", "audio", "topic:text-to-speech stars:>50 created:>{days_ago:60}"),
-    ("model", "imagem", "topic:diffusion-models stars:>80 created:>{days_ago:60}"),
-    ("agent", "agentes", "topic:ai-agents stars:>120 created:>{days_ago:60}"),
 ]
 
 # Modelos emblemáticos buscados diretamente (curadoria) — (grupo_hint, categoria_hint, full_name)
@@ -167,6 +174,11 @@ PINNED = [
     ("model", "embeddings", "FlagOpen/FlagEmbedding"),
     ("model", "embeddings", "huggingface/text-embeddings-inference"),
     ("model", "embeddings", "embeddings-benchmark/mteb"),
+    ("model", "ciencia", "google-deepmind/alphafold"),
+    ("model", "ciencia", "google-deepmind/alphafold3"),
+    ("model", "ciencia", "Biohub/esm-archive"),
+    ("model", "ciencia", "Tencent-Hunyuan/Hunyuan3D-2"),
+    ("model", "ciencia", "VAST-AI-Research/TripoSR"),
     ("model", "rl", "DLR-RM/stable-baselines3"),
     ("model", "rl", "vwxyzjn/cleanrl"),
     ("model", "rl", "Farama-Foundation/Gymnasium"),
@@ -177,6 +189,14 @@ PINNED = [
     ("llm", "texto", "deepseek-ai/DeepSeek-Math"),
     ("model", "video", "Wan-Video/Wan2.1"),
     ("model", "video", "SkyworkAI/SkyReels-V1"),
+    # Criação de aplicações em linguagem natural (vibe coding / app builders open source)
+    ("agent", "apps", "stackblitz-labs/bolt.diy"),
+    ("agent", "apps", "dyad-sh/dyad"),
+    ("agent", "apps", "firecrawl/open-lovable"),
+    ("agent", "apps", "AntonOsika/gpt-engineer"),
+    ("agent", "apps", "Pythagora-io/gpt-pilot"),
+    ("agent", "apps", "abi/screenshot-to-code"),
+    ("agent", "apps", "e2b-dev/fragments"),
     # Agentes & Ferramentas open source
     ("agent", "agentes", "Aider-AI/aider"),
     ("agent", "agentes", "OpenHands/OpenHands"),
@@ -214,6 +234,22 @@ HF_PINNED = [
     ("agent", "agentes", "PrimeIntellect/INTELLECT-4", "INTELLECT-4 (Prime Intellect) — modelo aberto de raciocínio e agentes."),
 ]
 
+# Buscas rotativas no Hugging Face (descoberta contínua mundo afora por modalidade)
+HF_DISCOVERY = [
+    ("llm", "texto", "pipeline_tag=text-generation&sort=downloads&direction=-1&limit=15"),
+    ("llm", "codigo", "pipeline_tag=text-generation&search=coder&sort=downloads&direction=-1&limit=12"),
+    ("llm", "vlm", "pipeline_tag=image-text-to-text&sort=downloads&direction=-1&limit=15"),
+    ("llm", "portugues", "search=portuguese&pipeline_tag=text-generation&sort=downloads&direction=-1&limit=12"),
+    ("model", "imagem", "pipeline_tag=text-to-image&sort=downloads&direction=-1&limit=15"),
+    ("model", "video", "pipeline_tag=text-to-video&sort=downloads&direction=-1&limit=15"),
+    ("model", "audio", "pipeline_tag=text-to-speech&sort=downloads&direction=-1&limit=15"),
+    ("model", "audio", "pipeline_tag=automatic-speech-recognition&sort=downloads&direction=-1&limit=15"),
+    ("model", "visao", "pipeline_tag=object-detection&sort=downloads&direction=-1&limit=12"),
+    ("model", "embeddings", "pipeline_tag=feature-extraction&sort=downloads&direction=-1&limit=15"),
+    ("model", "ciencia", "search=medical&pipeline_tag=text-generation&sort=downloads&direction=-1&limit=12"),
+    ("model", "rl", "pipeline_tag=reinforcement-learning&sort=downloads&direction=-1&limit=12"),
+]
+
 # Classificação de licença (semáforo): "free" (🟢), "cond" (🟡), "nc" (🔴), "unknown" ("")
 _FREE_LICENSES = {
     "mit", "apache-2.0", "apache", "bsd-2-clause", "bsd-3-clause", "bsd",
@@ -243,6 +279,8 @@ def classify_license(lic, full_name="", desc=""):
     raw = (lic or "").strip().lower()
     fn = (full_name or "").strip().lower()
     if fn.startswith("hf:"):
+        fn = fn[3:]
+    if fn.startswith("hf/"):
         fn = fn[3:]
 
     if any(r in fn for r in _NC_REPOS):
@@ -286,6 +324,11 @@ def is_noise(item):
     return any(s in name for s in NOISE_SUBSTR)
 
 
+_APPS_AI_EXACT = {
+    "stackblitz-labs/bolt.diy", "dyad-sh/dyad", "firecrawl/open-lovable",
+    "mendableai/open-lovable", "antonosika/gpt-engineer", "pythagora-io/gpt-pilot",
+    "abi/screenshot-to-code", "e2b-dev/fragments",
+}
 _LOCAL_AI_EXACT = {
     "ollama/ollama", "ggml-org/llama.cpp", "vllm-project/vllm",
     "comfy-org/comfyui", "comfyanonymous/comfyui", "janhq/jan",
@@ -302,18 +345,26 @@ _PT_EXACT = {
     "tucanobr/tucano-2b4-instruct", "polygl0t/tucano2-qwen-3.7b-instruct",
     "ceia-ufg/gemma-3-gaia-pt-br-4b-it",
 }
+_SCIENCE_EXACT = {
+    "google-deepmind/alphafold", "google-deepmind/alphafold3",
+    "biohub/esm-archive", "tencent-hunyuan/hunyuan3d-2", "vast-ai-research/triposr",
+}
 
 
 def classify(item, hint_group, hint_cat):
     """Classifica deterministicamente por conteúdo; usa o hint da fonte como fallback."""
     fn_raw = (item.get("full_name") or "").lower()
-    fn = fn_raw[3:] if fn_raw.startswith("hf:") else fn_raw
+    fn = fn_raw[3:] if fn_raw.startswith(("hf:", "hf/")) else fn_raw
+    if fn in _APPS_AI_EXACT:
+        return "agent", "apps"
     if fn in _LOCAL_AI_EXACT:
         return "agent", "local"
     if fn in _AGENT_EXACT:
         return "agent", "agentes"
     if fn in _PT_EXACT:
         return "llm", "portugues"
+    if fn in _SCIENCE_EXACT:
+        return "model", "ciencia"
 
     name = (item.get("name") or fn.split("/")[-1]).lower()
     desc = (item.get("description") or "").lower()
@@ -323,9 +374,17 @@ def classify(item, hint_group, hint_cat):
     def has(*words):
         return any(w in text for w in words)
 
+    # Criação de apps em linguagem natural (vibe coding)
+    if hint_cat == "apps" or has("vibe-coding", "vibe coding", "app builder", "screenshot-to-code", "open-lovable", "bolt.diy"):
+        return "agent", "apps"
+
+    # Ciência, Medicina & 3D
+    if hint_cat == "ciencia" or has("alphafold", "protein folding", "biomedical", "medical llm", "text-to-3d", "image-to-3d", "hunyuan3d", "triposr"):
+        return "model", "ciencia"
+
     # Português
     if hint_cat == "portugues" or has("portuguese", "pt-br", "pt_br", "tucano", "sabiá", "sabia-"):
-        if has("llm", "language model", "instruct", "gemma", "qwen", "llama", "chat", "maritaca", "tucano", "gaia"):
+        if has("llm", "language model", "instruct", "gemma", "qwen", "llama", "chat", "maritaca", "tucano", "gaia", "portuguese"):
             return "llm", "portugues"
 
     # Agentes & Ferramentas locais
@@ -334,9 +393,9 @@ def classify(item, hint_group, hint_cat):
             return "agent", "local"
         return "agent", "agentes"
 
-    # LLM código
+    # LLM código / desenvolvimento
     if has("codellama", "starcoder", "deepseek-coder", "qwen2.5-coder", "qwen3-coder",
-           "code llm", "code-llm", "coding llm"):
+           "code llm", "code-llm", "coding llm", "code-generation"):
         return "llm", "codigo"
     # VLM / multimodal com linguagem
     if (hint_group == "llm" or has("llm", "language model", "llava", "qwen", "internvl", "minicpm-v", "molmo")) and \
@@ -512,8 +571,8 @@ def _hf_record_to_item(m, fallback_group="llm", fallback_cat="texto", desc_fallb
     return item, g, c
 
 
-def fetch_huggingface_models(items, ts, trending_limit=24):
-    """Puxa modelos curados (HF_PINNED) e em alta (trendingScore) da API pública do Hugging Face."""
+def fetch_huggingface_models(items, ts, trending_limit=24, state=None, discovery_budget=4):
+    """Puxa modelos curados (HF_PINNED), em alta (trendingScore) e buscas rotativas por modalidade no HF."""
     import urllib.parse
     import urllib.request
 
@@ -523,6 +582,10 @@ def fetch_huggingface_models(items, ts, trending_limit=24):
         req = urllib.request.Request(url, headers=headers)
         with urllib.request.urlopen(req, timeout=12) as resp:
             return json.loads(resp.read().decode("utf-8"))
+
+    def _is_generic_quant(mid):
+        low = mid.lower()
+        return any(s in low for s in ("-gguf", "-awq", "-gptq", "-exl2", "-fp8-dynamic", "mlx-community/", "bartowski/", "mradermacher/", "unsloth/"))
 
     ok = 0
     # 1) Modelos curados no Hugging Face
@@ -537,7 +600,7 @@ def fetch_huggingface_models(items, ts, trending_limit=24):
         except Exception as e:
             print(f"  HF pin {mid} falhou: {e}")
 
-    # 2) Modelos em alta no Hugging Face (descoberta automática)
+    # 2) Modelos em alta no Hugging Face (descoberta automática global)
     if trending_limit > 0:
         try:
             url = f"https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit={int(trending_limit)}"
@@ -545,11 +608,7 @@ def fetch_huggingface_models(items, ts, trending_limit=24):
             if isinstance(rows, list):
                 for m in rows:
                     mid = (m.get("id") or "").strip()
-                    if not mid or "/" not in mid:
-                        continue
-                    # ignora quantizações comunitárias genéricas (GGUF/EXL2/AWQ de terceiros) para manter catálogo limpo
-                    low = mid.lower()
-                    if any(s in low for s in ("-gguf", "-awq", "-gptq", "-exl2", "-fp8-dynamic", "mlx-community/", "bartowski/", "mradermacher/", "unsloth/")):
+                    if not mid or "/" not in mid or _is_generic_quant(mid):
                         continue
                     it, g, c = _hf_record_to_item(m)
                     if it and not is_noise(it) and (it.get("downloads", 0) >= 1000 or it.get("likes", 0) >= 30):
@@ -557,6 +616,30 @@ def fetch_huggingface_models(items, ts, trending_limit=24):
                         ok += 1
         except Exception as e:
             print(f"  HF trending falhou: {e}")
+
+    # 3) Descoberta contínua por modalidade (round-robin entre execuções)
+    if HF_DISCOVERY and discovery_budget > 0:
+        hf_cur = int((state or {}).get("hf_cursor", 0)) % len(HF_DISCOVERY)
+        steps = min(discovery_budget, len(HF_DISCOVERY))
+        for i in range(steps):
+            idx = (hf_cur + i) % len(HF_DISCOVERY)
+            g_hint, c_hint, qs = HF_DISCOVERY[idx]
+            try:
+                rows = _get_json(f"https://huggingface.co/api/models?{qs}")
+                if isinstance(rows, list):
+                    for m in rows:
+                        mid = (m.get("id") or "").strip()
+                        if not mid or "/" not in mid or _is_generic_quant(mid):
+                            continue
+                        it, _, _ = _hf_record_to_item(m, fallback_group=g_hint, fallback_cat=c_hint)
+                        if it and not is_noise(it) and (it.get("downloads", 0) >= 500 or it.get("likes", 0) >= 10):
+                            merge_item(items, it, g_hint, c_hint, ts)
+                            ok += 1
+                time.sleep(0.15)
+            except Exception as e:
+                print(f"  HF discovery [{idx}] falhou: {e}")
+        if isinstance(state, dict):
+            state["hf_cursor"] = (hf_cur + steps) % len(HF_DISCOVERY)
     return ok
 
 
@@ -688,10 +771,11 @@ def main():
         print(f"[{idx:02d}] {group}/{category} ({sort_mode}): {added} itens | {q}")
         time.sleep(2.2)
 
-    # 3) Hugging Face (modelos curados + em alta)
+    # 3) Hugging Face (modelos curados + em alta + rodízio por modalidade)
     hf_ok = 0
     if os.environ.get("HUB_AI_HF", "1") != "0":
-        hf_ok = fetch_huggingface_models(items, ts)
+        hf_budget = int(os.environ.get("HUB_AI_HF_BUDGET", "4"))
+        hf_ok = fetch_huggingface_models(items, ts, state=state, discovery_budget=hf_budget)
         print(f"HF: {hf_ok} modelos coletados/atualizados do Hugging Face")
 
     apk_done = refresh_apks(items, client)

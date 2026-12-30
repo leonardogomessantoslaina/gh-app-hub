@@ -1,4 +1,4 @@
-/* GitHub App Hub – compilado de IA (LLMs, Modelos, Agentes & Ferramentas, Hugging Face e IAs Grátis) */
+/* GitHub App Hub – compilado de IA (navegação direta por tipos + GitHub + Hugging Face + IAs Grátis) */
 (function () {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
@@ -12,9 +12,9 @@
       .catch(() => {});
   }
   const CAT_COLORS = {
-    texto: "#2f81f7", codigo: "#3fb950", vlm: "#bc8cff", slm: "#39c5cf", portugues: "#10b981",
+    texto: "#2f81f7", codigo: "#3fb950", apps: "#ec4899", vlm: "#bc8cff", slm: "#39c5cf", portugues: "#10b981",
     imagem: "#f778ba", visao: "#58a6ff", audio: "#d29922", video: "#ff7b72",
-    embeddings: "#a5d6ff", rl: "#56d364",
+    embeddings: "#a5d6ff", ciencia: "#14b8a6", rl: "#56d364",
     agentes: "#f97316", local: "#06b6d4",
   };
 
@@ -26,13 +26,12 @@
 
   const params = new URLSearchParams(location.search);
   const initTipo = params.get("tipo") || "";
-  const rawGroup = params.get("grupo") || (initTipo && D.categories[initTipo]
-    ? D.categories[initTipo].group : "llm");
-  const validGroups = new Set(["llm", "model", "agent", "free"]);
+  const rawGroup = params.get("grupo") || (initTipo === "free" ? "free" : (initTipo && D.categories[initTipo] ? "all" : "all"));
+  const validGroups = new Set(["all", "llm", "model", "agent", "free"]);
 
   const state = {
-    group: validGroups.has(rawGroup) ? rawGroup : "llm",
-    cat: initTipo && (D.categories[initTipo] || rawGroup === "free") ? initTipo : "",
+    group: validGroups.has(rawGroup) ? rawGroup : "all",
+    cat: initTipo && (D.categories[initTipo] || rawGroup === "free" || initTipo === "free") ? (initTipo === "free" ? "" : initTipo) : "",
     q: params.get("q") || "",
     sort: params.get("ordem") || "stars",
     lic: params.get("lic") || "",
@@ -41,6 +40,7 @@
     onlyFav: params.get("fav") === "1",
     limit: 60,
   };
+  if (initTipo === "free") state.group = "free";
 
   function getFavs() {
     if (window.__HUB_FAVS__ && typeof window.__HUB_FAVS__.load === "function") {
@@ -54,15 +54,11 @@
 
   const items = Array.isArray(D.items) ? D.items : [];
   const freeAis = Array.isArray(D.free_ais) ? D.free_ais : [];
-
-  function catsOfGroup(g) {
-    return Object.entries(D.categories || {})
-      .filter(([, v]) => v.group === g)
-      .map(([k, v]) => ({ key: k, ...v }));
-  }
+  const freeAppBuilders = freeAis.filter((x) => String(x.cat || "").includes("Criar Apps"));
 
   function groupCounts() {
     return {
+      all: items.length,
       llm: items.filter((x) => x.group === "llm").length,
       model: items.filter((x) => x.group === "model").length,
       agent: items.filter((x) => x.group === "agent").length,
@@ -70,10 +66,10 @@
     };
   }
 
-  function filteredFree() {
+  function filteredFree(sourceList) {
     const q = state.q.trim().toLowerCase();
-    return freeAis.filter((x) => {
-      if (state.cat && x.cat !== state.cat) return false;
+    return (sourceList || freeAis).filter((x) => {
+      if (state.group === "free" && state.cat && x.cat !== state.cat) return false;
       if (!q) return true;
       const hay = `${x.name} ${x.provider} ${x.cat} ${x.desc} ${x.limits} ${x.badge}`.toLowerCase();
       return hay.includes(q);
@@ -84,8 +80,11 @@
     const q = state.q.trim().toLowerCase();
     const favs = state.onlyFav ? getFavs() : null;
     let list = items.filter((x) => {
-      if (x.group !== state.group) return false;
-      if (state.cat && x.category !== state.cat) return false;
+      if (state.cat) {
+        if (x.category !== state.cat) return false;
+      } else if (state.group !== "all" && state.group !== "free") {
+        if (x.group !== state.group) return false;
+      }
       if (state.lic && (x.lic_tier || "unknown") !== state.lic) return false;
       if (state.src && (x.source || "github") !== state.src) return false;
       if (state.onlyApk && !x.apk_url) return false;
@@ -240,6 +239,7 @@
     const box = $("#ai-cats");
     if (!box) return;
     const info = $("#ai-cat-desc");
+
     if (state.group === "free") {
       const catCounts = {};
       freeAis.forEach((x) => { catCounts[x.cat] = (catCounts[x.cat] || 0) + 1; });
@@ -251,38 +251,40 @@
       });
       box.innerHTML = parts.join("");
       if (info) {
-        info.textContent = "Serviços proprietários com plano gratuito oficial — ótimos para uso rápido no navegador ou celular sem instalar modelos pesados.";
+        info.textContent = "IAs proprietárias com plano gratuito oficial — incluindo criadores de aplicativos em linguagem natural (Lovable, Bolt.new, v0, Firebase Studio, Replit Agent, Cursor e Windsurf).";
       }
       return;
     }
 
-    const cats = catsOfGroup(state.group);
+    // Todos os tipos sempre visíveis e clicáveis em 1 clique!
     const counts = {};
-    items.forEach((x) => {
-      if (x.group === state.group) counts[x.category] = (counts[x.category] || 0) + 1;
-    });
-    const allActive = !state.cat ? "active" : "";
-    const parts = [`<button type="button" class="ai-chip ${allActive}" data-cat="">Todos os tipos <span class="n">${counts_total(state.group)}</span></button>`];
-    cats.forEach((c) => {
+    items.forEach((x) => { counts[x.category] = (counts[x.category] || 0) + 1; });
+    if (freeAppBuilders.length) {
+      counts.apps = (counts.apps || 0) + freeAppBuilders.length;
+    }
+
+    const allCats = Object.entries(D.categories || {}).map(([k, v]) => ({ key: k, ...v }));
+    const allActive = (!state.cat && state.group === "all") ? "active" : "";
+    const parts = [`<button type="button" class="ai-chip ${allActive}" data-cat="__all__">✨ Todos <span class="n">${fmt(items.length)}</span></button>`];
+    allCats.forEach((c) => {
       const act = state.cat === c.key ? "active" : "";
       const col = CAT_COLORS[c.key] || "#2f81f7";
-      parts.push(`<button type="button" class="ai-chip ${act}" data-cat="${esc(c.key)}" style="--cc:${col}" title="${esc(c.desc || "")}">${esc(c.label)} <span class="n">${counts[c.key] || 0}</span></button>`);
+      parts.push(`<button type="button" class="ai-chip ${act}" data-cat="${esc(c.key)}" style="--cc:${col}" title="${esc(c.desc || "")}">${esc(c.label)} <span class="n">${fmt(counts[c.key] || 0)}</span></button>`);
     });
     box.innerHTML = parts.join("");
     if (info) {
-      const groupDescs = {
-        llm: "LLMs são modelos de linguagem para chat, código, raciocínio, visão e modelos em português. Observe o semáforo de licença: 🟢 livre, 🟡 com condições, 🔴 não comercial.",
-        model: "Modelos de IA para imagem, vídeo, áudio/voz/música, visão computacional, embeddings e RL — incluindo lançamentos do GitHub e do Hugging Face.",
-        agent: "Agentes de programação, agentes de navegador e apps para rodar modelos de IA localmente no seu próprio computador.",
-      };
-      info.textContent = state.cat && D.categories[state.cat]
-        ? D.categories[state.cat].desc
-        : (groupDescs[state.group] || "");
+      if (state.cat && D.categories[state.cat]) {
+        info.textContent = D.categories[state.cat].desc;
+      } else {
+        const groupDescs = {
+          all: "Clique em qualquer tipo acima (Desenvolvimento, Criar Apps, Imagem, Vídeo, Áudio, Texto, Português, Ciência…) para ir direto à lista específica. Licenças: 🟢 livre, 🟡 com condições, 🔴 não comercial.",
+          llm: "LLMs para chat, desenvolvimento, multimodal, modelos leves (SLM) e modelos em português.",
+          model: "Modelos de IA para imagem, vídeo, áudio/música, visão computacional, embeddings, ciência/3D e RL.",
+          agent: "IAs que criam apps em linguagem natural, agentes autônomos e ferramentas para rodar IA localmente.",
+        };
+        info.textContent = groupDescs[state.group] || groupDescs.all;
+      }
     }
-  }
-
-  function counts_total(g) {
-    return items.filter((x) => x.group === g).length;
   }
 
   function renderTabs() {
@@ -290,14 +292,15 @@
     const tabs = [
       ["#tab-llm", "llm", `LLMs <span class="n">${fmt(gc.llm)}</span>`],
       ["#tab-model", "model", `Modelos de IA <span class="n">${fmt(gc.model)}</span>`],
-      ["#tab-agent", "agent", `🤖 Agentes &amp; Local <span class="n">${fmt(gc.agent)}</span>`],
-      ["#tab-free", "free", `✨ IAs Grátis <span class="n">${fmt(gc.free)}</span>`],
+      ["#tab-agent", "agent", `🤖 Agentes &amp; Apps <span class="n">${fmt(gc.agent)}</span>`],
+      ["#tab-free", "free", `💎 IAs Grátis <span class="n">${fmt(gc.free)}</span>`],
     ];
     for (const [sel, key, html] of tabs) {
       const el = $(sel);
       if (!el) continue;
-      el.classList.toggle("active", state.group === key);
-      el.setAttribute("aria-selected", state.group === key ? "true" : "false");
+      const isActive = state.group === key && !state.cat;
+      el.classList.toggle("active", isActive);
+      el.setAttribute("aria-selected", isActive ? "true" : "false");
       el.innerHTML = html;
     }
   }
@@ -313,7 +316,7 @@
 
     if (state.group === "free") {
       if (ctrl) ctrl.hidden = true;
-      const list = filteredFree();
+      const list = filteredFree(freeAis);
       grid.innerHTML = list.length
         ? list.map(freeCardHTML).join("")
         : '<p class="empty">Nenhuma IA proprietária grátis corresponde à busca.</p>';
@@ -324,22 +327,32 @@
       const favs = getFavs();
       const list = filtered();
       const shown = list.slice(0, state.limit);
-      grid.innerHTML = shown.length
-        ? shown.map((x) => cardHTML(x, favs)).join("")
-        : `<p class="empty">${state.onlyFav
-          ? "Nenhum item favoritado neste grupo ainda. Toque em ☆ para salvar seus favoritos."
-          : 'Nenhum item corresponde a esse filtro. Tente limpar a busca ou mudar a licença/origem.'}</p>`;
+      let extraFreeHtml = "";
+      let extraFreeCount = 0;
+      // Em "🛠️ Criar Apps", inclui também as IAs proprietárias grátis de criação de apps em linguagem natural
+      if (state.cat === "apps" && !state.onlyApk && !state.onlyFav && (!state.lic || state.lic === "nc") && !state.src) {
+        const freeMatches = filteredFree(freeAppBuilders);
+        extraFreeCount = freeMatches.length;
+        extraFreeHtml = freeMatches.map(freeCardHTML).join("");
+      }
+      const openHtml = shown.map((x) => cardHTML(x, favs)).join("");
+      const combined = openHtml + extraFreeHtml;
+      grid.innerHTML = combined || `<p class="empty">${state.onlyFav
+        ? "Nenhum item favoritado ainda. Toque em ☆ para salvar seus favoritos."
+        : 'Nenhum item corresponde a esse filtro. Tente limpar a busca ou mudar a licença/origem.'}</p>`;
       if (rc) {
-        const plural = state.group === "llm" ? "LLMs" : (state.group === "agent" ? "agentes e ferramentas" : "modelos");
-        rc.textContent = `${fmt(list.length)} ${plural} encontrado${list.length === 1 ? "" : "s"} — exibindo ${fmt(shown.length)}${list.length > shown.length ? ` de ${fmt(list.length)}` : ""}`;
+        const label = state.cat && D.categories[state.cat] ? D.categories[state.cat].label : "itens de IA";
+        const totalFound = list.length + extraFreeCount;
+        const shownTotal = shown.length + extraFreeCount;
+        rc.textContent = `${fmt(totalFound)} em ${label} — exibindo ${fmt(shownTotal)}${totalFound > shownTotal ? ` de ${fmt(totalFound)}` : ""}`;
       }
       const apkCountEl = $("#ai-apk-count");
       if (apkCountEl) {
-        apkCountEl.textContent = fmt(items.filter((x) => x.group === state.group && x.apk_url).length);
+        apkCountEl.textContent = fmt(items.filter((x) => (!state.cat || x.category === state.cat) && x.apk_url).length);
       }
       const favCountEl = $("#ai-fav-count");
       if (favCountEl) {
-        favCountEl.textContent = fmt(items.filter((x) => x.group === state.group && favs.has(x.full_name)).length);
+        favCountEl.textContent = fmt(items.filter((x) => (!state.cat || x.category === state.cat) && favs.has(x.full_name)).length);
       }
       if (more) {
         more.hidden = list.length <= state.limit;
@@ -348,7 +361,7 @@
     }
 
     const qs = new URLSearchParams();
-    if (state.group !== "llm") qs.set("grupo", state.group);
+    if (state.group !== "all" && !state.cat) qs.set("grupo", state.group);
     if (state.cat) qs.set("tipo", state.cat);
     if (state.q) qs.set("q", state.q);
     if (state.sort !== "stars") qs.set("ordem", state.sort);
@@ -408,14 +421,27 @@
     const tabMap = [["#tab-llm", "llm"], ["#tab-model", "model"], ["#tab-agent", "agent"], ["#tab-free", "free"]];
     for (const [sel, key] of tabMap) {
       const el = $(sel);
-      if (el) el.addEventListener("click", () => { state.group = key; state.cat = ""; state.limit = 60; render(); });
+      if (el) el.addEventListener("click", () => {
+        state.group = (state.group === key && !state.cat && key !== "free") ? "all" : key;
+        state.cat = "";
+        state.limit = 60;
+        render();
+      });
     }
 
     document.addEventListener("click", (e) => {
       const chip = e.target.closest(".ai-chip");
       if (chip) {
         const cat = chip.dataset.cat || "";
-        state.cat = state.cat === cat ? "" : cat;
+        if (cat === "__all__") {
+          state.group = "all";
+          state.cat = "";
+        } else if (state.group === "free") {
+          state.cat = state.cat === cat ? "" : cat;
+        } else {
+          state.group = "all";
+          state.cat = state.cat === cat ? "" : cat;
+        }
         state.limit = 60;
         render();
         return;
@@ -427,7 +453,7 @@
           else {
             const favCountEl = $("#ai-fav-count");
             const favs = getFavs();
-            if (favCountEl) favCountEl.textContent = fmt(items.filter((x) => x.group === state.group && favs.has(x.full_name)).length);
+            if (favCountEl) favCountEl.textContent = fmt(items.filter((x) => (!state.cat || x.category === state.cat) && favs.has(x.full_name)).length);
           }
         }, 0);
       }
