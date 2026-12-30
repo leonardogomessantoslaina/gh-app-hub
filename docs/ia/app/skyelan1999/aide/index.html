@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>aide · GitHub App Hub</title>
+<meta name="description" content="aide: aide (AI + IDE) is an open-source, self-hosted AI IDE and agent workspace for developers, engineers, and researchers. Automate coding and engineering workfl…">
+<link rel="canonical" href="https://leonardogomessantoslaina.github.io/gh-app-hub/ia/app/skyelan1999/aide/">
+<meta property="og:site_name" content="GitHub App Hub">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="aide · GitHub App Hub">
+<meta property="og:description" content="aide: aide (AI + IDE) is an open-source, self-hosted AI IDE and agent workspace for developers, engineers, and researchers. Automate coding and engineering workfl…">
+<meta property="og:url" content="https://leonardogomessantoslaina.github.io/gh-app-hub/ia/app/skyelan1999/aide/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/87317997?v=4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="aide · GitHub App Hub">
+<meta name="twitter:description" content="aide: aide (AI + IDE) is an open-source, self-hosted AI IDE and agent workspace for developers, engineers, and researchers. Automate coding and engineering workfl…">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/87317997?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"aide","operatingSystem":"Linux","applicationCategory":"DeveloperApplication","url":"https://leonardogomessantoslaina.github.io/gh-app-hub/ia/app/skyelan1999/aide/","description":"aide: aide (AI + IDE) is an open-source, self-hosted AI IDE and agent workspace for developers, engineers, and researchers. Automate coding and engineering workflows with AI coding agents, local and cloud LLMs, multi-agent orchestration, MC","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"softwareVersion":"v0.1.19.0-RC6","image":"https://avatars.githubusercontent.com/u/87317997?v=4"}</script>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../../style.css?v=24" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=24'">
+<link rel="manifest" href="../../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/87317997?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>aide</h1>
+          <div class="muted">skyelan1999 · skyelan1999/aide</div>
+          <div class="detail-badges"><span class="tag linux-tag" title="Possui instalador para Linux (ZIP · 977,7 MB) — abra a página para baixar"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux</span><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.1.19.0-RC6</span><span class="tag">🤖 IA Agêntica</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="skyelan1999/aide" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://skyelan1999.github.io/aide/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/skyelan1999/aide" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 612</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 3</b><span>forks</span></div>
+      <div class="metric"><b>Go</b><span>linguagem</span></div>
+      <div class="metric"><b>MIT</b><span>licença</span></div>
+      <div class="metric"><b>30/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>30/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v0.1.19.0-RC6</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card linux-card" data-os="linux"><div class="os-card-head"><span class="os-card-title"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> <strong>Linux</strong></span><span class="tag">ZIP</span></div><div class="muted os-card-meta">aide-v0.1.19.0-RC6-devtools-linux-amd64.zip · v0.1.19.0-RC6 · 977,7 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/skyelan1999/aide/releases/download/v0.1.19.0-RC6/aide-v0.1.19.0-RC6-devtools-linux-amd64.zip" download rel="noopener">⬇ Baixar para Linux</a></div></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android.</span><a class="btn tiny" href="https://github.com/skyelan1999/aide/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div class="android-guide" id="android-guide"><h3>Como usar aide no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://skyelan1999.github.io/aide/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de aide pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute aide no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git golang
+git clone https://github.com/skyelan1999/aide.git
+cd aide</code></pre></div></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar aide no Microsoft, Linux e macOS</summary><ul class="os-guide-list"><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search aide) ou clonar via PowerShell/Git: git clone https://github.com/skyelan1999/aide.git</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux:</strong> Baixe aide-v0.1.19.0-RC6-devtools-linux-amd64.zip, extraia (tar -xf aide-v0.1.19.0-RC6-devtools-linux-amd64.zip) e execute o binário no terminal.</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search aide) ou rode via Terminal: git clone https://github.com/skyelan1999/aide.git</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.1.19.0-RC6</span><span class="muted">Publicado em 29/11/2026</span></div><a class="btn tiny" href="https://github.com/skyelan1999/aide/releases/tag/v0.1.19.0-RC6" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">aide v0.1.19.0-RC6</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># aide v0.1.19.0-RC6
+
+本版本以正式 GitHub Release 交付，沿用项目的 RC 编号。与 v0.1.19.0-RC2 相比：
+
+## 新增与改进
+
+- 工作台前端模块陆续迁移到 TypeScript；运行期 JavaScript 仍由构建流程生成并核对。更新工作台交互、会话连续性及插件兼容性。
+- 更新插件市场使用入口。仅对官方目录及其包允许显式配置代理，第三方来源不复用这一授权。
+- 公开发行提供 Linux AMD64 和 ARM64 运行包，以及分别下载的开发工具包。冻结的 38 个公开下载插件在独立环境核对并安装，不预装到发行镜像。
+
+- 市场快照与最新版官方目录同步；若在发行冻结后变化，在构建前或公开前停止。
+
+## 修复
+
+- 修复 Compare 0.5.0 在商城误报不兼容：功能介绍不再被当成宿主能力要求。保留 RC2 最低版本、原插件 ZIP 和离线授权，并加入实际商城安装回归。
+
+- 修复商业插件专项记录未被验收程序接收的问题；在源码预检覆盖实际参数交接，发行前以同一提交演练双架构全量验收和最终资产核对。
+
+- 修正插件商城的目录验收：Compare 和 ProfessionalProject 为公开下载的需激活客户端，PjPlan 保持私有展示。继续验证私有、已退役及内置插件不提供市场安装包；新增双架构构建前的商城源码预检。
+
+- 将已配置的私有 pip 索引凭证经 BuildKit secret 传递；默认 Compose 不再隐式转发宿主 pip 索引。已有启动器仍接受不含凭证的公开索引覆盖。
+- 修复干净安装时源码与发行运行模式的识别，以及生成媒体准备目录的问题。
+- PDF 的 JPEG 2000 预览要求有效且唯一的顶层 JP2 Header；修复覆盖浏览器检查与原生 OpenJPEG 解码入口。
+- 升级 go-billy 依赖以纳入两项已公开修复，并将非加密缓存标识改为 SHA-256。
+
+## 升级影响
+
+- 私有 pip 源请使用启动器的 secret 文件配置，不要把带凭证的索引 URL 放进 Compose 构建参数。参见[启动器构建说明](../architecture/launcher-contract.md)。
+- 升级前备份本地工作区与应用数据；保留原有挂载路径。下载后可用发行资产内的 SHA-256 清单核对包。
+- 需要 Go、C/C++ 或 npm 构建工具时使用对应架构的可选开发工具包；不把普通运行包视为开发镜像。
+
+## 已知问题
+
+- Windows 本机听写不在本次发行范围。Windows 真实显示缩放、对比主题及额外桌面集成仍有后续工作，自动化通过不等于实机验收。
+- JPEG 2000 边缘格式兼容性仍有待复核，详见 [#915](https://github.com/skyelan1999/aide/issues/915) 等未关闭的跟踪项。
+- 本次仅豁免已列明的存量待办，不标记其为完成；其他发行验收、源代码和产物校验保持不变。
+
+- Compare 0.5.0、PPCustomer 0.3.7、PPLeaderShip 0.1.3、ProfessionalProject 0.4.20 沿用[已核对版本和摘要的专项记录](../architecture/plugin-market.md)。本次仍验证包和安装，不重复已授权商业功能的激活回归；发行证据区分历史专项与本次自动化。
+- RC3、RC4、RC5 原标签均保留，未对外发布。RC4 停在商城库存断言；RC5 的双架构包检查和安装均完成，但专项记录交接失败；RC6 重新执行完整验证。</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/skyelan1999/aide/releases/download/v0.1.19.0-RC6/aide-v0.1.19.0-RC6-devtools-linux-amd64.zip" download rel="noopener">⬇ aide-v0.1.19.0-RC6-devtools-linux-amd64.zip</a><span class="muted">977,7 MB</span></li><li class="asset-item"><a href="https://github.com/skyelan1999/aide/releases/download/v0.1.19.0-RC6/aide-v0.1.19.0-RC6-devtools-linux-arm64.zip" download rel="noopener">⬇ aide-v0.1.19.0-RC6-devtools-linux-arm64.zip</a><span class="muted">932,3 MB</span></li><li class="asset-item"><a href="https://github.com/skyelan1999/aide/releases/download/v0.1.19.0-RC6/aide-v0.1.19.0-RC6-full-linux-amd64.zip" download rel="noopener">⬇ aide-v0.1.19.0-RC6-full-linux-amd64.zip</a><span class="muted">829,4 MB</span></li><li class="asset-item"><a href="https://github.com/skyelan1999/aide/releases/download/v0.1.19.0-RC6/aide-v0.1.19.0-RC6-full-linux-arm64.zip" download rel="noopener">⬇ aide-v0.1.19.0-RC6-full-linux-arm64.zip</a><span class="muted">793,8 MB</span></li><li class="asset-item"><a href="https://github.com/skyelan1999/aide/releases/download/v0.1.19.0-RC6/RELEASE-ASSETS.txt" download rel="noopener">⬇ RELEASE-ASSETS.txt</a><span class="muted">2 KB</span></li><li class="asset-item"><a href="https://github.com/skyelan1999/aide/releases/download/v0.1.19.0-RC6/RELEASE-VALIDATION.json" download rel="noopener">⬇ RELEASE-VALIDATION.json</a><span class="muted">1,2 MB</span></li><li class="asset-item"><a href="https://github.com/skyelan1999/aide/releases/download/v0.1.19.0-RC6/SHA256SUMS" download rel="noopener">⬇ SHA256SUMS</a><span class="muted">607 B</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">🤖 IA Agêntica</span>
+    </div>
+    <p class="about-text">aide (AI + IDE) is an open-source, self-hosted AI IDE and agent workspace for developers, engineers, and researchers. Automate coding and engineering workflows with AI coding agents, local and cloud LLMs, multi-agent orchestration, MCP, plugins, skills, and SSH workspaces.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agentic-ai">#agentic-ai</a><a class="tag" href="../../../index.html?q=ai-agent">#ai-agent</a><a class="tag" href="../../../index.html?q=ai-coding">#ai-coding</a><a class="tag" href="../../../index.html?q=ai-ide">#ai-ide</a><a class="tag" href="../../../index.html?q=ai-workspaces">#ai-workspaces</a><a class="tag" href="../../../index.html?q=aide">#aide</a><a class="tag" href="../../../index.html?q=coding-agent">#coding-agent</a><a class="tag" href="../../../index.html?q=developer-tools">#developer-tools</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 612 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="skyelan1999/aide" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://skyelan1999.github.io/aide/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
+<script>window.__APP__ = {"full_name": "skyelan1999/aide", "name": "aide", "owner": "skyelan1999", "description": "aide (AI + IDE) is an open-source, self-hosted AI IDE and agent workspace for developers, engineers, and researchers. Automate coding and engineering workflows with AI coding agents, local and cloud LLMs, multi-agent orchestration, MCP, plugins, skills, and SSH workspaces.", "html_url": "https://github.com/skyelan1999/aide", "homepage": "https://skyelan1999.github.io/aide/", "owner_avatar": "https://avatars.githubusercontent.com/u/87317997?v=4", "language": "Go", "license": "MIT", "lic_tier": "free", "lic_label": "🟢 Livre", "source": "github", "downloads": 0, "likes": 0, "topics": ["agentic-ai", "ai-agent", "ai-coding", "ai-ide", "ai-workspaces", "aide", "coding-agent", "developer-tools"], "stars": 612, "forks": 3, "open_issues": 3, "created_at": "2026-09-23T11:56:05Z", "pushed_at": "2026-12-30T02:50:13Z", "first_seen": "2026-12-30T02:49:23Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:45:51Z", "release_tag": "v0.1.19.0-RC6", "release_name": "aide v0.1.19.0-RC6", "release_body": "# aide v0.1.19.0-RC6\n\n本版本以正式 GitHub Release 交付，沿用项目的 RC 编号。与 v0.1.19.0-RC2 相比：\n\n## 新增与改进\n\n- 工作台前端模块陆续迁移到 TypeScript；运行期 JavaScript 仍由构建流程生成并核对。更新工作台交互、会话连续性及插件兼容性。\n- 更新插件市场使用入口。仅对官方目录及其包允许显式配置代理，第三方来源不复用这一授权。\n- 公开发行提供 Linux AMD64 和 ARM64 运行包，以及分别下载的开发工具包。冻结的 38 个公开下载插件在独立环境核对并安装，不预装到发行镜像。\n\n- 市场快照与最新版官方目录同步；若在发行冻结后变化，在构建前或公开前停止。\n\n## 修复\n\n- 修复 Compare 0.5.0 在商城误报不兼容：功能介绍不再被当成宿主能力要求。保留 RC2 最低版本、原插件 ZIP 和离线授权，并加入实际商城安装回归。\n\n- 修复商业插件专项记录未被验收程序接收的问题；在源码预检覆盖实际参数交接，发行前以同一提交演练双架构全量验收和最终资产核对。\n\n- 修正插件商城的目录验收：Compare 和 ProfessionalProject 为公开下载的需激活客户端，PjPlan 保持私有展示。继续验证私有、已退役及内置插件不提供市场安装包；新增双架构构建前的商城源码预检。\n\n- 将已配置的私有 pip 索引凭证经 BuildKit secret 传递；默认 Compose 不再隐式转发宿主 pip 索引。已有启动器仍接受不含凭证的公开索引覆盖。\n- 修复干净安装时源码与发行运行模式的识别，以及生成媒体准备目录的问题。\n- PDF 的 JPEG 2000 预览要求有效且唯一的顶层 JP2 Header；修复覆盖浏览器检查与原生 OpenJPEG 解码入口。\n- 升级 go-billy 依赖以纳入两项已公开修复，并将非加密缓存标识改为 SHA-256。\n\n## 升级影响\n\n- 私有 pip 源请使用启动器的 secret 文件配置，不要把带凭证的索引 URL 放进 Compose 构建参数。参见[启动器构建说明](../architecture/launcher-contract.md)。\n- 升级前备份本地工作区与应用数据；保留原有挂载路径。下载后可用发行资产内的 SHA-256 清单核对包。\n- 需要 Go、C/C++ 或 npm 构建工具时使用对应架构的可选开发工具包；不把普通运行包视为开发镜像。\n\n## 已知问题\n\n- Windows 本机听写不在本次发行范围。Windows 真实显示缩放、对比主题及额外桌面集成仍有后续工作，自动化通过不等于实机验收。\n- JPEG 2000 边缘格式兼容性仍有待复核，详见 [#915](https://github.com/skyelan1999/aide/issues/915) 等未关闭的跟踪项。\n- 本次仅豁免已列明的存量待办，不标记其为完成；其他发行验收、源代码和产物校验保持不变。\n\n- Compare 0.5.0、PPCustomer 0.3.7、PPLeaderShip 0.1.3、ProfessionalProject 0.4.20 沿用[已核对版本和摘要的专项记录](../architecture/plugin-market.md)。本次仍验证包和安装，不重复已授权商业功能的激活回归；发行证据区分历史专项与本次自动化。\n- RC3、RC4、RC5 原标签均保留，未对外发布。RC4 停在商城库存断言；RC5 的双架构包检查和安装均完成，但专项记录交接失败；RC6 重新执行完整验证。", "release_date": "2026-11-29T09:49:52Z", "release_url": "https://github.com/skyelan1999/aide/releases/tag/v0.1.19.0-RC6", "release_prerelease": false, "release_assets": [{"name": "aide-v0.1.19.0-RC6-devtools-linux-amd64.zip", "size": 1025220990, "url": "https://github.com/skyelan1999/aide/releases/download/v0.1.19.0-RC6/aide-v0.1.19.0-RC6-devtools-linux-amd64.zip"}, {"name": "aide-v0.1.19.0-RC6-devtools-linux-arm64.zip", "size": 977601623, "url": "https://github.com/skyelan1999/aide/releases/download/v0.1.19.0-RC6/aide-v0.1.19.0-RC6-devtools-linux-arm64.zip"}, {"name": "aide-v0.1.19.0-RC6-full-linux-amd64.zip", "size": 869650852, "url": "https://github.com/skyelan1999/aide/releases/download/v0.1.19.0-RC6/aide-v0.1.19.0-RC6-full-linux-amd64.zip"}, {"name": "aide-v0.1.19.0-RC6-full-linux-arm64.zip", "size": 832387444, "url": "https://github.com/skyelan1999/aide/releases/download/v0.1.19.0-RC6/aide-v0.1.19.0-RC6-full-linux-arm64.zip"}, {"name": "RELEASE-ASSETS.txt", "size": 1727, "url": "https://github.com/skyelan1999/aide/releases/download/v0.1.19.0-RC6/RELEASE-ASSETS.txt"}, {"name": "RELEASE-VALIDATION.json", "size": 1225039, "url": "https://github.com/skyelan1999/aide/releases/download/v0.1.19.0-RC6/RELEASE-VALIDATION.json"}, {"name": "SHA256SUMS", "size": 607, "url": "https://github.com/skyelan1999/aide/releases/download/v0.1.19.0-RC6/SHA256SUMS"}], "android_stores": [], "group": "agent", "category": "agentes", "history": [["2026-12-30T02:49:23Z", 612]], "last_pushed": "2026-12-30T02:50:13Z", "snapshots": [{"at": "2026-12-30T02:49:23Z", "stars": 612}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.1</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Microsoft, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <a class="footer-link" href="../../../../colecoes/index.html">📚 Coleções</a>
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="../../../../privacidade/index.html">Privacidade</a>
+    <a class="footer-link" href="../../../../termos/index.html">Termos</a>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.1</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.1 (build 6)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Microsoft · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Instalador temporário no Android:</strong> os arquivos <code>.apk</code> são excluídos automaticamente após instalar ou atualizar para não ocupar espaço no celular.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.1)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="auth-modal-top">
+    <button type="button" class="auth-close-btn" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="auth-brand-badge" aria-hidden="true">◈</div>
+    <h1 id="auth-dialog-title" class="auth-title">Entrar no App Hub</h1>
+    <p class="auth-subtitle">Sincronize sua Biblioteca entre PC, navegador e Android</p>
+  </div>
+  <div class="auth-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <div class="auth-providers">
+        <button type="button" class="auth-provider-btn auth-google" id="btn-auth-google">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.29a7.21 7.21 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
+        <button type="button" class="auth-provider-btn auth-github" id="btn-auth-github">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Continuar com GitHub</span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou use seu e-mail</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Como prefere ser chamado">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span class="auth-field-row">
+            <span>Senha</span>
+            <button type="button" class="auth-forgot-btn" id="btn-auth-reset">Esqueci minha senha</button>
+          </span>
+          <span class="auth-pass-wrap">
+            <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
+            <button type="button" class="auth-pass-toggle" id="btn-auth-toggle-pass" aria-label="Mostrar ou ocultar senha" title="Mostrar senha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+      </form>
+      <p class="auth-footnote">O login é opcional — seus apps continuam disponíveis mesmo sem conta.</p>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted auth-sync-note">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="support-dialog" class="about-dialog" closedby="any" aria-labelledby="support-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">❤️</span>
+      <h1 id="support-dialog-title">Apoiar o GitHub App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="support-dialog" aria-label="Fechar janela Apoiar" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é 100% gratuito e open source. Seu apoio ajuda a manter o catálogo atualizado automaticamente a cada 30 minutos, novos recursos no app Android e o domínio próprio no ar.</p>
+    <div class="support-card"><div class="support-card-head"><strong>💚 Pix (Brasil · instantâneo)</strong><span class="muted">Leonardo Gomes</span></div><div class="support-pix-row"><code id="support-pix-key" class="support-pix-code">leonardogomessantoslaina@gmail.com</code><span class="copy"><button type="button" class="btn tiny primary copy-button" command="--copy" commandfor="support-pix-key">Copiar chave</button><span class="copy-tip" role="status"></span></span></div></div>
+    <div class="support-actions"><a class="btn tonal tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">⭐ Dar estrela no GitHub ↗</a><a class="btn tiny" href="mailto:leonardogomessantoslaina@gmail.com?subject=Parceria%20ou%20Destaque%20no%20GitHub%20App%20Hub">📢 Anunciar / Destacar app</a></div>
+  </div>
+  <div class="about-foot">
+    <span class="muted" style="font-size:.82rem;margin-right:auto">Obrigado por apoiar software livre!</span>
+    <button type="button" class="btn tiny primary" command="close" commandfor="support-dialog">Fechar</button>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../../static_site.js"></script>
+<script type="module" src="../../../../auth.js"></script>
+
+</body>
+</html>
