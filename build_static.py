@@ -2740,7 +2740,9 @@ def prerender(out):
 def _ai_card(x, cats):
     """Cartão da página de IA (mesmo markup do ai_site.js)."""
     colors = {"texto": "#2f81f7", "codigo": "#3fb950", "apps": "#ec4899", "vlm": "#bc8cff", "slm": "#39c5cf",
-              "portugues": "#10b981", "imagem": "#f778ba", "visao": "#58a6ff", "audio": "#d29922",
+              "portugues": "#10b981", "nlp": "#60a5fa", "preditiva": "#f59e0b", "robotica": "#fb7185",
+              "simbolica": "#a78bfa", "edge": "#22d3ee", "sem-censura": "#ef4444", "agi": "#c084fc",
+              "imagem": "#f778ba", "visao": "#58a6ff", "audio": "#d29922",
               "video": "#ff7b72", "embeddings": "#a5d6ff", "ciencia": "#14b8a6", "rl": "#56d364",
               "agentes": "#f97316", "local": "#06b6d4"}
     lang = (f'<span class="tag lang" style="--c:{LANG_COLORS.get(x.get("language"), "#888")}">'

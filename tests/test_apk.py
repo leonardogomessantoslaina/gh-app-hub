@@ -884,6 +884,13 @@ class MultiPlatformDesktop(unittest.TestCase):
         self.assertEqual(ai.classify({"full_name": "Aider-AI/aider"}, "llm", "texto"), ("agent", "agentes"))
         self.assertEqual(ai.classify({"full_name": "ollama/ollama"}, "llm", "texto"), ("agent", "local"))
         self.assertEqual(ai.classify({"full_name": "hf/TucanoBR/Tucano-2b4-Instruct"}, "llm", "texto"), ("llm", "portugues"))
+        self.assertEqual(ai.classify({"full_name": "dmlc/xgboost"}, "model", "texto"), ("model", "preditiva"))
+        self.assertEqual(ai.classify({"full_name": "explosion/spaCy"}, "llm", "texto"), ("llm", "nlp"))
+        self.assertEqual(ai.classify({"full_name": "huggingface/lerobot"}, "model", "texto"), ("model", "robotica"))
+        self.assertEqual(ai.classify({"full_name": "google-deepmind/alphageometry"}, "model", "texto"), ("model", "simbolica"))
+        self.assertEqual(ai.classify({"full_name": "google-ai-edge/mediapipe"}, "agent", "texto"), ("agent", "edge"))
+        self.assertEqual(ai.classify({"full_name": "fchollet/ARC-AGI"}, "agent", "texto"), ("agent", "agi"))
+        self.assertEqual(ai.classify({"full_name": "hf/dphn/dolphin-2.9.1-yi-1.5-34b"}, "llm", "texto"), ("llm", "sem-censura"))
 
         hf_it, g, c = ai._hf_record_to_item({
             "id": "Amazon-FMR/Ergo",

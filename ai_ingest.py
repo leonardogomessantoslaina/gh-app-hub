@@ -44,21 +44,28 @@ def expand_query(q, now_dt=None):
 
 # Metadados das categorias (ordem = ordem de exibição direta na página /ia/)
 CATEGORIES = {
-    "texto":      {"group": "llm",   "label": "💬 Texto & Chat",       "desc": "LLMs de propósito geral, chat e raciocínio"},
-    "codigo":     {"group": "llm",   "label": "💻 Desenvolvimento",    "desc": "LLMs e ferramentas focadas em programação e geração de código"},
-    "apps":       {"group": "agent", "label": "🛠️ Criar Apps",         "desc": "IAs que criam aplicativos e sites completos em linguagem natural (vibe coding)"},
-    "agentes":    {"group": "agent", "label": "🤖 Agentes",            "desc": "Agentes autônomos de código, navegador e automação open source"},
-    "local":      {"group": "agent", "label": "🖥️ Rodar Local",        "desc": "Apps e motores para executar LLMs, imagem e áudio no seu próprio PC"},
-    "imagem":     {"group": "model", "label": "🖼️ Imagem",             "desc": "Geração e edição de imagens e modelos de difusão"},
-    "video":      {"group": "model", "label": "🎬 Vídeo",              "desc": "Modelos de geração, animação e entendimento de vídeo"},
-    "audio":      {"group": "model", "label": "🎵 Áudio & Música",     "desc": "Transcrição (ASR), síntese de voz (TTS) e geração musical"},
-    "vlm":        {"group": "llm",   "label": "🧠 Multimodal (VLM)",   "desc": "Modelos que unem visão, documentos e linguagem"},
-    "visao":      {"group": "model", "label": "👁️ Visão",              "desc": "Detecção, segmentação, OCR, classificação e CLIP"},
-    "slm":        {"group": "llm",   "label": "⚡ Pequenos (SLM)",     "desc": "Modelos de linguagem leves para celular e PCs modestos"},
-    "portugues":  {"group": "llm",   "label": "🇧🇷 Português",          "desc": "LLMs treinados ou adaptados para português (Sabiá, Tucano, GAIA)"},
-    "embeddings": {"group": "model", "label": "🧲 Embeddings & RAG",   "desc": "Embeddings, busca vetorial e recuperação de conhecimento"},
-    "ciencia":    {"group": "model", "label": "🧬 Ciência & 3D",       "desc": "Modelos de medicina, biologia, pesquisa científica e geração 3D"},
-    "rl":         {"group": "model", "label": "🎮 Aprendizado (RL)",   "desc": "Algoritmos e ambientes de aprendizado por reforço"},
+    "texto":       {"group": "llm",   "label": "💬 Texto & Chat",          "desc": "LLMs de propósito geral, chat e raciocínio (IA Estreita / ANI)"},
+    "codigo":      {"group": "llm",   "label": "💻 Desenvolvimento",       "desc": "LLMs e ferramentas focadas em programação e geração de código"},
+    "apps":        {"group": "agent", "label": "🛠️ Criar Apps",            "desc": "IAs que criam aplicativos e sites completos em linguagem natural (vibe coding)"},
+    "agentes":     {"group": "agent", "label": "🤖 IA Agêntica",           "desc": "Agentes autônomos de IA (CrewAI, AutoGen, LangGraph, OpenHands, browser-use)"},
+    "local":       {"group": "agent", "label": "🖥️ Rodar Local",           "desc": "Apps e motores para executar LLMs, imagem e áudio no seu próprio PC"},
+    "imagem":      {"group": "model", "label": "🖼️ Imagem",                "desc": "Geração e edição de imagens e modelos de difusão"},
+    "video":       {"group": "model", "label": "🎬 Vídeo",                 "desc": "Modelos de geração, animação e entendimento de vídeo"},
+    "audio":       {"group": "model", "label": "🎵 Áudio & Música",        "desc": "Transcrição (ASR), síntese de voz (TTS) e geração musical"},
+    "vlm":         {"group": "llm",   "label": "🧠 Multimodal (VLM)",      "desc": "Modelos que unem visão, documentos e linguagem"},
+    "visao":       {"group": "model", "label": "👁️ Visão Computacional",   "desc": "Detecção, segmentação, OCR, classificação e CLIP"},
+    "nlp":         {"group": "llm",   "label": "📝 PLN / NLP",             "desc": "Processamento de Linguagem Natural: tradução, entidades, análise de texto (spaCy, Transformers, NLTK)"},
+    "preditiva":   {"group": "model", "label": "📊 IA Preditiva",          "desc": "IA Analítica, previsão de séries temporais e dados tabulares (XGBoost, LightGBM, Prophet, TimesFM, Chronos)"},
+    "robotica":    {"group": "model", "label": "🦾 Robótica & Embodied",   "desc": "IA Incorporada (Embodied AI), controle robótico e simulação física (LeRobot, OpenVLA, OpenPI, Genesis)"},
+    "simbolica":   {"group": "model", "label": "🧩 Simbólica & Neuro-simb.", "desc": "IA baseada em regras, prova de teoremas e raciocínio neuro-simbólico (Z3, Lean 4, Prolog, AlphaGeometry, DSPy)"},
+    "edge":        {"group": "agent", "label": "📡 Edge AI (Borda)",       "desc": "IA rodando direto em celulares, IoT e dispositivos de borda (MediaPipe, ExecuTorch, MLC-LLM, NCNN, ONNX)"},
+    "slm":         {"group": "llm",   "label": "⚡ Pequenos (SLM)",        "desc": "Modelos de linguagem leves para celular e PCs modestos"},
+    "portugues":   {"group": "llm",   "label": "🇧🇷 Português",             "desc": "LLMs treinados ou adaptados para português (Sabiá, Tucano, GAIA)"},
+    "embeddings":  {"group": "model", "label": "🧲 Embeddings & RAG",      "desc": "Embeddings, busca vetorial e recuperação de conhecimento"},
+    "ciencia":     {"group": "model", "label": "🧬 Ciência & 3D",          "desc": "Modelos de medicina, biologia, pesquisa científica e geração 3D"},
+    "rl":          {"group": "model", "label": "🎮 Aprendizado (RL)",      "desc": "Algoritmos e ambientes de aprendizado por reforço"},
+    "sem-censura": {"group": "llm",   "label": "🔓 Sem Censura",           "desc": "Modelos open-weight sem recusas (uncensored / abliterated / Dolphin) para pesquisa e uso local"},
+    "agi":         {"group": "agent", "label": "🌌 Pesquisa AGI & ASI",    "desc": "Nota: todas as IAs atuais são IA Estreita (ANI); AGI e ASI ainda não existem prontas — aqui estão os benchmarks e pesquisas abertas rumo à AGI (ARC-AGI, AI Scientist, AutoGPT)"},
 }
 
 # (grupo_hint, categoria_hint, query) — hints orientam quando as palavras-chave não bastam
@@ -83,6 +90,10 @@ SOURCES = [
     ("agent", "agentes", "topic:coding-agent stars:>300"),
     ("agent", "agentes", "topic:ai-agents stars:>120 created:>{days_ago:60}"),
     ("agent", "local", "topic:local-llm stars:>300"),
+    ("agent", "edge", "topic:edge-ai stars:>300"),
+    ("agent", "agi", "topic:agi stars:>500"),
+    ("llm", "nlp", "topic:nlp stars:>3000"),
+    ("llm", "sem-censura", "uncensored llm in:name,description stars:>100"),
     ("llm", "vlm", "llava in:name stars:>800"),
     ("llm", "vlm", "topic:vision-language-model stars:>500"),
     ("llm", "slm", "tinyllama in:name stars:>100"),
@@ -91,6 +102,9 @@ SOURCES = [
     ("llm", "slm", "phi3 in:name stars:>100"),
     ("llm", "slm", "\"small language model\" in:description stars:>300"),
     ("llm", "portugues", "portuguese llm in:name,description stars:>30"),
+    ("model", "preditiva", "topic:time-series-forecasting stars:>800"),
+    ("model", "robotica", "topic:embodied-ai stars:>200"),
+    ("model", "simbolica", "topic:neuro-symbolic stars:>100"),
     ("model", "imagem", "stable-diffusion in:name stars:>2000"),
     ("model", "imagem", "org:black-forest-labs"),
     ("model", "imagem", "diffusers in:name stars:>3000"),
@@ -138,6 +152,37 @@ PINNED = [
     ("llm", "vlm", "allenai/molmo"),
     ("llm", "slm", "OpenBMB/MiniCPM"),
     ("llm", "portugues", "maritaca-ai/maritalk-api"),
+    # PLN / NLP
+    ("llm", "nlp", "huggingface/transformers"),
+    ("llm", "nlp", "explosion/spaCy"),
+    ("llm", "nlp", "nltk/nltk"),
+    ("llm", "nlp", "flairNLP/flair"),
+    ("llm", "nlp", "stanfordnlp/stanza"),
+    ("llm", "nlp", "argosopentech/argos-translate"),
+    # Sem Censura (abliteration / uncensored)
+    ("llm", "sem-censura", "Sumandora/remove-refusals-with-transformers"),
+    ("llm", "sem-censura", "FailSpy/abliterator"),
+    # IA Preditiva / Analítica
+    ("model", "preditiva", "scikit-learn/scikit-learn"),
+    ("model", "preditiva", "google-research/timesfm"),
+    ("model", "preditiva", "dmlc/xgboost"),
+    ("model", "preditiva", "meta/prophet"),
+    ("model", "preditiva", "lightgbm-org/LightGBM"),
+    ("model", "preditiva", "catboost/catboost"),
+    ("model", "preditiva", "amazon-science/chronos-forecasting"),
+    # Robótica & Embodied AI
+    ("model", "robotica", "Genesis-Embodied-AI/genesis-world"),
+    ("model", "robotica", "huggingface/lerobot"),
+    ("model", "robotica", "Physical-Intelligence/openpi"),
+    ("model", "robotica", "isaac-sim/IsaacLab"),
+    ("model", "robotica", "openvla/openvla"),
+    # Simbólica & Neuro-simbólica
+    ("model", "simbolica", "stanfordnlp/dspy"),
+    ("model", "simbolica", "Z3Prover/z3"),
+    ("model", "simbolica", "leanprover/lean4"),
+    ("model", "simbolica", "google-deepmind/alphageometry"),
+    ("model", "simbolica", "SWI-Prolog/swipl-devel"),
+    # Imagem, Visão, Áudio, Vídeo, Embeddings, Ciência, RL
     ("model", "imagem", "CompVis/stable-diffusion"),
     ("model", "imagem", "Stability-AI/generative-models"),
     ("model", "imagem", "black-forest-labs/flux"),
@@ -197,7 +242,7 @@ PINNED = [
     ("agent", "apps", "Pythagora-io/gpt-pilot"),
     ("agent", "apps", "abi/screenshot-to-code"),
     ("agent", "apps", "e2b-dev/fragments"),
-    # Agentes & Ferramentas open source
+    # IA Agêntica (Agentes de IA)
     ("agent", "agentes", "Aider-AI/aider"),
     ("agent", "agentes", "OpenHands/OpenHands"),
     ("agent", "agentes", "browser-use/browser-use"),
@@ -205,6 +250,19 @@ PINNED = [
     ("agent", "agentes", "cline/cline"),
     ("agent", "agentes", "aaif-goose/goose"),
     ("agent", "agentes", "anomalyco/opencode"),
+    ("agent", "agentes", "crewAIInc/crewAI"),
+    ("agent", "agentes", "microsoft/autogen"),
+    ("agent", "agentes", "langchain-ai/langgraph"),
+    # Edge AI (IA de Borda)
+    ("agent", "edge", "google-ai-edge/mediapipe"),
+    ("agent", "edge", "Tencent/ncnn"),
+    ("agent", "edge", "mlc-ai/mlc-llm"),
+    ("agent", "edge", "pytorch/executorch"),
+    ("agent", "edge", "microsoft/onnxruntime"),
+    # Pesquisa AGI & ASI (benchmarks e agentes de fronteira)
+    ("agent", "agi", "Significant-Gravitas/AutoGPT"),
+    ("agent", "agi", "SakanaAI/AI-Scientist"),
+    ("agent", "agi", "fchollet/ARC-AGI"),
     # Apps e motores para rodar IA localmente
     ("agent", "local", "ollama/ollama"),
     ("agent", "local", "ggml-org/llama.cpp"),
@@ -225,6 +283,13 @@ HF_PINNED = [
     ("llm", "portugues", "Polygl0t/Tucano2-qwen-3.7B-Instruct", "Tucano 2 (3.7B) — modelo de linguagem aberto focado em português brasileiro."),
     ("llm", "portugues", "CEIA-UFG/Gemma-3-Gaia-PT-BR-4b-it", "GAIA (CEIA-UFG) — modelo Gemma 3 adaptado para português brasileiro."),
     ("llm", "portugues", "maritaca-ai/S5-nano", "Maritaca AI S5-nano — modelo compacto otimizado para português."),
+    ("llm", "sem-censura", "dphn/dolphin-2.9.1-yi-1.5-34b", "Dolphin 2.9.1 (Eric Hartford) — LLM open-weight sem censura para pesquisa e uso local."),
+    ("llm", "sem-censura", "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF", "Qwen3.8 27B Abliterated — versão sem recusas artificiais para uso local privado."),
+    ("llm", "sem-censura", "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF", "Qwen4 35B Abliterated — modelo sem censura de alta capacidade para execução local."),
+    ("model", "preditiva", "google/timesfm-3.0-pytorch", "TimesFM 3.0 (Google Research) — modelo fundacional de previsão de séries temporais."),
+    ("model", "preditiva", "google/timesfm-2.5-200m-pytorch", "TimesFM 2.5 (200M) — IA preditiva do Google para séries temporais e análise quantitativa."),
+    ("model", "preditiva", "amazon/chronos-t5-base", "Chronos (Amazon Science) — modelo pré-treinado de previsão de séries temporais."),
+    ("model", "robotica", "openvla/openvla-7b", "OpenVLA 7B — modelo Vision-Language-Action open source para robótica e IA incorporada."),
     ("model", "video", "Lightricks/LTX-2.5", "LTX-2.5 (Lightricks) — geração de vídeo de alta velocidade em open weight."),
     ("model", "audio", "mistralai/Voxtral-Mini-4B-Realtime-2602", "Voxtral Mini 4B Realtime (Mistral AI) — modelo de voz e áudio em tempo real."),
     ("model", "audio", "ResembleAI/chatterbox", "Chatterbox (Resemble AI) — síntese de voz (TTS) open source de alta naturalidade."),
@@ -240,6 +305,10 @@ HF_DISCOVERY = [
     ("llm", "codigo", "pipeline_tag=text-generation&search=coder&sort=downloads&direction=-1&limit=12"),
     ("llm", "vlm", "pipeline_tag=image-text-to-text&sort=downloads&direction=-1&limit=15"),
     ("llm", "portugues", "search=portuguese&pipeline_tag=text-generation&sort=downloads&direction=-1&limit=12"),
+    ("llm", "nlp", "pipeline_tag=token-classification&sort=downloads&direction=-1&limit=12"),
+    ("llm", "sem-censura", "search=uncensored&pipeline_tag=text-generation&sort=downloads&direction=-1&limit=12"),
+    ("model", "preditiva", "pipeline_tag=time-series-forecasting&sort=downloads&direction=-1&limit=12"),
+    ("model", "robotica", "pipeline_tag=robotics&sort=downloads&direction=-1&limit=12"),
     ("model", "imagem", "pipeline_tag=text-to-image&sort=downloads&direction=-1&limit=15"),
     ("model", "video", "pipeline_tag=text-to-video&sort=downloads&direction=-1&limit=15"),
     ("model", "audio", "pipeline_tag=text-to-speech&sort=downloads&direction=-1&limit=15"),
@@ -339,6 +408,7 @@ _AGENT_EXACT = {
     "browser-use/browser-use", "primeintellect-ai/prime", "cline/cline",
     "aaif-goose/goose", "block/goose", "anomalyco/opencode",
     "opencode-ai/opencode", "primeintellect/intellect-4",
+    "crewaiinc/crewai", "microsoft/autogen", "langchain-ai/langgraph",
 }
 _PT_EXACT = {
     "maritaca-ai/maritalk-api", "maritaca-ai/s5-nano",
@@ -348,6 +418,39 @@ _PT_EXACT = {
 _SCIENCE_EXACT = {
     "google-deepmind/alphafold", "google-deepmind/alphafold3",
     "biohub/esm-archive", "tencent-hunyuan/hunyuan3d-2", "vast-ai-research/triposr",
+}
+_PRED_EXACT = {
+    "scikit-learn/scikit-learn", "google-research/timesfm", "dmlc/xgboost",
+    "meta/prophet", "lightgbm-org/lightgbm", "catboost/catboost",
+    "amazon-science/chronos-forecasting", "google/timesfm-3.0-pytorch",
+    "google/timesfm-2.5-200m-pytorch", "amazon/chronos-t5-base",
+}
+_NLP_EXACT = {
+    "huggingface/transformers", "explosion/spacy", "nltk/nltk",
+    "flairnlp/flair", "stanfordnlp/stanza", "argosopentech/argos-translate",
+}
+_ROBOTICS_EXACT = {
+    "genesis-embodied-ai/genesis-world", "huggingface/lerobot",
+    "physical-intelligence/openpi", "isaac-sim/isaaclab",
+    "openvla/openvla", "openvla/openvla-7b",
+}
+_SYMBOLIC_EXACT = {
+    "stanfordnlp/dspy", "z3prover/z3", "leanprover/lean4",
+    "google-deepmind/alphageometry", "swi-prolog/swipl-devel",
+}
+_EDGE_EXACT = {
+    "google-ai-edge/mediapipe", "tencent/ncnn", "mlc-ai/mlc-llm",
+    "pytorch/executorch", "microsoft/onnxruntime",
+}
+_AGI_EXACT = {
+    "significant-gravitas/autogpt", "sakanaai/ai-scientist", "fchollet/arc-agi",
+}
+_UNCENSORED_EXACT = {
+    "sumandora/remove-refusals-with-transformers", "failspy/abliterator",
+    "dphn/dolphin-2.9.1-yi-1.5-34b",
+    "huihui-ai/huihui-qwen3.8-27b-abliterated-gguf",
+    "sc117/qwen4-35b-a3b-abliterated-ud-gguf",
+    "51bodila/all-uncensored-ai", "techjarves/usb-uncensored-llm",
 }
 
 
@@ -361,8 +464,22 @@ def classify(item, hint_group, hint_cat):
         return "agent", "local"
     if fn in _AGENT_EXACT:
         return "agent", "agentes"
+    if fn in _EDGE_EXACT:
+        return "agent", "edge"
+    if fn in _AGI_EXACT:
+        return "agent", "agi"
+    if fn in _UNCENSORED_EXACT:
+        return "llm", "sem-censura"
     if fn in _PT_EXACT:
         return "llm", "portugues"
+    if fn in _NLP_EXACT:
+        return "llm", "nlp"
+    if fn in _PRED_EXACT:
+        return "model", "preditiva"
+    if fn in _ROBOTICS_EXACT:
+        return "model", "robotica"
+    if fn in _SYMBOLIC_EXACT:
+        return "model", "simbolica"
     if fn in _SCIENCE_EXACT:
         return "model", "ciencia"
 
@@ -373,6 +490,35 @@ def classify(item, hint_group, hint_cat):
 
     def has(*words):
         return any(w in text for w in words)
+
+    # Sem censura / abliterated / uncensored
+    if hint_cat == "sem-censura" or has("uncensored", "abliterated", "abliterator", "dolphin-2", "dolphin3"):
+        return "llm", "sem-censura"
+
+    # Pesquisa AGI / ASI
+    if hint_cat == "agi" or has("arc-agi", "autogpt", "ai-scientist"):
+        return "agent", "agi"
+
+    # Edge AI (IA de Borda)
+    if hint_cat == "edge" or has("edge-ai", "edge ai", "executorch", "onnxruntime", "mediapipe", "ncnn", "mlc-llm"):
+        return "agent", "edge"
+
+    # Robótica & Embodied AI
+    if hint_cat == "robotica" or has("embodied-ai", "embodied ai", "lerobot", "openvla", "isaaclab", "robot policy"):
+        return "model", "robotica"
+
+    # Simbólica & Neuro-simbólica
+    if hint_cat == "simbolica" or has("neuro-symbolic", "neurosymbolic", "theorem prover", "smt solver", "prolog", "alphageometry"):
+        return "model", "simbolica"
+
+    # IA Preditiva / Analítica
+    if hint_cat == "preditiva" or has("time-series-forecasting", "time series forecasting", "timesfm", "chronos-t5", "gradient boosting", "xgboost", "lightgbm", "catboost"):
+        return "model", "preditiva"
+
+    # PLN / NLP clássico e pipelines
+    if hint_cat == "nlp" or has("named entity recognition", "token-classification", "spacy", "part-of-speech", "natural language processing"):
+        if not has("large language model", "llm", "chat"):
+            return "llm", "nlp"
 
     # Criação de apps em linguagem natural (vibe coding)
     if hint_cat == "apps" or has("vibe-coding", "vibe coding", "app builder", "screenshot-to-code", "open-lovable", "bolt.diy"):
