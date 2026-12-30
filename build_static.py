@@ -448,7 +448,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 <script>try{{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}}catch(e){{}}</script>
 <title>{esc(title)}</title>
 {seo_tags}<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
-{preload_home}<link rel="stylesheet" href="{root}style.css?v=26" onerror="this.onerror=null;this.href='{abs_root}style.css?v=26'">
+{preload_home}<link rel="stylesheet" href="{root}style.css?v=27" onerror="this.onerror=null;this.href='{abs_root}style.css?v=27'">
 <link rel="manifest" href="{root}manifest.json">
 <meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1517,7 +1517,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker (fast 3G/4G/5G) */
-const CACHE = "gh-hub-static-v26";
+const CACHE = "gh-hub-static-v27";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./auth.js", "./ai_site.js", "./courses_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -2750,7 +2750,9 @@ def build_courses_page(out, ai_items=None):
     <div class="pill-row" role="group" aria-label="Filtrar por área de IA">
       {topic_pills}
     </div>
-    <div class="pill-row" role="group" aria-label="Ordenar cursos">
+    <div class="pill-row" role="group" aria-label="Ordenar e agrupar cursos">
+      <button type="button" class="pill active" id="courses-group-toggle" aria-pressed="true" title="Agrupa cursos da mesma escola em um único cartão com link oficial">🏫 Agrupar por escola</button>
+      <span class="pill-sep" aria-hidden="true">|</span>
       <span class="muted" style="font-size:.82rem;align-self:center;margin-right:4px">Ordenar:</span>
       <button type="button" class="pill active" data-c-sort="featured">⭐ Destaques</button>
       <button type="button" class="pill" data-c-sort="stars">★ Mais estrelados</button>
@@ -2770,7 +2772,7 @@ def build_courses_page(out, ai_items=None):
 <div style="text-align:center;margin:18px 0 8px">
   <button id="courses-more" type="button" class="btn tonal" hidden>Carregar mais cursos</button>
 </div>
-<script src="../courses_site.js?v=2" defer></script>
+<script src="../courses_site.js?v=3" defer></script>
 """
 
     cfg = load_site_config()

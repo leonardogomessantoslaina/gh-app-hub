@@ -28,6 +28,152 @@
     return String(n);
   }
 
+  /* Mapeamento canônico de escolas/academias para unificar cursos da mesma instituição */
+  const SCHOOL_RULES = [
+    {
+      match: /anthropic|claude academy/i,
+      name: "Anthropic · Claude Academy",
+      domain: "academy.claude.com",
+      url: "https://academy.claude.com/",
+    },
+    {
+      match: /openai/i,
+      name: "OpenAI Academy",
+      domain: "openai.com",
+      url: "https://academy.openai.com/",
+    },
+    {
+      match: /microsoft|azure/i,
+      name: "Microsoft Learn & Azure AI",
+      domain: "learn.microsoft.com",
+      url: "https://learn.microsoft.com/pt-br/training/",
+    },
+    {
+      match: /deeplearning\.ai/i,
+      name: "DeepLearning.AI",
+      domain: "deeplearning.ai",
+      url: "https://www.deeplearning.ai/courses/",
+    },
+    {
+      match: /langchain/i,
+      name: "LangChain Academy",
+      domain: "academy.langchain.com",
+      url: "https://academy.langchain.com/",
+    },
+    {
+      match: /timson/i,
+      name: "Timson AI Academy",
+      domain: "timsonaiacademy.com",
+      url: "https://timsonaiacademy.com/academy/",
+    },
+    {
+      match: /learn prompting/i,
+      name: "Learn Prompting",
+      domain: "learnprompting.org",
+      url: "https://learnprompting.org/courses",
+    },
+    {
+      match: /hugging face/i,
+      name: "Hugging Face Learn",
+      domain: "huggingface.co",
+      url: "https://huggingface.co/learn",
+    },
+    {
+      match: /bradesco/i,
+      name: "Fundação Bradesco (EV)",
+      domain: "ev.org.br",
+      url: "https://www.ev.org.br/areas-de-interesse/inteligencia-artificial",
+    },
+    {
+      match: /enap|escola virtual/i,
+      name: "ENAP · Escola Virtual.Gov",
+      domain: "escolavirtual.gov.br",
+      url: "https://www.escolavirtual.gov.br/catalogo",
+    },
+    {
+      match: /fiap|eu capacito/i,
+      name: "FIAP & Eu Capacito",
+      domain: "eucapacito.com.br",
+      url: "https://www.eucapacito.com.br/",
+    },
+    {
+      match: /google|gemini/i,
+      name: "Google AI & Cloud Skills",
+      domain: "skills.google",
+      url: "https://www.skills.google/",
+    },
+    {
+      match: /\baws\b|amazon web services/i,
+      name: "AWS Skill Builder & Certifications",
+      domain: "aws.amazon.com",
+      url: "https://skillbuilder.aws/",
+    },
+    {
+      match: /nvidia/i,
+      name: "NVIDIA Deep Learning Institute",
+      domain: "nvidia.com",
+      url: "https://www.nvidia.com/en-us/training/",
+    },
+    {
+      match: /\bibm\b|cognitive class|skillsbuild/i,
+      name: "IBM SkillsBuild & Cognitive Class",
+      domain: "skillsbuild.org",
+      url: "https://skillsbuild.org/students/course-catalog/artificial-intelligence",
+    },
+    {
+      match: /neo4j/i,
+      name: "Neo4j GraphAcademy",
+      domain: "graphacademy.neo4j.com",
+      url: "https://graphacademy.neo4j.com/categories/llms/",
+    },
+    {
+      match: /kaggle/i,
+      name: "Kaggle Learn",
+      domain: "kaggle.com",
+      url: "https://www.kaggle.com/learn",
+    },
+    {
+      match: /stanford/i,
+      name: "Stanford University (AI)",
+      domain: "stanford.edu",
+      url: "https://online.stanford.edu/artificial-intelligence",
+    },
+    {
+      match: /berkeley/i,
+      name: "UC Berkeley (AI)",
+      domain: "berkeley.edu",
+      url: "https://llmagents-learning.org/",
+    },
+    {
+      match: /helsinki/i,
+      name: "University of Helsinki (Elements of AI)",
+      domain: "elementsofai.com",
+      url: "https://www.elementsofai.com/",
+    },
+    {
+      match: /coursera/i,
+      name: "Coursera (AI & ML)",
+      domain: "coursera.org",
+      url: "https://www.coursera.org/browse/data-science/machine-learning",
+    },
+  ];
+
+  function getSchoolInfo(c) {
+    const prov = String(c.provider || "").trim();
+    const dom = String(c.domain || "").trim();
+    const hay = `${prov} ${dom}`;
+    for (let i = 0; i < SCHOOL_RULES.length; i++) {
+      if (SCHOOL_RULES[i].match.test(hay)) {
+        return SCHOOL_RULES[i];
+      }
+    }
+    return {
+      name: prov || c.title || "Escola",
+      domain: dom,
+      url: c.url,
+    };
+  }
+
   const PAGE_SIZE = 60;
   const state = {
     items: [],
@@ -38,6 +184,7 @@
     lang: "all",
     topic: "all",
     sort: "featured",
+    groupBySchool: true,
     limit: PAGE_SIZE,
   };
 
@@ -45,21 +192,24 @@
     return { free_cert: 0, free: 1, freemium: 2, paid: 3 }[p] ?? 4;
   }
 
-  function cardHTML(c) {
-    const dom = c.domain || "";
-    const fav = dom
-      ? `<img class="course-ico" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=64" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="app-monogram" style="display:none" aria-hidden="true">${esc((c.provider || c.title || "I").slice(0, 1).toUpperCase())}</span>`
-      : `<span class="app-monogram" aria-hidden="true">${esc((c.provider || c.title || "I").slice(0, 1).toUpperCase())}</span>`;
+  function priceClass(pt) {
+    return pt === "free_cert"
+      ? "c-price-free-cert"
+      : pt === "free"
+      ? "c-price-free"
+      : pt === "freemium"
+      ? "c-price-freemium"
+      : "c-price-paid";
+  }
 
-    const pClass =
-      c.price_type === "free_cert"
-        ? "c-price-free-cert"
-        : c.price_type === "free"
-        ? "c-price-free"
-        : c.price_type === "freemium"
-        ? "c-price-freemium"
-        : "c-price-paid";
+  function favHTML(dom, fallbackName) {
+    const ch = esc((fallbackName || "I").slice(0, 1).toUpperCase());
+    return dom
+      ? `<img class="course-ico" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=64" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="app-monogram" style="display:none" aria-hidden="true">${ch}</span>`
+      : `<span class="app-monogram" aria-hidden="true">${ch}</span>`;
+  }
 
+  function singleCardHTML(c) {
     const examTag = c.exam_code
       ? `<span class="tag c-exam-tag" title="Código oficial da prova">🎯 ${esc(c.exam_code)}</span>`
       : "";
@@ -71,12 +221,12 @@
     return (
       `<article class="card course-card">` +
       `<a class="card-top" href="${esc(c.url)}" target="_blank" rel="noopener">` +
-      `${fav}` +
+      `${favHTML(c.domain, c.provider || c.title)}` +
       `<div><h3>${esc(c.title)}</h3><div class="muted">${esc(c.provider)}</div></div>` +
       `</a>` +
       `<p class="desc">${esc(c.summary)}</p>` +
       `<div class="tags">` +
-      `<span class="tag ${pClass}">${esc(c.price_tag || c.price_label)}</span>` +
+      `<span class="tag ${priceClass(c.price_type)}">${esc(c.price_tag || c.price_label)}</span>` +
       `<span class="tag">${esc(c.kind_lbl || c.kind)}</span>` +
       `<span class="tag">${esc(c.level_lbl || c.level)}</span>` +
       `<span class="tag">${esc(c.lang_lbl || c.lang)}</span>` +
@@ -87,6 +237,69 @@
       `<div class="card-foot">` +
       `${starsHtml}${durHtml}<span class="spacer"></span>` +
       `<a class="btn tiny primary" href="${esc(c.url)}" target="_blank" rel="noopener">Acessar oficial ↗</a>` +
+      `</div></article>`
+    );
+  }
+
+  function schoolCardHTML(g) {
+    const list = g.items;
+    if (list.length === 1) return singleCardHTML(list[0]);
+
+    const best = list[0];
+    const bestPrice = list.reduce(
+      (acc, x) => (priceOrder(x.price_type) < priceOrder(acc.price_type) ? x : acc),
+      list[0]
+    );
+    const langs = [...new Set(list.map((x) => x.lang_lbl).filter(Boolean))].slice(0, 2);
+    const kinds = [...new Set(list.map((x) => x.kind_lbl).filter(Boolean))].slice(0, 3);
+    const exams = [...new Set(list.map((x) => x.exam_code).filter(Boolean))].slice(0, 4);
+    const maxStars = Math.max(0, ...list.map((x) => Number(x.stars || 0)));
+
+    const previewNames = list
+      .slice(0, 4)
+      .map((x) => x.title)
+      .join(" · ");
+    const summaryText =
+      `Portal unificado da ${g.name} com ${list.length.toLocaleString("pt-BR")} cursos, trilhas ou simulados de IA. Inclui: ${previewNames}` +
+      (list.length > 4 ? ` e mais ${(list.length - 4).toLocaleString("pt-BR")}…` : ".");
+
+    const subListItems = list
+      .slice(0, 40)
+      .map(
+        (x) =>
+          `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` +
+          `<span class="school-sub-meta">${esc(x.price_tag || "")}${x.exam_code ? " · 🎯 " + esc(x.exam_code) : ""}</span></li>`
+      )
+      .join("");
+    const extraNote =
+      list.length > 40
+        ? `<li class="muted" style="font-size:.78rem">+ ${(list.length - 40).toLocaleString("pt-BR")} cursos disponíveis no portal oficial acima (use a busca para filtrar).</li>`
+        : "";
+
+    const openAttr = state.q ? " open" : "";
+
+    return (
+      `<article class="card course-card school-group-card">` +
+      `<a class="card-top" href="${esc(g.url)}" target="_blank" rel="noopener">` +
+      `${favHTML(g.domain, g.name)}` +
+      `<div><h3>${esc(g.name)}</h3><div class="muted">Portal unificado · ${list.length.toLocaleString("pt-BR")} cursos / trilhas</div></div>` +
+      `</a>` +
+      `<p class="desc">${esc(summaryText)}</p>` +
+      `<div class="tags">` +
+      `<span class="tag c-school-count">🏫 ${list.length.toLocaleString("pt-BR")} cursos</span>` +
+      `<span class="tag ${priceClass(bestPrice.price_type)}">${esc(bestPrice.price_tag || bestPrice.price_label)}</span>` +
+      kinds.map((k) => `<span class="tag">${esc(k)}</span>`).join("") +
+      langs.map((l) => `<span class="tag">${esc(l)}</span>`).join("") +
+      exams.map((ex) => `<span class="tag c-exam-tag">🎯 ${esc(ex)}</span>`).join("") +
+      `</div>` +
+      `<details class="school-courses-details"${openAttr}>` +
+      `<summary>Ver ${list.length.toLocaleString("pt-BR")} cursos desta escola</summary>` +
+      `<ul class="school-course-list">${subListItems}${extraNote}</ul>` +
+      `</details>` +
+      `<div class="card-foot">` +
+      `${maxStars ? `<span title="Maior destaque no GitHub">★ ${fmtNum(maxStars)}</span>` : `<span class="muted">${esc(best.duration || "Acesso oficial")}</span>`}` +
+      `<span class="spacer"></span>` +
+      `<a class="btn tiny primary" href="${esc(g.url)}" target="_blank" rel="noopener">Acessar escola oficial ↗</a>` +
       `</div></article>`
     );
   }
@@ -127,7 +340,7 @@
     return true;
   }
 
-  function sortList(list) {
+  function sortCourses(list) {
     const arr = list.slice();
     if (state.sort === "free_first") {
       arr.sort((a, b) => priceOrder(a.price_type) - priceOrder(b.price_type) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.stars || 0) - (a.stars || 0));
@@ -139,9 +352,55 @@
     } else if (state.sort === "az") {
       arr.sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), "pt-BR"));
     } else {
-      arr.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.stars || 0) - (a.stars || 0) || priceOrder(a.price_type) - priceOrder(b.price_type));
+      arr.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.official_academy ? 1 : 0) - (a.official_academy ? 1 : 0) || (b.stars || 0) - (a.stars || 0) || priceOrder(a.price_type) - priceOrder(b.price_type));
     }
     return arr;
+  }
+
+  function groupSchools(sortedCourses) {
+    const map = new Map();
+    for (let i = 0; i < sortedCourses.length; i++) {
+      const c = sortedCourses[i];
+      const sc = getSchoolInfo(c);
+      const key = sc.name.toLowerCase();
+      if (!map.has(key)) {
+        map.set(key, {
+          name: sc.name,
+          domain: sc.domain || c.domain || "",
+          url: sc.url || c.url,
+          items: [],
+          hasFeatured: false,
+          hasPt: false,
+          bestPrice: 9,
+          maxStars: 0,
+        });
+      }
+      const g = map.get(key);
+      g.items.push(c);
+      if (c.featured) g.hasFeatured = true;
+      if (c.lang === "pt" || c.lang === "multi") g.hasPt = true;
+      g.bestPrice = Math.min(g.bestPrice, priceOrder(c.price_type));
+      g.maxStars = Math.max(g.maxStars, Number(c.stars || 0));
+    }
+    const groups = Array.from(map.values());
+    if (state.sort === "az") {
+      groups.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+    } else if (state.sort === "pt_first") {
+      groups.sort((a, b) => (b.hasPt ? 1 : 0) - (a.hasPt ? 1 : 0) || (b.items.length > 1 ? 1 : 0) - (a.items.length > 1 ? 1 : 0) || b.items.length - a.items.length);
+    } else if (state.sort === "free_first") {
+      groups.sort((a, b) => a.bestPrice - b.bestPrice || (b.hasFeatured ? 1 : 0) - (a.hasFeatured ? 1 : 0) || b.items.length - a.items.length);
+    } else if (state.sort === "stars") {
+      groups.sort((a, b) => b.maxStars - a.maxStars || b.items.length - a.items.length);
+    } else {
+      groups.sort(
+        (a, b) =>
+          (b.hasFeatured ? 1 : 0) - (a.hasFeatured ? 1 : 0) ||
+          (b.items.length > 1 ? 1 : 0) - (a.items.length > 1 ? 1 : 0) ||
+          b.items.length - a.items.length ||
+          b.maxStars - a.maxStars
+      );
+    }
+    return groups;
   }
 
   function render() {
@@ -149,12 +408,10 @@
     const count = $("#courses-count");
     const moreBtn = $("#courses-more");
     if (!grid) return;
-    const filtered = sortList(state.items.filter(matches));
-    const shown = filtered.slice(0, state.limit);
-    if (count) {
-      count.textContent = `${filtered.length.toLocaleString("pt-BR")} de ${state.items.length.toLocaleString("pt-BR")} cursos, treinamentos e certificações de IA (exibindo ${shown.length.toLocaleString("pt-BR")})`;
-    }
+
+    const filtered = sortCourses(state.items.filter(matches));
     if (!filtered.length) {
+      if (count) count.textContent = `0 de ${state.items.length.toLocaleString("pt-BR")} cursos de IA`;
       grid.innerHTML =
         '<div class="empty">Nenhum curso ou certificação encontrado com esses filtros. ' +
         '<button type="button" class="btn tiny tonal" id="courses-reset-inline" style="margin-left:8px">Limpar filtros</button></div>';
@@ -163,12 +420,34 @@
       if (moreBtn) moreBtn.hidden = true;
       return;
     }
-    grid.innerHTML = shown.map(cardHTML).join("");
-    if (moreBtn) {
-      const rem = filtered.length - shown.length;
-      moreBtn.hidden = rem <= 0;
-      if (rem > 0) {
-        moreBtn.textContent = `Carregar mais (${Math.min(PAGE_SIZE, rem)} de ${rem.toLocaleString("pt-BR")} restantes)`;
+
+    if (state.groupBySchool) {
+      const groups = groupSchools(filtered);
+      const shown = groups.slice(0, state.limit);
+      if (count) {
+        count.textContent =
+          `${groups.length.toLocaleString("pt-BR")} escolas/plataformas reunindo ${filtered.length.toLocaleString("pt-BR")} cursos de IA (exibindo ${shown.length.toLocaleString("pt-BR")})`;
+      }
+      grid.innerHTML = shown.map(schoolCardHTML).join("");
+      if (moreBtn) {
+        const rem = groups.length - shown.length;
+        moreBtn.hidden = rem <= 0;
+        if (rem > 0) {
+          moreBtn.textContent = `Carregar mais (${Math.min(PAGE_SIZE, rem)} de ${rem.toLocaleString("pt-BR")} restantes)`;
+        }
+      }
+    } else {
+      const shown = filtered.slice(0, state.limit);
+      if (count) {
+        count.textContent = `${filtered.length.toLocaleString("pt-BR")} de ${state.items.length.toLocaleString("pt-BR")} cursos, treinamentos e certificações de IA (exibindo ${shown.length.toLocaleString("pt-BR")})`;
+      }
+      grid.innerHTML = shown.map(singleCardHTML).join("");
+      if (moreBtn) {
+        const rem = filtered.length - shown.length;
+        moreBtn.hidden = rem <= 0;
+        if (rem > 0) {
+          moreBtn.textContent = `Carregar mais (${Math.min(PAGE_SIZE, rem)} de ${rem.toLocaleString("pt-BR")} restantes)`;
+        }
       }
     }
   }
@@ -180,6 +459,11 @@
     $$("[data-c-lang]").forEach((b) => b.classList.toggle("active", b.dataset.cLang === state.lang));
     $$("[data-c-topic]").forEach((b) => b.classList.toggle("active", b.dataset.cTopic === state.topic));
     $$("[data-c-sort]").forEach((b) => b.classList.toggle("active", b.dataset.cSort === state.sort));
+    const grpBtn = $("#courses-group-toggle");
+    if (grpBtn) {
+      grpBtn.classList.toggle("active", state.groupBySchool);
+      grpBtn.setAttribute("aria-pressed", String(state.groupBySchool));
+    }
   }
 
   function resetFilters() {
@@ -206,6 +490,7 @@
     if (p.get("idioma")) state.lang = p.get("idioma");
     if (p.get("tema")) state.topic = p.get("tema");
     if (p.get("sort")) state.sort = p.get("sort");
+    if (p.get("agrupar") === "0") state.groupBySchool = false;
     const inp = $("#courses-q");
     if (inp && state.q) inp.value = state.q;
   }
@@ -271,6 +556,15 @@
         render();
       })
     );
+    const grpBtn = $("#courses-group-toggle");
+    if (grpBtn) {
+      grpBtn.addEventListener("click", () => {
+        state.groupBySchool = !state.groupBySchool;
+        state.limit = PAGE_SIZE;
+        syncButtons();
+        render();
+      });
+    }
     const clr = $("#courses-clear");
     if (clr) clr.addEventListener("click", resetFilters);
     const moreBtn = $("#courses-more");
