@@ -2890,6 +2890,7 @@ function setupLanguage() {
       "#btn-about": "ℹ️ Sobre",
       "#q@placeholder": "Buscar por nome, linguagem, licença, .exe/.dmg/.apk ou estrelas:>1000…",
       "#ai-q@placeholder": "Buscar LLMs, agentes, Hugging Face, áudio, vídeo ou IAs grátis…",
+      "#courses-q@placeholder": "Buscar curso, prova (AI-900, AIF-C01), provedor (Google, Microsoft, ENAP, Harvard)…",
       '.auth-btn-label': "Entrar",
     },
     en: {
@@ -2902,6 +2903,7 @@ function setupLanguage() {
       "#btn-about": "ℹ️ About",
       "#q@placeholder": "Search by name, language, license, .exe/.dmg/.apk or stars:>1000…",
       "#ai-q@placeholder": "Search LLMs, agents, Hugging Face, audio, video or free AIs…",
+      "#courses-q@placeholder": "Search AI courses, exams (AI-900, AIF-C01), providers (Google, Microsoft, Harvard)…",
       '.auth-btn-label': "Sign in",
     },
     es: {
@@ -2914,6 +2916,7 @@ function setupLanguage() {
       "#btn-about": "ℹ️ Acerca de",
       "#q@placeholder": "Buscar por nombre, lenguaje, licencia, .exe/.dmg/.apk o stars:>1000…",
       "#ai-q@placeholder": "Buscar LLMs, agentes, Hugging Face, audio, video o IAs gratis…",
+      "#courses-q@placeholder": "Buscar cursos de IA, exámenes (AI-900, AIF-C01), proveedores (Google, Microsoft, Harvard)…",
       '.auth-btn-label': "Entrar",
     },
   };

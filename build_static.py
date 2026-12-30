@@ -389,6 +389,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
             f'<button type="button" class="nav-tab active" data-tab="explore" aria-current="page">🧭 Explorar</button>'
             f'<button type="button" class="nav-tab" data-tab="charts">🏆 Top Charts</button>'
             f'<a href="{root}ia/index.html">✨ IA</a>'
+            f'<a href="{root}cursos-ia/index.html">🎓 Cursos IA</a>'
             f'<button type="button" class="nav-tab" data-tab="library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></button>'
         )
         nav_bottom = (
@@ -398,6 +399,8 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
             f'<span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></button>'
             f'<a class="bnav-item" href="{root}ia/index.html">'
             f'<span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a>'
+            f'<a class="bnav-item" href="{root}cursos-ia/index.html">'
+            f'<span class="bnav-ico" aria-hidden="true">🎓</span><span class="bnav-lbl">Cursos IA</span></a>'
             f'<button type="button" class="bnav-item" data-tab="library">'
             f'<span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span>'
             f'<span class="bnav-badge" id="bnav-fav-badge" hidden></span></button>'
@@ -405,10 +408,13 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
     else:
         ai_curr = ' class="active" aria-current="page"' if page == "ai" else ""
         b_ai_curr = ' active" aria-current="page' if page == "ai" else ""
+        co_curr = ' class="active" aria-current="page"' if page == "courses" else ""
+        b_co_curr = ' active" aria-current="page' if page == "courses" else ""
         nav_desktop = (
             f'<a href="{root}index.html">🧭 Explorar</a>'
             f'<a href="{root}index.html?tab=charts">🏆 Top Charts</a>'
             f'<a href="{root}ia/index.html"{ai_curr}>✨ IA</a>'
+            f'<a href="{root}cursos-ia/index.html"{co_curr}>🎓 Cursos IA</a>'
             f'<a href="{root}index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>'
         )
         nav_bottom = (
@@ -418,6 +424,8 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
             f'<span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a>'
             f'<a class="bnav-item{b_ai_curr}" href="{root}ia/index.html">'
             f'<span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a>'
+            f'<a class="bnav-item{b_co_curr}" href="{root}cursos-ia/index.html">'
+            f'<span class="bnav-ico" aria-hidden="true">🎓</span><span class="bnav-lbl">Cursos IA</span></a>'
             f'<a class="bnav-item" href="{root}index.html?tab=library">'
             f'<span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span>'
             f'<span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>'
@@ -440,7 +448,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 <script>try{{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}}catch(e){{}}</script>
 <title>{esc(title)}</title>
 {seo_tags}<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
-{preload_home}<link rel="stylesheet" href="{root}style.css?v=25" onerror="this.onerror=null;this.href='{abs_root}style.css?v=25'">
+{preload_home}<link rel="stylesheet" href="{root}style.css?v=26" onerror="this.onerror=null;this.href='{abs_root}style.css?v=26'">
 <link rel="manifest" href="{root}manifest.json">
 <meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -503,6 +511,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
   </div>
   <div class="footer-right">
     <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <a class="footer-link" href="{root}cursos-ia/index.html">🎓 Cursos IA</a>
     <a class="footer-link" href="{root}downloads/index.html">⬇️ Downloads</a>
     <a class="footer-link" href="{root}colecoes/index.html">📚 Coleções</a>
     <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
@@ -1508,8 +1517,8 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker (fast 3G/4G/5G) */
-const CACHE = "gh-hub-static-v25";
-const SHELL = ["./index.html", "./style.css", "./static_site.js", "./auth.js", "./ai_site.js", "./manifest.json",
+const CACHE = "gh-hub-static-v26";
+const SHELL = ["./index.html", "./style.css", "./static_site.js", "./auth.js", "./ai_site.js", "./courses_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
@@ -1524,7 +1533,7 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return;
   const p = url.pathname;
   // Stale-while-revalidate para ativos estáticos e índices compactos (instantâneo no 3G/4G/5G)
-  const swr = p.endsWith("apps-index.json") || p.endsWith("ai-index.json") || p.endsWith("stats.json")
+  const swr = p.endsWith("apps-index.json") || p.endsWith("ai-index.json") || p.endsWith("courses.json") || p.endsWith("stats.json")
     || p.endsWith("firebase-config.json") || p.endsWith(".css") || p.endsWith(".js") || p.endsWith(".png");
   if (swr) {
     e.respondWith(
@@ -1583,6 +1592,9 @@ def build_assets(out):
     with open(os.path.join(out, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     shutil.copyfile(os.path.join(BASE, "static_site.js"), os.path.join(out, "static_site.js"))
+    courses_js = os.path.join(BASE, "courses_site.js")
+    if os.path.isfile(courses_js):
+        shutil.copyfile(courses_js, os.path.join(out, "courses_site.js"))
     # service worker: network-first (o site reflete cada atualização do catálogo)
     with open(os.path.join(out, "sw.js"), "w", encoding="utf-8") as f:
         f.write(SW_JS)
@@ -2609,6 +2621,192 @@ def build_downloads_page(out):
         f.write(html)
 
 
+def build_courses_page(out, ai_items=None):
+    """Gera /cursos-ia/index.html e /data/courses.json com cursos, treinamentos, provas e certificações de IA."""
+    import urllib.parse
+    from courses_catalog import get_all_courses, TOPIC_META
+
+    out = os.path.abspath(out)
+    if ai_items is None:
+        for cand in ("ai-index.json", "ai.json"):
+            p = os.path.join(out, "data", cand)
+            if os.path.isfile(p):
+                try:
+                    with open(p, encoding="utf-8") as f:
+                        ai_items = json.load(f).get("items") or []
+                    break
+                except Exception:
+                    pass
+    courses = get_all_courses(ai_items or [])
+    os.makedirs(os.path.join(out, "data"), exist_ok=True)
+    with open(os.path.join(out, "data", "courses.json"), "w", encoding="utf-8") as f:
+        json.dump(
+            {"total": len(courses), "generated_at": datetime.now(timezone.utc).isoformat(), "items": courses},
+            f,
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+
+    total_n = len(courses)
+    free_cert_n = sum(1 for c in courses if c.get("price_type") == "free_cert")
+    free_all_n = sum(1 for c in courses if c.get("price_type") in ("free", "free_cert"))
+    cert_n = sum(1 for c in courses if c.get("kind") in ("certificacao", "simulado"))
+    pt_n = sum(1 for c in courses if c.get("lang") in ("pt", "multi"))
+
+    topic_pills = '<button type="button" class="pill active" data-c-topic="all">Todas as áreas</button>' + "".join(
+        f'<button type="button" class="pill" data-c-topic="{esc(k)}">{esc(v)}</button>'
+        for k, v in TOPIC_META.items()
+    )
+
+    def _course_card_ssr(c):
+        dom = c.get("domain") or ""
+        init_ch = esc(((c.get("provider") or c.get("title") or "I")[:1]).upper())
+        fav = (
+            f'<img class="course-ico" src="https://www.google.com/s2/favicons?domain={urllib.parse.quote(dom)}&sz=64" '
+            f'alt="" width="40" height="40" loading="lazy" decoding="async" '
+            f'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">'
+            f'<span class="app-monogram" style="display:none" aria-hidden="true">{init_ch}</span>'
+            if dom else f'<span class="app-monogram" aria-hidden="true">{init_ch}</span>'
+        )
+        pt = c.get("price_type") or "free"
+        p_cls = {
+            "free_cert": "c-price-free-cert",
+            "free": "c-price-free",
+            "freemium": "c-price-freemium",
+            "paid": "c-price-paid",
+        }.get(pt, "c-price-free")
+        exam_tag = (
+            f'<span class="tag c-exam-tag" title="Código oficial da prova">🎯 {esc(c.get("exam_code"))}</span>'
+            if c.get("exam_code") else ""
+        )
+        stars_html = f'<span title="Estrelas no GitHub">★ {fmt(c.get("stars"))}</span>' if c.get("stars") else ""
+        dur_html = f'<span class="muted">⏱ {esc(c.get("duration"))}</span>' if c.get("duration") else ""
+        return (
+            f'<article class="card course-card">'
+            f'<a class="card-top" href="{esc(c.get("url"))}" target="_blank" rel="noopener">{fav}'
+            f'<div><h3>{esc(c.get("title"))}</h3><div class="muted">{esc(c.get("provider"))}</div></div></a>'
+            f'<p class="desc">{esc(c.get("summary"))}</p>'
+            f'<div class="tags">'
+            f'<span class="tag {p_cls}">{esc(c.get("price_tag") or c.get("price_label"))}</span>'
+            f'<span class="tag">{esc(c.get("kind_lbl") or c.get("kind"))}</span>'
+            f'<span class="tag">{esc(c.get("level_lbl") or c.get("level"))}</span>'
+            f'<span class="tag">{esc(c.get("lang_lbl") or c.get("lang"))}</span>'
+            f'<span class="tag">{esc(c.get("topic_lbl") or c.get("topic"))}</span>'
+            f'{exam_tag}</div>'
+            f'<div class="course-price-note">{esc(c.get("price_label"))}</div>'
+            f'<div class="card-foot">{stars_html}{dur_html}<span class="spacer"></span>'
+            f'<a class="btn tiny primary" href="{esc(c.get("url"))}" target="_blank" rel="noopener">Acessar oficial ↗</a>'
+            f'</div></article>'
+        )
+
+    ssr_cards = "".join(_course_card_ssr(c) for c in courses)
+    payload = (
+        json.dumps(courses, ensure_ascii=False, separators=(",", ":"))
+        .replace("</", "<\\/")
+        .replace("<!--", "<\\!--")
+    )
+
+    body = f"""
+<section class="store-head">
+  <div class="store-head-top">
+    <div>
+      <h1>🎓 Cursos, Treinamentos &amp; Certificações de IA</h1>
+      <p class="muted" style="margin:4px 0 0">Catálogo global e brasileiro de cursos gratuitos com certificado, trilhas oficiais de Big Techs, universidades, simulados, provas de certificação e repositórios open source para dominar Inteligência Artificial.</p>
+    </div>
+    <div class="store-kpis">
+      <span class="store-kpi"><b>{total_n}</b> recursos</span>
+      <span class="store-kpi"><b>{free_all_n}</b> gratuitos</span>
+      <span class="store-kpi"><b>{free_cert_n}</b> grátis c/ cert.</span>
+      <span class="store-kpi"><b>{cert_n}</b> provas/certs</span>
+      <span class="store-kpi"><b>{pt_n}</b> em PT-BR/multi</span>
+    </div>
+  </div>
+  <div class="course-controls">
+    <div class="search-wrap" style="margin-top:12px">
+      <input id="courses-q" type="search" placeholder="Buscar curso, prova (AI-900, AIF-C01), provedor (Google, Microsoft, ENAP, Harvard)..." aria-label="Buscar cursos e certificações de IA">
+      <button type="button" class="btn tiny" id="courses-clear" title="Limpar todos os filtros">Limpar</button>
+    </div>
+    <div class="pill-row" role="group" aria-label="Filtrar por preço">
+      <button type="button" class="pill active" data-c-price="all">Todos</button>
+      <button type="button" class="pill" data-c-price="free_all">🆓 Todos Gratuitos ({free_all_n})</button>
+      <button type="button" class="pill" data-c-price="free_cert">📜 Grátis c/ Certificado ({free_cert_n})</button>
+      <button type="button" class="pill" data-c-price="free">♾️ 100% Gratuito</button>
+      <button type="button" class="pill" data-c-price="freemium">🔓 Grátis / Cert. Pago</button>
+      <button type="button" class="pill" data-c-price="paid">💳 Pago</button>
+    </div>
+    <div class="pill-row" role="group" aria-label="Filtrar por formato">
+      <button type="button" class="pill active" data-c-kind="all">Todos os formatos</button>
+      <button type="button" class="pill" data-c-kind="curso">📚 Cursos</button>
+      <button type="button" class="pill" data-c-kind="trilha">🧪 Treinamentos / Labs</button>
+      <button type="button" class="pill" data-c-kind="certificacao">🏅 Certificações / Provas</button>
+      <button type="button" class="pill" data-c-kind="simulado">📝 Simulados / Prep</button>
+      <button type="button" class="pill" data-c-kind="opensource">💻 Open Source (GitHub)</button>
+    </div>
+    <div class="pill-row" role="group" aria-label="Filtrar por nível e idioma">
+      <button type="button" class="pill active" data-c-level="all">Todos os níveis</button>
+      <button type="button" class="pill" data-c-level="iniciante">🟢 Iniciante</button>
+      <button type="button" class="pill" data-c-level="intermediario">🟡 Intermediário</button>
+      <button type="button" class="pill" data-c-level="avancado">🔴 Avançado</button>
+      <span class="pill-sep" aria-hidden="true">|</span>
+      <button type="button" class="pill active" data-c-lang="all">🌍 Todos idiomas</button>
+      <button type="button" class="pill" data-c-lang="pt">🇧🇷 Português / PT-BR</button>
+      <button type="button" class="pill" data-c-lang="en">🇺🇸 Inglês</button>
+    </div>
+    <div class="pill-row" role="group" aria-label="Filtrar por área de IA">
+      {topic_pills}
+    </div>
+    <div class="pill-row" role="group" aria-label="Ordenar cursos">
+      <span class="muted" style="font-size:.82rem;align-self:center;margin-right:4px">Ordenar:</span>
+      <button type="button" class="pill active" data-c-sort="featured">⭐ Destaques</button>
+      <button type="button" class="pill" data-c-sort="free_first">🆓 Gratuitos primeiro</button>
+      <button type="button" class="pill" data-c-sort="pt_first">🇧🇷 Português primeiro</button>
+      <button type="button" class="pill" data-c-sort="az">A–Z</button>
+    </div>
+  </div>
+</section>
+
+<div class="results-bar">
+  <span id="courses-count" class="muted">{total_n} cursos, treinamentos e certificações de IA</span>
+  <span class="muted" style="font-size:.8rem">Links oficiais verificados · Atualizado automaticamente</span>
+</div>
+
+<section id="courses-grid" class="grid">{ssr_cards}</section>
+<script>window.__COURSES_DATA__={payload};</script>
+<script src="../courses_site.js?v=1" defer></script>
+"""
+
+    cfg = load_site_config()
+    site = site_base_url(cfg)
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Cursos, Treinamentos, Provas e Certificações de IA (Gratuitos e Pagos)",
+        "description": f"{total_n} cursos, treinamentos práticos, simulados e certificações oficiais de Inteligência Artificial (Google, Microsoft AI-900/102/103, AWS AIF-C01, OpenAI, Anthropic, Hugging Face, NVIDIA, Harvard, ENAP, Bradesco, FIAP e mais).",
+        "url": site + "cursos-ia/",
+        "numberOfItems": total_n,
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": c["title"], "url": c["url"]}
+            for i, c in enumerate(courses[:25])
+        ],
+    }
+    html = _base_html(
+        "../",
+        "Cursos de IA, Treinamentos, Provas e Certificações (Grátis e Pagos) · GitHub App Hub",
+        body,
+        page="courses",
+        banner=False,
+        description=f"Descubra {total_n} cursos, treinamentos, simulados e certificações oficiais de Inteligência Artificial gratuitos e pagos: Google, Microsoft, AWS, OpenAI, Anthropic, Hugging Face, NVIDIA, ENAP, Bradesco, FIAP e Harvard.",
+        canonical_path="cursos-ia/",
+        json_ld=ld,
+    )
+    cdir = os.path.join(out, "cursos-ia")
+    os.makedirs(cdir, exist_ok=True)
+    with open(os.path.join(cdir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    print(f"cursos de IA em {out}/cursos-ia/index.html: {total_n} recursos ({free_all_n} gratuitos, {cert_n} provas/certs)")
+    return total_n
+
+
 def build_seo_files(out, apps, ai_items=None):
     """Gera robots.txt, sitemap.xml e CNAME (quando custom_domain estiver definido)."""
     out = os.path.abspath(out)
@@ -2635,6 +2833,7 @@ def build_seo_files(out, apps, ai_items=None):
     urls = [
         (site, today, "hourly", "1.0"),
         (site + "ia/", today, "daily", "0.9"),
+        (site + "cursos-ia/", today, "daily", "0.9"),
         (site + "colecoes/", today, "daily", "0.9"),
         (site + "downloads/", today, "weekly", "0.85"),
         (site + "privacidade/", today, "monthly", "0.3"),
@@ -2775,6 +2974,7 @@ def build(out):
     build_feed(out, apps, generated_at=stats.get("generated_at"))
     build_collections(out, apps)
     build_downloads_page(out)
+    build_courses_page(out)
     build_legal_pages(out)
     build_seo_files(out, apps)
     prerender(out)

@@ -70,6 +70,7 @@ def rebuild(out):
     bs.build_feed(docs, items, generated_at=stats.get("generated_at"))
     bs.build_collections(docs, items)
     bs.build_downloads_page(docs)
+    bs.build_courses_page(docs)
     bs.build_legal_pages(docs)
     n_urls = bs.build_seo_files(docs, items)
     bs.prerender(docs)

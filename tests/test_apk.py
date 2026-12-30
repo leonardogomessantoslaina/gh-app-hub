@@ -980,6 +980,49 @@ class MultiPlatformDesktop(unittest.TestCase):
                 sm = f.read()
             self.assertIn("/downloads/", sm)
 
+    def test_ai_courses_page_and_bottom_nav(self):
+        import courses_catalog as cc
+        items = cc.get_all_courses([
+            {
+                "full_name": "demo/ai-course-free",
+                "name": "ai-course-free",
+                "description": "Complete AI tutorial and course for beginners",
+                "stars": 5000,
+                "html_url": "https://github.com/demo/ai-course-free",
+            }
+        ])
+        self.assertGreaterEqual(len(items), 45)
+        self.assertTrue(any(c["price_type"] == "free_cert" for c in items))
+        self.assertTrue(any(c["price_type"] == "paid" for c in items))
+        self.assertTrue(any(c["kind"] == "certificacao" for c in items))
+        self.assertTrue(any(c.get("repo") == "demo/ai-course-free" for c in items))
+
+        with tempfile.TemporaryDirectory() as out:
+            stats = {"apps": 1, "stars": 320, "new_7d": 1, "langs": []}
+            bs.build_index(out, stats, [self.DESKTOP_APP])
+            bs.build_assets(out)
+            n = bs.build_courses_page(out, ai_items=[])
+            bs.build_seo_files(out, [self.DESKTOP_APP], ai_items=[])
+            self.assertGreaterEqual(n, 45)
+            self.assertTrue(os.path.isfile(os.path.join(out, "courses_site.js")))
+            self.assertTrue(os.path.isfile(os.path.join(out, "data", "courses.json")))
+
+            with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
+                idx = f.read()
+            self.assertIn('cursos-ia/index.html', idx)
+            self.assertIn('Cursos IA', idx)
+
+            with open(os.path.join(out, "cursos-ia", "index.html"), encoding="utf-8") as f:
+                ch = f.read()
+            self.assertIn('id="courses-grid"', ch)
+            self.assertIn('AI-900', ch)
+            self.assertIn('AIF-C01', ch)
+            self.assertIn('ENAP', ch)
+
+            with open(os.path.join(out, "sitemap.xml"), encoding="utf-8") as f:
+                sm = f.read()
+            self.assertIn("/cursos-ia/", sm)
+
 
 if __name__ == "__main__":
     unittest.main()
