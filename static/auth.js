@@ -2,6 +2,10 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {
   getAuth,
+  initializeAuth,
+  indexedDBLocalPersistence,
+  browserLocalPersistence,
+  browserPopupRedirectResolver,
   onAuthStateChanged,
   GoogleAuthProvider,
   GithubAuthProvider,
@@ -304,7 +308,14 @@ async function ensureFirebase() {
       throw new Error("Incomplete Firebase config");
     }
     const app = initializeApp(cfg);
-    auth = getAuth(app);
+    try {
+      auth = initializeAuth(app, {
+        persistence: [indexedDBLocalPersistence, browserLocalPersistence],
+        popupRedirectResolver: browserPopupRedirectResolver,
+      });
+    } catch (e) {
+      auth = getAuth(app);
+    }
     db = cfg.firestoreDatabaseId
       ? getFirestore(app, cfg.firestoreDatabaseId)
       : getFirestore(app);
@@ -336,32 +347,67 @@ function normalizeLocalhostForOAuth() {
   return false;
 }
 
-async function signInWithOAuth(providerName) {
+function isEmbeddedWebView() {
+  const ua = navigator.userAgent || "";
+  return Boolean(window.AndroidHub) || /;\s*wv\)|GitHubAppHub\/|FBAN|FBAV|Instagram|Line\//i.test(ua);
+}
+
+function signInWithOAuth(providerName) {
   if (normalizeLocalhostForOAuth()) return;
-  const ready = await ensureFirebase();
-  if (!ready || !auth) {
-    setAuthMessage("Serviço de login indisponível no momento.", true);
+  if (isEmbeddedWebView()) {
+    setAuthMessage(
+      "O Google/GitHub bloqueia login por pop-up dentro de WebView do app. Use E-mail e senha logo abaixo (funciona direto no app) ou abra no navegador:",
+      true,
+      true
+    );
+    $("#auth-email")?.focus();
     return;
   }
-  setAuthMessage("");
   const provider = providerName === "github"
     ? new GithubAuthProvider()
     : new GoogleAuthProvider();
   if (providerName === "google") {
     provider.setCustomParameters({ prompt: "select_account" });
   }
-  try {
-    const cred = await signInWithPopup(auth, provider);
-    const dlg = $("#auth-dialog");
-    if (dlg && dlg.open) dlg.close();
-    const who = (cred.user && (cred.user.displayName || cred.user.email)) || "sua conta";
-    toast(`Bem-vindo(a), ${who}! Biblioteca sincronizada na nuvem.`);
-  } catch (err) {
-    const code = (err && err.code) || "";
-    const needsBrowser = window.self !== window.top
-      || Boolean(window.AndroidHub)
-      || ["auth/popup-blocked", "auth/popup-closed-by-user", "auth/cancelled-popup-request", "auth/unauthorized-domain"].includes(code);
-    setAuthMessage(friendlyAuthError(err), true, needsBrowser);
+  setAuthMessage("");
+
+  const runPopup = () => {
+    // Chama signInWithPopup de forma síncrona no gesto do clique (evita bloqueio de pop-up e perda de sessionStorage)
+    signInWithPopup(auth, provider, browserPopupRedirectResolver)
+      .then((cred) => {
+        const dlg = $("#auth-dialog");
+        if (dlg && dlg.open) dlg.close();
+        const who = (cred.user && (cred.user.displayName || cred.user.email)) || "sua conta";
+        toast(`Bem-vindo(a), ${who}! Biblioteca sincronizada na nuvem.`);
+      })
+      .catch((err) => {
+        const code = (err && err.code) || "";
+        const msg = String((err && err.message) || "");
+        const isStorageErr = /missing initial state|sessionStorage|storage-partitioned/i.test(msg);
+        if (isStorageErr) {
+          setAuthMessage(
+            "Seu navegador bloqueou o armazenamento temporário do pop-up. Permita cookies de terceiros para este site ou entre usando E-mail e senha abaixo.",
+            true,
+            true
+          );
+          return;
+        }
+        const needsBrowser = window.self !== window.top
+          || ["auth/popup-blocked", "auth/popup-closed-by-user", "auth/cancelled-popup-request", "auth/unauthorized-domain"].includes(code);
+        setAuthMessage(friendlyAuthError(err), true, needsBrowser);
+      });
+  };
+
+  if (auth) {
+    runPopup();
+  } else {
+    ensureFirebase().then((ready) => {
+      if (!ready || !auth) {
+        setAuthMessage("Serviço de login indisponível no momento.", true);
+        return;
+      }
+      runPopup();
+    });
   }
 }
 
@@ -529,12 +575,8 @@ window.addEventListener("hub:favs-changed", (e) => {
 function bootAuth() {
   setupAuthDialog();
   updateAuthUI(null);
-  // Inicializa Firebase em idle para não impactar a 1ª pintura no 3G/4G/5G
-  if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(() => { ensureFirebase(); }, { timeout: 2500 });
-  } else {
-    setTimeout(() => { ensureFirebase(); }, 1200);
-  }
+  // Inicializa Firebase imediatamente para manter auth pronto de forma síncrona no clique do pop-up OAuth
+  ensureFirebase();
 }
 
 if (document.readyState === "loading") {
