@@ -1229,6 +1229,618 @@ CURATED_AI_COURSES: list[dict[str, Any]] = [
         "duration": "Contínuo",
         "featured": False,
     },
+
+    # ═══════════════════════════════════════════════════════════════════════════
+    # EXPANSÃO BRASIL & PORTUGUÊS (FGV, Sebrae, IFRS, USP, Ada Tech, Reactor)
+    # ═══════════════════════════════════════════════════════════════════════════
+    {
+        "id": "fgv-cursos-gratuitos-ia",
+        "title": "FGV Educação Executiva — Cursos Gratuitos de IA, Dados e Regulação",
+        "provider": "FGV (Fundação Getulio Vargas)",
+        "domain": "educacao-executiva.fgv.br",
+        "url": "https://educacao-executiva.fgv.br/cursos/gratuitos",
+        "summary": "Mais de 200 cursos online gratuitos da FGV incluindo Tecnologia, Ciência de Dados, Inteligência Artificial e Regulação de IA, com declaração gratuita.",
+        "price_type": "free_cert",
+        "price_label": "100% Grátis + Declaração FGV",
+        "kind": "curso",
+        "level": "iniciante",
+        "lang": "pt",
+        "topic": "negocios",
+        "duration": "5h a 30h",
+        "featured": True,
+    },
+    {
+        "id": "sebrae-ia-negocios",
+        "title": "Sebrae — Inteligência Artificial para Negócios e Empreendedores",
+        "provider": "Sebrae",
+        "domain": "sebrae.com.br",
+        "url": "https://sebrae.com.br/sites/PortalSebrae/cursosonline",
+        "summary": "Capacitação gratuita do Sebrae em português sobre uso prático de IA em vendas, atendimento, marketing e produtividade, com certificado.",
+        "price_type": "free_cert",
+        "price_label": "100% Grátis + Certificado Sebrae",
+        "kind": "curso",
+        "level": "iniciante",
+        "lang": "pt",
+        "topic": "negocios",
+        "duration": "4h a 15h",
+        "featured": True,
+    },
+    {
+        "id": "ifrs-mooc-cursos-abertos",
+        "title": "IFRS Moodle — Cursos Abertos Gratuitos de Tecnologia e IA",
+        "provider": "Instituto Federal (IFRS)",
+        "domain": "moodle.ifrs.edu.br",
+        "url": "https://moodle.ifrs.edu.br/",
+        "summary": "Plataforma pública do Instituto Federal com dezenas de cursos EAD abertos (Python, Lógica, Banco de Dados, IA) com certificado federal gratuito.",
+        "price_type": "free_cert",
+        "price_label": "100% Grátis + Certificado Federal",
+        "kind": "curso",
+        "level": "iniciante",
+        "lang": "pt",
+        "topic": "dev",
+        "duration": "20h a 60h",
+        "featured": False,
+    },
+    {
+        "id": "usp-coursera-ciencia-dados",
+        "title": "USP (Universidade de São Paulo) — Ciência de Dados e Python no Coursera",
+        "provider": "USP · Coursera",
+        "domain": "coursera.org",
+        "url": "https://www.coursera.org/usp",
+        "summary": "Cursos oficiais da USP em português cobrindo Programação em Python, Ciência de Dados e fundamentos computacionais para IA.",
+        "price_type": "freemium",
+        "price_label": "Ouvinte grátis · Certificado pago/auxílio",
+        "kind": "curso",
+        "level": "iniciante",
+        "lang": "pt",
+        "topic": "ml",
+        "duration": "20h a 40h",
+        "featured": False,
+    },
+    {
+        "id": "microsoft-reactor-br",
+        "title": "Microsoft Reactor Brasil — Workshops e Treinamentos Ao Vivo de IA",
+        "provider": "Microsoft Reactor (BR)",
+        "domain": "developer.microsoft.com",
+        "url": "https://developer.microsoft.com/pt-br/reactor/",
+        "summary": "Sessões práticas gratuitas em português com especialistas da Microsoft sobre Agentes, Azure OpenAI, GitHub Copilot e prep para provas.",
+        "price_type": "free",
+        "price_label": "100% Gratuito",
+        "kind": "trilha",
+        "level": "intermediario",
+        "lang": "pt",
+        "topic": "llms",
+        "duration": "Workshops 1h–3h",
+        "featured": False,
+    },
+    {
+        "id": "ada-tech-bolsas-ia",
+        "title": "Ada Tech — Trilhas e Bolsas Gratuitas de Dados, Python e IA",
+        "provider": "Ada Tech (BR)",
+        "domain": "ada.tech",
+        "url": "https://ada.tech/",
+        "summary": "Cursos gratuitos e programas de bolsas patrocinados por grandes empresas brasileiras em Engenharia de Dados, Python e IA.",
+        "price_type": "free_cert",
+        "price_label": "Cursos e bolsas gratuitos c/ certificado",
+        "kind": "trilha",
+        "level": "iniciante",
+        "lang": "pt",
+        "topic": "dev",
+        "duration": "10h a 120h",
+        "featured": False,
+    },
+    {
+        "id": "ebac-ia-dados",
+        "title": "EBAC — Profissão Engenheiro de IA, Dados & Machine Learning",
+        "provider": "EBAC (BR)",
+        "domain": "ebaconline.com.br",
+        "url": "https://ebaconline.com.br/cursos/dados",
+        "summary": "Cursos profissionalizantes pagos em português com tutoria individual e projetos práticos de Ciência de Dados e IA.",
+        "price_type": "paid",
+        "price_label": "Curso pago (parcelado em R$)",
+        "kind": "trilha",
+        "level": "intermediario",
+        "lang": "pt",
+        "topic": "ml",
+        "duration": "6 a 10 meses",
+        "featured": False,
+    },
+
+    # ═══════════════════════════════════════════════════════════════════════════
+    # EXPANSÃO ACADEMIAS & CERTIFICAÇÕES GLOBAIS (2026)
+    # ═══════════════════════════════════════════════════════════════════════════
+    {
+        "id": "github-copilot-gh-300",
+        "title": "GitHub Copilot Certification (GH-300) — Microsoft Learn",
+        "provider": "GitHub · Microsoft Learn",
+        "domain": "github.com",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/",
+        "summary": "Certificação oficial do GitHub Copilot avaliando engenharia de prompt, produtividade de código, privacidade, segurança e IA responsável.",
+        "price_type": "freemium",
+        "price_label": "Trilha oficial grátis · Prova ~US$ 99",
+        "kind": "certificacao",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "dev",
+        "duration": "12h estudo + Prova",
+        "exam_code": "GH-300",
+        "featured": True,
+    },
+    {
+        "id": "ms-cert-dp-100",
+        "title": "Microsoft Certified: Azure Data Scientist Associate (DP-100)",
+        "provider": "Microsoft Learn",
+        "domain": "learn.microsoft.com",
+        "url": "https://learn.microsoft.com/pt-br/credentials/certifications/azure-data-scientist/",
+        "summary": "Certificação oficial focada em treinar, avaliar e implantar modelos de Machine Learning e LLMs no Azure Machine Learning e MLflow.",
+        "price_type": "freemium",
+        "price_label": "Trilha grátis · Prova ~US$ 165",
+        "kind": "certificacao",
+        "level": "intermediario",
+        "lang": "pt",
+        "topic": "ml",
+        "duration": "Prova 100 min",
+        "exam_code": "DP-100",
+        "featured": False,
+    },
+    {
+        "id": "langchain-academy-lcae",
+        "title": "LangChain Academy — LangChain, LangGraph, Deep Agents & LCAE",
+        "provider": "LangChain",
+        "domain": "langchain.com",
+        "url": "https://academy.langchain.com/",
+        "summary": "Todos os cursos oficiais de LangChain, LangGraph, Deep Agents e LangSmith são 100% gratuitos; certificação paga opcional (LCAE).",
+        "price_type": "freemium",
+        "price_label": "Cursos 100% grátis · Certificação LCAE paga",
+        "kind": "trilha",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "llms",
+        "duration": "4h a 15h",
+        "exam_code": "LCAE",
+        "featured": True,
+    },
+    {
+        "id": "llamaindex-courses",
+        "title": "LlamaIndex — Cursos Gratuitos de RAG, Documentos e Agentes",
+        "provider": "LlamaIndex",
+        "domain": "llamaindex.ai",
+        "url": "https://docs.llamaindex.ai/en/stable/getting_started/starter_example/",
+        "summary": "Guias práticos e tutoriais oficiais gratuitos para construir pipelines de RAG avançado, indexação de documentos e agentes workflows.",
+        "price_type": "free",
+        "price_label": "100% Gratuito",
+        "kind": "trilha",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "llms",
+        "duration": "Autodidata",
+        "featured": False,
+    },
+    {
+        "id": "mongodb-ai-rag-cert",
+        "title": "MongoDB University — Vector Search, RAG & AI Agents",
+        "provider": "MongoDB University",
+        "domain": "mongodb.com",
+        "url": "https://learn.mongodb.com/",
+        "summary": "Cursos gratuitos oficiais com badges verificáveis sobre bancos vetoriais, busca semântica e aplicações de IA com RAG em produção.",
+        "price_type": "free_cert",
+        "price_label": "100% Grátis + Badge Oficial",
+        "kind": "trilha",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "dev",
+        "duration": "4h a 12h",
+        "featured": False,
+    },
+    {
+        "id": "neo4j-graphacademy-llm",
+        "title": "Neo4j GraphAcademy — LLMs, GraphRAG & Knowledge Graphs",
+        "provider": "Neo4j GraphAcademy",
+        "domain": "neo4j.com",
+        "url": "https://graphacademy.neo4j.com/categories/llms/",
+        "summary": "Cursos gratuitos práticos com certificado oficial ensinando a combinar LLMs com Grafos de Conhecimento (GraphRAG) para reduzir alucinações.",
+        "price_type": "free_cert",
+        "price_label": "100% Grátis + Certificado Neo4j",
+        "kind": "curso",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "llms",
+        "duration": "4h a 8h",
+        "featured": False,
+    },
+    {
+        "id": "wandb-ai-courses",
+        "title": "Weights & Biases (W&B) — MLOps, LLM Evals & Fine-Tuning",
+        "provider": "Weights & Biases",
+        "domain": "wandb.ai",
+        "url": "https://www.wandb.courses/",
+        "summary": "Academia gratuita de referência em engenharia de IA: avaliação de LLMs (Evals), rastreamento de experimentos, agentes e MLOps com certificado.",
+        "price_type": "free_cert",
+        "price_label": "100% Grátis + Certificado W&B",
+        "kind": "curso",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "cloud",
+        "duration": "3h a 10h",
+        "featured": True,
+    },
+    {
+        "id": "cohere-llm-university",
+        "title": "Cohere LLM University — Embeddings, RAG e Modelos de Linguagem",
+        "provider": "Cohere",
+        "domain": "cohere.com",
+        "url": "https://cohere.com/llmu",
+        "summary": "Currículo gratuito estruturado cobrindo funcionamento de Transformers, embeddings semânticos, busca híbrida, RAG e agentes.",
+        "price_type": "free",
+        "price_label": "100% Gratuito",
+        "kind": "curso",
+        "level": "iniciante",
+        "lang": "en",
+        "topic": "llms",
+        "duration": "10h",
+        "featured": False,
+    },
+    {
+        "id": "pinecone-learn-rag",
+        "title": "Pinecone Learn — Vector Databases, Embeddings & RAG",
+        "provider": "Pinecone",
+        "domain": "pinecone.io",
+        "url": "https://www.pinecone.io/learn/",
+        "summary": "Biblioteca gratuita de aulas e notebooks sobre busca vetorial, chunking, embeddings multimodais e arquitetura RAG escalável.",
+        "price_type": "free",
+        "price_label": "100% Gratuito",
+        "kind": "trilha",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "llms",
+        "duration": "Autodidata",
+        "featured": False,
+    },
+    {
+        "id": "salesforce-ai-associate",
+        "title": "Salesforce Trailhead — AI Associate & Agentforce Specialist",
+        "provider": "Salesforce Trailhead",
+        "domain": "salesforce.com",
+        "url": "https://trailhead.salesforce.com/credentials/aiassociate",
+        "summary": "Trilhas gratuitas gamificadas no Trailhead e certificações corporativas em IA aplicada a CRM, dados e agentes empresariais.",
+        "price_type": "freemium",
+        "price_label": "Trailhead grátis · Prova US$ 75–200",
+        "kind": "certificacao",
+        "level": "iniciante",
+        "lang": "multi",
+        "topic": "negocios",
+        "duration": "Trilha + Prova",
+        "exam_code": "SF-AI",
+        "featured": False,
+    },
+    {
+        "id": "sap-business-ai",
+        "title": "SAP Learning — Business AI & Generative AI on SAP BTP",
+        "provider": "SAP Learning",
+        "domain": "learning.sap.com",
+        "url": "https://learning.sap.com/",
+        "summary": "Trilhas gratuitas oficiais da SAP sobre IA empresarial, Joule e integração de LLMs em ERPs, com opção de certificação oficial.",
+        "price_type": "freemium",
+        "price_label": "Conteúdo grátis · Exame pago",
+        "kind": "trilha",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "negocios",
+        "duration": "10h a 25h",
+        "featured": False,
+    },
+    {
+        "id": "snowflake-genai-cert",
+        "title": "Snowflake University — SnowPro GenAI & Cortex AI",
+        "provider": "Snowflake",
+        "domain": "snowflake.com",
+        "url": "https://learn.snowflake.com/",
+        "summary": "Treinamentos oficiais com badges em Snowflake Cortex AI, SQL + LLMs, pipelines de dados e certificação profissional.",
+        "price_type": "freemium",
+        "price_label": "Badges grátis · Certificação paga",
+        "kind": "certificacao",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "cloud",
+        "duration": "15h+",
+        "featured": False,
+    },
+    {
+        "id": "pytorch-official-tutorials",
+        "title": "PyTorch Official Tutorials — Deep Learning, LLMs e Visão",
+        "provider": "PyTorch / Linux Foundation",
+        "domain": "pytorch.org",
+        "url": "https://pytorch.org/tutorials/",
+        "summary": "Tutoriais oficiais gratuitos mantidos pela comunidade PyTorch: tensores, redes neurais, torch.compile, quantização e treinamento distribuído.",
+        "price_type": "free",
+        "price_label": "100% Gratuito",
+        "kind": "trilha",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "ml",
+        "duration": "Autodidata",
+        "featured": False,
+    },
+    {
+        "id": "intel-openvino-ai",
+        "title": "Intel AI Academy — Edge AI, OpenVINO & Otimização em CPU",
+        "provider": "Intel",
+        "domain": "intel.com",
+        "url": "https://www.intel.com/content/www/us/en/developer/tools/openvino-toolkit/overview.html",
+        "summary": "Materiais e workshops gratuitos para rodar e otimizar LLMs, visão computacional e Edge AI em CPUs e NPUs.",
+        "price_type": "free",
+        "price_label": "100% Gratuito",
+        "kind": "trilha",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "dev",
+        "duration": "Autodidata",
+        "featured": False,
+    },
+    {
+        "id": "stanford-cs231n",
+        "title": "Stanford CS231n — Deep Learning for Computer Vision",
+        "provider": "Stanford University",
+        "domain": "stanford.edu",
+        "url": "https://cs231n.stanford.edu/",
+        "summary": "Curso clássico mundial de Visão Computacional com Deep Learning: CNNs, ViTs, detecção de objetos, segmentação e modelos de difusão.",
+        "price_type": "free",
+        "price_label": "100% Gratuito (material aberto)",
+        "kind": "curso",
+        "level": "avancado",
+        "lang": "en",
+        "topic": "generativa",
+        "duration": "Semestral",
+        "featured": False,
+    },
+    {
+        "id": "stanford-cs336",
+        "title": "Stanford CS336 — Language Modeling from Scratch",
+        "provider": "Stanford University",
+        "domain": "stanford.edu",
+        "url": "https://stanford-cs336.github.io/spring2025/",
+        "summary": "Curso avançado aberto de Stanford ensinando engenharia real de pré-treinamento, paralelismo em GPU, dados e escalonamento de LLMs.",
+        "price_type": "free",
+        "price_label": "100% Gratuito (material aberto)",
+        "kind": "curso",
+        "level": "avancado",
+        "lang": "en",
+        "topic": "llms",
+        "duration": "Semestral",
+        "featured": True,
+    },
+    {
+        "id": "berkeley-cs188",
+        "title": "UC Berkeley CS188 — Introduction to Artificial Intelligence",
+        "provider": "UC Berkeley",
+        "domain": "berkeley.edu",
+        "url": "https://inst.eecs.berkeley.edu/~cs188/",
+        "summary": "Disciplina clássica de IA com projetos práticos do Pac-Man cobrindo busca heurística, agentes, inferência probabilística e RL.",
+        "price_type": "free",
+        "price_label": "100% Gratuito (material aberto)",
+        "kind": "curso",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "ml",
+        "duration": "Semestral",
+        "featured": False,
+    },
+    {
+        "id": "fsdl-full-stack-dl",
+        "title": "Full Stack Deep Learning (LLM Bootcamp & Produção)",
+        "provider": "Full Stack Deep Learning",
+        "domain": "fullstackdeeplearning.com",
+        "url": "https://fullstackdeeplearning.com/",
+        "summary": "Aulas gratuitas focadas em levar projetos de IA e LLMs do notebook para produção: dados, testes, UX, custos e monitoramento.",
+        "price_type": "free",
+        "price_label": "100% Gratuito",
+        "kind": "trilha",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "cloud",
+        "duration": "20h",
+        "featured": False,
+    },
+    {
+        "id": "deepmind-ucl-rl",
+        "title": "DeepMind & UCL — Reinforcement Learning Lecture Series",
+        "provider": "Google DeepMind · UCL",
+        "domain": "deepmind.google",
+        "url": "https://www.deepmind.com/learning-resources/reinforcement-learning-lecture-series-2021",
+        "summary": "Série oficial gratuita de aulas de Aprendizado por Reforço ministrada por pesquisadores da DeepMind (David Silver e equipe).",
+        "price_type": "free",
+        "price_label": "100% Gratuito",
+        "kind": "curso",
+        "level": "avancado",
+        "lang": "en",
+        "topic": "ml",
+        "duration": "13 aulas",
+        "featured": False,
+    },
+    {
+        "id": "building-ai-helsinki",
+        "title": "Building AI (Universidade de Helsinki — Continuação prática)",
+        "provider": "University of Helsinki",
+        "domain": "elementsofai.com",
+        "url": "https://buildingai.elementsofai.com/",
+        "summary": "Segundo módulo do Elements of AI com exercícios práticos de algoritmos, probabilidade e redes neurais (com opções sem código e em Python).",
+        "price_type": "freemium",
+        "price_label": "Curso grátis · Certificado pago opcional",
+        "kind": "curso",
+        "level": "intermediario",
+        "lang": "multi",
+        "topic": "ml",
+        "duration": "50h",
+        "featured": False,
+    },
+    {
+        "id": "vanderbilt-prompt-eng",
+        "title": "Prompt Engineering for ChatGPT (Vanderbilt University)",
+        "provider": "Vanderbilt · Coursera",
+        "domain": "coursera.org",
+        "url": "https://www.coursera.org/learn/prompt-engineering",
+        "summary": "Um dos cursos mais avaliados do mundo sobre padrões profissionais de engenharia de prompt, automação e raciocínio passo a passo.",
+        "price_type": "freemium",
+        "price_label": "Auditoria grátis · Certificado Coursera",
+        "kind": "curso",
+        "level": "iniciante",
+        "lang": "multi",
+        "topic": "fundamentos",
+        "duration": "18h",
+        "featured": False,
+    },
+    {
+        "id": "iapp-aigp-cert",
+        "title": "IAPP AIGP — Artificial Intelligence Governance Professional",
+        "provider": "IAPP",
+        "domain": "iapp.org",
+        "url": "https://iapp.org/certify/aigp/",
+        "summary": "Principal certificação global de Governança, Compliance, Privacidade, EU AI Act e Gestão de Riscos de Inteligência Artificial.",
+        "price_type": "paid",
+        "price_label": "Exame oficial ~US$ 550",
+        "kind": "certificacao",
+        "level": "avancado",
+        "lang": "en",
+        "topic": "negocios",
+        "duration": "Prova 180 min",
+        "exam_code": "AIGP",
+        "featured": True,
+    },
+    {
+        "id": "pmi-cpmai-cert",
+        "title": "PMI CPMAI — Cognitive Project Management for AI",
+        "provider": "PMI (Project Management Institute)",
+        "domain": "pmi.org",
+        "url": "https://www.pmi.org/certifications/ai-project-management-cpmai",
+        "summary": "Certificação do PMI para gerentes de projetos e líderes conduzirem iniciativas corporativas de IA e Dados de ponta a ponta.",
+        "price_type": "paid",
+        "price_label": "Treinamento + Prova PMI (pago)",
+        "kind": "certificacao",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "negocios",
+        "duration": "Trilha + Exame",
+        "exam_code": "CPMAI",
+        "featured": False,
+    },
+    {
+        "id": "tutorials-dojo-simulados",
+        "title": "Tutorials Dojo — Simulados AWS AIF-C01, Azure AI-900 e GCP ML",
+        "provider": "Tutorials Dojo",
+        "domain": "tutorialsdojo.com",
+        "url": "https://portal.tutorialsdojo.com/",
+        "summary": "Plataforma referência mundial em simulados cronometrados com explicações detalhadas para aprovação em provas de Cloud & IA.",
+        "price_type": "paid",
+        "price_label": "Simulados a partir de ~US$ 15",
+        "kind": "simulado",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "cloud",
+        "duration": "Simulados 65+ questões",
+        "exam_code": "AIF-C01/AI-900",
+        "featured": False,
+    },
+    {
+        "id": "whizlabs-ai-labs",
+        "title": "Whizlabs — Simulados e Sandboxes de Provas de IA (AWS/Azure/GCP)",
+        "provider": "Whizlabs",
+        "domain": "whizlabs.com",
+        "url": "https://www.whizlabs.com/",
+        "summary": "Banco de questões comentadas e laboratórios sandbox para treinar antes das provas oficiais de certificação de IA em nuvem.",
+        "price_type": "paid",
+        "price_label": "Planos pagos (com testes grátis)",
+        "kind": "simulado",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "cloud",
+        "duration": "Simulados + Labs",
+        "featured": False,
+    },
+
+    # ═══════════════════════════════════════════════════════════════════════════
+    # DESTAQUES DA COMUNIDADE & ACADEMIAS GRATUITAS (2026)
+    # ═══════════════════════════════════════════════════════════════════════════
+    {
+        "id": "cursoemvideo-ia-40h",
+        "title": "Curso Grátis de Inteligência Artificial [40 HORAS] — Gustavo Guanabara",
+        "provider": "Curso em Vídeo (BR)",
+        "domain": "cursoemvideo.com",
+        "url": "https://www.cursoemvideo.com/curso/curso-gratis-de-inteligencia-artificial/",
+        "summary": "Curso completo e didático em português (40 horas) do Curso em Vídeo sobre fundamentos de IA, ferramentas práticas e produtividade (certificado opcional).",
+        "price_type": "freemium",
+        "price_label": "100% Grátis · Certificado opcional",
+        "kind": "curso",
+        "level": "iniciante",
+        "lang": "pt",
+        "topic": "fundamentos",
+        "duration": "40h",
+        "featured": True,
+    },
+    {
+        "id": "timson-ai-academy-courses",
+        "title": "Timson AI Academy — 20 Cursos Gratuitos de IA (Sem Cadastro)",
+        "provider": "Timson AI Academy",
+        "domain": "timsonaiacademy.com",
+        "url": "https://timsonaiacademy.com/academy/",
+        "summary": "20 cursos gratuitos e 5 trilhas completas sem precisar criar conta: Python para IA, Alfabetização em IA, GenAI, Agentes, Fine-Tuning e Governança.",
+        "price_type": "free",
+        "price_label": "100% Gratuito (sem cadastro)",
+        "kind": "trilha",
+        "level": "iniciante",
+        "lang": "en",
+        "topic": "fundamentos",
+        "duration": "20 cursos + 5 trilhas",
+        "featured": True,
+    },
+    {
+        "id": "timson-ai-mock-exams",
+        "title": "Timson AI Academy — 30 Simulados Gratuitos de Certificação em IA",
+        "provider": "Timson AI Academy",
+        "domain": "timsonaiacademy.com",
+        "url": "https://timsonaiacademy.com/",
+        "summary": "Coleção gratuita com 30 simulados práticos de preparação para exames de certificação em Inteligência Artificial, Cloud AI e Governança.",
+        "price_type": "free",
+        "price_label": "100% Gratuito (30 simulados)",
+        "kind": "simulado",
+        "level": "intermediario",
+        "lang": "en",
+        "topic": "cloud",
+        "duration": "30 simulados",
+        "featured": True,
+    },
+    {
+        "id": "claude-academy-code-101",
+        "title": "Claude Code 101 & Build with Claude — Academia Claude (Anthropic)",
+        "provider": "Anthropic · Claude Academy",
+        "domain": "academy.claude.com",
+        "url": "https://academy.claude.com/courses/claude-code-101",
+        "summary": "Curso oficial gratuito da Anthropic ensinando fluxo agêntico (Explore → Plan → Code → Commit), CLAUDE.md, subagentes, skills, MCP e hooks com certificado.",
+        "price_type": "free_cert",
+        "price_label": "100% Grátis + Certificado Oficial",
+        "kind": "curso",
+        "level": "iniciante",
+        "lang": "en",
+        "topic": "dev",
+        "duration": "12 aulas (1.5h)",
+        "featured": True,
+    },
+    {
+        "id": "effelima-agentic-learning-lab",
+        "title": "Agentic Learning Lab — Aprenda Engenharia de Agentes (PT-BR)",
+        "provider": "INTNT Labs · effelima (GitHub)",
+        "domain": "github.com",
+        "repo": "effelima/agentic-learning-lab",
+        "url": "https://github.com/effelima/agentic-learning-lab",
+        "summary": "Laboratório gratuito e aberto em português (8 módulos práticos): RAG, GraphRAG, Memória, Avaliação de Agentes, Loops/Grafos e Engenharia de Harness.",
+        "price_type": "free",
+        "price_label": "100% Gratuito (Open Source PT-BR)",
+        "kind": "opensource",
+        "level": "intermediario",
+        "lang": "pt",
+        "topic": "llms",
+        "duration": "8 módulos práticos",
+        "featured": True,
+    },
 ]
 
 _EDU_RE = re.compile(
@@ -1254,29 +1866,77 @@ def _infer_topic(text: str) -> str:
     return "dev"
 
 
-def get_all_courses(ai_items: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
-    """Retorna todos os cursos curados + repositórios educacionais descobertos no catálogo de IA."""
+def _decorate(c: dict[str, Any]) -> dict[str, Any]:
+    c["price_tag"] = PRICE_META.get(c.get("price_type", "free"), ("🆓 Gratuito", "free"))[0]
+    c["kind_lbl"] = KIND_META.get(c.get("kind", "curso"), "📚 Curso")
+    c["level_lbl"] = LEVEL_META.get(c.get("level", "iniciante"), "🟢 Iniciante")
+    c["lang_lbl"] = LANG_META.get(c.get("lang", "en"), "🌍 Multilíngue")
+    c["topic_lbl"] = TOPIC_META.get(c.get("topic", "dev"), "🤖 IA")
+    return c
+
+
+def get_all_courses(ai_items: list[dict[str, Any]] | None = None, state_path: str | None = None) -> list[dict[str, Any]]:
+    """Retorna cursos curados + acervo contínuo (courses_state.json) + repos educacionais do catálogo de IA."""
+    import json
+    import os
+
     by_repo: dict[str, dict[str, Any]] = {}
     for it in (ai_items or []):
         full = str(it.get("full_name") or "").strip().lower()
         if full:
             by_repo[full] = it
 
+    if state_path is None:
+        state_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "courses_state.json")
+    discovered: dict[str, dict[str, Any]] = {}
+    if state_path and os.path.isfile(state_path):
+        try:
+            with open(state_path, encoding="utf-8") as f:
+                st = json.load(f)
+            if isinstance(st, dict) and isinstance(st.get("items"), dict):
+                discovered = st["items"]
+        except Exception:
+            discovered = {}
+
     out: list[dict[str, Any]] = []
     seen_repos: set[str] = set()
+    seen_urls: set[str] = set()
     for base in CURATED_AI_COURSES:
         c = dict(base)
         repo_key = str(c.get("repo") or "").strip().lower()
         if repo_key:
             seen_repos.add(repo_key)
+            if repo_key in discovered and discovered[repo_key].get("stars"):
+                c["stars"] = max(int(c.get("stars") or 0), int(discovered[repo_key].get("stars") or 0))
             if repo_key in by_repo:
-                c["stars"] = int(by_repo[repo_key].get("stars") or 0)
-        c["price_tag"] = PRICE_META.get(c["price_type"], ("🆓 Gratuito", "free"))[0]
-        c["kind_lbl"] = KIND_META.get(c["kind"], "📚 Curso")
-        c["level_lbl"] = LEVEL_META.get(c["level"], "🟢 Iniciante")
-        c["lang_lbl"] = LANG_META.get(c["lang"], "🌍 Multilíngue")
-        c["topic_lbl"] = TOPIC_META.get(c["topic"], "🤖 IA")
-        out.append(c)
+                c["stars"] = max(int(c.get("stars") or 0), int(by_repo[repo_key].get("stars") or 0))
+        url_key = str(c.get("url") or "").strip().lower().rstrip("/")
+        if url_key:
+            seen_urls.add(url_key)
+        out.append(_decorate(c))
+
+    # Mescla acervo continuamente descoberto pelo courses_ingest.py (courses_state.json)
+    disc_list: list[dict[str, Any]] = []
+    for k, raw in discovered.items():
+        rk = str(raw.get("repo") or k).strip().lower()
+        uk = str(raw.get("url") or "").strip().lower().rstrip("/")
+        if (rk and rk in seen_repos) or (uk and uk in seen_urls):
+            continue
+        if rk:
+            seen_repos.add(rk)
+        if uk:
+            seen_urls.add(uk)
+        disc_list.append(_decorate(dict(raw)))
+
+    disc_list.sort(
+        key=lambda x: (
+            1 if x.get("lang") == "pt" else 0,
+            1 if x.get("exam_code") else 0,
+            int(x.get("stars") or 0),
+        ),
+        reverse=True,
+    )
+    out.extend(disc_list)
 
     # Descobre automaticamente repositórios educacionais relevantes já coletados no catálogo de IA
     extra: list[dict[str, Any]] = []
@@ -1287,7 +1947,7 @@ def get_all_courses(ai_items: list[dict[str, Any]] | None = None) -> list[dict[s
         if not full or full.lower() in seen_repos:
             continue
         stars = int(it.get("stars") or 0)
-        if stars < 1000:
+        if stars < 500:
             continue
         name = str(it.get("name") or "")
         desc = str(it.get("description") or "")
@@ -1298,7 +1958,7 @@ def get_all_courses(ai_items: list[dict[str, Any]] | None = None) -> list[dict[s
         topic = _infer_topic(blob)
         level = "iniciante" if re.search(r"beginner|intro|zero|guide", blob, re.I) else "intermediario"
         lang = "pt" if re.search(r"\b(portugues|pt-br|brasil)\b", blob, re.I) else "en"
-        extra.append({
+        extra.append(_decorate({
             "id": "gh-" + re.sub(r"[^a-z0-9]+", "-", full.lower()).strip("-"),
             "title": name,
             "provider": f"{full.split('/')[0]} (GitHub)",
@@ -1315,13 +1975,9 @@ def get_all_courses(ai_items: list[dict[str, Any]] | None = None) -> list[dict[s
             "duration": "Autodidata",
             "stars": stars,
             "featured": False,
-            "price_tag": PRICE_META["free"][0],
-            "kind_lbl": KIND_META["opensource"],
-            "level_lbl": LEVEL_META[level],
-            "lang_lbl": LANG_META[lang],
-            "topic_lbl": TOPIC_META[topic],
-        })
+        }))
 
     extra.sort(key=lambda x: -int(x.get("stars") or 0))
-    out.extend(extra[:40])
+    out.extend(extra[:80])
     return out
+

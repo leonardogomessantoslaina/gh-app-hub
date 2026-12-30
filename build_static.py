@@ -2699,37 +2699,32 @@ def build_courses_page(out, ai_items=None):
             f'</div></article>'
         )
 
-    ssr_cards = "".join(_course_card_ssr(c) for c in courses)
-    payload = (
-        json.dumps(courses, ensure_ascii=False, separators=(",", ":"))
-        .replace("</", "<\\/")
-        .replace("<!--", "<\\!--")
-    )
+    ssr_cards = "".join(_course_card_ssr(c) for c in courses[:60])
 
     body = f"""
 <section class="store-head">
   <div class="store-head-top">
     <div>
       <h1>🎓 Cursos, Treinamentos &amp; Certificações de IA</h1>
-      <p class="muted" style="margin:4px 0 0">Catálogo global e brasileiro de cursos gratuitos com certificado, trilhas oficiais de Big Techs, universidades, simulados, provas de certificação e repositórios open source para dominar Inteligência Artificial.</p>
+      <p class="muted" style="margin:4px 0 0">Catálogo global e brasileiro atualizado continuamente a cada 30 min com cursos gratuitos com certificado, trilhas de Big Techs, universidades, simulados, provas de certificação e repositórios open source de Inteligência Artificial.</p>
     </div>
     <div class="store-kpis">
-      <span class="store-kpi"><b>{total_n}</b> recursos</span>
-      <span class="store-kpi"><b>{free_all_n}</b> gratuitos</span>
-      <span class="store-kpi"><b>{free_cert_n}</b> grátis c/ cert.</span>
-      <span class="store-kpi"><b>{cert_n}</b> provas/certs</span>
-      <span class="store-kpi"><b>{pt_n}</b> em PT-BR/multi</span>
+      <span class="store-kpi"><b>{total_n:,}</b> recursos</span>
+      <span class="store-kpi"><b>{free_all_n:,}</b> gratuitos</span>
+      <span class="store-kpi"><b>{free_cert_n:,}</b> grátis c/ cert.</span>
+      <span class="store-kpi"><b>{cert_n:,}</b> provas/certs</span>
+      <span class="store-kpi"><b>{pt_n:,}</b> em PT-BR/multi</span>
     </div>
   </div>
   <div class="course-controls">
     <div class="search-wrap" style="margin-top:12px">
-      <input id="courses-q" type="search" placeholder="Buscar curso, prova (AI-900, AIF-C01), provedor (Google, Microsoft, ENAP, Harvard)..." aria-label="Buscar cursos e certificações de IA">
+      <input id="courses-q" type="search" placeholder="Buscar curso, prova (AI-900, AIF-C01, GH-300), provedor (Google, Microsoft, ENAP, Timson, Harvard)..." aria-label="Buscar cursos e certificações de IA">
       <button type="button" class="btn tiny" id="courses-clear" title="Limpar todos os filtros">Limpar</button>
     </div>
     <div class="pill-row" role="group" aria-label="Filtrar por preço">
       <button type="button" class="pill active" data-c-price="all">Todos</button>
-      <button type="button" class="pill" data-c-price="free_all">🆓 Todos Gratuitos ({free_all_n})</button>
-      <button type="button" class="pill" data-c-price="free_cert">📜 Grátis c/ Certificado ({free_cert_n})</button>
+      <button type="button" class="pill" data-c-price="free_all">🆓 Todos Gratuitos ({free_all_n:,})</button>
+      <button type="button" class="pill" data-c-price="free_cert">📜 Grátis c/ Certificado ({free_cert_n:,})</button>
       <button type="button" class="pill" data-c-price="free">♾️ 100% Gratuito</button>
       <button type="button" class="pill" data-c-price="freemium">🔓 Grátis / Cert. Pago</button>
       <button type="button" class="pill" data-c-price="paid">💳 Pago</button>
@@ -2758,6 +2753,7 @@ def build_courses_page(out, ai_items=None):
     <div class="pill-row" role="group" aria-label="Ordenar cursos">
       <span class="muted" style="font-size:.82rem;align-self:center;margin-right:4px">Ordenar:</span>
       <button type="button" class="pill active" data-c-sort="featured">⭐ Destaques</button>
+      <button type="button" class="pill" data-c-sort="stars">★ Mais estrelados</button>
       <button type="button" class="pill" data-c-sort="free_first">🆓 Gratuitos primeiro</button>
       <button type="button" class="pill" data-c-sort="pt_first">🇧🇷 Português primeiro</button>
       <button type="button" class="pill" data-c-sort="az">A–Z</button>
@@ -2766,13 +2762,15 @@ def build_courses_page(out, ai_items=None):
 </section>
 
 <div class="results-bar">
-  <span id="courses-count" class="muted">{total_n} cursos, treinamentos e certificações de IA</span>
-  <span class="muted" style="font-size:.8rem">Links oficiais verificados · Atualizado automaticamente</span>
+  <span id="courses-count" class="muted">{total_n:,} cursos, treinamentos e certificações de IA</span>
+  <span class="muted" style="font-size:.8rem">Coleta automática contínua a cada 30 min</span>
 </div>
 
 <section id="courses-grid" class="grid">{ssr_cards}</section>
-<script>window.__COURSES_DATA__={payload};</script>
-<script src="../courses_site.js?v=1" defer></script>
+<div style="text-align:center;margin:18px 0 8px">
+  <button id="courses-more" type="button" class="btn tonal" hidden>Carregar mais cursos</button>
+</div>
+<script src="../courses_site.js?v=2" defer></script>
 """
 
     cfg = load_site_config()

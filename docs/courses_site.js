@@ -28,6 +28,7 @@
     return String(n);
   }
 
+  const PAGE_SIZE = 60;
   const state = {
     items: [],
     q: "",
@@ -37,6 +38,7 @@
     lang: "all",
     topic: "all",
     sort: "featured",
+    limit: PAGE_SIZE,
   };
 
   function priceOrder(p) {
@@ -128,14 +130,16 @@
   function sortList(list) {
     const arr = list.slice();
     if (state.sort === "free_first") {
-      arr.sort((a, b) => priceOrder(a.price_type) - priceOrder(b.price_type) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      arr.sort((a, b) => priceOrder(a.price_type) - priceOrder(b.price_type) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.stars || 0) - (a.stars || 0));
     } else if (state.sort === "pt_first") {
       const lr = (l) => (l === "pt" ? 0 : l === "multi" ? 1 : 2);
-      arr.sort((a, b) => lr(a.lang) - lr(b.lang) || priceOrder(a.price_type) - priceOrder(b.price_type));
+      arr.sort((a, b) => lr(a.lang) - lr(b.lang) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.stars || 0) - (a.stars || 0));
+    } else if (state.sort === "stars") {
+      arr.sort((a, b) => (b.stars || 0) - (a.stars || 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
     } else if (state.sort === "az") {
       arr.sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), "pt-BR"));
     } else {
-      arr.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || priceOrder(a.price_type) - priceOrder(b.price_type) || (b.stars || 0) - (a.stars || 0));
+      arr.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.stars || 0) - (a.stars || 0) || priceOrder(a.price_type) - priceOrder(b.price_type));
     }
     return arr;
   }
@@ -143,10 +147,12 @@
   function render() {
     const grid = $("#courses-grid");
     const count = $("#courses-count");
+    const moreBtn = $("#courses-more");
     if (!grid) return;
     const filtered = sortList(state.items.filter(matches));
+    const shown = filtered.slice(0, state.limit);
     if (count) {
-      count.textContent = `${filtered.length.toLocaleString("pt-BR")} de ${state.items.length.toLocaleString("pt-BR")} cursos, treinamentos e certificações de IA`;
+      count.textContent = `${filtered.length.toLocaleString("pt-BR")} de ${state.items.length.toLocaleString("pt-BR")} cursos, treinamentos e certificações de IA (exibindo ${shown.length.toLocaleString("pt-BR")})`;
     }
     if (!filtered.length) {
       grid.innerHTML =
@@ -154,9 +160,17 @@
         '<button type="button" class="btn tiny tonal" id="courses-reset-inline" style="margin-left:8px">Limpar filtros</button></div>';
       const rb = $("#courses-reset-inline");
       if (rb) rb.addEventListener("click", resetFilters);
+      if (moreBtn) moreBtn.hidden = true;
       return;
     }
-    grid.innerHTML = filtered.map(cardHTML).join("");
+    grid.innerHTML = shown.map(cardHTML).join("");
+    if (moreBtn) {
+      const rem = filtered.length - shown.length;
+      moreBtn.hidden = rem <= 0;
+      if (rem > 0) {
+        moreBtn.textContent = `Carregar mais (${Math.min(PAGE_SIZE, rem)} de ${rem.toLocaleString("pt-BR")} restantes)`;
+      }
+    }
   }
 
   function syncButtons() {
@@ -176,6 +190,7 @@
     state.lang = "all";
     state.topic = "all";
     state.sort = "featured";
+    state.limit = PAGE_SIZE;
     const inp = $("#courses-q");
     if (inp) inp.value = "";
     syncButtons();
@@ -203,6 +218,7 @@
         clearTimeout(t);
         t = setTimeout(() => {
           state.q = inp.value;
+          state.limit = PAGE_SIZE;
           render();
         }, 120);
       });
@@ -210,6 +226,7 @@
     $$("[data-c-price]").forEach((b) =>
       b.addEventListener("click", () => {
         state.price = b.dataset.cPrice;
+        state.limit = PAGE_SIZE;
         syncButtons();
         render();
       })
@@ -217,6 +234,7 @@
     $$("[data-c-kind]").forEach((b) =>
       b.addEventListener("click", () => {
         state.kind = b.dataset.cKind;
+        state.limit = PAGE_SIZE;
         syncButtons();
         render();
       })
@@ -224,6 +242,7 @@
     $$("[data-c-level]").forEach((b) =>
       b.addEventListener("click", () => {
         state.level = b.dataset.cLevel;
+        state.limit = PAGE_SIZE;
         syncButtons();
         render();
       })
@@ -231,6 +250,7 @@
     $$("[data-c-lang]").forEach((b) =>
       b.addEventListener("click", () => {
         state.lang = b.dataset.cLang;
+        state.limit = PAGE_SIZE;
         syncButtons();
         render();
       })
@@ -238,6 +258,7 @@
     $$("[data-c-topic]").forEach((b) =>
       b.addEventListener("click", () => {
         state.topic = b.dataset.cTopic;
+        state.limit = PAGE_SIZE;
         syncButtons();
         render();
       })
@@ -245,12 +266,20 @@
     $$("[data-c-sort]").forEach((b) =>
       b.addEventListener("click", () => {
         state.sort = b.dataset.cSort;
+        state.limit = PAGE_SIZE;
         syncButtons();
         render();
       })
     );
     const clr = $("#courses-clear");
     if (clr) clr.addEventListener("click", resetFilters);
+    const moreBtn = $("#courses-more");
+    if (moreBtn) {
+      moreBtn.addEventListener("click", () => {
+        state.limit += PAGE_SIZE;
+        render();
+      });
+    }
   }
 
   async function init() {
@@ -270,7 +299,9 @@
       render();
     } catch (e) {
       const grid = $("#courses-grid");
-      if (grid) grid.innerHTML = '<p class="empty">Não foi possível carregar o catálogo de cursos agora.</p>';
+      if (grid && !grid.children.length) {
+        grid.innerHTML = '<p class="empty">Não foi possível carregar o catálogo de cursos agora.</p>';
+      }
     }
   }
 

@@ -11,7 +11,7 @@ name: Publish catalogue to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'android/**', 'build_static.py', 'publish_static.py', 'site_config.json', 'db.py', 'ingest.py', 'github_api.py', 'ai_ingest.py', 'ai_site.js', 'static_site.js', 'static/style.css', 'static/sw.js', 'ai_state.json', '.github/workflows/pages.yml']
+    paths: ['docs/**', 'android/**', 'build_static.py', 'publish_static.py', 'site_config.json', 'db.py', 'ingest.py', 'github_api.py', 'ai_ingest.py', 'ai_site.js', 'courses_catalog.py', 'courses_ingest.py', 'courses_site.js', 'courses_state.json', 'static_site.js', 'static/style.css', 'static/sw.js', 'ai_state.json', '.github/workflows/pages.yml']
   schedule:
     # a cada 30 minutos: revalida o catálogo contra o GitHub e republica
     - cron: '7,37 * * * *'
@@ -77,6 +77,14 @@ jobs:
           HUB_APK_RECHECK_DAYS: '2'
         run: python ai_ingest.py
 
+      - name: Collect AI courses & certifications (Cursos IA)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HUB_COURSES_BUDGET: '12'
+          HUB_COURSES_PER_PAGE: '100'
+          HUB_COURSES_MAX: '1500'
+        run: python courses_ingest.py
+
       - name: Build static site
         run: python build_static.py --out docs
 
@@ -106,7 +114,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A docs ai_state.json
+          git add -A docs ai_state.json courses_state.json
           git diff --staged --quiet || git commit -m "chore: actualizar catálogo ($(date -u +'%Y-%m-%d %H:%M UTC'))"
           # force-push: o commit automático pode competir com pushes manuais
           # O GitHub Pages publica automaticamente a partir de main/docs (evita corrida com deploy-pages)
