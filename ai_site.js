@@ -214,11 +214,24 @@
       </div></article>`;
   }
 
+  function freeIconUrl(siteUrl) {
+    try {
+      const host = new URL(siteUrl).hostname;
+      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`;
+    } catch (e) {
+      return "";
+    }
+  }
+
   function freeCardHTML(x) {
     const initial = esc((x.name || "A").slice(0, 1).toUpperCase());
+    const icoUrl = freeIconUrl(x.url);
+    const avatar = icoUrl
+      ? `<span class="free-ico-wrap"><img class="free-ico" src="${esc(icoUrl)}" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.parentNode.outerHTML='<span class=\\'app-monogram\\' aria-hidden=\\'true\\'>${initial}</span>'"></span>`
+      : `<span class="app-monogram" aria-hidden="true">${initial}</span>`;
     return `<article class="card">
       <a class="card-top" href="${esc(x.url)}" target="_blank" rel="noopener" title="Abrir ${esc(x.name)} (site oficial)">
-        <span class="app-monogram" aria-hidden="true">${initial}</span>
+        ${avatar}
         <div><h3>${esc(x.name)}</h3><div class="muted">${esc(x.provider)}</div></div>
       </a>
       <p class="desc">${esc(x.desc)}</p>

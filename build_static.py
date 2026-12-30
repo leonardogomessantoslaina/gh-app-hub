@@ -1828,6 +1828,8 @@ def build_ai(out, apk_map=None):
   .tag.hf-tag{color:#a16207}
 }
 .free-limits{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
+.free-ico-wrap{width:46px;height:46px;flex:none;border-radius:12px;background:#ffffff;border:1px solid var(--border);display:grid;place-items:center;padding:5px;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.free-ico{width:100%;height:100%;object-fit:contain;border-radius:7px;display:block}
 </style>
 """
     compact_ai = []
