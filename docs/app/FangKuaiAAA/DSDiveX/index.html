@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>DSDiveX · GitHub App Hub</title>
+<meta name="description" content="DSDiveX: a voice-driven GUI computer-use agent. It drives your computer through rapid, thinking-disabled LLM rounds comparing and contrasting screenshots, with an…">
+<link rel="canonical" href="https://leonardogomessantoslaina.github.io/gh-app-hub/app/FangKuaiAAA/DSDiveX/">
+<meta property="og:site_name" content="GitHub App Hub">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DSDiveX · GitHub App Hub">
+<meta property="og:description" content="DSDiveX: a voice-driven GUI computer-use agent. It drives your computer through rapid, thinking-disabled LLM rounds comparing and contrasting screenshots, with an…">
+<meta property="og:url" content="https://leonardogomessantoslaina.github.io/gh-app-hub/app/FangKuaiAAA/DSDiveX/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/214071140?v=4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DSDiveX · GitHub App Hub">
+<meta name="twitter:description" content="DSDiveX: a voice-driven GUI computer-use agent. It drives your computer through rapid, thinking-disabled LLM rounds comparing and contrasting screenshots, with an…">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/214071140?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DSDiveX","operatingSystem":"Windows, macOS","applicationCategory":"UtilitiesApplication","url":"https://leonardogomessantoslaina.github.io/gh-app-hub/app/FangKuaiAAA/DSDiveX/","description":"DSDiveX: a voice-driven GUI computer-use agent. It drives your computer through rapid, thinking-disabled LLM rounds comparing and contrasting screenshots, with an observed action-to-action interval as low as 0.889s. It‘s so fast ！ It acts t","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"softwareVersion":"0.4.1","image":"https://avatars.githubusercontent.com/u/214071140?v=4"}</script>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css?v=27" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=27'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../cursos-ia/index.html">🎓 Cursos IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <select id="lang-switch" class="lang-switch" aria-label="Idioma / Language / Idioma" title="Idioma (PT / EN / ES)">
+      <option value="pt">PT</option>
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+    </select>
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/index.html" title="Baixar o App Hub para Android (APK) e Microsoft Windows (.exe)">⬇ Downloads</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/214071140?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>DSDiveX</h1>
+          <div class="muted">FangKuaiAAA · FangKuaiAAA/DSDiveX</div>
+          <div class="detail-badges"><span class="tag win-tag" title="Possui instalador para Microsoft (ZIP · 926,4 MB) — abra a página para baixar"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft</span><span class="tag mac-tag" title="Possui instalador para macOS (DMG · 308,3 MB) — abra a página para baixar"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS</span><span class="release-tag">0.4.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="FangKuaiAAA/DSDiveX" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/FangKuaiAAA/DSDiveX" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 81</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 13</b><span>forks</span></div>
+      <div class="metric"><b>JavaScript</b><span>linguagem</span></div>
+      <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
+      <div class="metric"><b>30/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>30/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão 0.4.1</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card win-card" data-os="windows"><div class="os-card-head"><span class="os-card-title"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> <strong>Microsoft</strong></span><span class="tag">ZIP</span></div><div class="muted os-card-meta">DSDiveX-models-v0.1.0-windows-x64.zip · 0.4.1 · 926,4 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/FangKuaiAAA/DSDiveX/releases/download/0.4.1/DSDiveX-models-v0.1.0-windows-x64.zip" download rel="noopener">⬇ Baixar para Microsoft</a></div><div class="os-card mac-card" data-os="macos"><div class="os-card-head"><span class="os-card-title"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> <strong>macOS</strong></span><span class="tag">DMG</span></div><div class="muted os-card-meta">DSDiveX.dmg · 0.4.1 · 308,3 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/FangKuaiAAA/DSDiveX/releases/download/0.4.1/DSDiveX.dmg" download rel="noopener">⬇ Baixar para macOS</a></div></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android.</span><a class="btn tiny" href="https://github.com/FangKuaiAAA/DSDiveX/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div class="android-guide" id="android-guide"><h3>Como rodar DSDiveX no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (JavaScript), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de JavaScript e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git nodejs
+git clone https://github.com/FangKuaiAAA/DSDiveX.git
+cd DSDiveX
+npm install</code></pre></div></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar DSDiveX no Microsoft, Linux e macOS</summary><ul class="os-guide-list"><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft:</strong> Extraia o arquivo DSDiveX-models-v0.1.0-windows-x64.zip e execute o executável principal dentro da pasta. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo.</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/FangKuaiAAA/DSDiveX.git (JavaScript)</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS:</strong> Abra DSDiveX.dmg e arraste DSDiveX para a pasta Aplicativos. Se o macOS bloquear por ser open source não assinado na App Store, clique com botão direito → Abrir (ou Ajustes → Privacidade e Segurança).</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">0.4.1</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/FangKuaiAAA/DSDiveX/releases/tag/0.4.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">v0.4.1 Win-Support</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># 我们再一次大大大大大提升操作质量
+
+新增may_wait：告诉接下来几轮“可能要等一下”。\
+彻底杜绝同类Agent的通病：动画或内容加载时在同一个位置-反复重试-瞎点
+
+模型预计下一步可能要等加载或动画时，就单独写一行 may_wait。
+
+  * 常见于：刚启动或打开 App、刚访问网站 、刚打开文件或窗口\
+ 程序记下这个标记后，接下来最多两轮会给模型带上提示：
+
+  * 下一轮提醒模型可能需要等待，并禁止重复上一轮的操作
+  * 如果一直空等，两轮之后也会自动结束。
+
+打开 App 与切换到 App 合并为 open：未运行则启动，在后台则切到前台，最小化则还原，没有任何窗口时自动新建窗口。
+
+# 现在-- DSDiveX正式支持Windows（预览版）
+ * (目前暂时未专门针对Win优化提示词（Mac--&gt;Win的工具和说明替换是有的）)
+ * （所以Win版整体操作质量虽尚可但不如Mac）
+ * （如果有机会，后面优化）
+ * （注意Win和Mac的模型包不通用）
+ * 让你们久等了0v0
+
+## 其他新增支持
+* 新增自定义API（不局限DeepSeek）支持（需要自行填写调用参数）
+* 新增键入对话支持，允许无语音模式
+
+## UI和运行逻辑大改，美观高级
+ * 主窗口顶部新增 「启动服务 / 停止服务」：刚打开软件只出现主窗口；点启动才显示彩虹光边、顶部小条，并加载语音与 AI；点停止全部关闭，只保留设置窗口。菜单栏右键菜单也有相同开关。
+
+ * 主窗口改为类似 macOS 系统设置的两栏布局：左侧分类菜单，右上角固定显示状态和启动/停止按钮；软件图标和名称移到「关于」页；底部保存栏只保留保存按钮。
+ * 菜单栏图标改为四向箭头，不再使用字母 “D”。
+
+ * 运行时的顶部面板分割为三部分：72px 圆形 Logo、264px 状态栏（合并运行状态与语音状态，说话时显示真实音量波形）、176px 对话气泡（用户输入为蓝色，模型完成后原地换成绿色结果）。
+
+
+
+实测5个任务---零失误流畅完成
+
+ * GitHub找仓库
+ * 添加日程
+ * 上网找到并玩2048
+ * 聚焦找文件
+ * 使用右键复制文件
+
+## 图为上次0.3.0的更新
+&lt;img width=&quot;806&quot; height=&quot;737&quot; alt=&quot;截屏2026-12-27 20 52 27&quot; src=&quot;https://github.com/user-attachments/assets/71a966b6-c74b-4ae1-a47a-b3fea7bd2820&quot; /&gt;
+
+## 图为新的UI
+
+&lt;img width=&quot;576&quot; height=&quot;333&quot; alt=&quot;截屏2026-12-27 20 58 55&quot; src=&quot;https://github.com/user-attachments/assets/3b3adc1b-a30f-494f-8ee9-77d3bb67a077&quot; /&gt;
+&lt;img width=&quot;1056&quot; height=&quot;780&quot; alt=&quot;截屏2026-12-27 21 39 59&quot; src=&quot;https://github.com/user-attachments/assets/b1e6d393-8c18-4221-bc9b-284c1e1a8587&quot; /&gt;
+
+
+# macOS版本安装方式：
+* 1.解压macos版本专用模型包到 /Users/你的名字/Documents/DSDiveXMODLE （在“文档”中新建DSDiveXMODLE文件夹并在里面放置模型包内的models文件夹）
+* 2.打开dmg并安装app
+* 3.启动app，填入api-key，url，modelID等参数然后食用
+
+# Windows版本安装说明：
+ * 1.解压win-x64软件本体包到你想安装的位置
+ * 2.将windows-x64专用模型包直接解压到你的“文档”文件夹（%USERPROFILE%\Documents）
+ * （无需新建“DSDiveXMODLE”文件夹，该文件夹已经包含在模型包内）
+ * 3.启动解压好的win-x64-new文件夹内的exe文件
+ * 4.填入api-key，url，modelID等参数然后食用
+
+（“MODLE”是错误拼写，我打反字了，但有引用暂不改正怕出问题）
+（Mac和win模型包不通用）\
+（macOS版更新app的朋友无需重新下载模型包，覆盖app即可）\
+谢谢你们的Star</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/FangKuaiAAA/DSDiveX/releases/download/0.4.1/DSDiveX-models-v0.1.0-windows-x64.zip" download rel="noopener">⬇ DSDiveX-models-v0.1.0-windows-x64.zip</a><span class="muted">926,4 MB</span></li><li class="asset-item"><a href="https://github.com/FangKuaiAAA/DSDiveX/releases/download/0.4.1/DSDiveX-win-x64-new.zip" download rel="noopener">⬇ DSDiveX-win-x64-new.zip</a><span class="muted">236,8 MB</span></li><li class="asset-item"><a href="https://github.com/FangKuaiAAA/DSDiveX/releases/download/0.4.1/DSDiveX.dmg" download rel="noopener">⬇ DSDiveX.dmg</a><span class="muted">308,3 MB</span></li><li class="asset-item"><a href="https://github.com/FangKuaiAAA/DSDiveX/releases/download/0.4.1/DSDiveX-models-v0.4.0-macos-arm64.zip" download rel="noopener">⬇ DSDiveX-models-v0.4.0-macos-arm64.zip</a><span class="muted">1,2 GB</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">a voice-driven GUI computer-use agent. It drives your computer through rapid, thinking-disabled LLM rounds comparing and contrasting screenshots, with an observed action-to-action interval as low as 0.889s. It‘s so fast ！ It acts through native system APIs, with optional semantic Accessibility (AX) control</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agentic-ai">#agentic-ai</a><a class="tag" href="../../../index.html?q=agentic-workflow">#agentic-workflow</a><a class="tag" href="../../../index.html?q=agents">#agents</a><a class="tag" href="../../../index.html?q=aiagent">#aiagent</a><a class="tag" href="../../../index.html?q=aiagentic">#aiagentic</a><a class="tag" href="../../../index.html?q=aiagents">#aiagents</a><a class="tag" href="../../../index.html?q=computer-use">#computer-use</a><a class="tag" href="../../../index.html?q=deepseek">#deepseek</a><a class="tag" href="../../../index.html?q=guiagent">#guiagent</a><a class="tag" href="../../../index.html?q=harness">#harness</a><a class="tag" href="../../../index.html?q=harness-ai">#harness-ai</a><a class="tag" href="../../../index.html?q=llm-agent">#llm-agent</a><a class="tag" href="../../../index.html?q=llm-agents">#llm-agents</a><a class="tag" href="../../../index.html?q=skydive">#skydive</a><a class="tag" href="../../../index.html?q=skydive-alternative">#skydive-alternative</a><a class="tag" href="../../../index.html?q=skydive-openai">#skydive-openai</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 81 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="FangKuaiAAA/DSDiveX" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/FangKuaiAAA/DSDiveX" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
+<script>window.__APP__ = {"full_name": "FangKuaiAAA/DSDiveX", "name": "DSDiveX", "owner": "FangKuaiAAA", "description": "a voice-driven GUI computer-use agent. It drives your computer through rapid, thinking-disabled LLM rounds comparing and contrasting screenshots, with an observed action-to-action interval as low as 0.889s. It‘s so fast ！ It acts through native system APIs, with optional semantic Accessibility (AX) control", "html_url": "https://github.com/FangKuaiAAA/DSDiveX", "homepage": "", "stars": 81, "forks": 13, "language": "JavaScript", "topics": ["agentic-ai", "agentic-workflow", "agents", "aiagent", "aiagentic", "aiagents", "computer-use", "deepseek", "guiagent", "harness", "harness-ai", "llm-agent", "llm-agents", "skydive", "skydive-alternative", "skydive-openai"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/214071140?v=4", "source": "auto", "first_seen": "2026-12-30T16:41:15Z", "last_synced": "2026-12-30T16:41:15Z", "last_pushed": "2026-12-30T16:26:48Z", "created_at": "2026-12-20T21:00:20Z", "updated_at": "2026-12-30T12:24:06Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-30T16:41:50Z", "release_tag": "0.4.1", "release_name": "v0.4.1 Win-Support", "release_body": "# 我们再一次大大大大大提升操作质量\r\n\r\n新增may_wait：告诉接下来几轮“可能要等一下”。\\\r\n彻底杜绝同类Agent的通病：动画或内容加载时在同一个位置-反复重试-瞎点\r\n\r\n模型预计下一步可能要等加载或动画时，就单独写一行 may_wait。\r\n\r\n  * 常见于：刚启动或打开 App、刚访问网站 、刚打开文件或窗口\\\r\n 程序记下这个标记后，接下来最多两轮会给模型带上提示：\r\n\r\n  * 下一轮提醒模型可能需要等待，并禁止重复上一轮的操作\r\n  * 如果一直空等，两轮之后也会自动结束。\r\n\r\n打开 App 与切换到 App 合并为 open：未运行则启动，在后台则切到前台，最小化则还原，没有任何窗口时自动新建窗口。\r\n\r\n# 现在-- DSDiveX正式支持Windows（预览版）\r\n * (目前暂时未专门针对Win优化提示词（Mac-->Win的工具和说明替换是有的）)\r\n * （所以Win版整体操作质量虽尚可但不如Mac）\r\n * （如果有机会，后面优化）\r\n * （注意Win和Mac的模型包不通用）\r\n * 让你们久等了0v0\r\n\r\n## 其他新增支持\r\n* 新增自定义API（不局限DeepSeek）支持（需要自行填写调用参数）\r\n* 新增键入对话支持，允许无语音模式\r\n\r\n## UI和运行逻辑大改，美观高级\r\n * 主窗口顶部新增 「启动服务 / 停止服务」：刚打开软件只出现主窗口；点启动才显示彩虹光边、顶部小条，并加载语音与 AI；点停止全部关闭，只保留设置窗口。菜单栏右键菜单也有相同开关。\r\n\r\n * 主窗口改为类似 macOS 系统设置的两栏布局：左侧分类菜单，右上角固定显示状态和启动/停止按钮；软件图标和名称移到「关于」页；底部保存栏只保留保存按钮。\r\n * 菜单栏图标改为四向箭头，不再使用字母 “D”。\r\n\r\n * 运行时的顶部面板分割为三部分：72px 圆形 Logo、264px 状态栏（合并运行状态与语音状态，说话时显示真实音量波形）、176px 对话气泡（用户输入为蓝色，模型完成后原地换成绿色结果）。\r\n\r\n\r\n\r\n实测5个任务---零失误流畅完成\r\n\r\n * GitHub找仓库\r\n * 添加日程\r\n * 上网找到并玩2048\r\n * 聚焦找文件\r\n * 使用右键复制文件\r\n\r\n## 图为上次0.3.0的更新\r\n<img width=\"806\" height=\"737\" alt=\"截屏2026-12-27 20 52 27\" src=\"https://github.com/user-attachments/assets/71a966b6-c74b-4ae1-a47a-b3fea7bd2820\" />\r\n\r\n## 图为新的UI\r\n\r\n<img width=\"576\" height=\"333\" alt=\"截屏2026-12-27 20 58 55\" src=\"https://github.com/user-attachments/assets/3b3adc1b-a30f-494f-8ee9-77d3bb67a077\" />\r\n<img width=\"1056\" height=\"780\" alt=\"截屏2026-12-27 21 39 59\" src=\"https://github.com/user-attachments/assets/b1e6d393-8c18-4221-bc9b-284c1e1a8587\" />\r\n\r\n\r\n# macOS版本安装方式：\r\n* 1.解压macos版本专用模型包到 /Users/你的名字/Documents/DSDiveXMODLE （在“文档”中新建DSDiveXMODLE文件夹并在里面放置模型包内的models文件夹）\r\n* 2.打开dmg并安装app\r\n* 3.启动app，填入api-key，url，modelID等参数然后食用\r\n\r\n# Windows版本安装说明：\r\n * 1.解压win-x64软件本体包到你想安装的位置\r\n * 2.将windows-x64专用模型包直接解压到你的“文档”文件夹（%USERPROFILE%\\Documents）\r\n * （无需新建“DSDiveXMODLE”文件夹，该文件夹已经包含在模型包内）\r\n * 3.启动解压好的win-x64-new文件夹内的exe文件\r\n * 4.填入api-key，url，modelID等参数然后食用\r\n\r\n（“MODLE”是错误拼写，我打反字了，但有引用暂不改正怕出问题）\r\n（Mac和win模型包不通用）\\\r\n（macOS版更新app的朋友无需重新下载模型包，覆盖app即可）\\\r\n谢谢你们的Star", "release_date": "2026-12-27T12:02:58Z", "release_url": "https://github.com/FangKuaiAAA/DSDiveX/releases/tag/0.4.1", "release_prerelease": 0, "release_assets": [{"name": "DSDiveX-models-v0.1.0-windows-x64.zip", "size": 971389857, "url": "https://github.com/FangKuaiAAA/DSDiveX/releases/download/0.4.1/DSDiveX-models-v0.1.0-windows-x64.zip"}, {"name": "DSDiveX-win-x64-new.zip", "size": 248258408, "url": "https://github.com/FangKuaiAAA/DSDiveX/releases/download/0.4.1/DSDiveX-win-x64-new.zip"}, {"name": "DSDiveX.dmg", "size": 323274684, "url": "https://github.com/FangKuaiAAA/DSDiveX/releases/download/0.4.1/DSDiveX.dmg"}, {"name": "DSDiveX-models-v0.4.0-macos-arm64.zip", "size": 1249005177, "url": "https://github.com/FangKuaiAAA/DSDiveX/releases/download/0.4.1/DSDiveX-models-v0.4.0-macos-arm64.zip"}], "android_stores": [], "snapshots": [{"stars": 81, "forks": 13, "issues": 2, "at": "2026-12-30T16:41:06Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.1</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Microsoft, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <a class="footer-link" href="../../../cursos-ia/index.html">🎓 Cursos IA</a>
+    <a class="footer-link" href="../../../downloads/index.html">⬇️ Downloads</a>
+    <a class="footer-link" href="../../../colecoes/index.html">📚 Coleções</a>
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="../../../privacidade/index.html">Privacidade</a>
+    <a class="footer-link" href="../../../termos/index.html">Termos</a>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.1</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.1 (build 6)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Microsoft · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Instalador temporário no Android:</strong> os arquivos <code>.apk</code> são excluídos automaticamente após instalar ou atualizar para não ocupar espaço no celular.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.1)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="auth-modal-top">
+    <button type="button" class="auth-close-btn" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="auth-brand-badge" aria-hidden="true">◈</div>
+    <h1 id="auth-dialog-title" class="auth-title">Entrar no App Hub</h1>
+    <p class="auth-subtitle">Sincronize sua Biblioteca entre PC, navegador e Android</p>
+  </div>
+  <div class="auth-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <div class="auth-providers">
+        <button type="button" class="auth-provider-btn auth-google" id="btn-auth-google">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.29a7.21 7.21 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
+        <button type="button" class="auth-provider-btn auth-github" id="btn-auth-github">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Continuar com GitHub</span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou use seu e-mail</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Como prefere ser chamado">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span class="auth-field-row">
+            <span>Senha</span>
+            <button type="button" class="auth-forgot-btn" id="btn-auth-reset">Esqueci minha senha</button>
+          </span>
+          <span class="auth-pass-wrap">
+            <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
+            <button type="button" class="auth-pass-toggle" id="btn-auth-toggle-pass" aria-label="Mostrar ou ocultar senha" title="Mostrar senha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+      </form>
+      <p class="auth-footnote">O login é opcional — seus apps continuam disponíveis mesmo sem conta.</p>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted auth-sync-note">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="support-dialog" class="about-dialog" closedby="any" aria-labelledby="support-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">❤️</span>
+      <h1 id="support-dialog-title">Apoiar o GitHub App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="support-dialog" aria-label="Fechar janela Apoiar" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é 100% gratuito e open source. Seu apoio ajuda a manter o catálogo atualizado automaticamente a cada 30 minutos, novos recursos no app Android e o domínio próprio no ar.</p>
+    <div class="support-card"><div class="support-card-head"><strong>💚 Pix (Brasil · instantâneo)</strong><span class="muted">Leonardo Gomes</span></div><div class="support-pix-row"><code id="support-pix-key" class="support-pix-code">leonardogomessantoslaina@gmail.com</code><span class="copy"><button type="button" class="btn tiny primary copy-button" command="--copy" commandfor="support-pix-key">Copiar chave</button><span class="copy-tip" role="status"></span></span></div></div>
+    <div class="support-actions"><a class="btn tonal tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">⭐ Dar estrela no GitHub ↗</a><a class="btn tiny" href="mailto:leonardogomessantoslaina@gmail.com?subject=Parceria%20ou%20Destaque%20no%20GitHub%20App%20Hub">📢 Anunciar / Destacar app</a></div>
+  </div>
+  <div class="about-foot">
+    <span class="muted" style="font-size:.82rem;margin-right:auto">Obrigado por apoiar software livre!</span>
+    <button type="button" class="btn tiny primary" command="close" commandfor="support-dialog">Fechar</button>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../cursos-ia/index.html"><span class="bnav-ico" aria-hidden="true">🎓</span><span class="bnav-lbl">Cursos IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>

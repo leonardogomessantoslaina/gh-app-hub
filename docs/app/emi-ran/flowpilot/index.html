@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>flowpilot · GitHub App Hub</title>
+<meta name="description" content="flowpilot: ⚡ Privacy-first, offline, and lightweight Android automation engine. Powered by Jetpack Compose &amp; Shizuku.">
+<link rel="canonical" href="https://leonardogomessantoslaina.github.io/gh-app-hub/app/emi-ran/flowpilot/">
+<meta property="og:site_name" content="GitHub App Hub">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="flowpilot · GitHub App Hub">
+<meta property="og:description" content="flowpilot: ⚡ Privacy-first, offline, and lightweight Android automation engine. Powered by Jetpack Compose &amp; Shizuku.">
+<meta property="og:url" content="https://leonardogomessantoslaina.github.io/gh-app-hub/app/emi-ran/flowpilot/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/104649581?v=4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="flowpilot · GitHub App Hub">
+<meta name="twitter:description" content="flowpilot: ⚡ Privacy-first, offline, and lightweight Android automation engine. Powered by Jetpack Compose &amp; Shizuku.">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/104649581?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"flowpilot","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","url":"https://leonardogomessantoslaina.github.io/gh-app-hub/app/emi-ran/flowpilot/","description":"flowpilot: ⚡ Privacy-first, offline, and lightweight Android automation engine. Powered by Jetpack Compose & Shizuku.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"softwareVersion":"v2.7.0","downloadUrl":"https://github.com/emi-ran/flowpilot/releases/download/v2.7.0/FlowPilot-v2.7.0.apk","image":"https://avatars.githubusercontent.com/u/104649581?v=4"}</script>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css?v=27" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=27'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../cursos-ia/index.html">🎓 Cursos IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <select id="lang-switch" class="lang-switch" aria-label="Idioma / Language / Idioma" title="Idioma (PT / EN / ES)">
+      <option value="pt">PT</option>
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+    </select>
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/index.html" title="Baixar o App Hub para Android (APK) e Microsoft Windows (.exe)">⬇ Downloads</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/104649581?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>flowpilot</h1>
+          <div class="muted">emi-ran · emi-ran/flowpilot</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v2.7.0 · 3,4 MB)"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.87 3.23A11.43 11.43 0 0 0 12 8c-1.74 0-3.36.4-4.75 1.05L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> APK</span><span class="release-tag">v2.7.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/emi-ran/flowpilot/releases/download/v2.7.0/FlowPilot-v2.7.0.apk" download rel="noopener" title="Baixar o APK de flowpilot (v2.7.0 · 3,4 MB)">⬇ Baixar APK (v2.7.0 · 3,4 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="emi-ran/flowpilot" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://emi-ran.github.io/flowpilot/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/emi-ran/flowpilot" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 54</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 3</b><span>forks</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
+      <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
+      <div class="metric"><b>30/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>30/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v2.7.0</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid" hidden></div>
+    <div id="apk-download-box" class="apk-download-box" data-os="android"><div><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.87 3.23A11.43 11.43 0 0 0 12 8c-1.74 0-3.36.4-4.75 1.05L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> Baixar flowpilot para Android (.apk)</strong><div class="muted">FlowPilot-v2.7.0.apk · v2.7.0 · 3,4 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/emi-ran/flowpilot/releases/download/v2.7.0/FlowPilot-v2.7.0.apk" download rel="noopener" title="Baixar o APK de flowpilot (v2.7.0 · 3,4 MB)">⬇ Baixar APK de flowpilot</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de flowpilot no Android</summary><ol><li>Toque em Baixar APK de flowpilot acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de flowpilot ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar flowpilot no Microsoft, Linux e macOS</summary><ul class="os-guide-list"><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search flowpilot) ou clonar via PowerShell/Git: git clone https://github.com/emi-ran/flowpilot.git</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/emi-ran/flowpilot.git (Kotlin)</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search flowpilot) ou rode via Terminal: git clone https://github.com/emi-ran/flowpilot.git</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.7.0</span><span class="muted">Publicado em 24/12/2026</span></div><a class="btn tiny" href="https://github.com/emi-ran/flowpilot/releases/tag/v2.7.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">FlowPilot v2.7.0 — Simpler Rules, Double Tap on Back &amp; Take Photo</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">FlowPilot 2.7.0 makes rules easier to build, adds double tap on back, photo and toggle actions, and uses less CPU in the background.
+
+---
+
+## ✨ Highlights
+
+- **Simpler rule editor:** Create and Edit now read top to bottom as When, Only if, Do. Related options share one row (Wi-Fi on, off and toggle, for example), everything optional sits under **Advanced**, and leaving with unsaved changes asks first.
+- **Double tap on back:** Tap the back of the phone twice while the screen is on to run a rule. Set the strength and try it with **Test**. Needs an accelerometer and a gyroscope.
+- **Take photo:** Use the back or front camera, through the phone's camera app (Shizuku) or FlowPilot's own visible camera screen, with an optional mirror for the front camera. The Camera permission is requested only for this action.
+- **Toggle actions:** One action switches Wi-Fi, Bluetooth, NFC, mobile data, airplane mode, hotspot, location, dark theme, auto-rotate, auto-brightness, battery saver or Do Not Disturb to the opposite state.
+- **Either direction:** Pick &quot;Either&quot; to run a rule on both sides of an event, such as plugged in and unplugged.
+- **Mobile network type trigger (Android 12+):** React when the connection moves between 2G, 3G, LTE and 5G. Thanks to **@narauone** (PR #122).
+- **16 everyday presets:** Reworked and renamed after what they do; five of them also undo what they turn on. Presets that need your own Wi-Fi, app or device ask for it first. Saved rules do not change.
+- **Shake strength test:** Shake the phone to see the live strength before saving. The range now goes up to 60 m/s², limited to what the sensor can measure.
+
+## 🔀 Flow Options
+
+- If / Then / Otherwise now lives inside **Do**, and Otherwise accepts every action.
+- Waits can be set in minutes and seconds, and cooldown accepts any value from 1 minute to 24 hours.
+- Conditions join with a tappable **and** / **or**; a group reads as one sentence.
+
+## 🛡️ Fixes &amp; Security
+
+- Lower idle CPU use: stored rules are decrypted only when they change, and with the screen off the engine waits for events when no rule needs the clock or polling.
+- Shizuku helper processes now exit when released. Ones left by older versions stay until the phone or Shizuku restarts.
+- The **Device flipped face up** trigger also fires when the phone rested tilted.
+- App triggers and conditions no longer treat switching screens inside one app as closing it, and know that no app is in front while the screen is off.
+- **Import JSON** also accepts a rule copied from the editor. It arrives turned off, and a copy with `[REDACTED]` values is refused.
+- Rule cards look dimmed while the engine is paused.
+
+## 🧪 Verification
+
+- The release workflow requires successful main-branch CI for `4a5dd4393d08db28f2e365a5e1651f7dcb65874d`, runs JVM unit tests and lint, and verifies the signed APK's package, version, signing certificate, and checksum before publication.
+- Tried on a Xiaomi 15T Pro with debug builds: double tap on back was tuned from recordings made on that phone. Take photo results, mirroring, waits in seconds, Otherwise branches, toggle actions, most presets and battery use with the screen off were not verified on a device. **The signed release APK is not tested on a device by this workflow.**
+
+## 📥 Installation
+
+1. Download **`FlowPilot-v2.7.0.apk`** and its accompanying checksum from the release assets.
+2. Compare the APK's SHA-256 with the published checksum before installing. See [supply-chain verification](https://github.com/emi-ran/flowpilot/blob/v2.7.0/docs/security/supply-chain.md).
+3. Install on Android 8.0+ (API 26). Updates an existing release install in place.
+
+### SHA-256 Checksum
+
+```text
+SHA256 (FlowPilot-v2.7.0.apk) = 6d9a95bcecda638ba63f23910fc7c8e2a17c685e22c2451947e7348da65b5d89
+```
+
+## 📱 Compatibility
+
+Android behavior varies by device, OS version, permissions, installed apps, and OEM background restrictions. Primary physical testing is on Xiaomi HyperOS (Xiaomi 15T Pro).
+
+---
+
+## 🇹🇷 Türkçe</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/emi-ran/flowpilot/releases/download/v2.7.0/FlowPilot-v2.7.0.apk" download rel="noopener">⬇ FlowPilot-v2.7.0.apk</a><span class="muted">3,4 MB</span></li><li class="asset-item"><a href="https://github.com/emi-ran/flowpilot/releases/download/v2.7.0/FlowPilot-v2.7.0.apk.sha256" download rel="noopener">⬇ FlowPilot-v2.7.0.apk.sha256</a><span class="muted">87 B</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">⚡ Privacy-first, offline, and lightweight Android automation engine. Powered by Jetpack Compose &amp; Shizuku.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=automation">#automation</a><a class="tag" href="../../../index.html?q=foss">#foss</a><a class="tag" href="../../../index.html?q=hyperos">#hyperos</a><a class="tag" href="../../../index.html?q=jetpack-compose">#jetpack-compose</a><a class="tag" href="../../../index.html?q=kotlin">#kotlin</a><a class="tag" href="../../../index.html?q=material3">#material3</a><a class="tag" href="../../../index.html?q=offline">#offline</a><a class="tag" href="../../../index.html?q=open-source">#open-source</a><a class="tag" href="../../../index.html?q=privacy">#privacy</a><a class="tag" href="../../../index.html?q=shizuku">#shizuku</a><a class="tag" href="../../../index.html?q=tasker-alternative">#tasker-alternative</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 54 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="emi-ran/flowpilot" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/emi-ran/flowpilot/releases/download/v2.7.0/FlowPilot-v2.7.0.apk" download rel="noopener" title="Baixar o APK de flowpilot (v2.7.0 · 3,4 MB)">⬇ Baixar APK (v2.7.0 · 3,4 MB)</a>
+</div>
+<script>window.__APP__ = {"full_name": "emi-ran/flowpilot", "name": "flowpilot", "owner": "emi-ran", "description": "⚡ Privacy-first, offline, and lightweight Android automation engine. Powered by Jetpack Compose & Shizuku.", "html_url": "https://github.com/emi-ran/flowpilot", "homepage": "https://emi-ran.github.io/flowpilot/", "stars": 54, "forks": 3, "language": "Kotlin", "topics": ["android", "automation", "foss", "hyperos", "jetpack-compose", "kotlin", "material3", "offline", "open-source", "privacy", "shizuku", "tasker-alternative"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/104649581?v=4", "source": "auto", "first_seen": "2026-12-30T16:41:08Z", "last_synced": "2026-12-30T16:41:08Z", "last_pushed": "2026-12-30T15:33:07Z", "created_at": "2026-08-30T20:56:28Z", "updated_at": "2026-12-29T11:16:39Z", "apk_url": "https://github.com/emi-ran/flowpilot/releases/download/v2.7.0/FlowPilot-v2.7.0.apk", "apk_name": "FlowPilot-v2.7.0.apk", "apk_size": 3515200, "apk_version": "v2.7.0", "apk_checked_at": "2026-12-30T16:41:26Z", "release_tag": "v2.7.0", "release_name": "FlowPilot v2.7.0 — Simpler Rules, Double Tap on Back & Take Photo", "release_body": "FlowPilot 2.7.0 makes rules easier to build, adds double tap on back, photo and toggle actions, and uses less CPU in the background.\n\n---\n\n## ✨ Highlights\n\n- **Simpler rule editor:** Create and Edit now read top to bottom as When, Only if, Do. Related options share one row (Wi-Fi on, off and toggle, for example), everything optional sits under **Advanced**, and leaving with unsaved changes asks first.\n- **Double tap on back:** Tap the back of the phone twice while the screen is on to run a rule. Set the strength and try it with **Test**. Needs an accelerometer and a gyroscope.\n- **Take photo:** Use the back or front camera, through the phone's camera app (Shizuku) or FlowPilot's own visible camera screen, with an optional mirror for the front camera. The Camera permission is requested only for this action.\n- **Toggle actions:** One action switches Wi-Fi, Bluetooth, NFC, mobile data, airplane mode, hotspot, location, dark theme, auto-rotate, auto-brightness, battery saver or Do Not Disturb to the opposite state.\n- **Either direction:** Pick \"Either\" to run a rule on both sides of an event, such as plugged in and unplugged.\n- **Mobile network type trigger (Android 12+):** React when the connection moves between 2G, 3G, LTE and 5G. Thanks to **@narauone** (PR #122).\n- **16 everyday presets:** Reworked and renamed after what they do; five of them also undo what they turn on. Presets that need your own Wi-Fi, app or device ask for it first. Saved rules do not change.\n- **Shake strength test:** Shake the phone to see the live strength before saving. The range now goes up to 60 m/s², limited to what the sensor can measure.\n\n## 🔀 Flow Options\n\n- If / Then / Otherwise now lives inside **Do**, and Otherwise accepts every action.\n- Waits can be set in minutes and seconds, and cooldown accepts any value from 1 minute to 24 hours.\n- Conditions join with a tappable **and** / **or**; a group reads as one sentence.\n\n## 🛡️ Fixes & Security\n\n- Lower idle CPU use: stored rules are decrypted only when they change, and with the screen off the engine waits for events when no rule needs the clock or polling.\n- Shizuku helper processes now exit when released. Ones left by older versions stay until the phone or Shizuku restarts.\n- The **Device flipped face up** trigger also fires when the phone rested tilted.\n- App triggers and conditions no longer treat switching screens inside one app as closing it, and know that no app is in front while the screen is off.\n- **Import JSON** also accepts a rule copied from the editor. It arrives turned off, and a copy with `[REDACTED]` values is refused.\n- Rule cards look dimmed while the engine is paused.\n\n## 🧪 Verification\n\n- The release workflow requires successful main-branch CI for `4a5dd4393d08db28f2e365a5e1651f7dcb65874d`, runs JVM unit tests and lint, and verifies the signed APK's package, version, signing certificate, and checksum before publication.\n- Tried on a Xiaomi 15T Pro with debug builds: double tap on back was tuned from recordings made on that phone. Take photo results, mirroring, waits in seconds, Otherwise branches, toggle actions, most presets and battery use with the screen off were not verified on a device. **The signed release APK is not tested on a device by this workflow.**\n\n## 📥 Installation\n\n1. Download **`FlowPilot-v2.7.0.apk`** and its accompanying checksum from the release assets.\n2. Compare the APK's SHA-256 with the published checksum before installing. See [supply-chain verification](https://github.com/emi-ran/flowpilot/blob/v2.7.0/docs/security/supply-chain.md).\n3. Install on Android 8.0+ (API 26). Updates an existing release install in place.\n\n### SHA-256 Checksum\n\n```text\nSHA256 (FlowPilot-v2.7.0.apk) = 6d9a95bcecda638ba63f23910fc7c8e2a17c685e22c2451947e7348da65b5d89\n```\n\n## 📱 Compatibility\n\nAndroid behavior varies by device, OS version, permissions, installed apps, and OEM background restrictions. Primary physical testing is on Xiaomi HyperOS (Xiaomi 15T Pro).\n\n---\n\n## 🇹🇷 Türkçe", "release_date": "2026-12-24T11:03:41Z", "release_url": "https://github.com/emi-ran/flowpilot/releases/tag/v2.7.0", "release_prerelease": 0, "release_assets": [{"name": "FlowPilot-v2.7.0.apk", "size": 3515200, "url": "https://github.com/emi-ran/flowpilot/releases/download/v2.7.0/FlowPilot-v2.7.0.apk"}, {"name": "FlowPilot-v2.7.0.apk.sha256", "size": 87, "url": "https://github.com/emi-ran/flowpilot/releases/download/v2.7.0/FlowPilot-v2.7.0.apk.sha256"}], "android_stores": [], "snapshots": [{"stars": 54, "forks": 3, "issues": 1, "at": "2026-12-30T16:41:06Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.1</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Microsoft, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <a class="footer-link" href="../../../cursos-ia/index.html">🎓 Cursos IA</a>
+    <a class="footer-link" href="../../../downloads/index.html">⬇️ Downloads</a>
+    <a class="footer-link" href="../../../colecoes/index.html">📚 Coleções</a>
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="../../../privacidade/index.html">Privacidade</a>
+    <a class="footer-link" href="../../../termos/index.html">Termos</a>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.1</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.1 (build 6)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Microsoft · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Instalador temporário no Android:</strong> os arquivos <code>.apk</code> são excluídos automaticamente após instalar ou atualizar para não ocupar espaço no celular.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.1)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="auth-modal-top">
+    <button type="button" class="auth-close-btn" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="auth-brand-badge" aria-hidden="true">◈</div>
+    <h1 id="auth-dialog-title" class="auth-title">Entrar no App Hub</h1>
+    <p class="auth-subtitle">Sincronize sua Biblioteca entre PC, navegador e Android</p>
+  </div>
+  <div class="auth-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <div class="auth-providers">
+        <button type="button" class="auth-provider-btn auth-google" id="btn-auth-google">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.29a7.21 7.21 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
+        <button type="button" class="auth-provider-btn auth-github" id="btn-auth-github">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Continuar com GitHub</span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou use seu e-mail</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Como prefere ser chamado">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span class="auth-field-row">
+            <span>Senha</span>
+            <button type="button" class="auth-forgot-btn" id="btn-auth-reset">Esqueci minha senha</button>
+          </span>
+          <span class="auth-pass-wrap">
+            <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
+            <button type="button" class="auth-pass-toggle" id="btn-auth-toggle-pass" aria-label="Mostrar ou ocultar senha" title="Mostrar senha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+      </form>
+      <p class="auth-footnote">O login é opcional — seus apps continuam disponíveis mesmo sem conta.</p>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted auth-sync-note">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="support-dialog" class="about-dialog" closedby="any" aria-labelledby="support-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">❤️</span>
+      <h1 id="support-dialog-title">Apoiar o GitHub App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="support-dialog" aria-label="Fechar janela Apoiar" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é 100% gratuito e open source. Seu apoio ajuda a manter o catálogo atualizado automaticamente a cada 30 minutos, novos recursos no app Android e o domínio próprio no ar.</p>
+    <div class="support-card"><div class="support-card-head"><strong>💚 Pix (Brasil · instantâneo)</strong><span class="muted">Leonardo Gomes</span></div><div class="support-pix-row"><code id="support-pix-key" class="support-pix-code">leonardogomessantoslaina@gmail.com</code><span class="copy"><button type="button" class="btn tiny primary copy-button" command="--copy" commandfor="support-pix-key">Copiar chave</button><span class="copy-tip" role="status"></span></span></div></div>
+    <div class="support-actions"><a class="btn tonal tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">⭐ Dar estrela no GitHub ↗</a><a class="btn tiny" href="mailto:leonardogomessantoslaina@gmail.com?subject=Parceria%20ou%20Destaque%20no%20GitHub%20App%20Hub">📢 Anunciar / Destacar app</a></div>
+  </div>
+  <div class="about-foot">
+    <span class="muted" style="font-size:.82rem;margin-right:auto">Obrigado por apoiar software livre!</span>
+    <button type="button" class="btn tiny primary" command="close" commandfor="support-dialog">Fechar</button>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../cursos-ia/index.html"><span class="bnav-ico" aria-hidden="true">🎓</span><span class="bnav-lbl">Cursos IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>
