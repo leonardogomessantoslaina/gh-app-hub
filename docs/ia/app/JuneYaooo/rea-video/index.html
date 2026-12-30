@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>rea-video · GitHub App Hub</title>
+<meta name="description" content="rea-video: Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md format. 逆向一切视频，逐个镜头看是拍的、…">
+<link rel="canonical" href="https://leonardogomessantoslaina.github.io/gh-app-hub/ia/app/JuneYaooo/rea-video/">
+<meta property="og:site_name" content="GitHub App Hub">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="rea-video · GitHub App Hub">
+<meta property="og:description" content="rea-video: Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md format. 逆向一切视频，逐个镜头看是拍的、…">
+<meta property="og:url" content="https://leonardogomessantoslaina.github.io/gh-app-hub/ia/app/JuneYaooo/rea-video/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/60815510?v=4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="rea-video · GitHub App Hub">
+<meta name="twitter:description" content="rea-video: Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md format. 逆向一切视频，逐个镜头看是拍的、…">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/60815510?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"rea-video","operatingSystem":"Web","applicationCategory":"DeveloperApplication","url":"https://leonardogomessantoslaina.github.io/gh-app-hub/ia/app/JuneYaooo/rea-video/","description":"rea-video: Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md format. 逆向一切视频，逐个镜头看是拍的、AI 生成的还是代码做的，再告诉你怎么复刻；拆解结果按 VIDEO.md 格式输出。","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"softwareVersion":"v0.1.0","image":"https://avatars.githubusercontent.com/u/60815510?v=4"}</script>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../../style.css?v=23" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=23'">
+<link rel="manifest" href="../../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../../index.html">🧭 Explorar</a><a href="../../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../../ia/index.html" class="active" aria-current="page">✨ IA</a><a href="../../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    <button id="btn-layout" type="button" class="icon-btn" title="Alternar entre Lista e Grade" aria-label="Alternar visualização entre lista e grade">☰</button>
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao compilado de IA</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/60815510?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>rea-video</h1>
+          <div class="muted">JuneYaooo · JuneYaooo/rea-video</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.1.0</span><span class="tag">🎬 Vídeo</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="JuneYaooo/rea-video" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://www.reavideo.ai/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/JuneYaooo/rea-video" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 22.838</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 3.164</b><span>forks</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
+      <div class="metric"><b>Apache-2.0</b><span>licença</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>30/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v0.1.0</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/JuneYaooo/rea-video/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div class="android-guide" id="android-guide"><h3>Como usar rea-video no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://www.reavideo.ai/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de rea-video pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute rea-video no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
+git clone https://github.com/JuneYaooo/rea-video.git
+cd rea-video</code></pre></div></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar rea-video no Microsoft, Linux e macOS</summary><ul class="os-guide-list"><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search rea-video) ou clonar via PowerShell/Git: git clone https://github.com/JuneYaooo/rea-video.git</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/JuneYaooo/rea-video.git (Python)</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search rea-video) ou rode via Terminal: git clone https://github.com/JuneYaooo/rea-video.git</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.1.0</span><span class="muted">Publicado em 11/11/2026</span></div><a class="btn tiny" href="https://github.com/JuneYaooo/rea-video/releases/tag/v0.1.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## 视频拆解标准包 Reel，报告重写，音效单独分离
+
+这一版定下了视频拆解的标准包格式：拆片包（Reel）。拆一条视频现在得到两样东西：给人看的报告（HTML / PDF），和给模型、下游项目读的拆片包。格式介绍和规范见 [docs/reel.md](https://github.com/JuneYaooo/rea-video/blob/v0.1.0/docs/reel.md)。
+
+**拆片包 Reel**
+- 四层逐级展开：卡片 → 概览和地图 → 时间线（一行一镜）→ 单镜文件，最后才是完整数据。一条 3 分钟口播读到概览约 2k token，完整数据约 19 万 token。
+- 每个文件开头写着自己的 token 数；看到的和推断的分开写，时间线里推断的键名带 `~`。
+- 字段有 JSON Schema（`rea_video/reel.schema.json`）。`rea-video reel out/ref --check` 检查一个目录是否合格，`reel.read()` 读出结构化数据。
+- 拆解时自动生成；旧的输出目录用 `rea-video reel out/ref` 补出来。
+
+**给人看的报告**
+- 从上往下：一句话结论 → 核心看点（开头怎么抓人、能火的几处做法，写明第几秒）→ 画面 / 包装 / 声音三层 → 叙事线 → 分镜表 → 照着复刻的步骤和每步细节 → 参考细节。每样信息只出现一次。
+- 分镜表每镜分「画面里看得到的」和「工具推断的制作方式」。
+- 判断依据写明是谁看的：工具测量、看图模型、AI 助手看图复核、用户纠正。
+- `rea-video pdf out/ref` 用本机 Chrome 打印成 PDF；正文折叠内容展开，时间轴、逐镜取证这类查阅数据保持折叠。
+
+**复刻方案**
+- 每个 AI 生成单元写明要喂什么：首帧、尾帧、参考图、参考视频，各自从哪来、为什么要。首尾帧和参考素材不能放进同一个请求的模型（如 Seedance 2.x），每个单元只选一种：要保住商品和人物长相时用参考图，只锁构图时用首尾帧。
+- Seedance 2.0 的能力补全：一次能出多个镜头，参考图 9 张、参考视频和音频各 3 段，时长 4–15 秒。默认按它规划，不再换成 2.5。能力地图新增 `exclusive_inputs` 字段。
+- 同一段成片在片中用了两次（开头先放预告、结尾完整放）时，只生成一次，剪辑时放到两处。
+- 拍摄场次和生成单元优先按看图认出的场景分组，特写和中景不会因为颜色不同被拆开。
+
+**声音**
+- 音效单独分离：新增对白 / 音乐 / 音效三轨分离（BandIt v2），音效从音效轨上找，不再在混音里找突然变响的点，人声的爆破音和配乐的鼓点不会再算成音效。在混了 12 个已知音效的 60 秒口播上，找到的从 1 个变成 8 个。
+- 听起来一样的音效合并成一种，写明用了几次、在哪几秒；每种能直接试听，试听片段听不到人声和配乐。
+- 只列卡在字幕、贴纸、切镜上的后期音效；画面自带的环境声、动作声不算。
+
+**判断**
+- 只有 AI 助手看图复核、没有看图模型时，复核的判断可以跳出工具的前两名（融合结果要正是复核选的类别，且这一镜没有 24→30 这类帧率证据）。相机拍真实手机屏幕的画面不会再停在「3D / 代码渲染」。
+- 30fps 文件里每隔一帧重复，不再当成 24fps 素材的证据（那是画面几乎不动）。
+- 复核时列出每镜后期加的字幕，画面里拍到的手机界面、包装上的字不再算成字幕和标注。
+- 看图复核新增三项：核心看点（`story`）、每镜后期文字（`overlay_text`）、重复使用的成片（`same_clip_as`）。
+
+**评测**
+- 评测摘要新增 `by_resolution` / `by_camera`，按分辨率和运镜拆开准确率和误判方向。
+- `eval/RESULTS.md` 新增「只用 agent 复核」一栏、误判分布，以及全部评测集从头解码重测的结果。只用工具时，文章视频 88.6% → 96.5%，带货 46.4% → 63.2%，口播 75.5% → 93.3%，没有一组下降。
+
+## 剪辑包装跟着台词走
+
+口播、带货这类片子，画面里的字幕、花字、贴纸大多跟着说的话出现。这一版把包装层和台词对上，复刻时生成模型只出干净的画面，包装层后叠。
+
+**拆解**
+- 按台词定位：花字、标题、贴纸落在哪句字幕上，句中第几秒，有没有重复句里的词（「五折」花字落在「全场五折」这句上）。换文案时按句子放，不按原秒数。只认说话那一条字幕；画面里的字、OCR 杂讯不参与。
+- 常驻图层：跨切镜不变的免责声明、标题栏、角标单独列出，同一段文字多次出现合成一个，复刻时整段叠一次。
+- 竖排小字导出 ASS 时按竖排输出，字号不超过测得的文字框。
+
+**复刻**
+- `remake-plan`：首尾帧上带着原片字幕、花字或贴纸的镜头，任务里标出 `overlays_in_frames` 并提醒先擦掉再生成，`--dry-run` 会打印出来。
+- 复刻方案里，生成单元镜头上有包装层时多一条说明：包装层不写进提示词，生成后叠回。
+- `assemble --overlays`：把测得的字幕、花字、标题按原样式叠到换掉的镜头上，原片占位的镜头不重复叠；贴纸列在 `assemble_log.json` 里。
+
+## 切点检测
+
+剪辑节奏复刻靠切点。切点漏了，镜头时长、卡点、复刻时间轴都会跟着偏。这一版重写了切点判断，复刻时生成片段按整段变速对齐原镜头。
+
+**切点**
+- 跳剪 / 推近切：同机位、同背景，人物位置或景别在一帧内跳变，变化面积小，以前抓不到。现在看这一帧的变化是否远高于前后几帧，并确认前后都平稳、画面没有回到切之前。口播和手持开箱里大量这种切点。
+- 闪光、枪口火光、频闪：一两帧内变亮又恢复原样，不算切点。闪白转场褪去后露出新画面，仍算切点。
+- 挨得很近的几处边界（闪光紧挨着真切点、一帧残影、甩镜）只保留最强的一处，不再只认第一处。
+- 两刀干净硬切之间画面稳定的短镜头，最短保留 0.12 秒（快剪里的插入镜头、开头封面帧），以前不到 0.35 秒都会被并掉。
+- 短镜头里只出现一帧重复，不再当作 24fps 转制的证据，短实拍镜头不会因此被判成 AI。
+
+**复刻**
+- `assemble` 把生成片段整段变速塞进原镜头时长（最多快 3 倍、慢 1.25 倍，超出部分再裁）。生成模型有最短时长，以前只截前几秒，动作做一半就切走，节奏偏慢。
+
+**评测**
+- `eval/koubo.yaml`、`daihuo.yaml`、`film.yaml`、`articles.yaml` 给 9 条片子加了逐帧人工标注的切点真值（`cuts`），看不准的位置放在 `cuts_uncertain`，检测到也不算错。评测输出新增切点汇总（找到 / 漏掉 / 误报）。
+
+| 评测集 | 切点召回 | 切点精确率 |
+|---|---|---|
+| 口播（2 条） | 71% → 91% | 89% → 90% |
+| 带货（2 条） | 44% → 94% | 79% → 87% |
+| 影视混剪（4 条） | 93% → 98% | 93% → 98% |
+| 手机实拍带货（1 条） | 83% → 92% | 100% → 100% |
+| 合计 | 79% → 95% | 91% → 94% |
+
+制作方式准确率在本地还找得到的部分样本上（不是全集）：labels / holdout / holdout2 为 100% → 99.2% / 99.5% → 99.7% / 100% → 100%。全集的数字见 `eval/RESULTS.md`。
+
+**速度和消耗**
+
+切得更细以后镜头变多（评测集整体 +14%），这一版同时把逐镜的开销压下来，拆解时间和 VLM 调用次数都没有因此上涨：
+- 镜头上的文字直接取剪辑包装层整片 OCR 那一遍的结果，不再每个镜头另读 4 帧；整片 OCR 太稀（长视频）或关掉包装层时，按镜头时长读 1–4 帧。
+- 全分辨率首尾帧（复刻的首帧参考）在后台抽取，和下一个镜头的计算并行。
+- 跳剪连起来的几段是同一条素材剪开的，报告里标为「跳剪」。开 VLM 时合成一个片段问一次（最长 12 秒、最多 8 段）：制作方式和拍法整段给一次，每段的内容描述和复刻提示词分开给。复刻计划里这几段照常合成同一个生成单元。
+- VLM 调用次数到上限（60 次）时，优先给工具最拿不准、时长最长的镜头，不再只取前 60 个。
+
+| 片子（不开 VLM） | 切点优化前 | 切点优化后 | 提速后 |
+|---|---|---|---|
+| 72 秒开箱 | 29 镜 100 秒 | 68 镜 173 秒 | 68 镜 104 秒 |
+| 166 秒口播 | 62 镜 224 秒 | 69 镜 229 秒 | 69 镜 206 秒 |
+
+镜头的制作方式判断、真实素材判断和字幕时间轴与提速前一致（全部评测集逐条对比）。开 VLM 时：开箱片 68 个镜头只需 24 次调用（按镜头调要到 60 次上限，最后 8 个镜头拿不到 VLM）；夜景口播 69 个镜头 57 次，全部镜头都有 VLM 结果。
+
+**已知局限**
+- 手机录屏里的界面滑动、翻页动画仍会被当成切点。
+- 切得更细后，暗光口播叠截图、3D 毛绒角色的短镜头有时会判错制作方式。</div></div>
+    <div id="release-assets" class="release-assets" hidden></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      <span class="tag">🎬 Vídeo</span>
+    </div>
+    <p class="about-text">Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md format. 逆向一切视频，逐个镜头看是拍的、AI 生成的还是代码做的，再告诉你怎么复刻；拆解结果按 VIDEO.md 格式输出。</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=agent-skills">#agent-skills</a><a class="tag" href="../../../index.html?q=ai-video">#ai-video</a><a class="tag" href="../../../index.html?q=aigc-detection">#aigc-detection</a><a class="tag" href="../../../index.html?q=claude-code">#claude-code</a><a class="tag" href="../../../index.html?q=codex">#codex</a><a class="tag" href="../../../index.html?q=ffmpeg">#ffmpeg</a><a class="tag" href="../../../index.html?q=prompt-engineering">#prompt-engineering</a><a class="tag" href="../../../index.html?q=remotion">#remotion</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 22.838 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="JuneYaooo/rea-video" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://www.reavideo.ai/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
+<script>window.__APP__ = {"full_name": "JuneYaooo/rea-video", "name": "rea-video", "owner": "JuneYaooo", "description": "Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md format. 逆向一切视频，逐个镜头看是拍的、AI 生成的还是代码做的，再告诉你怎么复刻；拆解结果按 VIDEO.md 格式输出。", "html_url": "https://github.com/JuneYaooo/rea-video", "homepage": "https://www.reavideo.ai/", "owner_avatar": "https://avatars.githubusercontent.com/u/60815510?v=4", "language": "Python", "license": "Apache-2.0", "lic_tier": "free", "lic_label": "🟢 Livre", "source": "github", "downloads": 0, "likes": 0, "topics": ["agent-skills", "ai-video", "aigc-detection", "claude-code", "codex", "ffmpeg", "prompt-engineering", "remotion"], "stars": 22838, "forks": 3164, "open_issues": 12, "created_at": "2026-10-29T16:15:01Z", "pushed_at": "2026-12-28T17:20:18Z", "first_seen": "2026-12-30T01:53:22Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-30T01:54:41Z", "release_tag": "v0.1.0", "release_name": "v0.1.0", "release_body": "## 视频拆解标准包 Reel，报告重写，音效单独分离\n\n这一版定下了视频拆解的标准包格式：拆片包（Reel）。拆一条视频现在得到两样东西：给人看的报告（HTML / PDF），和给模型、下游项目读的拆片包。格式介绍和规范见 [docs/reel.md](https://github.com/JuneYaooo/rea-video/blob/v0.1.0/docs/reel.md)。\n\n**拆片包 Reel**\n- 四层逐级展开：卡片 → 概览和地图 → 时间线（一行一镜）→ 单镜文件，最后才是完整数据。一条 3 分钟口播读到概览约 2k token，完整数据约 19 万 token。\n- 每个文件开头写着自己的 token 数；看到的和推断的分开写，时间线里推断的键名带 `~`。\n- 字段有 JSON Schema（`rea_video/reel.schema.json`）。`rea-video reel out/ref --check` 检查一个目录是否合格，`reel.read()` 读出结构化数据。\n- 拆解时自动生成；旧的输出目录用 `rea-video reel out/ref` 补出来。\n\n**给人看的报告**\n- 从上往下：一句话结论 → 核心看点（开头怎么抓人、能火的几处做法，写明第几秒）→ 画面 / 包装 / 声音三层 → 叙事线 → 分镜表 → 照着复刻的步骤和每步细节 → 参考细节。每样信息只出现一次。\n- 分镜表每镜分「画面里看得到的」和「工具推断的制作方式」。\n- 判断依据写明是谁看的：工具测量、看图模型、AI 助手看图复核、用户纠正。\n- `rea-video pdf out/ref` 用本机 Chrome 打印成 PDF；正文折叠内容展开，时间轴、逐镜取证这类查阅数据保持折叠。\n\n**复刻方案**\n- 每个 AI 生成单元写明要喂什么：首帧、尾帧、参考图、参考视频，各自从哪来、为什么要。首尾帧和参考素材不能放进同一个请求的模型（如 Seedance 2.x），每个单元只选一种：要保住商品和人物长相时用参考图，只锁构图时用首尾帧。\n- Seedance 2.0 的能力补全：一次能出多个镜头，参考图 9 张、参考视频和音频各 3 段，时长 4–15 秒。默认按它规划，不再换成 2.5。能力地图新增 `exclusive_inputs` 字段。\n- 同一段成片在片中用了两次（开头先放预告、结尾完整放）时，只生成一次，剪辑时放到两处。\n- 拍摄场次和生成单元优先按看图认出的场景分组，特写和中景不会因为颜色不同被拆开。\n\n**声音**\n- 音效单独分离：新增对白 / 音乐 / 音效三轨分离（BandIt v2），音效从音效轨上找，不再在混音里找突然变响的点，人声的爆破音和配乐的鼓点不会再算成音效。在混了 12 个已知音效的 60 秒口播上，找到的从 1 个变成 8 个。\n- 听起来一样的音效合并成一种，写明用了几次、在哪几秒；每种能直接试听，试听片段听不到人声和配乐。\n- 只列卡在字幕、贴纸、切镜上的后期音效；画面自带的环境声、动作声不算。\n\n**判断**\n- 只有 AI 助手看图复核、没有看图模型时，复核的判断可以跳出工具的前两名（融合结果要正是复核选的类别，且这一镜没有 24→30 这类帧率证据）。相机拍真实手机屏幕的画面不会再停在「3D / 代码渲染」。\n- 30fps 文件里每隔一帧重复，不再当成 24fps 素材的证据（那是画面几乎不动）。\n- 复核时列出每镜后期加的字幕，画面里拍到的手机界面、包装上的字不再算成字幕和标注。\n- 看图复核新增三项：核心看点（`story`）、每镜后期文字（`overlay_text`）、重复使用的成片（`same_clip_as`）。\n\n**评测**\n- 评测摘要新增 `by_resolution` / `by_camera`，按分辨率和运镜拆开准确率和误判方向。\n- `eval/RESULTS.md` 新增「只用 agent 复核」一栏、误判分布，以及全部评测集从头解码重测的结果。只用工具时，文章视频 88.6% → 96.5%，带货 46.4% → 63.2%，口播 75.5% → 93.3%，没有一组下降。\n\n## 剪辑包装跟着台词走\n\n口播、带货这类片子，画面里的字幕、花字、贴纸大多跟着说的话出现。这一版把包装层和台词对上，复刻时生成模型只出干净的画面，包装层后叠。\n\n**拆解**\n- 按台词定位：花字、标题、贴纸落在哪句字幕上，句中第几秒，有没有重复句里的词（「五折」花字落在「全场五折」这句上）。换文案时按句子放，不按原秒数。只认说话那一条字幕；画面里的字、OCR 杂讯不参与。\n- 常驻图层：跨切镜不变的免责声明、标题栏、角标单独列出，同一段文字多次出现合成一个，复刻时整段叠一次。\n- 竖排小字导出 ASS 时按竖排输出，字号不超过测得的文字框。\n\n**复刻**\n- `remake-plan`：首尾帧上带着原片字幕、花字或贴纸的镜头，任务里标出 `overlays_in_frames` 并提醒先擦掉再生成，`--dry-run` 会打印出来。\n- 复刻方案里，生成单元镜头上有包装层时多一条说明：包装层不写进提示词，生成后叠回。\n- `assemble --overlays`：把测得的字幕、花字、标题按原样式叠到换掉的镜头上，原片占位的镜头不重复叠；贴纸列在 `assemble_log.json` 里。\n\n## 切点检测\n\n剪辑节奏复刻靠切点。切点漏了，镜头时长、卡点、复刻时间轴都会跟着偏。这一版重写了切点判断，复刻时生成片段按整段变速对齐原镜头。\n\n**切点**\n- 跳剪 / 推近切：同机位、同背景，人物位置或景别在一帧内跳变，变化面积小，以前抓不到。现在看这一帧的变化是否远高于前后几帧，并确认前后都平稳、画面没有回到切之前。口播和手持开箱里大量这种切点。\n- 闪光、枪口火光、频闪：一两帧内变亮又恢复原样，不算切点。闪白转场褪去后露出新画面，仍算切点。\n- 挨得很近的几处边界（闪光紧挨着真切点、一帧残影、甩镜）只保留最强的一处，不再只认第一处。\n- 两刀干净硬切之间画面稳定的短镜头，最短保留 0.12 秒（快剪里的插入镜头、开头封面帧），以前不到 0.35 秒都会被并掉。\n- 短镜头里只出现一帧重复，不再当作 24fps 转制的证据，短实拍镜头不会因此被判成 AI。\n\n**复刻**\n- `assemble` 把生成片段整段变速塞进原镜头时长（最多快 3 倍、慢 1.25 倍，超出部分再裁）。生成模型有最短时长，以前只截前几秒，动作做一半就切走，节奏偏慢。\n\n**评测**\n- `eval/koubo.yaml`、`daihuo.yaml`、`film.yaml`、`articles.yaml` 给 9 条片子加了逐帧人工标注的切点真值（`cuts`），看不准的位置放在 `cuts_uncertain`，检测到也不算错。评测输出新增切点汇总（找到 / 漏掉 / 误报）。\n\n| 评测集 | 切点召回 | 切点精确率 |\n|---|---|---|\n| 口播（2 条） | 71% → 91% | 89% → 90% |\n| 带货（2 条） | 44% → 94% | 79% → 87% |\n| 影视混剪（4 条） | 93% → 98% | 93% → 98% |\n| 手机实拍带货（1 条） | 83% → 92% | 100% → 100% |\n| 合计 | 79% → 95% | 91% → 94% |\n\n制作方式准确率在本地还找得到的部分样本上（不是全集）：labels / holdout / holdout2 为 100% → 99.2% / 99.5% → 99.7% / 100% → 100%。全集的数字见 `eval/RESULTS.md`。\n\n**速度和消耗**\n\n切得更细以后镜头变多（评测集整体 +14%），这一版同时把逐镜的开销压下来，拆解时间和 VLM 调用次数都没有因此上涨：\n- 镜头上的文字直接取剪辑包装层整片 OCR 那一遍的结果，不再每个镜头另读 4 帧；整片 OCR 太稀（长视频）或关掉包装层时，按镜头时长读 1–4 帧。\n- 全分辨率首尾帧（复刻的首帧参考）在后台抽取，和下一个镜头的计算并行。\n- 跳剪连起来的几段是同一条素材剪开的，报告里标为「跳剪」。开 VLM 时合成一个片段问一次（最长 12 秒、最多 8 段）：制作方式和拍法整段给一次，每段的内容描述和复刻提示词分开给。复刻计划里这几段照常合成同一个生成单元。\n- VLM 调用次数到上限（60 次）时，优先给工具最拿不准、时长最长的镜头，不再只取前 60 个。\n\n| 片子（不开 VLM） | 切点优化前 | 切点优化后 | 提速后 |\n|---|---|---|---|\n| 72 秒开箱 | 29 镜 100 秒 | 68 镜 173 秒 | 68 镜 104 秒 |\n| 166 秒口播 | 62 镜 224 秒 | 69 镜 229 秒 | 69 镜 206 秒 |\n\n镜头的制作方式判断、真实素材判断和字幕时间轴与提速前一致（全部评测集逐条对比）。开 VLM 时：开箱片 68 个镜头只需 24 次调用（按镜头调要到 60 次上限，最后 8 个镜头拿不到 VLM）；夜景口播 69 个镜头 57 次，全部镜头都有 VLM 结果。\n\n**已知局限**\n- 手机录屏里的界面滑动、翻页动画仍会被当成切点。\n- 切得更细后，暗光口播叠截图、3D 毛绒角色的短镜头有时会判错制作方式。", "release_date": "2026-11-11T17:48:35Z", "release_url": "https://github.com/JuneYaooo/rea-video/releases/tag/v0.1.0", "release_prerelease": false, "release_assets": [], "android_stores": [], "group": "model", "category": "video", "history": [["2026-12-30T01:53:22Z", 22838]], "last_pushed": "2026-12-28T17:20:18Z", "snapshots": [{"at": "2026-12-30T01:53:22Z", "stars": 22838}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.1</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Microsoft, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="../../../../privacidade/index.html">Privacidade</a>
+    <a class="footer-link" href="../../../../termos/index.html">Termos</a>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.1</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.1 (build 6)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Microsoft · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Instalador temporário no Android:</strong> os arquivos <code>.apk</code> são excluídos automaticamente após instalar ou atualizar para não ocupar espaço no celular.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.1)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="auth-modal-top">
+    <button type="button" class="auth-close-btn" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="auth-brand-badge" aria-hidden="true">◈</div>
+    <h1 id="auth-dialog-title" class="auth-title">Entrar no App Hub</h1>
+    <p class="auth-subtitle">Sincronize sua Biblioteca entre PC, navegador e Android</p>
+  </div>
+  <div class="auth-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <div class="auth-providers">
+        <button type="button" class="auth-provider-btn auth-google" id="btn-auth-google">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.29a7.21 7.21 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
+        <button type="button" class="auth-provider-btn auth-github" id="btn-auth-github">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Continuar com GitHub</span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou use seu e-mail</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Como prefere ser chamado">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span class="auth-field-row">
+            <span>Senha</span>
+            <button type="button" class="auth-forgot-btn" id="btn-auth-reset">Esqueci minha senha</button>
+          </span>
+          <span class="auth-pass-wrap">
+            <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
+            <button type="button" class="auth-pass-toggle" id="btn-auth-toggle-pass" aria-label="Mostrar ou ocultar senha" title="Mostrar senha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+      </form>
+      <p class="auth-footnote">O login é opcional — seus apps continuam disponíveis mesmo sem conta.</p>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted auth-sync-note">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="support-dialog" class="about-dialog" closedby="any" aria-labelledby="support-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">❤️</span>
+      <h1 id="support-dialog-title">Apoiar o GitHub App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="support-dialog" aria-label="Fechar janela Apoiar" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é 100% gratuito e open source. Seu apoio ajuda a manter o catálogo atualizado automaticamente a cada 30 minutos, novos recursos no app Android e o domínio próprio no ar.</p>
+    <div class="support-card"><div class="support-card-head"><strong>💚 Pix (Brasil · instantâneo)</strong><span class="muted">Leonardo Gomes</span></div><div class="support-pix-row"><code id="support-pix-key" class="support-pix-code">leonardogomessantoslaina@gmail.com</code><span class="copy"><button type="button" class="btn tiny primary copy-button" command="--copy" commandfor="support-pix-key">Copiar chave</button><span class="copy-tip" role="status"></span></span></div></div>
+    <div class="support-actions"><a class="btn tonal tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">⭐ Dar estrela no GitHub ↗</a><a class="btn tiny" href="mailto:leonardogomessantoslaina@gmail.com?subject=Parceria%20ou%20Destaque%20no%20GitHub%20App%20Hub">📢 Anunciar / Destacar app</a></div>
+  </div>
+  <div class="about-foot">
+    <span class="muted" style="font-size:.82rem;margin-right:auto">Obrigado por apoiar software livre!</span>
+    <button type="button" class="btn tiny primary" command="close" commandfor="support-dialog">Fechar</button>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item active" aria-current="page" href="../../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../../static_site.js"></script>
+<script type="module" src="../../../../auth.js"></script>
+
+</body>
+</html>
