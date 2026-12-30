@@ -440,7 +440,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 <script>try{{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}}catch(e){{}}</script>
 <title>{esc(title)}</title>
 {seo_tags}<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
-{preload_home}<link rel="stylesheet" href="{root}style.css?v=24" onerror="this.onerror=null;this.href='{abs_root}style.css?v=24'">
+{preload_home}<link rel="stylesheet" href="{root}style.css?v=25" onerror="this.onerror=null;this.href='{abs_root}style.css?v=25'">
 <link rel="manifest" href="{root}manifest.json">
 <meta name="theme-color" content="#0c0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -457,6 +457,11 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
   </nav>
   <div class="topbar-right">
     {layout_btn}
+    <select id="lang-switch" class="lang-switch" aria-label="Idioma / Language / Idioma" title="Idioma (PT / EN / ES)">
+      <option value="pt">PT</option>
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+    </select>
     <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
       <span aria-hidden="true">🔔</span>
       <span class="notif-badge" id="notif-badge" hidden></span>
@@ -468,7 +473,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
     <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
       <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
     </button>
-    <a class="btn tiny tonal apk-topbar-btn" href="{root}downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <a class="btn tiny tonal apk-topbar-btn" href="{root}downloads/index.html" title="Baixar o App Hub para Android (APK) e Microsoft Windows (.exe)">⬇ Downloads</a>
     <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
   </div>
 </header>
@@ -498,6 +503,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
   </div>
   <div class="footer-right">
     <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <a class="footer-link" href="{root}downloads/index.html">⬇️ Downloads</a>
     <a class="footer-link" href="{root}colecoes/index.html">📚 Coleções</a>
     <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
     <a class="footer-link" href="{root}privacidade/index.html">Privacidade</a>
@@ -737,6 +743,7 @@ def build_index(out, stats, apps):
 
   <div class="quick-bar" aria-label="Recomendador e coleções em destaque">
     <button type="button" class="btn tiny primary finder-cta" id="btn-finder" command="show-modal" commandfor="finder-dialog">🎯 Qual app ou IA usar?</button>
+    <a class="col-pill" href="./downloads/index.html">⬇️ Downloads App</a>
     <a class="col-pill" href="./colecoes/index.html">📚 Coleções</a>
     <a class="col-pill" href="./colecoes/melhores-apps-android-open-source/index.html">📱 Top Android</a>
     <a class="col-pill" href="./colecoes/melhores-jogos-open-source/index.html">🎮 Top Jogos</a>
@@ -1501,7 +1508,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker (fast 3G/4G/5G) */
-const CACHE = "gh-hub-static-v24";
+const CACHE = "gh-hub-static-v25";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./auth.js", "./ai_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -1715,7 +1722,7 @@ FREE_PROPRIETARY_AIS = [
 
 def build_ai(out, apk_map=None):
     """Gera a página compilada de IA (LLMs, Modelos, Agentes & Ferramentas, Hugging Face e IAs Grátis)."""
-    from ai_ingest import CATEGORIES, classify_license
+    from ai_ingest import CATEGORIES, classify_license, is_infinite_ai, classify_ease
     state_path = os.path.join(BASE, "ai_state.json")
     state = {"items": {}, "updated_at": None}
     if os.path.isfile(state_path):
@@ -1731,7 +1738,7 @@ def build_ai(out, apk_map=None):
         lic = r.get("license")
         lic_tier, lic_label = classify_license(lic, fn or "", r.get("description") or "")
         src = r.get("source") or ("huggingface" if str(fn or "").startswith("hf/") else "github")
-        items.append({
+        row_full = {
             "full_name": fn,
             "name": r.get("name"),
             "owner": r.get("owner"),
@@ -1769,13 +1776,20 @@ def build_ai(out, apk_map=None):
             "group": r.get("group") or "model",
             "category": r.get("category") or "texto",
             "history": (r.get("history") or [])[-24:],
-        })
+        }
+        inst = platform_installers(row_full)
+        row_full["inf"] = is_infinite_ai(row_full)
+        ease_n, ease_lbl = classify_ease(row_full, inst)
+        row_full["ease"] = ease_n
+        row_full["ease_lbl"] = ease_lbl
+        items.append(row_full)
     items.sort(key=lambda x: -(x.get("stars") or 0))
 
     llm_n = sum(1 for x in items if x["group"] == "llm")
     model_n = sum(1 for x in items if x["group"] == "model")
     agent_n = sum(1 for x in items if x["group"] == "agent")
     hf_n = sum(1 for x in items if x.get("source") == "huggingface")
+    inf_n = sum(1 for x in items if x.get("inf"))
     free_n = len(FREE_PROPRIETARY_AIS)
     ai_apk_n = sum(1 for x in items if x.get("apk_url"))
     payload = {
@@ -1832,11 +1846,13 @@ def build_ai(out, apk_map=None):
         <option value="github">GitHub</option>
         <option value="huggingface">🤗 Hugging Face</option>
       </select>
+      <label class="apk-filter"><input type="checkbox" id="ai-only-inf"> ♾️ Só uso infinito (<span id="ai-inf-count">{fmt(inf_n)}</span>)</label>
       <label class="apk-filter"><input type="checkbox" id="ai-only-apk"> Só com APK (<span id="ai-apk-count">{fmt(ai_apk_n)}</span>)</label>
       <label class="apk-filter"><input type="checkbox" id="ai-only-fav"> ★ Biblioteca (<span id="ai-fav-count">0</span>)</label>
     </div>
     <div class="seg" id="ai-sort" role="group" aria-label="Ordenar por">
       <button type="button" data-sort="stars" class="active">Em alta</button>
+      <button type="button" data-sort="easy">Mais fáceis</button>
       <button type="button" data-sort="downloads">Downloads</button>
       <button type="button" data-sort="updated">Atualizados</button>
       <button type="button" data-sort="new">Novos</button>
@@ -1871,11 +1887,13 @@ def build_ai(out, apk_map=None):
 .tag.lic-cond{color:#fbbf24;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.1)}
 .tag.lic-nc{color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.1)}
 .tag.hf-tag{color:#facc15;border-color:rgba(250,204,21,.45);background:rgba(250,204,21,.1)}
+.tag.inf-tag{color:#38bdf8;border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.12);font-weight:700}
 @media (prefers-color-scheme: light){
   .tag.lic-free{color:#047857}
   .tag.lic-cond{color:#b45309}
   .tag.lic-nc{color:#b91c1c}
   .tag.hf-tag{color:#a16207}
+  .tag.inf-tag{color:#0369a1}
 }
 .free-limits{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
 .free-ico-wrap{width:46px;height:46px;flex:none;border-radius:12px;background:#ffffff;border:1px solid var(--border);display:grid;place-items:center;padding:5px;box-shadow:0 1px 3px rgba(0,0,0,.14)}
@@ -1905,6 +1923,9 @@ def build_ai(out, apk_map=None):
             "source": x.get("source") or "github",
             "downloads": x.get("downloads") or 0,
             "likes": x.get("likes") or 0,
+            "inf": bool(x.get("inf")),
+            "ease": int(x.get("ease") or 3),
+            "ease_lbl": x.get("ease_lbl") or "",
             "topics": (x.get("topics") or [])[:5],
             "stars": x.get("stars") or 0,
             "forks": x.get("forks") or 0,
@@ -2498,6 +2519,96 @@ def build_collections(out, apps):
     return len(COLLECTIONS)
 
 
+def build_downloads_page(out):
+    """Gera /downloads/index.html com download oficial do App Hub para Android (APK), Microsoft Windows (.exe) e PWA."""
+    out = os.path.abspath(out)
+    dl_dir = os.path.join(out, "downloads")
+    os.makedirs(dl_dir, exist_ok=True)
+    has_win_exe = os.path.isfile(os.path.join(dl_dir, "AppHub-Windows.exe"))
+    win_cta = (
+        '<a class="btn primary" href="./AppHub-Windows.exe" download>⬇ Baixar AppHub-Windows.exe</a>'
+        if has_win_exe else
+        '<a class="btn primary" href="https://github.com/leonardogomessantoslaina/gh-app-hub/actions" target="_blank" rel="noopener">⚙ Compilando .exe no GitHub Actions ↗</a>'
+    )
+    body = f"""
+<section class="store-head">
+  <a class="back" href="../index.html">← Voltar ao catálogo</a>
+  <div class="store-head-top" style="margin-top:8px">
+    <div>
+      <h1>⬇️ Downloads — GitHub App Hub</h1>
+      <p class="muted" style="margin:4px 0 0">Instale o GitHub App Hub no seu celular Android, no Microsoft Windows ou como app leve (PWA) no Linux e macOS.</p>
+    </div>
+    <div class="store-kpis">
+      <span class="store-kpi"><b>v{esc(APP_VERSION)}</b> atual</span>
+      <span class="store-kpi"><b>100%</b> grátis</span>
+    </div>
+  </div>
+</section>
+
+<section class="grid downloads-grid" id="downloads">
+  <article class="card dl-card">
+    <div class="card-top">
+      <span class="app-monogram" aria-hidden="true">{OS_SVGS["android"]}</span>
+      <div><h3>App Hub para Android</h3><div class="muted">APK oficial · v{esc(APP_VERSION)} (build {esc(APP_VERSION_CODE)})</div></div>
+    </div>
+    <p class="desc">Loja completa no celular com abertura rápida no 3G/4G/5G, alertas automáticos de novos releases e <strong>limpeza automática dos APKs temporários</strong> após instalar ou atualizar para não encher seu espaço.</p>
+    <div class="tags">
+      <span class="tag apk-tag">{OS_SVGS["android"]} Android 8+</span>
+      <span class="tag">♾️ Sem anúncios</span>
+      <span class="tag">Auto-atualização</span>
+    </div>
+    <div class="card-foot">
+      <a class="btn primary" href="./app-hub.apk" download>⬇ Baixar app-hub.apk</a>
+    </div>
+  </article>
+
+  <article class="card dl-card">
+    <div class="card-top">
+      <span class="app-monogram" aria-hidden="true">{OS_SVGS["windows"]}</span>
+      <div><h3>App Hub para Microsoft Windows</h3><div class="muted">Executável portátil (.exe) · janela própria</div></div>
+    </div>
+    <p class="desc">Um arquivo só, <strong>sem instalar nada</strong>: dê dois cliques e o GitHub App Hub abre em janela dedicada (sem barras do navegador), sempre atualizado com +7.100 apps e +1.160 IAs.</p>
+    <div class="tags">
+      <span class="tag win-tag">{OS_SVGS["windows"]} Windows 10 / 11</span>
+      <span class="tag">Portátil (.exe)</span>
+      <span class="tag">Open source</span>
+    </div>
+    <p class="muted" style="font-size:.82rem;margin:6px 0 0">Dica: se o Windows SmartScreen exibir aviso por ser open source independente, clique em <em>Mais informações → Executar assim mesmo</em>.</p>
+    <div class="card-foot">
+      {win_cta}
+    </div>
+  </article>
+
+  <article class="card dl-card">
+    <div class="card-top">
+      <span class="app-monogram" aria-hidden="true">🌐</span>
+      <div><h3>Linux, macOS &amp; Navegador (PWA)</h3><div class="muted">Instalação em 1 clique pelo navegador</div></div>
+    </div>
+    <p class="desc">Funciona em qualquer sistema (Linux, macOS, ChromeOS, iOS) com cache offline inteligente. No Chrome, Edge ou Brave, clique no ícone de <strong>Instalar app</strong> na barra de endereço.</p>
+    <div class="tags">
+      <span class="tag linux-tag">{OS_SVGS["linux"]} Linux</span>
+      <span class="tag mac-tag">{OS_SVGS["macos"]} macOS</span>
+      <span class="tag web-tag">🌐 Web / PWA</span>
+    </div>
+    <div class="card-foot">
+      <a class="btn tonal" href="../index.html">Abrir versão Web →</a>
+    </div>
+  </article>
+</section>
+"""
+    html = _base_html(
+        "../",
+        "Downloads — App Hub para Android (APK) e Microsoft Windows (.exe) · GitHub App Hub",
+        body,
+        page="catalog",
+        banner=False,
+        description="Baixe o GitHub App Hub grátis para Android (.apk), Microsoft Windows (.exe portátil) ou instale como PWA no Linux e macOS.",
+        canonical_path="downloads/",
+    )
+    with open(os.path.join(dl_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+
+
 def build_seo_files(out, apps, ai_items=None):
     """Gera robots.txt, sitemap.xml e CNAME (quando custom_domain estiver definido)."""
     out = os.path.abspath(out)
@@ -2525,6 +2636,7 @@ def build_seo_files(out, apps, ai_items=None):
         (site, today, "hourly", "1.0"),
         (site + "ia/", today, "daily", "0.9"),
         (site + "colecoes/", today, "daily", "0.9"),
+        (site + "downloads/", today, "weekly", "0.85"),
         (site + "privacidade/", today, "monthly", "0.3"),
         (site + "termos/", today, "monthly", "0.3"),
     ]
@@ -2593,11 +2705,16 @@ def build(out):
     db.init()
     out = os.path.abspath(out)
     keep_apk = os.path.join(out, "downloads", "app-hub.apk")
-    # preserve an APK that already lives in docs/downloads (e.g. committed by CI)
+    keep_exe = os.path.join(out, "downloads", "AppHub-Windows.exe")
+    # preserve binaries that already live in docs/downloads (e.g. committed by CI)
     apk_backup = None
+    exe_backup = None
     if os.path.isfile(keep_apk):
         with open(keep_apk, "rb") as f:
             apk_backup = f.read()
+    if os.path.isfile(keep_exe):
+        with open(keep_exe, "rb") as f:
+            exe_backup = f.read()
     if os.path.isdir(out):
         shutil.rmtree(out)
     os.makedirs(os.path.dirname(keep_apk), exist_ok=True)
@@ -2607,6 +2724,12 @@ def build(out):
     elif apk_backup:
         with open(keep_apk, "wb") as f:
             f.write(apk_backup)
+    src_exe = os.path.join(BASE, "desktop", "AppHub-Windows.exe")
+    if os.path.isfile(src_exe):
+        shutil.copyfile(src_exe, keep_exe)
+    elif exe_backup:
+        with open(keep_exe, "wb") as f:
+            f.write(exe_backup)
     os.makedirs(os.path.join(out, "data", "apps"), exist_ok=True)
 
     stats = db.stats()
@@ -2651,6 +2774,7 @@ def build(out):
     build_ai(out, apk_map={a["full_name"]: a for a in apps if a.get("apk_url") or a.get("release_tag")})
     build_feed(out, apps, generated_at=stats.get("generated_at"))
     build_collections(out, apps)
+    build_downloads_page(out)
     build_legal_pages(out)
     build_seo_files(out, apps)
     prerender(out)
@@ -2758,6 +2882,9 @@ def _ai_card(x, cats):
     )
     is_hf = x.get("source") == "huggingface" or str(x.get("full_name") or "").startswith("hf/")
     hf_tag = '<span class="tag hf-tag" title="Publicado no Hugging Face">🤗 Hugging Face</span>' if is_hf else ""
+    inf_tag = '<span class="tag inf-tag" title="Roda localmente / open-weight sem cota de mensagens">♾️ Sem cota</span>' if x.get("inf") else ""
+    ease_lbl = x.get("ease_lbl") or ""
+    ease_tag = f'<span class="tag" title="Nível de facilidade de uso">{esc(ease_lbl)}</span>' if ease_lbl else ""
     topics = "".join(f'<span class="tag">#{esc(t)}</span>' for t in (x.get("topics") or [])[:2])
     desc = x.get("description") or ""
     dd = esc(desc[:170]) + ("…" if len(desc) > 170 else "")
@@ -2785,7 +2912,7 @@ def _ai_card(x, cats):
             f'<a class="card-top" href="{detail_href}" title="Abrir página de {esc(x.get("name"))} (detalhes, último release e APK)">{av}'
             f'<div><h3>{esc(x.get("name"))}</h3><div class="muted">{esc(x.get("owner"))}</div></div></a>'
             f'<p class="desc">{dd}</p><div class="tags"><span class="tag" style="color:{col};border-color:{col}">'
-            f'{esc(lab)}</span>{lic_tag}{hf_tag}{install_mode_badge(x)}{lang}{topics}</div>'
+            f'{esc(lab)}</span>{inf_tag}{ease_tag}{lic_tag}{hf_tag}{install_mode_badge(x)}{lang}{topics}</div>'
             f'<div class="card-foot">{metrics_html}<span class="spacer"></span>'
             f'<button type="button" class="btn tiny fav-btn" data-fav="{esc(fn)}" aria-pressed="false" title="Salvar na biblioteca">☆</button>'
             f'<a class="btn tiny tonal" href="{detail_href}">Ver detalhes</a>'

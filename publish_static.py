@@ -69,6 +69,7 @@ def rebuild(out):
     bs.build_ai(docs, apk_map={a["full_name"]: a for a in items if a.get("apk_url") or a.get("release_tag")})
     bs.build_feed(docs, items, generated_at=stats.get("generated_at"))
     bs.build_collections(docs, items)
+    bs.build_downloads_page(docs)
     bs.build_legal_pages(docs)
     n_urls = bs.build_seo_files(docs, items)
     bs.prerender(docs)

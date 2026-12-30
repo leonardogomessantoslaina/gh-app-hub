@@ -710,9 +710,13 @@ function parseSearchQuery(raw) {
     m = low.match(/^(?:lic|license|licen[cç]a):(.+)$/);
     if (m) { out.lic = m[1]; continue; }
 
-    out.terms.push(low);
+    out.terms.push(foldText(low));
   }
   return out;
+}
+
+function foldText(s) {
+  return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
 function getSearchHay(a) {
@@ -725,13 +729,13 @@ function getSearchHay(a) {
   if (plats.macos) osWords.push("macos mac apple " + (plats.macos.fmt || ""));
   if (!a.apk_url && isWebApp(a)) osWords.push("web navegador pwa");
   const assetNames = (a.release_assets || []).map((x) => (x && x.name) || "").join(" ");
-  a.__searchHay = [
+  a.__searchHay = foldText([
     a.name, a.full_name, a.owner, a.description,
     (a.topics || []).join(" "),
     a.language, a.license,
     a.release_tag, a.release_name, a.apk_version, a.apk_name,
     assetNames, osWords.join(" "),
-  ].filter(Boolean).join(" ").toLowerCase();
+  ].filter(Boolean).join(" "));
   return a.__searchHay;
 }
 
@@ -2871,6 +2875,84 @@ function setupFinder() {
   renderFinder();
 }
 
+/* ---------------- Seletor de idioma (PT / EN / ES) ---------------- */
+function setupLanguage() {
+  const sel = document.getElementById("lang-switch");
+  if (!sel) return;
+  const DICT = {
+    pt: {
+      htmlLang: "pt-BR",
+      "#store-title": "Explorar aplicativos",
+      "#store-subtitle": "Descubra e baixe instaladores para Android, Microsoft, Linux e macOS direto do GitHub.",
+      "#btn-finder": "🎯 Qual app ou IA usar?",
+      "#finder-title": "Qual app ou IA usar?",
+      "#btn-support": "❤️ Apoiar",
+      "#btn-about": "ℹ️ Sobre",
+      "#q@placeholder": "Buscar por nome, linguagem, licença, .exe/.dmg/.apk ou estrelas:>1000…",
+      "#ai-q@placeholder": "Buscar LLMs, agentes, Hugging Face, áudio, vídeo ou IAs grátis…",
+      '.auth-btn-label': "Entrar",
+    },
+    en: {
+      htmlLang: "en",
+      "#store-title": "Explore open source apps",
+      "#store-subtitle": "Discover and download official installers for Android, Microsoft, Linux, and macOS straight from GitHub.",
+      "#btn-finder": "🎯 Which app or AI to use?",
+      "#finder-title": "Which app or AI to use?",
+      "#btn-support": "❤️ Support",
+      "#btn-about": "ℹ️ About",
+      "#q@placeholder": "Search by name, language, license, .exe/.dmg/.apk or stars:>1000…",
+      "#ai-q@placeholder": "Search LLMs, agents, Hugging Face, audio, video or free AIs…",
+      '.auth-btn-label': "Sign in",
+    },
+    es: {
+      htmlLang: "es",
+      "#store-title": "Explorar aplicaciones",
+      "#store-subtitle": "Descubre y descarga instaladores oficiales para Android, Microsoft, Linux y macOS directo de GitHub.",
+      "#btn-finder": "🎯 ¿Qué app o IA usar?",
+      "#finder-title": "¿Qué app o IA usar?",
+      "#btn-support": "❤️ Apoyar",
+      "#btn-about": "ℹ️ Acerca de",
+      "#q@placeholder": "Buscar por nombre, lenguaje, licencia, .exe/.dmg/.apk o stars:>1000…",
+      "#ai-q@placeholder": "Buscar LLMs, agentes, Hugging Face, audio, video o IAs gratis…",
+      '.auth-btn-label': "Entrar",
+    },
+  };
+
+  function applyLang(lang) {
+    const t = DICT[lang] || DICT.pt;
+    document.documentElement.lang = t.htmlLang;
+    for (const [key, val] of Object.entries(t)) {
+      if (key === "htmlLang") continue;
+      if (key.includes("@")) {
+        const [selector, attr] = key.split("@");
+        const el = document.querySelector(selector);
+        if (el) el.setAttribute(attr, val);
+      } else {
+        const el = document.querySelector(key);
+        if (el) {
+          // Não sobrescreve nome do usuário logado no botão auth
+          if (key === ".auth-btn-label" && el.closest("#btn-auth")?.classList.contains("is-signed-in")) continue;
+          el.textContent = val;
+        }
+      }
+    }
+  }
+
+  let saved = "pt";
+  try {
+    const v = localStorage.getItem("gh_hub_lang");
+    if (v && DICT[v]) saved = v;
+  } catch (e) { /* ignore */ }
+  sel.value = saved;
+  if (saved !== "pt") applyLang(saved);
+
+  sel.addEventListener("change", () => {
+    const lang = DICT[sel.value] ? sel.value : "pt";
+    try { localStorage.setItem("gh_hub_lang", lang); } catch (e) { /* ignore */ }
+    applyLang(lang);
+  });
+}
+
 /* ---------------- boot ---------------- */
 window.LANG_COLORS = window.LANG_COLORS || {};
 if (window.AndroidHub) {
@@ -2881,6 +2963,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.documentElement.classList.add("in-android-app");
   }
   setupThemeToggle();
+  setupLanguage();
   setupLayoutToggle();
   setupCopyButtons();
   setupApkClickHandler();

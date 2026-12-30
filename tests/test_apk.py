@@ -943,6 +943,43 @@ class MultiPlatformDesktop(unittest.TestCase):
             self.assertIn("/colecoes/", sm)
             self.assertIn("/colecoes/melhores-ias-criar-apps/", sm)
 
+    def test_infinite_ease_downloads_and_lang_switch(self):
+        import ai_ingest as ai
+        self.assertTrue(ai.is_infinite_ai({"full_name": "ollama/ollama", "category": "local", "license": "MIT"}))
+        self.assertTrue(ai.is_infinite_ai({"full_name": "hf/Amazon-FMR/Ergo", "source": "huggingface", "category": "texto"}))
+        self.assertFalse(ai.is_infinite_ai({"full_name": "maritaca-ai/maritalk-api", "category": "portugues", "license": "MIT"}))
+        self.assertEqual(ai.classify_ease({"apk_url": "https://example.com/a.apk"})[0], 1)
+        self.assertEqual(ai.classify_ease({"category": "local"})[0], 2)
+        self.assertEqual(ai.classify_ease({"category": "rl"})[0], 3)
+
+        with tempfile.TemporaryDirectory() as out:
+            stats = {"apps": 1, "stars": 320, "new_7d": 1, "langs": []}
+            bs.build_index(out, stats, [self.DESKTOP_APP])
+            bs.build_ai(out)
+            bs.build_downloads_page(out)
+            bs.build_seo_files(out, [self.DESKTOP_APP], ai_items=[])
+
+            with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
+                idx = f.read()
+            self.assertIn('id="lang-switch"', idx)
+            self.assertIn('./downloads/index.html', idx)
+
+            with open(os.path.join(out, "ia", "index.html"), encoding="utf-8") as f:
+                ia_html = f.read()
+            self.assertIn('id="ai-only-inf"', ia_html)
+            self.assertIn('data-sort="easy"', ia_html)
+
+            dl_page = os.path.join(out, "downloads", "index.html")
+            self.assertTrue(os.path.isfile(dl_page))
+            with open(dl_page, encoding="utf-8") as f:
+                dl_html = f.read()
+            self.assertIn("app-hub.apk", dl_html)
+            self.assertIn("Microsoft Windows", dl_html)
+
+            with open(os.path.join(out, "sitemap.xml"), encoding="utf-8") as f:
+                sm = f.read()
+            self.assertIn("/downloads/", sm)
+
 
 if __name__ == "__main__":
     unittest.main()

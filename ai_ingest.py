@@ -371,6 +371,48 @@ def classify_license(lic, full_name="", desc=""):
     return "unknown", ""
 
 
+_API_ONLY_REPOS = {
+    "maritaca-ai/maritalk-api",
+}
+
+
+def is_infinite_ai(item):
+    """Retorna True se a IA roda localmente / open-weight sem cota ou gateway sem limite rígido."""
+    fn = (item.get("full_name") or "").lower()
+    if fn in _API_ONLY_REPOS:
+        return False
+    cat = (item.get("category") or "").lower()
+    src = (item.get("source") or "").lower()
+    desc = (item.get("description") or "").lower()
+    # Modelos publicados no Hugging Face (pesos locais) e ferramentas locais/edge/SLM/sem-censura
+    if src == "huggingface" or fn.startswith("hf/"):
+        return True
+    if cat in ("local", "edge", "slm", "sem-censura", "portugues", "embeddings", "preditiva", "nlp", "simbolica"):
+        return True
+    if any(w in desc for w in ("offline", "locally", "local llm", "self-hosted", "open weight", "open-weight", "gguf", "ollama")):
+        return True
+    lic_tier, _ = classify_license(item.get("license"), fn, desc)
+    if lic_tier == "free" and cat in ("texto", "codigo", "vlm", "imagem", "video", "audio", "visao", "ciencia", "robotica", "rl"):
+        return True
+    return False
+
+
+def classify_ease(item, pl=None):
+    """Classifica facilidade de uso em (1='🟢 Fácil', 2='🟡 Médio', 3='🔴 Técnico')."""
+    if item.get("apk_url"):
+        return 1, "🟢 Fácil"
+    if pl and any(pl.get(k) for k in ("windows", "linux", "macos")):
+        return 1, "🟢 Fácil"
+    hp = (item.get("homepage") or "").strip().lower()
+    if hp.startswith("http") and "github.com/" not in hp and "huggingface.co/" not in hp:
+        return 1, "🟢 Fácil"
+    cat = (item.get("category") or "").lower()
+    src = (item.get("source") or "").lower()
+    if cat in ("local", "apps", "agentes") or src == "huggingface":
+        return 2, "🟡 Médio"
+    return 3, "🔴 Técnico"
+
+
 # Nomes que não representam modelos/ferramentas de IA (listas, cursos etc.)
 NOISE_NAME_EXACT = {
     "code-server", "kronos", "ai-guide", "cookbook", "gpt4-unlimited-phin",

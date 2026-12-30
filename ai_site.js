@@ -25,6 +25,9 @@
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
+  function fold(s) {
+    return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
 
   const params = new URLSearchParams(location.search);
   const initTipo = params.get("tipo") || "";
@@ -38,6 +41,7 @@
     sort: params.get("ordem") || "stars",
     lic: params.get("lic") || "",
     src: params.get("origem") || "",
+    onlyInf: params.get("inf") === "1",
     onlyApk: params.get("apk") === "1",
     onlyFav: params.get("fav") === "1",
     limit: 60,
@@ -69,17 +73,17 @@
   }
 
   function filteredFree(sourceList) {
-    const q = state.q.trim().toLowerCase();
+    const q = fold(state.q.trim());
     return (sourceList || freeAis).filter((x) => {
       if (state.group === "free" && state.cat && x.cat !== state.cat) return false;
       if (!q) return true;
-      const hay = `${x.name} ${x.provider} ${x.cat} ${x.desc} ${x.limits} ${x.badge}`.toLowerCase();
+      const hay = fold(`${x.name} ${x.provider} ${x.cat} ${x.desc} ${x.limits} ${x.badge}`);
       return hay.includes(q);
     });
   }
 
   function filtered() {
-    const q = state.q.trim().toLowerCase();
+    const q = fold(state.q.trim());
     const favs = state.onlyFav ? getFavs() : null;
     let list = items.filter((x) => {
       if (state.cat) {
@@ -89,14 +93,16 @@
       }
       if (state.lic && (x.lic_tier || "unknown") !== state.lic) return false;
       if (state.src && (x.source || "github") !== state.src) return false;
+      if (state.onlyInf && !x.inf) return false;
       if (state.onlyApk && !x.apk_url) return false;
       if (favs && !favs.has(x.full_name)) return false;
       if (!q) return true;
-      const hay = `${x.name} ${x.full_name} ${x.description || ""} ${(x.topics || []).join(" ")} ${x.language || ""} ${x.license || ""}`.toLowerCase();
+      const hay = fold(`${x.name} ${x.full_name} ${x.description || ""} ${(x.topics || []).join(" ")} ${x.language || ""} ${x.license || ""} ${(D.categories[x.category] || {}).label || ""}`);
       return hay.includes(q);
     });
     const sorters = {
       stars: (a, b) => (b.stars || 0) - (a.stars || 0),
+      easy: (a, b) => ((a.ease || 3) - (b.ease || 3)) || ((b.stars || 0) - (a.stars || 0)) || ((b.downloads || 0) - (a.downloads || 0)),
       downloads: (a, b) => ((b.downloads || 0) - (a.downloads || 0)) || ((b.stars || 0) - (a.stars || 0)),
       updated: (a, b) => String(b.pushed_at || "").localeCompare(String(a.pushed_at || "")),
       new: (a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")),
@@ -193,6 +199,8 @@
       : `<span class="app-monogram" aria-hidden="true">${initial}</span>`;
     const isHf = x.source === "huggingface" || String(x.full_name || "").startsWith("hf/");
     const hfTag = isHf ? `<span class="tag hf-tag" title="Publicado no Hugging Face">🤗 Hugging Face</span>` : "";
+    const infTag = x.inf ? `<span class="tag inf-tag" title="Roda localmente / open-weight sem cota de mensagens">♾️ Sem cota</span>` : "";
+    const easeTag = x.ease_lbl ? `<span class="tag" title="Nível de facilidade de uso">${esc(x.ease_lbl)}</span>` : "";
     const metrics = isHf
       ? `<span title="downloads no Hugging Face">⬇ ${fmt(x.downloads)}</span><span title="curtidas no Hugging Face">♥ ${fmt(x.likes || x.stars)}</span>`
       : `<span title="estrelas">★ ${fmt(x.stars)}</span><span title="forks">⑂ ${fmt(x.forks)}</span>`;
@@ -205,7 +213,7 @@
       <p class="desc">${esc(desc)}</p>
       <div class="tags">
         <span class="tag" style="color:${color};border-color:${color}">${esc(catLabel)}</span>
-        ${licenseBadge(x)}${hfTag}${installModeBadge(x)}${lang}${topics}
+        ${infTag}${easeTag}${licenseBadge(x)}${hfTag}${installModeBadge(x)}${lang}${topics}
       </div>
       <div class="card-foot">
         ${metrics}
@@ -240,6 +248,7 @@
       <p class="free-limits"><strong>Limites:</strong> ${esc(x.limits)}</p>
       <div class="tags">
         <span class="tag lic-nc" title="Serviço proprietário com plano gratuito">🔴 Proprietária · Grátis</span>
+        <span class="tag">🟢 Fácil</span>
         <span class="tag">${esc(x.cat)}</span>
         <span class="tag">${esc(x.badge)}</span>
       </div>
@@ -345,7 +354,7 @@
       let extraFreeHtml = "";
       let extraFreeCount = 0;
       // Em "🛠️ Criar Apps", inclui também as IAs proprietárias grátis de criação de apps em linguagem natural
-      if (state.cat === "apps" && !state.onlyApk && !state.onlyFav && (!state.lic || state.lic === "nc") && !state.src) {
+      if (state.cat === "apps" && !state.onlyInf && !state.onlyApk && !state.onlyFav && (!state.lic || state.lic === "nc") && !state.src) {
         const freeMatches = filteredFree(freeAppBuilders);
         extraFreeCount = freeMatches.length;
         extraFreeHtml = freeMatches.map(freeCardHTML).join("");
@@ -360,6 +369,10 @@
         const totalFound = list.length + extraFreeCount;
         const shownTotal = shown.length + extraFreeCount;
         rc.textContent = `${fmt(totalFound)} em ${label} — exibindo ${fmt(shownTotal)}${totalFound > shownTotal ? ` de ${fmt(totalFound)}` : ""}`;
+      }
+      const infCountEl = $("#ai-inf-count");
+      if (infCountEl) {
+        infCountEl.textContent = fmt(items.filter((x) => (!state.cat || x.category === state.cat) && x.inf).length);
       }
       const apkCountEl = $("#ai-apk-count");
       if (apkCountEl) {
@@ -382,6 +395,7 @@
     if (state.sort !== "stars") qs.set("ordem", state.sort);
     if (state.lic) qs.set("lic", state.lic);
     if (state.src) qs.set("origem", state.src);
+    if (state.onlyInf) qs.set("inf", "1");
     if (state.onlyApk) qs.set("apk", "1");
     if (state.onlyFav) qs.set("fav", "1");
     const url = location.pathname + (qs.toString() ? "?" + qs.toString() : "");
@@ -409,6 +423,11 @@
     if (srcEl) {
       srcEl.value = state.src;
       srcEl.addEventListener("change", (e) => { state.src = e.target.value; state.limit = 60; render(); });
+    }
+    const infEl = $("#ai-only-inf");
+    if (infEl) {
+      infEl.checked = state.onlyInf;
+      infEl.addEventListener("change", (e) => { state.onlyInf = e.target.checked; state.limit = 60; render(); });
     }
     const apkEl = $("#ai-only-apk");
     if (apkEl) {
