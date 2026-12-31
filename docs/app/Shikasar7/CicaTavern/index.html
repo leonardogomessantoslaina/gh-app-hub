@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>CicaTavern · GitHub App Hub</title>
+<meta name="description" content="CicaTavern: Agent 式的 SillyTavern 角色卡酒馆：高缓存命中，兼容酒馆角色卡与世界书，自带配图和一键朗读，角色形象固定，引导式创作角色卡。An agent-style SillyTavern card player for your own LLM API.">
+<link rel="canonical" href="https://leonardogomessantoslaina.github.io/gh-app-hub/app/Shikasar7/CicaTavern/">
+<meta property="og:site_name" content="GitHub App Hub">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CicaTavern · GitHub App Hub">
+<meta property="og:description" content="CicaTavern: Agent 式的 SillyTavern 角色卡酒馆：高缓存命中，兼容酒馆角色卡与世界书，自带配图和一键朗读，角色形象固定，引导式创作角色卡。An agent-style SillyTavern card player for your own LLM API.">
+<meta property="og:url" content="https://leonardogomessantoslaina.github.io/gh-app-hub/app/Shikasar7/CicaTavern/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/34180672?v=4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CicaTavern · GitHub App Hub">
+<meta name="twitter:description" content="CicaTavern: Agent 式的 SillyTavern 角色卡酒馆：高缓存命中，兼容酒馆角色卡与世界书，自带配图和一键朗读，角色形象固定，引导式创作角色卡。An agent-style SillyTavern card player for your own LLM API.">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/34180672?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CicaTavern","operatingSystem":"Android, Windows, macOS","applicationCategory":"UtilitiesApplication","url":"https://leonardogomessantoslaina.github.io/gh-app-hub/app/Shikasar7/CicaTavern/","description":"CicaTavern: Agent 式的 SillyTavern 角色卡酒馆：高缓存命中，兼容酒馆角色卡与世界书，自带配图和一键朗读，角色形象固定，引导式创作角色卡。An agent-style SillyTavern card player for your own LLM API.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"softwareVersion":"v4.0.1","downloadUrl":"https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-android-arm64.apk","image":"https://avatars.githubusercontent.com/u/34180672?v=4"}</script>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css?v=28" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=28'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../cursos-ia/index.html">🎓 Cursos IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <select id="lang-switch" class="lang-switch" aria-label="Idioma / Language / Idioma" title="Idioma (PT / EN / ES)">
+      <option value="pt">PT</option>
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+    </select>
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/index.html" title="Baixar o App Hub para Android (APK) e Microsoft Windows (.exe)">⬇ Downloads</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/34180672?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>CicaTavern</h1>
+          <div class="muted">Shikasar7 · Shikasar7/CicaTavern</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v4.0.1 · 58,4 MB)"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.87 3.23A11.43 11.43 0 0 0 12 8c-1.74 0-3.36.4-4.75 1.05L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> APK</span><span class="tag win-tag" title="Possui instalador para Microsoft (ZIP · 84,4 MB) — abra a página para baixar"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft</span><span class="tag mac-tag" title="Possui instalador para macOS (DMG · 90,5 MB) — abra a página para baixar"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS</span><span class="release-tag">v4.0.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-android-arm64.apk" download rel="noopener" title="Baixar o APK de CicaTavern (v4.0.1 · 58,4 MB)">⬇ Baixar APK (v4.0.1 · 58,4 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="Shikasar7/CicaTavern" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://github.com/Shikasar7/CicaTavern/releases/latest" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/Shikasar7/CicaTavern" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 178</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 19</b><span>forks</span></div>
+      <div class="metric"><b>JavaScript</b><span>linguagem</span></div>
+      <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
+      <div class="metric"><b>31/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>31/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v4.0.1</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card win-card" data-os="windows"><div class="os-card-head"><span class="os-card-title"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> <strong>Microsoft</strong></span><span class="tag">ZIP</span></div><div class="muted os-card-meta">CicaTavern-4.0.1-win-x64.zip · v4.0.1 · 84,4 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-win-x64.zip" download rel="noopener">⬇ Baixar para Microsoft</a></div><div class="os-card mac-card" data-os="macos"><div class="os-card-head"><span class="os-card-title"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> <strong>macOS</strong></span><span class="tag">DMG</span></div><div class="muted os-card-meta">CicaTavern-4.0.1-mac-arm64.dmg · v4.0.1 · 90,5 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-mac-arm64.dmg" download rel="noopener">⬇ Baixar para macOS</a></div></div>
+    <div id="apk-download-box" class="apk-download-box" data-os="android"><div><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.87 3.23A11.43 11.43 0 0 0 12 8c-1.74 0-3.36.4-4.75 1.05L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> Baixar CicaTavern para Android (.apk)</strong><div class="muted">CicaTavern-4.0.1-android-arm64.apk · v4.0.1 · 58,4 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-android-arm64.apk" download rel="noopener" title="Baixar o APK de CicaTavern (v4.0.1 · 58,4 MB)">⬇ Baixar APK de CicaTavern</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de CicaTavern no Android</summary><ol><li>Toque em Baixar APK de CicaTavern acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de CicaTavern ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar CicaTavern no Microsoft, Linux e macOS</summary><ul class="os-guide-list"><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft:</strong> Extraia o arquivo CicaTavern-4.0.1-win-x64.zip e execute o executável principal dentro da pasta. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo.</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/Shikasar7/CicaTavern.git (JavaScript)</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS:</strong> Abra CicaTavern-4.0.1-mac-arm64.dmg e arraste CicaTavern para a pasta Aplicativos. Se o macOS bloquear por ser open source não assinado na App Store, clique com botão direito → Abrir (ou Ajustes → Privacidade e Segurança).</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v4.0.1</span><span class="muted">Publicado em 31/12/2026</span></div><a class="btn tiny" href="https://github.com/Shikasar7/CicaTavern/releases/tag/v4.0.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">CicaTavern 4.0.1</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">工坊里有扩展了，读小说不用开视觉小说。手机、平板之间可以直接同步；只写了思考、写到一半被关掉的回复，都不会白丢。
+
+- **工坊扩展**：扩展能直接改应用本身，每一版都有人读过代码才上架，用到什么写在详情页（iPhone 和 iPad 上没有）。
+- **普通阅读**：读小说一屏一章，不调用模型；导入时「怎么读」选「普通阅读」。
+- **直接同步**：手机、平板之间不用电脑也能同步，输入 6 位配对码就行。两台安卓之间和 iPad 还没在真机上试过。
+- **回复不丢**：只写了思考、写到一半应用被关掉的回复都会留下。
+- **头像和立绘**：自己的消息旁边能放头像；立绘可以选全身还是半身。
+- **升级**：存档不用迁移。几台设备一起用时，请都更新到 4.0.1。
+
+**下载**：安装包在本页最下面的 **Assets** 里：Windows 是 `CicaTavern-4.0.1-win-x64.zip`，安卓是 `.apk`，Mac 是 `.dmg`；iPhone 和 iPad 用 TestFlight。安装步骤、升级方法和校验值都在下面，点标题展开。
+
+&lt;details&gt;
+&lt;summary&gt;&lt;b&gt;更新一图流&lt;/b&gt;（点开看图；大图：&lt;a href=&quot;https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-overview.jpg&quot;&gt;CicaTavern-4.0.1-overview.jpg&lt;/a&gt;）&lt;/summary&gt;
+
+&lt;p align=&quot;center&quot;&gt;&lt;a href=&quot;https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-overview.jpg&quot;&gt;&lt;img src=&quot;https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-overview.jpg&quot; alt=&quot;CicaTavern 4.0.1 更新一图流&quot; width=&quot;540&quot;&gt;&lt;/a&gt;&lt;/p&gt;
+
+&lt;/details&gt;
+
+&lt;details&gt;
+&lt;summary&gt;&lt;b&gt;更新内容（新增 18 项、改进 16 项、修复 41 项、给创作者 10 项）&lt;/b&gt;&lt;/summary&gt;
+
+### 新增
+
+- **工坊里有「扩展」了。** 扩展直接改应用本身，能做的比插件多，应用也拦不住它，所以每一版都有人读过代码才上架。详情页和安装窗口写着它会用到什么：密钥、联网和连哪些地址、整机数据排在最前面。装好马上生效，只在这台设备上打开；更新时用到的东西变多了，会先列出来问你。直接装别人发来的 `.cicaext` 文件照旧可以。iPhone 版没有这一类，第三方源里的扩展不能装。
+- **扩展被工坊标为恶意时，应用会马上停掉它。** 每台设备上都停用，不能再打开，并告诉你该换密钥、怎么退回到装它之前。没联网、从备份恢复、从文件重新安装，都绕不过去。
+- **能把自己做的扩展投到工坊。** 「发布」里选「扩展」，照实勾选它会用到什么；代码里用到了却没写的，会指出在哪个文件第几行。开头只收源码公开、自己写的代码约 5000 行以内的。创作者工具包的 `check` 用的是同一套检查，教程 12 写了收什么、不收什么。
+- **读小说可以不开视觉小说了。** 普通阅读一屏一章，底部有目录、上一章、下一章，电脑上按 ← → 翻章。目录能搜章名和正文，再打开时回到上次读到的那一段，和视觉小说停在同一章。导入时在「怎么读」里选「普通阅读」，以后随时能换。只看文字不调用模型；想分角色朗读时才整理那一章，会先告诉你大约多少钱；切到视觉小说前也会先说要用多少，可以选不整理直接看。每章照样能配图、朗读，朗读还可以选读完接着读下一章，默认关。
+- **备份里的密钥可以加口令了。** 导出备份时勾上「密钥」，下面填一个口令，密钥就加密了，文件丢了别人也用不了。口令可以不填，不填和以前一样是明文。忘了口令只丢密钥，别的照常导入。导入的那台也要更新到这一版，旧版读不到加密的密钥。模型供应商的「导出（含密钥）」也一样，点了先问你要不要设口令。
+- **插件可以决定每一轮想起哪些记忆。** 自己存记忆的插件也能把它的记忆放进来，跟着你那句话一起存下：重新生成不变样，也不再打乱缓存。回复下面的「想起」会写是哪个插件挑的。装的时候列出这一项，不另外问，在插件的「权限…」里能单独关；插件出错或太慢，就用应用自己挑的。「每轮最多想起多少字」最多能设到 20000，有这样的插件开着时，不开长期记忆也能改。要等插件作者用上这个接口才有效果。
+- **插件能在后台做事了。** 每隔几轮，或者你停下来几分钟后，插件可以自己整理摘要、查资料，页面关着、手机切到别的应用也照做（应用本身要还开着）。它不占你的回复：回复照常写完、存好，它才开始。装的时候列出这一项，不另外问；后台联网只连插件写明的网址，连不到你的电脑和局域网；它要调用模型时，会在你发送之前问一次，和插件平时问的是同一个问题，答过就不再问。展开插件点「后台任务」，能看到每个任务上次什么时候跑的、做没做完、调了几次模型、连了哪些网址，也能「现在跑一次」或「停下」。不想要就在「权限…」里单独关掉。要等插件作者用上这个接口才有效果。
+- **插件可以替应用写剧情存档了。** 点「压缩上下文」时，「写存档的模型」里会多出这样的插件，默认由它写，存档下面写着是哪个插件写的。没写成、写得太短、你按了停止，或者写的时候剧情在别处变了，都什么也不改；没写成时可以点「让应用来写」。写出来的照样能改、能撤销，原文都在。装的时候列出这一项，不另外问，在「权限…」里能单独关掉。上下文快满时的自动压缩也先让它写，你发的那句话等它写完；它出错、太短或者 3 分钟还没写完，就由应用写，这一轮照常发出。想指定由哪个插件写，或者改回应用自己写，在「设置 → 模型 → 上下文压缩」的「谁来写剧情存档」里选。要等插件作者用上这个接口才有效果。
+- **把整个游戏装在一张卡里的那种卡，现在能开局、能玩了。** 这种卡的界面里还套着页面（手机、地图、开局向导），外面和里面要互相叫得到。以前在这里各自隔开，点「开始」没反应，或者只剩一片空白，模拟整个世界、模拟日常生活的这类卡就是这样。现在和在 SillyTavern 里一样互通，它们的开局、状态栏、手机、地图都能用，另外几张卡里点不开的小手机、分页和面板也好了。只有自己套页面、又要里外互通的界面才换新办法，别的卡照旧。安卓手机上，应用和 Chrome 里能用，别的浏览器还没有；Firefox 里也还没有，那边和以前一样。
+- **更多为 SillyTavern 写的脚本能直接用了。** 有些脚本不经过酒馆助手，用 SillyTavern 自己的接口改预设、世界书和卡（预设助手、条目管理这类），以前在这里不起作用，现在能读能存。每次改动底下有提示，点「撤销」就回来。你给预设设的快捷开关、注入方式这些，脚本存的时候不会动。
+- **手机、平板之间可以直接同步了，不用电脑。** 在「设置 → 更多 → 多端同步」里，一台点「让别的设备连过来」，会显示 6 位配对码；另一台点「连到另一台」，自己找到它，输入配对码就行。两台连同一个 Wi-Fi，或者一台开热点给另一台。配好马上开始第一次同步，写着传到第几项。两台都开着应用时才会同步，另一台没开着不算出错，下次一起开着再补上。应用切到后台时，还没送出去的改动会马上送走。两台都要更新到新版。两台安卓之间还没在真机上试过，iPad 也还没试过。
+- **iPhone 和 iPad 能自己找到别的设备了。** 点「连到另一台」就行，不用再照着抄地址；电脑和安卓手机都能找到，别的手机、平板也能连到它。第一次会问能不能访问本地网络，点「允许」。找不到时照旧可以手动填地址。
+- **导出成 SillyTavern 对话记录时，这段对话自己的世界书也带上。** 有的卡用脚本给一段对话单独写世界书（记忆、关系这类），以前导出去就没了，也不说。现在对话记录旁边多一个世界书文件，提示里写着怎么导入。
+- **模型只写了思考、没写正文，这一轮不会整个丢掉了。** 以前思考滚完，整楼消失，只剩一句「没有返回正文」，钱也花了。现在这一楼留着，思考展开给你看。正文混在思考里的，点「从思考里取正文」，删掉不要的保存，变量、骰子和经营都按它算好，不用再调用一次模型。也可以重新生成，或者不管它接着写。会自己从思考里捞正文的脚本和插件，在这里也能用了。
+- **收到的思考都会存下来。** 「显示模型的思考过程」只管显示：以后打开，之前的思考也看得到。带思考的长对话文件会大一些，同步、备份和导出对话时思考也跟着走。从 SillyTavern 导入对话记录时，里面的思考也带过来。
+- **回复写到一半应用被关掉，写好的部分不会丢了。** 手机在后台把应用停掉、从最近任务里划掉、电脑上直接退出或者断电，以前写好的几千字全没了，钱也花了。现在下次打开，写好的部分已经在对话里，标着「⚠ 应用中途关掉了，没写完」，点「继续生成」接着写。变量、骰子和经营只算一次，不会重掷。最多少最后一秒左右的字。直连对话里用着文件工具的那一轮还不行。
+- **电脑上打了没发出去的字也会留着了。** 以前只有手机应用留。现在在浏览器里打的字，刷新、关掉、换到别的对话再回来都还在，每段对话各留各</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-android-arm64.apk" download rel="noopener">⬇ CicaTavern-4.0.1-android-arm64.apk</a><span class="muted">58,4 MB</span></li><li class="asset-item"><a href="https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-win-x64.zip" download rel="noopener">⬇ CicaTavern-4.0.1-win-x64.zip</a><span class="muted">84,4 MB</span></li><li class="asset-item"><a href="https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-mac-arm64.dmg" download rel="noopener">⬇ CicaTavern-4.0.1-mac-arm64.dmg</a><span class="muted">90,5 MB</span></li><li class="asset-item"><a href="https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-mac-x64.dmg" download rel="noopener">⬇ CicaTavern-4.0.1-mac-x64.dmg</a><span class="muted">91,8 MB</span></li><li class="asset-item"><a href="https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-overview.jpg" download rel="noopener">⬇ CicaTavern-4.0.1-overview.jpg</a><span class="muted">5,2 MB</span></li><li class="asset-item"><a href="https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-ios-testflight.txt" download rel="noopener">⬇ CicaTavern-4.0.1-ios-testflight.txt</a><span class="muted">4 KB</span></li><li class="asset-item"><a href="https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/latest.json" download rel="noopener">⬇ latest.json</a><span class="muted">36 KB</span></li><li class="asset-item"><a href="https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/latest.json.sig" download rel="noopener">⬇ latest.json.sig</a><span class="muted">89 B</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Agent 式的 SillyTavern 角色卡酒馆：高缓存命中，兼容酒馆角色卡与世界书，自带配图和一键朗读，角色形象固定，引导式创作角色卡。An agent-style SillyTavern card player for your own LLM API.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-roleplay">#ai-roleplay</a><a class="tag" href="../../../index.html?q=android">#android</a><a class="tag" href="../../../index.html?q=character-cards">#character-cards</a><a class="tag" href="../../../index.html?q=character-creator">#character-creator</a><a class="tag" href="../../../index.html?q=chatbot">#chatbot</a><a class="tag" href="../../../index.html?q=claude">#claude</a><a class="tag" href="../../../index.html?q=deepseek">#deepseek</a><a class="tag" href="../../../index.html?q=image-generation">#image-generation</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=novelai">#novelai</a><a class="tag" href="../../../index.html?q=openrouter">#openrouter</a><a class="tag" href="../../../index.html?q=roleplay">#roleplay</a><a class="tag" href="../../../index.html?q=sillytavern">#sillytavern</a><a class="tag" href="../../../index.html?q=text-to-speech">#text-to-speech</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 178 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="Shikasar7/CicaTavern" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-android-arm64.apk" download rel="noopener" title="Baixar o APK de CicaTavern (v4.0.1 · 58,4 MB)">⬇ Baixar APK (v4.0.1 · 58,4 MB)</a>
+</div>
+<script>window.__APP__ = {"full_name": "Shikasar7/CicaTavern", "name": "CicaTavern", "owner": "Shikasar7", "description": "Agent 式的 SillyTavern 角色卡酒馆：高缓存命中，兼容酒馆角色卡与世界书，自带配图和一键朗读，角色形象固定，引导式创作角色卡。An agent-style SillyTavern card player for your own LLM API.", "html_url": "https://github.com/Shikasar7/CicaTavern", "homepage": "https://github.com/Shikasar7/CicaTavern/releases/latest", "stars": 178, "forks": 19, "language": "JavaScript", "topics": ["ai-roleplay", "android", "character-cards", "character-creator", "chatbot", "claude", "deepseek", "image-generation", "llm", "novelai", "openrouter", "roleplay", "sillytavern", "text-to-speech", "windows"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/34180672?v=4", "source": "auto", "first_seen": "2026-12-31T12:10:56Z", "last_synced": "2026-12-31T12:10:56Z", "last_pushed": "2026-12-31T11:59:05Z", "created_at": "2026-10-17T17:30:55Z", "updated_at": "2026-12-30T20:45:31Z", "apk_url": "https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-android-arm64.apk", "apk_name": "CicaTavern-4.0.1-android-arm64.apk", "apk_size": 61209821, "apk_version": "v4.0.1", "apk_checked_at": "2026-12-31T12:10:59Z", "release_tag": "v4.0.1", "release_name": "CicaTavern 4.0.1", "release_body": "工坊里有扩展了，读小说不用开视觉小说。手机、平板之间可以直接同步；只写了思考、写到一半被关掉的回复，都不会白丢。\n\n- **工坊扩展**：扩展能直接改应用本身，每一版都有人读过代码才上架，用到什么写在详情页（iPhone 和 iPad 上没有）。\n- **普通阅读**：读小说一屏一章，不调用模型；导入时「怎么读」选「普通阅读」。\n- **直接同步**：手机、平板之间不用电脑也能同步，输入 6 位配对码就行。两台安卓之间和 iPad 还没在真机上试过。\n- **回复不丢**：只写了思考、写到一半应用被关掉的回复都会留下。\n- **头像和立绘**：自己的消息旁边能放头像；立绘可以选全身还是半身。\n- **升级**：存档不用迁移。几台设备一起用时，请都更新到 4.0.1。\n\n**下载**：安装包在本页最下面的 **Assets** 里：Windows 是 `CicaTavern-4.0.1-win-x64.zip`，安卓是 `.apk`，Mac 是 `.dmg`；iPhone 和 iPad 用 TestFlight。安装步骤、升级方法和校验值都在下面，点标题展开。\n\n<details>\n<summary><b>更新一图流<\/b>（点开看图；大图：<a href=\"https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-overview.jpg\">CicaTavern-4.0.1-overview.jpg<\/a>）<\/summary>\n\n<p align=\"center\"><a href=\"https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-overview.jpg\"><img src=\"https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-overview.jpg\" alt=\"CicaTavern 4.0.1 更新一图流\" width=\"540\"><\/a><\/p>\n\n<\/details>\n\n<details>\n<summary><b>更新内容（新增 18 项、改进 16 项、修复 41 项、给创作者 10 项）<\/b><\/summary>\n\n### 新增\n\n- **工坊里有「扩展」了。** 扩展直接改应用本身，能做的比插件多，应用也拦不住它，所以每一版都有人读过代码才上架。详情页和安装窗口写着它会用到什么：密钥、联网和连哪些地址、整机数据排在最前面。装好马上生效，只在这台设备上打开；更新时用到的东西变多了，会先列出来问你。直接装别人发来的 `.cicaext` 文件照旧可以。iPhone 版没有这一类，第三方源里的扩展不能装。\n- **扩展被工坊标为恶意时，应用会马上停掉它。** 每台设备上都停用，不能再打开，并告诉你该换密钥、怎么退回到装它之前。没联网、从备份恢复、从文件重新安装，都绕不过去。\n- **能把自己做的扩展投到工坊。** 「发布」里选「扩展」，照实勾选它会用到什么；代码里用到了却没写的，会指出在哪个文件第几行。开头只收源码公开、自己写的代码约 5000 行以内的。创作者工具包的 `check` 用的是同一套检查，教程 12 写了收什么、不收什么。\n- **读小说可以不开视觉小说了。** 普通阅读一屏一章，底部有目录、上一章、下一章，电脑上按 ← → 翻章。目录能搜章名和正文，再打开时回到上次读到的那一段，和视觉小说停在同一章。导入时在「怎么读」里选「普通阅读」，以后随时能换。只看文字不调用模型；想分角色朗读时才整理那一章，会先告诉你大约多少钱；切到视觉小说前也会先说要用多少，可以选不整理直接看。每章照样能配图、朗读，朗读还可以选读完接着读下一章，默认关。\n- **备份里的密钥可以加口令了。** 导出备份时勾上「密钥」，下面填一个口令，密钥就加密了，文件丢了别人也用不了。口令可以不填，不填和以前一样是明文。忘了口令只丢密钥，别的照常导入。导入的那台也要更新到这一版，旧版读不到加密的密钥。模型供应商的「导出（含密钥）」也一样，点了先问你要不要设口令。\n- **插件可以决定每一轮想起哪些记忆。** 自己存记忆的插件也能把它的记忆放进来，跟着你那句话一起存下：重新生成不变样，也不再打乱缓存。回复下面的「想起」会写是哪个插件挑的。装的时候列出这一项，不另外问，在插件的「权限…」里能单独关；插件出错或太慢，就用应用自己挑的。「每轮最多想起多少字」最多能设到 20000，有这样的插件开着时，不开长期记忆也能改。要等插件作者用上这个接口才有效果。\n- **插件能在后台做事了。** 每隔几轮，或者你停下来几分钟后，插件可以自己整理摘要、查资料，页面关着、手机切到别的应用也照做（应用本身要还开着）。它不占你的回复：回复照常写完、存好，它才开始。装的时候列出这一项，不另外问；后台联网只连插件写明的网址，连不到你的电脑和局域网；它要调用模型时，会在你发送之前问一次，和插件平时问的是同一个问题，答过就不再问。展开插件点「后台任务」，能看到每个任务上次什么时候跑的、做没做完、调了几次模型、连了哪些网址，也能「现在跑一次」或「停下」。不想要就在「权限…」里单独关掉。要等插件作者用上这个接口才有效果。\n- **插件可以替应用写剧情存档了。** 点「压缩上下文」时，「写存档的模型」里会多出这样的插件，默认由它写，存档下面写着是哪个插件写的。没写成、写得太短、你按了停止，或者写的时候剧情在别处变了，都什么也不改；没写成时可以点「让应用来写」。写出来的照样能改、能撤销，原文都在。装的时候列出这一项，不另外问，在「权限…」里能单独关掉。上下文快满时的自动压缩也先让它写，你发的那句话等它写完；它出错、太短或者 3 分钟还没写完，就由应用写，这一轮照常发出。想指定由哪个插件写，或者改回应用自己写，在「设置 → 模型 → 上下文压缩」的「谁来写剧情存档」里选。要等插件作者用上这个接口才有效果。\n- **把整个游戏装在一张卡里的那种卡，现在能开局、能玩了。** 这种卡的界面里还套着页面（手机、地图、开局向导），外面和里面要互相叫得到。以前在这里各自隔开，点「开始」没反应，或者只剩一片空白，模拟整个世界、模拟日常生活的这类卡就是这样。现在和在 SillyTavern 里一样互通，它们的开局、状态栏、手机、地图都能用，另外几张卡里点不开的小手机、分页和面板也好了。只有自己套页面、又要里外互通的界面才换新办法，别的卡照旧。安卓手机上，应用和 Chrome 里能用，别的浏览器还没有；Firefox 里也还没有，那边和以前一样。\n- **更多为 SillyTavern 写的脚本能直接用了。** 有些脚本不经过酒馆助手，用 SillyTavern 自己的接口改预设、世界书和卡（预设助手、条目管理这类），以前在这里不起作用，现在能读能存。每次改动底下有提示，点「撤销」就回来。你给预设设的快捷开关、注入方式这些，脚本存的时候不会动。\n- **手机、平板之间可以直接同步了，不用电脑。** 在「设置 → 更多 → 多端同步」里，一台点「让别的设备连过来」，会显示 6 位配对码；另一台点「连到另一台」，自己找到它，输入配对码就行。两台连同一个 Wi-Fi，或者一台开热点给另一台。配好马上开始第一次同步，写着传到第几项。两台都开着应用时才会同步，另一台没开着不算出错，下次一起开着再补上。应用切到后台时，还没送出去的改动会马上送走。两台都要更新到新版。两台安卓之间还没在真机上试过，iPad 也还没试过。\n- **iPhone 和 iPad 能自己找到别的设备了。** 点「连到另一台」就行，不用再照着抄地址；电脑和安卓手机都能找到，别的手机、平板也能连到它。第一次会问能不能访问本地网络，点「允许」。找不到时照旧可以手动填地址。\n- **导出成 SillyTavern 对话记录时，这段对话自己的世界书也带上。** 有的卡用脚本给一段对话单独写世界书（记忆、关系这类），以前导出去就没了，也不说。现在对话记录旁边多一个世界书文件，提示里写着怎么导入。\n- **模型只写了思考、没写正文，这一轮不会整个丢掉了。** 以前思考滚完，整楼消失，只剩一句「没有返回正文」，钱也花了。现在这一楼留着，思考展开给你看。正文混在思考里的，点「从思考里取正文」，删掉不要的保存，变量、骰子和经营都按它算好，不用再调用一次模型。也可以重新生成，或者不管它接着写。会自己从思考里捞正文的脚本和插件，在这里也能用了。\n- **收到的思考都会存下来。** 「显示模型的思考过程」只管显示：以后打开，之前的思考也看得到。带思考的长对话文件会大一些，同步、备份和导出对话时思考也跟着走。从 SillyTavern 导入对话记录时，里面的思考也带过来。\n- **回复写到一半应用被关掉，写好的部分不会丢了。** 手机在后台把应用停掉、从最近任务里划掉、电脑上直接退出或者断电，以前写好的几千字全没了，钱也花了。现在下次打开，写好的部分已经在对话里，标着「⚠ 应用中途关掉了，没写完」，点「继续生成」接着写。变量、骰子和经营只算一次，不会重掷。最多少最后一秒左右的字。直连对话里用着文件工具的那一轮还不行。\n- **电脑上打了没发出去的字也会留着了。** 以前只有手机应用留。现在在浏览器里打的字，刷新、关掉、换到别的对话再回来都还在，每段对话各留各", "release_date": "2026-12-31T11:59:07Z", "release_url": "https://github.com/Shikasar7/CicaTavern/releases/tag/v4.0.1", "release_prerelease": 0, "release_assets": [{"name": "CicaTavern-4.0.1-android-arm64.apk", "size": 61209821, "url": "https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-android-arm64.apk"}, {"name": "CicaTavern-4.0.1-win-x64.zip", "size": 88549396, "url": "https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-win-x64.zip"}, {"name": "CicaTavern-4.0.1-mac-arm64.dmg", "size": 94888428, "url": "https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-mac-arm64.dmg"}, {"name": "CicaTavern-4.0.1-mac-x64.dmg", "size": 96227527, "url": "https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-mac-x64.dmg"}, {"name": "CicaTavern-4.0.1-overview.jpg", "size": 5400823, "url": "https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-overview.jpg"}, {"name": "CicaTavern-4.0.1-ios-testflight.txt", "size": 4347, "url": "https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/CicaTavern-4.0.1-ios-testflight.txt"}, {"name": "latest.json", "size": 37137, "url": "https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/latest.json"}, {"name": "latest.json.sig", "size": 89, "url": "https://github.com/Shikasar7/CicaTavern/releases/download/v4.0.1/latest.json.sig"}], "android_stores": [], "snapshots": [{"stars": 178, "forks": 19, "issues": 2, "at": "2026-12-31T12:10:41Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.1</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Microsoft, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <a class="footer-link" href="../../../cursos-ia/index.html">🎓 Cursos IA</a>
+    <a class="footer-link" href="../../../downloads/index.html">⬇️ Downloads</a>
+    <a class="footer-link" href="../../../colecoes/index.html">📚 Coleções</a>
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="../../../privacidade/index.html">Privacidade</a>
+    <a class="footer-link" href="../../../termos/index.html">Termos</a>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.1</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.1 (build 6)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Microsoft · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Instalador temporário no Android:</strong> os arquivos <code>.apk</code> são excluídos automaticamente após instalar ou atualizar para não ocupar espaço no celular.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.1)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="auth-modal-top">
+    <button type="button" class="auth-close-btn" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="auth-brand-badge" aria-hidden="true">◈</div>
+    <h1 id="auth-dialog-title" class="auth-title">Entrar no App Hub</h1>
+    <p class="auth-subtitle">Sincronize sua Biblioteca entre PC, navegador e Android</p>
+  </div>
+  <div class="auth-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <div class="auth-providers">
+        <button type="button" class="auth-provider-btn auth-google" id="btn-auth-google">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.29a7.21 7.21 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
+        <button type="button" class="auth-provider-btn auth-github" id="btn-auth-github">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Continuar com GitHub</span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou use seu e-mail</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Como prefere ser chamado">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span class="auth-field-row">
+            <span>Senha</span>
+            <button type="button" class="auth-forgot-btn" id="btn-auth-reset">Esqueci minha senha</button>
+          </span>
+          <span class="auth-pass-wrap">
+            <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
+            <button type="button" class="auth-pass-toggle" id="btn-auth-toggle-pass" aria-label="Mostrar ou ocultar senha" title="Mostrar senha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+      </form>
+      <p class="auth-footnote">O login é opcional — seus apps continuam disponíveis mesmo sem conta.</p>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted auth-sync-note">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="support-dialog" class="about-dialog" closedby="any" aria-labelledby="support-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">❤️</span>
+      <h1 id="support-dialog-title">Apoiar o GitHub App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="support-dialog" aria-label="Fechar janela Apoiar" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é 100% gratuito e open source. Seu apoio ajuda a manter o catálogo atualizado automaticamente a cada 30 minutos, novos recursos no app Android e o domínio próprio no ar.</p>
+    <div class="support-card"><div class="support-card-head"><strong>💚 Pix (Brasil · instantâneo)</strong><span class="muted">Leonardo Gomes</span></div><div class="support-pix-row"><code id="support-pix-key" class="support-pix-code">leonardogomessantoslaina@gmail.com</code><span class="copy"><button type="button" class="btn tiny primary copy-button" command="--copy" commandfor="support-pix-key">Copiar chave</button><span class="copy-tip" role="status"></span></span></div></div>
+    <div class="support-actions"><a class="btn tonal tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">⭐ Dar estrela no GitHub ↗</a><a class="btn tiny" href="mailto:leonardogomessantoslaina@gmail.com?subject=Parceria%20ou%20Destaque%20no%20GitHub%20App%20Hub">📢 Anunciar / Destacar app</a></div>
+  </div>
+  <div class="about-foot">
+    <span class="muted" style="font-size:.82rem;margin-right:auto">Obrigado por apoiar software livre!</span>
+    <button type="button" class="btn tiny primary" command="close" commandfor="support-dialog">Fechar</button>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../cursos-ia/index.html"><span class="bnav-ico" aria-hidden="true">🎓</span><span class="bnav-lbl">Cursos IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>
