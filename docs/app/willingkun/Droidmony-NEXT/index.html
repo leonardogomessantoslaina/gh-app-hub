@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>Droidmony-NEXT · GitHub App Hub</title>
+<meta name="description" content="Droidmony-NEXT: Droidmony-NEXT: Run HarmonyOS 7 on Android (Snapdragon Adreno &amp; MediaTek Dimensity Mali/Immortalis CSF via PanVK) without root or VM">
+<link rel="canonical" href="https://leonardogomessantoslaina.github.io/gh-app-hub/app/willingkun/Droidmony-NEXT/">
+<meta property="og:site_name" content="GitHub App Hub">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Droidmony-NEXT · GitHub App Hub">
+<meta property="og:description" content="Droidmony-NEXT: Droidmony-NEXT: Run HarmonyOS 7 on Android (Snapdragon Adreno &amp; MediaTek Dimensity Mali/Immortalis CSF via PanVK) without root or VM">
+<meta property="og:url" content="https://leonardogomessantoslaina.github.io/gh-app-hub/app/willingkun/Droidmony-NEXT/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/365161056?v=4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Droidmony-NEXT · GitHub App Hub">
+<meta name="twitter:description" content="Droidmony-NEXT: Droidmony-NEXT: Run HarmonyOS 7 on Android (Snapdragon Adreno &amp; MediaTek Dimensity Mali/Immortalis CSF via PanVK) without root or VM">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/365161056?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Droidmony-NEXT","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","url":"https://leonardogomessantoslaina.github.io/gh-app-hub/app/willingkun/Droidmony-NEXT/","description":"Droidmony-NEXT: Droidmony-NEXT: Run HarmonyOS 7 on Android (Snapdragon Adreno & MediaTek Dimensity Mali/Immortalis CSF via PanVK) without root or VM","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"softwareVersion":"v1.1.0","downloadUrl":"https://github.com/willingkun/Droidmony-NEXT/releases/download/v1.1.0/Droidmony-NEXT-1.1.0.apk","image":"https://avatars.githubusercontent.com/u/365161056?v=4"}</script>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css?v=28" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=28'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../cursos-ia/index.html">🎓 Cursos IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <select id="lang-switch" class="lang-switch" aria-label="Idioma / Language / Idioma" title="Idioma (PT / EN / ES)">
+      <option value="pt">PT</option>
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+    </select>
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/index.html" title="Baixar o App Hub para Android (APK) e Microsoft Windows (.exe)">⬇ Downloads</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/365161056?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Droidmony-NEXT</h1>
+          <div class="muted">willingkun · willingkun/Droidmony-NEXT</div>
+          <div class="detail-badges"><span class="tag apk-tag" title="Possui instalador Android (APK) — abra a página para baixar (v1.1.0 · 23,5 MB)"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.87 3.23A11.43 11.43 0 0 0 12 8c-1.74 0-3.36.4-4.75 1.05L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> APK</span><span class="release-tag">v1.1.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        <a class="btn primary apk-btn" id="detail-apk-top" href="https://github.com/willingkun/Droidmony-NEXT/releases/download/v1.1.0/Droidmony-NEXT-1.1.0.apk" download rel="noopener" title="Baixar o APK de Droidmony-NEXT (v1.1.0 · 23,5 MB)">⬇ Baixar APK (v1.1.0 · 23,5 MB)</a>
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="willingkun/Droidmony-NEXT" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn" id="detail-gh-btn" href="https://github.com/willingkun/Droidmony-NEXT" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 81</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 2</b><span>forks</span></div>
+      <div class="metric"><b>Kotlin</b><span>linguagem</span></div>
+      <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
+      <div class="metric"><b>31/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>31/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v1.1.0</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid" hidden></div>
+    <div id="apk-download-box" class="apk-download-box" data-os="android"><div><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.87 3.23A11.43 11.43 0 0 0 12 8c-1.74 0-3.36.4-4.75 1.05L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> Baixar Droidmony-NEXT para Android (.apk)</strong><div class="muted">Droidmony-NEXT-1.1.0.apk · v1.1.0 · 23,5 MB</div></div><a class="btn primary apk-btn apk-cta" href="https://github.com/willingkun/Droidmony-NEXT/releases/download/v1.1.0/Droidmony-NEXT-1.1.0.apk" download rel="noopener" title="Baixar o APK de Droidmony-NEXT (v1.1.0 · 23,5 MB)">⬇ Baixar APK de Droidmony-NEXT</a></div>
+    <div class="store-links" id="android-store-links" hidden></div><details class="install-help" id="android-guide"><summary>Como instalar o APK de Droidmony-NEXT no Android</summary><ol><li>Toque em Baixar APK de Droidmony-NEXT acima e aguarde o download concluir.</li><li>Abra o arquivo .apk pela notificação de download ou no app Arquivos / Downloads.</li><li>Se o Android pedir permissão de segurança, toque em Configurações → Permitir desta fonte e volte para confirmar a instalação.</li><li>Pronto! O ícone de Droidmony-NEXT ficará disponível na tela inicial do seu Android.</li></ol></details>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar Droidmony-NEXT no Microsoft, Linux e macOS</summary><ul class="os-guide-list"><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search Droidmony-NEXT) ou clonar via PowerShell/Git: git clone https://github.com/willingkun/Droidmony-NEXT.git</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/willingkun/Droidmony-NEXT.git (Kotlin)</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search Droidmony-NEXT) ou rode via Terminal: git clone https://github.com/willingkun/Droidmony-NEXT.git</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.1.0</span><span class="muted">Publicado em 30/12/2026</span></div><a class="btn tiny" href="https://github.com/willingkun/Droidmony-NEXT/releases/tag/v1.1.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">Droidmony-NEXT 1.1.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">**Droidmony-NEXT 1.1.0**（对比 `v1.0.3`）
+
+### 🔥 重磅更新：轻启商店 / hapstore 现已支持直接安装
+无需再手动连点版本号开启开发者模式、也无需手动打开无线调试——容器启动后自动完成准备，打开轻启商店 / hapstore 即可直接下载安装应用；系统页也支持随时开关并查看调试端口（不改动 `hdc_keys` 与系统原有安全参数）。
+
+---
+
+### 支持与可用机型（Android 12+ / 内核 4.19+ / 可用空间 13 GB+，桌面版 22 GB+）
+
+#### 已真机验证
+- **联发科 / Mali CSF（PanVK）**：**vivo V2502A / vivo X300 系列**（天玑 9500，Mali-G1-Ultra，本版实测冷启/120 FPS/浏览器/网络/无线调试）、**小米 15T Pro**（天玑 9400+，Immortalis-G925，上游实测）、**Pixel 9 Pro**（Tensor G4，Mali-G715，上游实测至向导页）
+- **高通骁龙 / Adreno（Turnip）**：**小米 14 Ultra**、**红米 K90**（Adreno 830）、**小米 18 Pro**（Adreno 845）（上游实测）
+
+#### 理论支持（未逐机实测，按芯片判断）
+- **高通骁龙**：搭载 Adreno 6xx（含 650 补丁）、7xx（含 740）、8xx（825 / 830 / 840 / 845 / 850）的机型
+- **联发科天玑 / Mali CSF（v10–v14）**：天玑 9600 / 9600M（`MT6993`）、9400 / 9400+（vivo X200、OPPO Find X8、Galaxy Tab S11）、9300 / 9300+ / 8400（vivo X100、小米 14T Pro、POCO X7 Pro、Galaxy Tab S10+）、9200 / 9200+ / 8300 / 7300（小米 13T Pro、小米 14T、POCO X6 Pro）、9000 / 8000–8200 / 7200（小米 13T、Redmi Note 13 Pro+）以及 Google Tensor G2 / G3 / G4（Pixel 7 / 8 / 9）
+- **其他实验观察**：华为麒麟 8000（Mali-G610 CSF，待真机反馈）
+
+#### 暂不支持
+- **天玑 9600 Pro（`MT6995`，Mali-G2-Ultra NX / v15）**：待上游 Mesa / panvk-kbase-android 添加 v15 后端
+- 旧款 Job Manager Mali（G78 / G77 / G68 / G57 及更早，如天玑 1200/1080、Helio G99、Pixel 6、Exynos S21）
+- 三星 Xclipse、PowerVR、华为 Maleoon GPU（麒麟 9000S / 9010 / 9020 / 9030）
+
+---
+
+### 本项目新增与优化（Droidmony-NEXT）
+- **浏览器与网页体验**：新增网页渲染引擎切换（Mali 默认原生 Vulkan），解决自带浏览器和内嵌网页卡死问题
+- **性能模式与温控**：新增均衡 / 性能 / 省电三档模式、刷新率上限（自动 / 60 / 90 / 120 Hz）及自动温控降频降刷
+- **平板模式升级**：新增平板缩放、显示比例、横竖屏锁定与手写笔压感支持（普通手机保持纯净触控）
+- **网络能力补全**：补齐 IPv6、双 DNS、真实 MTU、上下行带宽、默认数据卡、飞行模式与周边 Wi-Fi 列表（需定位权限）；网络检查改用国内优先节点并新增 IPv6 探测
+- **蓝牙基础桥接**：同步手机蓝牙开关、已配对数量与耳机音频路由（暂不支持原生蓝牙配对、音频直通与华为 HiCar）
+- **界面与稳定性**：全应用统一圆角卡片与设备页 2×2 快捷宫格；修复偶发闪屏、启动死锁、移动数据误报及网络检查排版问题
+
+### 合并自上游及社区（非本项目原创，感谢 [`NarYuki/Droidmony`](https://github.com/NarYuki/Droidmony)）
+- **系统桥接**：12 类传感器桥接（`NkBe`）、画中画（`mouse233`）、屏幕自动旋转（`yyyywaiwai`）、振动反馈（`6622`）、系统亮度联动与手电筒（`NkBe`）、IMEI/MEID/基带信息（`NkBe` / `Narito Yuki`）
+- **应用与界面**：HAP 覆盖更新（`Narito Yuki`）、保留原签名与根 CA 导入（`Eric Huang`）、可缩放软键盘与启动进度/更新提醒（`Narito Yuki` / `natsu`）、PC 键盘兼容（`Yuki`）、阿拉伯语 RTL（`muhammadbahaa2001`）、繁体中文（`NkBe`）
+- **GPU 与兼容修复**：Mali PanVK 初版支持（`Mint (adam)`）、Flutter 黑屏修复（`Narito Yuki` / `hujun`）、Adreno 6xx/650/740/830/845/850 优化（`Leonardo`、`酷丁`、`NkBe`、`Narito Yuki`、`finall1008`）、大图分窗解包（`YUA`）、Tensor G4 PanVK 修复（`Kenny`）、debug 签名 HAP 修复（`Narito Yuki`）、Android 12 启动与大屏鼠标比例修复（`natsu` / `Narito Yuki`）
+- **合入整理**：`MokoKing666`
+
+### 性能与功耗
+- **启动速度** *(合并自上游 0.2.0，小米 14 Ultra 实测)*：首帧出图时间缩短 **61.3%**（`31 s` → `12 s`）
+- **Adreno 830 列表流畅度** *(合并自上游 0.2.0，社区红米 K90 实测)*：约 `11 FPS` → **120 FPS**（约 **10.9 倍**）
+- **宿主后台与熄屏功耗** *(Droidmony-NEXT)*：
+  - 熄屏网络流量统计轮询频率降低 **87.5%**（`1.5 s` → `12 s`）
+  - 熄屏无线状态轮询频率降低 **75%**（`12 s` → `48 s`）
+  - 后台监控（`Monitor`）空载扫描频率：开屏降低 **50%**（`1 s` → `2 s`），熄屏降低 **75%**（`1 s` → `4 s`）
+  - 容器进程保活扫描（`Main`）：就绪后频率降低 **66.7%**（每 3 轮一次且只读头部提前退出），熄屏主循环降频 **50%**（`1.5 s` → `3 s`）
+  - 熄屏显示兜底唤醒频率较 1.0.4/1.0.5 降低 **87.5%**（`250 ms` → `2000 ms`）
+  - 后台服务改事件驱动（`inotify` / 条件变量），无变化最长休眠 **30 s**；切网等待缩短 **68.8%**（`8 s` → `2.5 s`）
+- **前台流畅度与内存** *(Droidmony-NEXT)*：前台第三方应用与网页引擎动态接入 ADPF 提频调度；运行时关键字节处理改块复制；清理无用高频调试日志；加固 `WakeLock`/`WifiLock` 释放防止熄屏耗电
+- **天玑 9500 真机实测（移动数据）**：冷启约 **29.5 s** 进桌面、滑动稳定 **120 FPS**、锁屏 CPU **6%**、待机 CPU **3.6%**、温度 **23.8–24.8℃**（未与 `1.0.3` 做同机整机 A/B 跑分，故不虚标综合提速百分比）
+
+### 更新说明与已知限制
+- 与 `1.0.0–1.0.5` 同包名同签名，直接覆盖安装不丢数据；现有容器下次启动自动更新系统文件。
+- 暂不支持原生蓝牙配对 / A2DP 直通、星闪、NFC、通话短信及华为 HiCar。
+
+### 安装包校验
+- `Droidmony-NEXT-1.1.0.apk`（24,635,896 bytes / 23.5 MB）
+- SHA-256：`0DE04806BF7E9E305A94162722DA8178B41AB26EE79A5CC969DFA5F61B191EE5`
+- 签名证书 SHA-256：`755d6d57075e117169f519d6707cdb5a415ad11ebf979aa858a67e84758f986c`（与 `1.0.0–1.0.5` 一致）</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/willingkun/Droidmony-NEXT/releases/download/v1.1.0/Droidmony-NEXT-1.1.0.apk" download rel="noopener">⬇ Droidmony-NEXT-1.1.0.apk</a><span class="muted">23,5 MB</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Droidmony-NEXT: Run HarmonyOS 7 on Android (Snapdragon Adreno &amp; MediaTek Dimensity Mali/Immortalis CSF via PanVK) without root or VM</p>
+    
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 81 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="willingkun/Droidmony-NEXT" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary apk-btn dock-cta" id="dock-apk-cta" href="https://github.com/willingkun/Droidmony-NEXT/releases/download/v1.1.0/Droidmony-NEXT-1.1.0.apk" download rel="noopener" title="Baixar o APK de Droidmony-NEXT (v1.1.0 · 23,5 MB)">⬇ Baixar APK (v1.1.0 · 23,5 MB)</a>
+</div>
+<script>window.__APP__ = {"full_name": "willingkun/Droidmony-NEXT", "name": "Droidmony-NEXT", "owner": "willingkun", "description": "Droidmony-NEXT: Run HarmonyOS 7 on Android (Snapdragon Adreno & MediaTek Dimensity Mali/Immortalis CSF via PanVK) without root or VM", "html_url": "https://github.com/willingkun/Droidmony-NEXT", "homepage": "", "stars": 81, "forks": 2, "language": "Kotlin", "topics": [], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/365161056?v=4", "source": "auto", "first_seen": "2026-12-31T03:40:35Z", "last_synced": "2026-12-31T03:40:35Z", "last_pushed": "2026-12-31T03:31:16Z", "created_at": "2026-12-29T04:05:39Z", "updated_at": "2026-12-31T03:32:53Z", "apk_url": "https://github.com/willingkun/Droidmony-NEXT/releases/download/v1.1.0/Droidmony-NEXT-1.1.0.apk", "apk_name": "Droidmony-NEXT-1.1.0.apk", "apk_size": 24635896, "apk_version": "v1.1.0", "apk_checked_at": "2026-12-31T03:40:44Z", "release_tag": "v1.1.0", "release_name": "Droidmony-NEXT 1.1.0", "release_body": "**Droidmony-NEXT 1.1.0**（对比 `v1.0.3`）\n\n### 🔥 重磅更新：轻启商店 / hapstore 现已支持直接安装\n无需再手动连点版本号开启开发者模式、也无需手动打开无线调试——容器启动后自动完成准备，打开轻启商店 / hapstore 即可直接下载安装应用；系统页也支持随时开关并查看调试端口（不改动 `hdc_keys` 与系统原有安全参数）。\n\n---\n\n### 支持与可用机型（Android 12+ / 内核 4.19+ / 可用空间 13 GB+，桌面版 22 GB+）\n\n#### 已真机验证\n- **联发科 / Mali CSF（PanVK）**：**vivo V2502A / vivo X300 系列**（天玑 9500，Mali-G1-Ultra，本版实测冷启/120 FPS/浏览器/网络/无线调试）、**小米 15T Pro**（天玑 9400+，Immortalis-G925，上游实测）、**Pixel 9 Pro**（Tensor G4，Mali-G715，上游实测至向导页）\n- **高通骁龙 / Adreno（Turnip）**：**小米 14 Ultra**、**红米 K90**（Adreno 830）、**小米 18 Pro**（Adreno 845）（上游实测）\n\n#### 理论支持（未逐机实测，按芯片判断）\n- **高通骁龙**：搭载 Adreno 6xx（含 650 补丁）、7xx（含 740）、8xx（825 / 830 / 840 / 845 / 850）的机型\n- **联发科天玑 / Mali CSF（v10–v14）**：天玑 9600 / 9600M（`MT6993`）、9400 / 9400+（vivo X200、OPPO Find X8、Galaxy Tab S11）、9300 / 9300+ / 8400（vivo X100、小米 14T Pro、POCO X7 Pro、Galaxy Tab S10+）、9200 / 9200+ / 8300 / 7300（小米 13T Pro、小米 14T、POCO X6 Pro）、9000 / 8000–8200 / 7200（小米 13T、Redmi Note 13 Pro+）以及 Google Tensor G2 / G3 / G4（Pixel 7 / 8 / 9）\n- **其他实验观察**：华为麒麟 8000（Mali-G610 CSF，待真机反馈）\n\n#### 暂不支持\n- **天玑 9600 Pro（`MT6995`，Mali-G2-Ultra NX / v15）**：待上游 Mesa / panvk-kbase-android 添加 v15 后端\n- 旧款 Job Manager Mali（G78 / G77 / G68 / G57 及更早，如天玑 1200/1080、Helio G99、Pixel 6、Exynos S21）\n- 三星 Xclipse、PowerVR、华为 Maleoon GPU（麒麟 9000S / 9010 / 9020 / 9030）\n\n---\n\n### 本项目新增与优化（Droidmony-NEXT）\n- **浏览器与网页体验**：新增网页渲染引擎切换（Mali 默认原生 Vulkan），解决自带浏览器和内嵌网页卡死问题\n- **性能模式与温控**：新增均衡 / 性能 / 省电三档模式、刷新率上限（自动 / 60 / 90 / 120 Hz）及自动温控降频降刷\n- **平板模式升级**：新增平板缩放、显示比例、横竖屏锁定与手写笔压感支持（普通手机保持纯净触控）\n- **网络能力补全**：补齐 IPv6、双 DNS、真实 MTU、上下行带宽、默认数据卡、飞行模式与周边 Wi-Fi 列表（需定位权限）；网络检查改用国内优先节点并新增 IPv6 探测\n- **蓝牙基础桥接**：同步手机蓝牙开关、已配对数量与耳机音频路由（暂不支持原生蓝牙配对、音频直通与华为 HiCar）\n- **界面与稳定性**：全应用统一圆角卡片与设备页 2×2 快捷宫格；修复偶发闪屏、启动死锁、移动数据误报及网络检查排版问题\n\n### 合并自上游及社区（非本项目原创，感谢 [`NarYuki/Droidmony`](https://github.com/NarYuki/Droidmony)）\n- **系统桥接**：12 类传感器桥接（`NkBe`）、画中画（`mouse233`）、屏幕自动旋转（`yyyywaiwai`）、振动反馈（`6622`）、系统亮度联动与手电筒（`NkBe`）、IMEI/MEID/基带信息（`NkBe` / `Narito Yuki`）\n- **应用与界面**：HAP 覆盖更新（`Narito Yuki`）、保留原签名与根 CA 导入（`Eric Huang`）、可缩放软键盘与启动进度/更新提醒（`Narito Yuki` / `natsu`）、PC 键盘兼容（`Yuki`）、阿拉伯语 RTL（`muhammadbahaa2001`）、繁体中文（`NkBe`）\n- **GPU 与兼容修复**：Mali PanVK 初版支持（`Mint (adam)`）、Flutter 黑屏修复（`Narito Yuki` / `hujun`）、Adreno 6xx/650/740/830/845/850 优化（`Leonardo`、`酷丁`、`NkBe`、`Narito Yuki`、`finall1008`）、大图分窗解包（`YUA`）、Tensor G4 PanVK 修复（`Kenny`）、debug 签名 HAP 修复（`Narito Yuki`）、Android 12 启动与大屏鼠标比例修复（`natsu` / `Narito Yuki`）\n- **合入整理**：`MokoKing666`\n\n### 性能与功耗\n- **启动速度** *(合并自上游 0.2.0，小米 14 Ultra 实测)*：首帧出图时间缩短 **61.3%**（`31 s` → `12 s`）\n- **Adreno 830 列表流畅度** *(合并自上游 0.2.0，社区红米 K90 实测)*：约 `11 FPS` → **120 FPS**（约 **10.9 倍**）\n- **宿主后台与熄屏功耗** *(Droidmony-NEXT)*：\n  - 熄屏网络流量统计轮询频率降低 **87.5%**（`1.5 s` → `12 s`）\n  - 熄屏无线状态轮询频率降低 **75%**（`12 s` → `48 s`）\n  - 后台监控（`Monitor`）空载扫描频率：开屏降低 **50%**（`1 s` → `2 s`），熄屏降低 **75%**（`1 s` → `4 s`）\n  - 容器进程保活扫描（`Main`）：就绪后频率降低 **66.7%**（每 3 轮一次且只读头部提前退出），熄屏主循环降频 **50%**（`1.5 s` → `3 s`）\n  - 熄屏显示兜底唤醒频率较 1.0.4/1.0.5 降低 **87.5%**（`250 ms` → `2000 ms`）\n  - 后台服务改事件驱动（`inotify` / 条件变量），无变化最长休眠 **30 s**；切网等待缩短 **68.8%**（`8 s` → `2.5 s`）\n- **前台流畅度与内存** *(Droidmony-NEXT)*：前台第三方应用与网页引擎动态接入 ADPF 提频调度；运行时关键字节处理改块复制；清理无用高频调试日志；加固 `WakeLock`/`WifiLock` 释放防止熄屏耗电\n- **天玑 9500 真机实测（移动数据）**：冷启约 **29.5 s** 进桌面、滑动稳定 **120 FPS**、锁屏 CPU **6%**、待机 CPU **3.6%**、温度 **23.8–24.8℃**（未与 `1.0.3` 做同机整机 A/B 跑分，故不虚标综合提速百分比）\n\n### 更新说明与已知限制\n- 与 `1.0.0–1.0.5` 同包名同签名，直接覆盖安装不丢数据；现有容器下次启动自动更新系统文件。\n- 暂不支持原生蓝牙配对 / A2DP 直通、星闪、NFC、通话短信及华为 HiCar。\n\n### 安装包校验\n- `Droidmony-NEXT-1.1.0.apk`（24,635,896 bytes / 23.5 MB）\n- SHA-256：`0DE04806BF7E9E305A94162722DA8178B41AB26EE79A5CC969DFA5F61B191EE5`\n- 签名证书 SHA-256：`755d6d57075e117169f519d6707cdb5a415ad11ebf979aa858a67e84758f986c`（与 `1.0.0–1.0.5` 一致）", "release_date": "2026-12-30T08:17:57Z", "release_url": "https://github.com/willingkun/Droidmony-NEXT/releases/tag/v1.1.0", "release_prerelease": 0, "release_assets": [{"name": "Droidmony-NEXT-1.1.0.apk", "size": 24635896, "url": "https://github.com/willingkun/Droidmony-NEXT/releases/download/v1.1.0/Droidmony-NEXT-1.1.0.apk"}], "android_stores": [], "snapshots": [{"stars": 81, "forks": 2, "issues": 3, "at": "2026-12-31T03:40:24Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.1</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Microsoft, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <a class="footer-link" href="../../../cursos-ia/index.html">🎓 Cursos IA</a>
+    <a class="footer-link" href="../../../downloads/index.html">⬇️ Downloads</a>
+    <a class="footer-link" href="../../../colecoes/index.html">📚 Coleções</a>
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="../../../privacidade/index.html">Privacidade</a>
+    <a class="footer-link" href="../../../termos/index.html">Termos</a>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.1</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.1 (build 6)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Microsoft · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Instalador temporário no Android:</strong> os arquivos <code>.apk</code> são excluídos automaticamente após instalar ou atualizar para não ocupar espaço no celular.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.1)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="auth-modal-top">
+    <button type="button" class="auth-close-btn" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="auth-brand-badge" aria-hidden="true">◈</div>
+    <h1 id="auth-dialog-title" class="auth-title">Entrar no App Hub</h1>
+    <p class="auth-subtitle">Sincronize sua Biblioteca entre PC, navegador e Android</p>
+  </div>
+  <div class="auth-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <div class="auth-providers">
+        <button type="button" class="auth-provider-btn auth-google" id="btn-auth-google">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.29a7.21 7.21 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
+        <button type="button" class="auth-provider-btn auth-github" id="btn-auth-github">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Continuar com GitHub</span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou use seu e-mail</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Como prefere ser chamado">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span class="auth-field-row">
+            <span>Senha</span>
+            <button type="button" class="auth-forgot-btn" id="btn-auth-reset">Esqueci minha senha</button>
+          </span>
+          <span class="auth-pass-wrap">
+            <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
+            <button type="button" class="auth-pass-toggle" id="btn-auth-toggle-pass" aria-label="Mostrar ou ocultar senha" title="Mostrar senha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+      </form>
+      <p class="auth-footnote">O login é opcional — seus apps continuam disponíveis mesmo sem conta.</p>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted auth-sync-note">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="support-dialog" class="about-dialog" closedby="any" aria-labelledby="support-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">❤️</span>
+      <h1 id="support-dialog-title">Apoiar o GitHub App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="support-dialog" aria-label="Fechar janela Apoiar" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é 100% gratuito e open source. Seu apoio ajuda a manter o catálogo atualizado automaticamente a cada 30 minutos, novos recursos no app Android e o domínio próprio no ar.</p>
+    <div class="support-card"><div class="support-card-head"><strong>💚 Pix (Brasil · instantâneo)</strong><span class="muted">Leonardo Gomes</span></div><div class="support-pix-row"><code id="support-pix-key" class="support-pix-code">leonardogomessantoslaina@gmail.com</code><span class="copy"><button type="button" class="btn tiny primary copy-button" command="--copy" commandfor="support-pix-key">Copiar chave</button><span class="copy-tip" role="status"></span></span></div></div>
+    <div class="support-actions"><a class="btn tonal tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">⭐ Dar estrela no GitHub ↗</a><a class="btn tiny" href="mailto:leonardogomessantoslaina@gmail.com?subject=Parceria%20ou%20Destaque%20no%20GitHub%20App%20Hub">📢 Anunciar / Destacar app</a></div>
+  </div>
+  <div class="about-foot">
+    <span class="muted" style="font-size:.82rem;margin-right:auto">Obrigado por apoiar software livre!</span>
+    <button type="button" class="btn tiny primary" command="close" commandfor="support-dialog">Fechar</button>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../cursos-ia/index.html"><span class="bnav-ico" aria-hidden="true">🎓</span><span class="bnav-lbl">Cursos IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>
