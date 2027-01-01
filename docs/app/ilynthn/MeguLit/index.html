@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>MeguLit · GitHub App Hub</title>
+<meta name="description" content="MeguLit: 使用Galgame、乙女、漫画和小说学习日语 / 类Steam的游戏库存管理工具 / 玩日文原版游戏时，注音、翻译、查词和朗读直接出现在游戏画面上，一键做成 Anki 卡片。 | A library for visual novels, otome games, manga and novels that…">
+<link rel="canonical" href="https://leonardogomessantoslaina.github.io/gh-app-hub/app/ilynthn/MeguLit/">
+<meta property="og:site_name" content="GitHub App Hub">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MeguLit · GitHub App Hub">
+<meta property="og:description" content="MeguLit: 使用Galgame、乙女、漫画和小说学习日语 / 类Steam的游戏库存管理工具 / 玩日文原版游戏时，注音、翻译、查词和朗读直接出现在游戏画面上，一键做成 Anki 卡片。 | A library for visual novels, otome games, manga and novels that…">
+<meta property="og:url" content="https://leonardogomessantoslaina.github.io/gh-app-hub/app/ilynthn/MeguLit/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/89676593?v=4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MeguLit · GitHub App Hub">
+<meta name="twitter:description" content="MeguLit: 使用Galgame、乙女、漫画和小说学习日语 / 类Steam的游戏库存管理工具 / 玩日文原版游戏时，注音、翻译、查词和朗读直接出现在游戏画面上，一键做成 Anki 卡片。 | A library for visual novels, otome games, manga and novels that…">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/89676593?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MeguLit","operatingSystem":"Windows, macOS","applicationCategory":"UtilitiesApplication","url":"https://leonardogomessantoslaina.github.io/gh-app-hub/app/ilynthn/MeguLit/","description":"MeguLit: 使用Galgame、乙女、漫画和小说学习日语 / 类Steam的游戏库存管理工具 / 玩日文原版游戏时，注音、翻译、查词和朗读直接出现在游戏画面上，一键做成 Anki 卡片。 | A library for visual novels, otome games, manga and novels that also teaches you Japanese: furigana, translation, click-to-look-up and voice ","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"softwareVersion":"v1.4.48","image":"https://avatars.githubusercontent.com/u/89676593?v=4"}</script>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css?v=28" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=28'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../cursos-ia/index.html">🎓 Cursos IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <select id="lang-switch" class="lang-switch" aria-label="Idioma / Language / Idioma" title="Idioma (PT / EN / ES)">
+      <option value="pt">PT</option>
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+    </select>
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/index.html" title="Baixar o App Hub para Android (APK) e Microsoft Windows (.exe)">⬇ Downloads</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/89676593?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>MeguLit</h1>
+          <div class="muted">ilynthn · ilynthn/MeguLit</div>
+          <div class="detail-badges"><span class="tag win-tag" title="Possui instalador para Microsoft (EXE · 143,8 MB) — abra a página para baixar"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft</span><span class="tag mac-tag" title="Possui instalador para macOS (ZIP · 450,9 MB) — abra a página para baixar"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS</span><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v1.4.48</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ilynthn/MeguLit" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://megulit.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/ilynthn/MeguLit" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 112</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 5</b><span>forks</span></div>
+      <div class="metric"><b>JavaScript</b><span>linguagem</span></div>
+      <div class="metric"><b>GPL-3.0</b><span>licença</span></div>
+      <div class="metric"><b>01/01/2027</b><span>atualizado</span></div>
+      <div class="metric"><b>01/01/2027</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v1.4.48</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card win-card" data-os="windows"><div class="os-card-head"><span class="os-card-title"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> <strong>Microsoft</strong></span><span class="tag">EXE</span></div><div class="muted os-card-meta">MeguLit-v1.4.48-win-x64-setup.exe · v1.4.48 · 143,8 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-v1.4.48-win-x64-setup.exe" download rel="noopener">⬇ Baixar para Microsoft</a></div><div class="os-card mac-card" data-os="macos"><div class="os-card-head"><span class="os-card-title"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> <strong>macOS</strong></span><span class="tag">ZIP</span></div><div class="muted os-card-meta">MeguLit-macOS-ARM64.zip · v1.4.48 · 450,9 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-macOS-ARM64.zip" download rel="noopener">⬇ Baixar para macOS</a></div></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android.</span><a class="btn tiny" href="https://github.com/ilynthn/MeguLit/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div class="android-guide" id="android-guide"><h3>Como instalar MeguLit como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://megulit.com" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir MeguLit no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de MeguLit aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar MeguLit no Microsoft, Linux e macOS</summary><ul class="os-guide-list"><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft:</strong> Baixe MeguLit-v1.4.48-win-x64-setup.exe (EXE) acima e clique duas vezes para instalar. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo.</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/ilynthn/MeguLit.git (JavaScript)</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS:</strong> Descompacte MeguLit-macOS-ARM64.zip e mova o aplicativo (.app) para a pasta Aplicativos.</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v1.4.48</span><span class="muted">Publicado em 26/12/2026</span></div><a class="btn tiny" href="https://github.com/ilynthn/MeguLit/releases/tag/v1.4.48" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">MeguLit v1.4.48</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">&lt;h2&gt;下载哪个 · Which file&lt;/h2&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;你的电脑 · Your computer&lt;/th&gt;&lt;th&gt;点这个下载 · Download&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Windows 10 / 11&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-v1.4.48-win-x64-setup.exe&quot;&gt;&lt;b&gt;MeguLit-v1.4.48-win-x64-setup.exe&lt;/b&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Mac，Apple 芯片&lt;/b&gt;（M1、M2、M3、M4 等）&lt;br&gt;Mac with Apple silicon&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-macOS-ARM64.zip&quot;&gt;&lt;b&gt;MeguLit-macOS-ARM64.zip&lt;/b&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Mac，Intel 处理器&lt;/b&gt;&lt;br&gt;Mac with Intel&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-macOS-Intel.zip&quot;&gt;&lt;b&gt;MeguLit-macOS-Intel.zip&lt;/b&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;不知道自己的 Mac 是哪种：点屏幕左上角的苹果图标 →「关于本机」，写着 Apple M 几就是 Apple 芯片，写着 Intel 就是 Intel&lt;/p&gt;
+&lt;p&gt;已经装过 MeguLit 的，不用来这里下载，打开软件按提示更新就行。页面底部的其他文件平时用不到&lt;/p&gt;
+&lt;h3&gt;Windows 怎么用&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;双击下载好的安装程序。如果 Windows 弹出蓝色提示，先确认文件是从本页下载的，再点「更多信息」→「仍要运行」&lt;/li&gt;
+&lt;li&gt;选好装在哪，点「安装」。它会再下载约 565 MB 的运行组件，装完约占 1.8 GB&lt;/li&gt;
+&lt;li&gt;打开 MeguLit，选你放游戏的文件夹，等它扫完&lt;/li&gt;
+&lt;li&gt;在「库」里点开一部游戏，打开「学习模式」，再点「启动游戏」。游戏请用&lt;b&gt;窗口模式&lt;/b&gt;&lt;/li&gt;
+&lt;li&gt;台词出来后，点不认识的词就能查。按 &lt;kbd&gt;Alt&lt;/kbd&gt; + &lt;kbd&gt;T&lt;/kbd&gt; 可以调字体、翻译和位置&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;Mac 怎么用&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;双击 ZIP 解压，把 MeguLit 拖进「应用程序」，再双击打开&lt;/li&gt;
+&lt;li&gt;如果提示无法验证开发者，先按&lt;a href=&quot;https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-macOS-Install.md&quot;&gt;安装说明&lt;/a&gt;核对文件，再到「系统设置」→「隐私与安全性」点「仍要打开」&lt;/li&gt;
+&lt;li&gt;Windows 游戏要靠你自己装的 Wine 或 CrossOver 来启动，MeguLit 不自带&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;How to use it&lt;/h3&gt;
+&lt;p&gt;&lt;b&gt;Windows&lt;/b&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Run the installer. If Windows shows a blue warning, check that the file came from this page, then choose More info → Run anyway&lt;/li&gt;
+&lt;li&gt;Pick a folder and click Install. It downloads about 565 MB of components and takes about 1.8 GB in total&lt;/li&gt;
+&lt;li&gt;Open MeguLit and choose the folder your games are in&lt;/li&gt;
+&lt;li&gt;Open a game in the library, turn on study mode and start it. Run the game in &lt;b&gt;windowed mode&lt;/b&gt;&lt;/li&gt;
+&lt;li&gt;Click a word to look it up. Press Alt + T to change fonts, translation and position&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;b&gt;Mac&lt;/b&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Unzip, drag MeguLit to Applications and open it&lt;/li&gt;
+&lt;li&gt;If macOS cannot verify the developer, check the file as described in the &lt;a href=&quot;https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-macOS-Install.md&quot;&gt;install guide&lt;/a&gt;, then choose Open Anyway in System Settings → Privacy &amp;amp; Security&lt;/li&gt;
+&lt;li&gt;Windows games need your own copy of Wine or CrossOver. It is not included&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Already have MeguLit? Update from inside the app instead&lt;/p&gt;
+&lt;h2&gt;更新内容 · What's new&lt;/h2&gt;
+
+## MeguLit v1.4.48
+
+&lt;details&gt;
+&lt;summary&gt;&lt;b&gt;中文&lt;/b&gt;&lt;/summary&gt;
+
+**MeguLit 1.4.48 · Windows 10 / 11 · macOS（Apple 芯片 / Intel）**
+
+这版是 1.4.47 的小修，从旧版本更新上来的用户建议都装
+
+**1. 修好的**
+- 1.1 从旧版本更新上来的用户，千恋＊万花（千恋万花）等游戏里读着的台词会自己消失，游戏里的履历也是空的。原因是还在用旧的显示方式，更新后会自动换成现在的：藏起原文，在原来的位置显示日文、注音和译文
+- 1.2 设置里的「文字显示」去掉了，不用再选
+- 1.3 看完履历回到游戏，对话框里还是原来那句，不会换成履历里的另一句
+- 1.4 译文现在一直在日文下面，用你设的字号，不会再跑到日文上面。放不下的时候只露一行，下面有个小箭头，鼠标放上去滚滚轮就能往下看
+- 1.5 想让长译文自己缩小或者挪地方，去 Alt+T 的「文字」里打开「译文放不下时自动缩小」和「译文放不下时自动挪开」。这两个默认都是关的，更新后「自动缩小」也会变成关着
+- 1.6 点在译文上等于点游戏，不会再被译文挡住
+
+**2. 还没修好的**
+- 2.1 千恋＊万花（千恋万花）：每次启动后第一次从设置页返回，对话框会空着，点到下一句就正常
+
+上一版的大更新（没适配过的游戏也能直接用）请看 1.4.47 的更新说明
+
+macOS 请按芯片选安装包，安装前核对 SHA256SUMS-macOS.txt，再看一眼随附的安装说明
+
+本版本仅在开发者本地运行测试过，实际使用中如果还有问题，欢迎在「关于 → 一键上传问题反馈」告诉我们，会持续跟进修复
+
+&lt;/details&gt;
+
+---
+
+&lt;details&gt;
+&lt;summary&gt;&lt;b&gt;English&lt;/b&gt;&lt;/summary&gt;
+
+**MeguLit 1.4.48 · Windows 10 / 11 · macOS (Apple silicon / Intel)**
+
+A small fix for 1.4.47. We recommend it to everyone who updated from an older version
+
+**1. Fixed**
+- 1.1 If you updated from an older version, lines could vanish while you were reading and the in-game backlog was blank in games such as 千恋＊万花 (Senren＊Banka). MeguLit was still using the old way of showing text. It now switches by itself to the current one, which hides the game's text and draws the Japanese, readings and translation in its place
+- 1.2 The Text display setting is gone, so there is nothing to choose
+- 1.3 After you close the backlog, the text box still shows the</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-v1.4.48-win-x64-setup.exe" download rel="noopener">⬇ MeguLit-v1.4.48-win-x64-setup.exe</a><span class="muted">143,8 MB</span></li><li class="asset-item"><a href="https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-v1.4.48-win-x64.zip" download rel="noopener">⬇ MeguLit-v1.4.48-win-x64.zip</a><span class="muted">143,8 MB</span></li><li class="asset-item"><a href="https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-macOS-ARM64.zip" download rel="noopener">⬇ MeguLit-macOS-ARM64.zip</a><span class="muted">450,9 MB</span></li><li class="asset-item"><a href="https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-macOS-Intel.zip" download rel="noopener">⬇ MeguLit-macOS-Intel.zip</a><span class="muted">451,1 MB</span></li><li class="asset-item"><a href="https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-macOS-Install.md" download rel="noopener">⬇ MeguLit-macOS-Install.md</a><span class="muted">4 KB</span></li><li class="asset-item"><a href="https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/SHA256SUMS-macOS.txt" download rel="noopener">⬇ SHA256SUMS-macOS.txt</a><span class="muted">271 B</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">使用Galgame、乙女、漫画和小说学习日语 / 类Steam的游戏库存管理工具 / 玩日文原版游戏时，注音、翻译、查词和朗读直接出现在游戏画面上，一键做成 Anki 卡片。 | A library for visual novels, otome games, manga and novels that also teaches you Japanese: furigana, translation, click-to-look-up and voice right on the game screen, plus one-click Anki cards. Windows &amp; macOS.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=anki">#anki</a><a class="tag" href="../../../index.html?q=furigana">#furigana</a><a class="tag" href="../../../index.html?q=galgame">#galgame</a><a class="tag" href="../../../index.html?q=galgame-tool">#galgame-tool</a><a class="tag" href="../../../index.html?q=game-library">#game-library</a><a class="tag" href="../../../index.html?q=japanese">#japanese</a><a class="tag" href="../../../index.html?q=japanese-dictionary">#japanese-dictionary</a><a class="tag" href="../../../index.html?q=japanese-language">#japanese-language</a><a class="tag" href="../../../index.html?q=japanese-learning">#japanese-learning</a><a class="tag" href="../../../index.html?q=language-learning">#language-learning</a><a class="tag" href="../../../index.html?q=light-novel">#light-novel</a><a class="tag" href="../../../index.html?q=macos">#macos</a><a class="tag" href="../../../index.html?q=manga">#manga</a><a class="tag" href="../../../index.html?q=manga-reader">#manga-reader</a><a class="tag" href="../../../index.html?q=otome-game">#otome-game</a><a class="tag" href="../../../index.html?q=tauri">#tauri</a><a class="tag" href="../../../index.html?q=texthook">#texthook</a><a class="tag" href="../../../index.html?q=visual-novel">#visual-novel</a><a class="tag" href="../../../index.html?q=windows">#windows</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 112 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="ilynthn/MeguLit" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://megulit.com" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
+<script>window.__APP__ = {"full_name": "ilynthn/MeguLit", "name": "MeguLit", "owner": "ilynthn", "description": "使用Galgame、乙女、漫画和小说学习日语 / 类Steam的游戏库存管理工具 / 玩日文原版游戏时，注音、翻译、查词和朗读直接出现在游戏画面上，一键做成 Anki 卡片。 | A library for visual novels, otome games, manga and novels that also teaches you Japanese: furigana, translation, click-to-look-up and voice right on the game screen, plus one-click Anki cards. Windows & macOS.", "html_url": "https://github.com/ilynthn/MeguLit", "homepage": "https://megulit.com", "stars": 112, "forks": 5, "language": "JavaScript", "topics": ["anki", "furigana", "galgame", "galgame-tool", "game-library", "japanese", "japanese-dictionary", "japanese-language", "japanese-learning", "language-learning", "light-novel", "macos", "manga", "manga-reader", "otome-game", "tauri", "texthook", "visual-novel", "windows"], "license": "GPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/89676593?v=4", "source": "auto", "first_seen": "2027-01-01T01:38:10Z", "last_synced": "2027-01-01T01:38:19Z", "last_pushed": "2027-01-01T01:30:17Z", "created_at": "2026-11-06T10:00:42Z", "updated_at": "2026-12-31T14:06:17Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2027-01-01T01:38:40Z", "release_tag": "v1.4.48", "release_name": "MeguLit v1.4.48", "release_body": "<h2>下载哪个 · Which file<\/h2>\n<table>\n<tr><th>你的电脑 · Your computer<\/th><th>点这个下载 · Download<\/th><\/tr>\n<tr><td><b>Windows 10 / 11<\/b><\/td><td><a href=\"https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-v1.4.48-win-x64-setup.exe\"><b>MeguLit-v1.4.48-win-x64-setup.exe<\/b><\/a><\/td><\/tr>\n<tr><td><b>Mac，Apple 芯片<\/b>（M1、M2、M3、M4 等）<br>Mac with Apple silicon<\/td><td><a href=\"https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-macOS-ARM64.zip\"><b>MeguLit-macOS-ARM64.zip<\/b><\/a><\/td><\/tr>\n<tr><td><b>Mac，Intel 处理器<\/b><br>Mac with Intel<\/td><td><a href=\"https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-macOS-Intel.zip\"><b>MeguLit-macOS-Intel.zip<\/b><\/a><\/td><\/tr>\n<\/table>\n<p>不知道自己的 Mac 是哪种：点屏幕左上角的苹果图标 →「关于本机」，写着 Apple M 几就是 Apple 芯片，写着 Intel 就是 Intel<\/p>\n<p>已经装过 MeguLit 的，不用来这里下载，打开软件按提示更新就行。页面底部的其他文件平时用不到<\/p>\n<h3>Windows 怎么用<\/h3>\n<ol>\n<li>双击下载好的安装程序。如果 Windows 弹出蓝色提示，先确认文件是从本页下载的，再点「更多信息」→「仍要运行」<\/li>\n<li>选好装在哪，点「安装」。它会再下载约 565 MB 的运行组件，装完约占 1.8 GB<\/li>\n<li>打开 MeguLit，选你放游戏的文件夹，等它扫完<\/li>\n<li>在「库」里点开一部游戏，打开「学习模式」，再点「启动游戏」。游戏请用<b>窗口模式<\/b><\/li>\n<li>台词出来后，点不认识的词就能查。按 <kbd>Alt<\/kbd> + <kbd>T<\/kbd> 可以调字体、翻译和位置<\/li>\n<\/ol>\n<h3>Mac 怎么用<\/h3>\n<ol>\n<li>双击 ZIP 解压，把 MeguLit 拖进「应用程序」，再双击打开<\/li>\n<li>如果提示无法验证开发者，先按<a href=\"https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-macOS-Install.md\">安装说明<\/a>核对文件，再到「系统设置」→「隐私与安全性」点「仍要打开」<\/li>\n<li>Windows 游戏要靠你自己装的 Wine 或 CrossOver 来启动，MeguLit 不自带<\/li>\n<\/ol>\n<h3>How to use it<\/h3>\n<p><b>Windows<\/b><\/p>\n<ol>\n<li>Run the installer. If Windows shows a blue warning, check that the file came from this page, then choose More info → Run anyway<\/li>\n<li>Pick a folder and click Install. It downloads about 565 MB of components and takes about 1.8 GB in total<\/li>\n<li>Open MeguLit and choose the folder your games are in<\/li>\n<li>Open a game in the library, turn on study mode and start it. Run the game in <b>windowed mode<\/b><\/li>\n<li>Click a word to look it up. Press Alt + T to change fonts, translation and position<\/li>\n<\/ol>\n<p><b>Mac<\/b><\/p>\n<ol>\n<li>Unzip, drag MeguLit to Applications and open it<\/li>\n<li>If macOS cannot verify the developer, check the file as described in the <a href=\"https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-macOS-Install.md\">install guide<\/a>, then choose Open Anyway in System Settings → Privacy &amp; Security<\/li>\n<li>Windows games need your own copy of Wine or CrossOver. It is not included<\/li>\n<\/ol>\n<p>Already have MeguLit? Update from inside the app instead<\/p>\n<h2>更新内容 · What's new<\/h2>\n\n## MeguLit v1.4.48\n\n<details>\n<summary><b>中文<\/b><\/summary>\n\n**MeguLit 1.4.48 · Windows 10 / 11 · macOS（Apple 芯片 / Intel）**\n\n这版是 1.4.47 的小修，从旧版本更新上来的用户建议都装\n\n**1. 修好的**\n- 1.1 从旧版本更新上来的用户，千恋＊万花（千恋万花）等游戏里读着的台词会自己消失，游戏里的履历也是空的。原因是还在用旧的显示方式，更新后会自动换成现在的：藏起原文，在原来的位置显示日文、注音和译文\n- 1.2 设置里的「文字显示」去掉了，不用再选\n- 1.3 看完履历回到游戏，对话框里还是原来那句，不会换成履历里的另一句\n- 1.4 译文现在一直在日文下面，用你设的字号，不会再跑到日文上面。放不下的时候只露一行，下面有个小箭头，鼠标放上去滚滚轮就能往下看\n- 1.5 想让长译文自己缩小或者挪地方，去 Alt+T 的「文字」里打开「译文放不下时自动缩小」和「译文放不下时自动挪开」。这两个默认都是关的，更新后「自动缩小」也会变成关着\n- 1.6 点在译文上等于点游戏，不会再被译文挡住\n\n**2. 还没修好的**\n- 2.1 千恋＊万花（千恋万花）：每次启动后第一次从设置页返回，对话框会空着，点到下一句就正常\n\n上一版的大更新（没适配过的游戏也能直接用）请看 1.4.47 的更新说明\n\nmacOS 请按芯片选安装包，安装前核对 SHA256SUMS-macOS.txt，再看一眼随附的安装说明\n\n本版本仅在开发者本地运行测试过，实际使用中如果还有问题，欢迎在「关于 → 一键上传问题反馈」告诉我们，会持续跟进修复\n\n<\/details>\n\n---\n\n<details>\n<summary><b>English<\/b><\/summary>\n\n**MeguLit 1.4.48 · Windows 10 / 11 · macOS (Apple silicon / Intel)**\n\nA small fix for 1.4.47. We recommend it to everyone who updated from an older version\n\n**1. Fixed**\n- 1.1 If you updated from an older version, lines could vanish while you were reading and the in-game backlog was blank in games such as 千恋＊万花 (Senren＊Banka). MeguLit was still using the old way of showing text. It now switches by itself to the current one, which hides the game's text and draws the Japanese, readings and translation in its place\n- 1.2 The Text display setting is gone, so there is nothing to choose\n- 1.3 After you close the backlog, the text box still shows the", "release_date": "2026-12-26T19:57:17Z", "release_url": "https://github.com/ilynthn/MeguLit/releases/tag/v1.4.48", "release_prerelease": 0, "release_assets": [{"name": "MeguLit-v1.4.48-win-x64-setup.exe", "size": 150771200, "url": "https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-v1.4.48-win-x64-setup.exe"}, {"name": "MeguLit-v1.4.48-win-x64.zip", "size": 150736801, "url": "https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-v1.4.48-win-x64.zip"}, {"name": "MeguLit-macOS-ARM64.zip", "size": 472771948, "url": "https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-macOS-ARM64.zip"}, {"name": "MeguLit-macOS-Intel.zip", "size": 472975193, "url": "https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-macOS-Intel.zip"}, {"name": "MeguLit-macOS-Install.md", "size": 3903, "url": "https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/MeguLit-macOS-Install.md"}, {"name": "SHA256SUMS-macOS.txt", "size": 271, "url": "https://github.com/ilynthn/MeguLit/releases/download/v1.4.48/SHA256SUMS-macOS.txt"}], "android_stores": [], "snapshots": [{"stars": 112, "forks": 5, "issues": 16, "at": "2027-01-01T01:38:03Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.1</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Microsoft, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <a class="footer-link" href="../../../cursos-ia/index.html">🎓 Cursos IA</a>
+    <a class="footer-link" href="../../../downloads/index.html">⬇️ Downloads</a>
+    <a class="footer-link" href="../../../colecoes/index.html">📚 Coleções</a>
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="../../../privacidade/index.html">Privacidade</a>
+    <a class="footer-link" href="../../../termos/index.html">Termos</a>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.1</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.1 (build 6)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Microsoft · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Instalador temporário no Android:</strong> os arquivos <code>.apk</code> são excluídos automaticamente após instalar ou atualizar para não ocupar espaço no celular.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.1)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="auth-modal-top">
+    <button type="button" class="auth-close-btn" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="auth-brand-badge" aria-hidden="true">◈</div>
+    <h1 id="auth-dialog-title" class="auth-title">Entrar no App Hub</h1>
+    <p class="auth-subtitle">Sincronize sua Biblioteca entre PC, navegador e Android</p>
+  </div>
+  <div class="auth-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <div class="auth-providers">
+        <button type="button" class="auth-provider-btn auth-google" id="btn-auth-google">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.29a7.21 7.21 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
+        <button type="button" class="auth-provider-btn auth-github" id="btn-auth-github">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Continuar com GitHub</span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou use seu e-mail</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Como prefere ser chamado">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span class="auth-field-row">
+            <span>Senha</span>
+            <button type="button" class="auth-forgot-btn" id="btn-auth-reset">Esqueci minha senha</button>
+          </span>
+          <span class="auth-pass-wrap">
+            <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
+            <button type="button" class="auth-pass-toggle" id="btn-auth-toggle-pass" aria-label="Mostrar ou ocultar senha" title="Mostrar senha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+      </form>
+      <p class="auth-footnote">O login é opcional — seus apps continuam disponíveis mesmo sem conta.</p>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted auth-sync-note">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="support-dialog" class="about-dialog" closedby="any" aria-labelledby="support-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">❤️</span>
+      <h1 id="support-dialog-title">Apoiar o GitHub App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="support-dialog" aria-label="Fechar janela Apoiar" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é 100% gratuito e open source. Seu apoio ajuda a manter o catálogo atualizado automaticamente a cada 30 minutos, novos recursos no app Android e o domínio próprio no ar.</p>
+    <div class="support-card"><div class="support-card-head"><strong>💚 Pix (Brasil · instantâneo)</strong><span class="muted">Leonardo Gomes</span></div><div class="support-pix-row"><code id="support-pix-key" class="support-pix-code">leonardogomessantoslaina@gmail.com</code><span class="copy"><button type="button" class="btn tiny primary copy-button" command="--copy" commandfor="support-pix-key">Copiar chave</button><span class="copy-tip" role="status"></span></span></div></div>
+    <div class="support-actions"><a class="btn tonal tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">⭐ Dar estrela no GitHub ↗</a><a class="btn tiny" href="mailto:leonardogomessantoslaina@gmail.com?subject=Parceria%20ou%20Destaque%20no%20GitHub%20App%20Hub">📢 Anunciar / Destacar app</a></div>
+  </div>
+  <div class="about-foot">
+    <span class="muted" style="font-size:.82rem;margin-right:auto">Obrigado por apoiar software livre!</span>
+    <button type="button" class="btn tiny primary" command="close" commandfor="support-dialog">Fechar</button>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../cursos-ia/index.html"><span class="bnav-ico" aria-hidden="true">🎓</span><span class="bnav-lbl">Cursos IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>
