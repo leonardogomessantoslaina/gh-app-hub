@@ -448,7 +448,7 @@ def _base_html(root, title, body, extra_head="", extra_script="", page="catalog"
 <script>try{{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}}catch(e){{}}</script>
 <title>{esc(title)}</title>
 {seo_tags}<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
-{preload_home}<link rel="stylesheet" href="{root}style.css?v=28" onerror="this.onerror=null;this.href='{abs_root}style.css?v=28'">
+{preload_home}<link rel="stylesheet" href="{root}style.css?v=29" onerror="this.onerror=null;this.href='{abs_root}style.css?v=29'">
 <link rel="manifest" href="{root}manifest.json">
 <meta name="theme-color" content="#0c0f14">
 <meta name="mobile-web-app-capable" content="yes">
@@ -755,9 +755,9 @@ def build_index(out, stats, apps):
     <button type="button" class="btn tiny primary finder-cta" id="btn-finder" command="show-modal" commandfor="finder-dialog">🎯 Qual app ou IA usar?</button>
     <a class="col-pill" href="./downloads/index.html">⬇️ Downloads App</a>
     <a class="col-pill" href="./colecoes/index.html">📚 Coleções</a>
-    <a class="col-pill" href="./colecoes/melhores-apps-android-open-source/index.html">📱 Top Android</a>
+    <a class="col-pill" href="./colecoes/melhores-apps-android-open-source/index.html">{OS_SVGS["android"]} Top Android</a>
     <a class="col-pill" href="./colecoes/melhores-jogos-open-source/index.html">🎮 Top Jogos</a>
-    <a class="col-pill" href="./colecoes/melhores-apps-microsoft/index.html">🪟 Top Microsoft</a>
+    <a class="col-pill" href="./colecoes/melhores-apps-microsoft/index.html">{OS_SVGS["windows"]} Top Microsoft</a>
     <a class="col-pill" href="./colecoes/melhores-ias-criar-apps/index.html">🛠️ Criar Apps IA</a>
     <a class="col-pill" href="./colecoes/melhores-ias-gratis-portugues/index.html">🇧🇷 IAs PT-BR</a>
   </div>
@@ -1518,7 +1518,7 @@ def build_detail(out, a, *, page="catalog", back_href="../../../index.html",
 
 # ---------------------------------------------------------------- assets
 SW_JS = """/* GitHub App Hub – static PWA service worker (fast 3G/4G/5G) */
-const CACHE = "gh-hub-static-v29";
+const CACHE = "gh-hub-static-v30";
 const SHELL = ["./index.html", "./style.css", "./static_site.js", "./auth.js", "./ai_site.js", "./courses_site.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -1847,6 +1847,16 @@ def build_ai(out, apk_map=None):
   <p class="muted" id="ai-cat-desc" style="margin:8px 0 12px"></p>
 
   <div class="store-controls" id="ai-controls">
+    <div class="quick-filters" id="ai-mode-filter" role="group" aria-label="Filtrar IA por sistema operacional ou formato">
+      <button type="button" class="q-chip active" data-ai-mode="">Todos</button>
+      <button type="button" class="q-chip" data-ai-mode="apk">{OS_SVGS["android"]} Android (APK) <span class="n" id="ai-mode-apk-count">{fmt(ai_apk_n)}</span></button>
+      <button type="button" class="q-chip" data-ai-mode="windows">{OS_SVGS["windows"]} Microsoft <span class="n" id="ai-mode-win-count">0</span></button>
+      <button type="button" class="q-chip" data-ai-mode="linux">{OS_SVGS["linux"]} Linux <span class="n" id="ai-mode-linux-count">0</span></button>
+      <button type="button" class="q-chip" data-ai-mode="macos">{OS_SVGS["macos"]} macOS <span class="n" id="ai-mode-mac-count">0</span></button>
+      <button type="button" class="q-chip" data-ai-mode="web">🌐 Web (Navegador) <span class="n" id="ai-mode-web-count">0</span></button>
+      <button type="button" class="q-chip" data-ai-mode="cli">&gt;_ Linha de comando <span class="n" id="ai-mode-cli-count">0</span></button>
+      <button type="button" class="q-chip" data-ai-mode="fav">★ Biblioteca <span class="n" id="ai-fav-count">0</span></button>
+    </div>
     <div class="filter-row">
       <select id="ai-lic-filter" class="meta-select" aria-label="Filtrar por licença">
         <option value="">⚖️ Licença: todas</option>
@@ -1860,8 +1870,6 @@ def build_ai(out, apk_map=None):
         <option value="huggingface">🤗 Hugging Face</option>
       </select>
       <label class="apk-filter"><input type="checkbox" id="ai-only-inf"> ♾️ Só uso infinito (<span id="ai-inf-count">{fmt(inf_n)}</span>)</label>
-      <label class="apk-filter"><input type="checkbox" id="ai-only-apk"> Só com APK (<span id="ai-apk-count">{fmt(ai_apk_n)}</span>)</label>
-      <label class="apk-filter"><input type="checkbox" id="ai-only-fav"> ★ Biblioteca (<span id="ai-fav-count">0</span>)</label>
     </div>
     <div class="seg" id="ai-sort" role="group" aria-label="Ordenar por">
       <button type="button" data-sort="stars" class="active">Em alta</button>
@@ -2004,7 +2012,7 @@ def build_ai(out, apk_map=None):
         json.dump(compact_payload, f, ensure_ascii=False, separators=(",", ":"))
 
     # a página já tem o payload inline (data_tag); só falta o script da interface
-    script = '<script src="../ai_site.js"></script>'
+    script = '<script src="../ai_site.js?v=2"></script>'
     full_html = html.replace("</body>", script + "\n</body>")
     full_html = full_html.replace("{_SELF_HEAL_JS}", _SELF_HEAL_JS)
     with open(os.path.join(ia_dir, "index.html"), "w", encoding="utf-8") as f:
@@ -2300,7 +2308,7 @@ def build_legal_pages(out):
 COLLECTIONS = [
     {
         "slug": "melhores-apps-android-open-source",
-        "ico": "📱",
+        "ico": OS_SVGS["android"],
         "short": "Android (APK)",
         "title": "Melhores Apps Android Open Source (APK grátis e sem anúncios)",
         "desc": "Seleção atualizada automaticamente dos melhores aplicativos open source para Android com download direto do APK oficial no GitHub.",
@@ -2320,7 +2328,7 @@ COLLECTIONS = [
     },
     {
         "slug": "melhores-apps-microsoft",
-        "ico": "🪟",
+        "ico": OS_SVGS["windows"],
         "short": "Microsoft (Windows)",
         "title": "Melhores Programas Grátis e Open Source para Microsoft (Windows)",
         "desc": "Alternativas gratuitas e open source com instalador oficial (.exe/.msi) para Microsoft Windows, atualizadas direto das releases do GitHub.",
@@ -2330,7 +2338,7 @@ COLLECTIONS = [
     },
     {
         "slug": "melhores-apps-linux-macos",
-        "ico": "🐧",
+        "ico": OS_SVGS["linux"],
         "short": "Linux & macOS",
         "title": "Melhores Apps Open Source para Linux e macOS",
         "desc": "Programas gratuitos com pacotes prontos (.AppImage, .deb, .rpm, .dmg, .pkg) para Linux e macOS direto do GitHub.",

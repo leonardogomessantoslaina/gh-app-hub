@@ -38,8 +38,7 @@
     lic: params.get("lic") || "",
     src: params.get("origem") || "",
     onlyInf: params.get("inf") === "1",
-    onlyApk: params.get("apk") === "1",
-    onlyFav: params.get("fav") === "1",
+    mode: params.get("so") || (params.get("apk") === "1" ? "apk" : (params.get("fav") === "1" ? "fav" : "")),
     limit: 60,
   };
   if (initTipo === "free") state.group = "free";
@@ -80,7 +79,7 @@
 
   function filtered() {
     const q = fold(state.q.trim());
-    const favs = state.onlyFav ? getFavs() : null;
+    const favs = state.mode === "fav" ? getFavs() : null;
     let list = items.filter((x) => {
       if (state.cat) {
         if (x.category !== state.cat) return false;
@@ -90,8 +89,7 @@
       if (state.lic && (x.lic_tier || "unknown") !== state.lic) return false;
       if (state.src && (x.source || "github") !== state.src) return false;
       if (state.onlyInf && !x.inf) return false;
-      if (state.onlyApk && !x.apk_url) return false;
-      if (favs && !favs.has(x.full_name)) return false;
+      if (state.mode && !matchesMode(x, state.mode, favs)) return false;
       if (!q) return true;
       const hay = fold(`${x.name} ${x.full_name} ${x.description || ""} ${(x.topics || []).join(" ")} ${x.language || ""} ${x.license || ""} ${(D.categories[x.category] || {}).label || ""}`);
       return hay.includes(q);
@@ -116,6 +114,38 @@
     return (x.topics || []).some((t) => WEB_TOPICS.has(String(t).toLowerCase()));
   }
 
+  function hasPlatform(x, os) {
+    if (!x) return false;
+    if (x.pl && typeof x.pl === "object") return Boolean(x.pl[os]);
+    const assets = Array.isArray(x.release_assets) ? x.release_assets : [];
+    const names = assets.map((a) => String((a && a.name) || "").toLowerCase())
+      .filter((n) => n && !/\.(sha256|sha512|md5|sig|asc|blockmap|yml|yaml|txt|json)$/.test(n));
+    if (os === "windows") {
+      return names.some((n) => !/(macos|darwin|linux|android)/.test(n) && (/\.(exe|msi|msix|appx)$/.test(n) || (/\.(zip|7z)$/.test(n) && /(windows|win64|win32|-win|_win|\.win|msvc)/.test(n))));
+    }
+    if (os === "linux") {
+      return names.some((n) => !/(windows|win64|win32|macos|darwin|android)/.test(n) && (/\.(appimage|deb|rpm|flatpak|snap)$/.test(n) || (/\.(tar\.gz|tar\.xz|tgz|zip)$/.test(n) && /(linux|ubuntu|debian|fedora)/.test(n))));
+    }
+    if (os === "macos") {
+      return names.some((n) => !/(windows|win64|win32|linux|android)/.test(n) && (/\.(dmg|pkg)$/.test(n) || (/\.(zip|tar\.gz|tgz)$/.test(n) && /(macos|darwin|osx|apple-darwin|-mac|_mac)/.test(n))));
+    }
+    return false;
+  }
+
+  function matchesMode(x, mode, favs) {
+    if (!mode) return true;
+    if (mode === "apk") return Boolean(x.apk_url);
+    if (mode === "windows") return hasPlatform(x, "windows");
+    if (mode === "linux") return hasPlatform(x, "linux");
+    if (mode === "macos") return hasPlatform(x, "macos");
+    if (mode === "web") return isWebApp(x);
+    if (mode === "cli") {
+      return x.source !== "huggingface" && !x.apk_url && !hasPlatform(x, "windows") && !hasPlatform(x, "linux") && !hasPlatform(x, "macos") && !isWebApp(x);
+    }
+    if (mode === "fav") return Boolean(favs && favs.has(x.full_name));
+    return true;
+  }
+
   const OS_SVGS = {
     android: '<svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.87 3.23A11.43 11.43 0 0 0 12 8c-1.74 0-3.36.4-4.75 1.05L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>',
     windows: '<svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg>',
@@ -125,24 +155,9 @@
 
   function detectDesktopBadges(x) {
     let out = "";
-    if (x && x.pl && typeof x.pl === "object") {
-      if (x.pl.windows) out += `<span class="tag win-tag" title="Possui instalador para Microsoft — abra a página para baixar">${OS_SVGS.windows} Microsoft</span>`;
-      if (x.pl.linux) out += `<span class="tag linux-tag" title="Possui instalador para Linux — abra a página para baixar">${OS_SVGS.linux} Linux</span>`;
-      if (x.pl.macos) out += `<span class="tag mac-tag" title="Possui instalador para macOS — abra a página para baixar">${OS_SVGS.macos} macOS</span>`;
-      return out;
-    }
-    const assets = Array.isArray(x.release_assets) ? x.release_assets : [];
-    const names = assets.map((a) => String((a && a.name) || "").toLowerCase())
-      .filter((n) => n && !/\.(sha256|sha512|md5|sig|asc|blockmap|yml|yaml|txt|json)$/.test(n));
-    if (names.some((n) => !/(macos|darwin|linux|android)/.test(n) && (/\.(exe|msi|msix|appx)$/.test(n) || (/\.(zip|7z)$/.test(n) && /(windows|win64|win32|-win|_win|\.win|msvc)/.test(n))))) {
-      out += `<span class="tag win-tag" title="Possui instalador para Microsoft — abra a página para baixar">${OS_SVGS.windows} Microsoft</span>`;
-    }
-    if (names.some((n) => !/(windows|win64|win32|macos|darwin|android)/.test(n) && (/\.(appimage|deb|rpm|flatpak|snap)$/.test(n) || (/\.(tar\.gz|tar\.xz|tgz|zip)$/.test(n) && /(linux|ubuntu|debian|fedora)/.test(n))))) {
-      out += `<span class="tag linux-tag" title="Possui instalador para Linux — abra a página para baixar">${OS_SVGS.linux} Linux</span>`;
-    }
-    if (names.some((n) => !/(windows|win64|win32|linux|android)/.test(n) && (/\.(dmg|pkg)$/.test(n) || (/\.(zip|tar\.gz|tgz)$/.test(n) && /(macos|darwin|osx|apple-darwin|-mac|_mac)/.test(n))))) {
-      out += `<span class="tag mac-tag" title="Possui instalador para macOS — abra a página para baixar">${OS_SVGS.macos} macOS</span>`;
-    }
+    if (hasPlatform(x, "windows")) out += `<span class="tag win-tag" title="Possui instalador para Microsoft — abra a página para baixar">${OS_SVGS.windows} Microsoft</span>`;
+    if (hasPlatform(x, "linux")) out += `<span class="tag linux-tag" title="Possui instalador para Linux — abra a página para baixar">${OS_SVGS.linux} Linux</span>`;
+    if (hasPlatform(x, "macos")) out += `<span class="tag mac-tag" title="Possui instalador para macOS — abra a página para baixar">${OS_SVGS.macos} macOS</span>`;
     return out;
   }
 
@@ -349,35 +364,43 @@
       const shown = list.slice(0, state.limit);
       let extraFreeHtml = "";
       let extraFreeCount = 0;
-      // Em "🛠️ Criar Apps", inclui também as IAs proprietárias grátis de criação de apps em linguagem natural
-      if (state.cat === "apps" && !state.onlyInf && !state.onlyApk && !state.onlyFav && (!state.lic || state.lic === "nc") && !state.src) {
+      // Em "🛠️ Criar Apps" ou "🌐 Web (Navegador)", inclui também as IAs proprietárias grátis compatíveis
+      if (state.mode === "web" && !state.onlyInf && (!state.lic || state.lic === "nc") && !state.src) {
+        const freeMatches = filteredFree(state.cat === "apps" ? freeAppBuilders : freeAis);
+        extraFreeCount = freeMatches.length;
+        extraFreeHtml = freeMatches.map(freeCardHTML).join("");
+      } else if (state.cat === "apps" && !state.onlyInf && !state.mode && (!state.lic || state.lic === "nc") && !state.src) {
         const freeMatches = filteredFree(freeAppBuilders);
         extraFreeCount = freeMatches.length;
         extraFreeHtml = freeMatches.map(freeCardHTML).join("");
       }
       const openHtml = shown.map((x) => cardHTML(x, favs)).join("");
       const combined = openHtml + extraFreeHtml;
-      grid.innerHTML = combined || `<p class="empty">${state.onlyFav
+      grid.innerHTML = combined || `<p class="empty">${state.mode === "fav"
         ? "Nenhum item favoritado ainda. Toque em ☆ para salvar seus favoritos."
-        : 'Nenhum item corresponde a esse filtro. Tente limpar a busca ou mudar a licença/origem.'}</p>`;
+        : 'Nenhum item corresponde a esse filtro. Tente limpar a busca ou mudar o sistema/licença.'}</p>`;
       if (rc) {
         const label = state.cat && D.categories[state.cat] ? D.categories[state.cat].label : "itens de IA";
         const totalFound = list.length + extraFreeCount;
         const shownTotal = shown.length + extraFreeCount;
         rc.textContent = `${fmt(totalFound)} em ${label} — exibindo ${fmt(shownTotal)}${totalFound > shownTotal ? ` de ${fmt(totalFound)}` : ""}`;
       }
-      const infCountEl = $("#ai-inf-count");
-      if (infCountEl) {
-        infCountEl.textContent = fmt(items.filter((x) => (!state.cat || x.category === state.cat) && x.inf).length);
-      }
-      const apkCountEl = $("#ai-apk-count");
-      if (apkCountEl) {
-        apkCountEl.textContent = fmt(items.filter((x) => (!state.cat || x.category === state.cat) && x.apk_url).length);
-      }
-      const favCountEl = $("#ai-fav-count");
-      if (favCountEl) {
-        favCountEl.textContent = fmt(items.filter((x) => (!state.cat || x.category === state.cat) && favs.has(x.full_name)).length);
-      }
+      const basePool = items.filter((x) => {
+        if (state.cat) return x.category === state.cat;
+        if (state.group !== "all" && state.group !== "free") return x.group === state.group;
+        return true;
+      });
+      const setCnt = (sel, n) => { const el = $(sel); if (el) el.textContent = fmt(n); };
+      setCnt("#ai-inf-count", basePool.filter((x) => x.inf).length);
+      setCnt("#ai-mode-apk-count", basePool.filter((x) => Boolean(x.apk_url)).length);
+      setCnt("#ai-mode-win-count", basePool.filter((x) => hasPlatform(x, "windows")).length);
+      setCnt("#ai-mode-linux-count", basePool.filter((x) => hasPlatform(x, "linux")).length);
+      setCnt("#ai-mode-mac-count", basePool.filter((x) => hasPlatform(x, "macos")).length);
+      setCnt("#ai-mode-web-count", basePool.filter((x) => isWebApp(x)).length + (state.cat === "apps" ? freeAppBuilders.length : freeAis.length));
+      setCnt("#ai-mode-cli-count", basePool.filter((x) => matchesMode(x, "cli", favs)).length);
+      setCnt("#ai-fav-count", basePool.filter((x) => favs.has(x.full_name)).length);
+      const mf = $("#ai-mode-filter");
+      if (mf) $$("button[data-ai-mode]", mf).forEach((b) => b.classList.toggle("active", (b.dataset.aiMode || "") === state.mode));
       if (more) {
         more.hidden = list.length <= state.limit;
         more.textContent = `Mostrar mais ${fmt(list.length - state.limit)}`;
@@ -391,9 +414,8 @@
     if (state.sort !== "stars") qs.set("ordem", state.sort);
     if (state.lic) qs.set("lic", state.lic);
     if (state.src) qs.set("origem", state.src);
+    if (state.mode) qs.set("so", state.mode);
     if (state.onlyInf) qs.set("inf", "1");
-    if (state.onlyApk) qs.set("apk", "1");
-    if (state.onlyFav) qs.set("fav", "1");
     const url = location.pathname + (qs.toString() ? "?" + qs.toString() : "");
     try { history.replaceState(null, "", url); } catch (e) { /* ignore */ }
   }
@@ -410,6 +432,17 @@
         qTimer = setTimeout(render, 150);
       });
     }
+    const mf = $("#ai-mode-filter");
+    if (mf) {
+      $$("button[data-ai-mode]", mf).forEach((b) => {
+        b.classList.toggle("active", (b.dataset.aiMode || "") === state.mode);
+        b.addEventListener("click", () => {
+          state.mode = b.dataset.aiMode || "";
+          state.limit = 60;
+          render();
+        });
+      });
+    }
     const licEl = $("#ai-lic-filter");
     if (licEl) {
       licEl.value = state.lic;
@@ -424,16 +457,6 @@
     if (infEl) {
       infEl.checked = state.onlyInf;
       infEl.addEventListener("change", (e) => { state.onlyInf = e.target.checked; state.limit = 60; render(); });
-    }
-    const apkEl = $("#ai-only-apk");
-    if (apkEl) {
-      apkEl.checked = state.onlyApk;
-      apkEl.addEventListener("change", (e) => { state.onlyApk = e.target.checked; state.limit = 60; render(); });
-    }
-    const favEl = $("#ai-only-fav");
-    if (favEl) {
-      favEl.checked = state.onlyFav;
-      favEl.addEventListener("change", (e) => { state.onlyFav = e.target.checked; state.limit = 60; render(); });
     }
     const seg = $("#ai-sort");
     if (seg) {
@@ -479,7 +502,7 @@
       const fb = e.target.closest("#ai-grid .fav-btn[data-fav]");
       if (fb) {
         setTimeout(() => {
-          if (state.onlyFav) render();
+          if (state.mode === "fav") render();
           else {
             const favCountEl = $("#ai-fav-count");
             const favs = getFavs();
