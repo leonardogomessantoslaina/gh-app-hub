@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>ZTools · GitHub App Hub</title>
+<meta name="description" content="ZTools: An open-source implementation of uTools, a high-performance, scalable application launcher and plugin platform | Supports macOS and Windows, 一个高性能、可扩展的应用启…">
+<link rel="canonical" href="https://leonardogomessantoslaina.github.io/gh-app-hub/app/ZToolsCenter/ZTools/">
+<meta property="og:site_name" content="GitHub App Hub">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ZTools · GitHub App Hub">
+<meta property="og:description" content="ZTools: An open-source implementation of uTools, a high-performance, scalable application launcher and plugin platform | Supports macOS and Windows, 一个高性能、可扩展的应用启…">
+<meta property="og:url" content="https://leonardogomessantoslaina.github.io/gh-app-hub/app/ZToolsCenter/ZTools/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/248816589?v=4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ZTools · GitHub App Hub">
+<meta name="twitter:description" content="ZTools: An open-source implementation of uTools, a high-performance, scalable application launcher and plugin platform | Supports macOS and Windows, 一个高性能、可扩展的应用启…">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/248816589?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ZTools","operatingSystem":"Windows, macOS","applicationCategory":"UtilitiesApplication","url":"https://leonardogomessantoslaina.github.io/gh-app-hub/app/ZToolsCenter/ZTools/","description":"ZTools: An open-source implementation of uTools, a high-performance, scalable application launcher and plugin platform | Supports macOS and Windows, 一个高性能、可扩展的应用启动器和插件平台  uTools 的开源实现 | 支持 macOS 和 Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"softwareVersion":"v3.3.0","image":"https://avatars.githubusercontent.com/u/248816589?v=4"}</script>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css?v=29" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=29'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../cursos-ia/index.html">🎓 Cursos IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <select id="lang-switch" class="lang-switch" aria-label="Idioma / Language / Idioma" title="Idioma (PT / EN / ES)">
+      <option value="pt">PT</option>
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+    </select>
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/index.html" title="Baixar o App Hub para Android (APK) e Microsoft Windows (.exe)">⬇ Downloads</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/248816589?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>ZTools</h1>
+          <div class="muted">ZToolsCenter · ZToolsCenter/ZTools</div>
+          <div class="detail-badges"><span class="tag win-tag" title="Possui instalador para Microsoft (EXE · 77,3 MB) — abra a página para baixar"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft</span><span class="tag mac-tag" title="Possui instalador para macOS (DMG · 86,9 MB) — abra a página para baixar"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS</span><span class="release-tag">v3.3.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="ZToolsCenter/ZTools" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/ZToolsCenter/ZTools" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 4.311</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 429</b><span>forks</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
+      <div class="metric"><b>MIT</b><span>licença</span></div>
+      <div class="metric"><b>02/01/2027</b><span>atualizado</span></div>
+      <div class="metric"><b>02/01/2027</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v3.3.0</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card win-card" data-os="windows"><div class="os-card-head"><span class="os-card-title"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> <strong>Microsoft</strong></span><span class="tag">EXE</span></div><div class="muted os-card-meta">ZTools-3.3.0-win-x64-setup.exe · v3.3.0 · 77,3 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-win-x64-setup.exe" download rel="noopener">⬇ Baixar para Microsoft</a></div><div class="os-card mac-card" data-os="macos"><div class="os-card-head"><span class="os-card-title"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> <strong>macOS</strong></span><span class="tag">DMG</span></div><div class="muted os-card-meta">ZTools-3.3.0-mac-arm64.dmg · v3.3.0 · 86,9 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-arm64.dmg" download rel="noopener">⬇ Baixar para macOS</a></div></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android.</span><a class="btn tiny" href="https://github.com/ZToolsCenter/ZTools/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div class="android-guide" id="android-guide"><h3>Como rodar ZTools no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (TypeScript), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de TypeScript e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git nodejs
+git clone https://github.com/ZToolsCenter/ZTools.git
+cd ZTools
+npm install</code></pre></div></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar ZTools no Microsoft, Linux e macOS</summary><ul class="os-guide-list"><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft:</strong> Baixe ZTools-3.3.0-win-x64-setup.exe (EXE) acima e clique duas vezes para instalar. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo.</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/ZToolsCenter/ZTools.git (TypeScript)</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS:</strong> Abra ZTools-3.3.0-mac-arm64.dmg e arraste ZTools para a pasta Aplicativos. Se o macOS bloquear por ser open source não assinado na App Store, clique com botão direito → Abrir (ou Ajustes → Privacidade e Segurança).</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v3.3.0</span><span class="muted">Publicado em 01/12/2026</span></div><a class="btn tiny" href="https://github.com/ZToolsCenter/ZTools/releases/tag/v3.3.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0"># 3.3.0
+
+## 新功能 (Feat)
+
+- 新增应用级「定时任务」，可按每天、每周、固定间隔或单次定时运行任意指令（包括关机、重启等系统指令），由主进程调度，不依赖插件保持运行；支持错过后补执行、立即运行和失败通知，任务仅保存在本机（Issue [#693](../../issues/693)）
+- 插件市场支持闭源插件，插件详情可区分开源与闭源插件；正式闭源插件禁止打开开发者工具，保护插件源码
+- 开源插件详情页新增跳转 GitHub 仓库的入口
+- AI 模型设置支持复制供应商配置
+- 插件详情新增「更新日志」，支持查看当前版本及历史版本的发布说明
+- 新增插件支付与支付记录 API，并提供由爱发电支持的支付窗口
+- 新增插件高级 API 权限管理，支持授权申请弹窗、按 API 部分批准，以及在设置页审批、手动授权、停用或撤销权限；插件可申请并查询自身授权状态（PR [#701](../../pull/701)，感谢 [@Particaly](https://github.com/Particaly) 的贡献 🎉）
+- 新增 `ztools.internal.adoptPluginEntity` 和 `ztools.internal.notifyPluginsChanged` 高级 API，供获授权插件登记插件目录中已有的插件并刷新插件列表与搜索索引
+- HTTP API 新增插件启动接口，支持按插件名称和功能 code 启动插件，并传递文本、图片、文件等启动参数（PR [#660](../../pull/660)，感谢 [@yunser](https://github.com/yunser) 的贡献 🎉）
+- 超级面板支持将固定项目拖入文件夹、从文件夹拖出及拖拽排序
+- 已安装插件的更新列表支持单独升级插件，升级按钮显示下载进度并支持取消下载
+- macOS 接入原生截图，支持选区编辑、标注和截图翻译；原生截图可调用已配置的 OCR 与翻译 Provider，并支持通过 OCR 行级坐标优化译文定位（PR [#688](../../pull/688)，感谢 [@Particaly](https://github.com/Particaly) 的贡献 🎉）
+- macOS 通用设置支持分别设置明亮和暗黑模式下的窗口背景色与不透明度，并可实时预览或恢复默认值
+- 通用设置新增「隐藏主窗口后节省模式」。开启后，主搜索窗口和超级面板分别从隐藏时开始计时，达到设定时间后释放窗口，下次唤出时重建。等待时间可调，默认 60 秒。主窗口内仍打开插件时会保留窗口
+- 账号设置新增「我的插件」，可跨设备查看从插件市场首次安装插件的记录，并在当前设备上批量安装兼容的插件
+
+## 修复 (Fix)
+
+- 修复 macOS 全屏或多显示器环境下唤出面板偶发闪烁、无法显示或切换 Space 的问题（PR [#694](../../pull/694)，感谢 [@Ethan0x0000](https://github.com/Ethan0x0000) 的贡献 🎉）
+- 修复 macOS 退出全屏后再次唤出面板时缺少显示动画的问题
+- 修复 macOS 切换桌面或全屏空间（Space）后，主窗口和超级面板仍停留在原空间、无法在当前空间唤出的问题（基于 PR [#712](../../pull/712)，感谢 [@shijieqin](https://github.com/shijieqin) 的贡献 🎉）
+- 修复 macOS 多次唤出主窗口后，窗口位置逐渐上移的问题
+- 修复 macOS 系统重启时 ZTools 无法退出的问题（PR [#731](../../pull/731)，感谢 [@williamHappy](https://github.com/williamHappy) 的贡献 🎉）
+- 修复 macOS 自定义 `⌘Q` 快捷键可能被系统默认退出行为抢占的问题，并处理退出时插件页面可能阻止应用关闭的情况
+- 修复插件同时创建多个独立窗口时创建回调可能丢失或串到其他窗口的问题，并避免重复加载宿主脚本，改善 Paste 剪切板等插件重载独立窗口时的稳定性
+- 修复 Windows 安装版中 zbrowser 因运行脚本路径错误而无法运行的问题
+- 修复 Windows 紧凑窗口布局下窗口底部出现灰条、搜索框被裁切的问题（基于 PR [#704](../../pull/704) 中的透明窗口修复方案，感谢 [@myhjm94](https://github.com/myhjm94) 的贡献 🎉）
+- 修复通过全局快捷键打开插件时，搜索框已清空但插件内部未收到相应事件的问题
+- 修复插件输入框仅包含空格时，按一次退格键就意外退出插件的问题
+- 修复重新唤醒窗口后焦点落在关闭按钮的问题。插件使用顶部输入框时，再次唤醒可直接接着输入，并保留已有内容
+- 修复插件分离窗口或自建窗口调用 `ztools.showMainWindow()` 时意外唤出主窗口的问题。该接口现在同步返回是否成功显示主窗口
+- 修复从搜索结果启动应用或在文件管理器中定位文件时，搜索窗口收起过晚的问题。现在选择结果后会立即收起窗口，需要确认的操作仍会保留确认弹窗（PR [#730](../../pull/730)，感谢 [@lx1736767412](https://github.com/lx1736767412) 的贡献 🎉）
+- 修复 Windows 启动器唤出时内容延迟缩放、隐藏时圆角闪烁，以及冷启动插件时窗口底部出现灰条的问题。Windows 11 使用原生亚克力，Windows 10 保留实色背景
+- 修复 Windows 使用快捷键唤出主窗口后偶尔无法直接输入的问题，包括窗口被节省模式回收后重新唤出的情况（Issue [#488](../../issues/488)）
+- 在显示插件 README 和应用更新日志前过滤不安全的 HTML，保留正常的 Markdown 内容（PR [#735](../../pull/735)、[#745](../../pull/745)，感谢 [@Yueby](https://github.com/Yueby) 的贡献 🎉）
+- 修复点击插件详情 README 中的外部链接时，设置页被导航到外部网站的问题（PR [#715](../../pull/715)，感谢 [@Code-Agitator](https://github.com/Code-Agitator) 的贡献 🎉）
+- 修复快速切换插件时，上一个插件迟到的 README 响应覆盖当前内容或提前结束加载状态的问题（PR [#736](../../pull/736)，感谢 [@Yueby](https://github.com/Yueby) 的贡献 🎉）
+- 修复「添加到本地启动」和「固定到搜索框」无法匹配文件的问题（PR [#737](../../pull/737)，感谢 [@Yueby](https://github.com/Yueby) 的贡献 🎉）
+- 从 npm 安装插件时，在替换现有插件目录前校验插件名称，无效时拒绝安装（PR [#738](../../pull/738)，感谢 [@Yueby](https://github.com/Yueby) 的贡献 🎉）
+- 插件创建的子窗口按所属插件检查高级 API 权限；无法识别身份的调用方不再被默认放行（PR [#739](../../pull/739)、[#740](../../pull/740)，感谢 [@Yueby](https://github.com/Yueby) 的贡献 🎉）
+- 修复插件在授权弹窗显示或排队期间追加高级 API 申请时，审批界面可能遗漏新增权限的问题（PR [#743](../../pull/743)，感谢 [@Yueby](https://github.com/Yueby) 的贡献 🎉）
+
+## 优化 (Optimize)
+
+- 更新去重逻辑，支持合并同一路径下不同显示名的系统应用别名，并兼容路径大小写和分隔符差异
+- 自动更新改为独立定时检查，不再依赖活动心跳，并优先使用官方源下载
+- 原生日志默认关闭，仅在开启调试控制台时写入临时目录（PR [#688](../../pull/688)，感谢 [@Particaly](https://github.com/Particaly) 的贡献 🎉）
+- 优化拼音、拼音首字母、中英混合、多音字及英文缩写搜索，统一匹配评分、历史选择偏好和结果高亮
+- 优化快速输入时的搜索结果更新，避免旧查询覆盖新结果；动态插件结果独立返回，慢插件不再阻塞其他插件结果
+- 统一插件市场、详情页和更新列表的升级进度与取消反馈，主动取消下载不再显示为升级失败
+- 内置翻译按需加载模型，减少加载时的内存拷贝。最后一次翻译结束并空闲 60 秒后，自动释放模型和翻译线程，下次翻译时从本地重新加载
+- 「我的插件」、插件市场和已安装插件列表统一了安装与升级按钮的下载进度和取消操作
+- Windows 默认仅关闭 GPU 图层合成，保留 WebGL 等硬件加速能力。通用设置提供「完全禁用 GPU 加速」兼容选项，修改后重启生效
+- 插件市场使用骨架屏展示加载状态，并优化搜索与浏览页面的加载过渡
+- 统一设置页中快捷指令、别名映射和定时任务编辑界面的布局与交互
+
+## 重构 (Refactor)
+
+- 将核心搜索计算迁移至主进程管理的独立工作线程，统一主搜索与超级面板的指令匹配和执行逻辑，并支持搜</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-win-x64-setup.exe" download rel="noopener">⬇ ZTools-3.3.0-win-x64-setup.exe</a><span class="muted">77,3 MB</span></li><li class="asset-item"><a href="https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-win-x64.zip" download rel="noopener">⬇ ZTools-3.3.0-win-x64.zip</a><span class="muted">104,8 MB</span></li><li class="asset-item"><a href="https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-arm64.dmg" download rel="noopener">⬇ ZTools-3.3.0-mac-arm64.dmg</a><span class="muted">86,9 MB</span></li><li class="asset-item"><a href="https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-x64.dmg" download rel="noopener">⬇ ZTools-3.3.0-mac-x64.dmg</a><span class="muted">91,7 MB</span></li><li class="asset-item"><a href="https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-arm64.zip" download rel="noopener">⬇ ZTools-3.3.0-mac-arm64.zip</a><span class="muted">91,6 MB</span></li><li class="asset-item"><a href="https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-x64.zip" download rel="noopener">⬇ ZTools-3.3.0-mac-x64.zip</a><span class="muted">97,3 MB</span></li><li class="asset-item"><a href="https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/latest-mac.yml" download rel="noopener">⬇ latest-mac.yml</a><span class="muted">10 KB</span></li><li class="asset-item"><a href="https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/latest.yml" download rel="noopener">⬇ latest.yml</a><span class="muted">10 KB</span></li><li class="asset-item"><a href="https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-arm64.dmg.blockmap" download rel="noopener">⬇ ZTools-3.3.0-mac-arm64.dmg.blockmap</a><span class="muted">94 KB</span></li><li class="asset-item"><a href="https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-arm64.zip.blockmap" download rel="noopener">⬇ ZTools-3.3.0-mac-arm64.zip.blockmap</a><span class="muted">99 KB</span></li><li class="asset-item"><a href="https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-x64.dmg.blockmap" download rel="noopener">⬇ ZTools-3.3.0-mac-x64.dmg.blockmap</a><span class="muted">99 KB</span></li><li class="asset-item"><a href="https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-x64.zip.blockmap" download rel="noopener">⬇ ZTools-3.3.0-mac-x64.zip.blockmap</a><span class="muted">104 KB</span></li><li class="asset-item"><a href="https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-win-x64-setup.exe.blockmap" download rel="noopener">⬇ ZTools-3.3.0-win-x64-setup.exe.blockmap</a><span class="muted">83 KB</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">An open-source implementation of uTools, a high-performance, scalable application launcher and plugin platform | Supports macOS and Windows, 一个高性能、可扩展的应用启动器和插件平台  uTools 的开源实现 | 支持 macOS 和 Windows</p>
+    
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 4.311 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="ZToolsCenter/ZTools" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/ZToolsCenter/ZTools" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
+<script>window.__APP__ = {"full_name": "ZToolsCenter/ZTools", "name": "ZTools", "owner": "ZToolsCenter", "description": "An open-source implementation of uTools, a high-performance, scalable application launcher and plugin platform | Supports macOS and Windows, 一个高性能、可扩展的应用启动器和插件平台  uTools 的开源实现 | 支持 macOS 和 Windows", "html_url": "https://github.com/ZToolsCenter/ZTools", "homepage": "", "stars": 4311, "forks": 429, "language": "TypeScript", "topics": [], "license": "MIT", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/248816589?v=4", "source": "auto", "first_seen": "2027-01-02T10:47:20Z", "last_synced": "2027-01-02T10:47:20Z", "last_pushed": "2027-01-02T10:37:41Z", "created_at": "2025-12-03T06:39:28Z", "updated_at": "2027-01-02T10:18:53Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2027-01-02T10:47:44Z", "release_tag": "v3.3.0", "release_name": "v3.3.0", "release_body": "# 3.3.0\n\n## 新功能 (Feat)\n\n- 新增应用级「定时任务」，可按每天、每周、固定间隔或单次定时运行任意指令（包括关机、重启等系统指令），由主进程调度，不依赖插件保持运行；支持错过后补执行、立即运行和失败通知，任务仅保存在本机（Issue [#693](../../issues/693)）\n- 插件市场支持闭源插件，插件详情可区分开源与闭源插件；正式闭源插件禁止打开开发者工具，保护插件源码\n- 开源插件详情页新增跳转 GitHub 仓库的入口\n- AI 模型设置支持复制供应商配置\n- 插件详情新增「更新日志」，支持查看当前版本及历史版本的发布说明\n- 新增插件支付与支付记录 API，并提供由爱发电支持的支付窗口\n- 新增插件高级 API 权限管理，支持授权申请弹窗、按 API 部分批准，以及在设置页审批、手动授权、停用或撤销权限；插件可申请并查询自身授权状态（PR [#701](../../pull/701)，感谢 [@Particaly](https://github.com/Particaly) 的贡献 🎉）\n- 新增 `ztools.internal.adoptPluginEntity` 和 `ztools.internal.notifyPluginsChanged` 高级 API，供获授权插件登记插件目录中已有的插件并刷新插件列表与搜索索引\n- HTTP API 新增插件启动接口，支持按插件名称和功能 code 启动插件，并传递文本、图片、文件等启动参数（PR [#660](../../pull/660)，感谢 [@yunser](https://github.com/yunser) 的贡献 🎉）\n- 超级面板支持将固定项目拖入文件夹、从文件夹拖出及拖拽排序\n- 已安装插件的更新列表支持单独升级插件，升级按钮显示下载进度并支持取消下载\n- macOS 接入原生截图，支持选区编辑、标注和截图翻译；原生截图可调用已配置的 OCR 与翻译 Provider，并支持通过 OCR 行级坐标优化译文定位（PR [#688](../../pull/688)，感谢 [@Particaly](https://github.com/Particaly) 的贡献 🎉）\n- macOS 通用设置支持分别设置明亮和暗黑模式下的窗口背景色与不透明度，并可实时预览或恢复默认值\n- 通用设置新增「隐藏主窗口后节省模式」。开启后，主搜索窗口和超级面板分别从隐藏时开始计时，达到设定时间后释放窗口，下次唤出时重建。等待时间可调，默认 60 秒。主窗口内仍打开插件时会保留窗口\n- 账号设置新增「我的插件」，可跨设备查看从插件市场首次安装插件的记录，并在当前设备上批量安装兼容的插件\n\n## 修复 (Fix)\n\n- 修复 macOS 全屏或多显示器环境下唤出面板偶发闪烁、无法显示或切换 Space 的问题（PR [#694](../../pull/694)，感谢 [@Ethan0x0000](https://github.com/Ethan0x0000) 的贡献 🎉）\n- 修复 macOS 退出全屏后再次唤出面板时缺少显示动画的问题\n- 修复 macOS 切换桌面或全屏空间（Space）后，主窗口和超级面板仍停留在原空间、无法在当前空间唤出的问题（基于 PR [#712](../../pull/712)，感谢 [@shijieqin](https://github.com/shijieqin) 的贡献 🎉）\n- 修复 macOS 多次唤出主窗口后，窗口位置逐渐上移的问题\n- 修复 macOS 系统重启时 ZTools 无法退出的问题（PR [#731](../../pull/731)，感谢 [@williamHappy](https://github.com/williamHappy) 的贡献 🎉）\n- 修复 macOS 自定义 `⌘Q` 快捷键可能被系统默认退出行为抢占的问题，并处理退出时插件页面可能阻止应用关闭的情况\n- 修复插件同时创建多个独立窗口时创建回调可能丢失或串到其他窗口的问题，并避免重复加载宿主脚本，改善 Paste 剪切板等插件重载独立窗口时的稳定性\n- 修复 Windows 安装版中 zbrowser 因运行脚本路径错误而无法运行的问题\n- 修复 Windows 紧凑窗口布局下窗口底部出现灰条、搜索框被裁切的问题（基于 PR [#704](../../pull/704) 中的透明窗口修复方案，感谢 [@myhjm94](https://github.com/myhjm94) 的贡献 🎉）\n- 修复通过全局快捷键打开插件时，搜索框已清空但插件内部未收到相应事件的问题\n- 修复插件输入框仅包含空格时，按一次退格键就意外退出插件的问题\n- 修复重新唤醒窗口后焦点落在关闭按钮的问题。插件使用顶部输入框时，再次唤醒可直接接着输入，并保留已有内容\n- 修复插件分离窗口或自建窗口调用 `ztools.showMainWindow()` 时意外唤出主窗口的问题。该接口现在同步返回是否成功显示主窗口\n- 修复从搜索结果启动应用或在文件管理器中定位文件时，搜索窗口收起过晚的问题。现在选择结果后会立即收起窗口，需要确认的操作仍会保留确认弹窗（PR [#730](../../pull/730)，感谢 [@lx1736767412](https://github.com/lx1736767412) 的贡献 🎉）\n- 修复 Windows 启动器唤出时内容延迟缩放、隐藏时圆角闪烁，以及冷启动插件时窗口底部出现灰条的问题。Windows 11 使用原生亚克力，Windows 10 保留实色背景\n- 修复 Windows 使用快捷键唤出主窗口后偶尔无法直接输入的问题，包括窗口被节省模式回收后重新唤出的情况（Issue [#488](../../issues/488)）\n- 在显示插件 README 和应用更新日志前过滤不安全的 HTML，保留正常的 Markdown 内容（PR [#735](../../pull/735)、[#745](../../pull/745)，感谢 [@Yueby](https://github.com/Yueby) 的贡献 🎉）\n- 修复点击插件详情 README 中的外部链接时，设置页被导航到外部网站的问题（PR [#715](../../pull/715)，感谢 [@Code-Agitator](https://github.com/Code-Agitator) 的贡献 🎉）\n- 修复快速切换插件时，上一个插件迟到的 README 响应覆盖当前内容或提前结束加载状态的问题（PR [#736](../../pull/736)，感谢 [@Yueby](https://github.com/Yueby) 的贡献 🎉）\n- 修复「添加到本地启动」和「固定到搜索框」无法匹配文件的问题（PR [#737](../../pull/737)，感谢 [@Yueby](https://github.com/Yueby) 的贡献 🎉）\n- 从 npm 安装插件时，在替换现有插件目录前校验插件名称，无效时拒绝安装（PR [#738](../../pull/738)，感谢 [@Yueby](https://github.com/Yueby) 的贡献 🎉）\n- 插件创建的子窗口按所属插件检查高级 API 权限；无法识别身份的调用方不再被默认放行（PR [#739](../../pull/739)、[#740](../../pull/740)，感谢 [@Yueby](https://github.com/Yueby) 的贡献 🎉）\n- 修复插件在授权弹窗显示或排队期间追加高级 API 申请时，审批界面可能遗漏新增权限的问题（PR [#743](../../pull/743)，感谢 [@Yueby](https://github.com/Yueby) 的贡献 🎉）\n\n## 优化 (Optimize)\n\n- 更新去重逻辑，支持合并同一路径下不同显示名的系统应用别名，并兼容路径大小写和分隔符差异\n- 自动更新改为独立定时检查，不再依赖活动心跳，并优先使用官方源下载\n- 原生日志默认关闭，仅在开启调试控制台时写入临时目录（PR [#688](../../pull/688)，感谢 [@Particaly](https://github.com/Particaly) 的贡献 🎉）\n- 优化拼音、拼音首字母、中英混合、多音字及英文缩写搜索，统一匹配评分、历史选择偏好和结果高亮\n- 优化快速输入时的搜索结果更新，避免旧查询覆盖新结果；动态插件结果独立返回，慢插件不再阻塞其他插件结果\n- 统一插件市场、详情页和更新列表的升级进度与取消反馈，主动取消下载不再显示为升级失败\n- 内置翻译按需加载模型，减少加载时的内存拷贝。最后一次翻译结束并空闲 60 秒后，自动释放模型和翻译线程，下次翻译时从本地重新加载\n- 「我的插件」、插件市场和已安装插件列表统一了安装与升级按钮的下载进度和取消操作\n- Windows 默认仅关闭 GPU 图层合成，保留 WebGL 等硬件加速能力。通用设置提供「完全禁用 GPU 加速」兼容选项，修改后重启生效\n- 插件市场使用骨架屏展示加载状态，并优化搜索与浏览页面的加载过渡\n- 统一设置页中快捷指令、别名映射和定时任务编辑界面的布局与交互\n\n## 重构 (Refactor)\n\n- 将核心搜索计算迁移至主进程管理的独立工作线程，统一主搜索与超级面板的指令匹配和执行逻辑，并支持搜", "release_date": "2026-12-01T09:34:25Z", "release_url": "https://github.com/ZToolsCenter/ZTools/releases/tag/v3.3.0", "release_prerelease": 0, "release_assets": [{"name": "ZTools-3.3.0-win-x64-setup.exe", "size": 81046721, "url": "https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-win-x64-setup.exe"}, {"name": "ZTools-3.3.0-win-x64.zip", "size": 109869006, "url": "https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-win-x64.zip"}, {"name": "ZTools-3.3.0-mac-arm64.dmg", "size": 91079329, "url": "https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-arm64.dmg"}, {"name": "ZTools-3.3.0-mac-x64.dmg", "size": 96105324, "url": "https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-x64.dmg"}, {"name": "ZTools-3.3.0-mac-arm64.zip", "size": 96001599, "url": "https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-arm64.zip"}, {"name": "ZTools-3.3.0-mac-x64.zip", "size": 102076484, "url": "https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-x64.zip"}, {"name": "latest-mac.yml", "size": 10619, "url": "https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/latest-mac.yml"}, {"name": "latest.yml", "size": 10474, "url": "https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/latest.yml"}, {"name": "ZTools-3.3.0-mac-arm64.dmg.blockmap", "size": 96274, "url": "https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-arm64.dmg.blockmap"}, {"name": "ZTools-3.3.0-mac-arm64.zip.blockmap", "size": 101789, "url": "https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-arm64.zip.blockmap"}, {"name": "ZTools-3.3.0-mac-x64.dmg.blockmap", "size": 101142, "url": "https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-x64.dmg.blockmap"}, {"name": "ZTools-3.3.0-mac-x64.zip.blockmap", "size": 106235, "url": "https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-mac-x64.zip.blockmap"}, {"name": "ZTools-3.3.0-win-x64-setup.exe.blockmap", "size": 85200, "url": "https://github.com/ZToolsCenter/ZTools/releases/download/v3.3.0/ZTools-3.3.0-win-x64-setup.exe.blockmap"}], "android_stores": [], "snapshots": [{"stars": 4311, "forks": 429, "issues": 145, "at": "2027-01-02T10:47:11Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.1</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Microsoft, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <a class="footer-link" href="../../../cursos-ia/index.html">🎓 Cursos IA</a>
+    <a class="footer-link" href="../../../downloads/index.html">⬇️ Downloads</a>
+    <a class="footer-link" href="../../../colecoes/index.html">📚 Coleções</a>
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="../../../privacidade/index.html">Privacidade</a>
+    <a class="footer-link" href="../../../termos/index.html">Termos</a>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.1</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.1 (build 6)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Microsoft · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Instalador temporário no Android:</strong> os arquivos <code>.apk</code> são excluídos automaticamente após instalar ou atualizar para não ocupar espaço no celular.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.1)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="auth-modal-top">
+    <button type="button" class="auth-close-btn" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="auth-brand-badge" aria-hidden="true">◈</div>
+    <h1 id="auth-dialog-title" class="auth-title">Entrar no App Hub</h1>
+    <p class="auth-subtitle">Sincronize sua Biblioteca entre PC, navegador e Android</p>
+  </div>
+  <div class="auth-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <div class="auth-providers">
+        <button type="button" class="auth-provider-btn auth-google" id="btn-auth-google">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.29a7.21 7.21 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
+        <button type="button" class="auth-provider-btn auth-github" id="btn-auth-github">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Continuar com GitHub</span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou use seu e-mail</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Como prefere ser chamado">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span class="auth-field-row">
+            <span>Senha</span>
+            <button type="button" class="auth-forgot-btn" id="btn-auth-reset">Esqueci minha senha</button>
+          </span>
+          <span class="auth-pass-wrap">
+            <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
+            <button type="button" class="auth-pass-toggle" id="btn-auth-toggle-pass" aria-label="Mostrar ou ocultar senha" title="Mostrar senha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+      </form>
+      <p class="auth-footnote">O login é opcional — seus apps continuam disponíveis mesmo sem conta.</p>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted auth-sync-note">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="support-dialog" class="about-dialog" closedby="any" aria-labelledby="support-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">❤️</span>
+      <h1 id="support-dialog-title">Apoiar o GitHub App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="support-dialog" aria-label="Fechar janela Apoiar" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é 100% gratuito e open source. Seu apoio ajuda a manter o catálogo atualizado automaticamente a cada 30 minutos, novos recursos no app Android e o domínio próprio no ar.</p>
+    <div class="support-card"><div class="support-card-head"><strong>💚 Pix (Brasil · instantâneo)</strong><span class="muted">Leonardo Gomes</span></div><div class="support-pix-row"><code id="support-pix-key" class="support-pix-code">leonardogomessantoslaina@gmail.com</code><span class="copy"><button type="button" class="btn tiny primary copy-button" command="--copy" commandfor="support-pix-key">Copiar chave</button><span class="copy-tip" role="status"></span></span></div></div>
+    <div class="support-actions"><a class="btn tonal tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">⭐ Dar estrela no GitHub ↗</a><a class="btn tiny" href="mailto:leonardogomessantoslaina@gmail.com?subject=Parceria%20ou%20Destaque%20no%20GitHub%20App%20Hub">📢 Anunciar / Destacar app</a></div>
+  </div>
+  <div class="about-foot">
+    <span class="muted" style="font-size:.82rem;margin-right:auto">Obrigado por apoiar software livre!</span>
+    <button type="button" class="btn tiny primary" command="close" commandfor="support-dialog">Fechar</button>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../cursos-ia/index.html"><span class="bnav-ico" aria-hidden="true">🎓</span><span class="bnav-lbl">Cursos IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>
